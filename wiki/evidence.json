@@ -117102,5 +117102,1875 @@
       "url": "https://kafka.apache.org/43/operations/multi-tenancy/",
       "locator": "Creating User Spaces (Namespaces) For Tenants With Topic Naming: 이름 변경 불가, 계층형 이름 예시, 이름 규칙 강제 방법"
     }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "**소프트웨어 성능은 주어진 부하와 실행 환경에서, 정해진 자원 한도 안에 응답 시간과 처리량 목표를 충족하는 능력이다.**",
+    "checked_on": "2026-12-02",
+    "applies_to": "ISO/IEC 25010:2023 제품 품질 모델(GSO 채택본)",
+    "source": {
+      "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html",
+      "locator": "§3.2 Performance efficiency와 자원 관련 비고"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "한 쇼핑몰의 상품 조회가 평소에는 **0.1초**, 예상된 할인 행사 부하에서는 **5초** 걸린다고 가정하자. 행사 중 목표가 **1초 이내**라면 성능 목표 미달이다. 성능을 판단하려면 응답 시간과 함께 어떤 조건에서 측정했는지 봐야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의의 가상 쇼핑몰 상품 조회",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 2쪽의 평소·행사 응답 시간 및 목표, 5쪽의 판정"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "| 요소 | 확인할 질문 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의에서 종합한 성능의 네 요소",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 4–5쪽의 평가 질문과 강의 정의"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "| 요구사항 | 어떤 기준을 충족해야 하는가? |",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의에서 종합한 성능의 네 요소",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 4쪽의 요구사항과 판단 기준"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "| 응답 시간과 처리량 | 요청 하나에 얼마나 걸리고, 단위 시간에 몇 건을 처리하는가? |",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의에서 종합한 성능의 네 요소",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 4쪽의 응답 시간과 처리량 및 6쪽의 초당 요청 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "| 부하와 실행 환경 | 어느 정도의 트래픽과 어떤 인프라에서 평가하는가? |",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의에서 종합한 성능의 네 요소",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 4쪽의 부하와 실행 환경, 5쪽의 행사 부하 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "| 자원 사용 | 목표를 달성하는 데 CPU, 메모리, 인프라 비용이 얼마나 드는가? |",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의에서 종합한 성능의 네 요소",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 4쪽의 자원 사용, 5쪽의 자원·비용 한도 및 6쪽의 CPU·메모리 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **시간 반응성**은 주어진 부하에서 응답 시간과 처리량 목표를 충족하는지 본다. 예를 들어 초당 2,000건을 처리하면서 응답 시간 목표를 지킬 수 있는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "ISO/IEC 25010:2023 제품 품질 모델(GSO 채택본)",
+    "source": {
+      "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html",
+      "locator": "§3.2.1 Time behaviour의 응답 시간과 처리량 요구"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **시간 반응성**은 주어진 부하에서 응답 시간과 처리량 목표를 충족하는지 본다. 예를 들어 초당 2,000건을 처리하면서 응답 시간 목표를 지킬 수 있는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의의 가상 처리량 예시",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 6쪽 하단의 시간 반응성 예시(초당 2,000건)"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **자원 활용성**은 정해진 CPU·메모리 한도 안에서 기능을 수행하는지 본다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "ISO/IEC 25010:2023 제품 품질 모델(GSO 채택본)",
+    "source": {
+      "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html",
+      "locator": "§3.2.2 Resource utilization의 자원 사용 한도와 §3.2의 자원 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **용량**은 최대 동시 사용자 수, 처리량, 저장 규모가 요구사항을 충족하는지 본다. 예를 들어 최대 초당 5,000건을 감당할 수 있는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "ISO/IEC 25010:2023 제품 품질 모델(GSO 채택본)",
+    "source": {
+      "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html",
+      "locator": "§3.2.3 Capacity와 비고의 최대 동시 사용자, 트랜잭션 처리량 및 저장 한계"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **용량**은 최대 동시 사용자 수, 처리량, 저장 규모가 요구사항을 충족하는지 본다. 예를 들어 최대 초당 5,000건을 감당할 수 있는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의의 가상 처리량 예시",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 6쪽 하단의 용량 예시(최대 초당 5,000건)와 두 수치의 가정 표기"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "**성능**은 주어진 조건에서 목표를 충족하는지를 말하고, **확장성**은 부하가 늘 때 자원이나 구조를 확장해 그 목표를 계속 지킬 수 있는지를 말한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "ISO/IEC 25010:2023 제품 품질 모델(GSO 채택본)",
+    "source": {
+      "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html",
+      "locator": "§3.2 Performance efficiency 및 §3.8.2 Scalability"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "**성능**은 주어진 조건에서 목표를 충족하는지를 말하고, **확장성**은 부하가 늘 때 자원이나 구조를 확장해 그 목표를 계속 지킬 수 있는지를 말한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의의 성능과 확장성 비교",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 7쪽의 성능 목표와 부하 증가 시 확장 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "상품 조회가 느려졌을 때 서버 증설, 데이터 분산, 캐시 도입, 쿼리 최적화는 병목에 따라 선택할 수 있는 방법이다. 설계의 출발점은 **목표에 미달하는 부하 조건과 실제 병목을 파악하는 것**이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의의 가상 상품 조회 성능 설계",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 8–9쪽의 개선 후보 네 가지와 병목·제약조건에 따른 설계 판단"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **제품 품질 모델**의 발행 정보와 적용 범위는 ISO 표준 소개에 있다. [ISO/IEC 25010:2023 공식 소개](https://www.iso.org/standard/78176.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "ISO/IEC 25010:2023 제품 품질 모델",
+    "source": {
+      "url": "https://www.iso.org/standard/78176.html",
+      "locator": "발행 정보와 Abstract의 제품 품질 모델 적용 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **성능 효율성**은 3.2절, **확장성**은 3.8.2절에 정의되어 있다. 시간 반응성, 자원 활용성, 용량의 정의는 3.2.1–3.2.3절에 있다. [GSO의 ISO/IEC 25010:2023 공식 채택본](https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "ISO/IEC 25010:2023 제품 품질 모델(GSO 채택본)",
+    "source": {
+      "url": "https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html",
+      "locator": "§3.2 Performance efficiency, §3.2.1–3.2.3 하위 특성, §3.8.2 Scalability"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "- **병목을 파악한 뒤 개선책을 선택하는 접근**은 요청 경로 계측, 부하 테스트, 개선 우선순위를 다루는 지침에서 확인했다. [AWS Well-Architected · 성능 병목 파악](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html#implementation-guidance)",
+    "checked_on": "2026-12-02",
+    "applies_to": "AWS Well-Architected 성능 효율성 지침",
+    "source": {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html#implementation-guidance",
+      "locator": "PERF05-BP01 Implementation guidance 및 Implementation steps의 요청 경로, 부하 테스트, 개선 우선순위"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "상품 조회가 느려졌을 때 서버 증설, 데이터 분산, 캐시 도입, 쿼리 최적화는 병목에 따라 선택할 수 있는 방법이다. 설계의 출발점은 **목표에 미달하는 부하 조건과 실제 병목을 파악하는 것**이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "AWS Well-Architected 성능 효율성 지침",
+    "source": {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html#implementation-guidance",
+      "locator": "PERF05-BP01 Implementation steps 1, 3, 5의 병목 파악과 개선 우선순위"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문 서비스가 주문을 접수하면 재고 서비스는 주문 수량만큼 재고를 차감한다. 트랜잭셔널 아웃박스(Transactional Outbox)는 주문과 ‘발행할 이벤트’를 같은 DB 트랜잭션에 기록하는 패턴이다. 커밋이 끝나면 별도 프로세스인 릴레이가 이벤트를 브로커에 보낸다. 주문 접수가 성공한 시점에 재고 차감은 아직 대기 중일 수 있다. [Chris Richardson · Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "로컬 트랜잭션과 별도 메시지 릴레이",
+    "source": {
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "locator": "Solution · Sender, Message outbox, Message relay"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문을 먼저 커밋하고 이벤트를 보내면, 커밋 직후 프로세스가 종료됐을 때 주문만 남는다. 순서를 바꿔 이벤트를 먼저 보내면, 재고 서비스가 이미 재고를 차감한 뒤 주문 트랜잭션이 롤백될 수 있다. 두 시스템에 각각 쓰는 방식에는 어느 쪽을 먼저 실행해도 한쪽만 성공하는 순간이 있다. [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "관계형 DB와 메시지 브로커를 사용하는 주문 예시",
+    "source": {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "locator": "Motivation · DB 갱신과 이벤트 통지 중 하나만 성공하는 두 경우"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문 `O-42`로 상품 두 개를 접수한다고 하자. 주문 서비스는 한 트랜잭션에서 `orders`에 주문을 넣고 `outbox`에 주문 번호, 상품, 수량을 담은 `OrderPlaced` 이벤트를 넣는다. 아웃박스 삽입이 실패하면 주문도 롤백한다. 두 행이 함께 커밋되면 서비스가 즉시 종료돼도 릴레이가 나중에 읽을 이벤트가 남는다. [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "관계형 DB와 메시지 브로커를 사용하는 주문 예시",
+    "source": {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "locator": "Implementation using AWS services → Using an outbox table with a relational database"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "Debezium의 Outbox Event Router를 예로 들면, 기본 설정에서 `aggregatetype`이 `orders`인 행은 `outbox.event.orders` 토픽으로 간다. `aggregateid`에는 주문 번호 `O-42`를 넣어 Kafka 메시지 키로 쓰고, `id`에는 이벤트마다 고유한 값을 넣어 `id` 헤더로 전달한다. 메시지 값은 `payload`다. 라우터는 새 이벤트의 `INSERT`를 기대하며, 기존 행의 `UPDATE`는 기본 설정에서 경고를 남긴다. [Debezium 3.6.0.Final · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc)",
+    "checked_on": "2026-12-02",
+    "applies_to": "Debezium 3.6.0.Final 관계형 Outbox Event Router 기본 설정",
+    "source": {
+      "url": "https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc",
+      "locator": "Basic outbox table · 기본 열 매핑 및 Configuration options · table.op.invalid.behavior"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "폴링 릴레이가 `OrderPlaced`를 보냈고 브로커도 수락했는데, 릴레이가 완료 표시 직전에 종료됐다고 하자. 재시작한 릴레이에는 같은 행이 여전히 미발행으로 보인다. 이때 원래 이벤트 ID로 다시 보내야 소비자가 두 메시지를 같은 주문 접수 건으로 식별할 수 있다. [Chris Richardson · Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "로컬 트랜잭션과 별도 메시지 릴레이",
+    "source": {
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "locator": "Result context · 발행 후 완료 기록 전 종료와 중복 발행"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "재고 소비자는 `(소비자 이름, 이벤트 ID)`를 처리 기록의 기본 키로 둔다. 한 트랜잭션에서 처리 기록을 먼저 삽입하고 재고 두 개를 차감한 뒤 커밋한다. 같은 이벤트를 다시 받으면 기본 키가 이미 있으므로 차감을 건너뛴다. 첫 시도에서 재고 갱신이 실패해 롤백됐다면 처리 기록도 사라져 다음 시도에서 정상 처리할 수 있다. [Chris Richardson · Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "관계형 DB에서 메시지를 처리하는 재고 소비자 예시",
+    "source": {
+      "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+      "locator": "Solution · PROCESSED_MESSAGES 테이블의 복합 기본 키와 메시지 처리 트랜잭션"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "`O-42`의 `OrderPlaced`와 `OrderCancelled`는 주문 번호가 같아도 둘 다 처리해야 하는 서로 다른 이벤트다. 이벤트 ID는 중복을 판별하고, 주문 번호는 순서를 지킬 대상을 묶는다. 두 작업자가 같은 주문의 행을 병렬로 가져갈 수 있다면, 앞선 접수 이벤트의 발행이 지연될 때 뒤의 취소 이벤트가 먼저 나가지 않도록 릴레이에서 조정해야 한다. 같은 Kafka 키를 붙여도 브로커에 이미 뒤바뀌어 도착한 업무 순서는 복원되지 않는다. [Chris Richardson · Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "로컬 트랜잭션과 별도 메시지 릴레이",
+    "source": {
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "locator": "Context 및 Forces · 여러 서비스 인스턴스가 같은 aggregate를 갱신할 때 T1/E1과 T2/E2의 발행 순서"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "![폴링 방식의 전체 아키텍처. 주문 서비스가 주문과 이벤트를 함께 저장하고 릴레이가 브로커로 발행한다. 재고 서비스는 처리 기록과 재고 차감을 함께 커밋한다.](image/11_transactional_outbox_architecture.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "주문·재고 서비스와 폴링 릴레이 예시",
+    "source": {
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "locator": "Solution · sender, database, message relay; 그림의 재고 처리 기록은 함께 인용한 Idempotent Consumer의 Solution"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "그림은 폴링 방식을 예로 든다. 주문 DB의 커밋, 브로커의 발행 수락, 재고 DB의 커밋은 각각 다른 시점이다. 아웃박스의 발행 시각은 릴레이가 브로커의 수락을 확인한 시각이고, 재고 차감 여부는 재고 서비스의 처리 기록에서 확인한다. [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "폴링 릴레이와 관계형 DB를 사용하는 재고 소비자",
+    "source": {
+      "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+      "locator": "Solution · 처리 기록과 소비자 DB 트랜잭션; 발행 측 경계는 본문에 함께 인용한 Transactional Outbox의 Solution"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "아웃박스 한 행은 한 번 발생한 업무 이벤트를 나타낸다. 아래는 Debezium의 기본 열 이름을 따른 PostgreSQL 예시다. `id`는 이벤트마다 발급하는 UUID로 기본 키를 삼는다. 주문 접수와 취소는 같은 `aggregateid`(주문 번호)를 공유하므로 이 열의 중복은 허용한다. `aggregatetype`은 이벤트가 속한 업무 대상의 종류, `type`은 그 대상에서 발생한 사건의 종류다. [Debezium 3.6.0.Final · Basic outbox table](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL과 Debezium 3.6.0.Final 기본 열 이름을 사용한 설계 예시",
+    "source": {
+      "url": "https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc",
+      "locator": "Basic outbox table · expected table structure 및 Descriptions of expected outbox table columns"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문 서비스는 아래 행을 주문과 같은 트랜잭션에서 삽입한다. `payload`에는 접수 당시의 상품과 수량을 담는다. 이 예시는 소비자가 메시지 본문만 읽어도 접수와 취소를 구별하도록 `eventType`을 본문에도 넣었다. Debezium 기본 설정에서 Kafka 메시지 값으로 전달되는 열은 `payload`다. [Debezium 3.6.0.Final · Outbox message structure](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc)",
+    "checked_on": "2026-12-02",
+    "applies_to": "Debezium 3.6.0.Final 기본 메시지 값과 예시 업무 이벤트",
+    "source": {
+      "url": "https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc",
+      "locator": "Descriptions of expected outbox table columns · payload 및 Emitting additional fields in outbox messages"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "폴링 그림처럼 발행 이력을 보관한다면 아래 두 열을 추가한다. `created_at`은 폴링 작업자가 읽을 후보를 정렬하는 데 쓰고, `published_at`은 브로커가 해당 이벤트를 수락한 뒤에만 채운다. 미발행 행이 전체의 일부라면 부분 인덱스에 그 행만 담을 수 있다. 예시의 정렬은 한 배치에서 읽을 후보를 고르는 기준이며 같은 주문의 업무 순서는 6절에서 다룬다. [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 · Partial Indexes](https://www.postgresql.org/docs/18/indexes-partial.html) · [PostgreSQL 18 · Indexes and ORDER BY](https://www.postgresql.org/docs/18/indexes-ordering.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18에서 발행 이력을 보관하는 폴링 예시",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/indexes-partial.html",
+      "locator": "§11.8 Partial Indexes, Example 11.2 · 일부 행만 포함하는 인덱스; 본문에 함께 인용한 §11.4 Indexes and ORDER BY 및 AWS 릴레이 예시"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "![Debezium CDC 방식의 전체 아키텍처. 주문 DB의 WAL에서 아웃박스 삽입을 읽고 Kafka Connect가 주문 이벤트와 소스 오프셋을 서로 다른 토픽에 기록한다. 재고 소비자는 이벤트 ID와 재고 차감을 함께 저장한다.](image/11_transactional_outbox_cdc.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 아웃박스 폴링과 Debezium 3.6 PostgreSQL 커넥터, Kafka Connect 4.3 분산 모드의 최소 한 번 전달 비교",
+    "source": {
+      "url": "https://debezium.io/documentation/reference/3.6/connectors/postgresql.html",
+      "locator": "Streaming changes · LSN과 별도 Kafka 토픽에 저장하는 오프셋; 캡션과 4절의 Event Router 및 소비자 근거 참조"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "CDC 그림은 PostgreSQL, Debezium 3.6, Kafka Connect 4.3 분산 모드에서 초기 스냅샷을 마친 뒤의 흐름이다. 실선은 주문 이벤트의 경로이고 점선은 커넥터가 다시 읽을 위치를 저장하는 경로다. 아래 장애 예시는 소스 커넥터의 전달 보장이 최소 한 번(at-least-once)인 경우를 가정한다. [Debezium · Streaming changes](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html) · [Kafka Connect · Source connectors](https://kafka.apache.org/43/kafka-connect/user-guide/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 아웃박스 폴링과 Debezium 3.6 PostgreSQL 커넥터, Kafka Connect 4.3 분산 모드의 최소 한 번 전달 비교",
+    "source": {
+      "url": "https://debezium.io/documentation/reference/3.6/connectors/postgresql.html",
+      "locator": "Snapshots, Streaming changes 및 Kafka Connect process crashes; Connect 모드와 보장 범위는 함께 인용한 Kafka Connect 가이드"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "| 비교 항목 | 폴링 릴레이 | Debezium CDC 릴레이 | 근거 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 아웃박스 폴링과 Debezium 3.6 PostgreSQL 커넥터, Kafka Connect 4.3 분산 모드의 최소 한 번 전달 비교",
+    "source": {
+      "url": "https://debezium.io/documentation/reference/3.6/connectors/postgresql.html",
+      "locator": "Streaming changes · 비교표의 로그 기반 전달 범위"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "| 이벤트를 어디서 읽는가 | 주문 DB에서 `published_at IS NULL`인 아웃박스 행을 주기적으로 조회한다. | PostgreSQL의 논리 복제 슬롯을 통해 WAL에 커밋된 변경을 받는다. 아웃박스의 `INSERT`를 Outbox Event Router가 주문 이벤트로 변환한다. | [폴링](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [WAL 스트리밍](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html) · [Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 아웃박스 폴링과 Debezium 3.6 PostgreSQL 커넥터, Kafka Connect 4.3 분산 모드의 최소 한 번 전달 비교",
+    "source": {
+      "url": "https://debezium.io/documentation/reference/3.6/connectors/postgresql.html",
+      "locator": "Streaming changes · 논리 복제 스트리밍. 함께 인용한 AWS의 Using an outbox table과 Event Router의 Basic configuration"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "| 발행 진척을 어디에 기록하는가 | 브로커의 수락을 확인한 뒤 해당 행의 `published_at`을 채운다. 이벤트 ID로 그 행의 발행 표시를 조회할 수 있다. | Connect가 WAL 위치(LSN)를 포함한 소스 오프셋을 `offset.storage.topic`으로 지정한 내부 토픽에 주기적으로 저장한다. 이 예시의 아웃박스 행에는 발행 시각을 쓰지 않는다. | [폴링](https://microservices.io/patterns/data/transactional-outbox.html) · [소스 오프셋](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html) · [Connect 분산 모드](https://kafka.apache.org/43/kafka-connect/user-guide/) |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 아웃박스 폴링과 Debezium 3.6 PostgreSQL 커넥터, Kafka Connect 4.3 분산 모드의 최소 한 번 전달 비교",
+    "source": {
+      "url": "https://kafka.apache.org/43/kafka-connect/user-guide/",
+      "locator": "Running Kafka Connect · Distributed mode의 offset.storage.topic; LSN 주기적 저장은 함께 인용한 Streaming changes"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "| 브로커가 `OrderPlaced`를 받은 직후 릴레이가 종료되면 | 발행 시각을 쓰기 전이었다면 다음 조회에서 같은 행이 다시 선택된다. | 오프셋을 저장하기 전이었다면 마지막으로 저장한 WAL 위치에서 재개하면서 같은 이벤트가 다시 발행될 수 있다. | [폴링 재발행](https://microservices.io/patterns/data/transactional-outbox.html) · [Connect 프로세스 장애](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html) |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 아웃박스 폴링과 Debezium 3.6 PostgreSQL 커넥터, Kafka Connect 4.3 분산 모드의 최소 한 번 전달 비교",
+    "source": {
+      "url": "https://debezium.io/documentation/reference/3.6/connectors/postgresql.html",
+      "locator": "Kafka Connect process crashes · 저장 이전 오프셋 범위의 재발행; 함께 인용한 Transactional Outbox의 Result context"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문 `O-42`의 재고가 실제로 차감됐는지 확인하려면 재고 DB에서 해당 이벤트 ID의 처리 기록을 찾는다. Connect의 소스 오프셋은 주문 DB에서 읽은 위치를, 재고 소비자 그룹의 Kafka 오프셋은 주문 이벤트 토픽에서 다음에 읽을 위치를 나타낸다. 재고 차감의 근거는 소비자가 재고 수량과 함께 커밋한 처리 기록이다. [Debezium · Streaming changes](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html) · [Kafka · Delivery semantics](https://kafka.apache.org/43/design/design/) · [Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 아웃박스 폴링과 Debezium 3.6 PostgreSQL 커넥터, Kafka Connect 4.3 분산 모드의 최소 한 번 전달 비교",
+    "source": {
+      "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+      "locator": "Solution · consumer ID 및 message ID의 처리 기록과 로컬 트랜잭션; 두 오프셋은 함께 인용한 공식 문서의 Streaming changes와 Message Delivery Semantics"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문 서비스에서 먼저 정할 것은 소비자가 받아야 할 정보다. 검색 화면은 주문 행의 최신 상태가 필요하고, 재고 서비스는 재고를 차감할 계기인 `OrderPlaced`가 필요하다. 트랜잭셔널 아웃박스는 발행할 업무 이벤트를 주문과 함께 기록하는 설계다. 로그 기반 CDC는 커밋된 변경을 전달하는 방법이므로, 캡처 대상을 `orders`로 잡을 수도 있고 `outbox`로 잡을 수도 있다. [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Debezium · Data change events](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html) · [Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc)",
+    "checked_on": "2026-12-02",
+    "applies_to": "주문·재고 예시, PostgreSQL 18 및 Debezium 3.6 로그 기반 CDC와 고정 주기 아웃박스 폴링",
+    "source": {
+      "url": "https://debezium.io/documentation/reference/3.6/connectors/postgresql.html",
+      "locator": "Data change events · 캡처한 행 단위 변경. 함께 인용한 Transactional Outbox의 Solution 및 Outbox Event Router의 캡처 대상 설정"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문 검색 색인이라면 `orders`를 직접 캡처해 배송지 수정까지 색인에 반영할 수 있다. 주문을 저장하는 코드에 이벤트 삽입을 추가할 필요가 없다. 그 대신 변경 레코드의 구조는 원본 테이블을 따르므로, 배송지 열의 이름이나 구조를 바꾸면 색인 변환 코드도 영향을 받는다. 같은 스트림으로 재고까지 차감하려면 어느 변경이 실제 주문 접수인지 판별하는 규칙이 필요하다. [Debezium 3.6 · Data change events](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "주문·재고 예시, PostgreSQL 18 및 Debezium 3.6 로그 기반 CDC와 고정 주기 아웃박스 폴링",
+    "source": {
+      "url": "https://debezium.io/documentation/reference/3.6/connectors/postgresql.html",
+      "locator": "Data change events · 원본 테이블에 따른 key/value 구조와 변경되는 스키마가 소비자에게 미치는 영향"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "재고 서비스가 주문 접수에만 반응해야 한다면 생산자가 주문 트랜잭션 안에서 `OrderPlaced`와 필요한 상품·수량을 명시할 수 있다. 배송지 열을 바꿔도 이 이벤트의 본문을 유지하면 재고 소비자는 그대로 동작한다. 그 대가는 발행 대상마다 행을 한 번 더 쓰고 이벤트 형식을 관리하는 일이다. 주문을 생성하는 경로가 여러 개라면 각 경로가 이벤트도 기록해야 한다. 아웃박스 삽입을 빠뜨린 주문은 릴레이가 발견할 수 없다. [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Debezium · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc)",
+    "checked_on": "2026-12-02",
+    "applies_to": "주문·재고 예시, PostgreSQL 18 및 Debezium 3.6 로그 기반 CDC와 고정 주기 아웃박스 폴링",
+    "source": {
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "locator": "Solution 및 Result context · 업무 트랜잭션 내 메시지 저장과 개발자가 기록을 누락할 위험. 함께 인용한 Event Router의 payload 매핑"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "- 폴링은 SQL로 미발행 건을 찾고 주문별 발행 상태를 조회하기 쉽다. 3절의 고정 주기 방식에서는 조회 직후 커밋된 이벤트가 다음 조회까지 기다린다. 주기를 줄이면 대기는 짧아지지만 이벤트가 없는 동안에도 DB 조회 횟수가 늘어난다. 복제 슬롯을 운영하기 어렵고 업무가 이 대기를 허용한다면 폴링이 적합하다. [AWS · Using an outbox table](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "주문·재고 예시, PostgreSQL 18 및 Debezium 3.6 로그 기반 CDC와 고정 주기 아웃박스 폴링",
+    "source": {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+      "locator": "Sample code → Using an outbox table · 설정 가능한 고정 지연 스케줄, 반복 스캔, 전송 후 정리"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "- Debezium으로 아웃박스를 캡처하면 평상시에는 WAL을 따라가므로 미발행 행을 반복 조회하거나 각 행에 발행 시각을 쓰는 작업을 줄일 수 있다. 대신 커넥터와 복제 슬롯을 운영해야 한다. 커넥터가 오래 멈추면 슬롯이 필요로 하는 WAL이 쌓여 주문 DB의 디스크 여유까지 줄어들 수 있다. 짧은 전달 지연이 중요하고 팀이 커넥터 지연과 WAL 보존량을 감시할 수 있다면 이 방식을 고려한다. [Debezium 3.6 · Streaming changes](https://debezium.io/documentation/reference/3.6/connectors/postgresql.html) · [PostgreSQL 18 · Replication Slots](https://www.postgresql.org/docs/18/logicaldecoding-explanation.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "주문·재고 예시, PostgreSQL 18 및 Debezium 3.6 로그 기반 CDC와 고정 주기 아웃박스 폴링",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/logicaldecoding-explanation.html",
+      "locator": "§47.2.2 Replication Slots · 연결이 없어도 필요한 WAL과 자원을 유지하는 비용. 함께 인용한 Debezium Streaming changes의 스트리밍 방식"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "릴레이 A가 `O-42`의 접수 이벤트를 잠갔다고 하자. 릴레이 B가 단순히 `ORDER BY created_at LIMIT 1 FOR UPDATE SKIP LOCKED`로 조회하면 바로 뒤의 취소 이벤트를 집을 수 있다. 이를 막으려면 생산자가 주문별 업무 순번을 부여하고, 릴레이는 각 주문의 가장 오래된 미발행 순번만 후보로 삼아야 한다. 그러면 `O-42`의 접수가 지연되는 동안에도 다른 주문은 진행할 수 있다. [PostgreSQL 18 · 잠금 절](https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE) · [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18 READ COMMITTED, 주문 행당 직렬화된 이벤트 순번과 브로커 수락까지 행 잠금을 유지하는 폴링 릴레이",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE",
+      "locator": "The Locking Clause · SKIP LOCKED와 다중 큐 소비자. 같은 aggregate의 발행 순서 요구는 함께 인용한 Transactional Outbox의 Context와 Forces"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "아래 DDL은 3절의 폴링 스키마를 빈 아웃박스에 적용하는 예시다. `orders(id, status)`에 마지막 이벤트 순번을 두고, 아웃박스에는 주문과 순번의 조합을 유일하게 둔다. 기존 이벤트가 있는 시스템에 적용하려면 먼저 신뢰할 수 있는 업무 이력에서 순번을 채우고 주문별 마지막 순번을 맞춘 뒤 제약을 적용한다. 생성 시각이나 UUID만으로 과거 업무 순서를 확정할 수는 없다. [Transactional Outbox · 주문별 발행 순서](https://microservices.io/patterns/data/transactional-outbox.html) · [PostgreSQL 18 · 유일 제약](https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18 READ COMMITTED, 주문 행당 직렬화된 이벤트 순번과 브로커 수락까지 행 잠금을 유지하는 폴링 릴레이",
+    "source": {
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "locator": "Context 및 Forces · 같은 aggregate에서 여러 트랜잭션의 업무 순서를 보존; PostgreSQL Unique Constraints · 복합 유일 제약"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "주문이 `DRAFT`에서 `PLACED`로 바뀔 때 `OrderPlaced`, 이후 `PLACED`에서 `CANCELLED`로 바뀔 때 `OrderCancelled`를 기록한다. 아래 `:'변수명'`은 psql의 값 바인딩 표기다. 같은 주문을 갱신하는 트랜잭션은 주문 행 잠금에서 직렬화되므로, 앞선 이벤트가 커밋된 뒤에 다음 순번을 부여한다. 상태 조건이 맞지 않아 `UPDATE`가 0행이면 이벤트도 0행이다. 이 예제는 이벤트를 만드는 모든 쓰기 경로가 같은 규칙을 사용한다고 가정한다. [PostgreSQL 18 · Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18 READ COMMITTED, 주문 행당 직렬화된 이벤트 순번과 브로커 수락까지 행 잠금을 유지하는 폴링 릴레이",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED",
+      "locator": "Read Committed Isolation Level · 동일 행에 대한 동시 UPDATE 대기, 갱신된 행 기준 WHERE 재평가"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "각 릴레이는 아래 트랜잭션을 열고 한 행을 고른다. `NOT EXISTS` 안의 일반 조회는 다른 릴레이가 잠근 미발행 선행 행도 볼 수 있다. `SKIP LOCKED`는 바깥쪽 후보 `e`에만 적용한다. 따라서 A가 `O-42/1`을 잠그면 B는 그 행을 건너뛰고, `O-42/2`는 선행 행이 있어 후보에서 빠진다. `ORDER BY`는 서로 다른 주문의 후보 중 하나를 고르는 데 쓰인다. [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS) · [PostgreSQL 18 · SELECT](https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18 READ COMMITTED, 주문 행당 직렬화된 이벤트 순번과 브로커 수락까지 행 잠금을 유지하는 폴링 릴레이",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS",
+      "locator": "Row-Level Locks · 일반 조회 허용 및 다른 잠금 획득 차단. SELECT의 OF와 SKIP LOCKED 적용 범위"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "행을 받으면 릴레이는 같은 DB 연결과 트랜잭션을 유지한 채 주문 ID를 Kafka 키로, 이벤트 ID와 순번을 헤더로 보내고 브로커의 수락을 기다린다. 수락을 확인한 경우에만 아래 SQL에 방금 잠근 ID를 넣고 한 행이 갱신됐는지 확인한 뒤 커밋한다. 후보가 없으면 즉시 트랜잭션을 끝낸다. 전송 실패나 응답 타임아웃이면 롤백하고 다음 시도에서 같은 ID를 사용한다. 브로커 대기 동안 DB 연결과 잠금을 점유하므로 한 번에 한 건만 처리하고 전송 대기 시간을 제한한다. [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS) · [Transactional Outbox · 릴레이 재시도](https://microservices.io/patterns/data/transactional-outbox.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18 READ COMMITTED, 주문 행당 직렬화된 이벤트 순번과 브로커 수락까지 행 잠금을 유지하는 폴링 릴레이",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS",
+      "locator": "Row-Level Locks · 트랜잭션 종료까지 유지; Transactional Outbox Result context · 수락 후 완료 기록 사이 중복"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "이 방식이 지키는 경계는 앞 순번의 브로커 수락을 확인하고 DB에 커밋한 뒤에만 다음 순번을 선택한다는 것이다. 수락 응답이 유실되거나 수락 직후 릴레이가 죽으면 이미 보낸 이벤트가 재전송될 수 있다. 원래 전송의 결과가 늦게 도착해도 재고가 두 번 바뀌지 않도록 5절의 이벤트 ID 중복 제거를 적용한다. 같은 주문을 소비자 내부에서도 병렬 처리한다면, 마지막 반영 순번의 바로 다음 이벤트만 업무 변경과 함께 커밋하고 앞 순번이 비면 후속 처리를 보류한다. 계속 실패하는 선두 이벤트는 해당 주문의 후속 이벤트를 막는다. [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18 READ COMMITTED, 주문 행당 직렬화된 이벤트 순번과 브로커 수락까지 행 잠금을 유지하는 폴링 릴레이",
+    "source": {
+      "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+      "locator": "Context 및 Result context · 주문 단위 순서와 수락 후 재전달; Idempotent Consumer Solution · 업무 변경과 중복 처리 기록"
+    }
+  },
+  {
+    "page": "architecture-pattern/11_transactional_outbox.md",
+    "claim": "PostgreSQL 18.4에서 두 세션으로 위 SQL을 실행했다. A가 `O-42/1`을 잠근 동안 B는 `O-43/1`을 가져갔고, 그 발행 표시를 커밋한 뒤 다시 조회하면 0행이었다. A가 롤백하자 B는 원래 이벤트 ID로 `O-42/1`을 다시 가져갔다. B가 그 행의 발행 표시를 커밋한 다음 조회에서 `O-42/2`가 처음 반환됐다. 이 검증에서는 브로커 수락을 가정하고 DB의 잠금과 커밋 순서를 확인했다. [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18.4 두 psql 세션에서 본문 SQL 실행, 브로커 수락은 모의 처리",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS",
+      "locator": "Row-Level Locks · 트랜잭션 종료 시 행 잠금 해제. 선택 순서는 본문 SQL로 두 세션에서 검증"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "성능 수치는 집계 대상, 측정 위치와 구간, 판정 기준을 함께 봐야 해석할 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "HTTP API의 성능 측정과 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Standardize Indicators · 집계 기간, 대상 요청, 측정 위치와 지연 측정 종료 시점"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "할인 행사를 앞두고 상품 조회 API(GET /products)에 평균 초당 2,000건의 요청을 10분 동안 보냈다고 가정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Standardize Indicators · 집계 기간, 대상 요청, 측정 위치와 지연 측정 종료 시점. 부하와 시간은 PDF 2·8쪽의 가정"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| 지표 | 집계 대상 | 예시 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#indicators",
+      "locator": "Indicators · 요청당 지연, 초당 처리량, 오류율과 성공 요청 비율. 표의 열 구성은 PDF 3쪽 예시를 요약"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| 요청률(Request Rate) | 초당 들어온 요청 수 | 2,000건/초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Traffic · 유입된 HTTP 요청을 초당 단위로 집계. 2,000건/초는 PDF 3쪽 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| 처리량(Throughput) | 초당 완료한 요청 수. 이 예시에서는 정상 응답과 오류 응답을 모두 포함한다. | 2,000건/초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#indicators",
+      "locator": "Indicators · 요청당 지연, 초당 처리량, 오류율과 성공 요청 비율. 완료에 오류 응답을 포함하는 조건과 수치는 PDF 3쪽의 정의"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| 정상 처리량(Successful Throughput) | 초당 정상 응답으로 완료한 요청 수 | 1,800건/초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#indicators",
+      "locator": "Indicators · 요청당 지연, 초당 처리량, 오류율과 성공 요청 비율. 정상 처리량은 PDF 3쪽에서 성공 응답만 초당 집계"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "이 예시에서는 초당 200건이 오류로 끝났다. 전체 처리량과 요청률이 같아도 오류율은 10%다. 대시보드에서 처리량에 오류를 포함하는지, 어떤 요청을 성공으로 세는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#indicators",
+      "locator": "Indicators · 요청당 지연, 초당 처리량, 오류율과 성공 요청 비율. 200건/초와 10%는 PDF 3·8쪽 가정과 산술 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- TPS(Transactions Per Second)는 초당 트랜잭션 수다. 주문 같은 업무 거래나 DB 트랜잭션을 셀 수 있다. PostgreSQL 18의 pgbench 기본 시나리오는 BEGIN과 END를 포함한 SQL 명령 7개를 트랜잭션 1건으로 실행한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18 pgbench 기본 tpcb-like 및 PDF 4쪽의 업무 TPS 예시",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/pgbench.html",
+      "locator": "Description과 Notes → What Is the “Transaction” Actually Performed in pgbench? · 초당 트랜잭션과 기본 스크립트의 SQL 명령 7개"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- QPS(Queries Per Second)는 초당 질의 수다. 이 예시에서는 DB 쿼리를 세며, Google SecOps Search API처럼 API 호출 한도에 QPS를 쓰는 서비스도 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "Google SecOps Search API와 PDF 4쪽의 DB 쿼리 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/chronicle/docs/reference/search-api#search_api_query_submission_rate_limits",
+      "locator": "Search API query submission rate limits · Search API 요청 제한을 QPS로 표기"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- RPS(Requests Per Second)는 초당 요청 수다. HTTP 지표라면 유입 요청을 세는지, 완료 요청을 세는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "HTTP API의 성능 측정과 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Traffic · 유입된 HTTP 요청을 초당 단위로 집계. 완료 요청률은 함께 인용한 Service Level Objectives → Aggregation 참조"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "모든 상품 조회 요청이 캐시 없이 DB 쿼리 3건씩을 실행한다면, 해당 API가 초당 2,000건을 처리할 때 이 API에서 발생하는 DB 부하는 6,000 QPS다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트, 캐시 없이 모든 요청이 DB 쿼리 3건을 실행한다고 가정",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 관측 구간의 요청률. PDF 4쪽에서 가정한 요청당 3개 DB 쿼리를 2,000 RPS에 곱한 값"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- 이 예시에서 클라이언트 측 응답 시간은 요청 전송을 시작한 때부터 응답을 모두 받을 때까지다. 로드 밸런서 경유와 API 서버까지의 네트워크 왕복이 포함된다. 서버 측 응답 시간은 API 서버가 요청을 받은 때부터 응답 전송을 마칠 때까지다. 그 사이의 서버 내 대기, 처리, DB 응답 대기가 포함된다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트, 부하 생성기·로드 밸런서·API 서버·DB 경로",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#collecting-indicators",
+      "locator": "Collecting Indicators · 클라이언트 및 서버 측 계측. 구체적 경계와 포함 구간은 PDF 5쪽의 API 호출 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- k6의 http_req_duration은 요청 전송 + 첫 응답 바이트 대기 + 응답 수신 시간이다. DNS 조회와 연결 수립 시간은 별도 구간이다. 대시보드에서 Latency라고 표기하더라도 어떤 구간을 쟀는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "Grafana k6 내장 HTTP 지표 문서 latest",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/metrics/reference/#http-specific-built-in-metrics",
+      "locator": "HTTP-specific built-in metrics → http_req_duration, http_req_waiting · 구성 구간과 DNS·연결 시간 제외"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "정상 응답 100건을 빠른 순서로 놓았을 때 90건은 100ms, 7건은 400ms, 3건은 2,000ms였다고 가정한다. 평균은 (90 × 100 + 7 × 400 + 3 × 2,000) ÷ 100 = 178ms다. 평균만 보면 2초를 기다린 3건이 드러나지 않는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트, 정상 응답 100건의 가상 표본",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 평균이 긴 지연을 가리는 현상. 178ms는 PDF 6쪽의 정상 응답 100건에서 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- 이 예시에서는 빠른 순서로 정렬한 100건에서 p95는 95번째 값인 400ms, p99는 99번째 값인 2,000ms다. p99가 2초라는 것은 99% 이상이 2초 이내에 끝났다는 뜻이다. 이 표본에서는 100건 모두 2초 이내에 끝났고, 그중 3건이 정확히 2초 걸렸다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트, 정렬한 정상 응답 100건에서 순위를 바로 읽는 예시",
+    "source": {
+      "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "locator": "Definitions of order statistics and ranks 및 Definition of percentiles. 수치는 PDF 7쪽의 100건을 순위로 직접 읽어 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- 실측 백분위수는 도구가 사용하는 계산 방식에 따라 달라질 수 있다. 예를 들어 Prometheus는 히스토그램 버킷 안의 백분위수를 보간해 추정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "Prometheus histogram_quantile을 사용하는 히스토그램 기반 백분위수",
+    "source": {
+      "url": "https://prometheus.io/docs/practices/histograms/#errors-of-quantile-estimation",
+      "locator": "Errors of quantile estimation · histogram_quantile의 버킷 내 보간과 추정 오차"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "10분간 부하 생성기에서 측정한 정상 응답에 같은 분포를 가정하면, 1초 목표는 판정에 사용할 통계량에 따라 결과가 달라진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives · 정의한 지표를 목표값과 비교하는 판정 방식. 측정 위치와 분포는 PDF 8·10쪽 가정"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| 응답 시간 목표 | 측정값 | 판정 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives · 정의한 지표를 목표값과 비교하는 판정 방식. 표 구성은 PDF 10쪽 요약"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| 평균 1초 이하 | 178ms | 충족 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives · 정의한 지표를 목표값과 비교하는 판정 방식. 평균이 178ms인 경우는 PDF 8·10쪽 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| p95 1초 이하 | 400ms | 충족 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives · 정의한 지표를 목표값과 비교하는 판정 방식. p95가 400ms인 경우는 PDF 8·10쪽 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "| p99 1초 이하 | 2,000ms | 미달 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives · 정의한 지표를 목표값과 비교하는 판정 방식. p99가 2,000ms인 경우는 PDF 8·10쪽 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "테스트 전에 대상 API, 부하와 관측 시간, 측정 위치, 응답 시간 기준과 허용 오류율을 정한다. 이 예시의 오류율은 10%이지만 허용 기준이 없으므로 오류율 목표의 충족 여부는 보류한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Standardize Indicators · 집계 기간, 대상 요청, 측정 위치와 지연 측정 종료 시점. 오류율 10%와 미정 기준은 PDF 10쪽 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- 빠른 오류 응답이 섞이면 응답 시간 집계가 더 좋아 보일 수 있다. 정상 응답과 오류 응답의 지연을 따로 보고 오류율을 함께 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "HTTP API의 성능 측정과 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Latency · 성공·실패 요청 구분 및 빠른 실패를 섞을 때 생기는 왜곡"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "- 2,000건/초는 10분 평균이므로 짧은 요청 급증을 보려면 더 짧은 구간으로 추이를 확인한다. p99가 높아진 시점에는 요청 경로의 구성요소별 지연을 대조해 병목을 좁힌다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 긴 집계 구간에 가려지는 짧은 요청 급증. 원인 추적은 함께 인용한 Monitoring Distributed Systems → Symptoms Versus Causes 및 Black-Box Versus White-Box 참조"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "시간 복잡도는 입력 크기 N이 커질 때 알고리즘의 연산량이 어떻게 증가하는지 나타낸다. 상품 10건으로 빠르게 끝난 코드도 상품 100만 건을 처리할 때는 수행하는 작업의 수가 크게 달라질 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "고정 비용의 기본 연산을 세는 일반적인 알고리즘 분석",
+    "source": {
+      "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2",
+      "locator": "Lecture 1 · Efficiency · 입력 크기와 기본 연산 수의 관계. 상품 수는 설명을 위한 가정"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 입력 크기 N과 세려는 연산을 먼저 정한다. 예를 들어 상품 목록의 크기를 N으로 두고 상품 ID를 비교한 횟수를 셀 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "고정 비용의 기본 연산을 세는 일반적인 알고리즘 분석",
+    "source": {
+      "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2",
+      "locator": "Lecture 1 · Efficiency와 Model of Computation · 계산 모델과 비교 등 단위 연산 선정"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- Big-O는 N이 충분히 커졌을 때 연산량의 증가율이 어느 범위에 드는지 표현한다. 3N² + 2N + 1은 큰 입력에서 N² 항이 지배하므로 O(N²)로 나타낸다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "고정 비용의 기본 연산을 세는 일반적인 알고리즘 분석",
+    "source": {
+      "url": "https://xlinux.nist.gov/dads/HTML/bigOnotation.html",
+      "locator": "Formal Definition과 Note · 충분히 큰 입력에서 상수배 상한과 낮은 차수 항"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 같은 알고리즘도 평균과 최악의 증가율이 다를 수 있다. 기본 퀵 정렬은 서로 다른 원소가 무작위 순서로 들어올 때 평균 O(N log N)이며, 매 단계에서 한쪽으로 분할이 치우치면 최악 O(N²)이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "기본 퀵 정렬과 편향된 분할",
+    "source": {
+      "url": "https://xlinux.nist.gov/dads/HTML/quicksort.html",
+      "locator": "Definition과 Note · 기본 분할 방식과 최악의 제곱 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 같은 알고리즘도 평균과 최악의 증가율이 다를 수 있다. 기본 퀵 정렬은 서로 다른 원소가 무작위 순서로 들어올 때 평균 O(N log N)이며, 매 단계에서 한쪽으로 분할이 치우치면 최악 O(N²)이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서로 다른 원소가 무작위 순서로 들어오는 기본 퀵 정렬",
+    "source": {
+      "url": "https://xlinux.nist.gov/dads/HTML/bigOnotation.html",
+      "locator": "Note · 퀵 정렬의 평균 O(n log n) 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| 증가율 | 예시 | 연산량이 늘어나는 방식 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "고정 비용의 기본 연산을 세는 일반적인 알고리즘 분석",
+    "source": {
+      "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2",
+      "locator": "Lecture 1 · Efficiency · 입력 크기별 상수부터 지수까지의 증가율 표"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(1) · 상수 | 배열의 특정 인덱스에 접근 | 배열 길이가 늘어도 접근에 필요한 연산 수는 일정하다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "임의 위치에 상수 시간으로 접근할 수 있는 배열",
+    "source": {
+      "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2",
+      "locator": "Lecture 1 · Model of Computation · Word-RAM에서 주어진 주소의 읽기 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(log N) · 로그 | 정렬된 배열에서 이진 탐색 | 한 번 비교할 때마다 후보가 절반가량 줄어든다. 입력이 두 배가 되면 최악의 비교 횟수는 한 번 늘어난다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "임의 위치에 상수 시간으로 접근할 수 있는 배열, 오름차순 정렬과 표준 이진 탐색",
+    "source": {
+      "url": "https://xlinux.nist.gov/dads/HTML/binarySearch.html",
+      "locator": "Definition과 Note · 정렬된 배열에서 탐색 구간을 절반씩 줄이는 방식. 두 배일 때 비교 횟수 차이는 단계 수로 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(N) · 선형 | 배열 전체를 한 번 순회해 최댓값 찾기 | 각 원소를 한 번씩 확인한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "임의 위치에 상수 시간으로 접근할 수 있는 배열, 전체를 한 번 순회하는 최댓값 계산",
+    "source": {
+      "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2",
+      "locator": "Lecture 1 · Model of Computation과 Data Structures · 배열 접근, 비교 연산, 선형 시간 순회. 최댓값은 각 원소를 확인하는 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(N log N) · 선형 로그 | 병합 정렬 | 입력을 나누는 단계는 log N 수준이고, 단계마다 최대 N개를 병합한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "두 부분으로 나누는 표준 병합 정렬",
+    "source": {
+      "url": "https://xlinux.nist.gov/dads/HTML/mergesort.html",
+      "locator": "Definition · 절반 분할, 재귀 정렬, 병합 및 Θ(n log n)"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(N²) · 제곱 | N개 원소에서 가능한 모든 쌍 비교 | 서로 다른 두 원소를 순서 없이 한 번씩 비교하면 N(N−1) ÷ 2번이다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "서로 다른 두 원소의 순서를 무시하고 한 번씩 비교하는 경우",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class01-prep-b.pdf",
+      "locator": "Counting and Sets · Combinations · n개에서 순서 없이 2개 선택, nC2 공식 대입"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(N³) · 세제곱 | 기본적인 N × N 정사각 행렬 곱셈 | 결과 원소 N²개 각각에 대해 N번의 곱셈을 한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "행과 열의 내적으로 각 원소를 계산하는 정사각 행렬 곱셈",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/6-080-great-ideas-in-theoretical-computer-science-spring-2008/6bb9d9288a25008309519b3bc454f79b_lec8.pdf#page=3",
+      "locator": "Concrete example: Matrix Multiplication · 기본 행렬 곱셈의 n³ 단계"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(2^N) · 지수 | 각 원소를 포함하거나 제외해 모든 부분집합 후보 방문 | 원소가 하나 늘 때마다 후보가 두 배가 된다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "서로 다른 N개 원소의 부분집합 후보 수, 후보당 고정 비용",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-counting-principle/",
+      "locator": "The Counting Principle · 각 원소를 포함하거나 제외하여 부분집합의 수 2^n 도출"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "| O(N!) · 팩토리얼 | 서로 다른 원소들의 모든 순열 후보 방문 | N개 원소를 나열하는 순서가 N!개다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "서로 다른 N개 원소의 순열 후보 수, 후보당 고정 비용",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/resources/the-counting-principle/",
+      "locator": "The Counting Principle · n개 원소의 순열 수 n! 도출"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "부분집합이나 순열을 전부 출력한다면 후보의 개수에 각 결과를 만들고 기록하는 비용도 더해야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "각 부분집합·순열을 개별 결과로 구성해 출력하는 경우",
+    "source": {
+      "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2",
+      "locator": "Lecture 1 · Efficiency와 Model of Computation · 기본 연산 수를 세는 방법을 결과 구성 및 기록 비용에 적용"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 바깥 반복 N회마다 안쪽에서 N개를 전부 훑으면 본문은 N²번 실행된다. N이 1만이면 1억 번, 100만이면 1조 번이다. 두 입력이 각각 N개와 M개라면 본문의 실행 횟수는 N × M번이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "두 반복문이 중간에 종료하지 않고 전체 범위를 순회",
+    "source": {
+      "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2",
+      "locator": "Lecture 1 · Efficiency · 기본 연산 수와 제곱 증가 모델. 제시한 본문 실행 수는 반복 횟수의 곱으로 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 상품 N개 각각에 대해 할인 정보 M개를 처음부터 훑어 ID를 찾으면 최악 O(N × M)이다. 할인 정보를 ID로 찾는 해시맵을 한 번 만들고 상품마다 조회하면 기대 총 연산량은 O(N + M), 추가 공간은 O(M)이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "상품 N개와 할인 정보 M개에서 ID를 조회하는 가상 예시, 키당 하나의 할인 정보와 적정 해시맵 부하율",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+      "locator": "Lecture 4 · Chaining, Universal Hashing, Dynamic Hash Tables · 기대 상수 조회, 삽입의 상각 비용과 선형 공간을 가상 예시에 적용"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 해시 계산과 키 비교 비용이 일정하고, 키가 고르게 분산되며, 저장 공간을 데이터 양에 맞게 늘리면 해시맵의 키 조회는 평균 O(1)이다. 충돌이 특정 위치에 몰리면 조회 비용이 늘 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "해시·키 비교가 상수 비용이고 분포와 부하율이 적정한 해시맵",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+      "locator": "Lecture 4 · Chaining 및 Dynamic Hash Tables · 충돌 집중, 균등 분포와 테이블 크기에 따른 조회 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- PostgreSQL 18의 B-tree 인덱스는 동등 조건이나 범위 조건에 맞는 위치를 찾는 데 쓰인다. 조회 비용에는 일치하는 항목을 읽고 필요한 테이블 행을 가져오는 작업도 포함된다. 넓은 범위를 읽을 때는 실행 계획에서 순차 스캔이 선택될 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18의 B-tree 인덱스를 가진 테이블 조회",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/indexes-types.html",
+      "locator": "11.2.1 B-Tree · 동등 및 범위 조건에 사용할 수 있는 B-tree"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- PostgreSQL 18의 B-tree 인덱스는 동등 조건이나 범위 조건에 맞는 위치를 찾는 데 쓰인다. 조회 비용에는 일치하는 항목을 읽고 필요한 테이블 행을 가져오는 작업도 포함된다. 넓은 범위를 읽을 때는 실행 계획에서 순차 스캔이 선택될 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18의 B-tree 인덱스를 가진 테이블 조회",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "locator": "14.1.1 EXPLAIN Basics · 범위가 달라질 때 순차 스캔 선택과 인덱스 위치를 통해 테이블 행을 가져오는 예"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- Redis GET의 서버 명령 복잡도는 O(1)이다. 애플리케이션에서 측정한 시간에는 네트워크 왕복이 포함된다. 캐시 미스 시 다시 DB를 조회하는 구조라면 그 시간도 더해진다. 작은 목록의 메모리 순회가 원격 캐시 조회보다 빠를 수 있는 이유다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "Redis GET 문자열 명령",
+    "source": {
+      "url": "https://redis.io/docs/latest/commands/get/",
+      "locator": "GET · Time complexity O(1)"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- Redis GET의 서버 명령 복잡도는 O(1)이다. 애플리케이션에서 측정한 시간에는 네트워크 왕복이 포함된다. 캐시 미스 시 다시 DB를 조회하는 구조라면 그 시간도 더해진다. 작은 목록의 메모리 순회가 원격 캐시 조회보다 빠를 수 있는 이유다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "클라이언트와 원격 Redis 간 문자열 키 조회 및 cache-aside 예시",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/using-commands/pipelining/",
+      "locator": "Request/Response protocols and round-trip time · 명령 실행과 별도의 클라이언트·서버 네트워크 왕복"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- Redis GET의 서버 명령 복잡도는 O(1)이다. 애플리케이션에서 측정한 시간에는 네트워크 왕복이 포함된다. 캐시 미스 시 다시 DB를 조회하는 구조라면 그 시간도 더해진다. 작은 목록의 메모리 순회가 원격 캐시 조회보다 빠를 수 있는 이유다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "클라이언트와 원격 Redis 간 문자열 키 조회 및 cache-aside 예시",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "How Redis supports the solution · 캐시 미스에서 원본 DB로 조회"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- DB에서 필요한 페이지가 메모리 캐시에 있는지에 따라 디스크 읽기가 발생할 수 있다. 같은 접근 방식도 캐시 상태에 따라 소요 시간이 달라질 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18의 DB 페이지 조회",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/runtime-config-query.html",
+      "locator": "19.7.2 Planner Cost Constants · random_page_cost, effective_cache_size와 캐시 상태에 따른 저장소 접근 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 입력 상한이 작고 명확하면 간단한 이중 반복도 선택할 수 있다. 입력을 최대치까지 늘려 예상 동시 요청에서 p95·p99 응답 시간과 처리량이 목표를 지키는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "입력 상한이 작은 작업에서 구현 선택",
+    "source": {
+      "url": "https://xlinux.nist.gov/dads/HTML/bigOnotation.html",
+      "locator": "Note · 계산 모델, 입력 크기, 구현에 따라 실제 속도가 달라지는 예"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 입력 상한이 작고 명확하면 간단한 이중 반복도 선택할 수 있다. 입력을 최대치까지 늘려 예상 동시 요청에서 p95·p99 응답 시간과 처리량이 목표를 지키는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "크기가 제한된 실시간 API를 예상 트래픽으로 테스트하는 경우",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "locator": "Load Testing · 서비스 한계와 부하 조건을 실측하는 검증 방법"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 입력 상한이 작고 명확하면 간단한 이중 반복도 선택할 수 있다. 입력을 최대치까지 늘려 예상 동시 요청에서 p95·p99 응답 시간과 처리량이 목표를 지키는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 대상 서비스의 응답 시간 분포와 처리량",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · p95·p99 지연과 처리량 집계"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 한 요청에서 비교할 대상을 제한하면 요청당 연산량을 줄일 수 있다. 응답만 100건씩 나누고 매번 전체 데이터를 비교하면 요청당 비교 횟수는 줄지 않는다. 전체 쌍을 모두 비교해야 한다면 분할 실행 후에도 전체 비교 횟수는 N(N−1) ÷ 2다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "페이지 크기와 실제로 처리한 데이터의 범위를 구분하는 예",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "locator": "14.1.1 EXPLAIN Basics · 노드가 처리한 행과 반환한 행의 차이, LIMIT에 따른 입력 처리량 차이"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "- 한 요청에서 비교할 대상을 제한하면 요청당 연산량을 줄일 수 있다. 응답만 100건씩 나누고 매번 전체 데이터를 비교하면 요청당 비교 횟수는 줄지 않는다. 전체 쌍을 모두 비교해야 한다면 분할 실행 후에도 전체 비교 횟수는 N(N−1) ÷ 2다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서로 다른 두 원소의 순서를 무시하고 한 번씩 비교하는 경우, 같은 쌍은 여러 실행에 걸쳐서도 한 번만 비교",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class01-prep-b.pdf",
+      "locator": "Counting and Sets · Combinations · 중복 없이 두 원소를 선택하는 전체 횟수"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "성능 개선안을 비교할 때는 요청 경로를 메모리 참조, 저장장치 읽기, 네트워크 왕복 같은 작업으로 나눈다. 각 작업의 시간과 횟수로 가장 큰 비용을 찾아 개선 효과를 추정하고, 실제 환경에서 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "설계 대안의 소요 시간 비교와 벤치마크",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=23",
+      "locator": "23–28쪽 Designing Efficient Systems 및 Write Microbenchmarks · 구성 요소의 시간 비용으로 설계안을 추정하고 측정"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "1초는 1,000 ms, 1,000,000 µs, 1,000,000,000 ns다. ns에서 µs로, µs에서 ms로 올라갈 때마다 한 단위의 길이는 1,000배가 된다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "초와 SI 접두어 ms, µs, ns의 관계",
+    "source": {
+      "url": "https://www.bipm.org/en/measurement-units/si-prefixes/",
+      "locator": "Decimal multiples and submultiples of SI units · milli 10⁻³, micro 10⁻⁶, nano 10⁻⁹의 시간 단위 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "아래 수치는 2009~2012년 무렵의 설계 참고값이다. 작업마다 어느 정도의 시간이 드는지 가늠하는 데 쓰고, 장치·경로·데이터 크기에 맞춰 다시 측정한다. 연도별 추정 모델의 값도 모델이 가정한 개선율에 따라 달라진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · 2009년 강연의 개략적인 비교 수치"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "아래 수치는 2009~2012년 무렵의 설계 참고값이다. 작업마다 어느 정도의 시간이 드는지 가늠하는 데 쓰고, 장치·경로·데이터 크기에 맞춰 다시 측정한다. 연도별 추정 모델의 값도 모델이 가정한 개선율에 따라 달라진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "약 2012년 SSD 지연 참고값",
+    "source": {
+      "url": "https://gist.github.com/jboner/2841832",
+      "locator": "Latency Comparison Numbers (~2012 except when noted) · 4K 랜덤 및 1 MB 순차 SSD 읽기"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "아래 수치는 2009~2012년 무렵의 설계 참고값이다. 작업마다 어느 정도의 시간이 드는지 가늠하는 데 쓰고, 장치·경로·데이터 크기에 맞춰 다시 측정한다. 연도별 추정 모델의 값도 모델이 가정한 개선율에 따라 달라진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "연도별 지연 추정 모델",
+    "source": {
+      "url": "https://colin-scott.github.io/blog/2012/12/24/latency-trends/",
+      "locator": "본문과 각주 [3] · 하드웨어 변화 추정과 모델 매개 변수"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| 작업 | 대략적인 소요 시간 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · 작업별 참고 지연을 정리한 표"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| CPU L1 캐시 참조 | 0.5 ns |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · L1 cache reference 0.5 ns"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| 메인 메모리 참조 | 100 ns |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · Main memory reference 100 ns"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| 메모리에서 1 MB 순차 읽기 | 250 µs |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · Read 1 MB sequentially from memory · 250,000 ns를 µs로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| SSD에서 약 4 kB 랜덤 읽기 | 150 µs |",
+    "checked_on": "2026-12-02",
+    "applies_to": "약 2012년 SSD 지연 참고값, 소량 랜덤 읽기",
+    "source": {
+      "url": "https://gist.github.com/jboner/2841832",
+      "locator": "Latency Comparison Numbers · Read 4K randomly from SSD의 150,000 ns"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| SSD에서 1 MB 순차 읽기(약 1 GB/s 가정) | 1 ms |",
+    "checked_on": "2026-12-02",
+    "applies_to": "약 2012년 SSD 지연 참고값, 1 MB 순차 읽기",
+    "source": {
+      "url": "https://gist.github.com/jboner/2841832",
+      "locator": "Latency Comparison Numbers · Read 1 MB sequentially from SSD의 1,000,000 ns 및 약 1 GB/s 가정"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| HDD에서 헤드를 읽을 위치로 이동 | 10 ms |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값, HDD 탐색",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · Disk seek · 10,000,000 ns를 ms로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| HDD에서 1 MB 순차 읽기 | 20 ms |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값, HDD 순차 읽기",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · Read 1 MB sequentially from disk · 20,000,000 ns를 ms로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| 같은 데이터센터 내 네트워크 왕복 | 0.5 ms |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · Round trip within same datacenter · 500,000 ns를 ms로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "| 캘리포니아와 네덜란드 사이의 네트워크 왕복 | 150 ms |",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값, 지정된 대륙 간 네트워크 경로",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · Send packet CA → Netherlands → CA · 150,000,000 ns를 ms로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "이 예시에서 데이터센터 내 왕복 1회의 0.5 ms는 500,000 ns다. 메인 메모리 참조를 100 ns로 두면 약 5,000번에 해당하는 시간이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "2009년 설계용 지연 참고값",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=24",
+      "locator": "24쪽 Numbers Everyone Should Know · Main memory reference와 same datacenter round trip · 500,000 ÷ 100을 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "이미지 검색 결과에 썸네일 30장이 필요하다고 가정한다. 이미지 한 장은 256 kB, 디스크의 순차 읽기 속도는 30 MB/s, 탐색 시간은 장당 10 ms다. 이 조건에서 한 장을 읽는 데 탐색 10 ms와 전송 약 8.5 ms가 든다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 30장, 장당 256 kB, 디스크당 30 MB/s, 탐색 10 ms를 가정한 예시",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=25",
+      "locator": "25–27쪽 Back of the Envelope Calculations · 장당 256K, 30 MB/s, 탐색 10 ms 가정과 읽기 1회의 시간 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "이미지 검색 결과에 썸네일 30장이 필요하다고 가정한다. 이미지 한 장은 256 kB, 디스크의 순차 읽기 속도는 30 MB/s, 탐색 시간은 장당 10 ms다. 이 조건에서 한 장을 읽는 데 탐색 10 ms와 전송 약 8.5 ms가 든다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "256 kB와 30 MB/s를 십진 단위로 사용",
+    "source": {
+      "url": "https://www.bipm.org/en/measurement-units/si-prefixes/",
+      "locator": "Decimal multiples and submultiples of SI units · kilo 10³, mega 10⁶, milli 10⁻³을 사용한 시간 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 직렬 읽기는 탐색 30회에 300 ms, 읽기에 약 256 ms가 걸려 합계 약 560 ms가 된다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 30장, 장당 256 kB, 디스크당 30 MB/s, 탐색 10 ms를 가정한 예시, 직렬 읽기",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=25",
+      "locator": "25–27쪽 Back of the Envelope Calculations · Design 1 · 탐색 300 ms와 읽기 256 ms를 더한 556 ms를 반올림"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 독립된 디스크에서 30건을 동시에 읽고 소요 시간이 같다고 가정하면 약 18.5 ms다. 모든 결과가 필요하면 가장 늦게 끝난 읽기가 완료 시점을 정한다. 한 디스크의 30 MB/s를 공유하면 데이터 읽기에만 약 256 ms가 든다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 30장, 장당 256 kB, 디스크당 30 MB/s, 탐색 10 ms를 가정한 예시, 30건이 독립 디스크에서 동시에 진행",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=25",
+      "locator": "25–27쪽 Back of the Envelope Calculations · Design 2 · 병렬 읽기와 소요 시간 편차. 십진 단위에서 10 + 256,000 ÷ 30,000,000 × 1,000으로 약 18.5 ms 재계산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 독립된 디스크에서 30건을 동시에 읽고 소요 시간이 같다고 가정하면 약 18.5 ms다. 모든 결과가 필요하면 가장 늦게 끝난 읽기가 완료 시점을 정한다. 한 디스크의 30 MB/s를 공유하면 데이터 읽기에만 약 256 ms가 든다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "한 디스크의 30 MB/s 읽기 속도를 공유하고 탐색과 회전 대기를 제외한 전송 구간",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+      "locator": "37.4 I/O Time: Doing the Math · 전체 전송 크기를 장치 전송률로 나누는 모델. 7.68 MB ÷ 30 MB/s를 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 이 계산은 디스크 읽기 구간의 추정이다. 썸네일을 요청 시 변환해야 한다면 변환 시간도 더한다. 비용이 큰 구간을 확인한 뒤 병렬 읽기, 캐시, 썸네일 사전 생성 중 어떤 방법이 그 비용을 줄이는지 비교한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 30장, 장당 256 kB, 디스크당 30 MB/s, 탐색 10 ms를 가정한 예시",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=25",
+      "locator": "25–27쪽 Back of the Envelope Calculations · 디스크 탐색/읽기 비용 계산 및 Lots of variations의 캐시·썸네일 사전 생성 후보"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 프로세스 내부 캐시는 메모리에서 조회한다. Redis 같은 원격 캐시는 서버에서 명령을 처리하는 시간에 네트워크 왕복과 데이터 전송 시간이 더해진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "캐시를 먼저 확인하고 미스일 때 DB를 조회하는 cache-aside 구조",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "Why the problem is hard · in-process cache와 공유 캐시 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 프로세스 내부 캐시는 메모리에서 조회한다. Redis 같은 원격 캐시는 서버에서 명령을 처리하는 시간에 네트워크 왕복과 데이터 전송 시간이 더해진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "별도 서버에 배치한 Redis에 접근",
+    "source": {
+      "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+      "locator": "Latency induced by network and communication · 클라이언트 왕복 및 전송 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 캐시를 먼저 확인하는 구조에서 적중하면 원본 DB 조회를 생략하고, 미스면 캐시 조회 후 DB까지 호출한다. 캐시 적중률, 원본 조회 비용, 캐시 접근 비용을 함께 봐야 도입 효과를 추정할 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "캐시를 먼저 확인하고 미스일 때 DB를 조회하는 cache-aside 구조",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "How Redis supports the solution · 적중 시 원본 조회 생략과 미스 시 DB 조회. What you can expect · 적중률과 원본 부하"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 저장장치를 비교할 때는 읽는 데이터 크기와 순차·랜덤 접근 조건을 맞춘다. 표의 SSD 랜덤 읽기는 데이터 읽기 전체의 시간이고, HDD 탐색은 헤드가 읽을 위치로 이동하는 시간이다. 운영에서는 접근 패턴과 필요한 용량, 비용을 함께 고려한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "HDD 접근 및 저장장치 작업 비교",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+      "locator": "37.2 Basic Geometry의 Multiple Tracks: Seek Time 및 37.4 I/O Time · 탐색 구간, 읽기 전송, 순차·랜덤 접근과 장치 선택의 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 저장장치를 비교할 때는 읽는 데이터 크기와 순차·랜덤 접근 조건을 맞춘다. 표의 SSD 랜덤 읽기는 데이터 읽기 전체의 시간이고, HDD 탐색은 헤드가 읽을 위치로 이동하는 시간이다. 운영에서는 접근 패턴과 필요한 용량, 비용을 함께 고려한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "약 2012년 SSD 지연 참고값",
+    "source": {
+      "url": "https://gist.github.com/jboner/2841832",
+      "locator": "Latency Comparison Numbers · Read 4K randomly from SSD 비교 항목의 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 저장장치를 비교할 때는 읽는 데이터 크기와 순차·랜덤 접근 조건을 맞춘다. 표의 SSD 랜덤 읽기는 데이터 읽기 전체의 시간이고, HDD 탐색은 헤드가 읽을 위치로 이동하는 시간이다. 운영에서는 접근 패턴과 필요한 용량, 비용을 함께 고려한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "스토리지 워크로드 비교와 장치 선택",
+    "source": {
+      "url": "https://docs.cloud.google.com/compute/docs/disks/performance",
+      "locator": "Compare disk types와 Factors that affect disk performance · 접근 패턴, I/O 크기와 용량에 따른 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 프로세스 안에서 함수를 호출하는 작업을 원격 호출로 바꾸면 요청과 응답의 직렬화·역직렬화, 네트워크 전송, 상대 서버의 대기와 처리 비용이 생긴다. 여러 서비스의 응답을 순서대로 기다리면 각 호출의 지연이 누적된다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "동기 원격 호출을 사용하는 서비스 분리",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "locator": "Challenges의 Network congestion and latency · 직렬화 형식과 서비스 호출 사슬의 누적 지연"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 서비스를 분리하면 각 기능을 독립적으로 배포하고 확장할 수 있다. 호출 실패를 상위 서비스에서 처리할 수 있게 설계하면 장애 전파 범위도 줄일 수 있다. 이런 이점과 늘어나는 호출 횟수, 응답 시간 예산을 함께 따진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "동기 원격 호출을 사용하는 서비스 분리, 상위 서비스에 장애 대응 설계가 있는 경우",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+      "locator": "Benefits의 Agile deployment, Fault isolation, Scalability 및 Challenges의 호출 지연"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 왕복 시간(RTT)이 150 ms인 경로에서 새 TCP 연결을 맺고, 첫 ClientHello가 수락되는 TLS 1.3 전체 핸드셰이크를 거쳐 HTTP 요청을 한 번 보낸다고 가정한다. TCP 연결, TLS 핸드셰이크, HTTP 요청·응답에 각각 1 RTT를 잡으면 총 3 RTT로 약 450 ms가 된다. DNS 조회, 서버 처리와 응답 본문 전송 시간은 별도로 더한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "RTT 150 ms, 새 TCP 연결, TLS 1.3 전체 핸드셰이크와 요청 1회의 단순 모델",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5",
+      "locator": "3.5 Establishing a Connection 및 Figure 6 · SYN과 SYN-ACK으로 이뤄지는 초기 왕복"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 왕복 시간(RTT)이 150 ms인 경로에서 새 TCP 연결을 맺고, 첫 ClientHello가 수락되는 TLS 1.3 전체 핸드셰이크를 거쳐 HTTP 요청을 한 번 보낸다고 가정한다. TCP 연결, TLS 핸드셰이크, HTTP 요청·응답에 각각 1 RTT를 잡으면 총 3 RTT로 약 450 ms가 된다. DNS 조회, 서버 처리와 응답 본문 전송 시간은 별도로 더한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "RTT 150 ms, 새 TCP 연결, TLS 1.3 전체 핸드셰이크와 요청 1회의 단순 모델, HelloRetryRequest와 조기 데이터 없이 진행",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html#section-2",
+      "locator": "2 Protocol Overview, Figure 1 · 첫 ClientHello를 받아들이는 전체 TLS 1.3 핸드셰이크"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 왕복 시간(RTT)이 150 ms인 경로에서 새 TCP 연결을 맺고, 첫 ClientHello가 수락되는 TLS 1.3 전체 핸드셰이크를 거쳐 HTTP 요청을 한 번 보낸다고 가정한다. TCP 연결, TLS 핸드셰이크, HTTP 요청·응답에 각각 1 RTT를 잡으면 총 3 RTT로 약 450 ms가 된다. DNS 조회, 서버 처리와 응답 본문 전송 시간은 별도로 더한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "RTT 150 ms, 새 TCP 연결, TLS 1.3 전체 핸드셰이크와 요청 1회의 단순 모델, DNS·서버 처리·본문 전송과 별도의 RTT 추정",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3",
+      "locator": "3.3 Connections, Clients, and Servers · 요청을 보내고 서버가 응답을 보내는 교환. 네트워크 구간은 총 3 × 150 ms로 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 사용자와 서비스가 가까워져도 요청마다 먼 리전의 DB를 호출하면 그 구간의 왕복은 남는다. 사용자·서비스·데이터의 위치를 함께 정하고, 이미 열린 연결을 재사용할 수 있는 구간을 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자, 애플리케이션, DB 배치 비교",
+    "source": {
+      "url": "https://docs.cloud.google.com/compute/docs/regions-zones/best-practices-compute-region-selection",
+      "locator": "지역 선택 시 고려 사항의 사용자 근접성·리전 간 데이터 전송과 Pattern 2: Distributed frontend with centralized backend"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 사용자와 서비스가 가까워져도 요청마다 먼 리전의 DB를 호출하면 그 구간의 왕복은 남는다. 사용자·서비스·데이터의 위치를 함께 정하고, 이미 열린 연결을 재사용할 수 있는 구간을 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미 열린 HTTP/1.1 연결을 재사용",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3",
+      "locator": "9.3 Persistence · 기존 HTTP/1.1 연결로 여러 요청·응답 전달"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 추정에 쓴 작업 크기, 동시 요청 수, 장치와 배치 위치를 기록한다. 같은 조건에서 개선 전후의 요청 경로를 측정해 자원 경합, 큐 대기, 네트워크 변동으로 시간이 더 드는 구간을 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "실제 서비스와 유사한 크기와 부하를 적용하는 성능 비교",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#load-testing",
+      "locator": "Load Testing · 한계 검증과 부하 조건에 따른 결과 변화"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 추정에 쓴 작업 크기, 동시 요청 수, 장치와 배치 위치를 기록한다. 같은 조건에서 개선 전후의 요청 경로를 측정해 자원 경합, 큐 대기, 네트워크 변동으로 시간이 더 드는 구간을 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "실제 서비스와 유사한 크기와 부하를 적용하는 성능 비교, 병목 조사",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "locator": "Symptoms Versus Causes 및 The Four Golden Signals · 서버 경합, 네트워크 지연, 포화 신호와 같은 시간대의 변화를 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "- 요청 한 건의 지연과 단위 시간에 끝난 처리량을 각각 측정한다. 목표 부하에서 p95·p99 응답 시간과 정상 처리량이 기준을 충족하는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "실제 서비스와 유사한 크기와 부하를 적용하는 성능 비교",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "locator": "Indicators와 Aggregation · 지연, 처리량, 성공 요청 비율과 백분위 지연을 구별해 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "처리 능력이 초당 19건인 워커 하나에 요청이 초당 9건에서 18건으로 늘면, M/M/1 예시의 평균 응답 시간은 100 ms에서 1,000 ms로 늘어난다. 워커가 한 건을 처리하는 평균 시간은 약 52.6 ms로 같고, 늘어난 시간은 처리 차례를 기다리는 데서 생긴다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · 평균 체류 시간 1/(μ−λ), 평균 대기 Wq와 평균 처리 시간 1/μ에 예시 값을 대입"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 이 모델에서는 요청이 도착한 순간부터 처리가 끝날 때까지를 응답 시간으로 본다. 처리 시작 전까지는 대기 시간이고, 시작 후 완료까지는 처리 시간이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · Ws = Wq + average service time · 도착부터 완료까지의 체류 구간과 큐 대기"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 장기 평균으로는 처리할 수 있는 양이어도 짧은 시간에 요청이 몰리거나 처리 중인 작업이 오래 걸리면 대기열이 생긴다. 워커는 앞 작업을 끝내면 큐에서 다음 요청을 꺼낸다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf#page=2",
+      "locator": "Assumptions and Analysis for M/M/1 queue · 도착 횟수와 서비스 시간의 변동 및 평균 대기"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 장기 평균으로는 처리할 수 있는 양이어도 짧은 시간에 요청이 몰리거나 처리 중인 작업이 오래 걸리면 대기열이 생긴다. 워커는 앞 작업을 끝내면 큐에서 다음 요청을 꺼낸다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청 큐와 워커를 사용하는 서버",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 워커가 대기열에서 요청을 가져와 실행하는 순서"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 대기행렬 이론의 출발점 중 하나는 불규칙하게 들어오는 통화에 대해 전화 교환소에 회선을 얼마나 준비해야 하는지 분석한 연구다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "대기행렬 이론의 초기 전화 교환소 연구",
+    "source": {
+      "url": "https://www.informs.org/Explore/History-of-O.R.-Excellence/O.R.-Methodologies/Queueing-Models",
+      "locator": "Queueing Theory’s Origins: 1900 to 1917 · 전화 교환소 회선 용량 연구와 통화 도착의 확률 모델"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "M/M/1은 요청이 일정한 도착률의 포아송 과정으로 들어오고, 요청별 처리 시간이 서로 독립이며 같은 지수분포를 따른다고 가정한다. 도착 과정과 처리 시간도 서로 독립이다. 워커 하나가 도착 순서대로 처리하고, 대기열의 크기에는 제한이 없다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf#page=2",
+      "locator": "Assumptions and Analysis for M/M/1 queue · 포아송 도착, 지수 처리 시간, 단일 서버 및 독립적인 사건의 전이 확률"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "M/M/1은 요청이 일정한 도착률의 포아송 과정으로 들어오고, 요청별 처리 시간이 서로 독립이며 같은 지수분포를 따른다고 가정한다. 도착 과정과 처리 시간도 서로 독립이다. 워커 하나가 도착 순서대로 처리하고, 대기열의 크기에는 제한이 없다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1, 선착순 서비스",
+    "source": {
+      "url": "https://www.mit.edu/course/other/urban_or_book/www/book/chapter4/4.6.1.html",
+      "locator": "4.6.1 Case 1: One Operator, Infinite Number of Lines · 선착순 서비스와 무제한 시스템 용량"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- λ는 초당 평균 요청 도착률이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · 모델 도입부 · λ는 단위 시간당 도착률"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- μ는 워커가 계속 일할 때의 평균 처리율이다. 평균 처리 시간은 1 / μ초다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · 모델 도입부 및 average service time is 1/μ · 초당 처리율과 요청당 평균 처리 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- ρ = λ / μ는 워커의 이용률이다. 정상 상태가 성립하려면 ρ가 1보다 작아야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · 도입부의 λ < μ 조건과 ρ = λ/μ인 이용률"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- λ < μ일 때 평균 응답 시간 R은 1 / (μ − λ)초다. 평균 대기 시간은 R에서 평균 처리 시간 1 / μ를 뺀 값이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · Ws = 1/(μ−λ)와 Wq = Ws − average service time"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "λ가 μ에 가까워지면 μ − λ가 작아져 평균 응답 시간이 가파르게 늘어난다. 이 모델에서 λ ≥ μ이면 유한한 정상 상태 평균 응답 시간을 구할 수 없다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · λ < μ라는 정상 상태 조건 및 λ가 μ로 접근할 때 1/(μ−λ) 증가"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "워커의 처리율 μ를 초당 19건으로 고정하면, 평균 처리 시간은 두 경우 모두 약 52.6 ms다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · 평균 처리 시간 1/μ에 19를 대입하고 밀리초로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 항목 | 평소 | 트래픽 증가 후 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · 도착률과 이용률, 대기와 처리, 전체 체류 시간의 구분을 예시 표에 적용"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 요청 도착률 λ | 9건/초 | 18건/초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · λ는 도착률이며 9 및 18은 예시 입력값"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 이용률 ρ | 약 47.4% | 약 94.7% |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · ρ = λ/μ에 9/19와 18/19를 대입해 백분율 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 처리율과 도착률의 차이 μ − λ | 10건/초 | 1건/초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · μ−λ에 예시 값을 대입해 초당 처리 여유를 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 평균 대기 시간 | 약 47.4 ms | 약 947.4 ms |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · Wq = Ws − 1/μ에 도착률별 Ws를 대입하고 밀리초로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 평균 응답 시간 | 1 / (19 − 9)초 = 100 ms | 1 / (19 − 18)초 = 1,000 ms |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · Ws = 1/(μ−λ)에 도착률별 값을 대입하고 밀리초로 환산"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "이 조건에서는 이용률이 포화에 가까워지면서 평균 대기 시간이 20배, 평균 응답 시간이 10배로 늘어난다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · 예시의 정상 상태 Wq 두 값의 비는 20, Ws 두 값의 비는 10"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 대기 지점 | 대기가 생기는 조건 | 확인할 지표 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "서버 요청 경로의 대기 지점과 지표를 정리하는 표",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management 및 증상 목록 · 처리 큐와 락 등의 대기 지점을 나눠 살피는 배경"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| DB 커넥션 풀 | HikariCP에서 풀이 최대 크기에 도달하고 유휴 연결이 없으면, 연결을 받을 때까지 설정된 시간 한도 안에서 기다린다. | 연결 획득 시간, 사용 중인 연결 수, 획득 타임아웃 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "HikariCP 7.0.2 커넥션 풀",
+    "source": {
+      "url": "https://github.com/brettwooldridge/HikariCP/blob/HikariCP-7.0.2/README.md",
+      "locator": "Configuration · maximumPoolSize와 connectionTimeout · 유휴 연결이 없는 최대 크기 풀에서 연결 획득 대기"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| DB 커넥션 풀 | HikariCP에서 풀이 최대 크기에 도달하고 유휴 연결이 없으면, 연결을 받을 때까지 설정된 시간 한도 안에서 기다린다. | 연결 획득 시간, 사용 중인 연결 수, 획득 타임아웃 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "HikariCP 7.0.2 Micrometer 계측을 연결한 경우",
+    "source": {
+      "url": "https://raw.githubusercontent.com/brettwooldridge/HikariCP/HikariCP-7.0.2/src/main/java/com/zaxxer/hikari/metrics/micrometer/MicrometerMetricsTracker.java",
+      "locator": "타이머 및 게이지 등록과 recordConnectionTimeout · 획득 시간, 활성 연결, 획득 타임아웃"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 스레드 풀 | Java의 ThreadPoolExecutor에서 작업이 큐에 들어가면 워커가 꺼내 실행할 때까지 기다린다. | 작업 제출부터 실행 시작까지 걸린 시간, 큐 길이 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "JDK 21 ThreadPoolExecutor에서 작업이 큐에 들어가는 경우",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+      "locator": "Queuing, Hook methods, Queue maintenance · 실행 전 대기열, beforeExecute 시작 계측, getQueue 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 데이터베이스 락 | PostgreSQL에서 같은 행을 갱신하려는 트랜잭션은 충돌하는 행 락이 풀릴 때까지 대기할 수 있다. | 락 대기 시간, 락을 보유한 트랜잭션 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18의 충돌 행 락",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS",
+      "locator": "13.3.2 Row-Level Locks · 동일 행 갱신 시 충돌하는 락과 대기"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "| 데이터베이스 락 | PostgreSQL에서 같은 행을 갱신하려는 트랜잭션은 충돌하는 행 락이 풀릴 때까지 대기할 수 있다. | 락 대기 시간, 락을 보유한 트랜잭션 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "PostgreSQL 18에서 현재 대기 시간과 차단 세션 파악",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/view-pg-locks.html",
+      "locator": "53.13 pg_locks · waitstart와 pg_blocking_pids()에 대한 설명"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "실제 환경에서는 워커 수, 큐 크기, 타임아웃과 도착·처리 패턴이 구간마다 다르다. 모델 계산은 포화에 가까울 때 대기가 늘어나는 원리를 설명하는 데 쓰고, 구간별 대기와 처리 시간은 계측으로 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스의 다중 워커, 제한된 큐 및 다른 패턴",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/15-763j-manufacturing-system-and-supply-chain-design-spring-2005/22f4805864deb06eee85acc1601463ba_queueing_note.pdf#page=2",
+      "locator": "Notation 및 Assumptions and Analysis · A/B/m과 유한 용량 확장, 단일 큐 모델의 적용 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "실제 환경에서는 워커 수, 큐 크기, 타임아웃과 도착·처리 패턴이 구간마다 다르다. 모델 계산은 포화에 가까울 때 대기가 늘어나는 원리를 설명하는 데 쓰고, 구간별 대기와 처리 시간은 계측으로 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "실제 요청 경로에서 대기 구간 계측",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 제한 큐와 거부 가능성, 대기 시간이 전체 지연에 끼치는 영향"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 부하를 단계적으로 높이며 같은 관측 구간의 요청률, 정상 처리량, 큐 길이와 대기 시간, p95·p99 응답 시간, 오류율을 비교한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "운영과 유사한 조건에서 부하를 늘리는 API 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond",
+      "locator": "Test Until Failure and Beyond · 부하를 높이며 처리량과 과부하 시 지표 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 부하를 단계적으로 높이며 같은 관측 구간의 요청률, 정상 처리량, 큐 길이와 대기 시간, p95·p99 응답 시간, 오류율을 비교한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "운영과 유사한 조건에서 부하를 늘리는 API 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 지연과 요청량, 오류율, 포화도 및 대기 징후를 함께 관찰"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 처리율 한계에 도달하기 전에 지연 목표를 넘을 수 있다. 예상 트래픽에서 응답 시간과 오류율 목표를 함께 지킬 수 있는 부하 수준을 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "운영과 유사한 조건에서 부하를 늘리는 API 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Saturation · 100% 사용률에 이르기 전의 지연 증가"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "- 처리율 한계에 도달하기 전에 지연 목표를 넘을 수 있다. 예상 트래픽에서 응답 시간과 오류율 목표를 함께 지킬 수 있는 부하 수준을 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "운영과 유사한 조건에서 부하를 늘리는 API 부하 테스트, 응답 시간 및 오류율 목표의 충족 여부",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives · 요청 지연, 성공 조건과 목표 부하 관련 지표를 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/01_what_is_performance_exact_concept_for_architects.md",
+    "claim": "![상품 조회의 가상 사례. 평소 부하에서는 0.1초, 할인 행사 부하에서는 5초가 걸려 행사 목표인 1초를 넘는다.](image/01_performance_target_under_load.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "강의의 가상 쇼핑몰 상품 조회에서 설명하는 그림",
+    "source": {
+      "url": "https://www.inflearn.com/course/this-is-performance?cid=345247#curriculum",
+      "locator": "섹션 1 첫 강의 「성능이란 무엇인가」의 제공 PDF 2쪽의 평소·행사 응답 시간 및 목표, 5쪽의 판정"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "![상품 조회에서 클라이언트는 요청 전송 시작부터 응답 수신 완료까지, API 서버는 요청 수신부터 응답 전송 완료까지 잰다. 서버 측 구간에는 서버 내 대기, 처리, DB 응답 대기가 포함된다.](image/02_client_and_server_latency_windows.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트, 부하 생성기·로드 밸런서·API 서버·DB 경로에서 설명하는 그림",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#collecting-indicators",
+      "locator": "Collecting Indicators · 클라이언트 및 서버 측 계측. 구체적 경계와 포함 구간은 PDF 5쪽의 API 호출 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "![정상 응답 100건 중 90건은 100ms, 7건은 400ms, 3건은 2,000ms다. 평균은 178ms이며, 빠른 순서로 정렬한 95번째 값은 400ms이고 99번째 값은 2,000ms다.](image/02_average_and_percentiles.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트, 정상 응답 100건의 가상 표본에서 설명하는 그림",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 평균이 긴 지연을 가리는 현상. 178ms는 PDF 6쪽의 정상 응답 100건에서 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/02_understanding_performance_metrics.md",
+    "claim": "![정상 응답 100건 중 90건은 100ms, 7건은 400ms, 3건은 2,000ms다. 평균은 178ms이며, 빠른 순서로 정렬한 95번째 값은 400ms이고 99번째 값은 2,000ms다.](image/02_average_and_percentiles.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "PDF 「성능을 숫자로 이해하기」의 가상 상품 조회 부하 테스트, 정렬한 정상 응답 100건에서 순위를 바로 읽는 예시에서 설명하는 그림",
+    "source": {
+      "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "locator": "Definitions of order statistics and ranks 및 Definition of percentiles. 수치는 PDF 7쪽의 100건을 순위로 직접 읽어 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "![상품 N건마다 할인 목록 M건을 훑으면 최악 O(N × M)이다. 상품 ID로 할인 정보를 찾는 해시맵을 한 번 구성하면 적정한 해시 분산과 용량에서 기대 시간은 O(N + M), 추가 공간은 O(M)이다.](image/03_repeated_scan_and_hash_lookup.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "상품 N개와 할인 정보 M개에서 ID를 조회하는 가상 예시, 키당 하나의 할인 정보와 적정 해시맵 부하율에서 설명하는 그림",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+      "locator": "Lecture 4 · Chaining, Universal Hashing, Dynamic Hash Tables · 기대 상수 조회, 삽입의 상각 비용과 선형 공간을 가상 예시에 적용"
+    }
+  },
+  {
+    "page": "performance_architecture/03_understanding_time_complexity.md",
+    "claim": "![상품 N건마다 할인 목록 M건을 훑으면 최악 O(N × M)이다. 상품 ID로 할인 정보를 찾는 해시맵을 한 번 구성하면 적정한 해시 분산과 용량에서 기대 시간은 O(N + M), 추가 공간은 O(M)이다.](image/03_repeated_scan_and_hash_lookup.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "해시·키 비교가 상수 비용이고 분포와 부하율이 적정한 해시맵에서 설명하는 그림",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+      "locator": "Lecture 4 · Chaining 및 Dynamic Hash Tables · 충돌 집중, 균등 분포와 테이블 크기에 따른 조회 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "![썸네일 30장의 읽기 구간 추정. 디스크 하나에서 순서대로 읽으면 약 560 ms다. 독립된 디스크에서 동시에 시작해 같은 시간에 끝나면 약 18.5 ms다.](image/04_serial_and_parallel_thumbnail_reads.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 30장, 장당 256 kB, 디스크당 30 MB/s, 탐색 10 ms를 가정한 예시, 직렬 읽기에서 설명하는 그림",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=25",
+      "locator": "25–27쪽 Back of the Envelope Calculations · Design 1 · 탐색 300 ms와 읽기 256 ms를 더한 556 ms를 반올림"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "![썸네일 30장의 읽기 구간 추정. 디스크 하나에서 순서대로 읽으면 약 560 ms다. 독립된 디스크에서 동시에 시작해 같은 시간에 끝나면 약 18.5 ms다.](image/04_serial_and_parallel_thumbnail_reads.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 30장, 장당 256 kB, 디스크당 30 MB/s, 탐색 10 ms를 가정한 예시, 30건이 독립 디스크에서 동시에 진행에서 설명하는 그림",
+    "source": {
+      "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf#page=25",
+      "locator": "25–27쪽 Back of the Envelope Calculations · Design 2 · 병렬 읽기와 소요 시간 편차. 십진 단위에서 10 + 256,000 ÷ 30,000,000 × 1,000으로 약 18.5 ms 재계산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "![썸네일 30장의 읽기 구간 추정. 디스크 하나에서 순서대로 읽으면 약 560 ms다. 독립된 디스크에서 동시에 시작해 같은 시간에 끝나면 약 18.5 ms다.](image/04_serial_and_parallel_thumbnail_reads.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "한 디스크의 30 MB/s 읽기 속도를 공유하고 탐색과 회전 대기를 제외한 전송 구간에서 설명하는 그림",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/file-disks.pdf",
+      "locator": "37.4 I/O Time: Doing the Math · 전체 전송 크기를 장치 전송률로 나누는 모델. 7.68 MB ÷ 30 MB/s를 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "![RTT가 150 ms인 경로에서 새 TCP 연결, 첫 ClientHello가 수락되는 TLS 1.3 전체 핸드셰이크, HTTP 요청과 응답 시작까지 각각 한 번의 왕복을 잡아 약 450 ms로 추정한다.](image/04_new_https_connection_round_trips.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RTT 150 ms, 새 TCP 연결, TLS 1.3 전체 핸드셰이크와 요청 1회의 단순 모델에서 설명하는 그림",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5",
+      "locator": "3.5 Establishing a Connection 및 Figure 6 · SYN과 SYN-ACK으로 이뤄지는 초기 왕복"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "![RTT가 150 ms인 경로에서 새 TCP 연결, 첫 ClientHello가 수락되는 TLS 1.3 전체 핸드셰이크, HTTP 요청과 응답 시작까지 각각 한 번의 왕복을 잡아 약 450 ms로 추정한다.](image/04_new_https_connection_round_trips.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RTT 150 ms, 새 TCP 연결, TLS 1.3 전체 핸드셰이크와 요청 1회의 단순 모델, HelloRetryRequest와 조기 데이터 없이 진행에서 설명하는 그림",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html#section-2",
+      "locator": "2 Protocol Overview, Figure 1 · 첫 ClientHello를 받아들이는 전체 TLS 1.3 핸드셰이크"
+    }
+  },
+  {
+    "page": "performance_architecture/04_estimating_architecture_latency.md",
+    "claim": "![RTT가 150 ms인 경로에서 새 TCP 연결, 첫 ClientHello가 수락되는 TLS 1.3 전체 핸드셰이크, HTTP 요청과 응답 시작까지 각각 한 번의 왕복을 잡아 약 450 ms로 추정한다.](image/04_new_https_connection_round_trips.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RTT 150 ms, 새 TCP 연결, TLS 1.3 전체 핸드셰이크와 요청 1회의 단순 모델, DNS·서버 처리·본문 전송과 별도의 RTT 추정에서 설명하는 그림",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-3.3",
+      "locator": "3.3 Connections, Clients, and Servers · 요청을 보내고 서버가 응답을 보내는 교환. 네트워크 구간은 총 3 × 150 ms로 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "![처리율이 초당 19건인 M/M/1 정상 상태 모델이다. 도착률이 초당 9건에서 18건으로 늘면 평균 응답 시간은 100 ms에서 1,000 ms로 증가한다.](image/05_queueing_delay_near_capacity.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기 공간을 가진 M/M/1에서 설명하는 그림",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · λ < μ라는 정상 상태 조건 및 λ가 μ로 접근할 때 1/(μ−λ) 증가"
+    }
+  },
+  {
+    "page": "performance_architecture/05_understanding_queueing_delays.md",
+    "claim": "![처리율이 초당 19건인 M/M/1 정상 상태 모델이다. 도착률이 초당 9건에서 18건으로 늘면 평균 응답 시간은 100 ms에서 1,000 ms로 증가한다.](image/05_queueing_delay_near_capacity.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 상태 M/M/1 예시, μ = 19건/초, λ = 9 또는 18건/초에서 설명하는 그림",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
+      "locator": "1쪽 M/M/1 Queue · Ws = 1/(μ−λ)에 도착률별 값을 대입하고 밀리초로 환산"
+    }
   }
 ]
