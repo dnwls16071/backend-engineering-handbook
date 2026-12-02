@@ -120302,5 +120302,3255 @@
       "url": "https://web.dev/articles/inp",
       "locator": "What is INP? 및 What’s in an interaction? · 입력 대기·이벤트 처리·표시 대기"
     }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "성능은 시스템이 주어진 부하에서 요청이나 메시지 같은 이벤트에 정해진 시간 안에 응답할 수 있는 능력이다. 성능 전술은 자원이 받아들이는 일을 조절하는 자원 수요 통제와, 자원을 늘리거나 배분을 개선하는 자원 관리로 나뉜다. [성능 전술 분류와 정의](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=28)",
+    "checked_on": "2026-12-02",
+    "applies_to": "성능 요구와 전술의 두 범주",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=28",
+      "locator": "Designing Software Architectures 2판, 3.3 및 그림 3.4 · 성능의 정의와 전술 분류"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "이벤트에는 사용자의 조회 요청, 시스템 간 메시지, 인터럽트, 타이머 만료 등이 있다. 어떤 이벤트가 어떤 조건에서 발생하며 언제까지 어떤 응답을 내야 하는지 정하면 전술의 효과를 판정할 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "성능 시나리오의 자극과 시간 요구",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=28",
+      "locator": "Designing Software Architectures 2판, 3.3 및 그림 3.4 · 성능의 정의와 전술 분류"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "예를 들어 할인 행사 때 상품 조회가 초당 2,000건 들어오는 상황에서 정상 응답 p99는 1초 이하, 오류율은 1% 이하를 목표로 둘 수 있다. [성능 목표를 판정하는 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 할인 행사에서 요청률·p99·오류율을 명시한 목표. 수치는 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량과 p99"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "예를 들어 할인 행사 때 상품 조회가 초당 2,000건 들어오는 상황에서 정상 응답 p99는 1초 이하, 오류율은 1% 이하를 목표로 둘 수 있다. [성능 목표를 판정하는 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 할인 행사에서 요청률·p99·오류율을 명시한 목표. 수치는 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 정상 응답 지연과 오류를 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "한 요청이 순차적으로 처리되는 구간에서는 응답 시간을 처리 시간과 대기 시간으로 나눠 볼 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "순차 처리 구간의 처리와 대기를 구분",
+    "source": {
+      "url": "https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59",
+      "locator": "CMU/SEI-2003-TR-004, 47–48쪽 Performance Tactics · 실행·전송과 자원 대기, 50쪽 Tactics for Managing Multiple Resources · 작업 간 결과 의존"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 구분 | 시간이 걸리는 이유 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "응답 시간의 구성 요소를 비교",
+    "source": {
+      "url": "https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59",
+      "locator": "CMU/SEI-2003-TR-004, 47–48쪽 Performance Tactics · 실행·전송과 자원 대기, 50쪽 Tactics for Managing Multiple Resources · 작업 간 결과 의존"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 처리 시간 | CPU가 연산하거나, 저장소가 데이터를 읽고 쓰거나, 네트워크가 데이터를 전송하는 데 시간이 든다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "연산·데이터 접근·전송에 걸리는 처리 시간",
+    "source": {
+      "url": "https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59",
+      "locator": "CMU/SEI-2003-TR-004, 47–48쪽 Performance Tactics · 실행·전송과 자원 대기, 50쪽 Tactics for Managing Multiple Resources · 작업 간 결과 의존"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 대기 시간 | 여러 작업이 같은 워커나 연결을 두고 경합하거나, 자원을 사용할 수 없거나, 선행 작업의 결과를 기다린다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "경합, 자원 사용 불가, 선행 작업 의존으로 발생하는 대기",
+    "source": {
+      "url": "https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59",
+      "locator": "CMU/SEI-2003-TR-004, 47–48쪽 Performance Tactics · 실행·전송과 자원 대기, 50쪽 Tactics for Managing Multiple Resources · 작업 간 결과 의존"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "상품 조회가 늦다면 쿼리 실행 시간과 DB 연결을 얻기까지의 대기 시간을 같은 요청에서 확인한다. 지연이 늘어난 구간을 찾은 뒤 자원 수요를 줄일지, 자원 배분을 바꿀지, 두 방향을 함께 적용할지 결정한다. [SEI · 지연의 구성 요소와 성능 전술](https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59)",
+    "checked_on": "2026-12-02",
+    "applies_to": "상품 조회의 연결 획득 대기와 쿼리 실행을 동일 요청에서 계측하고 전술을 선택",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Spans 및 Distributed traces · 요청의 작업별 시작·종료 시각"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "상품 조회가 늦다면 쿼리 실행 시간과 DB 연결을 얻기까지의 대기 시간을 같은 요청에서 확인한다. 지연이 늘어난 구간을 찾은 뒤 자원 수요를 줄일지, 자원 배분을 바꿀지, 두 방향을 함께 적용할지 결정한다. [SEI · 지연의 구성 요소와 성능 전술](https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59)",
+    "checked_on": "2026-12-02",
+    "applies_to": "상품 조회의 연결 획득 대기와 쿼리 실행을 동일 요청에서 계측하고 전술을 선택",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=28",
+      "locator": "Designing Software Architectures 2판, 3.3 및 그림 3.4 · 성능의 정의와 전술 분류"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 전술 | 적용 방법 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "12가지 성능 전술의 목적과 적용 방법을 정리한 표",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=28",
+      "locator": "Designing Software Architectures 2판, 3.3 및 그림 3.4 · 성능의 정의와 전술 분류"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 작업 요청 관리 | 단위 시간에 받아들일 요청 수에 상한을 둔다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "작업 요청 관리 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand → Manage work requests"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 이벤트 응답 제한 | 이벤트가 처리 속도보다 빠르게 들어오면 일부를 대기시키거나 버려 단위 시간에 처리할 이벤트 수를 제한한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "이벤트 응답 제한 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand → Limit event response"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 이벤트 우선순위 부여 | 중요하거나 마감이 가까운 이벤트를 먼저 처리한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "이벤트 우선순위 부여 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand → Prioritize events"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 연산 오버헤드 감소 | 불필요한 중간 처리나 호출을 줄인다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "연산 오버헤드 감소 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand → Reduce computational overhead"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 실행 시간 제한 | 이벤트 하나를 처리하는 데 쓸 수 있는 실행 시간에 상한을 둔다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "실행 시간 제한 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand → Bound execution times"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 자원 사용 효율 향상 | 핵심 구간의 알고리즘이나 자료구조를 개선해 요청당 자원 사용량을 줄인다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원 사용 효율 향상 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand → Increase efficiency of resource usage"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "작업 요청 관리는 받아들일 요청 수를, 이벤트 응답 제한은 이미 들어온 이벤트 중 단위 시간에 처리할 수를, 실행 시간 제한은 이벤트 한 건에 쓸 시간을 조절한다. [자원 수요 통제 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "입력 수락량, 단위 시간당 처리량 및 건당 실행 시간에 두는 제한",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 자원 증설 | 처리기, 메모리, 네트워크 등 병목을 완화할 자원을 늘린다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원 증설 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources → Increase resources"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 동시성 도입 | 독립적인 작업을 겹쳐 수행하고, 자원이 허용하면 병렬 처리한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "동시성 도입 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources → Introduce concurrency"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 연산 사본 유지 | 같은 기능을 수행하는 인스턴스를 여러 개 두고 요청을 분산한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "연산 사본 유지 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources → Maintain multiple copies of computations"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 데이터 사본 유지 | 복제나 캐시로 읽기를 분산해 원본의 부하와 접근 지연을 줄인다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "데이터 사본 유지 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources → Maintain multiple copies of data"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 큐 크기 제한 | 대기열에 담을 수 있는 항목 수의 상한과 가득 찼을 때의 처리 방식을 정한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "큐 크기 제한 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources → Bound queue sizes"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 큐 크기 제한 | 대기열에 담을 수 있는 항목 수의 상한과 가득 찼을 때의 처리 방식을 정한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "큐 크기 제한 전술의 목적과 적용",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 큐의 상한과 거절, 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "| 자원 스케줄링 | 경합하는 작업에 어느 순서로 자원을 배정할지 정한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원 스케줄링 전술의 목적과 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources → Schedule resources"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "이벤트 우선순위는 어떤 작업을 먼저 처리할지 정하는 기준으로 쓸 수 있다. 자원 스케줄링은 그 기준을 공유 자원의 배정 순서에 적용할 수 있다. [자원 관리 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "이벤트 우선순위를 공유 자원 배정에 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "이벤트 우선순위는 어떤 작업을 먼저 처리할지 정하는 기준으로 쓸 수 있다. 자원 스케줄링은 그 기준을 공유 자원의 배정 순서에 적용할 수 있다. [자원 관리 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "이벤트 우선순위를 공유 자원 배정에 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "1. 같은 부하에서 쿼리 실행이 길어졌다면 인덱스나 쿼리를 개선해 요청 한 건의 처리 비용을 줄인다. 연결 획득 대기가 늘어났다면 연결 점유 시간과 DB의 처리 여유를 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "상품 조회에서 쿼리 비용과 DB 연결 경합을 진단하는 가상 사례",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "1. 같은 부하에서 쿼리 실행이 길어졌다면 인덱스나 쿼리를 개선해 요청 한 건의 처리 비용을 줄인다. 연결 획득 대기가 늘어났다면 연결 점유 시간과 DB의 처리 여유를 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "상품 조회에서 쿼리 비용과 DB 연결 경합을 진단하는 가상 사례",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Software · 자원 풀의 사용률과 대기열을 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "2. 같은 데이터를 반복 조회한다면 허용 가능한 데이터 지연 범위 안에서 캐시를 검토한다. 과부하 때 대기열이 계속 쌓이면 큐 크기 제한과 초과 요청 처리 방식을 함께 검토한다. [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "반복 조회에 대한 캐시 적용과 포화 시 대기열 제한",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Context and problem 및 Problems and considerations · 반복 조회와 최신성"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "2. 같은 데이터를 반복 조회한다면 허용 가능한 데이터 지연 범위 안에서 캐시를 검토한다. 과부하 때 대기열이 계속 쌓이면 큐 크기 제한과 초과 요청 처리 방식을 함께 검토한다. [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "반복 조회에 대한 캐시 적용과 포화 시 대기열 제한",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 큐의 상한과 거절, 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "3. 같은 조건으로 부하를 다시 주고 정상 응답 p99, 오류율, 정상 처리량을 함께 비교한다. 거절된 요청도 오류율에 포함해 시간 목표와 오류 목표를 모두 판정한다. [Google SRE · 지연과 오류 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 부하에서 정상 응답 지연·오류율·정상 처리량을 함께 판정",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량과 p99"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "3. 같은 조건으로 부하를 다시 주고 정상 응답 p99, 오류율, 정상 처리량을 함께 비교한다. 거절된 요청도 오류율에 포함해 시간 목표와 오류 목표를 모두 판정한다. [Google SRE · 지연과 오류 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 부하에서 정상 응답 지연·오류율·정상 처리량을 함께 판정",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 정상 응답 지연과 오류를 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "3. 같은 조건으로 부하를 다시 주고 정상 응답 p99, 오류율, 정상 처리량을 함께 비교한다. 거절된 요청도 오류율에 포함해 시간 목표와 오류 목표를 모두 판정한다. [Google SRE · 지연과 오류 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 부하에서 정상 응답 지연·오류율·정상 처리량을 함께 판정",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 큐의 상한과 거절, 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "과부하가 발생하면 어떤 요청을 받아들일지, 백그라운드 작업을 얼마나 빠르게 처리할지, 어느 작업에 자원을 먼저 배정할지 정한다. 세 전술은 중요한 작업의 대기를 줄이는 데 쓰이며, 거절률과 늦어진 작업까지 함께 측정해야 효과를 판단할 수 있다. [자원 수요 통제 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "수락량·이벤트 처리율·우선순위로 과부하를 조절하고 효과를 검증",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "과부하가 발생하면 어떤 요청을 받아들일지, 백그라운드 작업을 얼마나 빠르게 처리할지, 어느 작업에 자원을 먼저 배정할지 정한다. 세 전술은 중요한 작업의 대기를 줄이는 데 쓰이며, 거절률과 늦어진 작업까지 함께 측정해야 효과를 판단할 수 있다. [자원 수요 통제 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "수락량·이벤트 처리율·우선순위로 과부하를 조절하고 효과를 검증",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공·실패 지연, 오류율, 트래픽, 자원 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 증상 | 먼저 검토할 전술 | 조절하는 대상 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "병목과 자원 수요 통제 전술을 비교하는 표",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 일부 클라이언트의 요청이 몰려 상품 조회가 느려진다. | 작업 요청 관리 | 입구에서 수락하는 요청량 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "일부 클라이언트의 과도한 유입에서 수락량을 조절하는 가상 사례",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 일부 클라이언트의 요청이 몰려 상품 조회가 느려진다. | 작업 요청 관리 | 입구에서 수락하는 요청량 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "일부 클라이언트의 과도한 유입에서 수락량을 조절하는 가상 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Per-Customer Limits 및 Utilization Signals · 고객별 할당량과 자원 사용량을 이용한 과부하 제어"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 이미지 변환이 공유 CPU를 많이 써 업로드 API도 느려진다. | 이벤트 응답 제한 | 수락한 변환 이벤트의 처리율 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "변환 작업이 공유 CPU를 쓰는 상황의 소비율 제한 사례",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 이미지 변환이 공유 CPU를 많이 써 업로드 API도 느려진다. | 이벤트 응답 제한 | 수락한 변환 이벤트의 처리율 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "변환 작업이 공유 CPU를 쓰는 상황의 소비율 제한 사례",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Solution 및 Problems and considerations · 소비율 제어, 유입이 처리율을 넘을 때 적체와 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 마케팅 알림이 쌓여 인증번호 발송이 지연된다. | 이벤트 우선순위 부여 | 공유 자원을 배정하는 순서 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "중요도가 다른 알림이 같은 자원을 공유하는 가상 사례",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 마케팅 알림이 쌓여 인증번호 발송이 지연된다. | 이벤트 우선순위 부여 | 공유 자원을 배정하는 순서 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "중요도가 다른 알림이 같은 자원을 공유하는 가상 사례",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Multiple queues 및 Problems and considerations · 큐 분리, 소비자 배정 및 낮은 우선순위 대기 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "게이트웨이에서 클라이언트나 API 키 단위로 요청 한도를 둔다. 가상의 할인 행사에서 초당 4,000건이 유입되면 과도한 자동화 요청부터 제한해 초당 2,500건을 수락하는 상황을 시험할 수 있다. 모든 요청이 필수라면 대표 부하를 수용할 처리 용량과 요청당 처리 비용도 점검한다. [Google SRE · 할당량과 과부하 대응](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "고객별 수락 한도와 필수 트래픽의 처리 용량. 요청률은 가상 부하 조건",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Per-Customer Limits 및 Utilization Signals · 고객별 할당량과 자원 사용량을 이용한 과부하 제어"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "게이트웨이에서 클라이언트나 API 키 단위로 요청 한도를 둔다. 가상의 할인 행사에서 초당 4,000건이 유입되면 과도한 자동화 요청부터 제한해 초당 2,500건을 수락하는 상황을 시험할 수 있다. 모든 요청이 필수라면 대표 부하를 수용할 처리 용량과 요청당 처리 비용도 점검한다. [Google SRE · 할당량과 과부하 대응](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "고객별 수락 한도와 필수 트래픽의 처리 용량. 요청률은 가상 부하 조건",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/#criticality",
+      "locator": "Criticality · 중요도에 따른 보호와 필수 트래픽을 감당할 용량"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "게이트웨이에서 클라이언트나 API 키 단위로 요청 한도를 둔다. 가상의 할인 행사에서 초당 4,000건이 유입되면 과도한 자동화 요청부터 제한해 초당 2,500건을 수락하는 상황을 시험할 수 있다. 모든 요청이 필수라면 대표 부하를 수용할 처리 용량과 요청당 처리 비용도 점검한다. [Google SRE · 할당량과 과부하 대응](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "고객별 수락 한도와 필수 트래픽의 처리 용량. 요청률은 가상 부하 조건",
+    "source": {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+      "locator": "Throttle requests to your REST APIs 및 How throttling limit settings are applied in API Gateway · 토큰 버킷, 제한 목표와 429"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "설정된 요청률을 초과한 클라이언트에는 429 Too Many Requests를 반환할 수 있다. 재시도까지 기다릴 시간을 전달하려면 Retry-After를 사용할 수 있다. 수락한 요청의 p95와 함께 전체 거절률, 정상 고객 거절률, 거절 응답 시간을 본다. [RFC 6585 · 429 응답](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청률 초과 응답과 재시도 안내, 거절과 수락의 지연을 분리해 계측",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6585.html#section-4",
+      "locator": "4. 429 Too Many Requests · 요청률 초과 및 선택적 Retry-After"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "설정된 요청률을 초과한 클라이언트에는 429 Too Many Requests를 반환할 수 있다. 재시도까지 기다릴 시간을 전달하려면 Retry-After를 사용할 수 있다. 수락한 요청의 p95와 함께 전체 거절률, 정상 고객 거절률, 거절 응답 시간을 본다. [RFC 6585 · 429 응답](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청률 초과 응답과 재시도 안내, 거절과 수락의 지연을 분리해 계측",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공·실패 지연, 오류율, 트래픽, 자원 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "재시도가 한꺼번에 몰리면 부하가 다시 커질 수 있다. 재시도할 수 있는 요청에는 대기 간격을 점차 늘리고 무작위 편차를 더하며, 시도 횟수에 상한을 둔다. [Google SRE · 재시도에 따른 과부하](https://sre.google/sre-book/addressing-cascading-failures/#retries)",
+    "checked_on": "2026-12-02",
+    "applies_to": "재시도 폭주를 완화하는 무작위 편차와 횟수 제한",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#retries",
+      "locator": "Retries · randomized exponential backoff 및 요청별 재시도 횟수 제한"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 구현 예 | 요청 제한 동작 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 게이트웨이의 요청 제한 예시를 비교",
+    "source": {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+      "locator": "Throttle requests to your REST APIs 및 How throttling limit settings are applied in API Gateway · 토큰 버킷, 제한 목표와 429"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 구현 예 | 요청 제한 동작 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 게이트웨이의 요청 제한 예시를 비교",
+    "source": {
+      "url": "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html#limit_req_status",
+      "locator": "ngx_http_limit_req_module 소개 및 limit_req_status · 리키 버킷, 기본 503과 응답 코드 설정"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| Amazon API Gateway REST API | 토큰 버킷의 요청률과 버스트를 설정한다. 제한은 목표값으로 적용되며, 초과 요청은 429를 받을 수 있다. [AWS 공식 문서](https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html) |",
+    "checked_on": "2026-12-02",
+    "applies_to": "Amazon API Gateway REST API의 요청률 제한",
+    "source": {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+      "locator": "Throttle requests to your REST APIs 및 How throttling limit settings are applied in API Gateway · 토큰 버킷, 제한 목표와 429"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| NGINX | limit_req는 리키 버킷 방식으로 키별 요청 처리율을 제한한다. 거절 응답은 기본 503이며 limit_req_status로 429를 설정할 수 있다. [NGINX 공식 문서](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html#limit_req_status) |",
+    "checked_on": "2026-12-02",
+    "applies_to": "NGINX ngx_http_limit_req_module의 동작과 limit_req_status 기본값",
+    "source": {
+      "url": "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html#limit_req_status",
+      "locator": "ngx_http_limit_req_module 소개 및 limit_req_status · 리키 버킷, 기본 503과 응답 코드 설정"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "세 서버가 같은 1초 구간에서 각각 최대 100건을 허용하고 요청이 고르게 분산되면 전체에서 300건을 받아들일 수 있다. 전체를 초당 100건으로 제한하려면 전체 한도에 맞춰 서버별 할당량을 배분하거나 제한 상태를 공유한다. Envoy는 프로세스별 로컬 제한과 외부 서비스에 질의하는 전역 제한을 지원한다. 전역 제한 참조 구현은 Redis를 사용한다. [Envoy · 로컬 제한](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/local_rate_limit_filter) · [Envoy · 전역 제한](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting)",
+    "checked_on": "2026-12-02",
+    "applies_to": "독립적인 1초 한도를 합산한 가상 예시와 Envoy의 로컬·전역 적용 범위",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/local_rate_limit_filter",
+      "locator": "Local rate limit 및 Sharing across a local cluster · 프로세스별 기본 적용과 공유 설정"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "세 서버가 같은 1초 구간에서 각각 최대 100건을 허용하고 요청이 고르게 분산되면 전체에서 300건을 받아들일 수 있다. 전체를 초당 100건으로 제한하려면 전체 한도에 맞춰 서버별 할당량을 배분하거나 제한 상태를 공유한다. Envoy는 프로세스별 로컬 제한과 외부 서비스에 질의하는 전역 제한을 지원한다. 전역 제한 참조 구현은 Redis를 사용한다. [Envoy · 로컬 제한](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/local_rate_limit_filter) · [Envoy · 전역 제한](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting)",
+    "checked_on": "2026-12-02",
+    "applies_to": "독립적인 1초 한도를 합산한 가상 예시와 Envoy의 로컬·전역 적용 범위",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting",
+      "locator": "Per connection or per HTTP request rate limiting · 외부 gRPC 서비스와 Redis 기반 참조 구현"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 제한 서비스 장애 정책 | 요청에 미치는 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "제한 서비스 오류 시 허용과 차단을 비교",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/rate_limit_filter",
+      "locator": "Rate limit 및 Statistics · 호출 오류, failure_mode_deny, over_limit과 failure_mode_allowed"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| Fail-open | 요청을 계속 통과시킨다. 요청을 수락할 수 있지만 과부하 방어가 약해질 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "제한 상태를 확인할 수 없을 때 요청 허용",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/rate_limit_filter",
+      "locator": "Rate limit 및 Statistics · 호출 오류, failure_mode_deny, over_limit과 failure_mode_allowed"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| Fail-closed | 요청을 거절해 뒤쪽 자원을 보호한다. 정상 요청도 거절될 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "제한 상태를 확인할 수 없을 때 요청 차단",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/rate_limit_filter",
+      "locator": "Rate limit 및 Statistics · 호출 오류, failure_mode_deny, over_limit과 failure_mode_allowed"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "제한 서비스 호출 실패와 한도 초과는 각각 집계한다. 호출에 실패했을 때의 허용·거절 동작도 부하 테스트에 포함한다. [Envoy · 전역 제한 필터의 오류 처리](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/rate_limit_filter)",
+    "checked_on": "2026-12-02",
+    "applies_to": "제한 호출 오류와 한도 초과를 구별하고 장애 정책을 시험",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/rate_limit_filter",
+      "locator": "Rate limit 및 Statistics · 호출 오류, failure_mode_deny, over_limit과 failure_mode_allowed"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "제한 서비스 호출 실패와 한도 초과는 각각 집계한다. 호출에 실패했을 때의 허용·거절 동작도 부하 테스트에 포함한다. [Envoy · 전역 제한 필터의 오류 처리](https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/rate_limit_filter)",
+    "checked_on": "2026-12-02",
+    "applies_to": "제한 호출 오류와 한도 초과를 구별하고 장애 정책을 시험",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 대표 부하에서 처리량과 지연, 과부하 동작을 함께 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "업로드 API가 원본을 저장하고 변환 이벤트를 큐에 넣으면, 변환 워커는 따로 정한 속도로 작업한다. 큐는 수락 시점과 처리 시점을 나누고, 워커의 처리 정책은 소비율을 제한한다. 실제 변환 처리율, 대기 건수와 시간, 공유 CPU 사용률을 업로드 API의 p95와 함께 본다. [Microsoft · 큐를 이용한 부하 평준화](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 변환 소비율을 제한하고 API 지연·큐 적체·CPU를 관측하는 사례",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Solution 및 Problems and considerations · 소비율 제어, 유입이 처리율을 넘을 때 적체와 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "업로드 API가 원본을 저장하고 변환 이벤트를 큐에 넣으면, 변환 워커는 따로 정한 속도로 작업한다. 큐는 수락 시점과 처리 시점을 나누고, 워커의 처리 정책은 소비율을 제한한다. 실제 변환 처리율, 대기 건수와 시간, 공유 CPU 사용률을 업로드 API의 p95와 함께 본다. [Microsoft · 큐를 이용한 부하 평준화](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)",
+    "checked_on": "2026-12-02",
+    "applies_to": "이미지 변환 소비율을 제한하고 API 지연·큐 적체·CPU를 관측하는 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공·실패 지연, 오류율, 트래픽, 자원 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "빈 큐에 변환 이벤트가 5분간 초당 300건 들어오고 워커가 초당 150건을 처리하면, 유실과 거절이 없을 때 45,000건이 밀린다. 이후 유입이 초당 75건으로 줄고 처리율이 유지되면 초당 75건씩 적체가 줄어 약 10분에 해소된다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "초기 적체·유실·거절이 없는 가상 사례. (300−150)×300=45,000건, 45,000÷(150−75)=600초",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Solution 및 Problems and considerations · 소비율 제어, 유입이 처리율을 넘을 때 적체와 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "나중에 처리해도 되는 작업은 대기시키고, 중복이거나 이미 가치가 없어진 작업은 폐기할 수 있다. 다시 처리해야 하는 작업의 발행이 거부되면 발행 측에 작업을 남기고 재시도 정책을 둔다. 평균 유입률이 지속해서 처리율을 넘으면 유입을 줄이거나 처리 용량을 늘리거나 폐기 정책을 적용한다. [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "초과 이벤트의 대기·폐기·거절 및 발행 측 재시도 정책",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 대기열에서 처리 전 대기와 큐 상한에 도달했을 때의 거절"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "나중에 처리해도 되는 작업은 대기시키고, 중복이거나 이미 가치가 없어진 작업은 폐기할 수 있다. 다시 처리해야 하는 작업의 발행이 거부되면 발행 측에 작업을 남기고 재시도 정책을 둔다. 평균 유입률이 지속해서 처리율을 넘으면 유입을 줄이거나 처리 용량을 늘리거나 폐기 정책을 적용한다. [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "초과 이벤트의 대기·폐기·거절 및 발행 측 재시도 정책",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Solution 및 Problems and considerations · 소비율 제어, 유입이 처리율을 넘을 때 적체와 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "나중에 처리해도 되는 작업은 대기시키고, 중복이거나 이미 가치가 없어진 작업은 폐기할 수 있다. 다시 처리해야 하는 작업의 발행이 거부되면 발행 측에 작업을 남기고 재시도 정책을 둔다. 평균 유입률이 지속해서 처리율을 넘으면 유입을 줄이거나 처리 용량을 늘리거나 폐기 정책을 적용한다. [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "초과 이벤트의 대기·폐기·거절 및 발행 측 재시도 정책",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/confirms#negative-acknowledgments-for-publishes",
+      "locator": "Negative Acknowledgments for Publishes · 거부된 발행의 재발행 여부는 클라이언트가 결정"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "워커 처리율 상한은 소비 쪽의 부하를 조절한다. 소비 측의 처리 여유에 맞춰 발행량까지 조절하려면 생산자에게 제어 신호를 돌려보내는 백프레셔가 필요하다. [Reactive Streams · 백프레셔](https://www.reactive-streams.org/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "소비율 제한과 생산자까지 이어지는 수요 제어 신호",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Solution 및 Problems and considerations · 소비율 제어, 유입이 처리율을 넘을 때 적체와 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "워커 처리율 상한은 소비 쪽의 부하를 조절한다. 소비 측의 처리 여유에 맞춰 발행량까지 조절하려면 생산자에게 제어 신호를 돌려보내는 백프레셔가 필요하다. [Reactive Streams · 백프레셔](https://www.reactive-streams.org/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "소비율 제한과 생산자까지 이어지는 수요 제어 신호",
+    "source": {
+      "url": "https://www.reactive-streams.org/",
+      "locator": "The Problem 및 Basic Semantics · 비동기 경계에서 백프레셔로 전송량을 조절"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "인증번호·보안 경고·결제 실패는 긴급 알림으로, 마케팅·행사 안내는 지연을 허용할 수 있는 일반 알림으로 분류한다. 중요도와 마감 기준을 정해 긴급 알림에 자원을 먼저 배정하고, 전체 처리 용량은 별도로 확인한다. [Google SRE · 요청 중요도](https://sre.google/sre-book/handling-overload/#criticality)",
+    "checked_on": "2026-12-02",
+    "applies_to": "중요도와 시간 목표를 고려하는 가상 알림 분류",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/#criticality",
+      "locator": "Criticality · 중요도에 따른 보호와 필수 트래픽을 감당할 용량"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "인증번호·보안 경고·결제 실패는 긴급 알림으로, 마케팅·행사 안내는 지연을 허용할 수 있는 일반 알림으로 분류한다. 중요도와 마감 기준을 정해 긴급 알림에 자원을 먼저 배정하고, 전체 처리 용량은 별도로 확인한다. [Google SRE · 요청 중요도](https://sre.google/sre-book/handling-overload/#criticality)",
+    "checked_on": "2026-12-02",
+    "applies_to": "중요도와 시간 목표를 고려하는 가상 알림 분류",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Multiple queues 및 Problems and considerations · 큐 분리, 소비자 배정 및 낮은 우선순위 대기 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "긴급 큐와 일반 큐를 분리하면 발송 워커가 긴급 큐를 우선 소비하면서 일반 큐에도 최소 처리 몫을 줄 수 있다. 두 큐가 같은 발송 채널이나 워커를 공유하면 그 자원의 할당 정책도 함께 정한다. 우선순위별 p95와 대기 시간을 비교하고, 일반 큐의 처리율과 가장 오래 기다린 작업을 살펴 일반 작업이 계속 밀리는 기아 현상을 확인한다. [Microsoft · 우선순위 큐 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue)",
+    "checked_on": "2026-12-02",
+    "applies_to": "분리 큐의 소비 배분과 우선순위별 대기·처리 성능 관측",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Multiple queues 및 Problems and considerations · 큐 분리, 소비자 배정 및 낮은 우선순위 대기 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "긴급 큐와 일반 큐를 분리하면 발송 워커가 긴급 큐를 우선 소비하면서 일반 큐에도 최소 처리 몫을 줄 수 있다. 두 큐가 같은 발송 채널이나 워커를 공유하면 그 자원의 할당 정책도 함께 정한다. 우선순위별 p95와 대기 시간을 비교하고, 일반 큐의 처리율과 가장 오래 기다린 작업을 살펴 일반 작업이 계속 밀리는 기아 현상을 확인한다. [Microsoft · 우선순위 큐 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue)",
+    "checked_on": "2026-12-02",
+    "applies_to": "분리 큐의 소비 배분과 우선순위별 대기·처리 성능 관측",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/priority#low-message-priority-and-the-resource-starvation-problem",
+      "locator": "Low Message Priority and the Resource Starvation Problem · classic과 quorum의 기아 동작"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "RabbitMQ에서 단일 우선순위 큐를 쓰면 브로커는 큐에 남아 있는 메시지의 전달 순서를 조절한다. 소비자가 낮은 순위의 메시지를 미리 받아 미확인 메시지 한도(prefetch)를 채운 경우, 뒤늦게 들어온 긴급 메시지도 자리가 빌 때까지 기다릴 수 있다. 우선순위와 기아 방지 동작은 큐 종류와 버전에 따라 확인한다. [RabbitMQ · 우선순위와 prefetch](https://www.rabbitmq.com/docs/priority#how-priority-queues-work-with-consumers)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RabbitMQ 우선순위 큐에서 prefetch가 가득 찼을 때의 대기 및 큐 종류·버전별 차이",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/priority#how-priority-queues-work-with-consumers",
+      "locator": "How Priority Queues Work with Consumers → Now Add Priorities · prefetch가 가득 찬 소비자"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "RabbitMQ에서 단일 우선순위 큐를 쓰면 브로커는 큐에 남아 있는 메시지의 전달 순서를 조절한다. 소비자가 낮은 순위의 메시지를 미리 받아 미확인 메시지 한도(prefetch)를 채운 경우, 뒤늦게 들어온 긴급 메시지도 자리가 빌 때까지 기다릴 수 있다. 우선순위와 기아 방지 동작은 큐 종류와 버전에 따라 확인한다. [RabbitMQ · 우선순위와 prefetch](https://www.rabbitmq.com/docs/priority#how-priority-queues-work-with-consumers)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RabbitMQ 우선순위 큐에서 prefetch가 가득 찼을 때의 대기 및 큐 종류·버전별 차이",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/priority#low-message-priority-and-the-resource-starvation-problem",
+      "locator": "Low Message Priority and the Resource Starvation Problem · classic과 quorum의 기아 동작"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "수락 한도는 요청 유형별 처리 비용을 반영한 부하 테스트에서 잡는다. 워커 처리율은 보호할 API의 지연 목표와 피크 이후 적체 해소 시간을 함께 보고 정한다. 우선순위 배분은 긴급 작업의 목표를 유지하면서 일반 작업도 계속 전진하도록 조정한다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 부하의 수락 한도, 피크 후 적체, 우선순위별 서비스 목표 비교",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 대표 부하에서 처리량과 지연, 과부하 동작을 함께 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "수락 한도는 요청 유형별 처리 비용을 반영한 부하 테스트에서 잡는다. 워커 처리율은 보호할 API의 지연 목표와 피크 이후 적체 해소 시간을 함께 보고 정한다. 우선순위 배분은 긴급 작업의 목표를 유지하면서 일반 작업도 계속 전진하도록 조정한다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 부하의 수락 한도, 피크 후 적체, 우선순위별 서비스 목표 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Solution 및 Problems and considerations · 소비율 제어, 유입이 처리율을 넘을 때 적체와 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "수락 한도는 요청 유형별 처리 비용을 반영한 부하 테스트에서 잡는다. 워커 처리율은 보호할 API의 지연 목표와 피크 이후 적체 해소 시간을 함께 보고 정한다. 우선순위 배분은 긴급 작업의 목표를 유지하면서 일반 작업도 계속 전진하도록 조정한다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 부하의 수락 한도, 피크 후 적체, 우선순위별 서비스 목표 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Multiple queues 및 Problems and considerations · 큐 분리, 소비자 배정 및 낮은 우선순위 대기 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 가상 사례 | 보호할 목표 | 적용 전후 예시 | 함께 확인할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 부하 테스트에서 전술별 목표와 부작용을 판정하는 표",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 대표 부하에서 처리량과 지연, 과부하 동작을 함께 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 가상 사례 | 보호할 목표 | 적용 전후 예시 | 함께 확인할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 부하 테스트에서 전술별 목표와 부작용을 판정하는 표",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공·실패 지연, 오류율, 트래픽, 자원 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 할인 행사 상품 조회 | 수락한 정상 고객 요청의 서버 측 p95 300 ms 이하 | 2.1초 → 290 ms | 전체 거절률 약 38%, 정상 고객 거절률 1% 미만 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 수락 요청 p95와 고객군별 거절률. 전후 값은 예시, 전체 거절률은 1,500÷4,000을 반올림",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 대표 부하에서 처리량과 지연, 과부하 동작을 함께 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 할인 행사 상품 조회 | 수락한 정상 고객 요청의 서버 측 p95 300 ms 이하 | 2.1초 → 290 ms | 전체 거절률 약 38%, 정상 고객 거절률 1% 미만 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 수락 요청 p95와 고객군별 거절률. 전후 값은 예시, 전체 거절률은 1,500÷4,000을 반올림",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공·실패 지연, 오류율, 트래픽, 자원 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 이미지 업로드 | 피크 중 업로드 API의 서버 측 p95 300 ms 이하 | 1.8초 → 240 ms | 변환 완료 지연, 유입 감소 후 적체 해소 약 10분 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 업로드 p95와 변환 적체 해소 시간. 전후 값은 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 대표 부하에서 처리량과 지연, 과부하 동작을 함께 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 이미지 업로드 | 피크 중 업로드 API의 서버 측 p95 300 ms 이하 | 1.8초 → 240 ms | 변환 완료 지연, 유입 감소 후 적체 해소 약 10분 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 업로드 p95와 변환 적체 해소 시간. 전후 값은 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Solution 및 Problems and considerations · 소비율 제어, 유입이 처리율을 넘을 때 적체와 모니터링"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 긴급 알림 | 발송 채널에 전달되기까지 p95 5초 이하 | 전달에 수 분 걸리던 상황 → 전달 p95 4초 | 캠페인 완료 지연, 일반 알림의 기아 여부 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 발송 채널 전달 p95와 일반 알림 지연. 전후 값은 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Multiple queues 및 Problems and considerations · 큐 분리, 소비자 배정 및 낮은 우선순위 대기 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "| 긴급 알림 | 발송 채널에 전달되기까지 p95 5초 이하 | 전달에 수 분 걸리던 상황 → 전달 p95 4초 | 캠페인 완료 지연, 일반 알림의 기아 여부 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 발송 채널 전달 p95와 일반 알림 지연. 전후 값은 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공·실패 지연, 오류율, 트래픽, 자원 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "적용 전후의 요청 구성과 유입 조건을 맞춰 비교한다. 수락한 요청의 지연이 좋아져도 정상 고객이 거절되거나 일반 작업이 밀리면 해당 지표까지 포함해 목표를 다시 판정한다. [Google SRE · 지연·트래픽·오류·포화](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 부하를 전제로 지연, 실패율 및 낮은 우선순위 적체를 함께 판정",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 대표 부하에서 처리량과 지연, 과부하 동작을 함께 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "적용 전후의 요청 구성과 유입 조건을 맞춰 비교한다. 수락한 요청의 지연이 좋아져도 정상 고객이 거절되거나 일반 작업이 밀리면 해당 지표까지 포함해 목표를 다시 판정한다. [Google SRE · 지연·트래픽·오류·포화](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 부하를 전제로 지연, 실패율 및 낮은 우선순위 적체를 함께 판정",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공·실패 지연, 오류율, 트래픽, 자원 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "적용 전후의 요청 구성과 유입 조건을 맞춰 비교한다. 수락한 요청의 지연이 좋아져도 정상 고객이 거절되거나 일반 작업이 밀리면 해당 지표까지 포함해 목표를 다시 판정한다. [Google SRE · 지연·트래픽·오류·포화](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 부하를 전제로 지연, 실패율 및 낮은 우선순위 적체를 함께 판정",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Multiple queues 및 Problems and considerations · 큐 분리, 소비자 배정 및 낮은 우선순위 대기 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "요청량이 비슷한데 응답이 느려졌다면 요청 한 건이 쓰는 시간과 자원을 살핀다. 호출 경로의 부수 비용을 줄이고, 오래 걸리는 작업에는 실행 예산을 두며, 같은 결과를 만드는 데 필요한 연산과 데이터 접근을 줄일 수 있다. [자원 수요 통제 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청 한 건의 중계 비용, 실행량, 핵심 연산 비용을 줄이는 세 전술",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand의 처리 비용 전술"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 관측한 증상 | 먼저 검토할 전술 | 바꾸는 대상 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "관측한 병목과 자원 수요 통제 전술을 비교하는 표",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand의 처리 비용 전술"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 배송 조회가 중계 서비스를 거치며 왕복이 늘어난다. | 연산 오버헤드 감소 | 호출 경로와 배치 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "배송 조회에서 중계 호출 비용이 커진 가상 사례",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Reduce computational overhead"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 동영상 추천의 일부 요청에서 후보 탐색이 오래 걸린다. | 실행 시간 제한 | 한 건의 시간과 작업량, 예산 소진 시 응답 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 추천 요청에서 길어지는 후보 탐색에 예산을 두는 사례",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Bound execution times"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 최신 주문 20건을 보여 주기 위해 해당 회원의 주문을 모두 읽고 정렬한다. | 자원 사용 효율 향상 | 질의의 접근 경로와 자료구조 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정렬에 맞는 인덱스를 선택하기 전 주문 조회의 가상 후보 처리 경로",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html",
+      "locator": "Use of Indexes to Satisfy ORDER BY · 첫 인덱스 열의 동등 조건과 뒷열 정렬, 비용에 따른 경로 선택"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 최신 주문 20건을 보여 주기 위해 해당 회원의 주문을 모두 읽고 정렬한다. | 자원 사용 효율 향상 | 질의의 접근 경로와 자료구조 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정렬에 맞는 인덱스를 선택하기 전 주문 조회의 가상 후보 처리 경로",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html",
+      "locator": "LIMIT Query Optimization · 인덱스 순서 사용 시 조기 종료, ORDER BY 동률과 결정적 순서를 위한 추가 정렬 키"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "트레이스로 중계·통신·DB 접근에 걸린 시간을 구분하고, 프로파일링과 실행 계획으로 연산이나 질의의 비용을 좁힌다. 순차 경로에서 전체 시간의 10%를 차지하는 구간을 두 배 빠르게 하면, 나머지 시간이 같을 때 전체 시간은 5% 줄어든다. 응답 시간에 크게 기여하는 구간부터 개선한다. [OpenTelemetry · 트레이스와 스팬](https://opentelemetry.io/docs/concepts/signals/traces/#spans) · [암달의 법칙 원문](https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "트레이스·실행 계획으로 병목을 분석. 순차 경로의 예시 계산은 0.90 + 0.10 ÷ 2 = 0.95",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/#spans",
+      "locator": "Spans, Span Kind · 작업별 시작·종료 시각과 Client·Server 작업의 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "트레이스로 중계·통신·DB 접근에 걸린 시간을 구분하고, 프로파일링과 실행 계획으로 연산이나 질의의 비용을 좁힌다. 순차 경로에서 전체 시간의 10%를 차지하는 구간을 두 배 빠르게 하면, 나머지 시간이 같을 때 전체 시간은 5% 줄어든다. 응답 시간에 크게 기여하는 구간부터 개선한다. [OpenTelemetry · 트레이스와 스팬](https://opentelemetry.io/docs/concepts/signals/traces/#spans) · [암달의 법칙 원문](https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "트레이스·실행 계획으로 병목을 분석. 순차 경로의 예시 계산은 0.90 + 0.10 ÷ 2 = 0.95",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/explain.html",
+      "locator": "Obtaining Information with EXPLAIN ANALYZE · 실제 반복자별 결과 행 수, 소요 시간, 반복 횟수"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "트레이스로 중계·통신·DB 접근에 걸린 시간을 구분하고, 프로파일링과 실행 계획으로 연산이나 질의의 비용을 좁힌다. 순차 경로에서 전체 시간의 10%를 차지하는 구간을 두 배 빠르게 하면, 나머지 시간이 같을 때 전체 시간은 5% 줄어든다. 응답 시간에 크게 기여하는 구간부터 개선한다. [OpenTelemetry · 트레이스와 스팬](https://opentelemetry.io/docs/concepts/signals/traces/#spans) · [암달의 법칙 원문](https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "트레이스·실행 계획으로 병목을 분석. 순차 경로의 예시 계산은 0.90 + 0.10 ÷ 2 = 0.95",
+    "source": {
+      "url": "https://www.cs.cmu.edu/~18742/papers/Amdahl1967.pdf",
+      "locator": "Spring Joint Computer Conference 1967, 483쪽 · 전체 시간에서 개선되는 부분의 비중이 개선 효과를 좌우"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "배송 상태 조회에서 공통 중계가 요청과 응답을 주로 전달한다면, 해당 경로에서 주문 API가 배송 API를 직접 호출하는 방안을 검토한다. 중계 호출과 추가 네트워크 왕복을 줄일 수 있고, 통신이 잦은 구성 요소를 가까이 배치하는 방법도 있다. [연산 오버헤드 감소 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 배송 조회에서 전달만 하는 중계를 우회하거나 통신 자원을 가까이 배치",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Reduce computational overhead"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "중계가 맡던 인증·로깅·응답 형식 변환의 담당과 동작을 확인하고, 직접 호출이 서비스 간 의존성에 주는 영향을 검토한다. 응답 계약과 공통 정책의 유지 여부는 호출 수, 구간별 시간, API 지연과 함께 확인한다. [중계와 결합도](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=36)",
+    "checked_on": "2026-12-02",
+    "applies_to": "직접 호출로 바꿀 때의 서비스 결합과 공통 정책 이전, 호출 경로 확인",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=36",
+      "locator": "Designing Software Architectures 2판, 3.5.1, 47–48쪽 · Reduce Coupling → Use an intermediary"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "중계가 맡던 인증·로깅·응답 형식 변환의 담당과 동작을 확인하고, 직접 호출이 서비스 간 의존성에 주는 영향을 검토한다. 응답 계약과 공통 정책의 유지 여부는 호출 수, 구간별 시간, API 지연과 함께 확인한다. [중계와 결합도](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=36)",
+    "checked_on": "2026-12-02",
+    "applies_to": "직접 호출로 바꿀 때의 서비스 결합과 공통 정책 이전, 호출 경로 확인",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/#spans",
+      "locator": "Spans, Span Kind · 작업별 시작·종료 시각과 Client·Server 작업의 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "가상 사례의 단일 트레이스는 320 ms였고, 중계를 경유하며 든 시간은 약 180 ms였다고 가정한다. 직접 호출 경로의 예시 트레이스는 약 160 ms다. 트레이스는 지연이 발생한 구간을 찾는 데 쓰고, 서버 측 p95는 같은 조건의 여러 요청을 모아 따로 비교한다. [Google SRE · 지연 분포 집계](https://sre.google/sre-book/service-level-objectives/#aggregation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 배송 트레이스의 구간과 여러 요청의 p95를 별도 측정. 시간 수치는 가상 사례",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/#spans",
+      "locator": "Spans, Span Kind · 작업별 시작·종료 시각과 Client·Server 작업의 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "가상 사례의 단일 트레이스는 320 ms였고, 중계를 경유하며 든 시간은 약 180 ms였다고 가정한다. 직접 호출 경로의 예시 트레이스는 약 160 ms다. 트레이스는 지연이 발생한 구간을 찾는 데 쓰고, 서버 측 p95는 같은 조건의 여러 요청을 모아 따로 비교한다. [Google SRE · 지연 분포 집계](https://sre.google/sre-book/service-level-objectives/#aggregation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 배송 트레이스의 구간과 여러 요청의 p95를 별도 측정. 시간 수치는 가상 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 다수 요청의 응답 시간 분포와 p95·p99"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "개인화 추천에서 후보 모두를 평가하는 비용이 입력에 따라 커지면, 탐색에 150 ms의 시간 예산과 후보 수 상한을 둘 수 있다. 작업 코드는 후보를 일정 단위로 처리하며 한도를 확인하고, 먼저 도달한 한도에서 탐색을 멈춘다. 응답 조립에 쓸 시간도 남겨 둔다. [실행 시간 제한 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 추천 서비스의 후보 탐색 시간과 후보 수 제한. 150 ms는 예시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Bound execution times"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "개인화 추천에서 후보 모두를 평가하는 비용이 입력에 따라 커지면, 탐색에 150 ms의 시간 예산과 후보 수 상한을 둘 수 있다. 작업 코드는 후보를 일정 단위로 처리하며 한도를 확인하고, 먼저 도달한 한도에서 탐색을 멈춘다. 응답 조립에 쓸 시간도 남겨 둔다. [실행 시간 제한 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 추천 서비스의 후보 탐색 시간과 후보 수 제한. 150 ms는 예시",
+    "source": {
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "locator": "Deadlines on the Client, Deadlines on the Server 및 Deadline Propagation · 마감 초과 후 서버의 작업 중단 책임"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "예산 안에 충분한 후보를 모으면 탐색 결과로 응답한다. 후보가 부족할 때는 부분 결과, 사전 계산한 대체 추천, 기본값, 오류 중 서비스가 허용할 응답을 정한다. p95·p99와 함께 예산 내 완료율, 대체 응답 비율, 클릭률 같은 품질 지표를 확인한다. [Google SRE · 과부하 시 응답 품질 조정](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "추천 탐색 예산에 따른 결과 정책과 지연·품질 지표를 함께 관측",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation",
+      "locator": "Load Shedding and Graceful Degradation · 일부 데이터 탐색과 덜 정확한 순위 계산으로 작업량 조정"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "예산 안에 충분한 후보를 모으면 탐색 결과로 응답한다. 후보가 부족할 때는 부분 결과, 사전 계산한 대체 추천, 기본값, 오류 중 서비스가 허용할 응답을 정한다. p95·p99와 함께 예산 내 완료율, 대체 응답 비율, 클릭률 같은 품질 지표를 확인한다. [Google SRE · 과부하 시 응답 품질 조정](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "추천 탐색 예산에 따른 결과 정책과 지연·품질 지표를 함께 관측",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 다수 요청의 응답 시간 분포와 p95·p99"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "호출 측 타임아웃은 응답을 기다리는 시간을 제한한다. 예를 들어 호출자가 3초에 대기를 끝낸 뒤에도 서버 계산이 계속 자원을 쓸 수 있다. 서버 작업까지 끝내려면 작업 코드가 마감 시각이나 취소 신호를 확인해 협력적으로 중단하고, 필요하면 하위 호출에도 남은 시간과 취소를 전달한다. 취소 요청 뒤 실제로 작업이 끝나고 자원이 반환되기까지의 시간도 확인한다. [gRPC · 마감 시각](https://grpc.io/docs/guides/deadlines/) · [gRPC · 취소 전파](https://grpc.io/docs/guides/cancellation/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "호출자의 대기 종료, 서버 작업 중단 책임과 자원 정리의 시점을 구분",
+    "source": {
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "locator": "Deadlines on the Client, Deadlines on the Server 및 Deadline Propagation · 마감 초과 후 서버의 작업 중단 책임"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "호출 측 타임아웃은 응답을 기다리는 시간을 제한한다. 예를 들어 호출자가 3초에 대기를 끝낸 뒤에도 서버 계산이 계속 자원을 쓸 수 있다. 서버 작업까지 끝내려면 작업 코드가 마감 시각이나 취소 신호를 확인해 협력적으로 중단하고, 필요하면 하위 호출에도 남은 시간과 취소를 전달한다. 취소 요청 뒤 실제로 작업이 끝나고 자원이 반환되기까지의 시간도 확인한다. [gRPC · 마감 시각](https://grpc.io/docs/guides/deadlines/) · [gRPC · 취소 전파](https://grpc.io/docs/guides/cancellation/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "호출자의 대기 종료, 서버 작업 중단 책임과 자원 정리의 시점을 구분",
+    "source": {
+      "url": "https://grpc.io/docs/guides/cancellation/",
+      "locator": "Overview 및 Cancelling an RPC Call on the Client Side · 핸들러의 취소 확인과 하위 RPC 전파"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "Elasticsearch 검색의 timeout은 각 샤드의 쿼리 단계에 적용된다. 부분 결과를 허용하는 설정에서는 시간 초과 시 그때까지 수집한 결과가 반환될 수 있으며, 응답의 timed_out으로 확인할 수 있다. 호출 측에서는 전송과 후속 처리까지 포함한 응답 시간을 별도로 관리한다. [Elastic · 검색 타임아웃](https://www.elastic.co/docs/solutions/search/the-search-api#search-timeout) · [Elastic · 부분 결과 설정](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search)",
+    "checked_on": "2026-12-02",
+    "applies_to": "Elasticsearch 검색 API의 샤드 쿼리 단계 timeout 및 부분 응답",
+    "source": {
+      "url": "https://www.elastic.co/docs/solutions/search/the-search-api#search-timeout",
+      "locator": "Search timeout · 샤드별 쿼리 단계 제한과 timed_out 응답"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "Elasticsearch 검색의 timeout은 각 샤드의 쿼리 단계에 적용된다. 부분 결과를 허용하는 설정에서는 시간 초과 시 그때까지 수집한 결과가 반환될 수 있으며, 응답의 timed_out으로 확인할 수 있다. 호출 측에서는 전송과 후속 처리까지 포함한 응답 시간을 별도로 관리한다. [Elastic · 검색 타임아웃](https://www.elastic.co/docs/solutions/search/the-search-api#search-timeout) · [Elastic · 부분 결과 설정](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search)",
+    "checked_on": "2026-12-02",
+    "applies_to": "Elasticsearch 검색 API의 샤드 쿼리 단계 timeout 및 부분 응답",
+    "source": {
+      "url": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search",
+      "locator": "Run a search → allow_partial_search_results · 샤드 시간 초과 시 부분 응답을 허용하는 조건"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "MySQL 8.4에서 회원 ID가 같은 주문 중 주문일 내림차순으로 최신 20건을 조회한다고 가정한다. 회원 ID 단일 인덱스를 사용하는 계획은 후보를 읽어 별도로 정렬할 수 있다. 회원 ID를 앞에 둔 (회원 ID, 주문일) 복합 인덱스가 정렬 순서를 제공하고 옵티마이저가 그 경로를 선택하면, 별도 정렬을 생략하고 20건을 찾은 시점에 읽기를 끝낼 수 있다. 주문일이 같은 행의 순서까지 정해야 한다면 주문 ID를 마지막 정렬 키로 명시하고 그에 맞는 인덱스를 검토한다. [MySQL 8.4 · ORDER BY 최적화](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [MySQL 8.4 · LIMIT 최적화](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4의 회원 동등 조건과 주문일 내림차순 LIMIT 20을 처리하는 복합 인덱스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html",
+      "locator": "Use of Indexes to Satisfy ORDER BY · 첫 인덱스 열의 동등 조건과 뒷열 정렬, 비용에 따른 경로 선택"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "MySQL 8.4에서 회원 ID가 같은 주문 중 주문일 내림차순으로 최신 20건을 조회한다고 가정한다. 회원 ID 단일 인덱스를 사용하는 계획은 후보를 읽어 별도로 정렬할 수 있다. 회원 ID를 앞에 둔 (회원 ID, 주문일) 복합 인덱스가 정렬 순서를 제공하고 옵티마이저가 그 경로를 선택하면, 별도 정렬을 생략하고 20건을 찾은 시점에 읽기를 끝낼 수 있다. 주문일이 같은 행의 순서까지 정해야 한다면 주문 ID를 마지막 정렬 키로 명시하고 그에 맞는 인덱스를 검토한다. [MySQL 8.4 · ORDER BY 최적화](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [MySQL 8.4 · LIMIT 최적화](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4의 회원 동등 조건과 주문일 내림차순 LIMIT 20을 처리하는 복합 인덱스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html",
+      "locator": "LIMIT Query Optimization · 인덱스 순서 사용 시 조기 종료, ORDER BY 동률과 결정적 순서를 위한 추가 정렬 키"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "EXPLAIN에서 선택된 인덱스와 별도 정렬을 뜻하는 Using filesort 표시를 확인한다. EXPLAIN ANALYZE에서 실제 실행 단계별 행 수와 시간을 보고, 슬로우 쿼리 로그의 Rows_examined로 서버 계층이 검사한 행 수도 비교할 수 있다. 인덱스를 추가하면 저장 공간과 쓰기 시 갱신 비용이 늘 수 있으므로 주문 저장 지연도 측정한다. [MySQL 8.4 · EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL 8.4 · 슬로우 쿼리 로그](https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html) · [MySQL 8.4 · 인덱스 비용](https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4에서 실행 계획과 실제 데이터 접근 행 수를 확인하고 쓰기 및 공간 비용을 비교",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html",
+      "locator": "ORDER BY Execution Plan Information Available · EXPLAIN의 Using filesort 표시"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "EXPLAIN에서 선택된 인덱스와 별도 정렬을 뜻하는 Using filesort 표시를 확인한다. EXPLAIN ANALYZE에서 실제 실행 단계별 행 수와 시간을 보고, 슬로우 쿼리 로그의 Rows_examined로 서버 계층이 검사한 행 수도 비교할 수 있다. 인덱스를 추가하면 저장 공간과 쓰기 시 갱신 비용이 늘 수 있으므로 주문 저장 지연도 측정한다. [MySQL 8.4 · EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL 8.4 · 슬로우 쿼리 로그](https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html) · [MySQL 8.4 · 인덱스 비용](https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4에서 실행 계획과 실제 데이터 접근 행 수를 확인하고 쓰기 및 공간 비용을 비교",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/explain.html",
+      "locator": "Obtaining Information with EXPLAIN ANALYZE · 실제 반복자별 결과 행 수, 소요 시간, 반복 횟수"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "EXPLAIN에서 선택된 인덱스와 별도 정렬을 뜻하는 Using filesort 표시를 확인한다. EXPLAIN ANALYZE에서 실제 실행 단계별 행 수와 시간을 보고, 슬로우 쿼리 로그의 Rows_examined로 서버 계층이 검사한 행 수도 비교할 수 있다. 인덱스를 추가하면 저장 공간과 쓰기 시 갱신 비용이 늘 수 있으므로 주문 저장 지연도 측정한다. [MySQL 8.4 · EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL 8.4 · 슬로우 쿼리 로그](https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html) · [MySQL 8.4 · 인덱스 비용](https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4에서 실행 계획과 실제 데이터 접근 행 수를 확인하고 쓰기 및 공간 비용을 비교",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html",
+      "locator": "The Slow Query Log · Rows_examined는 서버 계층에서 검사한 행 개수"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "EXPLAIN에서 선택된 인덱스와 별도 정렬을 뜻하는 Using filesort 표시를 확인한다. EXPLAIN ANALYZE에서 실제 실행 단계별 행 수와 시간을 보고, 슬로우 쿼리 로그의 Rows_examined로 서버 계층이 검사한 행 수도 비교할 수 있다. 인덱스를 추가하면 저장 공간과 쓰기 시 갱신 비용이 늘 수 있으므로 주문 저장 지연도 측정한다. [MySQL 8.4 · EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL 8.4 · 슬로우 쿼리 로그](https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html) · [MySQL 8.4 · 인덱스 비용](https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4에서 실행 계획과 실제 데이터 접근 행 수를 확인하고 쓰기 및 공간 비용을 비교",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html",
+      "locator": "Optimization and Indexes · 추가 공간과 변경 시 인덱스 갱신 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "메모리에서 같은 목록을 반복해서 훑는 작업도 해시맵을 한 번 만들어 키로 조회하도록 바꿀 수 있다. 키가 얼마나 고르게 분산되는지와 해시맵을 구성하고 유지하는 비용을 함께 확인한다. [MIT · 해시 테이블](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "메모리 내 반복 탐색을 해시 조회로 바꿀 때의 키 분포와 구축·공간 비용",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/ce9e94705b914598ce78a00a70a1f734_MIT6_006S20_lec4.pdf",
+      "locator": "Lecture 4: Hashing → Chaining, Universal Hashing, Dynamic Hash Tables · 평균 조회와 해시 테이블 구축 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "세 가상 사례는 서버 측 p95 300 ms 이하를 공통 목표로 둔다. 아래 값은 같은 요청 유형과 데이터 규모, 부하 조건에서 전후를 비교하는 예시다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 조건에서 전후 서버 측 p95와 공통 가상 목표를 비교",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "General testing guidelines 및 Capacity planning versus overload testing · 통제된 조건에서 지연 목표와 처리 용량 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "세 가상 사례는 서버 측 p95 300 ms 이하를 공통 목표로 둔다. 아래 값은 같은 요청 유형과 데이터 규모, 부하 조건에서 전후를 비교하는 예시다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 조건에서 전후 서버 측 p95와 공통 가상 목표를 비교",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 다수 요청의 응답 시간 분포와 p95·p99"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 사례 | 서버 측 p95 예시 | 함께 확인할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 p95와 변경 비용을 비교하는 표",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "General testing guidelines 및 Capacity planning versus overload testing · 통제된 조건에서 지연 목표와 처리 용량 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 사례 | 서버 측 p95 예시 | 함께 확인할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 p95와 변경 비용을 비교하는 표",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 다수 요청의 응답 시간 분포와 p95·p99"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 배송 상태 조회 | 480 ms → 250 ms | 호출 수와 중계 구간 감소, 로깅·응답 형식 이관 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 배송 조회의 서버 측 p95, 경유 비용과 정책 이관 관측. 수치는 예시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Reduce computational overhead"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 배송 상태 조회 | 480 ms → 250 ms | 호출 수와 중계 구간 감소, 로깅·응답 형식 이관 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 배송 조회의 서버 측 p95, 경유 비용과 정책 이관 관측. 수치는 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 다수 요청의 응답 시간 분포와 p95·p99"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 배송 상태 조회 | 480 ms → 250 ms | 호출 수와 중계 구간 감소, 로깅·응답 형식 이관 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 배송 조회의 서버 측 p95, 경유 비용과 정책 이관 관측. 수치는 예시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=36",
+      "locator": "Designing Software Architectures 2판, 3.5.1, 47–48쪽 · Reduce Coupling → Use an intermediary"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 개인화 추천 | 900 ms → 280 ms | 탐색 예산 내 완료율 96%, 대체 추천 비율 약 4%, 클릭률 변화 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 추천 API의 서버 측 p95, 예산 내 완료율과 대체 추천 품질. 수치는 예시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Bound execution times"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 개인화 추천 | 900 ms → 280 ms | 탐색 예산 내 완료율 96%, 대체 추천 비율 약 4%, 클릭률 변화 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 추천 API의 서버 측 p95, 예산 내 완료율과 대체 추천 품질. 수치는 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation",
+      "locator": "Load Shedding and Graceful Degradation · 일부 데이터 탐색과 덜 정확한 순위 계산으로 작업량 조정"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 개인화 추천 | 900 ms → 280 ms | 탐색 예산 내 완료율 96%, 대체 추천 비율 약 4%, 클릭률 변화 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 추천 API의 서버 측 p95, 예산 내 완료율과 대체 추천 품질. 수치는 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 다수 요청의 응답 시간 분포와 p95·p99"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 주문 내역 조회 | 1.1초 → 45 ms | 조회가 검사한 행 수 수만 건 → 20건, 주문 저장 p95와 인덱스 공간의 변화 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 주문 조회의 p95, 검사한 행 수와 인덱스 유지 비용. 수치는 예시",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html",
+      "locator": "Use of Indexes to Satisfy ORDER BY · 첫 인덱스 열의 동등 조건과 뒷열 정렬, 비용에 따른 경로 선택"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 주문 내역 조회 | 1.1초 → 45 ms | 조회가 검사한 행 수 수만 건 → 20건, 주문 저장 p95와 인덱스 공간의 변화 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 주문 조회의 p95, 검사한 행 수와 인덱스 유지 비용. 수치는 예시",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html",
+      "locator": "LIMIT Query Optimization · 인덱스 순서 사용 시 조기 종료, ORDER BY 동률과 결정적 순서를 위한 추가 정렬 키"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "| 주문 내역 조회 | 1.1초 → 45 ms | 조회가 검사한 행 수 수만 건 → 20건, 주문 저장 p95와 인덱스 공간의 변화 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 주문 조회의 p95, 검사한 행 수와 인덱스 유지 비용. 수치는 예시",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html",
+      "locator": "Optimization and Indexes · 추가 공간과 변경 시 인덱스 갱신 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "요청량과 건당 처리 비용을 조절한 뒤에도 성능 목표에 미달하면 자원이 어디에서 부족한지, 독립적인 작업이 어디에서 차례로 대기하는지 확인한다. 자원 증설은 병목 자원의 처리 여유를 늘리고, 동시성 도입은 독립적인 작업의 실행과 대기를 겹친다. [자원 관리 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "병목 자원의 여유를 늘리거나 독립 작업의 실행과 대기를 겹치는 자원 관리 전술",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 관측한 증상 | 먼저 확인할 것 | 검토할 전술 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원 지표·트레이스·전술 비교표",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary 및 Metrics · CPU, 메모리, 저장소 I/O와 네트워크의 사용률·포화"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 관측한 증상 | 먼저 확인할 것 | 검토할 전술 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원 지표·트레이스·전술 비교표",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| CPU가 포화되고 실행할 작업이 밀린다. | 코어별 사용률과 실행 대기, 워커의 동시 실행 한도 | 처리기 사양이나 코어 수 증설 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "CPU 포화와 실행 대기열을 확인해 처리 자원 증설을 검토",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary 및 Metrics · CPU, 메모리, 저장소 I/O와 네트워크의 사용률·포화"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| CPU가 포화되고 실행할 작업이 밀린다. | 코어별 사용률과 실행 대기, 워커의 동시 실행 한도 | 처리기 사양이나 코어 수 증설 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "CPU 포화와 실행 대기열을 확인해 처리 자원 증설을 검토",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Increase resources 및 Maintain multiple copies of computations"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 메모리가 부족해 스왑에서 읽고 쓰는 작업이 잦다. | 메모리 압박과 스왑 입출력 | 메모리 증설 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "메모리 압박과 스왑 입출력으로 메모리 부족을 확인",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary 및 Metrics · CPU, 메모리, 저장소 I/O와 네트워크의 사용률·포화"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 메모리가 부족해 스왑에서 읽고 쓰는 작업이 잦다. | 메모리 압박과 스왑 입출력 | 메모리 증설 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "메모리 압박과 스왑 입출력으로 메모리 부족을 확인",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Increase resources 및 Maintain multiple copies of computations"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 저장소나 네트워크가 처리량 한도에 닿는다. | 스토리지 I/O 대기와 IOPS, 네트워크 사용량과 대역폭 | 병목 장치의 I/O 용량 확충 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "저장소와 네트워크 I/O의 포화가 확인된 경우 용량을 변경",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary 및 Metrics · CPU, 메모리, 저장소 I/O와 네트워크의 사용률·포화"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 저장소나 네트워크가 처리량 한도에 닿는다. | 스토리지 I/O 대기와 IOPS, 네트워크 사용량과 대역폭 | 병목 장치의 I/O 용량 확충 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "저장소와 네트워크 I/O의 포화가 확인된 경우 용량을 변경",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 독립적인 작업이나 외부 응답을 차례로 기다린다. | 선행 결과가 필요한지와 외부 호출이 지연에 차지하는 비중 | 동시성 도입 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "외부 I/O에 의존하며 서로 독립인 작업의 대기를 겹침",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces 및 Spans · 호출별 작업과 시작·종료 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 독립적인 작업이나 외부 응답을 차례로 기다린다. | 선행 결과가 필요한지와 외부 호출이 지연에 차지하는 비중 | 동시성 도입 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "외부 I/O에 의존하며 서로 독립인 작업의 대기를 겹침",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Introduce concurrency"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 앱 CPU는 여유롭고 DB 호출이 오래 걸린다. | DB 자원과 질의 실행, I/O 및 연결 획득 대기 | DB 쪽 병목부터 진단 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "애플리케이션과 DB 경로의 지연을 나누고 자원 풀의 경합을 확인",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces 및 Spans · 호출별 작업과 시작·종료 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 앱 CPU는 여유롭고 DB 호출이 오래 걸린다. | DB 자원과 질의 실행, I/O 및 연결 획득 대기 | DB 쪽 병목부터 진단 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "애플리케이션과 DB 경로의 지연을 나누고 자원 풀의 경합을 확인",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Software · 공유 자원과 풀의 사용률, 대기하는 작업의 수"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "사용률과 대기 지표를 같은 구간에서 비교하고, 트레이스로 지연이 늘어난 구간을 좁힌 뒤 변경 대상을 고른다. [Brendan Gregg · USE Method](https://www.brendangregg.com/usemethod.html) · [OpenTelemetry · 트레이스](https://opentelemetry.io/docs/concepts/signals/traces/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 구간의 사용률·대기와 요청 트레이스로 병목을 좁힘",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary 및 Metrics · CPU, 메모리, 저장소 I/O와 네트워크의 사용률·포화"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "사용률과 대기 지표를 같은 구간에서 비교하고, 트레이스로 지연이 늘어난 구간을 좁힌 뒤 변경 대상을 고른다. [Brendan Gregg · USE Method](https://www.brendangregg.com/usemethod.html) · [OpenTelemetry · 트레이스](https://opentelemetry.io/docs/concepts/signals/traces/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 구간의 사용률·대기와 요청 트레이스로 병목을 좁힘",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces 및 Spans · 호출별 작업과 시작·종료 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "가상의 동영상 서비스는 업로드 API가 접수 응답을 보내고, 워커가 큐의 인코딩 작업을 끝낸다. 성능 목표는 피크 부하 시험에서 작업의 접수부터 인코딩 완료까지 p95 3분 이하다. 업로드의 HTTP 응답 시간은 접수 응답까지 별도로 잰다. [Microsoft · 비동기 요청과 응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 인코딩에서 HTTP 접수 응답과 접수부터 완료까지의 목표를 구분. 3분은 예시 목표",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+      "locator": "Solution · HTTP 접수 응답과 큐를 거친 작업 완료 시점"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "가상의 동영상 서비스는 업로드 API가 접수 응답을 보내고, 워커가 큐의 인코딩 작업을 끝낸다. 성능 목표는 피크 부하 시험에서 작업의 접수부터 인코딩 완료까지 p95 3분 이하다. 업로드의 HTTP 응답 시간은 접수 응답까지 별도로 잰다. [Microsoft · 비동기 요청과 응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 인코딩에서 HTTP 접수 응답과 접수부터 완료까지의 목표를 구분. 3분은 예시 목표",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation 및 Standardize Indicators · 전체 응답 시간 분포의 백분위와 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "CPU 포화가 적체의 원인으로 확인되어 워커의 사양을 2 vCPU에서 4 vCPU로 수직 증설하고, 추가 코어를 활용하도록 동시 실행 수를 2개에서 4개로 조정한다. 같은 기능의 워커를 여러 인스턴스에 두고 작업을 나누는 방식은 연산 사본 유지 전술에 해당한다. [자원 증설과 연산 사본 유지](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 인코딩 워커의 수직 증설과 실행 슬롯 조정, 여러 인스턴스로 나누는 전술의 구분",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Increase resources 및 Maintain multiple copies of computations"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "CPU 포화가 적체의 원인으로 확인되어 워커의 사양을 2 vCPU에서 4 vCPU로 수직 증설하고, 추가 코어를 활용하도록 동시 실행 수를 2개에서 4개로 조정한다. 같은 기능의 워커를 여러 인스턴스에 두고 작업을 나누는 방식은 연산 사본 유지 전술에 해당한다. [자원 증설과 연산 사본 유지](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 인코딩 워커의 수직 증설과 실행 슬롯 조정, 여러 인스턴스로 나누는 전술의 구분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 시간당 80건을 넣은 가상 시험 | 적용 전 | 적용 후 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일한 시간당 80건 유입에서 적용 전후를 비교하는 가상 시험",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 피크 CPU 사용률 | 92% | 65% |",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 부하에서 CPU 최고 사용률 비교. 수치는 가상 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 인코딩 대기열 | 계속 증가 | 안정 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "공급량이 처리량을 초과하는 경우와 대기열 안정 상태 비교. 결과는 가상 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Problems and considerations · 유입률과 소비율의 차이가 적체를 만들고 하위 자원이 병목이 될 수 있음"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 접수부터 완료까지 p95 | 9분 | 2분 40초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "인코딩 작업 접수부터 완료까지의 p95. 수치는 가상 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+      "locator": "Solution · HTTP 접수 응답과 큐를 거친 작업 완료 시점"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 접수부터 완료까지 p95 | 9분 | 2분 40초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "인코딩 작업 접수부터 완료까지의 p95. 수치는 가상 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation 및 Standardize Indicators · 전체 응답 시간 분포의 백분위와 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 월 비용 추정 | 기준 | 약 1.8배 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "증설 전후 월 비용 추정. 배수는 가상 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage",
+      "locator": "Optimize resource usage · 서비스 요건과 소비 패턴에 따라 자원 규모와 비용을 평가"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "별도 용량 시험에서 충분한 작업을 공급했을 때 최대 처리량이 시간당 60건에서 120건으로 늘었다고 가정한다. 적용 전에는 시간당 80건의 유입이 최대 처리량을 넘었고, 유실이나 거절이 없는 동안 대기열이 쌓였다. 이 사례는 CPU와 실행 슬롯을 함께 늘린 결과다. 코어를 활용할 수 있는 작업 수와 DB·디스크 같은 다음 병목에 따라 실제 증설 효과는 달라진다. [Microsoft · 큐를 이용한 부하 평준화](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "충분한 입력을 공급하는 별도 가상 용량 시험과 동일 유입 시험, 다른 병목의 영향. 처리량은 가상 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "별도 용량 시험에서 충분한 작업을 공급했을 때 최대 처리량이 시간당 60건에서 120건으로 늘었다고 가정한다. 적용 전에는 시간당 80건의 유입이 최대 처리량을 넘었고, 유실이나 거절이 없는 동안 대기열이 쌓였다. 이 사례는 CPU와 실행 슬롯을 함께 늘린 결과다. 코어를 활용할 수 있는 작업 수와 DB·디스크 같은 다음 병목에 따라 실제 증설 효과는 달라진다. [Microsoft · 큐를 이용한 부하 평준화](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "충분한 입력을 공급하는 별도 가상 용량 시험과 동일 유입 시험, 다른 병목의 영향. 처리량은 가상 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Problems and considerations · 유입률과 소비율의 차이가 적체를 만들고 하위 자원이 병목이 될 수 있음"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "별도 용량 시험에서 충분한 작업을 공급했을 때 최대 처리량이 시간당 60건에서 120건으로 늘었다고 가정한다. 적용 전에는 시간당 80건의 유입이 최대 처리량을 넘었고, 유실이나 거절이 없는 동안 대기열이 쌓였다. 이 사례는 CPU와 실행 슬롯을 함께 늘린 결과다. 코어를 활용할 수 있는 작업 수와 DB·디스크 같은 다음 병목에 따라 실제 증설 효과는 달라진다. [Microsoft · 큐를 이용한 부하 평준화](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "충분한 입력을 공급하는 별도 가상 용량 시험과 동일 유입 시험, 다른 병목의 영향. 처리량은 가상 예시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Increase resources 및 Maintain multiple copies of computations"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "대표 작업에서는 대기가 약 7분에서 40초로 줄고 인코딩 자체는 약 2분이라고 가정한다. 이 분해는 단일 작업의 예시다. 목표에 사용하는 p95는 각 작업의 접수부터 완료까지의 시간을 직접 집계한다. [Google SRE · 지연 분포 집계](https://sre.google/sre-book/service-level-objectives/#aggregation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "개별 작업의 대기·처리 분해와 접수부터 완료까지의 백분위 집계를 구분. 수치는 가상 예시",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces 및 Spans · 호출별 작업과 시작·종료 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "대표 작업에서는 대기가 약 7분에서 40초로 줄고 인코딩 자체는 약 2분이라고 가정한다. 이 분해는 단일 작업의 예시다. 목표에 사용하는 p95는 각 작업의 접수부터 완료까지의 시간을 직접 집계한다. [Google SRE · 지연 분포 집계](https://sre.google/sre-book/service-level-objectives/#aggregation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "개별 작업의 대기·처리 분해와 접수부터 완료까지의 백분위 집계를 구분. 수치는 가상 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation 및 Standardize Indicators · 전체 응답 시간 분포의 백분위와 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "가상의 여행 가격 비교 API는 서로 독립적인 A·B·C사에 가격을 요청한다. 한 요청의 외부 응답 시간이 각각 0.4초, 0.6초, 0.5초이고 결과 취합이 0.1초라고 가정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "독립 외부 호출 세 건과 취합 시간의 가상 입력값",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Introduce concurrency"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "가상의 여행 가격 비교 API는 서로 독립적인 A·B·C사에 가격을 요청한다. 한 요청의 외부 응답 시간이 각각 0.4초, 0.6초, 0.5초이고 결과 취합이 0.1초라고 가정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "독립 외부 호출 세 건과 취합 시간의 가상 입력값",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces 및 Spans · 호출별 작업과 시작·종료 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 호출 방식 | 외부 조회 구간 | 취합을 포함한 단일 요청 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "순차·동시 호출을 한 요청의 경과 시간으로 비교",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Introduce concurrency"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 순차 호출 | 0.4 + 0.6 + 0.5 = 1.5초 | 약 1.6초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 단일 트레이스에서 0.4+0.6+0.5=1.5, 1.5+0.1=1.6초",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces 및 Spans · 호출별 작업과 시작·종료 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 동시 호출 | 세 조회를 함께 시작하고 가장 늦은 B사의 응답까지 약 0.6초 대기 | 약 0.7초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 단일 트레이스에서 max(0.4, 0.6, 0.5)=0.6, 0.6+0.1=0.7초",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Introduce concurrency"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 동시 호출 | 세 조회를 함께 시작하고 가장 늦은 B사의 응답까지 약 0.6초 대기 | 약 0.7초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 단일 트레이스에서 max(0.4, 0.6, 0.5)=0.6, 0.6+0.1=0.7초",
+    "source": {
+      "url": "https://barroso.org/publications/TheTailAtScale.pdf",
+      "locator": "Component-Level Variability Amplified By Scale · 동시 하위 호출의 결과 취합과 외부 지연 꼬리"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "이 계산은 동시에 시작할 수 있고 세 응답을 모두 기다리며 추가 오버헤드가 작다는 가정에 따른다. 실제 시험에서는 서버 측 p95와 p99를 집계하고, 각 외부 서비스의 꼬리 지연이 전체 응답에 미치는 영향을 확인한다. [Dean·Barroso · The Tail at Scale 원문](https://barroso.org/publications/TheTailAtScale.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동시 시작 및 전체 응답 대기 모델의 가정과 부하 시험의 백분위 관측",
+    "source": {
+      "url": "https://barroso.org/publications/TheTailAtScale.pdf",
+      "locator": "Component-Level Variability Amplified By Scale · 동시 하위 호출의 결과 취합과 외부 지연 꼬리"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "이 계산은 동시에 시작할 수 있고 세 응답을 모두 기다리며 추가 오버헤드가 작다는 가정에 따른다. 실제 시험에서는 서버 측 p95와 p99를 집계하고, 각 외부 서비스의 꼬리 지연이 전체 응답에 미치는 영향을 확인한다. [Dean·Barroso · The Tail at Scale 원문](https://barroso.org/publications/TheTailAtScale.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동시 시작 및 전체 응답 대기 모델의 가정과 부하 시험의 백분위 관측",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation 및 Standardize Indicators · 전체 응답 시간 분포의 백분위와 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "동시성은 여러 작업의 진행이 시간상 겹치도록 구성하는 방식이다. 한 코어에서도 외부 I/O를 기다리는 사이 다른 호출을 시작할 수 있다. 병렬성은 여러 실행 자원에서 작업이 같은 시각에 실제로 실행되는 특성이다. CPU 중심 작업을 병렬화해 경과 시간을 줄이려면 코어 여유와 작업을 병렬로 실행할 수 있는 구조가 함께 필요하다. [Rob Pike · 동시성과 병렬성](https://go.dev/talks/2012/waza.slide)",
+    "checked_on": "2026-12-02",
+    "applies_to": "한 실행 자원에서 여러 작업의 진행을 겹치는 구성과 실제 병렬 실행의 차이",
+    "source": {
+      "url": "https://go.dev/talks/2012/waza.slide",
+      "locator": "Concurrency plus communication, Concurrent composition 및 Or maybe no parallelization at all · 독립 구성과 실제 동시 실행"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "동시성은 여러 작업의 진행이 시간상 겹치도록 구성하는 방식이다. 한 코어에서도 외부 I/O를 기다리는 사이 다른 호출을 시작할 수 있다. 병렬성은 여러 실행 자원에서 작업이 같은 시각에 실제로 실행되는 특성이다. CPU 중심 작업을 병렬화해 경과 시간을 줄이려면 코어 여유와 작업을 병렬로 실행할 수 있는 구조가 함께 필요하다. [Rob Pike · 동시성과 병렬성](https://go.dev/talks/2012/waza.slide)",
+    "checked_on": "2026-12-02",
+    "applies_to": "한 실행 자원에서 여러 작업의 진행을 겹치는 구성과 실제 병렬 실행의 차이",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Introduce concurrency"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "세 곳 중 하나가 타임아웃되면 성공한 가격만 보여 줄지, 기존 가격으로 대체할지, 오류로 처리할지 정한다. 이 예시는 성공한 곳의 가격만 반환한다. 전체 요청의 시간 예산에 맞춰 외부 호출별 타임아웃과 결과 취합에 쓸 시간을 정한다. [Google SRE · 과부하 시 응답 품질 조정](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation) · [Google SRE · 마감 시각](https://sre.google/sre-book/addressing-cascading-failures/#latency-and-deadlines)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 가격 조회에서 부분 응답 정책과 외부 호출별 시간 예산",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation",
+      "locator": "Load Shedding and Graceful Degradation · 동시 처리 요청의 한도와 품질을 낮춘 응답"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "세 곳 중 하나가 타임아웃되면 성공한 가격만 보여 줄지, 기존 가격으로 대체할지, 오류로 처리할지 정한다. 이 예시는 성공한 곳의 가격만 반환한다. 전체 요청의 시간 예산에 맞춰 외부 호출별 타임아웃과 결과 취합에 쓸 시간을 정한다. [Google SRE · 과부하 시 응답 품질 조정](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation) · [Google SRE · 마감 시각](https://sre.google/sre-book/addressing-cascading-failures/#latency-and-deadlines)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 가격 조회에서 부분 응답 정책과 외부 호출별 시간 예산",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#latency-and-deadlines",
+      "locator": "Latency and Deadlines 및 Deadline propagation · 남은 시간 예산을 하위 호출에 적용"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "Java 21에서는 HttpClient.sendAsync로 각 호출을 시작하고 CompletableFuture.allOf로 완료 시점을 모을 수 있다. allOf는 모든 입력이 끝났을 때 완료하며, 입력 중 하나라도 예외로 끝나면 반환된 Future도 예외로 완료한다. 부분 응답을 쓰려면 각 호출의 예외·타임아웃과 HTTP 상태를 개별적으로 판단한 뒤 성공 결과를 모은다. [Java 21 · HttpClient](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html) · [Java 21 · CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "Java SE 21 HttpClient 및 CompletableFuture로 비동기 호출 후 성공 및 실패를 개별 처리",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html",
+      "locator": "HttpClient.sendAsync · 비동기 호출과 응답 상태, I/O 예외"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "Java 21에서는 HttpClient.sendAsync로 각 호출을 시작하고 CompletableFuture.allOf로 완료 시점을 모을 수 있다. allOf는 모든 입력이 끝났을 때 완료하며, 입력 중 하나라도 예외로 끝나면 반환된 Future도 예외로 완료한다. 부분 응답을 쓰려면 각 호출의 예외·타임아웃과 HTTP 상태를 개별적으로 판단한 뒤 성공 결과를 모은다. [Java 21 · HttpClient](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html) · [Java 21 · CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "Java SE 21 HttpClient 및 CompletableFuture로 비동기 호출 후 성공 및 실패를 개별 처리",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+      "locator": "allOf 및 handle · 모든 입력 완료, 예외 전파와 호출별 결과 처리"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "Java 21에서는 HttpClient.sendAsync로 각 호출을 시작하고 CompletableFuture.allOf로 완료 시점을 모을 수 있다. allOf는 모든 입력이 끝났을 때 완료하며, 입력 중 하나라도 예외로 끝나면 반환된 Future도 예외로 완료한다. 부분 응답을 쓰려면 각 호출의 예외·타임아웃과 HTTP 상태를 개별적으로 판단한 뒤 성공 결과를 모은다. [Java 21 · HttpClient](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html) · [Java 21 · CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "Java SE 21 HttpClient 및 CompletableFuture로 비동기 호출 후 성공 및 실패를 개별 처리",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpRequest.Builder.html#timeout(java.time.Duration)",
+      "locator": "timeout(Duration) · 요청별 응답 제한 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "재시도가 없으면 검색 한 건당 외부 호출은 두 방식 모두 3건이다. 이 사례에서 한 검색이 동시에 진행하는 외부 호출은 최대 1건에서 3건으로 늘어난다. 피크 구간에 외부 서비스로 호출이 몰릴 수 있으므로 서비스별로 진행 중인 호출 수에 상한을 두고, 연결 사용량과 외부 오류·타임아웃을 관측한다. [Google SRE · 포화와 과부하 대응](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 순차·동시 호출의 건수와 최대 동시 호출 수, 의존 서비스별 진행 중 요청 제한",
+    "source": {
+      "url": "https://barroso.org/publications/TheTailAtScale.pdf",
+      "locator": "Component-Level Variability Amplified By Scale · 동시 하위 호출의 결과 취합과 외부 지연 꼬리"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "재시도가 없으면 검색 한 건당 외부 호출은 두 방식 모두 3건이다. 이 사례에서 한 검색이 동시에 진행하는 외부 호출은 최대 1건에서 3건으로 늘어난다. 피크 구간에 외부 서비스로 호출이 몰릴 수 있으므로 서비스별로 진행 중인 호출 수에 상한을 두고, 연결 사용량과 외부 오류·타임아웃을 관측한다. [Google SRE · 포화와 과부하 대응](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 순차·동시 호출의 건수와 최대 동시 호출 수, 의존 서비스별 진행 중 요청 제한",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation",
+      "locator": "Load Shedding and Graceful Degradation · 동시 처리 요청의 한도와 품질을 낮춘 응답"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "재시도가 없으면 검색 한 건당 외부 호출은 두 방식 모두 3건이다. 이 사례에서 한 검색이 동시에 진행하는 외부 호출은 최대 1건에서 3건으로 늘어난다. 피크 구간에 외부 서비스로 호출이 몰릴 수 있으므로 서비스별로 진행 중인 호출 수에 상한을 두고, 연결 사용량과 외부 오류·타임아웃을 관측한다. [Google SRE · 포화와 과부하 대응](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 순차·동시 호출의 건수와 최대 동시 호출 수, 의존 서비스별 진행 중 요청 제한",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 가상 사례 | 목표와 결과 | 함께 볼 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "측정 구간별 목표와 용량·비용·하위 부하를 함께 비교하는 표",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 가상 사례 | 목표와 결과 | 함께 볼 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "측정 구간별 목표와 용량·비용·하위 부하를 함께 비교하는 표",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation 및 Standardize Indicators · 전체 응답 시간 분포의 백분위와 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 인코딩 워커 증설 | 접수부터 완료까지 p95 3분 이하. 적용 후 2분 40초 | 대기열과 병목 자원 사용률, 월 비용, 별도 시험에서의 최대 처리량 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 인코딩 시험의 접수부터 완료까지 p95와 자원 비용. 수치와 목표는 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 인코딩 워커 증설 | 접수부터 완료까지 p95 3분 이하. 적용 후 2분 40초 | 대기열과 병목 자원 사용률, 월 비용, 별도 시험에서의 최대 처리량 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 인코딩 시험의 접수부터 완료까지 p95와 자원 비용. 수치와 목표는 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+      "locator": "Solution · HTTP 접수 응답과 큐를 거친 작업 완료 시점"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 인코딩 워커 증설 | 접수부터 완료까지 p95 3분 이하. 적용 후 2분 40초 | 대기열과 병목 자원 사용률, 월 비용, 별도 시험에서의 최대 처리량 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 인코딩 시험의 접수부터 완료까지 p95와 자원 비용. 수치와 목표는 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage",
+      "locator": "Optimize resource usage · 서비스 요건과 소비 패턴에 따라 자원 규모와 비용을 평가"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 가격 조회 동시화 | 서버 측 p95 1초 이하. 적용 전 1.8초, 적용 후 0.8초 | 서버 측 p99, 서비스별 동시 호출 수, 오류·타임아웃과 부분 응답 비율 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 가격 비교 시험의 서버 측 p95와 외부 호출 동시성·오류. 수치와 목표는 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 가격 조회 동시화 | 서버 측 p95 1초 이하. 적용 전 1.8초, 적용 후 0.8초 | 서버 측 p99, 서비스별 동시 호출 수, 오류·타임아웃과 부분 응답 비율 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 가격 비교 시험의 서버 측 p95와 외부 호출 동시성·오류. 수치와 목표는 예시",
+    "source": {
+      "url": "https://barroso.org/publications/TheTailAtScale.pdf",
+      "locator": "Component-Level Variability Amplified By Scale · 동시 하위 호출의 결과 취합과 외부 지연 꼬리"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "| 가격 조회 동시화 | 서버 측 p95 1초 이하. 적용 전 1.8초, 적용 후 0.8초 | 서버 측 p99, 서비스별 동시 호출 수, 오류·타임아웃과 부분 응답 비율 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 가격 비교 시험의 서버 측 p95와 외부 호출 동시성·오류. 수치와 목표는 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation 및 Standardize Indicators · 전체 응답 시간 분포의 백분위와 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "입력량과 데이터 조건, 측정 시작점과 끝점을 맞춰 전후를 비교한다. 자원 증설은 추가 용량과 비용을, 동시성 도입은 줄어든 대기와 하위 서비스 부하를 함께 확인한다. [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "전후 비교의 부하와 측정 구간을 통일하고 비용 및 의존 서비스 영향을 확인",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 요청률, 처리량, 지연, 오류와 자원 사용량"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "입력량과 데이터 조건, 측정 시작점과 끝점을 맞춰 전후를 비교한다. 자원 증설은 추가 용량과 비용을, 동시성 도입은 줄어든 대기와 하위 서비스 부하를 함께 확인한다. [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "전후 비교의 부하와 측정 구간을 통일하고 비용 및 의존 서비스 영향을 확인",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation 및 Standardize Indicators · 전체 응답 시간 분포의 백분위와 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "입력량과 데이터 조건, 측정 시작점과 끝점을 맞춰 전후를 비교한다. 자원 증설은 추가 용량과 비용을, 동시성 도입은 줄어든 대기와 하위 서비스 부하를 함께 확인한다. [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "전후 비교의 부하와 측정 구간을 통일하고 비용 및 의존 서비스 영향을 확인",
+    "source": {
+      "url": "https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage",
+      "locator": "Optimize resource usage · 서비스 요건과 소비 패턴에 따라 자원 규모와 비용을 평가"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "연산 사본은 같은 기능을 수행하는 인스턴스에 요청을 나눈다. 데이터 사본은 읽기 복제본이나 캐시로 조회를 분산해 원본의 부하와 접근 지연을 줄인다. 어떤 자원이 병목인지, 사본을 늘린 뒤에도 무엇을 공유하는지 확인하고 적용할 전술을 고른다. [자원 관리의 연산 사본과 데이터 사본](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청을 나누는 연산 사본과 읽기를 분산하는 데이터 사본의 적용",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Maintain multiple copies of computations 및 Maintain multiple copies of data"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "연산 사본은 같은 기능을 수행하는 인스턴스에 요청을 나눈다. 데이터 사본은 읽기 복제본이나 캐시로 조회를 분산해 원본의 부하와 접근 지연을 줄인다. 어떤 자원이 병목인지, 사본을 늘린 뒤에도 무엇을 공유하는지 확인하고 적용할 전술을 고른다. [자원 관리의 연산 사본과 데이터 사본](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청을 나누는 연산 사본과 읽기를 분산하는 데이터 사본의 적용",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out",
+      "locator": "Recommendations · 인스턴스 선호를 피하고 공유 DB 병목과 남은 용량을 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "가상의 온라인 시험 서비스는 답안을 정상적으로 저장하지만 시험 종료 직전 채점 API가 느려진다. 짧은 피크에 초당 60건까지 도착하고, CPU가 포화된 채점 인스턴스 한 대의 최대 처리량은 초당 25건이라고 가정한다. 피크 시험에서 채점 API의 서버 측 p95는 5초이고 목표는 1초 이하다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "짧은 피크에서 채점 인스턴스의 CPU 포화, 처리 한도와 서버 측 p95를 비교. 수치와 목표는 가상 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 같은 부하에서 지연·오류·처리량·자원 포화를 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "로드 밸런서가 같은 채점 기능을 수행하는 인스턴스 3대에 요청을 나눈다. 각 인스턴스가 초당 25건을 처리하고 공유 DB와 로드 밸런서에 여유가 있다고 가정하면 총 처리 용량은 초당 75건이다. 피크인 초당 60건이 고르게 분산되면 각 인스턴스에 초당 약 20건이 들어간다. [로드 밸런서 패턴](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 기능의 무상태 인스턴스 3대에 분산. 균등 분배와 공유 자원 여유를 가정해 3×25=75, 60÷3=20건/초를 계산",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30",
+      "locator": "Designing Software Architectures 2판, 3.3.2.1, 41쪽 · Load Balancer Pattern, 인스턴스 간 분산과 공유 병목"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "로드 밸런서가 같은 채점 기능을 수행하는 인스턴스 3대에 요청을 나눈다. 각 인스턴스가 초당 25건을 처리하고 공유 DB와 로드 밸런서에 여유가 있다고 가정하면 총 처리 용량은 초당 75건이다. 피크인 초당 60건이 고르게 분산되면 각 인스턴스에 초당 약 20건이 들어간다. [로드 밸런서 패턴](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 기능의 무상태 인스턴스 3대에 분산. 균등 분배와 공유 자원 여유를 가정해 3×25=75, 60÷3=20건/초를 계산",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out",
+      "locator": "Recommendations · 인스턴스 선호를 피하고 공유 DB 병목과 남은 용량을 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "다음 요청을 어느 인스턴스가 받아도 처리할 수 있도록, 답안과 채점 결과는 공유 DB에 저장하고 인스턴스가 이어서 처리하는 데 필요한 세션 상태는 공용 저장소에서 읽는다. 채점 서버를 늘리면 공유 DB의 쿼리·연결 대기나 로드 밸런서의 처리 한도가 다음 병목이 될 수 있다. 해당 구성 요소의 부하와 장애 시 우회 경로까지 확인한다. [Microsoft · 수평 확장 설계](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out) · [로드 밸런서의 병목과 장애점](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30)",
+    "checked_on": "2026-12-02",
+    "applies_to": "채점 인스턴스의 세션 상태 외부화, 공유 DB 및 로드 밸런서 병목과 장애 경로를 확인",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/scale-partition#design-application-to-scale",
+      "locator": "Design application to scale · Externalizing session state 및 부하 분배"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "다음 요청을 어느 인스턴스가 받아도 처리할 수 있도록, 답안과 채점 결과는 공유 DB에 저장하고 인스턴스가 이어서 처리하는 데 필요한 세션 상태는 공용 저장소에서 읽는다. 채점 서버를 늘리면 공유 DB의 쿼리·연결 대기나 로드 밸런서의 처리 한도가 다음 병목이 될 수 있다. 해당 구성 요소의 부하와 장애 시 우회 경로까지 확인한다. [Microsoft · 수평 확장 설계](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out) · [로드 밸런서의 병목과 장애점](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30)",
+    "checked_on": "2026-12-02",
+    "applies_to": "채점 인스턴스의 세션 상태 외부화, 공유 DB 및 로드 밸런서 병목과 장애 경로를 확인",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out",
+      "locator": "Recommendations · 인스턴스 선호를 피하고 공유 DB 병목과 남은 용량을 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "다음 요청을 어느 인스턴스가 받아도 처리할 수 있도록, 답안과 채점 결과는 공유 DB에 저장하고 인스턴스가 이어서 처리하는 데 필요한 세션 상태는 공용 저장소에서 읽는다. 채점 서버를 늘리면 공유 DB의 쿼리·연결 대기나 로드 밸런서의 처리 한도가 다음 병목이 될 수 있다. 해당 구성 요소의 부하와 장애 시 우회 경로까지 확인한다. [Microsoft · 수평 확장 설계](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/scale-out) · [로드 밸런서의 병목과 장애점](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30)",
+    "checked_on": "2026-12-02",
+    "applies_to": "채점 인스턴스의 세션 상태 외부화, 공유 DB 및 로드 밸런서 병목과 장애 경로를 확인",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30",
+      "locator": "Designing Software Architectures 2판, 3.3.2.1, 41쪽 · Load Balancer Pattern, 인스턴스 간 분산과 공유 병목"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "한 대가 빠지면 남은 두 대의 용량은 초당 50건으로 줄어 피크 유입 60건보다 낮아진다. 장애 상황에서도 같은 목표를 지켜야 한다면 남은 인스턴스와 공유 자원에 필요한 여유를 계산하고, 한 대를 제외한 상태에서 지연과 오류율을 다시 측정한다. [Google SRE · 장애와 과부하 시험](https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 채점 시험에서 한 대가 제외되면 최대 2×25=50건/초가 남아 피크 유입 60건/초보다 작음",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30",
+      "locator": "Designing Software Architectures 2판, 3.3.2.1, 41쪽 · Load Balancer Pattern, 인스턴스 간 분산과 공유 병목"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "한 대가 빠지면 남은 두 대의 용량은 초당 50건으로 줄어 피크 유입 60건보다 낮아진다. 장애 상황에서도 같은 목표를 지켜야 한다면 남은 인스턴스와 공유 자원에 필요한 여유를 계산하고, 한 대를 제외한 상태에서 지연과 오류율을 다시 측정한다. [Google SRE · 장애와 과부하 시험](https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 채점 시험에서 한 대가 제외되면 최대 2×25=50건/초가 남아 피크 유입 60건/초보다 작음",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond",
+      "locator": "Test Until Failure and Beyond → Test Capacity Limits 및 Test Overload Failure Modes · 일부 용량을 잃었을 때의 부하 시험"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 구분 | 읽기 복제본 | 캐시 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "데이터 사본의 두 구현을 비교하는 표",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Maintain multiple copies of computations 및 Maintain multiple copies of data"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 잘 맞는 조회 | 목록·검색·통계처럼 다양한 읽기 질의가 원본 DB에 몰린다. | 인기 도서 상세처럼 같은 데이터를 반복해서 읽는다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "읽기 질의의 분산과 자주 읽는 데이터의 캐싱 비교",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html",
+      "locator": "19.4.5 Using Replication for Scale-Out 및 그림 19.1 · 원본 쓰기와 복제본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 잘 맞는 조회 | 목록·검색·통계처럼 다양한 읽기 질의가 원본 DB에 몰린다. | 인기 도서 상세처럼 같은 데이터를 반복해서 읽는다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "읽기 질의의 분산과 자주 읽는 데이터의 캐싱 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 사본에 담는 데이터 | 복제 설정 범위의 DB 데이터 | 조회에 자주 쓰는 일부 데이터 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "설정된 DB 복제 범위와 캐시에 담는 데이터 범위",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication.html",
+      "locator": "19 Replication · 기본 비동기 복제와 설정 가능한 데이터 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 사본에 담는 데이터 | 복제 설정 범위의 DB 데이터 | 조회에 자주 쓰는 일부 데이터 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "설정된 DB 복제 범위와 캐시에 담는 데이터 범위",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 반영 방식 | DB가 원본의 변경을 복제본에 반영한다. | 애플리케이션이 적재하고 갱신·무효화·만료 정책을 적용한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "비동기 복제와 애플리케이션이 제어하는 캐시 갱신·만료",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication.html",
+      "locator": "19 Replication · 기본 비동기 복제와 설정 가능한 데이터 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 반영 방식 | DB가 원본의 변경을 복제본에 반영한다. | 애플리케이션이 적재하고 갱신·무효화·만료 정책을 적용한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "비동기 복제와 애플리케이션이 제어하는 캐시 갱신·만료",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 확인할 지표 | 원본과 복제본의 읽기량, 복제 지연, 저장 비용 | 적중률, 원본 읽기량, 갱신 반영 지연, 메모리 비용 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "읽기 부하와 최신성, 사본에 필요한 저장 비용",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html",
+      "locator": "19.4.5 Using Replication for Scale-Out 및 그림 19.1 · 원본 쓰기와 복제본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 확인할 지표 | 원본과 복제본의 읽기량, 복제 지연, 저장 비용 | 적중률, 원본 읽기량, 갱신 반영 지연, 메모리 비용 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "읽기 부하와 최신성, 사본에 필요한 저장 비용",
+    "source": {
+      "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-source-replica-replication-connection.html",
+      "locator": "9.4 Configuring Source/Replica Replication with Connector/J · 비동기 복제 환경에서 최신 값이 필요한 읽기를 원본에 보냄"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 확인할 지표 | 원본과 복제본의 읽기량, 복제 지연, 저장 비용 | 적중률, 원본 읽기량, 갱신 반영 지연, 메모리 비용 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "읽기 부하와 최신성, 사본에 필요한 저장 비용",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 확인할 지표 | 원본과 복제본의 읽기량, 복제 지연, 저장 비용 | 적중률, 원본 읽기량, 갱신 반영 지연, 메모리 비용 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "읽기 부하와 최신성, 사본에 필요한 저장 비용",
+    "source": {
+      "url": "https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage",
+      "locator": "Optimize resource usage · 부하에 맞춘 자원 배치와 비용 예측"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "MySQL 8.4의 소스·복제본 구성에서는 원본으로 쓰기를 보내고, 복제 지연을 허용할 수 있는 읽기를 복제본으로 분산할 수 있다. 복제는 기본적으로 비동기여서 원본에 방금 반영된 값이 복제본에는 아직 없을 수 있다. 쓰기 직후 확인처럼 최신 값이 필요한 조회는 원본으로 보내는 경로를 둔다. 읽기 특성이 섞여 있으면 복제본과 캐시를 함께 사용할 수 있다. [MySQL 8.4 · 복제](https://dev.mysql.com/doc/refman/8.4/en/replication.html) · [MySQL 8.4 · 읽기 부하 분산](https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4 소스·복제본 구성에서 원본 쓰기, 지연을 허용하는 읽기, 최신 읽기의 경로를 구분",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication.html",
+      "locator": "19 Replication · 기본 비동기 복제와 설정 가능한 데이터 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "MySQL 8.4의 소스·복제본 구성에서는 원본으로 쓰기를 보내고, 복제 지연을 허용할 수 있는 읽기를 복제본으로 분산할 수 있다. 복제는 기본적으로 비동기여서 원본에 방금 반영된 값이 복제본에는 아직 없을 수 있다. 쓰기 직후 확인처럼 최신 값이 필요한 조회는 원본으로 보내는 경로를 둔다. 읽기 특성이 섞여 있으면 복제본과 캐시를 함께 사용할 수 있다. [MySQL 8.4 · 복제](https://dev.mysql.com/doc/refman/8.4/en/replication.html) · [MySQL 8.4 · 읽기 부하 분산](https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4 소스·복제본 구성에서 원본 쓰기, 지연을 허용하는 읽기, 최신 읽기의 경로를 구분",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html",
+      "locator": "19.4.5 Using Replication for Scale-Out 및 그림 19.1 · 원본 쓰기와 복제본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "MySQL 8.4의 소스·복제본 구성에서는 원본으로 쓰기를 보내고, 복제 지연을 허용할 수 있는 읽기를 복제본으로 분산할 수 있다. 복제는 기본적으로 비동기여서 원본에 방금 반영된 값이 복제본에는 아직 없을 수 있다. 쓰기 직후 확인처럼 최신 값이 필요한 조회는 원본으로 보내는 경로를 둔다. 읽기 특성이 섞여 있으면 복제본과 캐시를 함께 사용할 수 있다. [MySQL 8.4 · 복제](https://dev.mysql.com/doc/refman/8.4/en/replication.html) · [MySQL 8.4 · 읽기 부하 분산](https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4 소스·복제본 구성에서 원본 쓰기, 지연을 허용하는 읽기, 최신 읽기의 경로를 구분",
+    "source": {
+      "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-source-replica-replication-connection.html",
+      "locator": "9.4 Configuring Source/Replica Replication with Connector/J · 비동기 복제 환경에서 최신 값이 필요한 읽기를 원본에 보냄"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "MySQL 8.4의 소스·복제본 구성에서는 원본으로 쓰기를 보내고, 복제 지연을 허용할 수 있는 읽기를 복제본으로 분산할 수 있다. 복제는 기본적으로 비동기여서 원본에 방금 반영된 값이 복제본에는 아직 없을 수 있다. 쓰기 직후 확인처럼 최신 값이 필요한 조회는 원본으로 보내는 경로를 둔다. 읽기 특성이 섞여 있으면 복제본과 캐시를 함께 사용할 수 있다. [MySQL 8.4 · 복제](https://dev.mysql.com/doc/refman/8.4/en/replication.html) · [MySQL 8.4 · 읽기 부하 분산](https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4 소스·복제본 구성에서 원본 쓰기, 지연을 허용하는 읽기, 최신 읽기의 경로를 구분",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "가상의 전자책 서비스에서는 인기 도서 상세에 초당 1,200건의 읽기가 몰리고 원본 DB CPU가 90%에 이른다. 같은 도서의 반복 조회가 많고 상세 정보의 변경이 드물어 캐시 어사이드(Cache-Aside)를 적용한다. [Microsoft · 캐시 어사이드 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-02",
+    "applies_to": "반복 조회와 드문 갱신에 캐시를 적용하는 가상 사례. 유입량과 CPU는 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "가상의 전자책 서비스에서는 인기 도서 상세에 초당 1,200건의 읽기가 몰리고 원본 DB CPU가 90%에 이른다. 같은 도서의 반복 조회가 많고 상세 정보의 변경이 드물어 캐시 어사이드(Cache-Aside)를 적용한다. [Microsoft · 캐시 어사이드 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-02",
+    "applies_to": "반복 조회와 드문 갱신에 캐시를 적용하는 가상 사례. 유입량과 CPU는 예시",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "When to use Redis cache-aside 및 How Redis supports the solution · 반복 조회에서 적중·미스와 원본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "1. 도서 API가 Redis 같은 캐시에서 도서 ID로 상세 정보를 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "응용 계층이 키로 캐시를 우선 조회",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "1. 도서 API가 Redis 같은 캐시에서 도서 ID로 상세 정보를 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "응용 계층이 키로 캐시를 우선 조회",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "When to use Redis cache-aside 및 How Redis supports the solution · 반복 조회에서 적중·미스와 원본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "2. 캐시에 값이 있으면 그대로 응답한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "캐시 적중 시 적재된 결과로 응답",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "3. 값이 없으면 원본 DB에서 읽어 캐시에 저장하고 응답한다. [Redis · 캐시 어사이드](https://redis.io/docs/latest/develop/use-cases/cache-aside/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "미스 시 원본에서 읽고 캐시에 적재한 뒤 응답",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution, Problems and considerations · 캐시 확인, 미스 시 적재, 무효화와 만료"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "3. 값이 없으면 원본 DB에서 읽어 캐시에 저장하고 응답한다. [Redis · 캐시 어사이드](https://redis.io/docs/latest/develop/use-cases/cache-aside/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "미스 시 원본에서 읽고 캐시에 적재한 뒤 응답",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "When to use Redis cache-aside 및 How Redis supports the solution · 반복 조회에서 적중·미스와 원본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "적중률이 약 94%이고 미스마다 원본에서 한 번 읽는다고 가정하면, 원본 읽기량은 1,200 × 0.06 = 72건/초로 약 70건/초다. 이 계산은 캐시를 거치는 상세 조회만을 대상으로 한다. 적용 효과는 같은 부하에서 캐시 적중률, 원본 읽기량, 서버 측 p95를 직접 비교한다. [Google Cloud · 부하 테스트와 처리량](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "1,200건/초 중 6%가 미스이고 각 미스가 원본 읽기 한 번을 유발하는 가상 계산 72건/초",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "When to use Redis cache-aside 및 How Redis supports the solution · 반복 조회에서 적중·미스와 원본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "적중률이 약 94%이고 미스마다 원본에서 한 번 읽는다고 가정하면, 원본 읽기량은 1,200 × 0.06 = 72건/초로 약 70건/초다. 이 계산은 캐시를 거치는 상세 조회만을 대상으로 한다. 적용 효과는 같은 부하에서 캐시 적중률, 원본 읽기량, 서버 측 p95를 직접 비교한다. [Google Cloud · 부하 테스트와 처리량](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "1,200건/초 중 6%가 미스이고 각 미스가 원본 읽기 한 번을 유발하는 가상 계산 72건/초",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 같은 부하에서 지연·오류·처리량·자원 포화를 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "도서 소개나 목차에는 허용할 갱신 지연을 정한다. 가격·재고처럼 최신 값이 필요한 조회는 그 조건을 지킬 수 있는 경로로 보낸다. 캐시에는 만료 시간(TTL)을 두고, 도서 정보가 원본에 반영되면 관련 항목을 무효화한다. TTL이 남아 있는 동안 이전 값이 반환될 수 있으므로 변경 직후의 조회와 무효화 실패도 시험한다. [Microsoft · 캐시 만료와 일관성](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside#problems-and-considerations)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 서비스에서 데이터별 허용 지연을 정하고 쓰기 후 무효화와 만료 효과를 검증",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside#problems-and-considerations",
+      "locator": "Problems and considerations → Lifetime of cached data, Consistency 및 Staleness after writes"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "인기 항목이 만료되거나 캐시 장애로 원본에 직접 조회가 몰리는 상황을 별도로 시험한다. 동일 키의 재적재를 한 요청으로 모으는 방식 등을 검토하고, 피크 때 원본의 처리량과 지연이 어디까지 버티는지 확인한다. [Redis · 캐시 미스 집중 완화](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Google SRE · 과부하 시험](https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond)",
+    "checked_on": "2026-12-02",
+    "applies_to": "캐시 미스가 집중되거나 캐시를 잃었을 때의 원본 부하와 동일 키의 재적재 집약",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/java-jedis/",
+      "locator": "How it works 및 Stampede protection with a Lua lock · 같은 키를 동시에 읽을 때 재적재를 한 호출로 모으는 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "인기 항목이 만료되거나 캐시 장애로 원본에 직접 조회가 몰리는 상황을 별도로 시험한다. 동일 키의 재적재를 한 요청으로 모으는 방식 등을 검토하고, 피크 때 원본의 처리량과 지연이 어디까지 버티는지 확인한다. [Redis · 캐시 미스 집중 완화](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Google SRE · 과부하 시험](https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond)",
+    "checked_on": "2026-12-02",
+    "applies_to": "캐시 미스가 집중되거나 캐시를 잃었을 때의 원본 부하와 동일 키의 재적재 집약",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#slow-startup-and-cold-caching",
+      "locator": "Slow Startup and Cold Caching · 캐시 적중이 줄면 원본 자원 부하가 증가할 수 있음"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "인기 항목이 만료되거나 캐시 장애로 원본에 직접 조회가 몰리는 상황을 별도로 시험한다. 동일 키의 재적재를 한 요청으로 모으는 방식 등을 검토하고, 피크 때 원본의 처리량과 지연이 어디까지 버티는지 확인한다. [Redis · 캐시 미스 집중 완화](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Google SRE · 과부하 시험](https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond)",
+    "checked_on": "2026-12-02",
+    "applies_to": "캐시 미스가 집중되거나 캐시를 잃었을 때의 원본 부하와 동일 키의 재적재 집약",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond",
+      "locator": "Test Until Failure and Beyond → Test Capacity Limits 및 Test Overload Failure Modes · 일부 용량을 잃었을 때의 부하 시험"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 가상 사례 | 서버 측 p95 목표 | 적용 전후 예시 | 함께 검증할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 피크 입력에서 서버 측 p95와 분산 이후의 비용과 신선도를 검증하는 표",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 같은 부하에서 지연·오류·처리량·자원 포화를 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 가상 사례 | 서버 측 p95 목표 | 적용 전후 예시 | 함께 검증할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 피크 입력에서 서버 측 p95와 분산 이후의 비용과 신선도를 검증하는 표",
+    "source": {
+      "url": "https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage",
+      "locator": "Optimize resource usage · 부하에 맞춘 자원 배치와 비용 예측"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 가상 사례 | 서버 측 p95 목표 | 적용 전후 예시 | 함께 검증할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 피크 입력에서 서버 측 p95와 분산 이후의 비용과 신선도를 검증하는 표",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside#problems-and-considerations",
+      "locator": "Problems and considerations → Lifetime of cached data, Consistency 및 Staleness after writes"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 온라인 시험 채점 · 연산 사본 | 1초 이하 | 5초 → 0.6초 | 인스턴스별 요청 분배와 피크 CPU 약 95% → 약 80%, 공유 DB 부하, 인스턴스 비용 3배와 로드 밸런서 비용 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 피크에서의 분배율·CPU·공유 DB 부하와 비용을 보는 가상 채점 시험. 수치와 목표는 예시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30",
+      "locator": "Designing Software Architectures 2판, 3.3.2.1, 41쪽 · Load Balancer Pattern, 인스턴스 간 분산과 공유 병목"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 온라인 시험 채점 · 연산 사본 | 1초 이하 | 5초 → 0.6초 | 인스턴스별 요청 분배와 피크 CPU 약 95% → 약 80%, 공유 DB 부하, 인스턴스 비용 3배와 로드 밸런서 비용 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 피크에서의 분배율·CPU·공유 DB 부하와 비용을 보는 가상 채점 시험. 수치와 목표는 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 같은 부하에서 지연·오류·처리량·자원 포화를 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 온라인 시험 채점 · 연산 사본 | 1초 이하 | 5초 → 0.6초 | 인스턴스별 요청 분배와 피크 CPU 약 95% → 약 80%, 공유 DB 부하, 인스턴스 비용 3배와 로드 밸런서 비용 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 피크에서의 분배율·CPU·공유 DB 부하와 비용을 보는 가상 채점 시험. 수치와 목표는 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage",
+      "locator": "Optimize resource usage · 부하에 맞춘 자원 배치와 비용 예측"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 도서 상세 조회 · 데이터 사본 | 300 ms 이하 | 900 ms → 180 ms | 캐시 적중률 약 94%, 원본 읽기 1,200건/초 → 약 70건/초, 변경 반영 지연과 무효화 동작 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "적중률·원본 읽기·값 반영 지연을 p95와 함께 보는 가상 시험. 수치와 목표는 예시",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "When to use Redis cache-aside 및 How Redis supports the solution · 반복 조회에서 적중·미스와 원본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 도서 상세 조회 · 데이터 사본 | 300 ms 이하 | 900 ms → 180 ms | 캐시 적중률 약 94%, 원본 읽기 1,200건/초 → 약 70건/초, 변경 반영 지연과 무효화 동작 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "적중률·원본 읽기·값 반영 지연을 p95와 함께 보는 가상 시험. 수치와 목표는 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 같은 부하에서 지연·오류·처리량·자원 포화를 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "| 도서 상세 조회 · 데이터 사본 | 300 ms 이하 | 900 ms → 180 ms | 캐시 적중률 약 94%, 원본 읽기 1,200건/초 → 약 70건/초, 변경 반영 지연과 무효화 동작 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "적중률·원본 읽기·값 반영 지연을 p95와 함께 보는 가상 시험. 수치와 목표는 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside#problems-and-considerations",
+      "locator": "Problems and considerations → Lifetime of cached data, Consistency 및 Staleness after writes"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "전후의 유입률과 요청 구성, 측정 시작점과 끝점을 맞춘다. 채점은 한 대가 빠진 피크를, 도서 조회는 갱신 직후와 캐시 장애 중 원본 부하를 추가로 확인한다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 측정 구간에서 성능을 비교하고 일부 용량 손실과 캐시 갱신·장애도 시험",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Load testing goals 및 Capacity planning versus overload testing · 같은 부하에서 지연·오류·처리량·자원 포화를 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "전후의 유입률과 요청 구성, 측정 시작점과 끝점을 맞춘다. 채점은 한 대가 빠진 피크를, 도서 조회는 갱신 직후와 캐시 장애 중 원본 부하를 추가로 확인한다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 측정 구간에서 성능을 비교하고 일부 용량 손실과 캐시 갱신·장애도 시험",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond",
+      "locator": "Test Until Failure and Beyond → Test Capacity Limits 및 Test Overload Failure Modes · 일부 용량을 잃었을 때의 부하 시험"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "전후의 유입률과 요청 구성, 측정 시작점과 끝점을 맞춘다. 채점은 한 대가 빠진 피크를, 도서 조회는 갱신 직후와 캐시 장애 중 원본 부하를 추가로 확인한다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 측정 구간에서 성능을 비교하고 일부 용량 손실과 캐시 갱신·장애도 시험",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside#problems-and-considerations",
+      "locator": "Problems and considerations → Lifetime of cached data, Consistency 및 Staleness after writes"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "전후의 유입률과 요청 구성, 측정 시작점과 끝점을 맞춘다. 채점은 한 대가 빠진 피크를, 도서 조회는 갱신 직후와 캐시 장애 중 원본 부하를 추가로 확인한다. [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 측정 구간에서 성능을 비교하고 일부 용량 손실과 캐시 갱신·장애도 시험",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#slow-startup-and-cold-caching",
+      "locator": "Slow Startup and Cold Caching · 캐시 적중이 줄면 원본 자원 부하가 증가할 수 있음"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "큐 크기 제한은 대기열에 보관할 작업의 상한과 가득 찼을 때의 동작을 정한다. 자원 스케줄링은 여러 작업이 워커 같은 자원을 두고 경합할 때 어떤 작업에 언제 자원을 배정할지 정한다. 적체가 커지면서 특정 작업도 밀리는 상황에서는 종류별 큐 상한과 워커의 배분 정책을 함께 적용할 수 있다. [자원 관리 · 큐 크기 제한과 자원 스케줄링](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "대기 작업 수의 상한과 작업별 공유 자원 배분을 함께 설계",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Bound queue sizes 및 Schedule resources"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "큐 크기 제한은 대기열에 보관할 작업의 상한과 가득 찼을 때의 동작을 정한다. 자원 스케줄링은 여러 작업이 워커 같은 자원을 두고 경합할 때 어떤 작업에 언제 자원을 배정할지 정한다. 적체가 커지면서 특정 작업도 밀리는 상황에서는 종류별 큐 상한과 워커의 배분 정책을 함께 적용할 수 있다. [자원 관리 · 큐 크기 제한과 자원 스케줄링](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "대기 작업 수의 상한과 작업별 공유 자원 배분을 함께 설계",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "가상의 위치 추적 서비스는 버스 단말이 약 5초마다 보낸 위치를 큐에서 꺼내 최신 위치 저장소에 기록한다. 성능 목표는 처리된 위치의 단말 전송부터 저장소 반영까지 p95 10초 이하다. 사용자가 지도에서 보는 위치의 나이는 버스별로 따로 확인한다. [Google Cloud · 이벤트 시각과 처리 시각](https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "버스 단말의 전송부터 저장소 반영까지를 재고 사용자 위치 신선도를 따로 관측. 수치와 목표는 가상 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf",
+      "locator": "Data freshness 및 System latency · 이벤트 시각과 처리·기록 시각, 적체 시 지연"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "가상의 위치 추적 서비스는 버스 단말이 약 5초마다 보낸 위치를 큐에서 꺼내 최신 위치 저장소에 기록한다. 성능 목표는 처리된 위치의 단말 전송부터 저장소 반영까지 p95 10초 이하다. 사용자가 지도에서 보는 위치의 나이는 버스별로 따로 확인한다. [Google Cloud · 이벤트 시각과 처리 시각](https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "버스 단말의 전송부터 저장소 반영까지를 재고 사용자 위치 신선도를 따로 관측. 수치와 목표는 가상 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공 지연과 오류율, 자원 포화의 분리 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "빈 FIFO 큐에 초당 500건이 들어오고 처리율이 초당 300건인 상태가 이어진다고 가정한다. 손실과 거절이 없으면 초당 200건씩 쌓인다. 새 이벤트가 대기할 시간은 앞에 쌓인 건수를 처리율로 나눠 추정한다. [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "초기 적체·유실·거절이 없고 처리율이 일정한 FIFO 예시. 초당 순증 500−300=200건",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "빈 FIFO 큐에 초당 500건이 들어오고 처리율이 초당 300건인 상태가 이어진다고 가정한다. 손실과 거절이 없으면 초당 200건씩 쌓인다. 새 이벤트가 대기할 시간은 앞에 쌓인 건수를 처리율로 나눠 추정한다. [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "초기 적체·유실·거절이 없고 처리율이 일정한 FIFO 예시. 초당 순증 500−300=200건",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Problems and considerations · 지속적인 처리율 초과, 소비자 증설과 생산 측 유입 제어"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 피크 시작 후 | 쌓인 대기 작업 | 새 이벤트의 예상 대기 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 FIFO 모델의 시점별 적체량과 새 작업의 대기",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 10분 | 약 12만 건 | 약 6분 40초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 수치. 200×600=120,000건, 120,000÷300=400초",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 20분 | 약 24만 건 | 약 13분 20초 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 수치. 200×1,200=240,000건, 240,000÷300=800초",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 30분 | 약 36만 건 | 약 20분 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 수치. 200×1,800=360,000건, 360,000÷300=1,200초",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "피크 시작 후 30분에는 약 54만 건이 처리됐다. 이때 저장하는 이벤트는 피크 시작 후 약 18분에 들어온 위치이므로 약 12분 전 값이다. 같은 시점에 새로 도착한 이벤트는 앞의 36만 건 뒤에서 약 20분을 기다린다. 두 값은 유입률과 처리율이 일정하고 단말에서 큐까지의 전송 시간이 짧다고 가정한 시점별 추정치다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 FIFO 모델에서 540,000건 처리, 540,000÷500=1,080초 시점까지 반영. 반영된 위치 나이 720초와 새 이벤트 예상 대기 1,200초를 구분",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "피크 시작 후 30분에는 약 54만 건이 처리됐다. 이때 저장하는 이벤트는 피크 시작 후 약 18분에 들어온 위치이므로 약 12분 전 값이다. 같은 시점에 새로 도착한 이벤트는 앞의 36만 건 뒤에서 약 20분을 기다린다. 두 값은 유입률과 처리율이 일정하고 단말에서 큐까지의 전송 시간이 짧다고 가정한 시점별 추정치다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 FIFO 모델에서 540,000건 처리, 540,000÷500=1,080초 시점까지 반영. 반영된 위치 나이 720초와 새 이벤트 예상 대기 1,200초를 구분",
+    "source": {
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf",
+      "locator": "Data freshness 및 System latency · 이벤트 시각과 처리·기록 시각, 적체 시 지연"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "대기에 10초를 허용한다면 초당 300건 × 10초 = 3,000건에서 상한을 검토할 수 있다. 전송부터 반영까지의 전체 목표가 10초라면 전송·처리·저장에 필요한 시간을 먼저 빼고 큐 대기에 쓸 예산을 잡는다. 처리율의 변동과 실제 p95를 보고 상한을 조정한다. [Google SRE · 큐 길이와 대기 시간](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "큐 대기 예산으로 초기 상한을 산정하는 가상 예시. 300×10=3,000건이며 전체 지연의 비대기 구간은 별도",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "대기에 10초를 허용한다면 초당 300건 × 10초 = 3,000건에서 상한을 검토할 수 있다. 전송부터 반영까지의 전체 목표가 10초라면 전송·처리·저장에 필요한 시간을 먼저 빼고 큐 대기에 쓸 예산을 잡는다. 처리율의 변동과 실제 p95를 보고 상한을 조정한다. [Google SRE · 큐 길이와 대기 시간](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)",
+    "checked_on": "2026-12-02",
+    "applies_to": "큐 대기 예산으로 초기 상한을 산정하는 가상 예시. 300×10=3,000건이며 전체 지연의 비대기 구간은 별도",
+    "source": {
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf",
+      "locator": "Data freshness 및 System latency · 이벤트 시각과 처리·기록 시각, 적체 시 지연"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 큐가 찼을 때의 정책 | 동작 | 감수할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "신규 거부·오래된 작업 제거·생산자 제어를 비교하는 표",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 큐가 찼을 때의 정책 | 동작 | 감수할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "신규 거부·오래된 작업 제거·생산자 제어를 비교하는 표",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/maxlength",
+      "locator": "RabbitMQ 4.4, Overview 및 Queue Overflow Behaviour · 메시지 수·본문 크기, 큐 종류별 집계, drop-head와 reject-publish"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 큐가 찼을 때의 정책 | 동작 | 감수할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "신규 거부·오래된 작업 제거·생산자 제어를 비교하는 표",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Problems and considerations · 지속적인 처리율 초과, 소비자 증설과 생산 측 유입 제어"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 신규 거부 | 대기 중인 작업을 유지하고 새 작업을 거부한다. | 거부 결과를 발행 측이 받아 후속 처리를 결정한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "큐 상한 도달 후 새 유입을 거부하고 생산자가 결과를 처리",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 신규 거부 | 대기 중인 작업을 유지하고 새 작업을 거부한다. | 거부 결과를 발행 측이 받아 후속 처리를 결정한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "큐 상한 도달 후 새 유입을 거부하고 생산자가 결과를 처리",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/maxlength",
+      "locator": "RabbitMQ 4.4, Overview 및 Queue Overflow Behaviour · 메시지 수·본문 크기, 큐 종류별 집계, drop-head와 reject-publish"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 오래된 작업 제거(drop-head) | 새 작업을 받기 위해 큐 앞의 오래된 작업을 제거한다. | 이전에 수락한 작업이 최종 처리 대상에서 빠진다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "상한에 도달하면 오래된 대기 작업을 제거하는 정책",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/maxlength",
+      "locator": "RabbitMQ 4.4, Overview 및 Queue Overflow Behaviour · 메시지 수·본문 크기, 큐 종류별 집계, drop-head와 reject-publish"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 생산자 대기 또는 속도 조절 | 생산자에 제어 신호를 보내 유입을 늦춘다. | 생산자 쪽 대기나 유입 제한이 발생한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "생산자 쪽으로 수요를 전달해 초과 유입을 줄임",
+    "source": {
+      "url": "https://www.reactive-streams.org/",
+      "locator": "The Problem 및 Basic Semantics · 수신자 처리 여유에 맞춘 전송량 규제"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 생산자 대기 또는 속도 조절 | 생산자에 제어 신호를 보내 유입을 늦춘다. | 생산자 쪽 대기나 유입 제한이 발생한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "생산자 쪽으로 수요를 전달해 초과 유입을 줄임",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Problems and considerations · 지속적인 처리율 초과, 소비자 증설과 생산 측 유입 제어"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "버스의 최신 위치 스냅샷에는 오래된 작업 제거를 적용한다. 피크에 큐가 찬 뒤에도 초당 500건이 들어오고 300건만 처리되면 약 200건/초, 유입의 40%가 제거된다. 위치 이력과 안전 이벤트는 보존 요구에 맞는 별도 경로로 보낸다. 여러 워커에서 처리 완료 순서가 바뀔 수 있으므로, 저장소에서 버스별 순번이나 신뢰할 수 있는 시각을 비교해 더 새로운 위치만 반영하는 조건부 갱신을 사용한다. [Microsoft · 순번으로 최신 상태 판정](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-client-life-cycle-events#order-connection-status-events)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 위치 스냅샷의 피크 제거율 (500−300)÷500=40%, 보존 경로 분리 및 버스별 새 순번에 한한 조건부 갱신",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/maxlength",
+      "locator": "RabbitMQ 4.4, Overview 및 Queue Overflow Behaviour · 메시지 수·본문 크기, 큐 종류별 집계, drop-head와 reject-publish"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "버스의 최신 위치 스냅샷에는 오래된 작업 제거를 적용한다. 피크에 큐가 찬 뒤에도 초당 500건이 들어오고 300건만 처리되면 약 200건/초, 유입의 40%가 제거된다. 위치 이력과 안전 이벤트는 보존 요구에 맞는 별도 경로로 보낸다. 여러 워커에서 처리 완료 순서가 바뀔 수 있으므로, 저장소에서 버스별 순번이나 신뢰할 수 있는 시각을 비교해 더 새로운 위치만 반영하는 조건부 갱신을 사용한다. [Microsoft · 순번으로 최신 상태 판정](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-client-life-cycle-events#order-connection-status-events)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 위치 스냅샷의 피크 제거율 (500−300)÷500=40%, 보존 경로 분리 및 버스별 새 순번에 한한 조건부 갱신",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "버스의 최신 위치 스냅샷에는 오래된 작업 제거를 적용한다. 피크에 큐가 찬 뒤에도 초당 500건이 들어오고 300건만 처리되면 약 200건/초, 유입의 40%가 제거된다. 위치 이력과 안전 이벤트는 보존 요구에 맞는 별도 경로로 보낸다. 여러 워커에서 처리 완료 순서가 바뀔 수 있으므로, 저장소에서 버스별 순번이나 신뢰할 수 있는 시각을 비교해 더 새로운 위치만 반영하는 조건부 갱신을 사용한다. [Microsoft · 순번으로 최신 상태 판정](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-client-life-cycle-events#order-connection-status-events)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 위치 스냅샷의 피크 제거율 (500−300)÷500=40%, 보존 경로 분리 및 버스별 새 순번에 한한 조건부 갱신",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/event-grid/mqtt-client-life-cycle-events#order-connection-status-events",
+      "locator": "Order connection status events · 같은 단말의 순번으로 저장된 상태보다 새로운지 판정"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "버스의 최신 위치 스냅샷에는 오래된 작업 제거를 적용한다. 피크에 큐가 찬 뒤에도 초당 500건이 들어오고 300건만 처리되면 약 200건/초, 유입의 40%가 제거된다. 위치 이력과 안전 이벤트는 보존 요구에 맞는 별도 경로로 보낸다. 여러 워커에서 처리 완료 순서가 바뀔 수 있으므로, 저장소에서 버스별 순번이나 신뢰할 수 있는 시각을 비교해 더 새로운 위치만 반영하는 조건부 갱신을 사용한다. [Microsoft · 순번으로 최신 상태 판정](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-client-life-cycle-events#order-connection-status-events)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 위치 스냅샷의 피크 제거율 (500−300)÷500=40%, 보존 경로 분리 및 버스별 새 순번에 한한 조건부 갱신",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED",
+      "locator": "Read Committed Isolation Level · 동시 갱신 이후 새 행 버전에 WHERE 조건을 다시 평가"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "RabbitMQ 4.4의 클래식 큐는 전달을 기다리는 메시지에 max-length 또는 max-length-bytes를 적용한다. 바이트 기준은 메시지 본문의 합이다. 기본 drop-head는 큐 앞의 메시지를 제거하고, reject-publish는 신규 발행을 거부한다. 발행 확인을 켜면 발행자는 거부를 basic.nack으로 받는다. 이미 소비자에게 전달된 미확인 메시지는 수동 확인 모드에서 prefetch로 별도 제한할 수 있다. [RabbitMQ · 큐 길이 제한](https://www.rabbitmq.com/docs/maxlength) · [RabbitMQ · 소비자 prefetch](https://www.rabbitmq.com/docs/consumer-prefetch)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RabbitMQ 4.4 클래식 큐의 ready 집계와 초과 정책, 발행 확인, 소비자 미확인 한도",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/maxlength",
+      "locator": "RabbitMQ 4.4, Overview 및 Queue Overflow Behaviour · 메시지 수·본문 크기, 큐 종류별 집계, drop-head와 reject-publish"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "RabbitMQ 4.4의 클래식 큐는 전달을 기다리는 메시지에 max-length 또는 max-length-bytes를 적용한다. 바이트 기준은 메시지 본문의 합이다. 기본 drop-head는 큐 앞의 메시지를 제거하고, reject-publish는 신규 발행을 거부한다. 발행 확인을 켜면 발행자는 거부를 basic.nack으로 받는다. 이미 소비자에게 전달된 미확인 메시지는 수동 확인 모드에서 prefetch로 별도 제한할 수 있다. [RabbitMQ · 큐 길이 제한](https://www.rabbitmq.com/docs/maxlength) · [RabbitMQ · 소비자 prefetch](https://www.rabbitmq.com/docs/consumer-prefetch)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RabbitMQ 4.4 클래식 큐의 ready 집계와 초과 정책, 발행 확인, 소비자 미확인 한도",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/consumer-prefetch",
+      "locator": "RabbitMQ 4.4, Overview 및 Single Consumer · 소비자별 미확인 메시지 한도"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "쿼럼 큐에서는 지연 메시지와 최소 한 번 데드 레터링 대기 메시지도 큐 한도에 포함된다. reject-publish의 거부 신호가 발행 채널에 전달되는 동안 이미 진행 중인 발행이 남아 있으면 설정 상한을 일시적으로 초과할 수 있다. [RabbitMQ · 쿼럼 큐의 길이 제한](https://www.rabbitmq.com/docs/quorum-queues#length-limit)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RabbitMQ 4.4 쿼럼 큐에서 지연·최소 한 번 데드 레터링 대기 항목의 집계와 순간 초과 조건",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/maxlength",
+      "locator": "RabbitMQ 4.4, Overview 및 Queue Overflow Behaviour · 메시지 수·본문 크기, 큐 종류별 집계, drop-head와 reject-publish"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "쿼럼 큐에서는 지연 메시지와 최소 한 번 데드 레터링 대기 메시지도 큐 한도에 포함된다. reject-publish의 거부 신호가 발행 채널에 전달되는 동안 이미 진행 중인 발행이 남아 있으면 설정 상한을 일시적으로 초과할 수 있다. [RabbitMQ · 쿼럼 큐의 길이 제한](https://www.rabbitmq.com/docs/quorum-queues#length-limit)",
+    "checked_on": "2026-12-02",
+    "applies_to": "RabbitMQ 4.4 쿼럼 큐에서 지연·최소 한 번 데드 레터링 대기 항목의 집계와 순간 초과 조건",
+    "source": {
+      "url": "https://www.rabbitmq.com/docs/quorum-queues#length-limit",
+      "locator": "RabbitMQ 4.4, Length Limit · reject-publish에서 전달 중인 발행으로 한도 초과 가능"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "이벤트 우선순위는 작업의 중요도나 긴급도를 나타낸다. 스케줄링은 우선순위, 예상 처리 시간, 종류별 배정량 등을 사용해 다음 작업을 실제 워커에 할당한다. [자원 스케줄링 전술](https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29)",
+    "checked_on": "2026-12-02",
+    "applies_to": "이벤트의 중요도와 자원 배정 기준을 구분",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Prioritize events 및 Schedule resources"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 정책 | 배정 기준 | 감수할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "FIFO, 짧은 작업 우선, 우선순위와 종류별 할당을 비교하는 표",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.3 First In, First Out (FIFO) · 긴 작업 뒤에서 짧은 작업이 대기하는 convoy effect"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 정책 | 배정 기준 | 감수할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "FIFO, 짧은 작업 우선, 우선순위와 종류별 할당을 비교하는 표",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.4 Shortest Job First (SJF) 및 7.5 Shortest Time-to-Completion First · 실행 시간 추정과 선점 여부"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 정책 | 배정 기준 | 감수할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "FIFO, 짧은 작업 우선, 우선순위와 종류별 할당을 비교하는 표",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Solution → Multiple queues 및 General recommendations · 우선 배정, 낮은 순위 지연, 전용 소비자 풀"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 정책 | 배정 기준 | 감수할 영향 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "FIFO, 짧은 작업 우선, 우선순위와 종류별 할당을 비교하는 표",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 도착 순(FIFO) | 먼저 온 작업부터 빈 워커에 배정한다. | 앞에 긴 작업이 몰리면 뒤의 짧은 작업도 기다린다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "도착 순 배정에서 긴 작업 뒤의 대기",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.3 First In, First Out (FIFO) · 긴 작업 뒤에서 짧은 작업이 대기하는 convoy effect"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 짧은 작업 우선 | 예상 처리 시간이 짧은 대기 작업부터 시작한다. | 평균 대기를 줄일 수 있고, 짧은 작업이 계속 들어오면 긴 작업이 밀릴 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "실행 시간이 짧은 작업을 먼저 선택할 때 대기 감소와 장기 작업의 지연 가능성",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.4 Shortest Job First (SJF) 및 7.5 Shortest Time-to-Completion First · 실행 시간 추정과 선점 여부"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 짧은 작업 우선 | 예상 처리 시간이 짧은 대기 작업부터 시작한다. | 평균 대기를 줄일 수 있고, 짧은 작업이 계속 들어오면 긴 작업이 밀릴 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "실행 시간이 짧은 작업을 먼저 선택할 때 대기 감소와 장기 작업의 지연 가능성",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Solution → Multiple queues 및 General recommendations · 우선 배정, 낮은 순위 지연, 전용 소비자 풀"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 우선순위 기반 | 중요도나 마감 기준에 따라 앞선 작업을 정한다. | 높은 순위의 유입이 이어지면 낮은 순위 작업이 계속 밀릴 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "높은 순위의 요청이 지속될 때 낮은 순위 작업이 계속 밀릴 수 있음",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Prioritize events 및 Schedule resources"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 우선순위 기반 | 중요도나 마감 기준에 따라 앞선 작업을 정한다. | 높은 순위의 유입이 이어지면 낮은 순위 작업이 계속 밀릴 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "높은 순위의 요청이 지속될 때 낮은 순위 작업이 계속 밀릴 수 있음",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Solution → Multiple queues 및 General recommendations · 우선 배정, 낮은 순위 지연, 전용 소비자 풀"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 작업 종류별 고정 할당 | 큐와 워커를 나눠 종류별 실행 몫을 확보한다. | 한쪽이 비면 전용 워커가 유휴 상태로 남을 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "종류별 전용 자원을 배정하는 정책과 한쪽에 부하가 없을 때의 유휴 비용",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Solution → Multiple queues 및 General recommendations · 우선 배정, 낮은 순위 지연, 전용 소비자 풀"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 작업 종류별 고정 할당 | 큐와 워커를 나눠 종류별 실행 몫을 확보한다. | 한쪽이 비면 전용 워커가 유휴 상태로 남을 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "종류별 전용 자원을 배정하는 정책과 한쪽에 부하가 없을 때의 유휴 비용",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "[OSTEP · FIFO와 짧은 작업 우선](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Microsoft · 우선순위 큐와 소비자 풀](https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue)",
+    "checked_on": "2026-12-02",
+    "applies_to": "스케줄링 정책 비교의 원문",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.3 First In, First Out (FIFO) · 긴 작업 뒤에서 짧은 작업이 대기하는 convoy effect"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "[OSTEP · FIFO와 짧은 작업 우선](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Microsoft · 우선순위 큐와 소비자 풀](https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue)",
+    "checked_on": "2026-12-02",
+    "applies_to": "스케줄링 정책 비교의 원문",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.4 Shortest Job First (SJF) 및 7.5 Shortest Time-to-Completion First · 실행 시간 추정과 선점 여부"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "[OSTEP · FIFO와 짧은 작업 우선](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Microsoft · 우선순위 큐와 소비자 풀](https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue)",
+    "checked_on": "2026-12-02",
+    "applies_to": "스케줄링 정책 비교의 원문",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Solution → Multiple queues 및 General recommendations · 우선 배정, 낮은 순위 지연, 전용 소비자 풀"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "가상의 문서 변환 서비스는 미리보기와 대량 변환에 워커 10개를 공유한다. 미리보기는 작업당 평균 3초, 피크에는 초당 1건이 들어온다. 대량 변환은 약 3,000개 문서 작업으로 나뉘고 문서당 평균 6초가 든다. 단일 FIFO 큐에서는 대량 작업이 워커를 차지하면서 미리보기가 대기한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 혼합 부하에서 배치 때문에 짧은 미리보기 작업이 밀림. 워커 수·작업 수·처리 시간은 예시",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.3 First In, First Out (FIFO) · 긴 작업 뒤에서 짧은 작업이 대기하는 convoy effect"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "가상의 문서 변환 서비스는 미리보기와 대량 변환에 워커 10개를 공유한다. 미리보기는 작업당 평균 3초, 피크에는 초당 1건이 들어온다. 대량 변환은 약 3,000개 문서 작업으로 나뉘고 문서당 평균 6초가 든다. 단일 FIFO 큐에서는 대량 작업이 워커를 차지하면서 미리보기가 대기한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 혼합 부하에서 배치 때문에 짧은 미리보기 작업이 밀림. 워커 수·작업 수·처리 시간은 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "작업을 종류별 큐로 보내고 미리보기 전용 워커 4개, 배치 전용 워커 6개를 고정 배정한다. 문서당 처리 시간이 6초로 일정하고 배치에 배정된 워커가 계속 일한다면, 배치 처리량은 초당 약 1.67건에서 1건으로 줄고 전체 완료 예상 시간은 약 30분에서 약 50분으로 늘어난다. 배치 유입이 배정된 용량을 계속 넘으면 배치 큐도 길어지므로 배치 작업의 최대 대기 시간을 측정한다. [Microsoft · 큐와 소비자 자원 분리](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 고정 배정의 이상적 배치 처리율과 완료 시간. 3,000×6÷10=1,800초, 3,000×6÷6=3,000초",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "작업을 종류별 큐로 보내고 미리보기 전용 워커 4개, 배치 전용 워커 6개를 고정 배정한다. 문서당 처리 시간이 6초로 일정하고 배치에 배정된 워커가 계속 일한다면, 배치 처리량은 초당 약 1.67건에서 1건으로 줄고 전체 완료 예상 시간은 약 30분에서 약 50분으로 늘어난다. 배치 유입이 배정된 용량을 계속 넘으면 배치 큐도 길어지므로 배치 작업의 최대 대기 시간을 측정한다. [Microsoft · 큐와 소비자 자원 분리](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 고정 배정의 이상적 배치 처리율과 완료 시간. 3,000×6÷10=1,800초, 3,000×6÷6=3,000초",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Problems and considerations · 지속적인 처리율 초과, 소비자 증설과 생산 측 유입 제어"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "미리보기용 유휴 워커를 배치에 빌려주는 동적 배분도 가능하다. 진행 중인 배치 작업을 중단하지 않는 정책이라면 미리보기가 다시 들어왔을 때 그 작업이 끝나야 워커를 돌려받을 수 있다. 배치 작업을 작은 단위로 나누면 워커 회수에 걸리는 시간을 줄일 수 있다. [OSTEP · 선점과 비선점 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "유휴 워커의 동적 배분에서 비선점 작업 완료까지 회수 지연을 고려",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Solution → Multiple queues 및 General recommendations · 우선 배정, 낮은 순위 지연, 전용 소비자 풀"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "미리보기용 유휴 워커를 배치에 빌려주는 동적 배분도 가능하다. 진행 중인 배치 작업을 중단하지 않는 정책이라면 미리보기가 다시 들어왔을 때 그 작업이 끝나야 워커를 돌려받을 수 있다. 배치 작업을 작은 단위로 나누면 워커 회수에 걸리는 시간을 줄일 수 있다. [OSTEP · 선점과 비선점 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf)",
+    "checked_on": "2026-12-02",
+    "applies_to": "유휴 워커의 동적 배분에서 비선점 작업 완료까지 회수 지연을 고려",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.5 Shortest Time-to-Completion First · 선점 여부와 실행 중 작업의 재배정 시점"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 가상 사례 | 목표와 측정 구간 | 적용 전후 예시 | 함께 확인할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 부하 시험의 지연 목표와 부작용 비교표",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공 지연과 오류율, 자원 포화의 분리 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 가상 사례 | 목표와 측정 구간 | 적용 전후 예시 | 함께 확인할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 부하 시험의 지연 목표와 부작용 비교표",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 가상 사례 | 목표와 측정 구간 | 적용 전후 예시 | 함께 확인할 항목 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 부하 시험의 지연 목표와 부작용 비교표",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 버스 위치 · 큐 크기 제한 | 처리된 위치의 전송부터 저장소 반영까지 p95 10초 이하 | 약 11분 → 약 7초 | 피크 제거율 약 40%, 버스별 최신 위치의 나이와 순서, 이력·안전 이벤트 경로 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 위치 시험에서 처리된 이벤트의 p95와 전송량 대비 폐기율, 최신성 관측",
+    "source": {
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf",
+      "locator": "Data freshness 및 System latency · 이벤트 시각과 처리·기록 시각, 적체 시 지연"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 버스 위치 · 큐 크기 제한 | 처리된 위치의 전송부터 저장소 반영까지 p95 10초 이하 | 약 11분 → 약 7초 | 피크 제거율 약 40%, 버스별 최신 위치의 나이와 순서, 이력·안전 이벤트 경로 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 위치 시험에서 처리된 이벤트의 p95와 전송량 대비 폐기율, 최신성 관측",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 버스 위치 · 큐 크기 제한 | 처리된 위치의 전송부터 저장소 반영까지 p95 10초 이하 | 약 11분 → 약 7초 | 피크 제거율 약 40%, 버스별 최신 위치의 나이와 순서, 이력·안전 이벤트 경로 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 위치 시험에서 처리된 이벤트의 p95와 전송량 대비 폐기율, 최신성 관측",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공 지연과 오류율, 자원 포화의 분리 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 문서 변환 · 자원 스케줄링 | 미리보기 서버 접수부터 완료까지 p95 10초 이하 | 약 25분 → 6초 | 배치 완료 약 30분 → 약 50분, 배치 최대 대기, 워커 유휴 시간 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 문서 변환 시험에서 미리보기 p95와 배치 완료·대기, 전용 워커 유휴 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+      "locator": "Solution → Multiple queues 및 General recommendations · 우선 배정, 낮은 순위 지연, 전용 소비자 풀"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 문서 변환 · 자원 스케줄링 | 미리보기 서버 접수부터 완료까지 p95 10초 이하 | 약 25분 → 6초 | 배치 완료 약 30분 → 약 50분, 배치 최대 대기, 워커 유휴 시간 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 문서 변환 시험에서 미리보기 p95와 배치 완료·대기, 전용 워커 유휴 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "| 문서 변환 · 자원 스케줄링 | 미리보기 서버 접수부터 완료까지 p95 10초 이하 | 약 25분 → 6초 | 배치 완료 약 30분 → 약 50분, 배치 최대 대기, 워커 유휴 시간 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 문서 변환 시험에서 미리보기 p95와 배치 완료·대기, 전용 워커 유휴 비교",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공 지연과 오류율, 자원 포화의 분리 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "같은 입력과 측정 구간에서 전후를 비교한다. 위치 지연의 p95는 처리된 이벤트로 집계하고, 제거율과 거부율은 전체 유입 건수를 분모로 따로 계산한다. 작업 종류별 적체와 자원 사용률로 큐 상한과 실행 몫을 조정한다. 제거율이 높게 유지되면 유입을 줄이거나 처리 용량을 늘릴지 검토한다. [Google SRE · 지연과 포화 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 조건에서 전후를 비교하고 처리된 이벤트의 지연과 유입 대비 초과 작업을 분리해 집계",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공 지연과 오류율, 자원 포화의 분리 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "같은 입력과 측정 구간에서 전후를 비교한다. 위치 지연의 p95는 처리된 이벤트로 집계하고, 제거율과 거부율은 전체 유입 건수를 분모로 따로 계산한다. 작업 종류별 적체와 자원 사용률로 큐 상한과 실행 몫을 조정한다. 제거율이 높게 유지되면 유입을 줄이거나 처리 용량을 늘릴지 검토한다. [Google SRE · 지연과 포화 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 조건에서 전후를 비교하고 처리된 이벤트의 지연과 유입 대비 초과 작업을 분리해 집계",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "같은 입력과 측정 구간에서 전후를 비교한다. 위치 지연의 p95는 처리된 이벤트로 집계하고, 제거율과 거부율은 전체 유입 건수를 분모로 따로 계산한다. 작업 종류별 적체와 자원 사용률로 큐 상한과 실행 몫을 조정한다. 제거율이 높게 유지되면 유입을 줄이거나 처리 용량을 늘릴지 검토한다. [Google SRE · 지연과 포화 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 조건에서 전후를 비교하고 처리된 이벤트의 지연과 유입 대비 초과 작업을 분리해 집계",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+      "locator": "Problems and considerations · 지속적인 처리율 초과, 소비자 증설과 생산 측 유입 제어"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "같은 입력과 측정 구간에서 전후를 비교한다. 위치 지연의 p95는 처리된 이벤트로 집계하고, 제거율과 거부율은 전체 유입 건수를 분모로 따로 계산한다. 작업 종류별 적체와 자원 사용률로 큐 상한과 실행 몫을 조정한다. 제거율이 높게 유지되면 유입을 줄이거나 처리 용량을 늘릴지 검토한다. [Google SRE · 지연과 포화 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 조건에서 전후를 비교하고 처리된 이벤트의 지연과 유입 대비 초과 작업을 분리해 집계",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "![상한 없는 가상 FIFO 큐에서 피크 시작 후 30분에 저장하는 위치는 약 18분에 도착한 값이다. 저장 시점의 위치 나이는 약 12분이다. 30분에 도착한 새 위치 앞에는 약 36만 건이 있어 처리 시작까지 약 20분을 기다린다.](image/14_queue_event_age_and_wait.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "상한 없는 가상 FIFO 큐에서 36만 건을 초당 300건으로 나눠 새 위치의 대기를 약 20분으로 추정",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 유입이 처리율을 넘을 때의 적체, 큐 길이와 대기 시간"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "![상한 없는 가상 FIFO 큐에서 피크 시작 후 30분에 저장하는 위치는 약 18분에 도착한 값이다. 저장 시점의 위치 나이는 약 12분이다. 30분에 도착한 새 위치 앞에는 약 36만 건이 있어 처리 시작까지 약 20분을 기다린다.](image/14_queue_event_age_and_wait.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 시점에 반영되는 위치의 나이 약 12분과 새 위치의 예상 대기 약 20분을 구분",
+    "source": {
+      "url": "https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf",
+      "locator": "Data freshness 및 System latency · 이벤트 시각과 처리·기록 시각, 적체 시 지연"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "![단일 FIFO 큐와 공용 워커 10개를 쓸 때 미리보기가 배치 뒤에서 대기한다. 종류별 큐로 나누고 미리보기 워커 4개와 배치 워커 6개를 배정한다. 가상 시험에서 미리보기 p95는 약 25분에서 6초로 줄고 배치 완료는 약 30분에서 약 50분으로 늘어난다.](image/14_worker_allocation_for_preview_and_batch.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 문서 변환에서 짧은 미리보기가 먼저 도착한 FIFO 배치 작업 뒤에 대기하는 상태",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf",
+      "locator": "7.3 First In, First Out (FIFO) · 긴 작업 뒤에서 짧은 작업이 대기하는 convoy effect"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "![단일 FIFO 큐와 공용 워커 10개를 쓸 때 미리보기가 배치 뒤에서 대기한다. 종류별 큐로 나누고 미리보기 워커 4개와 배치 워커 6개를 배정한다. 가상 시험에서 미리보기 p95는 약 25분에서 6초로 줄고 배치 완료는 약 30분에서 약 50분으로 늘어난다.](image/14_worker_allocation_for_preview_and_batch.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 문서 변환에서 공용 워커 10개를 미리보기 4개와 배치 6개로 나누는 고정 배정",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+      "locator": "Solution 및 Problems and considerations · 큐·소비자 풀 격리 및 자원 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/14_bounding_queue_sizes_and_scheduling_resources.md",
+    "claim": "![단일 FIFO 큐와 공용 워커 10개를 쓸 때 미리보기가 배치 뒤에서 대기한다. 종류별 큐로 나누고 미리보기 워커 4개와 배치 워커 6개를 배정한다. 가상 시험에서 미리보기 p95는 약 25분에서 6초로 줄고 배치 완료는 약 30분에서 약 50분으로 늘어난다.](image/14_worker_allocation_for_preview_and_batch.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 미리보기 지연 p95와 대량 변환 완료 시간을 함께 비교",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · 성공 지연과 오류율, 자원 포화의 분리 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "![성능 전술의 두 갈래. 자원 수요 통제는 요청량·순서와 요청당 처리 비용을 조절하고, 자원 관리는 실행 자원·사본과 대기열·자원 배정을 다룬다.](image/09_performance_tactics_map.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "성능 전술을 자원 수요 통제와 자원 관리로 나누는 분류",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=28",
+      "locator": "Designing Software Architectures 2판, 3.3 및 그림 3.4 · 성능의 정의와 전술 분류"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "![성능 전술의 두 갈래. 자원 수요 통제는 요청량·순서와 요청당 처리 비용을 조절하고, 자원 관리는 실행 자원·사본과 대기열·자원 배정을 다룬다.](image/09_performance_tactics_map.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원 수요 통제 전술을 요청량·순서와 요청당 처리 비용으로 묶어서 표시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Control Resource Demand"
+    }
+  },
+  {
+    "page": "performance_architecture/09_understanding_performance_tactics.md",
+    "claim": "![성능 전술의 두 갈래. 자원 수요 통제는 요청량·순서와 요청당 처리 비용을 조절하고, 자원 관리는 실행 자원·사본과 대기열·자원 배정을 다룬다.](image/09_performance_tactics_map.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원 관리 전술을 실행 자원·사본과 대기열·자원 배정으로 묶어서 표시",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=29",
+      "locator": "Designing Software Architectures 2판, 3.3.1, 40쪽 · Manage Resources"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "![한 1초 구간에 요청이 고르게 분산되는 가상 예시. 서버 3대가 각각 100건을 허용하면 전체 최대 300건을, 하나의 한도 100건을 공유하면 전체 최대 100건을 허용한다.](image/10_local_and_shared_rate_limits.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "서버 3대가 각자 한도 100건을 적용하는 가상 예시",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/local_rate_limit_filter",
+      "locator": "Local rate limit 및 Sharing across a local cluster · 프로세스별 기본 적용과 공유 설정"
+    }
+  },
+  {
+    "page": "performance_architecture/10_controlling_request_volume_and_priority.md",
+    "claim": "![한 1초 구간에 요청이 고르게 분산되는 가상 예시. 서버 3대가 각각 100건을 허용하면 전체 최대 300건을, 하나의 한도 100건을 공유하면 전체 최대 100건을 허용한다.](image/10_local_and_shared_rate_limits.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "서버 3대가 정해진 1초 구간의 전체 한도 100건을 공유하는 가상 예시",
+    "source": {
+      "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting",
+      "locator": "Per connection or per HTTP request rate limiting · 외부 gRPC 서비스와 Redis 기반 참조 구현"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "![호출자가 3초에 응답 대기를 끝내도 서버 작업은 이어질 수 있다. 두 번째 타임라인에서는 서버가 취소를 확인한 뒤 작업을 끝낸다.](image/11_timeout_and_server_cancellation.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "호출자의 3초 마감과 서버 작업 종료 시점을 구분하는 가상 요청",
+    "source": {
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "locator": "Deadlines on the Client, Deadlines on the Server 및 Deadline Propagation · 마감 초과 후 서버의 작업 중단 책임"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "![호출자가 3초에 응답 대기를 끝내도 서버 작업은 이어질 수 있다. 두 번째 타임라인에서는 서버가 취소를 확인한 뒤 작업을 끝낸다.](image/11_timeout_and_server_cancellation.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "서버 작업 코드가 취소 신호를 확인하고 중단하는 경우",
+    "source": {
+      "url": "https://grpc.io/docs/guides/cancellation/",
+      "locator": "Overview 및 Cancelling an RPC Call on the Client Side · 핸들러의 취소 확인과 하위 RPC 전파"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "![회원의 최신 주문 20건을 찾는 두 실행 계획. 단일 인덱스 경로는 주문 후보를 읽어 별도로 정렬할 수 있다. 복합 인덱스가 정렬 순서를 제공하는 경로가 선택되면 최신순으로 읽다가 20건에서 멈출 수 있다.](image/11_composite_index_latest_orders.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4에서 회원 ID 동등 조건과 주문일 내림차순을 복합 인덱스로 처리하는 경우",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html",
+      "locator": "Use of Indexes to Satisfy ORDER BY · 첫 인덱스 열의 동등 조건과 뒷열 정렬, 비용에 따른 경로 선택"
+    }
+  },
+  {
+    "page": "performance_architecture/11_reducing_processing_cost_and_bounding_execution.md",
+    "claim": "![회원의 최신 주문 20건을 찾는 두 실행 계획. 단일 인덱스 경로는 주문 후보를 읽어 별도로 정렬할 수 있다. 복합 인덱스가 정렬 순서를 제공하는 경로가 선택되면 최신순으로 읽다가 20건에서 멈출 수 있다.](image/11_composite_index_latest_orders.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "MySQL 8.4에서 별도 정렬과 인덱스 순서로 읽을 때의 LIMIT 20 조기 종료 비교",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html",
+      "locator": "LIMIT Query Optimization · 인덱스 순서 사용 시 조기 종료, ORDER BY 동률과 결정적 순서를 위한 추가 정렬 키"
+    }
+  },
+  {
+    "page": "performance_architecture/12_scaling_resources_and_introducing_concurrency.md",
+    "claim": "![가상 가격 비교 요청에서 0.4초, 0.6초, 0.5초 조회를 순차 실행하면 결과 합치기까지 1.6초다. 세 조회를 동시에 시작하면 가장 늦은 0.6초 응답 뒤 결과를 합쳐 0.7초에 끝난다.](image/12_sequential_and_concurrent_price_lookups.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "외부 응답을 모두 기다리는 가상 요청 한 건의 순차 호출과 동시 호출 시간 비교",
+    "source": {
+      "url": "https://barroso.org/publications/TheTailAtScale.pdf",
+      "locator": "Component-Level Variability Amplified By Scale · 동시 하위 호출의 결과 취합과 외부 지연 꼬리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "![가상 채점 서비스는 인스턴스 3대가 모두 동작할 때 초당 75건을 처리할 수 있다. 한 대가 빠지면 초당 50건으로 줄어 피크 유입 60건에 못 미친다.](image/13_capacity_after_instance_loss.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 채점 서비스를 3대에 나눴을 때 인스턴스별 용량과 공유 자원 여유 가정",
+    "source": {
+      "url": "https://ptgmedia.pearsoncmg.com/images/9780138108021/samplepages/9780138108021_Sample.pdf#page=30",
+      "locator": "Designing Software Architectures 2판, 3.3.2.1, 41쪽 · Load Balancer Pattern, 인스턴스 간 분산과 공유 병목"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "![가상 채점 서비스는 인스턴스 3대가 모두 동작할 때 초당 75건을 처리할 수 있다. 한 대가 빠지면 초당 50건으로 줄어 피크 유입 60건에 못 미친다.](image/13_capacity_after_instance_loss.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "인스턴스 한 대를 잃었을 때 남은 처리 용량과 피크 유입량 비교",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond",
+      "locator": "Test Until Failure and Beyond → Test Capacity Limits 및 Test Overload Failure Modes · 일부 용량을 잃었을 때의 부하 시험"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "![읽기 복제본 방식에서는 쓰기와 최신 조회를 원본 DB로, 지연이 허용되는 조회를 복제본으로 보낸다. 캐시 어사이드에서는 먼저 캐시를 조회하고, 미스일 때 원본을 읽어 캐시에 적재한 뒤 응답한다.](image/13_read_replica_and_cache_paths.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "원본 DB의 데이터 변경을 읽기 복제본에 비동기로 반영",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication.html",
+      "locator": "19 Replication · 기본 비동기 복제와 설정 가능한 데이터 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "![읽기 복제본 방식에서는 쓰기와 최신 조회를 원본 DB로, 지연이 허용되는 조회를 복제본으로 보낸다. 캐시 어사이드에서는 먼저 캐시를 조회하고, 미스일 때 원본을 읽어 캐시에 적재한 뒤 응답한다.](image/13_read_replica_and_cache_paths.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "쓰기와 복제 지연을 허용하는 읽기의 경로 분리",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/replication-solutions-scaleout.html",
+      "locator": "19.4.5 Using Replication for Scale-Out 및 그림 19.1 · 원본 쓰기와 복제본 읽기 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "![읽기 복제본 방식에서는 쓰기와 최신 조회를 원본 DB로, 지연이 허용되는 조회를 복제본으로 보낸다. 캐시 어사이드에서는 먼저 캐시를 조회하고, 미스일 때 원본을 읽어 캐시에 적재한 뒤 응답한다.](image/13_read_replica_and_cache_paths.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "최신 값이 필요한 조회를 원본 DB에 보내는 경로",
+    "source": {
+      "url": "https://dev.mysql.com/doc/connector-j/en/connector-j-source-replica-replication-connection.html",
+      "locator": "9.4 Configuring Source/Replica Replication with Connector/J · 비동기 복제 환경에서 최신 값이 필요한 읽기를 원본에 보냄"
+    }
+  },
+  {
+    "page": "performance_architecture/13_scaling_with_computation_and_data_copies.md",
+    "claim": "![읽기 복제본 방식에서는 쓰기와 최신 조회를 원본 DB로, 지연이 허용되는 조회를 복제본으로 보낸다. 캐시 어사이드에서는 먼저 캐시를 조회하고, 미스일 때 원본을 읽어 캐시에 적재한 뒤 응답한다.](image/13_read_replica_and_cache_paths.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "캐시 어사이드의 적중 시 응답과 미스 시 원본 읽기·캐시 적재 경로",
+    "source": {
+      "url": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+      "locator": "When to use Redis cache-aside 및 How Redis supports the solution · 반복 조회에서 적중·미스와 원본 읽기 분리"
+    }
   }
 ]
