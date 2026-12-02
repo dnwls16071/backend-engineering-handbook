@@ -118972,5 +118972,1335 @@
       "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf#page=1",
       "locator": "1쪽 M/M/1 Queue · Ws = 1/(μ−λ)에 도착률별 값을 대입하고 밀리초로 환산"
     }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "상품 조회 API의 가상 부하 테스트에서 요청률이 초당 1,500건에서 2,000건으로 약 33% 증가했다. 정상 응답 p99는 450 ms에서 2,000 ms로 약 4.4배 늘었고, 오류율은 0.1%에서 10%로 올랐다. 원인을 좁히려면 실제로 완료한 요청 수와 요청이 기다린 구간을 함께 확인해야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "부하 및 지연에 대한 용량 계획 절충점과 SLO별 요청률. 1,500→2,000건/초, 450→2,000 ms와 오류율은 예시 입력"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "상품 조회 API의 가상 부하 테스트에서 요청률이 초당 1,500건에서 2,000건으로 약 33% 증가했다. 정상 응답 p99는 450 ms에서 2,000 ms로 약 4.4배 늘었고, 오류율은 0.1%에서 10%로 올랐다. 원인을 좁히려면 실제로 완료한 요청 수와 요청이 기다린 구간을 함께 확인해야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals · Latency, Traffic, Errors, Saturation을 같은 시점에 살피는 방법"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 요청 하나가 작업 스레드, CPU, DB 연결, 디스크와 락 등 여러 자원을 거친다. 동시에 들어온 요청이 같은 자원을 필요로 하면 해당 자리가 날 때까지 기다릴 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "API의 공용 자원을 여러 요청이 사용하는 경우",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Hardware, Metrics, Software · 처리 경로의 자원과 스레드 풀·락에서 발생하는 대기"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 초당 100건을 처리하는 지점에 평균 초당 80건이 들어와도 순간적으로 요청이 몰리면 대기가 생긴다. 유입이 초당 100건이면 쌓인 대기열을 줄일 평균 처리 여유가 없다. 빈 대기열에서 초당 120건이 계속 들어오고 모두 받아 두면 10초 뒤 200건이 밀린다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "처리율이 고정된 단일 처리 지점과 대기열을 가정한 예시, 거절 및 취소 없이 모두 수용",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management 및 Server Overload · 처리보다 유입이 많을 때 큐 포화. 무제한 큐 예시의 증가분은 (120−100)×10으로 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 한 지점에서의 응답 시간은 대기 시간과 처리 시간의 합이다. 한 번에 한 건을 10 ms씩 처리하는 곳에 세 요청이 동시에 오면, 순서대로 10 ms, 20 ms, 30 ms 후 끝난다. 각 요청의 처리 시간은 10 ms다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "처리율이 고정된 단일 처리 지점과 대기열을 가정한 예시, 10 ms 고정 처리와 세 건 동시 도착",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "locator": "1쪽 M/M/1 Queue · 전체 체류 시간은 대기와 처리의 합. 10/20/30 ms는 결정적 처리 시간의 별도 예시로 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "M/M/1에서 사용률 ρ는 워커가 처리에 쓰는 시간의 비율이다. 정상 상태에서 평균 체류 시간은 평균 처리 시간의 1 / (1 − ρ)배가 된다. 포아송 도착, 지수분포 처리 시간, 워커 1개, 무제한 대기열, 평균 도착률이 처리율보다 낮다는 가정을 사용한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기열을 가진 정상 상태 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "locator": "1쪽 M/M/1 Queue · ρ = λ/μ, 단일 워커·무제한 대기열·λ < μ. 평균 체류 시간 1/(μ−λ)을 평균 처리 시간 1/μ로 나눔"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 사용률 | 평균 체류 시간 ÷ 평균 처리 시간 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기열을 가진 정상 상태 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "locator": "1쪽 M/M/1 Queue · 이용률과 체류 시간 및 처리 시간의 관계를 비교하는 표"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 50% | 2배 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기열을 가진 정상 상태 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "locator": "1쪽 M/M/1 Queue · ρ=0.50을 1/(1−ρ)에 대입"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 80% | 5배 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기열을 가진 정상 상태 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "locator": "1쪽 M/M/1 Queue · ρ=0.80을 1/(1−ρ)에 대입"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 90% | 10배 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기열을 가진 정상 상태 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "locator": "1쪽 M/M/1 Queue · ρ=0.90을 1/(1−ρ)에 대입"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 95% | 20배 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "포아송 도착, 지수 처리 시간, 단일 워커와 무제한 대기열을 가진 정상 상태 M/M/1",
+    "source": {
+      "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/927056a1af54772a587fd84ad4951e71_MIT2_854F16_Mm1Queue.pdf",
+      "locator": "1쪽 M/M/1 Queue · ρ=0.95를 1/(1−ρ)에 대입"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "이 배수는 대기와 처리를 합친 모델 계산값이다. 사용률이 100%에 이르기 전에도 응답 시간이 급격히 늘어날 수 있으므로 실제 서비스의 지연과 대기열은 부하 테스트에서 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스 자원 포화의 관측",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Saturation · 사용률 100% 전에 나타나는 성능 저하"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "이 배수는 대기와 처리를 합친 모델 계산값이다. 사용률이 100%에 이르기 전에도 응답 시간이 급격히 늘어날 수 있으므로 실제 서비스의 지연과 대기열은 부하 테스트에서 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "단계별 부하 테스트",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#test-until-failure-and-beyond",
+      "locator": "Test Until Failure and Beyond · 실제 부하에서 용량 한계와 과부하 동작을 측정"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "상품 조회 API에 각 요청률을 10분씩 유지한다고 가정한다. 부하 생성기는 앞선 응답을 기다리지 않고 정해진 속도로 요청을 보내는 개방형 부하를 사용한다. 부하 생성기에서 정상 응답 p99를 측정하고, 과부하로 거절한 요청도 오류로 센다. 목표는 정상 응답 p99 1초 이하와 오류율 1% 이하다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Choose open-loop load patterns · 응답 도착률과 독립적인 요청 전송. 10분 및 지연·오류율 기준은 가상 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "상품 조회 API에 각 요청률을 10분씩 유지한다고 가정한다. 부하 생성기는 앞선 응답을 기다리지 않고 정해진 속도로 요청을 보내는 개방형 부하를 사용한다. 부하 생성기에서 정상 응답 p99를 측정하고, 과부하로 거절한 요청도 오류로 센다. 목표는 정상 응답 p99 1초 이하와 오류율 1% 이하다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Errors, Latency · 실패율과 성공·실패 요청 지연의 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 요청률 | 정상 처리량 | 정상 응답 p99 | 오류율 | 목표 판정 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 500건/초 | 500건/초 | 160 ms | 0% | 충족 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시, 500건/초 단계"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 1,000건/초 | 1,000건/초 | 200 ms | 0% | 충족 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시, 1,000건/초 단계"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 1,500건/초 | 약 1,500건/초 | 450 ms | 0.1% | 충족 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시, 1,500건/초 단계"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 2,000건/초 | 1,800건/초 | 2,000 ms | 10% | 미달 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시, 2,000건/초 단계"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 2,500건/초 | 1,800건/초 | 1,900 ms | 28% | 미달 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시, 2,500건/초 단계"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 초당 2,500건에서는 대기열이 찼을 때 즉시 거절한다고 가정한다. 정상 응답 p99는 조금 내려갔고, 오류율은 28%로 늘었으며, 정상 처리량은 그대로다. 부하가 높을 때의 결과는 세 지표를 함께 판정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/#queue-management",
+      "locator": "Queue Management · 제한 큐가 가득 찼을 때 새 요청 거절. 2,500건/초의 수치와 즉시 거절 가정은 가상 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 초당 2,500건에서는 대기열이 찼을 때 즉시 거절한다고 가정한다. 정상 응답 p99는 조금 내려갔고, 오류율은 28%로 늘었으며, 정상 처리량은 그대로다. 부하가 높을 때의 결과는 세 지표를 함께 판정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Latency 및 Errors · 정상 응답의 지연을 오류율과 함께 해석"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 관측한 최대 정상 처리량은 초당 1,800건이고, 테스트한 단계 중 두 목표를 지킨 최대 요청률은 초당 1,500건이다. 목표에 맞는 한계를 좁히려면 초당 1,500~2,000건 구간을 더 촘촘히 다시 측정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 단계별 부하 테스트. 정상 응답 p99 1초 이하 및 오류율 1% 이하",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시. 관측한 최대 처리량과 테스트 단계의 목표 충족 여부를 별도로 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 용어 | 확인할 질문 | 지표 예시 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "자원별 사용률·포화와 서비스 병목 점검의 비교표",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary와 Metrics · 자원 사용률과 포화 신호 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 사용률 | 자원이 얼마나 바쁜가? | CPU가 작업에 쓰인 시간 비율, 풀의 최대 연결 수 대비 사용 중인 연결 수 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "CPU와 DB 연결 풀의 사용률",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary, Metrics 및 Software · 자원이 바쁜 시간과 풀에서 사용 중인 비율"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 포화 | 자원에 여유가 얼마나 남았고 작업이 얼마나 밀렸는가? | 실행 대기열 길이, 연결 획득 대기 건수와 시간 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "개별 자원의 포화",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Summary · 대기열에 있는 작업 등 자원에 밀린 일의 정도"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 포화 | 자원에 여유가 얼마나 남았고 작업이 얼마나 밀렸는가? | 실행 대기열 길이, 연결 획득 대기 건수와 시간 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 대상 서비스의 포화",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "Saturation · 제약이 가장 큰 자원의 처리 여유 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "| 병목 | 전체 성능을 제한하는 지점은 어디인가? | 정상 처리량이 정체되는 동안 대기가 집중되는 자원이나 처리 단계 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청 경로의 병목 후보 식별",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "locator": "Server Overload와 Test Until Failure and Beyond · 구성요소별 처리 한계와 큐 적체"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "CPU 1분 평균은 짧은 급증을 가릴 수 있다. 스레드 풀의 작업 대기열, 커넥션 풀의 연결 획득 대기, 락 대기, 디스크 I/O 대기, 네트워크 연결 한도와 재전송을 같은 시간대에 대조해 병목 후보를 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "시간대별 자원 지표 진단",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "locator": "Choosing Appropriate Metrics · 1분 단위 CPU 측정에서 짧은 급증이 가려질 수 있음"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "CPU 1분 평균은 짧은 급증을 가릴 수 있다. 스레드 풀의 작업 대기열, 커넥션 풀의 연결 획득 대기, 락 대기, 디스크 I/O 대기, 네트워크 연결 한도와 재전송을 같은 시간대에 대조해 병목 후보를 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "API 요청 경로의 대기",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Metrics 및 Software · 스레드 풀, 연결 풀, 락 등의 자원별 포화"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "CPU 1분 평균은 짧은 급증을 가릴 수 있다. 스레드 풀의 작업 대기열, 커넥션 풀의 연결 획득 대기, 락 대기, 디스크 I/O 대기, 네트워크 연결 한도와 재전송을 같은 시간대에 대조해 병목 후보를 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "Linux 자원 포화 확인",
+    "source": {
+      "url": "https://www.brendangregg.com/USEmethod/use-linux.html",
+      "locator": "Linux Performance Checklist · CPU 실행 및 스토리지 I/O 대기"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "CPU 1분 평균은 짧은 급증을 가릴 수 있다. 스레드 풀의 작업 대기열, 커넥션 풀의 연결 획득 대기, 락 대기, 디스크 I/O 대기, 네트워크 연결 한도와 재전송을 같은 시간대에 대조해 병목 후보를 찾는다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "TCP 재전송과 연결 수락 큐 점검의 예",
+    "source": {
+      "url": "https://docs.kernel.org/networking/snmp_counter.html",
+      "locator": "TCP Retransmission and Congestion Control 및 Listen Overflows 관련 카운터"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "초당 2,000건 단계에서 앱 CPU는 1분 평균 55%였고, DB 연결은 20개 중 20개가 관측 시간 대부분 사용 중이었다. 정상 응답 p95는 부하 생성기에서 400 ms, 서버에서 360 ms였다. 연결 획득 대기 p95는 280 ms, 쿼리 실행 p95는 35 ms였다. 풀 점유와 획득 대기가 함께 높으므로 연결 풀부터 조사한다. 각 구간의 p95는 서로 다른 요청에 해당할 수 있어, 지연이 어디서 늘었는지는 같은 요청의 구간별 시간을 맞춰 본다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 DB 연결 풀 크기 20개, 초당 2,000건 부하",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Does Low Utilization Mean No Saturation, Software · 긴 CPU 평균의 한계와 소프트웨어 풀의 포화. CPU와 풀, p95의 값은 가상 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "초당 2,000건 단계에서 앱 CPU는 1분 평균 55%였고, DB 연결은 20개 중 20개가 관측 시간 대부분 사용 중이었다. 정상 응답 p95는 부하 생성기에서 400 ms, 서버에서 360 ms였다. 연결 획득 대기 p95는 280 ms, 쿼리 실행 p95는 35 ms였다. 풀 점유와 획득 대기가 함께 높으므로 연결 풀부터 조사한다. 각 구간의 p95는 서로 다른 요청에 해당할 수 있어, 지연이 어디서 늘었는지는 같은 요청의 구간별 시간을 맞춰 본다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "부하 생성기와 서버 및 하위 처리 구간의 p95",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 백분위수는 각 관측 지연 분포의 순위 통계"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "초당 2,000건 단계에서 앱 CPU는 1분 평균 55%였고, DB 연결은 20개 중 20개가 관측 시간 대부분 사용 중이었다. 정상 응답 p95는 부하 생성기에서 400 ms, 서버에서 360 ms였다. 연결 획득 대기 p95는 280 ms, 쿼리 실행 p95는 35 ms였다. 풀 점유와 획득 대기가 함께 높으므로 연결 풀부터 조사한다. 각 구간의 p95는 서로 다른 요청에 해당할 수 있어, 지연이 어디서 늘었는지는 같은 요청의 구간별 시간을 맞춰 본다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "동일 요청을 기준으로 대기와 처리 구간을 비교",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "What are traces? 및 Spans · 하나의 요청과 각 작업의 시작·종료 시각 연결"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 리틀의 법칙 L = λ × W를 연결 점유 구간에 적용한다. 안정적인 관측 구간에서 L은 평균 사용 중인 연결 수, λ는 초당 연결 획득 건수, W는 연결 획득 후 반환까지의 평균 점유 시간이다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 DB 연결 풀 크기 20개, 연결 획득부터 반환까지의 안정적인 관측 구간",
+    "source": {
+      "url": "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf",
+      "locator": "1쪽 Figure 1 및 도입부 · L=λW에서 같은 대상의 평균 수·도착률·체류 시간. 연결을 보유하는 구간을 시스템으로 적용"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 모든 요청이 성공하고 연결을 한 번씩 쓴다고 가정한다. 초당 1,000건에서 잰 평균 점유 시간 11 ms가 부하가 늘어도 유지된다면, 초당 1,500건에는 평균 16.5개, 초당 2,000건에는 평균 22개의 연결이 필요하다. 풀 크기 20개와 비교하면 높은 부하에서 연결 획득 대기가 늘어날 가능성을 설명할 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 DB 연결 풀 크기 20개, 요청당 성공한 연결 획득 한 번과 평균 점유 11 ms를 가정한 목표 부하 추정",
+    "source": {
+      "url": "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf",
+      "locator": "1쪽 도입부의 L=λW · 가상 예시의 저부하 평균 점유 시간으로 1,500×0.011과 2,000×0.011을 각각 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 위 계산은 목표 요청률을 모두 처리한다고 가정한 추정이다. 실제 평균 점유를 설명하려면 같은 관측 구간에서 초당 실제 연결 획득 건수와 평균 점유 시간을 측정한다. 연결을 쥔 채 수행하는 쿼리 외 작업, 연결 누수, 거절과 타임아웃의 종류, 짧은 구간의 CPU 사용률도 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 DB 연결 풀 크기 20개, 실제 연결 획득과 점유를 같은 구간에서 측정",
+    "source": {
+      "url": "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf",
+      "locator": "1쪽 도입부 및 The Second Formulation · 실제로 들어온 항목과 해당 항목의 체류 시간으로 평균 수를 연결"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 위 계산은 목표 요청률을 모두 처리한다고 가정한 추정이다. 실제 평균 점유를 설명하려면 같은 관측 구간에서 초당 실제 연결 획득 건수와 평균 점유 시간을 측정한다. 연결을 쥔 채 수행하는 쿼리 외 작업, 연결 누수, 거절과 타임아웃의 종류, 짧은 구간의 CPU 사용률도 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 DB 연결 풀 크기 20개, 과부하 원인 후보 조사",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Software와 Does Low Utilization Mean No Saturation · 풀 점유와 짧은 CPU 급증을 확인"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "- 위 계산은 목표 요청률을 모두 처리한다고 가정한 추정이다. 실제 평균 점유를 설명하려면 같은 관측 구간에서 초당 실제 연결 획득 건수와 평균 점유 시간을 측정한다. 연결을 쥔 채 수행하는 쿼리 외 작업, 연결 누수, 거절과 타임아웃의 종류, 짧은 구간의 CPU 사용률도 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 API의 과부하 원인 조사",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "locator": "Queue Management 및 Latency and Deadlines · 거절, 대기 및 요청 기한에 따른 과부하 원인 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "성능 목표에는 어떤 요청을 어떤 부하에서 처리하는지, 어디서 무엇을 측정하는지, 어느 값까지 허용하는지가 들어간다. 같은 상품 조회 테스트에서 정상 응답의 평균은 178 ms, p95는 400 ms, p99는 2,000 ms였다. 1초 기준으로 판정하려면 적용할 통계량을 먼저 정해야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Standardize Indicators 및 Aggregation · 대상 요청, 측정 위치, 집계 및 백분위수의 조건. 178/400/2,000 ms는 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "> 할인 행사에 예상되는 상품 상세 조회 요청을 초당 2,000건씩 10분간 보낼 때, 부하 생성기에서 측정한 정상 응답 p99는 1초 이하이고 오류율은 1% 이하여야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Objectives 및 Standardize Indicators · 지표·목표값·대상 요청과 관측 조건"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "> 할인 행사에 예상되는 상품 상세 조회 요청을 초당 2,000건씩 10분간 보낼 때, 부하 생성기에서 측정한 정상 응답 p99는 1초 이하이고 오류율은 1% 이하여야 한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "성능 지표 목록과 Define test cases · 시험 부하, 기간과 지연 SLO의 p99 기준. 구체 수치는 가상 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 측정 범위는 부하 생성기의 요청 전송 시작부터 응답 수신 완료까지로 잡는다. 정상 응답으로 지연 분포를 계산하고, 전송한 요청 중 시간 초과와 과부하로 거절된 요청은 오류로 센다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "실제 시험을 위한 요청률·측정 지점·통계량·판정 기준 정의",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Standardize Indicators · 집계 대상, 관측 지점 및 time to last byte로 응답 경계 설정"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 측정 범위는 부하 생성기의 요청 전송 시작부터 응답 수신 완료까지로 잡는다. 정상 응답으로 지연 분포를 계산하고, 전송한 요청 중 시간 초과와 과부하로 거절된 요청은 오류로 센다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분, 타임아웃과 과부하 거절을 실패 처리",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "Latency 및 Errors · 정상과 실패의 지연 구분, 실패 판정과 시간 초과"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 측정 범위는 부하 생성기의 요청 전송 시작부터 응답 수신 완료까지로 잡는다. 정상 응답으로 지연 분포를 계산하고, 전송한 요청 중 시간 초과와 과부하로 거절된 요청은 오류로 센다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "성능 지표 목록의 Load-shedding · 과부하 때 일부 요청을 명시적으로 거절"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 시험에서는 실제 요청률이 유지됐는지 확인한다. 예정했으나 보내지 못한 요청은 집계해 부하 조건을 확인하고, 시험 종료 시점에 미완료인 요청의 처리 규칙을 미리 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Run tests using recommended load generators · 목표 요청률과 결과 집계로 시험 부하 검증"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 시험에서는 실제 요청률이 유지됐는지 확인한다. 예정했으나 보내지 못한 요청은 집계해 부하 조건을 확인하고, 시험 종료 시점에 미완료인 요청의 처리 규칙을 미리 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "반복당 요청 한 건인 개방형 부하 테스트의 예",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/",
+      "locator": "Configuration-related iteration drops · 일정 도착률에서 실행하지 못한 반복 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 시험에서는 실제 요청률이 유지됐는지 확인한다. 예정했으나 보내지 못한 요청은 집계해 부하 조건을 확인하고, 시험 종료 시점에 미완료인 요청의 처리 규칙을 미리 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "시험 종료 시점에 남은 작업에 대한 정책 정의",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/graceful-stop/",
+      "locator": "Graceful stop · 종료 시 진행 중인 반복의 완료 또는 중단"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 예상 행사 트래픽에서 요청률과 지속 시간을 정한다. 응답 시간과 오류율 목표는 사용자가 기다릴 수 있는 시간, 느려질 때의 업무 손실, 현재 성능과 개선 비용을 바탕으로 제품·개발·운영 담당자가 합의한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "제품·개발·운영이 함께 정하는 서비스 목표",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#choosing-targets",
+      "locator": "Choosing Targets · 제품·업무에 미치는 영향, 비용과 제약을 기술적 가능성과 함께 평가"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 예상 행사 트래픽에서 요청률과 지속 시간을 정한다. 응답 시간과 오류율 목표는 사용자가 기다릴 수 있는 시간, 느려질 때의 업무 손실, 현재 성능과 개선 비용을 바탕으로 제품·개발·운영 담당자가 합의한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 및 Choose open-loop load patterns · 예상 운영 부하에 대응하는 요청률과 시험 시나리오"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 현재 성능은 달성 가능성을 평가할 때 출발점으로 쓴다. 초기에는 운영 가능한 값을 정하고, 사용자 영향과 측정 결과를 보며 단계적으로 조정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스의 초기 목표 설정과 반복 조정",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#choosing-targets",
+      "locator": "Choosing Targets · 현재 성능의 활용 범위와 Perfection can wait의 단계적 목표 조정"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 사용자 경험을 가늠할 때는 즉각 반응으로 느끼는 약 0.1초, 작업의 흐름을 유지하는 약 1초, 주의를 유지하는 한계인 약 10초 같은 화면 응답 참고값을 활용할 수 있다. Core Web Vitals는 모바일과 데스크톱을 나누어 페이지 방문의 75번째 백분위에서 로딩 지표 LCP 2.5초 이하, 상호작용 지표 INP 200 ms 이하를 좋은 기준으로 본다. API가 쓸 수 있는 시간은 화면 전체 흐름에서 해당 API 호출이 차지하는 구간을 보고 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 인터페이스 피드백 시간의 참고값",
+    "source": {
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "locator": "Response Times: The 3 Important Limits · 사용자 인터페이스에서 0.1초, 1초, 10초의 의미"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 사용자 경험을 가늠할 때는 즉각 반응으로 느끼는 약 0.1초, 작업의 흐름을 유지하는 약 1초, 주의를 유지하는 한계인 약 10초 같은 화면 응답 참고값을 활용할 수 있다. Core Web Vitals는 모바일과 데스크톱을 나누어 페이지 방문의 75번째 백분위에서 로딩 지표 LCP 2.5초 이하, 상호작용 지표 INP 200 ms 이하를 좋은 기준으로 본다. API가 쓸 수 있는 시간은 화면 전체 흐름에서 해당 API 호출이 차지하는 구간을 보고 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "브라우저에서 측정하는 Core Web Vitals",
+    "source": {
+      "url": "https://web.dev/articles/vitals",
+      "locator": "Core Web Vitals · LCP 로딩, INP 상호작용, 기기 유형별 페이지 방문의 75번째 백분위와 좋은 기준"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 사용자 경험을 가늠할 때는 즉각 반응으로 느끼는 약 0.1초, 작업의 흐름을 유지하는 약 1초, 주의를 유지하는 한계인 약 10초 같은 화면 응답 참고값을 활용할 수 있다. Core Web Vitals는 모바일과 데스크톱을 나누어 페이지 방문의 75번째 백분위에서 로딩 지표 LCP 2.5초 이하, 상호작용 지표 INP 200 ms 이하를 좋은 기준으로 본다. API가 쓸 수 있는 시간은 화면 전체 흐름에서 해당 API 호출이 차지하는 구간을 보고 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "페이지 전체 시간 예산에서 API 구간의 목표를 정하는 경우",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#collecting-indicators",
+      "locator": "Collecting Indicators · 브라우저의 사용자 체감 시간과 서버 처리 지연의 경계"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "품질 시나리오는 요구사항을 자극원, 자극, 환경, 대상, 응답, 응답 측정의 여섯 요소로 표현한다. 같은 상품 조회 목표를 다음처럼 구체화할 수 있다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · 자극원·자극·환경·대상·응답·응답 측정으로 이뤄진 시나리오"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 요소 | 상품 조회 API의 예 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · 여섯 요소의 정의를 상품 조회 사례에 대입한 표"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 자극원 | 할인 행사 방문자가 요청한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · Source of Stimulus · 자극을 발생시킨 주체"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 자극 | 상품 상세 조회 요청이 초당 2,000건씩 10분간 들어온다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · Stimulus · 대상에 도착하는 사건. 요청률과 지속 시간은 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 환경 | 할인 행사 중 정상 운영 상태이며 상품 데이터는 1,000만 건이다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · Environment · 자극을 받을 당시의 상태. 데이터 규모는 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 대상 | 상품 조회 API가 요청을 받는다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · Artifact · 자극을 받는 시스템 또는 그 일부"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 응답 | 요청한 상품 정보를 반환한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · Response · 자극을 받은 후의 시스템 동작"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 응답 측정 | 부하 생성기에서 측정한 정상 응답 p99가 1초 이하이고 오류율은 1% 이하다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · Response Measure · 측정 가능한 판정 기준. p99·오류율 수치는 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- SLI는 서비스 수준을 정량화하는 지표다. 어떤 요청을 포함할지, 어디서 측정할지, 어느 기간으로 집계할지 함께 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 대상 서비스의 SLI 정의",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Indicators와 Standardize Indicators · 정량 지표와 측정 위치, 대상 요청, 집계 기간"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- SLO는 SLI가 충족해야 할 목표값이나 범위다. 예를 들어 p99와 오류율에는 상한을 두고, 정상 완료 비율에는 하한을 둔다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스 수준 목표의 정의",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives · 목표값이나 범위 및 지표 성격에 따른 상한과 하한"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 운영 예시에서는 최근 28일을 이동 창으로 삼는다. SLI는 같은 창의 1초 이내 정상 완료 요청 수를 유효한 상품 조회 요청 수로 나눈 비율이며, SLO는 이 비율 99% 이상이다. 유효한 요청이 실패하거나 늦게 성공하면 분모에는 포함되고 분자에서는 빠진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 서비스 운영 SLO, 최근 28일 이동 창",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "locator": "What to Measure: Using SLIs · 좋은 이벤트를 전체 대상 이벤트로 나누는 SLI. 시간 및 성공 조건은 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 운영 예시에서는 최근 28일을 이동 창으로 삼는다. SLI는 같은 창의 1초 이내 정상 완료 요청 수를 유효한 상품 조회 요청 수로 나눈 비율이며, SLO는 이 비율 99% 이상이다. 유효한 요청이 실패하거나 늦게 성공하면 분모에는 포함되고 분자에서는 빠진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 서비스 운영 SLO, 최근 28일 이동 창",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/#choosing-an-appropriate-time-window",
+      "locator": "Choosing an Appropriate Time Window · 이동 창과 기간 설정"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 단계 | 판정에 사용하는 기준 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases · 운영 목표와 시험 조건을 연결하는 예"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 단계 | 판정에 사용하는 기준 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 서비스 운영 SLO, 최근 28일 이동 창",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "locator": "What to Measure: Using SLIs · 운영 이벤트 집계"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 설계 | 품질 시나리오에 정한 요청자, 부하, 데이터 규모와 기대 응답으로 요구사항을 구체화한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 여섯 요소 품질 시나리오",
+    "source": {
+      "url": "https://sei.cmu.edu/documents/5462/2013_018_101_60977.pdf#page=16",
+      "locator": "Quality Attribute Scenarios · 시나리오에서 자극, 환경, 기대 응답과 판정 조건 구체화"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 시험 | 지정한 환경에서 초당 2,000건을 10분간 보낸 결과로 정상 응답 p99와 오류율을 각각 판정한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases와 p99 서비스 목표의 부하 조건. 요청률·기간·판정 기준은 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 운영 | 실제로 들어온 유효 요청을 최근 28일간 집계해 1초 이내 정상 완료 비율을 판정한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 서비스 운영 SLO, 최근 28일 이동 창",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/#choosing-an-appropriate-time-window",
+      "locator": "Choosing an Appropriate Time Window 및 What to Measure: Using SLIs · 실제 대상 이벤트와 이동 창"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "별도의 가상 표본에서 유효 요청 10,000건 중 80건이 실패했고, 성공한 9,920건 중 79건은 1초를 넘겼다고 가정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "유효 요청 10,000건, 실패 80건, 정상 응답 중 1초 초과 79건의 가상 표본",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "locator": "What to Measure: Using SLIs · 성공 및 지연 비율의 분자·분모를 비교하는 데 사용한 가상 표본"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 오류율은 80 ÷ 10,000 = 0.8%다. 성공 응답 중 1초 초과도 79 ÷ 9,920 ≈ 0.8%여서, 이 표본은 정상 응답 p99 1초 이하와 오류율 1% 이하를 모두 충족한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "유효 요청 10,000건, 실패 80건, 정상 응답 중 1초 초과 79건의 가상 표본",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "Latency 및 Errors · 정상 응답의 지연과 전체 대상 요청의 오류 비율 구분. 오류율 80/10,000은 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 오류율은 80 ÷ 10,000 = 0.8%다. 성공 응답 중 1초 초과도 79 ÷ 9,920 ≈ 0.8%여서, 이 표본은 정상 응답 p99 1초 이하와 오류율 1% 이하를 모두 충족한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "유효 요청 10,000건, 실패 80건, 정상 응답 중 1초 초과 79건의 가상 표본, 표본 응답 시간의 순위로 판정",
+    "source": {
+      "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "locator": "Definitions of order statistics and ranks 및 Definition of percentiles · 1초 이내 성공 9,841건이 성공 표본 p99 순위를 포함"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 1초 이내 정상 완료는 10,000 − 80 − 79 = 9,841건이다. 전체 유효 요청을 분모로 삼으면 98.41%로 99% 기준에 미달한다. 이 비교에는 같은 가상 표본을 사용했다. 실제 운영 판정에는 28일치 유효 요청을 집계한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "유효 요청 10,000건, 실패 80건, 정상 응답 중 1초 초과 79건의 가상 표본",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "locator": "What to Measure: Using SLIs · 기한 내 성공을 좋은 이벤트로 세는 비율. 9,841/10,000을 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "- 1초 이내 정상 완료는 10,000 − 80 − 79 = 9,841건이다. 전체 유효 요청을 분모로 삼으면 98.41%로 99% 기준에 미달한다. 이 비교에는 같은 가상 표본을 사용했다. 실제 운영 판정에는 28일치 유효 요청을 집계한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 조회 서비스 운영 SLO, 최근 28일 이동 창",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/#choosing-an-appropriate-time-window",
+      "locator": "Choosing an Appropriate Time Window · 운영 기간과 대상 이벤트를 유지"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 확인 항목 | 기준 | 가상 테스트 결과 | 판정 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#objectives",
+      "locator": "Objectives 및 Standardize Indicators · 지표·목표값·대상 요청과 관측 조건"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 요청률 | 10분간 초당 2,000건 | 초당 2,000건 유지 | 확인 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Choose open-loop load patterns · 지정된 요청률과 실제 유입을 비교. 2,000건/초를 유지한 가상 결과"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 정상 응답 p99 | 1초 이하 | 2,000 ms | 미달 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "성능 지표 목록에서 99번째 백분위 지연 기준으로 판정. 2,000 ms와 1초는 가상 결과와 목표"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "| 오류율 | 1% 이하 | 10% | 미달 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "Errors · 대상 요청 중 실패한 요청의 비율. 10%와 1%는 가상 결과와 목표"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "이 시험 조건에서는 두 성능 목표 모두 미달이다. 실제 행사를 판단하려면 시험에서 사용한 요청 패턴, 데이터 규모, 실행 환경이 행사 조건을 대표하는지도 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 상품 상세 조회 API의 행사 전 시험, 초당 2,000건과 10분",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "General testing guidelines 및 Define test cases · 시험 결과를 목표와 비교하고 대표적인 요청과 시험 구성을 사용"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "응답 시간 목표는 사용자가 중요한 작업에서 얼마나 기다릴 수 있는지부터 정한다. 사용자 경험의 참고값과 현재 지연 분포를 살피고, 지연을 더 줄일 때 얻는 효과와 비용을 비교해 서비스별 목표를 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스별 사용자 체감 지연 목표를 정하는 설계",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#choosing-targets",
+      "locator": "Choosing Targets 및 Choose Appropriate SLIs · 사용자 요구, 서비스 특성과 비용에 맞춰 목표를 선택"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| 화면 응답 시간 | 사용자가 느끼는 변화 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 인터페이스 상호작용의 경험적 시간 참고값",
+    "source": {
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "locator": "Response Times: The 3 Important Limits · 사용자 인터페이스 반응의 세 시간대를 정리"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| 약 0.1초 | 입력에 즉각 반응한다고 느낀다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 인터페이스 상호작용의 경험적 시간 참고값",
+    "source": {
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "locator": "Response Times: The 3 Important Limits · 약 0.1초의 즉각 반응 체감"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| 약 1초 | 지연을 느끼면서도 생각의 흐름을 이어갈 수 있다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 인터페이스 상호작용의 경험적 시간 참고값",
+    "source": {
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "locator": "Response Times: The 3 Important Limits · 약 1초에서 지연을 느끼나 사고의 흐름을 이어감"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| 약 10초 | 작업에 주의를 유지하기 어려워지는 대략적인 한계다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 인터페이스 상호작용의 경험적 시간 참고값",
+    "source": {
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "locator": "Response Times: The 3 Important Limits · 약 10초의 주의 유지 한계"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "이 수치는 입력에서 화면의 피드백까지 걸리는 사용자 상호작용 시간의 참고값이다. 서버 API에 배정할 시간은 화면의 네트워크 전송, API 호출, 렌더링이 전체 대기에서 차지하는 구간을 보고 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 인터페이스 상호작용의 경험적 시간 참고값",
+    "source": {
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "locator": "Response Times: The 3 Important Limits · 서버 처리 시간이 아닌 전체 사용자 인터페이스의 응답 기준"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "이 수치는 입력에서 화면의 피드백까지 걸리는 사용자 상호작용 시간의 참고값이다. 서버 API에 배정할 시간은 화면의 네트워크 전송, API 호출, 렌더링이 전체 대기에서 차지하는 구간을 보고 정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "전체 사용자 경험의 시간 중 API가 차지하는 구간을 분석",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#collecting-indicators",
+      "locator": "Collecting Indicators · 브라우저 체감 지연과 서버 또는 내부 구간에서 관측한 시간의 차이"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| 지표 | 측정 범위 | 참고 기준 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "INP와 TTFB의 비교표",
+    "source": {
+      "url": "https://web.dev/articles/inp",
+      "locator": "What is INP? · 브라우저 상호작용 지연의 측정 범위"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| 지표 | 측정 범위 | 참고 기준 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "INP와 TTFB의 비교표",
+    "source": {
+      "url": "https://web.dev/articles/ttfb",
+      "locator": "What is TTFB? · 탐색에서 첫 바이트까지의 구간"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| INP | 페이지를 사용하는 동안 클릭·탭·키 입력에서 다음 화면 표시까지의 지연을 관측한다. 페이지별로 느린 상호작용을 대표하는 값이다. | 모바일과 데스크톱을 나눠 페이지 방문의 75번째 백분위가 200 ms 이하면 좋음, 500 ms를 초과하면 나쁨에 해당한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "브라우저 페이지 방문의 INP",
+    "source": {
+      "url": "https://web.dev/articles/inp",
+      "locator": "What is INP? 및 What is a good INP score? · 클릭, 탭, 키 입력과 다음 페인트, 대표 지연과 백분위 평가"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| INP | 페이지를 사용하는 동안 클릭·탭·키 입력에서 다음 화면 표시까지의 지연을 관측한다. 페이지별로 느린 상호작용을 대표하는 값이다. | 모바일과 데스크톱을 나눠 페이지 방문의 75번째 백분위가 200 ms 이하면 좋음, 500 ms를 초과하면 나쁨에 해당한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "기기 유형별 페이지 방문의 INP 판정",
+    "source": {
+      "url": "https://web.dev/articles/defining-core-web-vitals-thresholds",
+      "locator": "Refresher: Core Web Vitals metrics and thresholds · INP의 75번째 백분위, 좋음 200 ms 이하 및 나쁨 500 ms 초과"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| TTFB | 페이지 탐색을 시작한 순간부터 응답 첫 바이트를 받기까지 걸리는 시간이다. 해당 요청에서 발생한 DNS 조회, 연결 수립, TLS 협상 등도 포함된다. | 대부분의 웹사이트에서 0.8초 이하를 참고값으로 쓴다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "웹 페이지 탐색의 TTFB",
+    "source": {
+      "url": "https://web.dev/articles/ttfb",
+      "locator": "What is TTFB? 및 What is a good TTFB score? · 탐색 시작, 연결 단계와 첫 바이트, 0.8초의 대략적인 참고 기준"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "INP는 Core Web Vitals로 화면 반응성을 평가한다. TTFB는 화면 로딩이 늦을 때 첫 응답까지의 구간을 좁히는 데 쓴다. API 목표를 정할 때는 해당 API가 사용자가 기다리는 경로에서 차지하는 시간을 따로 측정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "브라우저 페이지의 반응성",
+    "source": {
+      "url": "https://web.dev/articles/vitals",
+      "locator": "Core Web Vitals · INP는 상호작용 반응성을 나타냄"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "INP는 Core Web Vitals로 화면 반응성을 평가한다. TTFB는 화면 로딩이 늦을 때 첫 응답까지의 구간을 좁히는 데 쓴다. API 목표를 정할 때는 해당 API가 사용자가 기다리는 경로에서 차지하는 시간을 따로 측정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "페이지 로딩에서 응답 시작 구간의 진단",
+    "source": {
+      "url": "https://web.dev/articles/ttfb",
+      "locator": "What is a good TTFB score? 및 How to improve TTFB · 첫 바이트까지 초기 로딩 단계 진단"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "INP는 Core Web Vitals로 화면 반응성을 평가한다. TTFB는 화면 로딩이 늦을 때 첫 응답까지의 구간을 좁히는 데 쓴다. API 목표를 정할 때는 해당 API가 사용자가 기다리는 경로에서 차지하는 시간을 따로 측정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "API의 응답 시간 목표와 브라우저 지표",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#collecting-indicators",
+      "locator": "Collecting Indicators · 사용자 경험 범위와 서버·내부 지표의 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "INP의 200 ms 기준을 정할 때는 약 100 ms 이내의 시각적 반응을 사용자가 자기 행동의 결과로 인식한다는 연구와 실제 웹에서의 달성 가능성을 함께 고려했다. 좋은 기준 후보를 검토할 때 관측 데이터에서 오리진의 최소 10%가 충족하는지 확인하고, 저사양 모바일에서도 달성할 수 있는지 살폈다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "Core Web Vitals INP 기준의 산정 근거",
+    "source": {
+      "url": "https://web.dev/articles/defining-core-web-vitals-thresholds",
+      "locator": "Criteria → Achievable by existing web content 및 Interaction to Next Paint → Quality of experience, Achievability · 100 ms 인지 연구, 최소 충족 오리진 10%와 저사양 모바일 검토"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| 지표 | 해석 |",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청별 응답 시간 표본의 순위 통계",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 중앙값과 느린 쪽 백분위의 사용 목적 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| p50 | 중앙값으로 전형적인 요청의 응답 시간을 보여 준다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청별 응답 시간 표본의 순위 통계",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 50번째 백분위는 중앙값이며 전형적인 응답 시간에 해당"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| p95 | 95번째 백분위로 느린 쪽의 지연을 파악한다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청별 응답 시간 표본의 순위 통계",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · Figure 4-1과 본문 · 95번째 백분위에서 느린 쪽 응답 분포를 관찰"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "| p99 | 99번째 백분위로 더 드문 지연까지 살핀다. |",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청별 응답 시간 표본의 순위 통계",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 99번째 및 99.9번째 백분위로 꼬리 구간을 관찰"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "예를 들어 100건을 응답 시간이 짧은 순으로 나열했을 때 95번째 값이 500 ms라면 최소 95건이 500 ms 이내다. 해당 값과 같은 시간이 뒤 순위에도 있으면 기준 이내에 든 건수는 더 많아진다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "정렬한 응답 시간 100건 중 95번째 값이 500 ms인 가상 예시",
+    "source": {
+      "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "locator": "Definitions of order statistics and ranks · 정렬된 표본에서 순위를 세고 같은 값까지 포함해 500 ms 이내인 건수를 설명"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "가상 요청 100건 중 90건이 100 ms, 10건이 3,000 ms에 완료됐다면 평균은 (90 × 100 + 10 × 3,000) ÷ 100 = 390 ms다. 정렬한 표본의 p50은 100 ms이고 p95는 3,000 ms다. 500 ms를 기준으로 삼으면 평균은 통과하고 p95는 미달한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "100건 중 90건이 100 ms, 10건이 3,000 ms인 가상 분포",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · 평균이 느린 쪽 요청을 가리는 사례. 가상 표본의 평균을 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "가상 요청 100건 중 90건이 100 ms, 10건이 3,000 ms에 완료됐다면 평균은 (90 × 100 + 10 × 3,000) ÷ 100 = 390 ms다. 정렬한 표본의 p50은 100 ms이고 p95는 3,000 ms다. 500 ms를 기준으로 삼으면 평균은 통과하고 p95는 미달한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "100건 중 90건이 100 ms, 10건이 3,000 ms인 가상 분포",
+    "source": {
+      "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "locator": "Definitions of order statistics and ranks 및 Definition of percentiles · 가상 표본에서 50번째와 95번째 부근의 응답 값을 대조"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "1. 핵심 사용자 작업과 기대하는 피드백을 정한다. 화면 전체의 대기 중 어디서 사용자가 결과를 기다리는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스별 사용자 체감 지연 목표를 정하는 설계",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "locator": "Iterating on SLOs · 사용자 여정과 사용자 기대에 맞는 지표를 선택"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "1. 핵심 사용자 작업과 기대하는 피드백을 정한다. 화면 전체의 대기 중 어디서 사용자가 결과를 기다리는지 확인한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "브라우저에서 사용자가 기다리는 구간을 찾는 경우",
+    "source": {
+      "url": "https://web.dev/articles/inp",
+      "locator": "What is INP? · 사용자 조작 시작과 시각적 피드백"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "2. 대표 부하에서 기존 p50·p95·p99와 오류율을 측정한다. 사용자 영향이 큰 지연 구간을 고르고 개선 가능성과 비용을 비교한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "대표 요청과 부하에서 측정하는 서비스",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "성능 지표 목록 및 Define test cases · 대표 테스트 부하의 백분위 지연 및 처리량, 오류를 관찰"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "2. 대표 부하에서 기존 p50·p95·p99와 오류율을 측정한다. 사용자 영향이 큰 지연 구간을 고르고 개선 가능성과 비용을 비교한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스별 사용자 체감 지연 목표를 정하는 설계",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#choosing-targets",
+      "locator": "Choosing Targets · 현재 성능으로 달성 가능성을 파악하고 제품 가치와 비용을 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "3. 더 엄격한 목표가 주는 가치를 확인한다. 해당 작업에서 300 ms와 500 ms의 경험 차이가 작고 300 ms를 맞추는 비용이 크다면 500 ms를 기준 후보로 검토할 수 있다. 느린 일부 요청의 영향이 크다면 높은 백분위에도 목표를 둔다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 사용자 작업에서 두 목표값의 체감 차이가 작다고 확인한 경우",
+    "source": {
+      "url": "https://docs.cloud.google.com/service-mesh/v1.20/docs/observability/design-slo#sli_type_and_compliance_targets",
+      "locator": "SLI type and compliance targets · 사용자 체감이 같은 300 ms·500 ms 후보 중 비용을 고려하는 예"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "3. 더 엄격한 목표가 주는 가치를 확인한다. 해당 작업에서 300 ms와 500 ms의 경험 차이가 작고 300 ms를 맞추는 비용이 크다면 500 ms를 기준 후보로 검토할 수 있다. 느린 일부 요청의 영향이 크다면 높은 백분위에도 목표를 둔다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "꼬리 지연의 사용자 영향이 큰 서비스",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#defining-objectives",
+      "locator": "Defining Objectives · 분포의 모양이 중요하면 95번째·99번째 등 여러 목표를 정의"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "4. 선택한 기준에 대상 요청, 측정 위치, 집계 기간, 부하 조건과 오류 처리 기준을 붙여 검증한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "서비스별 사용자 체감 지연 목표를 정하는 설계",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#standardize-indicators",
+      "locator": "Standardize Indicators 및 Defining Objectives · 유효한 조건, 대상 요청, 측정 위치, 기간과 기준"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "4. 선택한 기준에 대상 요청, 측정 위치, 집계 기간, 부하 조건과 오류 처리 기준을 붙여 검증한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "오류·타임아웃을 포함한 목표 검증",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "Latency 및 Errors · 지연과 실패 집계의 조건"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "처리가 오래 걸리는 작업은 입력을 받았다는 시각적 피드백과 진행 상태를 먼저 보여 줄 수 있다. 사용자가 반응을 처음 확인하는 시간과 최종 결과를 받는 시간은 각각 측정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "사용자 인터페이스 상호작용의 경험적 시간 참고값",
+    "source": {
+      "url": "https://www.nngroup.com/articles/response-times-3-important-limits/",
+      "locator": "Response Times: The 3 Important Limits · 긴 대기에서 완료 예상 및 진행 상태 피드백을 제공"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "처리가 오래 걸리는 작업은 입력을 받았다는 시각적 피드백과 진행 상태를 먼저 보여 줄 수 있다. 사용자가 반응을 처음 확인하는 시간과 최종 결과를 받는 시간은 각각 측정한다.",
+    "checked_on": "2026-12-02",
+    "applies_to": "첫 피드백과 최종 결과가 다른 시점에 나오는 상호작용",
+    "source": {
+      "url": "https://web.dev/articles/inp",
+      "locator": "What is INP? · 최초 화면 반응과 이후 비동기 처리 완료 시점의 구분"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "![가상 부하 시험에서 두 목표를 충족한 최대 요청률은 초당 1,500건이다. 요청률을 초당 2,000건에서 2,500건으로 높이면 정상 처리량은 초당 1,800건으로 유지되고 p99는 2,000 ms에서 1,900 ms로 줄지만 오류율은 10%에서 28%로 오른다.](image/06_load_test_throughput_latency_errors.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 부하 시험의 5개 단계에서 요청률, 정상 처리량, 정상 응답 p99 및 오류율 비교",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Define test cases 이전의 성능 지표 목록 · 요청률별 SLO의 p99와 최대 처리량. 수치와 판정은 가상 예시. 관측한 최대 처리량과 테스트 단계의 목표 충족 여부를 별도로 비교"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "![가상 부하 시험에서 두 목표를 충족한 최대 요청률은 초당 1,500건이다. 요청률을 초당 2,000건에서 2,500건으로 높이면 정상 처리량은 초당 1,800건으로 유지되고 p99는 2,000 ms에서 1,900 ms로 줄지만 오류율은 10%에서 28%로 오른다.](image/06_load_test_throughput_latency_errors.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 처리량이 정체된 구간에서 성공 응답 지연과 오류율의 변화를 함께 관찰",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals → Latency 및 Errors · 정상 응답의 지연을 오류율과 함께 해석"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "![요청당 연결을 한 번 쓰고 평균 점유 시간이 11 ms라고 가정하면 초당 1,500건에는 평균 16.5개, 초당 2,000건에는 평균 22개가 필요하다. 풀 크기가 20개일 때 초당 2,000건 단계의 획득 대기 p95는 280 ms였다.](image/06_connection_pool_capacity.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 연결 점유 시간과 목표 요청률로 필요 연결 수를 추정",
+    "source": {
+      "url": "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf",
+      "locator": "1쪽 도입부의 L=λW · 가상 예시의 저부하 평균 점유 시간으로 1,500×0.011과 2,000×0.011을 각각 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "![요청당 연결을 한 번 쓰고 평균 점유 시간이 11 ms라고 가정하면 초당 1,500건에는 평균 16.5개, 초당 2,000건에는 평균 22개가 필요하다. 풀 크기가 20개일 때 초당 2,000건 단계의 획득 대기 p95는 280 ms였다.](image/06_connection_pool_capacity.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 시험의 연결 풀 점유와 연결 획득 대기 비교",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Does Low Utilization Mean No Saturation, Software · 긴 CPU 평균의 한계와 소프트웨어 풀의 포화. CPU와 풀, p95의 값은 가상 예시"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "![유효 요청 10,000건에서 실패 80건과 1초를 넘겨 성공한 79건을 빼면 9,841건이 1초 안에 정상 완료했다. 같은 가상 표본에서 정상 응답 p99와 오류율 기준은 충족하고, 1초 이내 정상 완료 비율은 98.41%로 99% 기준에 미달한다.](image/07_test_vs_operational_success_criteria.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "같은 가상 표본에서 정상 응답 지연과 오류율을 각각 판정",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "Latency 및 Errors · 정상 응답의 지연과 전체 대상 요청의 오류 비율 구분. 오류율 80/10,000은 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "![유효 요청 10,000건에서 실패 80건과 1초를 넘겨 성공한 79건을 빼면 9,841건이 1초 안에 정상 완료했다. 같은 가상 표본에서 정상 응답 p99와 오류율 기준은 충족하고, 1초 이내 정상 완료 비율은 98.41%로 99% 기준에 미달한다.](image/07_test_vs_operational_success_criteria.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 표본의 성공 응답에서 1초 목표와 p99 비교",
+    "source": {
+      "url": "https://itl.nist.gov/div898/handbook/prc/section2/prc262.htm",
+      "locator": "Definitions of order statistics and ranks 및 Definition of percentiles · 1초 이내 성공 9,841건이 성공 표본 p99 순위를 포함"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "![유효 요청 10,000건에서 실패 80건과 1초를 넘겨 성공한 79건을 빼면 9,841건이 1초 안에 정상 완료했다. 같은 가상 표본에서 정상 응답 p99와 오류율 기준은 충족하고, 1초 이내 정상 완료 비율은 98.41%로 99% 기준에 미달한다.](image/07_test_vs_operational_success_criteria.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "가상 표본에서 전체 유효 요청 중 1초 이내 정상 완료 비율 계산",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "locator": "What to Measure: Using SLIs · 기한 내 성공을 좋은 이벤트로 세는 비율. 9,841/10,000을 직접 계산"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "![TTFB의 측정 구간은 페이지 탐색 시작부터 응답 첫 바이트 수신까지다. INP를 구성하는 개별 상호작용의 측정 구간은 클릭·탭·키 입력부터 다음 화면 표시까지다.](image/08_inp_and_ttfb_measurement_windows.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "개별 상호작용의 입력 대기, 처리, 표시 대기 범위",
+    "source": {
+      "url": "https://web.dev/articles/inp",
+      "locator": "What is INP? 및 What is a good INP score? · 클릭, 탭, 키 입력과 다음 페인트, 대표 지연과 백분위 평가"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "![TTFB의 측정 구간은 페이지 탐색 시작부터 응답 첫 바이트 수신까지다. INP를 구성하는 개별 상호작용의 측정 구간은 클릭·탭·키 입력부터 다음 화면 표시까지다.](image/08_inp_and_ttfb_measurement_windows.png)",
+    "checked_on": "2026-12-02",
+    "applies_to": "탐색 시작부터 첫 바이트를 받기까지의 측정 범위",
+    "source": {
+      "url": "https://web.dev/articles/ttfb",
+      "locator": "What is TTFB? 및 What is a good TTFB score? · 탐색 시작, 연결 단계와 첫 바이트, 0.8초의 대략적인 참고 기준"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "[Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [Google SRE · 지연·트래픽·오류·포화](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "요청률에 따른 p99와 과부하 동작을 보는 부하 시험",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing",
+      "locator": "Capacity planning versus overload testing 및 Choose open-loop load patterns"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "[Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [Google SRE · 지연·트래픽·오류·포화](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)",
+    "checked_on": "2026-12-02",
+    "applies_to": "정상 응답 지연, 트래픽 및 오류율을 함께 관측",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals",
+      "locator": "The Four Golden Signals"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "[John D. C. Little · 리틀의 법칙 원문](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf) · [Brendan Gregg · USE Method](https://www.brendangregg.com/usemethod.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "획득부터 반환까지의 연결 점유 구간에 적용한 평균 필요량 계산",
+    "source": {
+      "url": "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf",
+      "locator": "1. Introduction 및 2.1.2. Proof of Little’s Law · L = λW와 각 평균의 정의"
+    }
+  },
+  {
+    "page": "performance_architecture/06_diagnosing_sudden_system_slowdowns.md",
+    "claim": "[John D. C. Little · 리틀의 법칙 원문](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf) · [Brendan Gregg · USE Method](https://www.brendangregg.com/usemethod.html)",
+    "checked_on": "2026-12-02",
+    "applies_to": "풀의 사용량과 획득 대기를 함께 관측",
+    "source": {
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "locator": "Software · 풀의 사용률과 대기열로 포화 상태 관측"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "[Google SRE · 응답 시간 백분위](https://sre.google/sre-book/service-level-objectives/#aggregation) · [Google SRE Workbook · SLI와 SLO 설정](https://sre.google/workbook/implementing-slos/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "응답 시간 분포에서 p99를 판정",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/#aggregation",
+      "locator": "Aggregation · Figure 4-1 및 백분위에 대한 설명"
+    }
+  },
+  {
+    "page": "performance_architecture/07_defining_measurable_performance_goals.md",
+    "claim": "[Google SRE · 응답 시간 백분위](https://sre.google/sre-book/service-level-objectives/#aggregation) · [Google SRE Workbook · SLI와 SLO 설정](https://sre.google/workbook/implementing-slos/)",
+    "checked_on": "2026-12-02",
+    "applies_to": "유효 요청 대비 시간 내 성공 비율을 정의하고 기간을 정해 집계",
+    "source": {
+      "url": "https://sre.google/workbook/implementing-slos/",
+      "locator": "What to Measure: Using SLIs 및 Choosing an Appropriate Time Window"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "[web.dev · TTFB 측정 범위](https://web.dev/articles/ttfb) · [web.dev · INP 측정 범위](https://web.dev/articles/inp)",
+    "checked_on": "2026-12-02",
+    "applies_to": "페이지 탐색에서 응답 첫 바이트까지의 범위",
+    "source": {
+      "url": "https://web.dev/articles/ttfb",
+      "locator": "What is TTFB? · 탐색 시작, DNS 및 연결 단계, 응답 첫 바이트"
+    }
+  },
+  {
+    "page": "performance_architecture/08_setting_response_time_targets.md",
+    "claim": "[web.dev · TTFB 측정 범위](https://web.dev/articles/ttfb) · [web.dev · INP 측정 범위](https://web.dev/articles/inp)",
+    "checked_on": "2026-12-02",
+    "applies_to": "클릭·탭·키 입력에서 다음 화면 표시까지의 개별 상호작용 범위",
+    "source": {
+      "url": "https://web.dev/articles/inp",
+      "locator": "What is INP? 및 What’s in an interaction? · 입력 대기·이벤트 처리·표시 대기"
+    }
   }
 ]
