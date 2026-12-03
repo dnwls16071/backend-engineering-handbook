@@ -127702,5 +127702,515 @@
       "url": "https://www.postgresql.org/docs/18/indexes-ordering.html",
       "locator": "§11.4 Indexes and ORDER BY · 복합 인덱스 정렬 방향과 ORDER BY + LIMIT"
     }
+  },
+  {
+    "page": "performance_architecture/31_designing_read_efficient_twitter_timelines.md",
+    "claim": "작성자의 트윗 목록은 사용자 타임라인이고, 내가 팔로우한 사람들이 쓴 글을 모은 목록은 홈 타임라인이다. 트위터는 홈 타임라인 목록을 쓰기 경로에서 미리 만들어 조회 시 합치는 비용을 줄였다. 그만큼 트윗 하나를 여러 팔로워에게 배포하는 비용과 반영 지연을 관리해야 했다. [QCon SF · Timelines at Scale](https://qconsf.com/sf2012/sf2012/presentation/Timelines%2Bat%2BScale.html) · [발표 슬라이드 · 조회와 배포](https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Raffi Krikorian의 QCon SF 2012 트위터 발표에서 설명한 타임라인 설계",
+    "source": {
+      "url": "https://qconsf.com/sf2012/sf2012/presentation/Timelines%2Bat%2BScale.html",
+      "locator": "발표 소개와 발표자"
+    }
+  },
+  {
+    "page": "performance_architecture/31_designing_read_efficient_twitter_timelines.md",
+    "claim": "작성자의 트윗 목록은 사용자 타임라인이고, 내가 팔로우한 사람들이 쓴 글을 모은 목록은 홈 타임라인이다. 트위터는 홈 타임라인 목록을 쓰기 경로에서 미리 만들어 조회 시 합치는 비용을 줄였다. 그만큼 트윗 하나를 여러 팔로워에게 배포하는 비용과 반영 지연을 관리해야 했다. [QCon SF · Timelines at Scale](https://qconsf.com/sf2012/sf2012/presentation/Timelines%2Bat%2BScale.html) · [발표 슬라이드 · 조회와 배포](https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Raffi Krikorian의 QCon SF 2012 트위터 발표에서 설명한 타임라인 설계",
+    "source": {
+      "url": "https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648",
+      "locator": "The first problem, Fanout과 Query Path 슬라이드"
+    }
+  },
+  {
+    "page": "performance_architecture/31_designing_read_efficient_twitter_timelines.md",
+    "claim": "읽기 시 팬아웃은 트윗을 작성자 기준으로 저장하고, 홈 타임라인을 열 때 팔로우한 작성자들의 최근 글을 모아 정렬한다. 쓰기 시 팬아웃은 게시 후 팔로워의 홈 타임라인을 갱신하므로 조회 때 미리 만들어 둔 목록을 읽을 수 있다. 전자는 조회 비용이 팔로우 범위에, 후자는 갱신 비용이 배포 대상 수에 영향을 받는다. [발표 슬라이드 · 타임라인 조회와 Fanout](https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Raffi Krikorian의 QCon SF 2012 트위터 발표에서 설명한 타임라인 설계",
+    "source": {
+      "url": "https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648",
+      "locator": "User Intent Query Expansion과 Social Graph Service → Fanout 설명"
+    }
+  },
+  {
+    "page": "performance_architecture/31_designing_read_efficient_twitter_timelines.md",
+    "claim": "발표 당시 작성 API의 동기 경로와 배포 경로는 분리되어 있었다. 배포기는 팔로우 관계를 바탕으로 팔로워별 Redis 목록을 갱신했다. 항목에는 트윗 ID, 작성자 ID와 플래그를 넣었고, 이미 캐시에 들어 있는 목록만 갱신했다. 읽을 때는 목록의 참조를 바탕으로 본문과 작성자 정보를 채웠다. [발표 슬라이드 · Redis 타임라인과 조회 경로](https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Raffi Krikorian의 QCon SF 2012 트위터 발표에서 설명한 타임라인 설계",
+    "source": {
+      "url": "https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648",
+      "locator": "using redis, only add to cached timelines, TweetyPie·Gizmoduck, Asynchronous Path 슬라이드"
+    }
+  },
+  {
+    "page": "performance_architecture/31_designing_read_efficient_twitter_timelines.md",
+    "claim": "팔로워가 많은 계정은 게시물 한 건의 배포량이 커지고 반영이 늦어질 수 있다. 발표의 질의 예시는 미리 만들어 둔 홈 타임라인에 특정 작성자의 트윗을 조회 시 합치는 방법을 보여 준다. 혼합 방식에서는 큰 팬아웃을 줄이는 대신 읽기에서 병합 비용이 생긴다. 적용할 계정은 팔로워 수에 더해 게시 빈도와 실제 읽기 부하를 보고 정한다. [발표 슬라이드 · 팬아웃 한계와 혼합 질의](https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648)",
+    "checked_on": "2026-12-03",
+    "applies_to": "2012년 질의 예시와 그 구조에서 도출한 적용 판단",
+    "source": {
+      "url": "https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648",
+      "locator": "The second problem과 home_timeline OR user_timeline 질의 예"
+    }
+  },
+  {
+    "page": "performance_architecture/31_designing_read_efficient_twitter_timelines.md",
+    "claim": "발표 당시 폴링 기반 타임라인 조회는 p50 1ms, p99 4ms였다. 팔로워 100만 명에게 배포하는 데 걸린 시간은 p50 3.5초였다. 앞 수치는 읽기 성능이고 뒤 수치는 쓰기 후 반영 지연이다. 같은 설계를 검토할 때도 조회 백분위와 게시 후 반영 백분위를 각각 두고, 팔로워 수가 큰 계정의 배포 지연을 따로 확인할 수 있다. [발표 슬라이드 · 조회 및 배포 통계](https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648)",
+    "checked_on": "2026-12-03",
+    "applies_to": "2012년 발표의 측정치와 해당 설계에 대한 검증 항목",
+    "source": {
+      "url": "https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648",
+      "locator": "timeline query statistics, timeline delivery statistics"
+    }
+  },
+  {
+    "page": "performance_architecture/32_preserving_goodput_with_amazon_load_shedding.md",
+    "claim": "Amazon은 서버가 받아들인 요청을 클라이언트가 쓸 수 있는 시간 안에 완료하기 위해 초과 요청을 일찍 거절한다. 글에서 유입 처리량은 서버가 받는 초당 요청 수이고, Goodput은 그중 오류 없이 제시간에 완료된 초당 요청 수다. [AWS · Using load shedding to avoid overload](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)",
+    "checked_on": "2026-12-03",
+    "applies_to": "David Yanacek의 2019년 Amazon 운영 사례와 설계 원칙",
+    "source": {
+      "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+      "locator": "The anatomy of overload 및 Preventing work from going to waste"
+    }
+  },
+  {
+    "page": "performance_architecture/32_preserving_goodput_with_amazon_load_shedding.md",
+    "claim": "동시 작업이 늘면 공유 자원 경합과 대기가 길어진다. 클라이언트가 타임아웃된 뒤에도 서버가 작업을 이어가면 그 자원이 낭비되고, 여러 호출 계층이 각각 재시도하면 하위 서비스의 부하가 다시 증가한다. 수락량을 제어하면 처리 중인 요청의 지연을 줄일 수 있다. 거절에도 비용이 들기 때문에 극단적인 유입에서는 Goodput이 다시 떨어질 수 있다. [AWS · 과부하와 Goodput](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)",
+    "checked_on": "2026-12-03",
+    "applies_to": "David Yanacek의 2019년 Amazon 운영 사례와 설계 원칙",
+    "source": {
+      "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+      "locator": "The anatomy of overload · Positive feedback loops · Preventing work from going to waste"
+    }
+  },
+  {
+    "page": "performance_architecture/32_preserving_goodput_with_amazon_load_shedding.md",
+    "claim": "게이트웨이와 프록시는 대량 유입을 저렴하게 제한할 수 있고, 서버는 로컬 부하와 요청의 중요도를 보고 더 세밀하게 거절할 수 있다. 서버에 도달한 요청은 호출자의 데드라인을 받고 큐에서 꺼낼 때 남은 시간을 다시 확인한다. 시작과 완료가 나뉜 작업에서는 완료 요청을 우선하는 편이 이미 처리한 일을 보존하는 데 유리하다. 페이지 크기의 상한도 요청 한 건의 자원 비용을 예측하는 데 도움이 된다. [AWS · 계층별 거절과 요청 수명](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)",
+    "checked_on": "2026-12-03",
+    "applies_to": "David Yanacek의 2019년 Amazon 운영 사례와 설계 원칙",
+    "source": {
+      "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+      "locator": "Prioritizing requests · Keeping an eye on the clock · Finishing what was started · Protecting in layers"
+    }
+  },
+  {
+    "page": "performance_architecture/32_preserving_goodput_with_amazon_load_shedding.md",
+    "claim": "거절이 빨리 끝나면 성공과 거절을 합친 중앙값이 낮아져도 성공 응답은 느릴 수 있다. 수락한 요청의 응답 시간, 거절률과 이유, 클라이언트 기준 성공률·Goodput을 함께 본다. 여유가 있는데 거절하는 경우는 연결 수나 동시성 상한이 너무 낮은지 확인한다. [AWS · Visibility](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)",
+    "checked_on": "2026-12-03",
+    "applies_to": "David Yanacek의 2019년 Amazon 운영 사례와 설계 원칙",
+    "source": {
+      "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+      "locator": "Visibility · false positives 및 실패 응답과 성공 응답의 latency 분리"
+    }
+  },
+  {
+    "page": "performance_architecture/32_preserving_goodput_with_amazon_load_shedding.md",
+    "claim": "고정된 서버 수로 포화점을 넘어 유입을 올려 Goodput이 얼마나 유지되는지 본다. 같은 유입에서 서버를 줄이는 시험은 인스턴스당 부하를 올리는 데 유용하고, 전체 경로 시험은 의존 서비스 병목을 드러낸다. 셰딩이 CPU를 먼저 낮추면 CPU 기반 자동 확장이 늦어질 수 있으므로, 확장 신호와 가용 영역 하나를 잃은 뒤 남는 용량도 검증한다. [AWS · 한계 초과 시험과 자동 확장](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)",
+    "checked_on": "2026-12-03",
+    "applies_to": "David Yanacek의 2019년 Amazon 운영 사례와 설계 원칙",
+    "source": {
+      "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+      "locator": "Testing · Load shedding effects on automatic scaling and Availability Zone failure"
+    }
+  },
+  {
+    "page": "performance_architecture/33_handling_overload_with_google_sre.md",
+    "claim": "Google SRE는 전체 트래픽을 고르게 배치하면서 각 서버 태스크에도 과부하 방어를 둔다. 고객별 한도로 자원 사용을 나누고, 중요도가 낮은 요청부터 줄이며, 클라이언트에서 유입과 재시도를 조절한다. [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Google SRE Book 21장 Handling Overload의 2016년 운영 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Per-Customer Limits · Criticality · Client-Side Throttling · Conclusions"
+    }
+  },
+  {
+    "page": "performance_architecture/33_handling_overload_with_google_sre.md",
+    "claim": "같은 QPS라도 요청 종류와 데이터에 따라 CPU·메모리 비용이 달라진다. Google 사례는 고객별 제한을 CPU 사용량처럼 부하와 연결되는 단위로 합의하고, 전체 사용량을 집계해 각 태스크의 한도에 반영한다. 한도 합계를 보유 용량보다 크게 두는 방식은 여러 고객이 동시에 최대치를 쓰지 않는다는 가정이 필요하다. [Google SRE · 용량과 고객별 한도](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Google SRE Book 21장 Handling Overload의 2016년 운영 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "The Pitfalls of Queries per Second · Per-Customer Limits"
+    }
+  },
+  {
+    "page": "performance_architecture/33_handling_overload_with_google_sre.md",
+    "claim": "Google의 적응형 스로틀링은 최근 2분간 애플리케이션이 시도한 요청과 백엔드가 수락한 요청을 센다. 다음 요청을 로컬에서 거절할 확률은 max(0, (시도 − K × 수락) ÷ (시도 + 1))이다. K가 작으면 거절 처리 비용을 줄이는 대신 백엔드 회복을 늦게 알아차릴 수 있다. 당시 사례에서는 K = 2를 선호했고, 요청이 드문 클라이언트는 관측 표본이 부족할 수 있다고 설명한다. [Google SRE · Client-Side Throttling](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Google SRE Book 21장 Handling Overload의 2016년 운영 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Client-Side Throttling · Client request rejection probability"
+    }
+  },
+  {
+    "page": "performance_architecture/33_handling_overload_with_google_sre.md",
+    "claim": "요청은 CRITICAL_PLUS, CRITICAL, SHEDDABLE_PLUS, SHEDDABLE 네 등급으로 나뉜다. 하위 RPC가 기본적으로 상위 요청의 등급을 물려받으므로 어느 계층에서 포화돼도 같은 기준을 적용할 수 있다. 태스크는 CPU와 필요시 메모리, 실행 중이거나 실행 대기 중인 스레드 수를 평활화한 executor load average를 활용해 낮은 중요도부터 거절한다. [Google SRE · 중요도와 포화 신호](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Google SRE Book 21장 Handling Overload의 2016년 운영 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Criticality · Utilization Signals"
+    }
+  },
+  {
+    "page": "performance_architecture/33_handling_overload_with_google_sre.md",
+    "claim": "소수 태스크만 과부하라면 여유 있는 다른 태스크에서 재시도할 수 있다. 과부하가 넓게 퍼졌다면 재시도 금지 오류를 상위로 전파한다. 당시 사례는 원 시도를 포함해 요청당 최대 3회, 클라이언트 전체의 재시도 비율은 10% 미만을 적용했다. 깊은 호출 체인에서는 거절한 계층 바로 위에서만 재시도한다. [Google SRE · 오류와 재시도 예산](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Google SRE Book 21장 Handling Overload의 2016년 운영 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Handling Overload Errors · Deciding to Retry"
+    }
+  },
+  {
+    "page": "performance_architecture/33_handling_overload_with_google_sre.md",
+    "claim": "대규모 배치가 동시에 시작되면 연결 유지와 헬스 체크만으로도 백엔드 자원을 쓸 수 있다. 사례에서는 배치 클라이언트가 별도 프록시를 경유하도록 해 백엔드 연결 수와 배치의 순간 부하를 줄인다. 요청 건수에 더해 연결 수와 연결 관리 비용을 관측해야 이 병목이 보인다. [Google SRE · Load from Connections](https://sre.google/sre-book/handling-overload/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Google SRE Book 21장 Handling Overload의 2016년 운영 사례",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Load from Connections · batch proxy와 연결 비용"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "Jeffrey Dean과 Luiz André Barroso는 2013년 논문에서 여러 서버를 호출하는 서비스의 꼬리 지연을 분석했다. 공유 자원 경합, 백그라운드 작업, 큐 대기 등으로 개별 서버가 가끔 느려질 때 그 영향이 사용자 요청 전체에서 얼마나 커지는지 보여 주고, 복제본과 부하 분산을 활용해 완화하는 방법을 제시한다. [Google Research · The Tail at Scale](https://research.google/pubs/the-tail-at-scale/) · [논문 · 지연 편차의 원인](https://www.barroso.org/publications/TheTailAtScale.pdf#page=1)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80",
+    "source": {
+      "url": "https://research.google/pubs/the-tail-at-scale/",
+      "locator": "서지 정보와 Abstract"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "Jeffrey Dean과 Luiz André Barroso는 2013년 논문에서 여러 서버를 호출하는 서비스의 꼬리 지연을 분석했다. 공유 자원 경합, 백그라운드 작업, 큐 대기 등으로 개별 서버가 가끔 느려질 때 그 영향이 사용자 요청 전체에서 얼마나 커지는지 보여 주고, 복제본과 부하 분산을 활용해 완화하는 방법을 제시한다. [Google Research · The Tail at Scale](https://research.google/pubs/the-tail-at-scale/) · [논문 · 지연 편차의 원인](https://www.barroso.org/publications/TheTailAtScale.pdf#page=1)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=1",
+      "locator": "Why Variability Exists?"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "모든 하위 응답이 필요하고 각 하위 요청이 1% 확률로 기준 시간을 독립적으로 초과한다고 가정하면, 100개 중 하나 이상이 늦을 확률은 1 − 0.99¹⁰⁰ ≈ 63.4%다. 논문의 서비스 측정에서도 임의의 리프 하나가 끝나는 p99는 10ms였고, 모든 리프가 끝나는 p99는 140ms였다. 하위 호출과 상위 요청의 백분위를 함께 보는 이유다. [논문 · Figure 2와 Table 1](https://www.barroso.org/publications/TheTailAtScale.pdf#page=4)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 독립성 가정의 확률 예시와 Table 1의 관측값",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=4",
+      "locator": "Figure 2의 팬아웃과 지연 확률 관계 · Table 1의 99%ile"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "Hedged request는 먼저 한 복제본에 요청하고, 일정 시간이 지나도 응답이 없으면 다른 복제본에 같은 요청을 보낸다. 먼저 유효한 응답을 받으면 나머지를 취소한다. 논문은 같은 유형의 요청 지연 p95를 기준으로 기다리면 추가 요청을 약 5%로 제한할 수 있다고 설명한다. Tied request는 복제본의 대기 요청들을 연결해 한쪽이 실행을 시작할 때 다른 쪽 큐의 요청을 취소하게 한다. 후자는 두 서버가 취소를 주고받을 수 있어야 하며, 취소가 도착하기 전에 양쪽이 시작할 수 있다. [논문 · 요청 내 단기 완화 기법](https://www.barroso.org/publications/TheTailAtScale.pdf#page=4)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 같은 읽기를 처리할 수 있는 복제본",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=4",
+      "locator": "Within Request Short-Term Adaptations · Hedged requests, Tied requests"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "Bigtable에 분산된 키 1,000개를 서버 100대에서 읽는 실험에서, 10ms 뒤 헤지를 보내면 전체 조회 p99.9가 1,800ms에서 74ms로 줄었고 요청 수는 2% 늘었다. 이와 별도의 디스크 읽기 실험에서는 1ms 뒤 tied request를 보내자 p99.9가 정렬 작업이 없는 클러스터에서 98ms에서 61ms로, 동시 정렬 중에는 159ms에서 108ms로 줄었다. 두 조건에서 추가 디스크 사용률은 1% 미만이었다. [논문 · 10ms 헤지 실험](https://www.barroso.org/publications/TheTailAtScale.pdf#page=4) · [논문 · Table 2](https://www.barroso.org/publications/TheTailAtScale.pdf#page=5)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 서로 다른 Bigtable 실험의 관측값",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=4",
+      "locator": "Hedged requests · 1,000 keys across 100 servers"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "Bigtable에 분산된 키 1,000개를 서버 100대에서 읽는 실험에서, 10ms 뒤 헤지를 보내면 전체 조회 p99.9가 1,800ms에서 74ms로 줄었고 요청 수는 2% 늘었다. 이와 별도의 디스크 읽기 실험에서는 1ms 뒤 tied request를 보내자 p99.9가 정렬 작업이 없는 클러스터에서 98ms에서 61ms로, 동시 정렬 중에는 159ms에서 108ms로 줄었다. 두 조건에서 추가 디스크 사용률은 1% 미만이었다. [논문 · 10ms 헤지 실험](https://www.barroso.org/publications/TheTailAtScale.pdf#page=4) · [논문 · Table 2](https://www.barroso.org/publications/TheTailAtScale.pdf#page=5)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 서로 다른 Bigtable 실험의 관측값",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=5",
+      "locator": "Tied requests · Table 2와 disk utilization 설명"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "느린 요청이 특정 데이터에 몰리면 작은 파티션 단위로 재배치하거나 핫 파티션의 복제본을 늘리는 방법을 제안한다. 일부 리프가 빠져도 허용되는 검색은 충분한 응답이 모였을 때 결과를 반환할 수 있다. 이때 일부 리프를 기다리지 않는 비용은 결과 품질로 드러나므로 지연과 함께 측정한다. [논문 · 파티션과 선택적 복제](https://www.barroso.org/publications/TheTailAtScale.pdf#page=5) · [논문 · 선택적 복제와 부분 응답](https://www.barroso.org/publications/TheTailAtScale.pdf#page=6)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 장기 부하 조절과 일부 결과가 허용되는 애플리케이션",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=5",
+      "locator": "Cross-Request Long-Term Adaptations · Micro-partitions"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "느린 요청이 특정 데이터에 몰리면 작은 파티션 단위로 재배치하거나 핫 파티션의 복제본을 늘리는 방법을 제안한다. 일부 리프가 빠져도 허용되는 검색은 충분한 응답이 모였을 때 결과를 반환할 수 있다. 이때 일부 리프를 기다리지 않는 비용은 결과 품질로 드러나므로 지연과 함께 측정한다. [논문 · 파티션과 선택적 복제](https://www.barroso.org/publications/TheTailAtScale.pdf#page=5) · [논문 · 선택적 복제와 부분 응답](https://www.barroso.org/publications/TheTailAtScale.pdf#page=6)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 장기 부하 조절과 일부 결과가 허용되는 애플리케이션",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=6",
+      "locator": "Selective replication · Good enough"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "실험 수치는 논문이 다룬 읽기 작업과 당시 클러스터의 결과다. 같은 병목을 공유하는 복제본에 요청을 복제하면 먼저 끝날 기회가 줄고 작업만 늘 수 있다. 적용한다면 읽기부터 검증하고, 지연 백분위와 함께 헤지 비율, 실제로 취소된 작업, 백엔드 자원과 과부하 시 Goodput을 본다. 상태 변경 요청에 같은 기법을 적용하려면 중복 실행의 결과도 다뤄야 한다. [논문 · 추가 부하와 취소 조건](https://www.barroso.org/publications/TheTailAtScale.pdf#page=4) · [논문 · 상태 변경 작업의 범위](https://www.barroso.org/publications/TheTailAtScale.pdf#page=7)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 논문에서 도출한 적용 조건과 검증 항목",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=4",
+      "locator": "Hedged requests 및 Tied requests의 추가 작업 논의"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "실험 수치는 논문이 다룬 읽기 작업과 당시 클러스터의 결과다. 같은 병목을 공유하는 복제본에 요청을 복제하면 먼저 끝날 기회가 줄고 작업만 늘 수 있다. 적용한다면 읽기부터 검증하고, 지연 백분위와 함께 헤지 비율, 실제로 취소된 작업, 백엔드 자원과 과부하 시 Goodput을 본다. 상태 변경 요청에 같은 기법을 적용하려면 중복 실행의 결과도 다뤄야 한다. [논문 · 추가 부하와 취소 조건](https://www.barroso.org/publications/TheTailAtScale.pdf#page=4) · [논문 · 상태 변경 작업의 범위](https://www.barroso.org/publications/TheTailAtScale.pdf#page=7)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Jeffrey Dean과 Luiz André Barroso, The Tail at Scale, CACM 56(2), 2013, pp. 74–80 · 논문에서 도출한 적용 조건과 검증 항목",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=7",
+      "locator": "Tolerating latency variability for operations that mutate state"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "Microsoft는 운영 부하에서 드러나는 성능 안티패턴을 문제, 개선, 진단 순서로 설명한다. 상편은 DB 연산 과다, 프런트엔드 자원 경합, 잦은 I/O, 과다 조회, 인스턴스 반복 생성 다섯 가지를 다룬다. 운영과 비슷한 입력 분포와 동시 요청으로 병목을 재현하고, 개선 전후를 같은 조건에서 비교한다. [Microsoft · 성능 테스트와 안티패턴](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/",
+      "locator": "Performance testing and antipatterns for cloud applications · Catalog of antipatterns"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "DB CPU와 쿼리 추적을 요청별로 대조해 데이터 접근보다 문자열 조합 등 가공에 시간이 쓰이는지 본다. 불필요한 가공을 애플리케이션으로 옮기되 필터·집계처럼 전송량을 줄이는 작업은 DB에 두는 편이 나을 수 있다. Microsoft의 문자열 가공 예제는 초당 12건에서 400건 이상으로 늘었고, 평균 응답 시간이 4초 이상에서 약 0.1초 수준으로 줄었다. [Microsoft · Busy Database](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/) · [Microsoft · Extraneous Fetching](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제 · Azure SQL 문자열 가공 예제의 부하 시험",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/",
+      "locator": "How to fix the problem · Examine the work performed by the database · Implement the solution and verify the result"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "DB CPU와 쿼리 추적을 요청별로 대조해 데이터 접근보다 문자열 조합 등 가공에 시간이 쓰이는지 본다. 불필요한 가공을 애플리케이션으로 옮기되 필터·집계처럼 전송량을 줄이는 작업은 DB에 두는 편이 나을 수 있다. Microsoft의 문자열 가공 예제는 초당 12건에서 400건 이상으로 늘었고, 평균 응답 시간이 4초 이상에서 약 0.1초 수준으로 줄었다. [Microsoft · Busy Database](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/) · [Microsoft · Extraneous Fetching](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제 · Azure SQL 문자열 가공 예제의 부하 시험",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/",
+      "locator": "How to fix extraneous fetching antipattern"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "CPU가 높은 시점에 무거운 POST 요청과 가벼운 조회의 지연이 함께 움직이는지 본다. CPU를 많이 쓰고 즉시 끝낼 필요가 없는 작업은 큐로 넘기고 별도 워커에서 처리한다. 요청 접수 응답과 완료 시간을 따로 재고, 워커 처리량과 큐 대기도 확인한다. [Microsoft · Busy Front End](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-front-end/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-front-end/",
+      "locator": "Problem description · How to fix the problem · Identifying slow operations"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "DB에서 하위 목록을 하나씩 읽거나 HTTP로 속성마다 조회하면 각 호출이 빨라도 왕복 시간이 누적될 수 있다. 트레이스에서 요청 한 건당 I/O 횟수를 세고 N+1 조회나 파일의 반복 열고 닫기를 확인한다. 관련 데이터를 한 번에 조회하거나 묶어서 쓰되, 묶음이 커지면서 필요 없는 데이터까지 읽는지도 본다. [Microsoft · Chatty I/O](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/",
+      "locator": "Problem description · How to fix the problem · Considerations · How to detect the problem"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "전체 열과 행을 읽은 뒤 애플리케이션에서 일부만 쓰거나 합산하면 DB·네트워크·애플리케이션 비용이 커진다. 전송 바이트와 실제 응답에 쓰인 데이터를 대조하고 필요한 열과 행만 선택한다. 합계만 필요하면 DB 집계를 검토한다. Chatty I/O가 호출 수의 문제라면 Extraneous Fetching은 가져오는 양의 문제이므로 두 지표를 같이 확인한다. [Microsoft · Extraneous Fetching](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/",
+      "locator": "Examples · Aggregate data at the server · How to detect"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "요청마다 연결을 관리하는 클라이언트나 생성 비용이 큰 객체를 만들면 소켓과 CPU를 소모한다. 오류가 늘 때 생성 스택과 연결 지표를 확인하고, 여러 요청에서 안전하게 공유할 수 있는 인스턴스는 해당 라이브러리의 생명주기에 맞춰 재사용한다. Microsoft의 HttpClient 예제에서는 재사용한 버전이 초당 500건까지 오류 없이 처리했고 평균 응답 시간이 절반으로 줄었다. [Microsoft · Improper Instantiation](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/improper-instantiation/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제 · Microsoft HttpClient 예제의 부하 시험",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/improper-instantiation/",
+      "locator": "Problem description · Considerations · Performing load testing · Implement the solution and verify the result"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "하편은 서로 다른 저장 작업의 경합, 반복 조회, 테넌트 간 간섭, 재시도 폭주, 동기 I/O 대기 다섯 가지를 다룬다. 저장소와 호출 지표를 같은 시간대에 비교해 어디에 부하가 몰리는지 확인하고, 변경 후에는 새로 생긴 큐 대기나 의존성 비용도 측정한다. [Microsoft · 성능 테스트와 안티패턴](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/",
+      "locator": "Performance antipatterns · Catalog of antipatterns"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "주문 트랜잭션과 대량 진단 로그가 한 DB의 I/O를 공유하면 로그 피크가 주문 성능에 영향을 줄 수 있다. 작업 종류별 I/O, 지연, 저장량을 비교해 경합을 먼저 확인한다. 별도 저장소가 필요하다면 트랜잭션 경계와 운영 비용도 검토한다. Microsoft의 예제에서는 로그 분리 뒤 처리량 정점이 초당 약 500건 높아졌다. [Microsoft · Monolithic Persistence](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/monolithic-persistence/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제 · Azure SQL에서 업무 데이터와 로그를 비교한 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/monolithic-persistence/",
+      "locator": "Context and problem · Solution · Test the solution"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "쿼리별 호출 횟수와 반환 데이터의 재사용 빈도를 보면 캐시 후보를 찾을 수 있다. 캐시 어사이드는 캐시 미스에서 원본을 읽고 결과를 채운다. 적용 후에는 적중률과 원본 QPS에 더해 갱신 뒤 오래된 값을 보는 시간, 동시 만료 때의 원본 부하를 확인한다. [Microsoft · No Caching](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/no-caching/) · [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/no-caching/",
+      "locator": "How to fix · How to detect · Implement the cache strategy solution"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "쿼리별 호출 횟수와 반환 데이터의 재사용 빈도를 보면 캐시 후보를 찾을 수 있다. 캐시 어사이드는 캐시 미스에서 원본을 읽고 결과를 채운다. 적용 후에는 적중률과 원본 QPS에 더해 갱신 뒤 오래된 값을 보는 시간, 동시 만료 때의 원본 부하를 확인한다. [Microsoft · No Caching](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/no-caching/) · [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Solution 및 Problems and considerations · 미스, 만료 및 일관성"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "특정 테넌트의 피크와 다른 테넌트의 지연이 겹치면 CPU·I/O·처리량을 테넌트별로 나눠 본다. 공유를 유지하는 환경에서는 테넌트별 할당량이나 요청 제한으로 다른 고객의 몫을 보호할 수 있다. 간섭이 특히 민감한 워크로드는 격리된 자원 비용과 필요한 성능 보장을 비교한다. [Microsoft · Noisy Neighbor](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor",
+      "locator": "Context and problem · Solution · Detection"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "서버가 포화된 동안 다수의 클라이언트가 즉시 재시도하면 장애가 길어질 수 있다. 트레이스와 접근 로그에서 원 요청과 재시도 시도 수를 구분한다. 일시적 오류에만 재시도를 허용하고 횟수와 간격을 제한한다. 지수 백오프에 지터를 더하고, 서버가 알려 준 대기 시간이 있으면 따르며, 필요하면 회로 차단과 게이트웨이 제한을 함께 쓴다. [Microsoft · Retry Storm](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/retry-storm/) · [Google SRE · 재시도 증폭 방어](https://sre.google/sre-book/addressing-cascading-failures/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/retry-storm/",
+      "locator": "Context and problem · Solution · Detect the antipattern"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "서버가 포화된 동안 다수의 클라이언트가 즉시 재시도하면 장애가 길어질 수 있다. 트레이스와 접근 로그에서 원 요청과 재시도 시도 수를 구분한다. 일시적 오류에만 재시도를 허용하고 횟수와 간격을 제한한다. 지수 백오프에 지터를 더하고, 서버가 알려 준 대기 시간이 있으면 따르며, 필요하면 회로 차단과 게이트웨이 제한을 함께 쓴다. [Microsoft · Retry Storm](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/retry-storm/) · [Google SRE · 재시도 증폭 방어](https://sre.google/sre-book/addressing-cascading-failures/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "locator": "Preventing Server Overload · Retries"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "DB나 파일 응답을 기다리는 요청이 스레드를 점유하면 CPU에 여유가 있어도 요청 큐는 길어질 수 있다. 큐 길이와 스레드 상태를 확인하고, I/O 경로가 실제 비동기 API를 쓰도록 바꿔 대기 중에 스레드를 돌려준다. 변경 후에는 요청 큐와 처리량에 더해 하위 자원의 동시 요청 수도 확인한다. [Microsoft · Synchronous I/O](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/synchronous-io/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Microsoft Azure Architecture Center의 성능 안티패턴 카탈로그와 각 문서의 예제",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/synchronous-io/",
+      "locator": "Problem description · How to fix the problem · How to detect the problem"
+    }
+  },
+  {
+    "page": "performance_architecture/32_preserving_goodput_with_amazon_load_shedding.md",
+    "claim": "프레임워크의 실행기와 로드밸런서, 운영체제 소켓 버퍼에도 요청이 쌓일 수 있다. 대기열 길이와 함께 대기 시간에도 상한을 두고, 처리할 때 이미 기한이 지난 요청은 버린다. 앞단에서 초과 요청을 즉시 거절한다면 대기열 깊이와 빠른 거절 건수를 함께 관측한다. [AWS · Watching out for queues](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Amazon 운영 사례 · 동기 서비스의 내부 대기열과 로드밸런서",
+    "source": {
+      "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+      "locator": "Watching out for queues · 대기열 크기·대기 시간 상한과 spillover"
+    }
+  },
+  {
+    "page": "performance_architecture/31_designing_read_efficient_twitter_timelines.md",
+    "claim": "![일반 계정의 트윗 참조는 팔로워별 홈 목록에 비동기로 배포한다. 조회 서비스는 미리 만든 홈 목록과 팔로워가 많은 계정의 작성자 목록을 읽어 병합한다.](image/31_timeline_write_fanout_and_read_merge.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "QCon SF 2012 발표의 홈 타임라인과 특정 작성자 타임라인 병합 질의를 단순화한 예시",
+    "source": {
+      "url": "https://www.slideshare.net/slideshow/raffi-krikorian-twitter-timelines-at-scale/24040648",
+      "locator": "Social Graph Service → Fanout → TimelineCache, Asynchronous Path, home_timeline OR user_timeline 슬라이드"
+    }
+  },
+  {
+    "page": "performance_architecture/32_preserving_goodput_with_amazon_load_shedding.md",
+    "claim": "![수락 한도를 넘긴 요청은 실행 큐에 넣기 전에 거절한다. 수락한 요청은 큐에서 꺼낼 때 호출자의 데드라인을 확인해, 기한이 남으면 실행하고 지났으면 종료한다.](image/32_admission_and_queue_deadlines.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Amazon 운영 사례를 바탕으로 단순화한 동기 API 과부하 제어 예시",
+    "source": {
+      "url": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload",
+      "locator": "Preventing work from going to waste · Keeping an eye on the clock · Watching out for queues"
+    }
+  },
+  {
+    "page": "performance_architecture/33_handling_overload_with_google_sre.md",
+    "claim": "![RPC 클라이언트는 등급별 시도와 수락을 집계하고 일부 요청을 전송 전에 거절한다. 백엔드는 로컬 포화와 요청 등급을 확인하며, 하위 호출에는 같은 등급을 기본으로 전달한다.](image/33_adaptive_throttling_and_criticality.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Google SRE Book 21장의 적응형 스로틀링과 RPC 중요도 전파를 결합한 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/handling-overload/",
+      "locator": "Client-Side Throttling · Criticality · Utilization Signals"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "![Hedged request에서는 예비 요청의 응답이 먼저 온 뒤 클라이언트가 남은 요청을 취소한다. Tied request에서는 먼저 실행을 시작한 복제본이 상대 큐에 취소를 보내고 읽은 결과를 반환한다.](image/34_hedged_and_tied_request_sequences.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "The Tail at Scale의 두 읽기 복제 기법을 각각 복제본 B가 먼저 처리하는 예로 표현",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=4",
+      "locator": "Within Request Short-Term Adaptations · Hedged requests와 Tied requests"
+    }
+  },
+  {
+    "page": "performance_architecture/34_reviewing_the_tail_at_scale.md",
+    "claim": "![Hedged request에서는 예비 요청의 응답이 먼저 온 뒤 클라이언트가 남은 요청을 취소한다. Tied request에서는 먼저 실행을 시작한 복제본이 상대 큐에 취소를 보내고 읽은 결과를 반환한다.](image/34_hedged_and_tied_request_sequences.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "The Tail at Scale의 두 읽기 복제 기법을 각각 복제본 B가 먼저 처리하는 예로 표현",
+    "source": {
+      "url": "https://www.barroso.org/publications/TheTailAtScale.pdf#page=5",
+      "locator": "Tied requests의 복제본 간 취소 프로토콜과 대기 중 취소 조건"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "![상품 이름 세 개가 필요한 화면에서 상품마다 한 번씩 요청하면 DB 왕복이 세 번이다. 전체 상품의 모든 열을 읽으면 왕복은 한 번이지만 전송량이 커진다. 필요한 이름만 묶어 요청하면 한 번에 이름 세 개를 받는다.](image/35_chatty_io_versus_extraneous_fetching.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Azure Architecture Center의 두 안티패턴을 상품 이름 조회의 가상 예로 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/",
+      "locator": "Problem description · Reading and writing individual records to a database as distinct requests"
+    }
+  },
+  {
+    "page": "performance_architecture/35_diagnosing_microsoft_performance_antipatterns_part_1.md",
+    "claim": "![상품 이름 세 개가 필요한 화면에서 상품마다 한 번씩 요청하면 DB 왕복이 세 번이다. 전체 상품의 모든 열을 읽으면 왕복은 한 번이지만 전송량이 커진다. 필요한 이름만 묶어 요청하면 한 번에 이름 세 개를 받는다.](image/35_chatty_io_versus_extraneous_fetching.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Azure Architecture Center의 두 안티패턴을 상품 이름 조회의 가상 예로 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/",
+      "locator": "Examples of extraneous fetching antipattern · Filtering data on the client · How to fix extraneous fetching antipattern"
+    }
+  },
+  {
+    "page": "performance_architecture/36_diagnosing_microsoft_performance_antipatterns_part_2.md",
+    "claim": "![워커가 하나인 예에서 동기 I/O는 요청 A가 스레드를 점유해 요청 B가 큐에서 기다린다. 비동기 I/O는 A가 I/O를 기다리는 동안 스레드를 반환하므로 B를 처리할 수 있다.](image/36_synchronous_and_asynchronous_io_threads.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "Azure Architecture Center의 동기·비동기 I/O 동작을 단일 워커 예로 비교",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/synchronous-io/",
+      "locator": "Problem description · How to fix the problem · Implement the solution and verify the result"
+    }
   }
 ]
