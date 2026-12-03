@@ -128212,5 +128212,485 @@
       "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/synchronous-io/",
       "locator": "Problem description · How to fix the problem · Implement the solution and verify the result"
     }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "상품 상세 API의 서버 측 p95가 50ms여도 화면에서 주요 콘텐츠가 나타나기까지 오래 걸릴 수 있다. 먼저 사용자가 기다리는 구간을 재고, 브라우저·네트워크·서버·DB·외부 의존성을 따라 병목을 좁힌다. 개선 후보는 전체 경로에서 줄일 수 있는 시간, 구현과 운영 비용, 새로 생길 위험으로 비교한다. [web.dev · LCP](https://web.dev/articles/lcp) · [AWS · 성능에 중요한 경로 찾기](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요",
+    "source": {
+      "url": "https://web.dev/articles/lcp",
+      "locator": "What is LCP? · What is a good LCP score?"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "상품 상세 API의 서버 측 p95가 50ms여도 화면에서 주요 콘텐츠가 나타나기까지 오래 걸릴 수 있다. 먼저 사용자가 기다리는 구간을 재고, 브라우저·네트워크·서버·DB·외부 의존성을 따라 병목을 좁힌다. 개선 후보는 전체 경로에서 줄일 수 있는 시간, 구현과 운영 비용, 새로 생길 위험으로 비교한다. [web.dev · LCP](https://web.dev/articles/lcp) · [AWS · 성능에 중요한 경로 찾기](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요",
+    "source": {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html",
+      "locator": "Desired outcome · Implementation guidance"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "화면이 느리면 실사용자 브라우저의 LCP와 요청 워터폴을 보고, API가 느리면 서버 트레이스와 의존 호출별 시간을 본다. 원문 예시에서 상품 상세 LCP는 실사용자 p75 3.2초이고 목표는 2.5초 이하다. 서버 p95 50ms와 브라우저 p75 3.2초는 측정 지점과 대상이 달라 하나에서 다른 하나를 빼서 해석할 수 없다. [web.dev · LCP](https://web.dev/articles/lcp) · [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · LCP의 좋음 기준은 방문 75번째 백분위수에서 2.5초 이하",
+    "source": {
+      "url": "https://web.dev/articles/lcp",
+      "locator": "What is LCP? · What is a good LCP score?"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "화면이 느리면 실사용자 브라우저의 LCP와 요청 워터폴을 보고, API가 느리면 서버 트레이스와 의존 호출별 시간을 본다. 원문 예시에서 상품 상세 LCP는 실사용자 p75 3.2초이고 목표는 2.5초 이하다. 서버 p95 50ms와 브라우저 p75 3.2초는 측정 지점과 대상이 달라 하나에서 다른 하나를 빼서 해석할 수 없다. [web.dev · LCP](https://web.dev/articles/lcp) · [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · LCP의 좋음 기준은 방문 75번째 백분위수에서 2.5초 이하",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces · Spans"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "느린 방문 한 건에서 LCP 3,200ms를 첫 바이트 대기 250ms, 이미지 요청 시작 전 1,700ms, 다운로드 750ms, 다운로드 후 화면에 그리기까지 500ms로 나눴다. 이 방문은 이미지 요청 전에 JavaScript 실행과 상품 API 응답을 기다렸다. 주소를 초기 HTML에서 알 수 있다면 대표 이미지 태그를 먼저 제공해 브라우저가 다른 작업과 겹쳐 다운로드를 시작하게 한다. 우선순위 조정 후에는 렌더 지연과 다른 리소스의 로딩도 다시 확인한다. [web.dev · LCP의 네 구간](https://web.dev/articles/optimize-lcp) · [web.dev · 이미지 발견 시점과 우선순위](https://web.dev/articles/optimize-lcp)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · 대표 이미지가 LCP인 단일 방문의 시간 분해",
+    "source": {
+      "url": "https://web.dev/articles/optimize-lcp",
+      "locator": "LCP breakdown · Optimize each subpart"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "느린 방문 한 건에서 LCP 3,200ms를 첫 바이트 대기 250ms, 이미지 요청 시작 전 1,700ms, 다운로드 750ms, 다운로드 후 화면에 그리기까지 500ms로 나눴다. 이 방문은 이미지 요청 전에 JavaScript 실행과 상품 API 응답을 기다렸다. 주소를 초기 HTML에서 알 수 있다면 대표 이미지 태그를 먼저 제공해 브라우저가 다른 작업과 겹쳐 다운로드를 시작하게 한다. 우선순위 조정 후에는 렌더 지연과 다른 리소스의 로딩도 다시 확인한다. [web.dev · LCP의 네 구간](https://web.dev/articles/optimize-lcp) · [web.dev · 이미지 발견 시점과 우선순위](https://web.dev/articles/optimize-lcp)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · 대표 이미지가 LCP인 단일 방문의 시간 분해",
+    "source": {
+      "url": "https://web.dev/articles/optimize-lcp",
+      "locator": "Eliminate resource load delay · Optimize resource priority"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "![가상 방문의 LCP 3.2초 중 이미지 요청 전 지연이 1.7초다. 초기 HTML에 이미지 주소를 넣으면 브라우저가 JavaScript와 API의 완료를 기다리기 전에 이미지를 요청할 수 있다.](image/37_lcp_image_discovery_and_timing.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요",
+    "source": {
+      "url": "https://web.dev/articles/optimize-lcp",
+      "locator": "LCP breakdown · Optimize each subpart"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "![가상 방문의 LCP 3.2초 중 이미지 요청 전 지연이 1.7초다. 초기 HTML에 이미지 주소를 넣으면 브라우저가 JavaScript와 API의 완료를 기다리기 전에 이미지를 요청할 수 있다.](image/37_lcp_image_discovery_and_timing.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요",
+    "source": {
+      "url": "https://web.dev/articles/optimize-lcp",
+      "locator": "Eliminate resource load delay · Optimize resource priority"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "주문 내역의 느린 요청 한 건에서 약 1초 중 800ms가 DB 호출 구간에 있었다. 계측 범위에 따라 커넥션 획득 대기나 네트워크 왕복이 섞일 수 있으므로 DB 실행 시간과 대기를 따로 확인한다. 많은 행을 스캔하면 실행 계획과 인덱스를 보고, 응답에 쓰지 않는 데이터가 많으면 필요한 열만 조회하고 페이지를 나눈다. 락이나 풀 대기가 길다면 오래 점유하는 작업과 동시 요청을 먼저 확인한다. 반복 읽기가 드문 사용자별 내역은 캐시 적중률을 확인한 뒤 캐시를 검토한다. [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry · DB 클라이언트 지표](https://opentelemetry.io/docs/specs/semconv/db/database-metrics/) · [AWS · 쿼리 성능 개선](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp04.html) · [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · DB 클라이언트 구간의 포함 범위는 계측 방식에 따라 달라짐",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "Distributed traces · Spans"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "주문 내역의 느린 요청 한 건에서 약 1초 중 800ms가 DB 호출 구간에 있었다. 계측 범위에 따라 커넥션 획득 대기나 네트워크 왕복이 섞일 수 있으므로 DB 실행 시간과 대기를 따로 확인한다. 많은 행을 스캔하면 실행 계획과 인덱스를 보고, 응답에 쓰지 않는 데이터가 많으면 필요한 열만 조회하고 페이지를 나눈다. 락이나 풀 대기가 길다면 오래 점유하는 작업과 동시 요청을 먼저 확인한다. 반복 읽기가 드문 사용자별 내역은 캐시 적중률을 확인한 뒤 캐시를 검토한다. [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry · DB 클라이언트 지표](https://opentelemetry.io/docs/specs/semconv/db/database-metrics/) · [AWS · 쿼리 성능 개선](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp04.html) · [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · DB 클라이언트 구간의 포함 범위는 계측 방식에 따라 달라짐",
+    "source": {
+      "url": "https://opentelemetry.io/docs/specs/semconv/db/database-metrics/",
+      "locator": "db.client.operation.duration · db.client.connection.wait_time"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "주문 내역의 느린 요청 한 건에서 약 1초 중 800ms가 DB 호출 구간에 있었다. 계측 범위에 따라 커넥션 획득 대기나 네트워크 왕복이 섞일 수 있으므로 DB 실행 시간과 대기를 따로 확인한다. 많은 행을 스캔하면 실행 계획과 인덱스를 보고, 응답에 쓰지 않는 데이터가 많으면 필요한 열만 조회하고 페이지를 나눈다. 락이나 풀 대기가 길다면 오래 점유하는 작업과 동시 요청을 먼저 확인한다. 반복 읽기가 드문 사용자별 내역은 캐시 적중률을 확인한 뒤 캐시를 검토한다. [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry · DB 클라이언트 지표](https://opentelemetry.io/docs/specs/semconv/db/database-metrics/) · [AWS · 쿼리 성능 개선](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp04.html) · [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · DB 클라이언트 구간의 포함 범위는 계측 방식에 따라 달라짐",
+    "source": {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp04.html",
+      "locator": "Implementation guidance · Analyze query plans"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "주문 내역의 느린 요청 한 건에서 약 1초 중 800ms가 DB 호출 구간에 있었다. 계측 범위에 따라 커넥션 획득 대기나 네트워크 왕복이 섞일 수 있으므로 DB 실행 시간과 대기를 따로 확인한다. 많은 행을 스캔하면 실행 계획과 인덱스를 보고, 응답에 쓰지 않는 데이터가 많으면 필요한 열만 조회하고 페이지를 나눈다. 락이나 풀 대기가 길다면 오래 점유하는 작업과 동시 요청을 먼저 확인한다. 반복 읽기가 드문 사용자별 내역은 캐시 적중률을 확인한 뒤 캐시를 검토한다. [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry · DB 클라이언트 지표](https://opentelemetry.io/docs/specs/semconv/db/database-metrics/) · [AWS · 쿼리 성능 개선](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp04.html) · [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · DB 클라이언트 구간의 포함 범위는 계측 방식에 따라 달라짐",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+      "locator": "Problems and considerations · When to use this pattern"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "추천 서비스를 동기로 기다리는 요청이 스레드 하나를 평균 2초 점유하고 처리 스레드가 200개라면, 스레드 기준 처리 상한은 약 100건/초다. 600건/초가 들어오는 행사에서는 대기와 시간 초과를 확인한다. 추천 서비스가 포화라면 먼저 추천 호출에 시간과 동시 요청 수의 상한을 두거나, 상품 정보가 먼저 표시되도록 추천을 별도 경로로 옮긴다. 추천 실패를 허용할 수 있다면 기본 추천으로 대체할 수 있다. [Google SRE · 연쇄 장애 대응](https://sre.google/sre-book/addressing-cascading-failures/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · 고정 크기 블로킹 스레드 풀에서 다른 병목을 제외한 근사 상한",
+    "source": {
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "locator": "Preventing Server Overload · Load Shedding · Graceful Degradation · Latency and Deadlines"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "추천 서비스를 동기로 기다리는 요청이 스레드 하나를 평균 2초 점유하고 처리 스레드가 200개라면, 스레드 기준 처리 상한은 약 100건/초다. 600건/초가 들어오는 행사에서는 대기와 시간 초과를 확인한다. 추천 서비스가 포화라면 먼저 추천 호출에 시간과 동시 요청 수의 상한을 두거나, 상품 정보가 먼저 표시되도록 추천을 별도 경로로 옮긴다. 추천 실패를 허용할 수 있다면 기본 추천으로 대체할 수 있다. [Google SRE · 연쇄 장애 대응](https://sre.google/sre-book/addressing-cascading-failures/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · 고정 크기 블로킹 스레드 풀에서 다른 병목을 제외한 근사 상한",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "locator": "Symptom versus Cause · The Four Golden Signals"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "상품 API의 50ms를 25ms로 줄여도 해당 처리 시간이 모두 순차 경로에 있을 때 줄일 수 있는 시간은 최대 25ms다. 같은 예에서 이미지 요청 전 지연을 1,700ms에서 300ms로 줄이는 안의 구간 단축량은 1,400ms다. 작업이 겹치거나 렌더 지연이 늘면 화면의 개선 폭은 달라진다. 초기 HTML에 이미지를 넣는 변경을 먼저 검증하고 비슷한 조건에서 실사용자 LCP와 워터폴을 다시 비교한다. [web.dev · LCP의 네 구간](https://web.dev/articles/optimize-lcp) · [AWS · 성능에 중요한 경로 찾기](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · 순차 구간을 가정한 이론상 단축치",
+    "source": {
+      "url": "https://web.dev/articles/optimize-lcp",
+      "locator": "LCP breakdown · Optimize each subpart"
+    }
+  },
+  {
+    "page": "performance_architecture/37_prioritizing_performance_optimizations.md",
+    "claim": "상품 API의 50ms를 25ms로 줄여도 해당 처리 시간이 모두 순차 경로에 있을 때 줄일 수 있는 시간은 최대 25ms다. 같은 예에서 이미지 요청 전 지연을 1,700ms에서 300ms로 줄이는 안의 구간 단축량은 1,400ms다. 작업이 겹치거나 렌더 지연이 늘면 화면의 개선 폭은 달라진다. 초기 HTML에 이미지를 넣는 변경을 먼저 검증하고 비슷한 조건에서 실사용자 LCP와 워터폴을 다시 비교한다. [web.dev · LCP의 네 구간](https://web.dev/articles/optimize-lcp) · [AWS · 성능에 중요한 경로 찾기](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 쇼핑몰 사례 · 수치는 설명용이며 적용 전 계측 필요 · 순차 구간을 가정한 이론상 단축치",
+    "source": {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html",
+      "locator": "Desired outcome · Implementation guidance"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "부하 테스트의 합격은 응답 시간이 빠르다는 사실과 시험 조건이 목표를 재현했다는 사실을 함께 요구한다. 쇼핑몰 행사 예시는 2,000건/초를 10분 유지할 때 부하 생성기에서 측정한 정상 응답 p99 1초 이하와 오류율 1% 이하를 요구한다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "부하 테스트의 합격은 응답 시간이 빠르다는 사실과 시험 조건이 목표를 재현했다는 사실을 함께 요구한다. 쇼핑몰 행사 예시는 2,000건/초를 10분 유지할 때 부하 생성기에서 측정한 정상 응답 p99 1초 이하와 오류율 1% 이하를 요구한다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+      "locator": "Thresholds · pass/fail criteria and exit code"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "예상 부하를 처리할 수 있는지 보려면 부하 테스트, 예상치를 초과할 때 병목과 한계를 찾으려면 스트레스 테스트를 한다. 내구성 테스트는 장시간 유지 시 누적 문제를 보고, 스파이크 테스트는 급증 직후의 반응과 회복을 본다. 행사 예시에서는 먼저 2,000건/초에서의 응답 시간과 오류율을 판정하고, 급증과 장시간 사용은 별도 시나리오로 검증한다. [Grafana k6 · 테스트 유형](https://grafana.com/docs/k6/latest/testing-guides/test-types/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/testing-guides/test-types/",
+      "locator": "Average-load · Stress · Spike · Soak"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "예상 부하를 처리할 수 있는지 보려면 부하 테스트, 예상치를 초과할 때 병목과 한계를 찾으려면 스트레스 테스트를 한다. 내구성 테스트는 장시간 유지 시 누적 문제를 보고, 스파이크 테스트는 급증 직후의 반응과 회복을 본다. 행사 예시에서는 먼저 2,000건/초에서의 응답 시간과 오류율을 판정하고, 급증과 장시간 사용은 별도 시나리오로 검증한다. [Grafana k6 · 테스트 유형](https://grafana.com/docs/k6/latest/testing-guides/test-types/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "행사 예시에서는 상품 1,000만 건과 할인 상품에 집중되는 조회를 재현한다. 서버 사양·대수와 네트워크, 캐시가 비어 있는지 충분히 채워졌는지, 재고·가격 의존 서비스를 실제로 부르는지 기록한다. 축소 환경이나 대체 서비스를 쓰면 운영과의 차이를 보고서에 남기고 그 범위에서 결과를 해석한다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "행사 예시에서는 상품 1,000만 건과 할인 상품에 집중되는 조회를 재현한다. 서버 사양·대수와 네트워크, 캐시가 비어 있는지 충분히 채워졌는지, 재고·가격 의존 서비스를 실제로 부르는지 기록한다. 축소 환경이나 대체 서비스를 쓰면 운영과의 차이를 보고서에 남기고 그 범위에서 결과를 해석한다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Load generator behavior · Open-loop versus closed-loop load generators"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "폐쇄형 모델은 각 가상 사용자가 이전 반복을 마친 뒤 다음 반복을 시작한다. 서비스가 느려지면 실제 시작률도 떨어질 수 있다. 개방형 모델은 이전 응답과 독립적으로 반복을 시작하도록 스케줄링한다. 예시처럼 반복마다 HTTP 요청이 한 건이라면 목표 도착률로 반복률을 설정할 수 있다. 한 반복에서 여러 요청을 보내는 시나리오라면 실제 HTTP 요청률을 따로 확인한다. [Grafana k6 · Open and closed models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/) · [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · k6 반복 실행과 HTTP 요청의 관계",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+      "locator": "Closed model · Open model"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "폐쇄형 모델은 각 가상 사용자가 이전 반복을 마친 뒤 다음 반복을 시작한다. 서비스가 느려지면 실제 시작률도 떨어질 수 있다. 개방형 모델은 이전 응답과 독립적으로 반복을 시작하도록 스케줄링한다. 예시처럼 반복마다 HTTP 요청이 한 건이라면 목표 도착률로 반복률을 설정할 수 있다. 한 반복에서 여러 요청을 보내는 시나리오라면 실제 HTTP 요청률을 따로 확인한다. [Grafana k6 · Open and closed models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/) · [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · k6 반복 실행과 HTTP 요청의 관계",
+    "source": {
+      "url": "https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing",
+      "locator": "Load generator behavior · Open-loop versus closed-loop load generators"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "![응답 시간이 늘면 폐쇄형 모델에서 같은 관찰 시간 동안 시작한 요청이 줄어든다. 개방형은 생성기에 여유가 있다는 가정 아래 예정된 시간에 요청을 시작한다.](image/38_open_and_closed_load_models.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · 요청 하나를 한 반복으로 단순화한 그림",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+      "locator": "Closed model · Open model"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "10분 전체의 평균 요청률에 더해 시간대별 실제 시작률을 본다. 생성기의 CPU·메모리·네트워크, 예정됐지만 시작하지 못한 반복, 종료 시 미완료나 시간 초과도 확인한다. 서버가 거절한 요청은 전송된 요청의 실패로 집계한다. 시작하지 못한 반복은 서버 오류율의 분자에 넣지 않고 목표 부하를 만들었는지 검증하는 지표로 남긴다. [Grafana k6 · Dropped iterations](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/) · [Grafana k6 · 대규모 테스트](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · 누락된 반복과 서버 응답 오류의 집계 구분",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/",
+      "locator": "Configuration-related iteration drops · SUT-related iteration drops"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "10분 전체의 평균 요청률에 더해 시간대별 실제 시작률을 본다. 생성기의 CPU·메모리·네트워크, 예정됐지만 시작하지 못한 반복, 종료 시 미완료나 시간 초과도 확인한다. 서버가 거절한 요청은 전송된 요청의 실패로 집계한다. 시작하지 못한 반복은 서버 오류율의 분자에 넣지 않고 목표 부하를 만들었는지 검증하는 지표로 남긴다. [Grafana k6 · Dropped iterations](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/) · [Grafana k6 · 대규모 테스트](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · 누락된 반복과 서버 응답 오류의 집계 구분",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/",
+      "locator": "Monitor test hardware metrics · CPU, memory, and network"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "10분 전체의 평균 요청률에 더해 시간대별 실제 시작률을 본다. 생성기의 CPU·메모리·네트워크, 예정됐지만 시작하지 못한 반복, 종료 시 미완료나 시간 초과도 확인한다. 서버가 거절한 요청은 전송된 요청의 실패로 집계한다. 시작하지 못한 반복은 서버 오류율의 분자에 넣지 않고 목표 부하를 만들었는지 검증하는 지표로 남긴다. [Grafana k6 · Dropped iterations](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/) · [Grafana k6 · 대규모 테스트](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · 누락된 반복과 서버 응답 오류의 집계 구분",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "가상 사용자 200명으로 실제 평균 1,400건/초만 생성했다면 p99 800ms, 오류율 0.2%여도 2,000건/초의 결과로 판정할 수 없다. 2,000건/초를 보냈더라도 운영 1,000만 건 대신 10만 건과 예열된 캐시만 썼다면 환경 대표성을 확인한다. 오류 집계 없이 정상 응답 p99만 제시한 보고서는 오류율 기준을 판정할 수 없다. 보고서에는 부하 모델, 환경, 실제 유입, 누락·실패, 합격 기준별 판정을 함께 남긴다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Grafana k6 · Open and closed models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/) · [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · 강의의 가상 리포트 A–C에서 시험 결론의 한계",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "가상 사용자 200명으로 실제 평균 1,400건/초만 생성했다면 p99 800ms, 오류율 0.2%여도 2,000건/초의 결과로 판정할 수 없다. 2,000건/초를 보냈더라도 운영 1,000만 건 대신 10만 건과 예열된 캐시만 썼다면 환경 대표성을 확인한다. 오류 집계 없이 정상 응답 p99만 제시한 보고서는 오류율 기준을 판정할 수 없다. 보고서에는 부하 모델, 환경, 실제 유입, 누락·실패, 합격 기준별 판정을 함께 남긴다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Grafana k6 · Open and closed models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/) · [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · 강의의 가상 리포트 A–C에서 시험 결론의 한계",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/",
+      "locator": "Closed model · Open model"
+    }
+  },
+  {
+    "page": "performance_architecture/38_designing_and_validating_load_tests.md",
+    "claim": "가상 사용자 200명으로 실제 평균 1,400건/초만 생성했다면 p99 800ms, 오류율 0.2%여도 2,000건/초의 결과로 판정할 수 없다. 2,000건/초를 보냈더라도 운영 1,000만 건 대신 10만 건과 예열된 캐시만 썼다면 환경 대표성을 확인한다. 오류 집계 없이 정상 응답 p99만 제시한 보고서는 오류율 기준을 판정할 수 없다. 보고서에는 부하 모델, 환경, 실제 유입, 누락·실패, 합격 기준별 판정을 함께 남긴다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Grafana k6 · Open and closed models](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/) · [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "강의의 가상 행사 부하 시험 · 상품 조회 API, 한 반복당 HTTP 요청 한 건의 예시 · 강의의 가상 리포트 A–C에서 시험 결론의 한계",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+      "locator": "Thresholds · pass/fail criteria and exit code"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "코드와 쿼리가 바뀌거나 데이터가 쌓이고 요청 분포가 변하면 같은 서비스도 다른 비용으로 동작한다. 인프라 설정이나 외부 서비스 지연도 병목을 옮길 수 있다. 성능 목표와 비교 기준선을 따로 두고 배포 검증과 운영 관측을 이어 간다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Microsoft · 운영 성능 데이터 수집](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "코드와 쿼리가 바뀌거나 데이터가 쌓이고 요청 분포가 변하면 같은 서비스도 다른 비용으로 동작한다. 인프라 설정이나 외부 서비스 지연도 병목을 옮길 수 있다. 성능 목표와 비교 기준선을 따로 두고 배포 검증과 운영 관측을 이어 간다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Microsoft · 운영 성능 데이터 수집](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data",
+      "locator": "Key design strategies · Client-side and server-side monitoring"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "성능 목표는 충족해야 할 수준이고 기준선은 정해 둔 조건에서 실제로 측정한 참조값이다. 부하 테스트에서 p95 목표가 300ms라면, 같은 조건에서 기준선 122ms가 180ms로 오른 결과는 목표를 충족해도 회귀 후보로 조사할 수 있다. 기준선과 함께 버전, 서버 구성, 데이터 규모·분포, 유입량·요청 구성, 워밍업, 측정 시간과 지점을 남긴다. 운영 SLO에는 관측 지점과 집계 기간을 따로 정의한다. [Google SRE · SLO와 SLI](https://sre.google/sre-book/service-level-objectives/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/service-level-objectives/",
+      "locator": "Indicators · Objectives"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "성능 목표는 충족해야 할 수준이고 기준선은 정해 둔 조건에서 실제로 측정한 참조값이다. 부하 테스트에서 p95 목표가 300ms라면, 같은 조건에서 기준선 122ms가 180ms로 오른 결과는 목표를 충족해도 회귀 후보로 조사할 수 있다. 기준선과 함께 버전, 서버 구성, 데이터 규모·분포, 유입량·요청 구성, 워밍업, 측정 시간과 지점을 남긴다. 운영 SLO에는 관측 지점과 집계 기간을 따로 정의한다. [Google SRE · SLO와 SLI](https://sre.google/sre-book/service-level-objectives/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "기존·신규 버전을 같은 데이터와 부하에서 충분히 워밍업한 뒤 반복 측정한다. 강의 예시에서 5회 p95 측정값의 중앙값은 122ms와 124ms로 약 1.6% 차이다. 단일 실행에서 10%를 넘더라도 전체 반복의 편차와 미리 합의한 판정 기준으로 확인한다. 합격 기준에는 절대 지연 목표, 기준선 대비 허용 변화, 오류율과 실제 부하를 함께 둔다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 5회 반복 측정과 10% 허용 범위는 설명용 정책",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "기존·신규 버전을 같은 데이터와 부하에서 충분히 워밍업한 뒤 반복 측정한다. 강의 예시에서 5회 p95 측정값의 중앙값은 122ms와 124ms로 약 1.6% 차이다. 단일 실행에서 10%를 넘더라도 전체 반복의 편차와 미리 합의한 판정 기준으로 확인한다. 합격 기준에는 절대 지연 목표, 기준선 대비 허용 변화, 오류율과 실제 부하를 함께 둔다. [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test) · [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 5회 반복 측정과 10% 허용 범위는 설명용 정책",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+      "locator": "Thresholds · pass/fail criteria and exit code"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "코드 변경 시 핵심 API를 짧게 확인하고, 주기 실행에서 같은 조건의 회귀 테스트를 반복한다. 주요 배포 전에는 운영을 닮은 부하를 검증한다. k6의 임계값 실패는 비정상 종료 코드로 배포 단계에 전달할 수 있으며, 이전 기준선과의 상대 비교는 저장한 결과를 별도로 대조한다. 카나리는 같은 시간대의 신·구 버전을 지연과 오류율로 비교해 이상이 있으면 배포 확대를 멈춘다. [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) · [Google SRE Workbook · 카나리 배포](https://sre.google/workbook/canarying-releases/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · Grafana k6 임계값과 비교군이 있는 카나리",
+    "source": {
+      "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/",
+      "locator": "Thresholds · pass/fail criteria and exit code"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "코드 변경 시 핵심 API를 짧게 확인하고, 주기 실행에서 같은 조건의 회귀 테스트를 반복한다. 주요 배포 전에는 운영을 닮은 부하를 검증한다. k6의 임계값 실패는 비정상 종료 코드로 배포 단계에 전달할 수 있으며, 이전 기준선과의 상대 비교는 저장한 결과를 별도로 대조한다. 카나리는 같은 시간대의 신·구 버전을 지연과 오류율로 비교해 이상이 있으면 배포 확대를 멈춘다. [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) · [Google SRE Workbook · 카나리 배포](https://sre.google/workbook/canarying-releases/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · Grafana k6 임계값과 비교군이 있는 카나리",
+    "source": {
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "locator": "Canarying · Comparing the canary and control populations"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "코드 변경 시 핵심 API를 짧게 확인하고, 주기 실행에서 같은 조건의 회귀 테스트를 반복한다. 주요 배포 전에는 운영을 닮은 부하를 검증한다. k6의 임계값 실패는 비정상 종료 코드로 배포 단계에 전달할 수 있으며, 이전 기준선과의 상대 비교는 저장한 결과를 별도로 대조한다. 카나리는 같은 시간대의 신·구 버전을 지연과 오류율로 비교해 이상이 있으면 배포 확대를 멈춘다. [Grafana k6 · Thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) · [Google SRE Workbook · 카나리 배포](https://sre.google/workbook/canarying-releases/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · Grafana k6 임계값과 비교군이 있는 카나리",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "가상 상품 화면이 상품·리뷰·추천 API를 동시에 호출하면 세 호출이 모두 끝날 때까지 약 150ms가 걸린다. 같은 세 호출을 순차로 바꾸면 개별 지연이 120ms, 100ms, 150ms로 유지돼도 화면 데이터 준비에는 약 370ms가 걸린다. 실제 사용자 환경에서는 화면이 준비될 때까지의 시간을 재고, 서비스별 요청량·오류율·지연과 풀 대기·캐시 적중률·큐 적체를 따라 원인을 좁힌다. [W3C · Resource Timing](https://www.w3.org/TR/resource-timing/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/) · [Microsoft · 운영 성능 데이터 수집](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 단일 화면의 호출 자체 시간만 더하거나 최댓값을 취한 예시",
+    "source": {
+      "url": "https://www.w3.org/TR/resource-timing/",
+      "locator": "Introduction · PerformanceResourceTiming의 요청 및 응답 타임스탬프"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "가상 상품 화면이 상품·리뷰·추천 API를 동시에 호출하면 세 호출이 모두 끝날 때까지 약 150ms가 걸린다. 같은 세 호출을 순차로 바꾸면 개별 지연이 120ms, 100ms, 150ms로 유지돼도 화면 데이터 준비에는 약 370ms가 걸린다. 실제 사용자 환경에서는 화면이 준비될 때까지의 시간을 재고, 서비스별 요청량·오류율·지연과 풀 대기·캐시 적중률·큐 적체를 따라 원인을 좁힌다. [W3C · Resource Timing](https://www.w3.org/TR/resource-timing/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/) · [Microsoft · 운영 성능 데이터 수집](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 단일 화면의 호출 자체 시간만 더하거나 최댓값을 취한 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "locator": "Symptom versus Cause · The Four Golden Signals"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "가상 상품 화면이 상품·리뷰·추천 API를 동시에 호출하면 세 호출이 모두 끝날 때까지 약 150ms가 걸린다. 같은 세 호출을 순차로 바꾸면 개별 지연이 120ms, 100ms, 150ms로 유지돼도 화면 데이터 준비에는 약 370ms가 걸린다. 실제 사용자 환경에서는 화면이 준비될 때까지의 시간을 재고, 서비스별 요청량·오류율·지연과 풀 대기·캐시 적중률·큐 적체를 따라 원인을 좁힌다. [W3C · Resource Timing](https://www.w3.org/TR/resource-timing/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/) · [Microsoft · 운영 성능 데이터 수집](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 단일 화면의 호출 자체 시간만 더하거나 최댓값을 취한 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data",
+      "locator": "Key design strategies · Client-side and server-side monitoring"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "![상품 120ms, 리뷰 100ms, 추천 150ms가 동시에 실행되면 데이터 준비는 150ms다. 순차 호출에서는 개별 지연이 같아도 데이터 준비가 370ms로 늘어난다.](image/39_parallel_and_sequential_journey_latency.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 네트워크 및 렌더링의 추가 비용을 제외한 예시",
+    "source": {
+      "url": "https://www.w3.org/TR/resource-timing/",
+      "locator": "Introduction · PerformanceResourceTiming의 요청 및 응답 타임스탬프"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "![상품 120ms, 리뷰 100ms, 추천 150ms가 동시에 실행되면 데이터 준비는 150ms다. 순차 호출에서는 개별 지연이 같아도 데이터 준비가 370ms로 늘어난다.](image/39_parallel_and_sequential_journey_latency.png)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 네트워크 및 렌더링의 추가 비용을 제외한 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/collect-performance-data",
+      "locator": "Key design strategies · Client-side and server-side monitoring"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "운영 목표를 넘기기 전에도 비슷한 유입량에서 지연이 계속 오르거나 캐시 적중률이 떨어지면 조사한다. 예전에 목표를 만족한 1,500건/초와 현재 피크 1,200건/초를 비교한 20% 여유는 과거 검증 조건 기준이다. 데이터가 늘고 캐시 상태가 달라졌다면 현재 조건에서 다시 시험한다. 검증된 개선이나 합의한 조건 변경 후 기준선을 갱신할 때 이전 수치와 사유를 남기고 성능 목표는 별도로 검토한다. [Google SRE · 용량 계획](https://sre.google/sre-book/service-best-practices/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 여유율은 과거 검증 용량을 분모로 계산한 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/service-best-practices/",
+      "locator": "Capacity Planning · Overload"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "운영 목표를 넘기기 전에도 비슷한 유입량에서 지연이 계속 오르거나 캐시 적중률이 떨어지면 조사한다. 예전에 목표를 만족한 1,500건/초와 현재 피크 1,200건/초를 비교한 20% 여유는 과거 검증 조건 기준이다. 데이터가 늘고 캐시 상태가 달라졌다면 현재 조건에서 다시 시험한다. 검증된 개선이나 합의한 조건 변경 후 기준선을 갱신할 때 이전 수치와 사유를 남기고 성능 목표는 별도로 검토한다. [Google SRE · 용량 계획](https://sre.google/sre-book/service-best-practices/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 여유율은 과거 검증 용량을 분모로 계산한 예시",
+    "source": {
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "locator": "Symptom versus Cause · The Four Golden Signals"
+    }
+  },
+  {
+    "page": "performance_architecture/39_maintaining_performance_in_production.md",
+    "claim": "운영 목표를 넘기기 전에도 비슷한 유입량에서 지연이 계속 오르거나 캐시 적중률이 떨어지면 조사한다. 예전에 목표를 만족한 1,500건/초와 현재 피크 1,200건/초를 비교한 20% 여유는 과거 검증 조건 기준이다. 데이터가 늘고 캐시 상태가 달라졌다면 현재 조건에서 다시 시험한다. 검증된 개선이나 합의한 조건 변경 후 기준선을 갱신할 때 이전 수치와 사유를 남기고 성능 목표는 별도로 검토한다. [Google SRE · 용량 계획](https://sre.google/sre-book/service-best-practices/) · [Google SRE · 운영 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/) · [Microsoft · 성능 테스트](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test)",
+    "checked_on": "2026-12-03",
+    "applies_to": "가상 상품 조회 API의 운영 성능 유지 사례 · 수치와 회귀 허용 범위는 예시 · 여유율은 과거 검증 용량을 분모로 계산한 예시",
+    "source": {
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
+      "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
+    }
   }
 ]
