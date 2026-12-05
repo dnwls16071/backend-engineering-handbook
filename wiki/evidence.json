@@ -128692,5 +128692,885 @@
       "url": "https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/performance-test",
       "locator": "Key design strategies · Plan and execute performance tests · Evaluate performance tests"
     }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "주문 메시지를 보낼 때는 세 가지 질문을 구분한다. 누가 주문 내용을 읽을 수 있는가(**기밀성**)? 주문 금액이 전송 중 바뀌었는가(**무결성**)? 이 메시지를 해당 비밀 키를 가진 쪽이 만들었는가(**메시지 인증**)? 금액을 숨기는 요구와 위조·변조를 검출하는 요구를 함께 만족시키는 방식이 인증 암호화다. [RFC 5116 §1–1.1](https://www.rfc-editor.org/rfc/rfc5116.html#section-1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "공유 키를 사용하는 메시지 보호",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-1",
+      "locator": "RFC 5116 §1–1.1"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "**대칭키 암호화**에서는 송신자와 수신자가 비밀 키를 공유한다. AES-GCM을 예로 들면 송신자는 키, 논스, 주문 본문을 입력해 암호문과 인증 태그를 만든다. 같은 키로 새 주문을 암호화할 때마다 서로 다른 논스를 사용한다. [RFC 5116 §2.1, §5.1](https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "RFC 5116의 AEAD_AES_128_GCM",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1",
+      "locator": "RFC 5116 §2.1, §5.1"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "수신자는 같은 키와 논스로 암호문과 태그를 검증한다. 인증 복호화의 결과는 평문 또는 실패다. 애플리케이션은 검증에 성공한 주문만 처리한다. [RFC 5116 §2.2](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.2)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AEAD 인증 복호화",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-2.2",
+      "locator": "RFC 5116 §2.2"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "**XOR**(⊕)는 두 비트가 다를 때 1이 된다. 평문 `1010`에 패드 `0110`을 XOR하면 암호문은 `1100`이다. 여기에 같은 패드를 다시 XOR하면 `1100 ⊕ 0110 = 1010`으로 원래 값이 돌아온다. [MIT 6.857 (2003) §1 · One-Time Pad](https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "이진 일회용 패드",
+    "source": {
+      "url": "https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf",
+      "locator": "MIT 6.857 (2003) §1 · One-Time Pad"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "**일회용 패드**(OTP)는 평문과 길이가 같고 평문과 독립인 균등 무작위 비밀 패드를 한 번만 사용한다. 그러면 암호문을 관찰해도 같은 길이의 평문 후보들에 대한 확률은 달라지지 않는다. 매번 메시지만큼 긴 새 비밀을 양쪽에 안전하게 나눠야 한다는 점이 사용상의 제약이다. [MIT 6.857 (2003) §1.1–1.2 · Perfect Secrecy와 패드 재사용](https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "고정 길이 메시지의 일회용 패드",
+    "source": {
+      "url": "https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf",
+      "locator": "MIT 6.857 (2003) §1.1–1.2 · Perfect Secrecy와 패드 재사용"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "**AES**는 16바이트(128비트)를 한 블록으로 처리한다. AES-128·192·256에서 숫자는 키의 비트 수다. 세 방식은 블록 크기가 같고 각각 10·12·14라운드를 수행한다. [NIST FIPS 197 (2023) §3.4, §5 · 상태 배열과 라운드 수](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AES-128, AES-192, AES-256",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "locator": "NIST FIPS 197 (2023) §3.4, §5 · 상태 배열과 라운드 수"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "AES는 16바이트를 4행 4열에 배치하고 라운드 키를 먼저 XOR한다. 이후 `SubBytes`가 각 바이트를 치환하고, `ShiftRows`가 행마다 다른 칸 수만큼 순환 이동시킨다. `MixColumns`는 각 열의 네 바이트를 섞고, `AddRoundKey`는 그 라운드의 키를 XOR한다. 마지막 라운드에서는 `MixColumns`를 생략한다. [NIST FIPS 197 (2023) §5.1 · 알고리즘 1과 네 가지 변환](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AES 암호화 방향의 라운드",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197-upd1.pdf",
+      "locator": "NIST FIPS 197 (2023) §5.1 · 알고리즘 1과 네 가지 변환"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "**ECB**는 각 평문 블록을 같은 키로 독립적으로 암호화한다. 예를 들어 16바이트 블록 세 개가 `A | B | A`라면 AES-ECB 암호문은 `X | Y | X`가 된다. `A`의 내용을 몰라도 첫 블록과 셋째 블록이 같다는 사실을 읽을 수 있다. 키 길이를 늘려도 같은 입력에 같은 출력을 내는 ECB의 규칙은 그대로다. [NIST SP 800-38A (2001) §6.1 · Electronic Codebook](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "고정된 AES 키로 블록 경계에 맞춘 ECB 입력",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+      "locator": "NIST SP 800-38A (2001) §6.1 · Electronic Codebook"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "**CBC**는 첫 평문 블록을 예측할 수 없는 초기화 벡터(IV)와 XOR한 뒤 암호화한다. 둘째 블록부터는 직전 암호문 블록이 IV의 자리를 대신한다. 따라서 한 메시지 안에서는 앞 블록의 암호화가 끝나야 다음 블록을 암호화할 수 있다. 복호화할 때는 암호문 블록들이 이미 주어져 있으므로 각 블록의 AES 역변환을 병렬로 계산할 수 있다. [NIST SP 800-38A (2001) §6.2, 부록 C · Cipher Block Chaining과 IV](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AES-CBC의 한 메시지 내 블록 처리",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+      "locator": "NIST SP 800-38A (2001) §6.2, 부록 C · Cipher Block Chaining과 IV"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "**CTR**은 카운터 블록을 AES로 암호화해 키스트림을 만들고, 이를 평문과 XOR한다. 각 블록에 쓸 카운터를 알면 앞 블록의 결과를 기다릴 필요가 없어 암호화와 복호화 모두 병렬로 처리할 수 있다. 같은 키를 쓰는 모든 메시지에서 카운터 블록이 한 번이라도 겹치면 해당 위치의 키스트림이 반복된다. [NIST SP 800-38A (2001) §6.5, 부록 B · Counter와 카운터 블록의 고유성](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AES-CTR에서 동일 키로 암호화하는 모든 블록",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+      "locator": "NIST SP 800-38A (2001) §6.5, 부록 B · Counter와 카운터 블록의 고유성"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "두 번째 블록을 따라가면 차이가 드러난다. ECB는 평문을 곧바로 AES에 넣고, CBC는 평문과 첫 번째 암호문을 XOR한 값을 넣는다. CTR은 두 번째 카운터를 AES에 넣은 뒤 그 출력을 평문과 XOR한다. [NIST SP 800-38A §6.1, §6.2, §6.5 · 그림 1, 2, 5](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "같은 키로 두 블록을 암호화하는 AES-ECB, AES-CBC, AES-CTR",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+      "locator": "NIST SP 800-38A §§6.1, 6.2, 6.5, 그림 1, 2, 5의 암호화 경로"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "![두 평문 블록의 암호화 흐름. ECB의 두 경로는 독립적이고, CBC는 IV와 첫 암호문을 차례로 XOR 입력에 사용한다. CTR은 서로 다른 카운터를 AES로 암호화한 뒤 각 평문과 XOR한다.](image/04_ecb_cbc_ctr_block_encryption.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "같은 키로 두 블록을 암호화하는 AES-ECB, AES-CBC, AES-CTR",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+      "locator": "NIST SP 800-38A §§6.1, 6.2, 6.5, 그림 1, 2, 5의 암호화 경로"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "![송신자가 암호문과 태그를 보내면 수신자가 태그를 검증한다. 검증에 성공한 경로에서만 복호화한 평문을 사용한다.](image/02_aes_gcm_encrypt_and_verify.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "RFC 5116의 AEAD_AES_128_GCM",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1",
+      "locator": "RFC 5116 §§2.1–2.2, 5.1 · AEAD 입력과 출력, AES-GCM 암호문과 태그"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "![4비트 메시지의 암호화와 복호화 예시. 패드 0110을 XOR할 때마다 가운데 두 비트가 뒤집혀 1010에서 1100으로, 다시 1010으로 돌아온다.](image/04_xor_pad_round_trip.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "이진 일회용 패드",
+    "source": {
+      "url": "https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf",
+      "locator": "MIT 6.857 (2003) §1 · One-Time Pad"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "![AES-128 첫 라운드의 네 단계. 4행 4열 격자에서 바이트 치환, 행 이동, 열 혼합, 라운드 키 XOR의 결과를 차례로 보여 준다.](image/04_aes_round_state.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AES 암호화 방향의 라운드",
+    "source": {
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/AES_Core128.pdf",
+      "locator": "ECB-AES128 (Encryption), p. 1, first block · KeyAddition and Round = 1 intermediate values"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "처음 두 격자의 둘째 행을 왼쪽부터 읽어 보자. 치환 직후의 `08 28 74 4A`가 행을 한 칸 밀면 `28 74 4A 08`이 된다. 맨 앞에 있던 `08`이 행 끝으로 돌아간다. [NIST AES-128 계산 예제 · 첫 블록의 1라운드](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/AES_Core128.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AES 암호화 방향의 라운드",
+    "source": {
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/AES_Core128.pdf",
+      "locator": "ECB-AES128 (Encryption), p. 1, first block · KeyAddition and Round = 1 intermediate values"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/04_symmetric_encryption_and_block_cipher_modes.md",
+    "claim": "![평문 블록 A, B, A를 같은 키로 ECB 암호화하면 X, Y, X가 된다. 첫째와 셋째 블록이 같은 위치를 색과 문자로 표시했다.](image/04_ecb_repeated_blocks.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "고정된 AES 키로 블록 경계에 맞춘 ECB 입력",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38a.pdf",
+      "locator": "NIST SP 800-38A (2001) §6.1 · Electronic Codebook"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "키가 3비트라면 후보는 `000`부터 `111`까지 8개다. 한 비트 늘리면 각 후보 뒤에 `0` 또는 `1`이 붙어 16개가 된다. 균등하게 뽑은 비밀 키가 하나이고 정답을 판별할 수 있다면, 서로 다른 후보를 차례로 확인할 때 평균적으로 전체의 절반가량을 살펴본다. AES-128의 키 공간은 같은 원리로 2¹²⁸개다. [NIST · AES 표준 발표와 DES 키 길이](https://www.nist.gov/news-events/news/2001/12/commerce-secretary-announces-new-standard-global-information-security)",
+    "checked_on": "2026-12-05",
+    "applies_to": "단일 균등 무작위 키에 대한 고전적 전수 탐색",
+    "source": {
+      "url": "https://www.nist.gov/news-events/news/2001/12/commerce-secretary-announces-new-standard-global-information-security",
+      "locator": "FAQ 7, 14 · DES 전수 탐색과 AES의 키 공간"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "그로버(Grover) 알고리즘은 N개 후보 중 하나를 찾는 데 필요한 이상적인 양자 조회 횟수를 √N 규모로 줄인다. AES-128이라면 이론상 약 2⁶⁴ 규모의 조회다. 실제 소요 시간을 구하려면 조회 한 번을 수행하는 양자 회로의 비용과 순서대로 실행해야 하는 단계까지 계산해야 한다. [NIST · 양자 컴퓨터와 AES 키 길이](https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs)",
+    "checked_on": "2026-12-05",
+    "applies_to": "이상적인 양자 조회 모델과 실제 AES 키 탐색 비용",
+    "source": {
+      "url": "https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs",
+      "locator": "FAQ · To protect against the threat of quantum computers, should we double the key length for AES now?"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "암호문이 `10`이고 평문과 패드가 각각 2비트라고 하자. 평문이 `00`이었다면 패드는 `10`, 평문이 `11`이었다면 패드는 `01`이다. 네 평문 후보 각각에 대해 암호문 `10`을 만드는 패드가 정확히 하나씩 있다. [MIT 6.857 · 일회용 패드와 완전 비밀성](https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf#page=4)",
+    "checked_on": "2026-12-05",
+    "applies_to": "고정 길이 2비트 XOR 일회용 패드의 예",
+    "source": {
+      "url": "https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf#page=4",
+      "locator": "§1.1–1.2 · Perfect secrecy and the two-time pad"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "![평문 00, 01, 10, 11에 각각 패드 10, 11, 00, 01을 XOR하면 네 경우 모두 암호문 10이 된다.](image/05_one_time_pad_candidates.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "2비트 XOR 계산 예시",
+    "source": {
+      "url": "https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf#page=4",
+      "locator": "§1.1–1.2 · Perfect secrecy and the two-time pad"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "평문과 길이가 같은 비밀 패드를 평문과 독립적으로 균등하게 뽑아 한 번만 쓰면, 암호문을 본 뒤에도 각 평문 후보의 확률은 관찰 전과 같다. 예를 들어 `00`이 원래 더 흔했다면 관찰 후에도 그만큼 더 흔하다. 이것이 **완전 비밀성**이다. 이 예에서는 2비트 평문을 보낼 때마다 새 비밀 패드 2비트를 공유해야 한다. [MIT 6.857 · 일회용 패드와 완전 비밀성](https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf#page=4)",
+    "checked_on": "2026-12-05",
+    "applies_to": "같은 길이의 메시지와 비밀 패드를 사용하는 일회용 패드",
+    "source": {
+      "url": "https://web.mit.edu/6.857/OldStuff/Fall03/handouts/L04-unconditional.pdf#page=4",
+      "locator": "§1.1–1.2 · Perfect secrecy and the two-time pad"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "DES의 유효 키 길이는 56비트다. 전용 하드웨어로 그 키 공간을 훑는 일이 현실화되면서 더 긴 키를 지원하는 표준이 필요해졌다. 가장 짧은 AES 키도 128비트이므로 후보 수는 DES의 2⁷²배다. [NIST · AES 표준 발표와 DES 키 길이](https://www.nist.gov/news-events/news/2001/12/commerce-secretary-announces-new-standard-global-information-security)",
+    "checked_on": "2026-12-05",
+    "applies_to": "단일 DES와 AES-128의 유효 키 공간",
+    "source": {
+      "url": "https://www.nist.gov/news-events/news/2001/12/commerce-secretary-announces-new-standard-global-information-security",
+      "locator": "FAQ 7, 14 · DES 전수 탐색과 AES의 키 공간"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "NIST는 1998년에 후보 15개를 공개했다. 연구자들의 분석과 의견을 받아 최종 후보 5개를 추린 뒤, 추가 공개 검토를 거쳐 2000년에 Rijndael을 선정했다. 2001년에는 FIPS 197로 발표했다. 이 과정을 통해 외부 연구자도 설계와 구현을 검토하고 선정 근거를 확인할 수 있었다. AES 내부 연산은 [앞 문서의 라운드 그림](04_symmetric_encryption_and_block_cipher_modes.md#4-aes로-16바이트-블록-변환하기)에서 볼 수 있다. [NIST · AES 공개 선정 기록](https://csrc.nist.gov/Projects/Cryptographic-Standards-and-Guidelines/Archived-Crypto-Projects/AES-Development)",
+    "checked_on": "2026-12-05",
+    "applies_to": "1998–2001년 NIST AES 선정 과정",
+    "source": {
+      "url": "https://csrc.nist.gov/Projects/Cryptographic-Standards-and-Guidelines/Archived-Crypto-Projects/AES-Development",
+      "locator": "AES Development · Round 1, Round 2, Rijndael selection, FIPS 197 announcement"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "배포 파일을 받은 사람이 SHA-256을 계산해 신뢰하는 배포 경로의 기대값과 비교한다고 하자. **같은 파일이면 같은 값이 나오는가?** 같은 바이트열에는 항상 같은 256비트 다이제스트가 나온다. 파일과 기대값을 모두 바꿀 수 있는 상황에서는 이 비교만으로 배포자를 확인할 수 없다. [파일 해시와 HMAC 비교](01_understanding_checksums_and_cryptographic_hashes.md#2-해시-다이제스트와-인증의-차이) [NIST FIPS 180-4 · SHA-256](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) · [Fedora · 서명된 체크섬 검증](https://fedoraproject.org/security/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "SHA-256 파일 다이제스트와 신뢰한 기대값의 비교",
+    "source": {
+      "url": "https://fedoraproject.org/security/",
+      "locator": "Verify Your Download, Use Verified Checksums to Verify Your Downloads · 서명된 체크섬 파일과 SHA-256 대조"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "- **다이제스트 하나가 주어졌을 때**, 그 값이 나오는 입력 하나를 찾기 어려운가? 이것이 역상 저항성이다. [NIST · 암호학적 해시 함수 정의](https://csrc.nist.gov/glossary/term/cryptographic_hash_function)",
+    "checked_on": "2026-12-05",
+    "applies_to": "암호학적 해시의 역상 저항성",
+    "source": {
+      "url": "https://csrc.nist.gov/glossary/term/cryptographic_hash_function",
+      "locator": "Definitions · fixed output, preimage resistance, second preimage resistance and collision resistance"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "- **원본 파일 하나가 주어졌을 때**, 같은 다이제스트를 내는 다른 파일을 찾기 어려운가? 이것이 제2역상 저항성이다. [NIST · 해시 함수의 보안 강도](https://csrc.nist.gov/projects/hash-functions)",
+    "checked_on": "2026-12-05",
+    "applies_to": "암호학적 해시의 제2역상 저항성",
+    "source": {
+      "url": "https://csrc.nist.gov/projects/hash-functions",
+      "locator": "Security Strengths · second preimage resistance"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "- **두 파일을 모두 자유롭게 고를 때**, 같은 다이제스트를 내는 서로 다른 쌍을 찾기 어려운가? 이것이 충돌 저항성이다. [NIST · 암호학적 해시 함수 정의](https://csrc.nist.gov/glossary/term/cryptographic_hash_function)",
+    "checked_on": "2026-12-05",
+    "applies_to": "암호학적 해시의 충돌 저항성",
+    "source": {
+      "url": "https://csrc.nist.gov/glossary/term/cryptographic_hash_function",
+      "locator": "Definitions · fixed output, preimage resistance, second preimage resistance and collision resistance"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "줄바꿈 없는 `abc`는 `61 62 63` 세 바이트다. 패딩은 바로 뒤에 비트 `1`을 붙이고 `0`으로 채운 뒤, 마지막 64비트에 원래 메시지의 비트 길이를 적는다. 이 예에서는 한 블록이 64바이트가 되고, 첫 32비트 워드는 `61626380`, 마지막 워드는 `00000018`이다. 16진수 `18`은 십진수 24다. [NIST · SHA-256 계산 예제](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA256.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "SHA-256의 한 블록 abc 예제",
+    "source": {
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA256.pdf",
+      "locator": "One Block Message Sample, pp. 1–2 · abc, Block Contents, t=0, Message Digest"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "![abc에 패딩을 붙여 512비트 블록을 만들고, 16개 워드를 64개로 확장한다. 64라운드를 거쳐 이전 상태와 합산하면 256비트 다이제스트가 나온다.](image/05_sha256_block_processing.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "FIPS 180-4 SHA-256, 한 블록 입력",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+      "locator": "§§4.1.2, 5.1.1, 5.2.1, 6.2.2 · SHA-256 functions, padding and computation"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "블록을 32비트 워드 16개로 읽은 뒤, 회전·시프트·XOR·덧셈으로 총 64개의 워드를 준비한다. 각 라운드는 워드 하나와 라운드 상수 하나를 사용해 작업 변수 8개를 갱신한다. 예를 들어 선택 함수 `Ch(e,f,g) = (e AND f) XOR ((NOT e) AND g)`는 각 비트 자리에서 `e`가 1이면 `f`의 비트를, 0이면 `g`의 비트를 고른다. 덧셈에서는 하위 32비트만 남긴다. [NIST FIPS 180-4 · SHA-256](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "FIPS 180-4 SHA-256의 메시지 스케줄 및 압축 함수",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+      "locator": "§§4.1.2, 5.1.1, 5.2.1, 6.2.2 · SHA-256 functions, padding and computation"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "직접 계산한 값을 확인할 때는 중간값도 비교할 수 있다. `abc`의 첫 라운드 직후 변수 `a`는 `5d6aebcd`다. 64라운드가 끝나면 작업 변수를 블록 처리 전의 상태에 각각 더한다. 이 예에서는 마지막 블록이므로 결과 워드 8개를 순서대로 이어 붙인 값이 최종 다이제스트 `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`다. [NIST · SHA-256 계산 예제](https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA256.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "NIST SHA-256 abc 시험 벡터, 첫 라운드와 최종 출력",
+    "source": {
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHA256.pdf",
+      "locator": "One Block Message Sample, pp. 1–2 · abc, Block Contents, t=0, Message Digest"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "**비둘기집 원리**를 2비트 해시에 적용하면 가능한 출력은 네 개뿐이다. 서로 다른 입력 다섯 개를 넣으면 적어도 둘은 출력이 같다. 실제 SHA-256에도 충돌은 존재한다. NIST가 제시하는 일반적인 고전 모델에서 SHA-256의 충돌 저항 강도는 128비트, 주어진 해시값의 역상 저항 강도는 256비트다. [NIST · 해시 함수의 보안 강도](https://csrc.nist.gov/projects/hash-functions)",
+    "checked_on": "2026-12-05",
+    "applies_to": "고정 출력의 비둘기집 원리 예시와 SHA-256의 일반적 보안 강도",
+    "source": {
+      "url": "https://csrc.nist.gov/projects/hash-functions",
+      "locator": "Security strengths of NIST approved hash functions · SHA-256"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "![서로 다른 다섯 입력을 네 해시값에 배치한 예에서 B와 E는 같은 값 01에 들어간다.](image/05_hash_pigeonhole_principle.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "2비트 고정 출력의 교육용 충돌 예시",
+    "source": {
+      "url": "https://csrc.nist.gov/projects/hash-functions",
+      "locator": "Security strengths of NIST approved hash functions · SHA-256"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "**비트코인 채굴**에서 찾는 것은 목표값 이하의 해시를 내는 블록 헤더 하나다. 채굴자는 논스 등 헤더의 입력을 바꾸고, 검증자는 제시된 80바이트 헤더의 해시가 목표 범위에 드는지 확인한다. 서로 다른 두 헤더의 해시가 같아야 한다는 조건은 없다. [Bitcoin 개발자 문서 · 블록 헤더](https://developer.bitcoin.org/reference/block_chain.html#block-headers)",
+    "checked_on": "2026-12-05",
+    "applies_to": "Bitcoin 작업증명의 헤더 해시 조건",
+    "source": {
+      "url": "https://developer.bitcoin.org/reference/block_chain.html#block-headers",
+      "locator": "Block Headers · 80-byte format, target threshold, nonce"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/05_key_search_and_cryptographic_hashing.md",
+    "claim": "**레인보우 테이블**은 미리 계산한 결과를 재활용해 저장된 해시에 대응하는 비밀번호 후보를 찾는 기법이다. 비밀번호마다 고유한 솔트를 주면 같은 비밀번호라도 해시 계산의 입력이 달라져 공통 사전 계산표를 재사용하기 어렵다. 비밀번호 저장에는 후보 하나를 계산하는 비용도 높일 수 있는 Argon2id 같은 전용 함수를 사용한다. [OWASP · 비밀번호 저장과 솔트](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)",
+    "checked_on": "2026-12-05",
+    "applies_to": "비밀번호 검증값 저장, 솔트와 계산 비용",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "locator": "Introduction, Salting, Using Work Factors"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "보낸 보고서의 금액이 `10만 원`에서 `100만 원`으로 바뀌었는지 수신자가 확인하려 한다. **메시지 인증 코드**(MAC)는 송신자가 비밀 키와 메시지로 계산한 짧은 값인 태그를 이용한다. 수신자는 공유 키로 받은 메시지의 태그를 다시 계산해 비교한다. 키를 공유한 양쪽 모두 유효한 태그를 만들 수 있으므로, 태그만으로 두 사람 중 누가 작성했는지 가릴 수는 없다. [RFC 5116 §1.1 · 기밀성과 메시지 인증](https://www.rfc-editor.org/rfc/rfc5116.html#section-1.1) · [RFC 2104 §2 · HMAC의 구성](https://www.rfc-editor.org/rfc/rfc2104.html#section-2)",
+    "checked_on": "2026-12-05",
+    "applies_to": "두 종단이 비밀 키를 공유하는 메시지 인증",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-1.1",
+      "locator": "RFC 5116 §1.1 · 기밀성과 메시지 인증"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "**HMAC**은 해시 함수로 MAC을 만드는 방식이다. HMAC-SHA-256은 키를 블록 길이에 맞춰 안쪽 패드와 결합한 뒤 메시지와 함께 해시한다. 그 결과를 바깥쪽 패드와 결합한 키로 한 번 더 해시해 태그를 만든다. 원문과 HMAC 태그를 함께 전송하면 중계자는 금액을 읽을 수 있다. [RFC 2104 §2 · HMAC의 구성](https://www.rfc-editor.org/rfc/rfc2104.html#section-2)",
+    "checked_on": "2026-12-05",
+    "applies_to": "SHA-256 기반 HMAC, 평문과 태그 전송 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc2104.html#section-2",
+      "locator": "RFC 2104 §2 · HMAC의 구성"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "![HMAC을 붙여 보내는 예에서는 서버가 파일 원문을 본다. AES-GCM을 사용하면 서버는 암호문, 태그, 논스를 받으며 수신자가 태그를 검증한다.](image/06_hmac_and_aes_gcm.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "공유 키가 없는 중계 서버를 통한 두 전송 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-1.1",
+      "locator": "RFC 5116 §1.1 · 기밀성과 메시지 인증"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "**AES-GCM**은 파일을 암호화하면서 인증 태그를 만든다. 평문으로 전송할 헤더도 연관 데이터(AAD)에 넣으면 그 바이트가 바뀌었는지 검증할 수 있다. 같은 키에서는 암호화할 때마다 고유한 논스(IV)를 사용한다. 수신자는 인증 복호화가 성공해야 파일을 열고, 실패하면 평문을 사용하지 않는다. [RFC 5116 §5.1 · AES-GCM과 논스 재사용](https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1) · [RFC 5116 §2.2 · 인증 복호화의 결과](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.2) · [RFC 5116 §2.1 · 연관 데이터를 포함한 인증 암호화](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "AAD를 포함하는 AES-GCM 인증 암호화",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1",
+      "locator": "RFC 5116 §5.1 · AES-GCM과 논스 재사용"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "사용자가 기억하는 암호 문구로 파일을 다시 열려면 두 기기에서 같은 키를 얻어야 한다. **PBKDF2**는 암호 문구, 솔트, 반복 횟수, 의사난수 함수와 출력 길이가 같으면 같은 키를 만든다. 이 예에서 솔트는 파일을 처음 만들 때 뽑는 공개 난수다. 파일을 다시 열 때 필요하므로 설정과 함께 보관한다. [RFC 8018 §5.2 · PBKDF2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [RFC 8018 §4.1 · 솔트](https://www.rfc-editor.org/rfc/rfc8018.html#section-4.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "무작위 솔트와 고정된 파라미터를 사용하는 비밀번호 기반 키 파생",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2",
+      "locator": "RFC 8018 §5.2 · PBKDF2"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "![파일을 만들 때는 새 솔트로 키를 파생하고, 열 때는 저장된 솔트와 설정에 같은 암호 문구를 입력해 키를 재현한다.](image/06_password_key_derivation.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "두 기기에서 동일한 PBKDF2 키 재현",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2",
+      "locator": "RFC 8018 §5.2 · PBKDF2"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "PBKDF2는 보통 HMAC을 반복해 암호 문구 후보 하나를 확인하는 데 필요한 연산을 늘린다. **scrypt**는 중간값을 메모리에 저장하고 다시 읽도록 설계했다. `N`은 CPU·메모리 비용, `r`은 블록 크기, `p`는 병렬화 매개변수다. 기기의 메모리가 제한적이면 실행 시간과 함께 메모리 사용량도 측정해야 한다. [RFC 7914 §2 · scrypt의 비용 매개변수](https://www.rfc-editor.org/rfc/rfc7914.html#section-2) · [RFC 8018 §5.2 · PBKDF2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [RFC 7914 §5 · 메모리를 사용하는 ROMix](https://www.rfc-editor.org/rfc/rfc7914.html#section-5)",
+    "checked_on": "2026-12-05",
+    "applies_to": "PBKDF2와 scrypt의 비용 조절 방식",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7914.html#section-2",
+      "locator": "RFC 7914 §2 · scrypt의 비용 매개변수"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "강의 제목의 ‘1.2초’는 모든 기기에 적용할 설정값으로 쓸 수 없다. 처리 시간은 기기와 파라미터에 따라 달라지므로 지원할 기기에서 파일을 열 때 허용할 지연을 정하고 측정한다. KDF는 문구 하나를 시험하는 비용을 높인다. 흔한 문구에서 256비트 키를 뽑아도 원래 문구를 추측하기 쉬운 문제는 남는다. [RFC 8018 §4.2 · 반복 횟수와 허용 지연](https://www.rfc-editor.org/rfc/rfc8018.html#section-4.2) · [RFC 7518 §8.8 · 암호 문구의 강도](https://www.rfc-editor.org/rfc/rfc7518.html#section-8.8)",
+    "checked_on": "2026-12-05",
+    "applies_to": "비밀번호 기반 파일 암호화에서의 지연과 오프라인 추측 비용",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8018.html#section-4.2",
+      "locator": "RFC 8018 §4.2 · 반복 횟수와 허용 지연"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "**종단간 암호화**(E2EE)의 예로, 송신 기기에서 보고서 하나를 잠그고 수신 기기에서 여는 앱을 설계해 보자. 두 기기는 충분히 강한 암호 문구를 별도의 안전한 경로로 미리 공유했다고 가정한다. 아래 예시는 JWE(JSON Web Encryption) 형식을 사용한다. 보고서에 쓰는 무작위 키를 **파일 키**라고 하고, 문구에서 파생해 파일 키를 보호하는 키를 **키 암호화 키**라고 한다. [RFC 7518 §4.8 · PBES2로 파일 키 감싸기](https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8) · [RFC 7516 §5.1 · JWE 암호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.1) · [RFC 7518 §8.8 · 암호 문구의 강도](https://www.rfc-editor.org/rfc/rfc7518.html#section-8.8)",
+    "checked_on": "2026-12-05",
+    "applies_to": "사전 공유 문구를 사용하는 단일 수신자 JWE 파일 앱 설계 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8",
+      "locator": "RFC 7518 §4.8 · PBES2로 파일 키 감싸기"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "![송신 기기에서 파일을 암호화하고 파일 키를 감싼다. 서버는 JWE 묶음을 전달하고 수신 기기는 같은 문구로 파일 키를 복원한 뒤 인증 복호화한다.](image/06_end_to_end_file_encryption.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "사전 공유 문구 기반 단일 수신자 JWE Compact 파일 앱 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7516.html#section-5.1",
+      "locator": "RFC 7516 §5.1 · JWE 암호화 절차"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "1. **송신 기기에서 잠근다.** 보고서마다 무작위 256비트 파일 키를 생성한다. `enc=A256GCM`으로 이 키와 96비트 논스를 사용해 보고서 바이트를 암호화하고 128비트 태그를 얻는다. `alg=PBES2-HS256+A128KW`는 암호 문구에서 PBKDF2-HMAC-SHA-256으로 128비트 키 암호화 키를 파생해 파일 키를 감싼다는 뜻이다. [RFC 7518 §4.8 · PBES2로 파일 키 감싸기](https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8) · [RFC 7518 §5.3 · JWE의 AES-GCM](https://www.rfc-editor.org/rfc/rfc7518.html#section-5.3) · [RFC 7516 §5.1 · JWE 암호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "JWE의 PBES2-HS256+A128KW와 A256GCM 조합",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8",
+      "locator": "RFC 7518 §4.8 · PBES2로 파일 키 감싸기"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "2. **서버가 전달한다.** JWE Compact의 다섯 필드는 보호 헤더, 감싼 파일 키, 논스, 파일 암호문, 인증 태그다. 보호 헤더에는 알고리즘 이름, 솔트 입력(`p2s`), 반복 횟수(`p2c`)가 들어간다. 서버도 이 헤더를 읽을 수 있고, 수신자는 그 인코딩을 AAD로 검증한다. 암호 문구와 풀린 파일 키는 양 끝 기기에서만 사용한다. [RFC 7516 §3.1 · JWE Compact의 다섯 필드](https://www.rfc-editor.org/rfc/rfc7516.html#section-3.1) · [RFC 7518 §4.8 · PBES2로 파일 키 감싸기](https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8) · [RFC 7516 §5.1 · JWE 암호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "JWE Compact의 보호 헤더와 전송 필드",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7516.html#section-3.1",
+      "locator": "RFC 7516 §3.1 · JWE Compact의 다섯 필드"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/06_message_authentication_key_derivation_and_file_encryption.md",
+    "claim": "3. **수신 기기에서 연다.** 앱이 허용한 알고리즘인지 확인한 뒤 암호 문구와 헤더의 설정으로 키 암호화 키를 다시 파생한다. 파일 키를 풀고, 그 키로 보호 헤더와 암호문에 대한 인증 태그를 검증해 보고서를 복원한다. 문구가 틀려 키를 풀지 못하거나 인증에 실패하면 파일 열기를 중단한다. [RFC 7516 §5.2 · JWE 검증·복호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.2) · [RFC 7518 §4.8 · PBES2로 파일 키 감싸기](https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8)",
+    "checked_on": "2026-12-05",
+    "applies_to": "JWE 수신 측의 키 복구와 인증 복호화",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7516.html#section-5.2",
+      "locator": "RFC 7516 §5.2 · JWE 검증·복호화 절차"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "민지가 준호에게 보고서를 보낸다고 하자. 민지는 먼저 준호의 것으로 확인한 공개키를 준비한다. [앞 문서](06_message_authentication_key_derivation_and_file_encryption.md)에서는 두 사람이 공유한 암호 문구로 파일 키를 보호했다. 여기서는 민지가 무작위 파일 키를 만들고 **RSA-OAEP**로 그 키를 암호화한다. 준호는 자신의 RSA 개인키로 파일 키를 복원한다. 보고서 본문은 파일 키를 사용하는 AES-GCM으로 보호할 수 있다. [RFC 7516 §3.3 · RSA-OAEP와 AES-GCM 조합](https://www.rfc-editor.org/rfc/rfc7516.html#section-3.3) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "수신자 공개키의 소유자를 확인한 하이브리드 암호화 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7516.html#section-3.3",
+      "locator": "RFC 7516 §3.3 · RSA-OAEP와 AES-GCM 조합"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "공개키 파일을 읽을 수 있다는 사실만으로 그 키가 준호의 것인지 판단할 수는 없다. 웹에서는 인증서의 신뢰 경로와 접속할 서비스 이름을 확인한다. 공개키는 누구나 사용할 수 있으므로, 준호가 RSA-OAEP 복호화에 성공했다는 사실만으로 송신자를 민지라고 식별할 수도 없다. [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "수신자 키의 인증과 송신자 식별",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9525.html#section-6",
+      "locator": "RFC 9525 §6 · Verifying Service Identity"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "![RSA 키 전달에서는 송신자가 정한 파일 키가 암호화되어 이동한다. ECDHE를 쓰는 TLS 1.3에서는 양쪽이 임시 공개 값을 교환하고 공유 비밀을 계산한다.](image/07_rsa_transport_and_tls13_agreement.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "RSA-OAEP 키 전달 및 RSA 서버 인증서를 사용하는 TLS 1.3 ECDHE 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
+      "locator": "RFC 9846 §2 · TLS 1.3 핸드셰이크"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "다음 명령은 OpenSSL 3.6 계열용이며 3.6.3에서 확인했다. 첫 터미널에서 임시 폴더를 만들고 경로를 확인한다. `recipient.pem`은 수신자 개인키이고 `recipient.pub.pem`은 여기서 추출한 공개키다. 마지막 명령은 공개키의 모듈러스와 공개 지수만 표시한다. 출력에서 `2048 bit`와 `Exponent: 65537`을 찾을 수 있다. [OpenSSL 3.6 · pkey](https://docs.openssl.org/3.6/man1/openssl-pkey/) · [OpenSSL 3.6 · genpkey](https://docs.openssl.org/3.6/man1/openssl-genpkey/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "macOS, POSIX 셸, OpenSSL 3.6.3의 RSA-2048 실습",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-pkey/",
+      "locator": "OPTIONS · -pubin, -pubout, -text_pub, -noout"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "뒤의 TLS 실습에서 TCP 연결 주소는 `127.0.0.1:18443`, 인증서에서 확인할 서비스 이름은 `localhost`다. 주소와 포트는 서버에 연결하는 데 쓰고, 이름은 연결한 상대가 의도한 서버인지 확인하는 데 쓴다. 두 번째 터미널도 위에서 출력한 폴더로 이동하면 같은 테스트 인증서를 읽을 수 있다. [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6)",
+    "checked_on": "2026-12-05",
+    "applies_to": "루프백 TCP 연결과 인증서의 DNS 이름 검증",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-s_client/",
+      "locator": "OPTIONS · -verify_hostname, -verify_return_error, -CAfile, -brief"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "`file-key.bin`은 임의로 생성한 32바이트 파일 키다. 공개키로 암호화한 `wrapped.bin`만 수신자에게 보낸다고 생각하면 된다. 양쪽에서 OAEP와 MGF1의 해시를 SHA-256으로 맞춘다. `cmp`가 두 파일의 바이트가 같음을 확인하면 `파일 키 일치`가 출력된다. [OpenSSL 3.6 · pkeyutl](https://docs.openssl.org/3.6/man1/openssl-pkeyutl/) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "OpenSSL 3.6.3, RSA-2048, OAEP 및 MGF1에 SHA-256 사용",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-pkeyutl/",
+      "locator": "RSA algorithm · rsa_padding_mode, rsa_oaep_md, rsa_mgf1_md"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "RSA-OAEP로 보호할 수 있는 입력에는 상한이 있다. 2048비트 RSA와 SHA-256이면 최대 `256 − 2 × 32 − 2 = 190`바이트다. 이 예에서 32바이트 파일 키는 들어가고 암호문은 256바이트가 된다. 파일이 커져도 RSA가 처리할 키의 길이는 그대로다. [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "RFC 8017 §7.1.1 · RSA-2048과 SHA-256",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1",
+      "locator": "RFC 8017 §7.1 · RSAES-OAEP"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "첫 터미널에서 `localhost` 이름이 들어간 하루짜리 자체 서명 인증서를 만들고 테스트 서버를 실행한다. 이번에는 TLS 서명용 RSA 키를 별도로 만든다. 서버는 루프백에서 연결 한 번을 받으면 종료한다. [OpenSSL 3.6 · s_server](https://docs.openssl.org/3.6/man1/openssl-s_server/) · [OpenSSL 3.6 · req](https://docs.openssl.org/3.6/man1/openssl-req/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "OpenSSL 3.6.3의 로컬 TLS 1.3 테스트 서버",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-s_server/",
+      "locator": "OPTIONS · -accept, -groups, -tls1_3, -www, -naccept"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "두 번째 터미널에서는 2절의 실습 폴더에서 아래 명령을 실행한다. 이 테스트 인증서를 신뢰 기준으로 명시하고, 인증서의 서비스 이름도 검사한다. `-verify_return_error`를 사용하므로 인증서 검증에 실패하면 연결을 중단한다. [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "OpenSSL 3.6.3의 명시적 테스트 신뢰 및 호스트 이름 검증",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-s_client/",
+      "locator": "OPTIONS · -verify_hostname, -verify_return_error, -CAfile, -brief"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "실행 결과에서 `Verification: OK`와 `Verified peername: localhost`를 먼저 본다. `Peer Temp Key: X25519`는 공유 비밀을 계산한 임시 키를, `Signature type: rsa_pss_rsae_sha256`은 서버가 핸드셰이크 기록에 서명한 방식을 가리킨다. 양쪽은 `Finished`로 핸드셰이크 기록과 파생한 키를 확인한다. 메시지 순서는 [TLS 1.3 흐름도](03_understanding_web_pki_and_tls.md#2-tls-13에서-키-합의-서명과-대칭키를-함께-쓰기)에서 볼 수 있다. [RFC 9846 §2 · TLS 1.3 핸드셰이크](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3) · [RFC 9846 §4.4.4 · Finished](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.4) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "로컬 OpenSSL 3.6.3에서 검증한 TLS 1.3, X25519, RSA-PSS",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
+      "locator": "RFC 9846 §2 · TLS 1.3 핸드셰이크"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "2절 공개키 출력의 `Modulus`가 `n`, `Exponent`가 `e`다. 두 소수로 만든 RSA에서 `n = p × q`다. 손계산을 위해 `p = 5`, `q = 11`을 택하면 `n = 55`이고, `p − 1`과 `q − 1`의 최소공배수는 `20`이다. 공개 지수 `e = 3`과 개인 지수 `d = 7`을 곱하면 `21`이므로, `e × d`를 `20`으로 나눈 나머지가 `1`이라는 키 조건을 만족한다. [RFC 8017 §3 · 공개키와 개인키의 조건](https://www.rfc-editor.org/rfc/rfc8017.html#section-3) · [OpenSSL 3.6 · pkey](https://docs.openssl.org/3.6/man1/openssl-pkey/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "두 소수로 구성한 교육용 RSA 정수 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-3",
+      "locator": "RFC 8017 §3 · 공개키와 개인키의 조건"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "![정수 7을 세제곱해 55로 나눈 나머지는 13이다. 13을 일곱제곱해 같은 방식으로 나머지를 구하면 7로 돌아온다.](image/07_rsa_modular_round_trip.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "패딩을 제외한 RSA 정수 연산 예시",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-5.1",
+      "locator": "RFC 8017 §5.1 · RSA의 모듈러 거듭제곱"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/07_rsa_key_transport_and_tls_handshake.md",
+    "claim": "암호화는 `7³ mod 55 = 343 mod 55 = 13`이다. 복호화도 큰 수를 그대로 계산할 필요가 없다. `13² mod 55 = 4`, `13⁴ mod 55 = 16`이므로 `13⁷ mod 55 = (16 × 4 × 13) mod 55 = 7`이다. 여기서 `mod`는 나눈 나머지를 뜻한다. 손계산은 RSA의 정수 연산만 보여 준다. 3절에서 쓴 OAEP는 임의의 시드를 넣어 메시지를 인코딩한 뒤 이 연산을 적용한다. [RFC 8017 §5.1 · RSA의 모듈러 거듭제곱](https://www.rfc-editor.org/rfc/rfc8017.html#section-5.1) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "패딩 없는 교육용 정수 계산과 실제 RSAES-OAEP의 구분",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8017.html#section-5.1",
+      "locator": "RFC 8017 §5.1 · RSA의 모듈러 거듭제곱"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "브라우저가 `https://shop.example`을 열었는데 중간자가 자기 공개키를 내밀었다고 하자. 그 키로 통신을 암호화할 수 있어도 상대가 상점인지는 알 수 없다. 브라우저는 원래 접속하려던 이름을 기준으로 서버 인증서를 검사한다. 신뢰하는 발급 경로가 있고 인증서의 `subjectAltName`(SAN)에 그 이름이 있어야 하며, 연결 상대는 핸드셰이크에서 해당 개인키를 가졌음을 증명해야 한다. [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6) · [RFC 5280 §6 · 인증 경로 검증](https://www.rfc-editor.org/rfc/rfc5280.html#section-6) · [RFC 9846 §4.4 · 인증 메시지](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4)",
+    "checked_on": "2026-12-05",
+    "applies_to": "DNS 이름으로 접속하는 인증서 기반 HTTPS 최초 연결",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9525.html#section-6",
+      "locator": "RFC 9525 §6 · 서비스 식별자 검증"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "X.509 인증서에는 주체의 공개키, 발급자, 유효 기간, 확장 필드가 있다. 발급자는 이 정보가 담긴 `TBSCertificate`의 DER 인코딩에 서명한다. 서버 인증서를 중간 CA가 발급했다면 클라이언트는 중간 CA의 공개키로 서버 인증서의 서명을 검증하고, 중간 CA의 인증서도 신뢰 앵커까지 검증한다. 루트 CA를 신뢰하는 출발점은 클라이언트에 미리 설정한 신뢰 앵커다. 서버가 자기 서명 루트를 함께 보내는 것만으로 이 신뢰가 생기지는 않는다. [RFC 5280 §6 · 인증 경로 검증](https://www.rfc-editor.org/rfc/rfc5280.html#section-6) · [RFC 5280 §4.1 · 인증서의 필드와 서명 대상](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1) · [RFC 9846 §4.4.2 · 인증서 목록](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.2)",
+    "checked_on": "2026-12-05",
+    "applies_to": "X.509 v3 인증서, 하나의 중간 CA를 거치는 예",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html#section-6",
+      "locator": "RFC 5280 §6 · 인증 경로 검증"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "![서버와 중간 CA 인증서는 클라이언트가 이미 신뢰하는 루트로 이어진다. 경로를 확인한 뒤 서버 인증서의 SAN이 기대한 서비스 이름과 일치하는지 확인한다.](image/03_certificate_path_validation_and_san_match.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "일반적인 웹 PKI 경로와 서비스 식별자 검증",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html#section-6",
+      "locator": "RFC 5280 §6 · 인증 경로 검증"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "3절에서 발급할 `server.pem`은 루트가 직접 서명한 리프 인증서다. 아래 검증기는 두 파일을 읽고 **루트 공개키로 리프의 서명 하나**를 검사한다. 발급자 인증서는 첫 번째 인자, 검증할 리프는 두 번째 인자다. 루트의 개인키는 필요하지 않다. 3절에서 두 인증서를 만든 뒤 이 명령을 실행한다. [Ruby OpenSSL · Certificate#verify](https://docs.ruby-lang.org/en/2.6.0/OpenSSL/X509/Certificate.html#method-i-verify) · [RFC 5280 §4.1 · 인증서의 필드와 서명 대상](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "Ruby 2.6.10, openssl 바인딩 2.1.2, 직접 서명한 루트와 리프",
+    "source": {
+      "url": "https://docs.ruby-lang.org/en/2.6.0/OpenSSL/X509/Certificate.html#method-i-verify",
+      "locator": "Certificate#verify(key) · 발급자 공개키로 인증서 서명 검사"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "서명이 맞아도 유효 기간이 지났거나 서버 인증 용도와 맞지 않거나 접속 이름이 다를 수 있다. `openssl verify`에는 신뢰할 루트, 서버 용도, 기대 이름을 따로 지정한다. 아래 두 명령은 같은 인증서에 대해 이름만 바꾼다. 첫 명령은 `server.pem: OK`, 둘째는 `hostname mismatch`와 실패 종료 상태를 반환한다. [OpenSSL 3.6 · verify](https://docs.openssl.org/3.6/man1/openssl-verify/) · [RFC 5280 §6 · 인증 경로 검증](https://www.rfc-editor.org/rfc/rfc5280.html#section-6) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6)",
+    "checked_on": "2026-12-05",
+    "applies_to": "OpenSSL 3.6.3에서 실습 루트와 DNS:localhost 리프 검증",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-verify/",
+      "locator": "Options · -CAfile, -purpose, -verify_hostname, -show_chain"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "![사설 루트가 서명한 동일한 서버 인증서도 기대 이름이 localhost이면 성공하고 other.example이면 이름 검증에 실패한다.](image/08_chain_and_hostname_verification.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "신뢰 경로는 유효하고 DNS SAN이 localhost 하나인 예",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9525.html#section-6",
+      "locator": "RFC 9525 §6 · 서비스 식별자 검증"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "첫 터미널에서 실습 폴더를 만들고 그 경로를 기록한다. 실습 루트의 공개 인증서는 `root.pem`, 서명용 개인키는 `root.key`다. `CA:TRUE`와 `keyCertSign`은 인증서를 발급하는 용도를 나타낸다. `pathlen:0`으로 설정한 이 예에서는 중간 CA 없이 서버 인증서에 직접 서명한다. [OpenSSL 3.6 · req](https://docs.openssl.org/3.6/man1/openssl-req/) · [RFC 5280 §4.2 · CA 제약 및 키 용도](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2)",
+    "checked_on": "2026-12-05",
+    "applies_to": "OpenSSL 3.6.3, POSIX 셸, 일회성 사설 루트 CA",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-req/",
+      "locator": "Options · -x509, -newkey, -addext, -subj"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "서버는 별도의 개인키 `server.key`와 인증서 서명 요청(CSR)을 만든다. CA는 CSR에 담긴 공개키와 자신이 승인한 확장값을 사용해 `server.pem`을 발급한다. `CA:FALSE`는 서버용 리프임을, `serverAuth`는 TLS 서버 인증 용도를, `DNS:localhost`는 인증할 이름을 나타낸다. 발급 후 2절의 서명 및 이름 검증을 실행할 수 있다. [OpenSSL 3.6 · x509](https://docs.openssl.org/3.6/man1/openssl-x509/) · [RFC 5280 §4.2 · CA 제약 및 키 용도](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2) · [OpenSSL 3.6 · req](https://docs.openssl.org/3.6/man1/openssl-req/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "RSA-2048 실습 리프 인증서와 CA가 지정한 확장",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-x509/",
+      "locator": "Options · -req, -CA, -CAkey, -extfile, -CAcreateserial"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "첫 터미널에서 서버를 실행한다. HTTPS 서버가 읽는 파일은 리프 인증서와 서버 개인키다. 서버는 `127.0.0.1:18444`에서 연결 하나를 처리하고 종료한다. [OpenSSL 3.6 · s_server](https://docs.openssl.org/3.6/man1/openssl-s_server/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "OpenSSL 3.6.3 루프백 테스트 서버, TLS 1.3",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-s_server/",
+      "locator": "Options · -accept, -cert, -key, -www, -naccept, -tls1_3"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "두 번째 터미널에서 첫 터미널의 `pwd`가 출력한 폴더로 이동해 요청을 보낸다. TCP 목적지는 `127.0.0.1`이고 SNI와 인증서 검증에 쓸 이름은 `localhost`다. 이번 연결에서만 `-CAfile root.pem`으로 사설 루트를 지정한다. 인증서 검증이 성공하면 테스트 서버가 `HTTP/1.0 200 ok`를 반환한다. [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/) · [OpenSSL 3.6 · s_server](https://docs.openssl.org/3.6/man1/openssl-s_server/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "OpenSSL 3.6.3 s_client와 s_server -www의 HTTPS 응답",
+    "source": {
+      "url": "https://docs.openssl.org/3.6/man1/openssl-s_client/",
+      "locator": "Options · -servername, -verify_hostname, -verify_return_error, -quiet, -CAfile"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "아래 그림은 임시 (EC)DHE 키 합의와 서버 인증서를 쓰는 최초 연결을 네 단계로 묶은 것이다. 세션 재개, 0-RTT, 재시도, 클라이언트 인증은 생략했다. 그림의 한 화살표에는 여러 TLS 메시지가 들어갈 수 있다. [RFC 9846 §2 · 프로토콜 개요](https://www.rfc-editor.org/rfc/rfc9846.html#section-2)",
+    "checked_on": "2026-12-05",
+    "applies_to": "TLS 1.3 인증서 기반 최초 연결, 추가 왕복 없는 예",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
+      "locator": "RFC 9846 §2 · 프로토콜 개요"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "![클라이언트의 ClientHello, 서버의 ServerHello, 서버의 암호화된 인증 메시지, 클라이언트의 Finished 순서로 교환한 뒤 HTTP 요청을 보낸다.](image/08_tls13_handshake_messages.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "TLS 1.3 인증서 기반 전체 핸드셰이크를 네 단계로 묶은 예",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
+      "locator": "RFC 9846 §2 · 프로토콜 개요"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "1. **클라이언트가 제안한다.** `ClientHello`에 지원 버전, 암호 스위트, 임시 공개 값(`key_share`)을 담는다. 이 예에서는 요청할 서비스 이름 `localhost`도 SNI로 보낸다. [RFC 9846 §4.1.2 · ClientHello](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.1.2) · [RFC 9846 §2 · 프로토콜 개요](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/)",
+    "checked_on": "2026-12-05",
+    "applies_to": "TLS 1.3 ClientHello와 실습 SNI",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-4.1.2",
+      "locator": "RFC 9846 §4.1.2 · ClientHello"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "2. **서버가 선택한다.** `ServerHello`에 선택한 버전과 암호 스위트, 서버의 임시 공개 값이 담긴다. 양쪽은 각자의 임시 개인 값과 상대의 공개 값으로 공유 비밀을 계산하고, 여기서 파생한 키로 이후의 핸드셰이크 메시지를 보호한다. [RFC 9846 §2 · 프로토콜 개요](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §7.1 · 키 스케줄](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "TLS 1.3 임시 (EC)DHE 전체 핸드셰이크",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
+      "locator": "RFC 9846 §2 · 프로토콜 개요"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "3. **서버가 신원을 증명한다.** `EncryptedExtensions` 뒤에 `Certificate`, `CertificateVerify`, `Finished`가 온다. CA가 **인증서 발급 시** 만든 서명은 이름과 공개키를 연결한다. 서버가 **이번 연결에서** 만든 `CertificateVerify` 서명은 앞선 핸드셰이크 기록에 연결되며, 클라이언트는 인증서의 공개키로 이를 확인한다. `Finished`는 파생한 키와 핸드셰이크 기록이 일치하는지 검증한다. [RFC 9846 §4.4 · 인증 메시지](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4) · [RFC 5280 §4.1 · 인증서의 필드와 서명 대상](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "TLS 1.3 서버 인증서, CertificateVerify, Finished",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4",
+      "locator": "RFC 9846 §4.4 · 인증 메시지"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/08_x509_private_ca_and_tls_handshake.md",
+    "claim": "4. **클라이언트가 확인을 마친다.** 클라이언트도 자신의 `Finished`를 보낸 뒤 애플리케이션 트래픽 키로 보호한 HTTP 요청을 보낸다. TLS 레코드는 방향별 키와 AEAD를 사용한다. 이 단계에서 서버의 인증서 개인키로 HTTP 본문을 복호화하는 과정은 없다. [RFC 9846 §2 · 프로토콜 개요](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §5.2 · TLS 레코드 보호](https://www.rfc-editor.org/rfc/rfc9846.html#section-5.2)",
+    "checked_on": "2026-12-05",
+    "applies_to": "0-RTT를 사용하지 않는 TLS 1.3 HTTPS 요청",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
+      "locator": "RFC 9846 §2 · 프로토콜 개요"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "**타원 곡선 암호**(ECC)에서 개인키와 공개키의 관계는 한 방향으로 계산하기 쉽다. 정해진 기준점에 비밀 정수만큼 점 덧셈을 적용하면 공개 점을 얻는다. 이 연산을 스칼라 곱이라고 한다. 적절한 곡선과 충분히 큰 수를 쓰면 기준점과 공개 점을 모두 알아도 원래 비밀 정수를 찾아내기 어렵다. [NIST FIPS 186-5 §6 · ECDSA](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf) · [RFC 7748 §5 · 곡선 위의 스칼라 곱](https://www.rfc-editor.org/rfc/rfc7748.html#section-5)",
+    "checked_on": "2026-12-05",
+    "applies_to": "타원 곡선 이산로그에 기반한 공개키의 직관",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+      "locator": "NIST FIPS 186-5 §6 · ECDSA"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "**ECDH**는 이 성질을 이용하는 키 합의 방식이다. X25519를 예로 들면 민지는 비밀 값 `a`로 공개 값 `A`를 만들고, 준호는 `b`로 `B`를 만든다. 둘은 `A`와 `B`만 교환한다. 민지가 `X25519(a, B)`로 얻은 결과와 준호가 `X25519(b, A)`로 얻은 결과는 같은 32바이트다. [앞 문서의 RSA 키 전달](07_rsa_key_transport_and_tls_handshake.md)에서는 송신자가 파일 키를 만들어 보냈지만 여기서는 둘 다 자기 기기에서 공유 비밀을 계산한다. [RFC 7748 §6.1 · X25519 키 합의](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "RFC 7748 X25519, 두 참여자의 정상적인 키 합의",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1",
+      "locator": "RFC 7748 §6.1 · X25519 키 합의"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "![민지는 자기 비밀 값 a와 준호의 공개 값 B를, 준호는 자기 비밀 값 b와 민지의 공개 값 A를 X25519에 입력해 같은 공유 비밀을 얻는다.](image/09_x25519_key_agreement.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "X25519 데이터 흐름",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1",
+      "locator": "RFC 7748 §6.1 · X25519 키 합의"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "**ECDHE**의 마지막 E는 연결에 쓸 임시 키(ephemeral)를 뜻한다. 서버 인증서를 쓰는 TLS 1.3 최초 연결에서는 양쪽이 임시 공개 값을 교환하고, 키 파생 절차가 공유 비밀과 핸드셰이크 기록을 바탕으로 방향별 트래픽 키를 만든다. 공유 비밀이 같다는 사실만으로 상대의 이름까지 확인되지는 않는다. 클라이언트가 서버 인증서와 `CertificateVerify` 서명도 검증하는 이유다. [RFC 9846 §2 · TLS 1.3 핸드셰이크](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §7.1 · 키 스케줄](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3)",
+    "checked_on": "2026-12-05",
+    "applies_to": "TLS 1.3에서 서버 인증서와 임시 ECDH 키 합의를 사용하는 예",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-2",
+      "locator": "RFC 9846 §2 · TLS 1.3 핸드셰이크"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "ECC의 효율을 볼 때는 같은 보안 강도에서 키 크기를 비교해야 한다. NIST의 고전적 보안 강도 표에서 약 128비트 수준에 해당하는 예는 RSA 모듈러스 3072비트와 ECC P-256이다. 이 표는 키 크기 비교에 쓰이며, 서명·검증·키 합의에 걸리는 시간은 별도의 측정 대상이다. [NIST SP 800-57 Part 1 Rev. 5 표 2 · 키 길이별 보안 강도](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf#page=68)",
+    "checked_on": "2026-12-05",
+    "applies_to": "고전적 계산 모델, RSA-3072와 P-256의 추정 보안 강도",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf#page=68",
+      "locator": "NIST SP 800-57 Part 1 Rev. 5 표 2 · 키 길이별 보안 강도"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "배포자가 `release=42`라는 메시지에 서명한다고 하자. 배포자는 자기 개인키로 서명을 만들고 메시지와 서명을 함께 보낸다. 수신자는 배포자의 것으로 확인한 공개키, 받은 메시지, 서명을 검증 함수에 넣는다. 서명 뒤에 숫자 한 자리만 바뀌어도 검증에 실패한다. 메시지 내용은 그대로 읽을 수 있다. [NIST FIPS 186-5 §6 · ECDSA](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf) · [RFC 8032 §5.1 · Ed25519 키 생성·서명·검증](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "배포자의 공개키를 사전에 인증한 전자서명 예시",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+      "locator": "NIST FIPS 186-5 §6 · ECDSA"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "![같은 공개키와 서명으로 검사할 때 원문 release=42는 검증에 성공하고 한 자리가 바뀐 release=43은 실패한다.](image/09_signature_verification.png)",
+    "checked_on": "2026-12-05",
+    "applies_to": "ECDSA P-256 또는 Ed25519로 서명한 배포 메시지",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+      "locator": "NIST FIPS 186-5 §6 · ECDSA"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "**ECDSA**는 메시지의 해시, 서명 개인키, 메시지별 비밀 수 `k`로 두 정수 `(r, s)`를 계산한다. 서로 다른 메시지에 같은 `k`를 재사용하면 개인키가 노출될 수 있다. 표준은 `k`를 안전한 난수로 생성하는 방식과 개인키와 메시지 해시에서 결정적으로 만드는 방식을 모두 정의한다. [NIST FIPS 186-5 §6 · ECDSA](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf)",
+    "checked_on": "2026-12-05",
+    "applies_to": "FIPS 186-5 §§6.3–6.4, ECDSA 및 결정적 ECDSA",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf",
+      "locator": "NIST FIPS 186-5 §6 · ECDSA"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "**Ed25519**는 EdDSA의 한 종류다. RFC 8032의 Ed25519는 개인키에서 얻은 비밀 값과 메시지로 서명에 필요한 메시지별 값을 결정한다. 같은 키로 같은 메시지를 서명하면 같은 서명이 나온다. 공개키는 32바이트이고 서명은 64바이트다. 이름이 비슷한 X25519는 두 기기가 비밀을 합의할 때 쓰고, Ed25519는 메시지에 서명할 때 쓴다. [RFC 8032 §5.1 · Ed25519 키 생성·서명·검증](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1) · [RFC 7748 §6.1 · X25519 키 합의](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1)",
+    "checked_on": "2026-12-05",
+    "applies_to": "RFC 8032의 기본 Ed25519 및 RFC 7748의 X25519",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1",
+      "locator": "RFC 8032 §5.1 · Ed25519 키 생성·서명·검증"
+    }
+  },
+  {
+    "page": "ssl-and-cryptography/09_elliptic_curve_key_agreement_and_signatures.md",
+    "claim": "두 역할은 한 연결 안에서도 구별할 수 있다. 예를 들어 TLS 1.3에서 `x25519`는 `key_share`에 쓸 그룹이고, `ecdsa_secp256r1_sha256`과 `ed25519`는 `CertificateVerify`에 쓸 수 있는 서명 방식이다. [핸드셰이크 흐름도](08_x509_private_ca_and_tls_handshake.md#4-tls-13-최초-핸드셰이크를-네-단계로-읽기)의 앞부분에서는 키 합의를, 서버 인증 단계에서는 서명 검증을 찾을 수 있다. [RFC 9846 §4.2.3 · 서명 알고리즘](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.3) · [RFC 9846 §4.2.8 · Key Share](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.8) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3)",
+    "checked_on": "2026-12-05",
+    "applies_to": "TLS 1.3의 키 합의 그룹과 인증서 서명 방식 선택",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.3",
+      "locator": "RFC 9846 §4.2.3 · 서명 알고리즘"
+    }
   }
 ]
