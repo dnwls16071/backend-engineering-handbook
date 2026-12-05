@@ -129572,5 +129572,475 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.3",
       "locator": "RFC 9846 §4.2.3 · 서명 알고리즘"
     }
+  },
+  {
+    "page": "multi_threading_and_concurrency/01_threads_and_first_worker.md",
+    "claim": "Java 21에서 메인 스레드가 주문을 접수하는 동안 다른 스레드는 이미 받은 주문을 계산할 수 있다. 각 스레드에는 자기 호출 스택이 있고 같은 JVM의 힙 객체에는 함께 접근할 수 있다. 작업을 넘길 때는 실행 주체와 함께, 누가 입력을 수정할 수 있는지도 정한다. [JVMS 21 §2.5 · 런타임 데이터 영역](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5)",
+    "applies_to": "Java SE 21 · §2.5.2 JVM Stacks, §2.5.3 Heap",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5",
+      "locator": "JVMS 21 §2.5 · 런타임 데이터 영역 · §2.5.2 JVM Stacks, §2.5.3 Heap"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/01_threads_and_first_worker.md",
+    "claim": "논리 CPU 하나에 실행 가능한 플랫폼 스레드 두 개가 있으면 둘은 실행 시간을 나눠 쓴다. CPU 두 개를 쓸 수 있으면 두 스레드의 계산 시간이 겹칠 수 있다. CPU를 계속 쓰는 계산에서 스레드를 늘릴수록 실행 시간이 줄어든다는 보장은 없다. 가상 스레드도 계산에 쓸 CPU 수를 늘리지는 않는다. [JEP 444 · Virtual Threads](https://openjdk.org/jeps/444)",
+    "applies_to": "Java SE 21 · Throughput vs. latency 및 Scheduling virtual threads",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://openjdk.org/jeps/444",
+      "locator": "JEP 444 · Virtual Threads · Throughput vs. latency 및 Scheduling virtual threads"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/01_threads_and_first_worker.md",
+    "claim": "![플랫폼 스레드 두 개가 논리 CPU 하나에서는 번갈아 실행되고, CPU 두 개에서는 동시에 진행할 수 있다.](../java-internals/image/08_platform_threads_and_cpu_scheduling.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://openjdk.org/jeps/444",
+      "locator": "JEP 444 · Virtual Threads · OS scheduling of platform threads"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/01_threads_and_first_worker.md",
+    "claim": "`Thread.ofPlatform().name(\"sum-worker\").start(task)`로 이름을 정하면 워커 안에서 `Thread.currentThread()`로 같은 이름을 확인할 수 있다. 장시간 실행되는 JVM은 `jcmd -l`로 PID를 찾고 `jcmd <PID> Thread.print`에서 플랫폼 스레드의 이름·상태·스택을 함께 읽는다. 짧은 작업은 덤프를 뜨기 전에 끝날 수 있다. [JDK 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [Thread](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html)",
+    "applies_to": "Java SE 21 · Thread.print 및 -l",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html",
+      "locator": "JDK 21 jcmd · Thread.print 및 -l"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/01_threads_and_first_worker.md",
+    "claim": "먼저 지표의 분모와 관측 구간을 확인한다. 예를 들어 논리 CPU 열 개의 전체 용량을 100%로 표시하면, 한 스레드가 한 코어를 계속 쓰는 동안 평균은 약 10%다. 반대로 큐나 락에서 오래 기다리면 경과 시간은 길어도 해당 스레드의 CPU 시간은 적다. 같은 구간의 경과 시간과 플랫폼 스레드 CPU 시간(지원·활성화된 경우)을 비교해 두 상황을 가른다. [ThreadMXBean](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html) · [System](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html)",
+    "applies_to": "Java SE 21 · Thread CPU time, isThreadCpuTimeSupported, getThreadCpuTime",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html",
+      "locator": "ThreadMXBean · Thread CPU time, isThreadCpuTimeSupported, getThreadCpuTime"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/01_threads_and_first_worker.md",
+    "claim": "JShell에서 아래 예제를 실행하면 결과 `42`는 워커를 멈추기 전에 도착한다. `Future.get()`은 작업 하나의 완료를 기다리고, `Thread.join()`은 해당 스레드가 종료될 때까지 기다린다. 재사용하는 풀에서는 결과를 돌려준 워커가 다음 작업을 받을 수도 있다. [Thread](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)",
+    "applies_to": "Java SE 21 · join 및 start",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html",
+      "locator": "Thread · join 및 start"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/02_worker_handoff_and_parallel_calculation.md",
+    "claim": "Java 스레드 사이에서 `byte[]`를 큐에 넣으면 수신자가 같은 배열을 가리킨다. 큐에 넣기 전의 쓰기는 꺼낸 쪽에 보이지만, 전달 뒤 양쪽이 배열을 고치는 일까지 큐가 직렬화해 주지는 않는다. 사진을 메인과 워커에서 각각 편집한다면 제출 전에 `pixels.clone()`으로 복사한다. 복사 비용을 피하려면 전달한 쪽이 이후에 수정하지 않는 소유권 규칙을 둔다. [BlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html) · [Arrays](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html) · [JLS 21 §17 · 스레드와 락](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html)",
+    "applies_to": "Java SE 21 · Memory consistency effects, put/take",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "locator": "BlockingQueue · Memory consistency effects, put/take"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/02_worker_handoff_and_parallel_calculation.md",
+    "claim": "![원본 배열 참조를 큐에 넣으면 워커가 같은 배열을 수정한다. 복사본을 큐에 넣으면 원본은 독립적으로 남는다.](image/02_array_handoff.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "locator": "BlockingQueue · BlockingQueue handoff, memory consistency"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/02_worker_handoff_and_parallel_calculation.md",
+    "claim": "변환 워커와 저장 워커 사이에 `ArrayBlockingQueue<Chunk>` 하나를 두면 변환 측은 `put`, 저장 측은 `take`를 맡는다. 응답이 필요하면 반대 방향 큐나 작업별 `CompletableFuture`를 추가한다. 보내는 쪽이 끝났다는 신호도 정해야 한다. 소비자 한 개인 예에서는 마지막 데이터 뒤에 종료 메시지 하나를 넣는다. `BlockingQueue` 자체에는 닫기 연산이 없다. [BlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html) · [ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html)",
+    "applies_to": "Java SE 21 · Producer/consumer, end-of-stream objects, blocking operations",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html",
+      "locator": "BlockingQueue · Producer/consumer, end-of-stream objects, blocking operations"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/02_worker_handoff_and_parallel_calculation.md",
+    "claim": "1부터 10까지 더하는 문제는 입력 범위를 `[1, 11)`로, 결과를 `long`으로 정하면 기준값이 55다. 빈 범위, 원소 하나, 홀수 개로 나뉘는 범위도 같은 규칙으로 계산한다. 병렬판에서 경계의 숫자를 두 번 넣거나 빠뜨리면 속도를 비교하기 전부터 서로 다른 문제를 측정하게 된다. [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html)",
+    "applies_to": "Java SE 21 · Callable 결과를 합산하는 구간 분할 설계 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html",
+      "locator": "Callable · Callable 결과를 합산하는 구간 분할 설계 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/02_worker_handoff_and_parallel_calculation.md",
+    "claim": "아래 예에서 두 `Callable`은 각자 부분합만 돌려준다. `invokeAll` 뒤 결과를 합쳐 55인지 확인한다. 동일한 입력으로 순차판과 병렬판의 결과부터 비교하고 워커 수·청크 크기를 바꾼다. 원소마다 비용이 다르면 같은 개수로 나눠도 마지막 워커에서 전체 작업이 지연된다. JVM 예열과 실행 반복까지 통제한 비교에는 JMH를 쓸 수 있다. [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [OpenJDK JMH](https://openjdk.org/projects/code-tools/jmh/)",
+    "applies_to": "Java SE 21 · invokeAll, Future.get 및 분할·병합 사례",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+      "locator": "ExecutorService · invokeAll, Future.get 및 분할·병합 사례"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/03_connecting_workers_to_http_requests.md",
+    "claim": "`POST /jobs`로 정수 범위를 받아 합계를 구하는 서버를 생각해 보자. JDK `HttpServer`는 등록한 컨텍스트의 핸들러에 요청을 전달하고, `setExecutor`로 지정한 실행기가 핸들러를 실행한다. 핸들러가 긴 계산까지 맡으면 그 실행 스레드는 계산이 끝날 때까지 다른 요청을 처리할 수 없다. [HttpServer](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html)",
+    "applies_to": "Java SE 21 · createContext, setExecutor, start",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html",
+      "locator": "HttpServer · createContext, setExecutor, start"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/03_connecting_workers_to_http_requests.md",
+    "claim": "상태 조회형 API에서는 핸들러가 입력을 검사하고 작업을 수락한 뒤 작업 ID와 조회 경로를 `202 Accepted`로 보낸다. 계산은 별도 실행기에 제출한다. 제출이 거부되면 성공 응답을 보내기 전에 대기 상태를 정리한다. 클라이언트는 `GET /jobs/{id}`로 `queued`, `running`, `succeeded`, `failed` 중 현재 상태를 읽을 수 있다. 202만으로 계산 성공을 확정할 수는 없다. [RFC 9110 §15.3.3 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)",
+    "applies_to": "Java SE 21 · 비동기 요청 수락과 상태 모니터의 예",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3",
+      "locator": "RFC 9110 §15.3.3 · 202 Accepted · 비동기 요청 수락과 상태 모니터의 예"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/03_connecting_workers_to_http_requests.md",
+    "claim": "![요청 스레드가 사용자와 작업 ID를 기록하고 워커가 결과를 저장한다. 이후 상태 요청에서 소유자를 확인해 결과를 보낸다.](image/03_http_job_lifecycle.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3",
+      "locator": "RFC 9110 §15.3.3 · 202 Accepted · 202와 상태 모니터를 이용한 API 설계 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/03_connecting_workers_to_http_requests.md",
+    "claim": "이 예에서는 인증된 사용자 ID와 작업 ID를 `record JobKey(String ownerId, UUID jobId)`로 묶는다. 수락할 때 서버가 소유자를 기록하고, 조회할 때는 현재 로그인한 사용자의 ID로 같은 키를 구성한다. JVM 하나의 실습에서는 `ConcurrentHashMap`에 불변 상태를 넣고 `replace`로 갱신할 수 있다. 풀의 작업 스레드는 요청 스레드와 다를 수 있으므로 로그인 정보를 요청 스레드의 `ThreadLocal`에서 다시 꺼낼 것으로 가정하지 않는다. [ThreadLocal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html) · [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html)",
+    "applies_to": "Java SE 21 · 스레드별 값과 명시적 작업 컨텍스트 설계 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html",
+      "locator": "ThreadLocal · 스레드별 값과 명시적 작업 컨텍스트 설계 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/03_connecting_workers_to_http_requests.md",
+    "claim": "Java에서는 요청 처리기와 워커가 같은 클래스에 있어도 진입점으로 역할을 구분할 수 있다. `handle`은 입력과 응답, `Callable.call`은 계산, `main`은 서버와 실행기 조립을 담당한다. `isMainThread`처럼 현재 스레드 이름으로 기능을 분기할 필요가 없다. 테스트는 HTTP 서버 없이 계산 작업을 직접 호출해 같은 입력의 결과를 확인할 수 있다. [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [HttpServer](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)",
+    "applies_to": "Java SE 21 · call 및 역할 분리 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html",
+      "locator": "Callable · call 및 역할 분리 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/04_io_cpu_and_processing_costs.md",
+    "claim": "주문 서버가 결제 응답을 기다리는 동안에는 주로 외부 시스템의 처리 시간을 기다린다. Java 21의 가상 스레드로 이런 블로킹 작업을 표현하면 대기 중인 요청마다 플랫폼 스레드를 하나씩 계속 점유하는 비용을 줄일 수 있다. DB 연결 수처럼 실제로 제한된 자원은 별도로 제한한다. 반면 이미지 변환처럼 계산만 계속하는 작업은 CPU 용량을 기준으로 제한된 실행기에서 비교한다. [JEP 444 · Virtual Threads](https://openjdk.org/jeps/444)",
+    "applies_to": "Java SE 21 · Goals, throughput, do not pool virtual threads",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://openjdk.org/jeps/444",
+      "locator": "JEP 444 · Virtual Threads · Goals, throughput, do not pool virtual threads"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/04_io_cpu_and_processing_costs.md",
+    "claim": "![외부 응답 대기에서는 동시 접근과 대기 시간을, 인코딩·압축에서는 바이트 수와 계산 시간을 관찰한다.](image/04_wait_and_compute.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://openjdk.org/jeps/444",
+      "locator": "JEP 444 · Virtual Threads · CPU-bound 및 I/O-bound 처리량 비교 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/04_io_cpu_and_processing_costs.md",
+    "claim": "외부에 노출될 주문 표식이 필요하다면 `SecureRandom.nextBytes`로 난수 16바이트를 얻고 `HexFormat.of().formatHex(bytes)`로 32자리 문자열로 표현할 수 있다. 16바이트와 32글자는 같은 값을 서로 다르게 표현한 것이다. 생성기 초기화·시드 확보, 난수 생성, 문자열 변환을 나누어 측정한다. 공급자에 따라 시드 확보에서 블로킹될 수 있으며 짧은 호출을 워커로 넘길 때는 제출·회수 비용도 포함한다. [SecureRandom](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html) · [HexFormat](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HexFormat.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)",
+    "applies_to": "Java SE 21 · nextBytes, seeding and provider-specific blocking",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html",
+      "locator": "SecureRandom · nextBytes, seeding and provider-specific blocking"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/04_io_cpu_and_processing_costs.md",
+    "claim": "`String.length()`는 전송 크기를 알려주지 않는다. 예를 들어 UTF-8에서 `한글`은 6바이트다. 원본을 UTF-8로 인코딩하고 gzip 스트림을 닫아 끝부분까지 기록한 뒤 압축 크기를 잰다. 복원 후에는 원본 바이트와 직접 비교한다. 짧은 주문 한 건과 반복 문자열 묶음을 각각 시험하면 헤더 비용과 반복 데이터 압축의 차이를 볼 수 있다. [GZIPOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/zip/GZIPOutputStream.html) · [StandardCharsets](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/StandardCharsets.html) · [GZIPInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/zip/GZIPInputStream.html) · [Arrays](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html)",
+    "applies_to": "Java SE 21 · close/finish 후 압축 스트림 완료",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/zip/GZIPOutputStream.html",
+      "locator": "GZIPOutputStream · close/finish 후 압축 스트림 완료"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/05_worker_pool_and_task_contracts.md",
+    "claim": "이미지 작업을 처리하는 워커가 둘이고 대기 자리가 넷이라고 하자. `ThreadPoolExecutor`에서 코어·최대 스레드를 모두 2로, 큐를 `ArrayBlockingQueue<>(4)`로 두면 여섯 작업이 실행 또는 대기 중인 순간의 일곱 번째 제출은 `AbortPolicy`에서 거부된다. 워커가 하나라도 먼저 끝나면 결과는 달라진다. `newFixedThreadPool`은 공유 무제한 큐를 사용하므로 워커 수만 정해서는 적체를 제한할 수 없다. [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html) · [ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html)",
+    "applies_to": "Java SE 21 · Core and maximum pool sizes, queuing, rejected tasks",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+      "locator": "ThreadPoolExecutor · Core and maximum pool sizes, queuing, rejected tasks"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/05_worker_pool_and_task_contracts.md",
+    "claim": "![서버가 용량이 정해진 워커 풀에 작업을 넘기며 포화되면 거부 경로로 처리한다.](../java-internals/image/19_bounded_echo_workers_and_rejection.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+      "locator": "ThreadPoolExecutor · Rejected tasks and bounded queue"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/05_worker_pool_and_task_contracts.md",
+    "claim": "`submit`한 작업이 예외를 던지면 호출자는 `Future.get()`의 `ExecutionException`에서 원인을 얻는다. `cancel(true)`와 `shutdownNow()`는 실행 중인 코드에 인터럽트를 시도한다. `shutdown()`은 새 제출을 닫고 접수된 작업을 마치게 한다. 강제 종료 시 반환된 미시작 작업도 호출자가 쥔 Future나 작업 상태에 취소로 반영해야 무기한 대기를 피할 수 있다. 종료를 관리하는 쪽에서 `awaitTermination`으로 실제 종료를 확인한다. [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html)",
+    "applies_to": "Java SE 21 · submit, shutdown, shutdownNow, awaitTermination",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+      "locator": "ExecutorService · submit, shutdown, shutdownNow, awaitTermination"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/05_worker_pool_and_task_contracts.md",
+    "claim": "주문 1만 건을 한 건씩 제출하면 작업 객체·큐 접근·완료 통지 역시 1만 번 생긴다. 연속 구간 100건을 한 `Callable`로 묶어 부분합 하나를 돌려주는 경우와 같은 정답을 내는지 비교한다. 묶음이 커지면 제출 횟수는 줄지만 느린 한 묶음이 풀의 마지막 작업을 오래 잡거나 취소 반응이 늦어질 수 있다. [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)",
+    "applies_to": "Java SE 21 · 결과를 반환하는 배치 작업 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html",
+      "locator": "Callable · 결과를 반환하는 배치 작업 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/05_worker_pool_and_task_contracts.md",
+    "claim": "초당 100개를 받아 80개를 처리하는 상태가 지속되면 거부나 제한이 없는 큐에는 초당 약 20개가 남는다. 입력 바이트까지 작업이 참조한다면 큐가 그 메모리도 붙잡는다. 큐가 찼을 때는 상류에 제출 지연이나 거부가 전달되어야 한다. HTTP 요청을 읽는 단일 이벤트 루프에서 `CallerRunsPolicy`를 쓰면 무거운 작업이 바로 그 루프에서 실행될 수 있다. [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Reactive Streams · bounded queues](https://www.reactive-streams.org/)",
+    "applies_to": "Java SE 21 · Queuing, CallerRunsPolicy, feedback control",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+      "locator": "ThreadPoolExecutor · Queuing, CallerRunsPolicy, feedback control"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/05_worker_pool_and_task_contracts.md",
+    "claim": "썸네일 생성은 바이트 배열을, 금액 합산은 숫자를 반환한다. 둘을 문자열 명령과 형변환으로 섞는 대신 각 작업을 `Callable<byte[]>`와 `Callable<Long>`으로 표현하면 `submit`의 반환 타입도 따라간다. 외부 작업 ID는 성공·실패·취소 상태와 연결한다. 한 종류의 긴 작업이 나머지의 대기 시간을 지배하는지는 작업 종류별 대기열 지표로 확인한다. [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)",
+    "applies_to": "Java SE 21 · submit(Callable<T>) 및 결과 계약 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html",
+      "locator": "ExecutorService · submit(Callable<T>) 및 결과 계약 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/06_bottlenecks_and_latency_measurement.md",
+    "claim": "요청 스레드가 즉시 반환해도 계산 실행기의 큐나 DB 연결 획득에서 오래 기다릴 수 있다. Java에서는 어떤 API와 실행기가 실제 작업을 맡았는지 먼저 확인한다. 예컨대 `CompletableFuture.supplyAsync`에 실행기를 생략하면 일반적으로 `ForkJoinPool.commonPool()`을 쓴다. 공용 풀의 병렬성이 2 미만인 경우의 예외도 있다. 다른 기능의 작업까지 같은 풀을 쓰는지 확인한다. [CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [ForkJoinPool](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ForkJoinPool.html)",
+    "applies_to": "Java SE 21 · Async methods without explicit executor and common pool fallback",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+      "locator": "CompletableFuture · Async methods without explicit executor and common pool fallback"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/06_bottlenecks_and_latency_measurement.md",
+    "claim": "동기 응답은 클라이언트에서 전송 직전과 본문 소비 완료 시점의 차이를 잰다. 예를 들어 `HttpClient.send`와 `BodyHandlers.ofByteArray()`를 쓰면 반환 시 본문 바이트가 준비된다. 서버에서는 수락·워커 시작·결과 준비 시각에 같은 작업 ID를 붙인다. `System.nanoTime()` 차이는 같은 JVM 안의 경과 시간에 사용한다. `202`를 쓰는 API라면 수락 응답 지연과 결과 사용 가능 시각을 따로 기록한다. [System](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html) · [HttpClient](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html) · [RFC 9110 §15.3.3 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)",
+    "applies_to": "Java SE 21 · nanoTime의 경과 시간과 동일 JVM 범위",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html",
+      "locator": "System · nanoTime의 경과 시간과 동일 JVM 범위"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/06_bottlenecks_and_latency_measurement.md",
+    "claim": "![한 서버의 관측 구간에서 큐 대기 60ms, 처리 81ms, 이후 52ms로 합계 193ms가 된 예다.](image/06_latency_breakdown.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html",
+      "locator": "System · nanoTime을 사용한 시간 구간의 예시 수치"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/06_bottlenecks_and_latency_measurement.md",
+    "claim": "같은 JVM 옵션·입력·본문 소비 조건으로 예열한 뒤, 일정 시간 동안 최대 동시 요청을 1, 4, 8처럼 단계적으로 바꾼다. 각 단계에서 성공 건수/초, p50·p95·p99 지연, 실패·시간 초과 건수, 큐 깊이를 같이 남긴다. 처리량은 거의 그대로인데 대기와 p95가 함께 늘면 적체를 의심할 수 있다. 응답이 끝나야 다음 요청을 내는 시험에서는 서버가 느려질수록 요청 발생률 자체도 줄어든다. [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [HttpClient](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html) · [JDK 21 · Flight Recorder와 성능 병목](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html)",
+    "applies_to": "Java SE 21 · 활성 스레드·큐·완료 지표를 활용한 제한 부하 실험 설계",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html",
+      "locator": "ThreadPoolExecutor · 활성 스레드·큐·완료 지표를 활용한 제한 부하 실험 설계"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/06_bottlenecks_and_latency_measurement.md",
+    "claim": "큐는 긴데 워커가 전부 CPU를 쓰고 CPU 여유가 없다면 같은 한도에서 워커나 JVM 수만 늘려도 계산 용량은 늘지 않는다. 워커들이 DB 연결을 기다리면 먼저 연결 대기·하위 서비스 한도를 본다. JVM을 추가하면 힙과 풀이 분리되므로 인스턴스마다 풀 크기와 하위 시스템에 대한 총 동시 요청 수를 다시 계산한다. 변경 전후를 같은 부하로 비교한다. [JDK 21 · Flight Recorder와 성능 병목](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html) · [JVMS 21 §2.5 · 런타임 데이터 영역](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)",
+    "applies_to": "Java SE 21 · JFR로 CPU·동기화·I/O 병목 구분",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html",
+      "locator": "JDK 21 · Flight Recorder와 성능 병목 · JFR로 CPU·동기화·I/O 병목 구분"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/07_shared_memory_and_races.md",
+    "claim": "Java에서는 같은 JVM의 두 스레드가 같은 `byte[]`를 인자로 받으면 처음부터 같은 힙 데이터를 본다. 큰 이미지에서 읽기 전용 원본은 공유하고 변경 결과는 워커별 버퍼에 쓰는 구조를 만들 수 있다. 다른 스레드에 게시하기 전 초기화를 마치고, 게시 후에도 쓰는 영역에는 동기화나 명시적인 단일 소유자 규칙을 둔다. [JLS 21 §17 · 스레드와 락](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [BlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html) · [JVMS 21 §2.5 · 런타임 데이터 영역](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5)",
+    "applies_to": "Java SE 21 · §17.4.1 공유 변수와 §17.4.5 happens-before",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "locator": "JLS 21 §17 · 스레드와 락 · §17.4.1 공유 변수와 §17.4.5 happens-before"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/07_shared_memory_and_races.md",
+    "claim": "`ByteBuffer.wrap(bytes)`는 기존 배열을 감싼다. `duplicate()`는 바이트를 공유하고 위치와 한계는 독립적으로 관리한다. `getInt`가 어떤 정수를 읽는지는 바이트 순서에도 달려 있다. 아래 예제는 원본의 첫 바이트를 바꾸면 뷰에서도 같은 변경이 보인다는 점과 읽는 순서의 차이를 보여준다. 독립적인 위치 값은 데이터 쓰기를 보호하는 락이 아니다. [ByteBuffer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteBuffer.html)",
+    "applies_to": "Java SE 21 · wrap, duplicate, order, getInt",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteBuffer.html",
+      "locator": "ByteBuffer · wrap, duplicate, order, getInt"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/07_shared_memory_and_races.md",
+    "claim": "공유 카운터가 7일 때 `count++`는 현재 값 읽기, 1 더하기, 쓰기로 나뉜다. A와 B가 둘 다 7을 읽고 각각 8을 쓰면 두 번 증가시켰는데 결과는 8이다. `volatile`은 값의 가시성을 보장해도 이 세 동작을 하나로 묶지 않는다. 단일 카운터에는 `AtomicInteger.incrementAndGet()`을, 여러 값이 함께 맞아야 하는 변경에는 같은 락으로 보호한 임계 구역을 고려한다. [JLS 21 §17 · 스레드와 락](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) · [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)",
+    "applies_to": "Java SE 21 · §17.4.5 happens-before, volatile과 복합 연산",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "locator": "JLS 21 §17 · 스레드와 락 · §17.4.5 happens-before, volatile과 복합 연산"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/07_shared_memory_and_races.md",
+    "claim": "![두 실행 흐름이 같은 카운터를 먼저 읽고 각각 같은 증가 값을 쓰면 한 번의 증가가 사라진다.](../operating-system/image/03_lost_update_in_shared_counter.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
+      "locator": "AtomicInteger · incrementAndGet과 읽기·수정·쓰기"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/08_synchronization_and_shared_state.md",
+    "claim": "좌석 한 칸의 상태를 `0=비어 있음`, `1=예약됨`으로 정하면 `compareAndSet(0, 1)`에 성공한 호출만 예약을 확정할 수 있다. 카운터의 단순 합산은 `addAndGet`으로 처리한다. 잔여 좌석과 예약 목록을 함께 갱신해야 한다면 정수 하나만 원자적으로 바꿔서는 두 자료의 일관성이 보장되지 않는다. [AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) · [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)",
+    "applies_to": "Java SE 21 · compareAndSet, addAndGet",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html",
+      "locator": "AtomicInteger · compareAndSet, addAndGet"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/08_synchronization_and_shared_state.md",
+    "claim": "빈 큐의 소비자는 락을 잡고 `while (queue.isEmpty()) notEmpty.await()`로 기다린다. `await`는 기다리는 동안 락을 풀고, 반환 전에 다시 획득한다. 생산자는 같은 락 안에서 데이터를 먼저 넣고 `notEmpty.signal()`을 호출한다. 신호를 받은 뒤 다른 소비자가 먼저 가져가거나 이유 없이 깨어날 수 있으므로 반환 뒤에도 조건을 확인한다. [Condition](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Condition.html)",
+    "applies_to": "Java SE 21 · await, signal, spurious wakeups 및 bounded buffer 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Condition.html",
+      "locator": "Condition · await, signal, spurious wakeups 및 bounded buffer 예시"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/08_synchronization_and_shared_state.md",
+    "claim": "`synchronized`나 `ReentrantLock`으로 출금 가능 여부 확인과 잔액 변경을 같은 임계 구역에 둔다. 모든 변경 경로가 같은 락을 사용해야 한다. `ReentrantLock`을 직접 얻으면 획득 후 `try`에 들어가 `finally`에서 해제한다. 외부 HTTP 호출까지 잠근 채로 기다리면 잔액 조회처럼 짧은 작업도 함께 밀린다. [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [JLS 21 §17 · 스레드와 락](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html)",
+    "applies_to": "Java SE 21 · lock/unlock 권장 사용 패턴",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html",
+      "locator": "ReentrantLock · lock/unlock 권장 사용 패턴"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/08_synchronization_and_shared_state.md",
+    "claim": "동시에 실행할 압축 작업을 셋으로 제한하려면 `new Semaphore(3)`에서 작업 시작 전에 `acquire()`하고, 획득한 경우에만 `finally`에서 `release()`한다. 워커가 계속 `tryAcquire()`를 반복하면 대기 자체가 CPU를 쓴다. 기다릴 수 있는 작업은 블로킹 획득이나 제한 시간이 있는 획득을 선택하고, 기다릴 수 없는 요청은 거부 경로를 정한다. [Semaphore](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html)",
+    "applies_to": "Java SE 21 · acquire, tryAcquire(timeout), release",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html",
+      "locator": "Semaphore · acquire, tryAcquire(timeout), release"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/08_synchronization_and_shared_state.md",
+    "claim": "한 이체가 계좌 A를 잠그고 B를 기다리는데 반대편은 B를 잠그고 A를 기다리면 둘 다 진행하지 못한다. 모든 이체가 고유한 계좌 ID 순서로 락을 얻도록 정하면 이 두 락의 순환 대기를 끊을 수 있다. Java 21에서 플랫폼 스레드의 모니터·소유 가능한 동기화 객체 교착은 `ThreadMXBean.findDeadlockedThreads()`로 조사할 수 있다. [ThreadMXBean](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html) · [JLS 21 §17 · 스레드와 락](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)",
+    "applies_to": "Java SE 21 · findDeadlockedThreads의 플랫폼 스레드 범위",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html",
+      "locator": "ThreadMXBean · findDeadlockedThreads의 플랫폼 스레드 범위"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/08_synchronization_and_shared_state.md",
+    "claim": "![두 스레드가 반대 순서로 락을 잡는 순환 대기와, 같은 순서로 잡아 순환을 방지하는 방법을 비교한다.](../java-internals/image/11_deadlock_cycle_lock_order_and_diagnostics.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html",
+      "locator": "ThreadMXBean · findDeadlockedThreads"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/08_synchronization_and_shared_state.md",
+    "claim": "워커마다 부분합을 따로 계산한 뒤 한 번씩 합치면 매 원소마다 공유 카운터를 갱신할 때보다 경합 횟수가 줄어든다. 반면 크고 거의 변하지 않는 표는 한 번 안전하게 게시해 여러 워커가 읽을 수 있다. 같은 입력과 같은 정답을 기준으로 복사 바이트, 락 대기, 처리량을 측정한 뒤 선택한다. [JLS 21 §17 · 스레드와 락](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [OpenJDK JMH](https://openjdk.org/projects/code-tools/jmh/) · [JDK 21 · Flight Recorder와 성능 병목](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html)",
+    "applies_to": "Java SE 21 · §17.4.5 happens-before와 공유 상태 설계",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+      "locator": "JLS 21 §17 · 스레드와 락 · §17.4.5 happens-before와 공유 상태 설계"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/09_event_loops_and_async_execution.md",
+    "claim": "Java 서버에 공통으로 하나의 이벤트 루프가 있는 것은 아니다. `Selector` 기반 서버에서는 루프를 소유한 스레드가 준비된 채널을 처리하고, `CompletableFuture`에서는 완료 방식과 지정한 실행기가 후속 동작의 실행 위치를 결정한다. 두 모델을 함께 쓰면 어느 실행기에 일을 넘기는지 코드에 드러내는 편이 결과를 해석하기 쉽다. [CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Selector](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/Selector.html)",
+    "applies_to": "Java SE 21 · Policies for non-async and async dependent actions",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+      "locator": "CompletableFuture · Policies for non-async and async dependent actions"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/09_event_loops_and_async_execution.md",
+    "claim": "논블로킹 채널을 등록하고 `select()`가 반환하면 선택 키 집합을 순회한다. 처리한 키는 반복자에서 제거하고 준비된 읽기·쓰기만 진행한다. 읽기 준비는 요청 전체의 도착을 보장하지 않고, 쓰기도 한 번에 끝나지 않을 수 있다. 연결별 버퍼에 남은 바이트를 보존한다. 등록 변경이나 완료 큐를 확인시켜야 하는 다른 스레드는 `wakeup()`으로 선택 대기를 깨울 수 있다. [Selector](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/Selector.html) · [SelectionKey](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/SelectionKey.html) · [ByteBuffer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/ByteBuffer.html)",
+    "applies_to": "Java SE 21 · Selection, selected-key set, wakeup",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/Selector.html",
+      "locator": "Selector · Selection, selected-key set, wakeup"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/09_event_loops_and_async_execution.md",
+    "claim": "![이벤트 루프가 계산을 제출하고 워커가 결과를 완료 큐에 게시한 뒤 루프를 깨운다. 루프는 해당 연결이 쓸 수 있을 때 응답한다.](image/09_selector_and_executor.png)",
+    "applies_to": "Java SE 21 · 설명용 예시",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/Selector.html",
+      "locator": "Selector · wakeup과 애플리케이션의 완료 큐 설계"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/09_event_loops_and_async_execution.md",
+    "claim": "Java 21에서는 Promise와 `nextTick`의 큐 우선순위를 그대로 옮길 수 없다. 대신 어떤 단계가 선행 단계에 의존하는지, 어느 실행기가 그 단계를 실행할지 따진다. `thenApply`는 완료시킨 스레드 등에서 실행될 수 있고 이미 완료된 단계에 붙이면 등록한 스레드에서 실행될 수도 있다. `thenApplyAsync(fn, executor)`는 지정 실행기에 맡긴다. 서로 독립된 후속 단계의 등록 순서를 실행 순서로 가정하지 않는다. [CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)",
+    "applies_to": "Java SE 21 · Non-async execution policy, thenApply, thenApplyAsync",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html",
+      "locator": "CompletableFuture · Non-async execution policy, thenApply, thenApplyAsync"
+    }
+  },
+  {
+    "page": "multi_threading_and_concurrency/09_event_loops_and_async_execution.md",
+    "claim": "CPU 계산을 짧은 콜백 열 개로 나눠도 모두 같은 루프에서 연속 실행하면 다른 연결은 그만큼 기다린다. 루프에서 워커의 `Future.get()`을 기다리는 경우도 같다. 루프는 읽기와 제출을 마치고 다음 연결로 돌아가게 하고, 워커는 결과를 완료 큐에 넣은 뒤 루프를 깨운다. 처리량을 넘긴 입력은 유한 큐와 거부 정책으로 조절하며 한 회전에서 처리할 일의 양도 제한한다. [Selector](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/Selector.html) · [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)",
+    "applies_to": "Java SE 21 · Selection, wakeup 및 단일 루프 처리 사례",
+    "checked_on": "2026-12-05",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/Selector.html",
+      "locator": "Selector · Selection, wakeup 및 단일 루프 처리 사례"
+    }
   }
 ]
