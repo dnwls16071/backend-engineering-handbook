@@ -1,0 +1,75 @@
+name: Deploy handbook to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: handbook-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/configure-pages@v5
+      - name: Install MkDocs
+        run: python -m pip install 'mkdocs-material==9.6.23'
+      - name: Stage handbook Markdown and images
+        run: |
+          python - <<'PY'
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          docs_dir = Path(".pages-docs")
+          image_suffixes = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
+
+          tracked_files = subprocess.check_output(["git", "ls-files", "-z"])
+          for name in tracked_files.decode().split("\0"):
+              if not name:
+                  continue
+              source = Path(name)
+              if source == Path("README.md"):
+                  target = docs_dir / "index.md"
+              elif (
+                  len(source.parts) > 1
+                  and not any(part.startswith(".") for part in source.parts)
+                  and source.name.lower() not in {"agents.md", "claude.md"}
+                  and source.suffix.lower() in image_suffixes | {".md"}
+                  and source.is_file()
+                  and not source.is_symlink()
+              ):
+                  target = docs_dir / source
+              else:
+                  continue
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, target)
+          PY
+      - name: Build handbook
+        run: python -m mkdocs build
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: .pages-site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
