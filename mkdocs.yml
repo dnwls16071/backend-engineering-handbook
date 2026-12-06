@@ -1,0 +1,24 @@
+site_name: Backend Engineering Handbook
+site_url: https://dnwls16071.github.io/backend-engineering-handbook/
+repo_url: https://github.com/dnwls16071/backend-engineering-handbook
+docs_dir: .pages-docs
+site_dir: .pages-site
+theme:
+  name: material
+  language: ko
+  features:
+    - navigation.sections
+plugins:
+  - search:
+      lang:
+        - en
+        - ko
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
