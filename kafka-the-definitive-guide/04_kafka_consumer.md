@@ -324,3 +324,500 @@ try (var consumer = new KafkaConsumer<String, String>(props)) {
 하지만 그룹이 비게 된다면 카프카는 커밋된 오프셋을 이 설정값에 지정된 기간 동안만 보관한다.
 커밋된 오프셋이 삭제된 상태에서 그룹이 다시 활동을 시작하면 과거에 수행했던 읽기 작업에 대한 기록이 전혀 없는 완전히 새로운 컨슈머 그룹인 것처럼 작동한다.
 이 옵션의 작동 방식은 여러 번 바뀌었으므로 2.1.0 이전 버전을 사용하고 있다면 해당 버전의 공식 문서에 나와 있는 정확한 작동을 확인한다.
+
+## 6. 오프셋과 커밋
+
+`poll()`을 호출할 때마다 카프카에 쓰인 메시지 중에서 컨슈머 그룹에 속한 컨슈머들이 아직 읽지 않은 레코드가 리턴된다.
+뒤집어 말하면, 이를 이용해서 그룹 내의 컨슈머가 어떤 레코드를 읽었는지를 판단할 수 있다는 얘기다. 카프카의 고유한 특성 중 하나는 많은 JMS 큐들이 하는 것처럼 컨슈머로부터의 응답을 받는 방식이 아니라는 점이다.
+대신, 컨슈머는 파티션에서 성공적으로 처리해 낸 마지막 메시지를 커밋함으로써 그 앞의 모든 메시지들 역시 성공적으로 처리되었음을 암묵적으로 나타낸다.
+
+카프카의 특수 토픽인 `__consumer_offsets`에 각 파티션별로 커밋된 오프셋을 업데이트하도록 하는 메시지를 보냄으로써 이루어진다.
+모든 컨슈머들이 정상적으로 실행 중일 때는 이것이 아무런 영향을 주지 않는다. 하지만, 컨슈머가 크래시되거나 새로운 컨슈머가 그룹에 추가될 경우 리밸런스가 발생한다.
+리밸런스 이후 각각의 컨슈머는 리밸런스 이전에 처리하고 있던 것과는 다른 파티션들을 할당받을 수 있다.
+어디서부터 작업을 재개해야 하는지를 알아내기 위해 컨슈머는 각 파티션의 마지막으로 커밋된 메시지를 읽어 온 뒤 거기서부터 처리를 재개한다.
+
+만약 커밋된 오프셋이 클라이언트가 처리한 마지막 메시지의 오프셋보다 작을 경우, 마지막으로 처리된 오프셋과 커밋된 오프셋 사이의 메시지들은 두 번 처리되게 된다.
+
+![재처리된 메시지](image/reprocessed-messages.png)
+
+만약 커밋된 오프셋이 클라이언트가 실제로 처리한 마지막 메시지의 오프셋보다 클 경우, 마지막으로 처리된 오프셋과 커밋된 오프셋 사이의 모든 메시지들은 컨슈머 그룹에서 누락되게 된다.
+
+![오프셋 사이에서 누락된 메시지](image/skipped-messages.png)
+
+당연히 오프셋 관리는 클라이언트 애플리케이션에 큰 영향을 미친다. KafkaConsumer API는 오프셋을 커밋하는 다양한 방법을 지원한다.
+
+### 자동 커밋
+
+오프셋을 커밋하는 가장 쉬운 방법은 컨슈머가 대신하도록 하는 것이다. `enable.auto.commit` 설정을 `true`로 잡아 주면 컨슈머는 5초에 한 번, `poll()`을 통해 받은 메시지 중 마지막 메시지의 오프셋을 커밋한다.
+5초 간격은 기본값으로, `auto.commit.interval.ms` 설정을 잡아 줌으로써 바꿀 수 있다.
+컨슈머의 모든 다른 것들과 마찬가지로, 자동 커밋은 폴링 루프에 의해서 실행된다.
+`poll()` 메서드를 실행할 때마다 컨슈머는 커밋해야 하는지를 확인한 뒤 그러할 경우에는 마지막 `poll()` 호출에서 리턴된 오프셋을 커밋한다.
+
+하지만 이 편리한 옵션을 사용하기 전에 이 옵션을 사용할 때 발생하는 결과를 이해할 필요가 있다.
+기본적으로 자동 커밋은 5초에 한 번 발생한다. 마지막으로 커밋한 지 3초 뒤에 컨슈머가 크래시되었다고 가정하자.
+리밸런싱이 완료된 뒤부터 남은 컨슈머들은 마지막으로 커밋된 오프셋부터 작업을 시작한다.
+이 경우 커밋된 오프셋은 3초 전의 것이기 때문에 크래시되기 3초 전까지 읽혔던 이벤트들은 두 번 처리되게 된다.
+오프셋을 더 자주 커밋하여 레코드가 중복될 수 있는 윈도우를 줄이도록 커밋 간격을 줄여서 설정할 수도 있지만 중복을 완전히 없애는 것은 불가능하다.
+
+자동 커밋 기능이 켜진 상태에서 오프셋을 커밋할 때가 되면, 다음번에 호출된 `poll()`이 이전 호출에서 리턴된 마지막 오프셋을 커밋한다.
+이 작동은 어느 이벤트가 실제로 처리되었는지 알지 못하기 때문에 `poll()`을 다시 호출하기 전에 이전 호출에서 리턴된 모든 이벤트들을 처리하는 것이 중요하다.
+보통 문제가 되지 않지만 폴링 루프에서 예외를 처리하거나 루프를 일찍 벗어날 때는 주의한다. 자동 커밋은 편리하나 개발자가 중복 메시지를 방지하기엔 충분하지 않다.
+
+### 현재 오프셋 커밋하기
+
+대부분의 개발자들은 오프셋이 커밋되는 시각을 제어하고자 한다. 메시지 유실의 가능성을 제거함과 동시에 리밸런스 발생 시 중복되는 메시지의 수를 줄이기 위해서다.
+컨슈머 API는 타이머 시간이 아닌, 애플리케이션 개발자가 원하는 시간에 현재 오프셋을 커밋하는 옵션을 제공한다.
+
+`enable.auto.commit = false`로 설정하면 애플리케이션이 명시적으로 커밋하려 할 때만 오프셋이 커밋되게 할 수 있다.
+가장 간단하고 또 신뢰성 있는 커밋 API는 `commitSync()`이다. 이 API는 `poll()`이 리턴한 마지막 오프셋을 커밋한 뒤 커밋이 성공적으로 완료되면 리턴하고, 실패하면 예외를 발생시킨다.
+
+`commitSync()`는 `poll()`에 의해 리턴된 마지막 오프셋을 커밋한다는 점에 유의한다. 따라서 만약 `poll()`에서 리턴된 모든 레코드의 처리가 완료되기 전에 `commitSync()`를 호출하게 될 경우 애플리케이션이 크래시되었을 때 커밋은 되었지만 아직 처리되지 않은 메시지들이 누락될 위험을 감수해야 할 것이다.
+만약 애플리케이션이 아직 레코드들을 처리하는 와중에 크래시가 날 경우, 마지막 메시지 배치의 맨 앞 레코드에서부터 리밸런스 시작 시점까지의 모든 레코드들은 두 번 처리될 것이다.
+
+```java
+public class BatchCommitConsumer {
+	public static void main(String[] args) {
+		Properties props = new Properties();
+		props.setProperty("bootstrap.servers", "localhost:9092");
+		props.setProperty("group.id", "batch-commit-example");
+		props.setProperty("enable.auto.commit", "false");
+		props.setProperty("auto.offset.reset", "earliest");
+
+		try (var consumer = new KafkaConsumer<>(
+			props, new StringDeserializer(), new StringDeserializer())) {
+			consumer.subscribe(List.of("orders"));
+
+			while (true) {
+				ConsumerRecords<String, String> records = consumer.poll(Duration.ofSeconds(1));
+				if (records.isEmpty()) {
+					continue;
+				}
+
+				for (ConsumerRecord<String, String> record : records) {
+					// 실제 애플리케이션에서는 이 자리에서 주문 처리를 완료한다.
+					System.out.printf("partition=%d offset=%d order=%s%n",
+						record.partition(), record.offset(), record.value());
+				}
+
+				consumer.commitSync();
+			}
+		}
+	}
+}
+```
+
+### 비동기적 커밋
+
+수동 커밋의 단점 중 하나는 브로커가 커밋 요청에 응답할 때까지 애플리케이션이 블록된다는 점이다.
+이것은 애플리케이션의 처리량을 제한하게 된다. 덜 자주 커밋한다면 처리량이야 올라가겠지만 리밸런스에 의해 발생하는 잠재적인 중복 메시지의 수는 늘어난다.
+또 다른 방법은 비동기적 커밋 API를 사용하는 것이다. 브로커가 커밋에 응답할 때까지 기다리는 대신 요청만 보내고 처리를 계속한다.
+
+이 방식의 단점은 `commitSync()`가 성공하거나 재시도 불가능한 실패가 발생할 때까지 재시도하는 반면, `commitAsync()`는 재시도를 하지 않는다는 점이다.
+왜냐하면 `commitAsync()`가 서버로부터 응답을 받은 시점에는 이미 다른 커밋 시도가 성공했을 수도 있기 때문이다.
+오프셋 2000을 커밋하는 요청을 보냈는데, 일시적인 통신 장애로 브로커가 해당 요청을 못 받아서 응답도 하지 않은 경우를 가정하면 그 사이 우리는 다른 배치를 처리한 뒤 성공적으로 오프셋 3000을 커밋한다.
+이 시점에서 `commitAsync()`가 실패한 앞의 커밋 요청을 재시도해서 성공한다면, 오프셋 3000까지 처리돼서 커밋까지 완료된 다음에 오프셋 2000이 커밋되는 사태가 발생할 수 있다.
+
+오프셋을 올바른 순서로 커밋하는 문제의 복잡성과 중요성에 대해 언급하는 이유는 `commitAsync()`에는 브로커가 보낸 응답을 받았을 때 호출되는 콜백을 지정할 수 있는 옵션 역시 있기 때문이다.
+이 콜백은 커밋 에러를 로깅하거나 커밋 에러 수를 지표 형태로 집계하기 위해 사용되는 것이 보통이지만 재시도를 하기 위해 콜백을 사용하고자 할 경우 커밋 순서와 관련된 문제에 주의를 기울이는 것이 좋다.
+
+### 동기적 커밋과 비동기적 커밋을 함께 사용하기
+
+대체로 재시도 없는 커밋이 이따금 실패한다고 해서 큰 문제가 되진 않는다.
+일시적인 문제일 경우 뒤이은 커밋이 성공할 것이기 때문이다. 하지만 이것이 컨슈머를 닫기 전 혹은 리밸런스 전 마지막 커밋이라면 성공 여부를 추가로 확인할 필요가 있을 것이다.
+
+각 배치의 처리를 마치면 `commitAsync()`로 커밋을 요청하고, 정상 종료 직전에는 `commitSync()`로 마지막 커밋의 결과를 확인한다. [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+
+```java
+import java.time.Duration;
+import java.util.List;
+import java.util.Properties;
+
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.common.serialization.StringDeserializer;
+
+public class MixedCommitConsumer {
+    public static void main(String[] args) {
+        var props = new Properties();
+        props.setProperty("bootstrap.servers", "localhost:9092");
+        props.setProperty("group.id", "mixed-commit-example");
+        props.setProperty("enable.auto.commit", "false");
+        props.setProperty("auto.offset.reset", "earliest");
+
+        try (var consumer = new KafkaConsumer<>(
+                props, new StringDeserializer(), new StringDeserializer())) {
+            consumer.subscribe(List.of("orders"));
+
+            // 예제는 메시지가 있는 배치 세 개를 처리한 뒤 정상 종료한다.
+            int processedBatches = 0;
+            while (processedBatches < 3) {
+                var records = consumer.poll(Duration.ofSeconds(1));
+                if (records.isEmpty()) {
+                    continue;
+                }
+
+                for (var record : records) {
+                    System.out.printf("partition=%d offset=%d order=%s%n",
+                            record.partition(), record.offset(), record.value());
+                }
+
+                consumer.commitAsync((offsets, error) -> {
+                    if (error != null) {
+                        System.err.printf("비동기 커밋 실패 %s (%s)%n", offsets, error);
+                    }
+                });
+                processedBatches++;
+            }
+
+            // 배치 처리 중 예외가 발생하면 이 줄에 도달하지 않는다.
+            consumer.commitSync();
+        }
+    }
+}
+```
+
+### 특정 오프셋 커밋
+
+가장 최근 오프셋을 커밋하는 것은 메시지 배치의 처리가 끝날 때만 수행이 가능하다.
+하지만 `poll()`이 큰 배치를 리턴하면 리밸런스 때 전체 배치를 재처리하는 상황을 피하려고 처리 도중에 오프셋을 커밋하고 싶을 수 있다. 이때는 인자 없이 `commitSync()`나 `commitAsync()`를 호출할 수 없다.
+왜냐하면 이 메서드들은 아직 처리하지 않은 리턴된 마지막 오프셋을 커밋하기 때문이다.
+
+다행히도, 컨슈머 API에서 `commitSync()`나 `commitAsync()`를 호출할 때 커밋하고자 하는 파티션과 오프셋의 맵을 전달할 수 있다.
+
+배치 중간에는 해당 파티션에서 다음에 처리할 레코드의 오프셋을 커밋한다. 그 파티션의 레코드를 모두 처리하면 `records.nextOffsets()`에서 다음 위치를 가져온다. [Apache Kafka · Manual Offset Control](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+
+```java
+import java.time.Duration;
+import java.util.Map;
+
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.OffsetAndMetadata;
+
+public class SpecificOffsetConsumer {
+    // 자동 커밋을 끄고 orders를 구독한 컨슈머의 폴링 루프에서 호출한다.
+    static void processNextBatch(Consumer<String, String> consumer) {
+        var records = consumer.poll(Duration.ofSeconds(1));
+
+        for (var partition : records.partitions()) {
+            int processed = 0;
+            for (var record : records.records(partition)) {
+                // 앞의 100건을 처리했다. 이 레코드는 재시작 후 읽을 첫 위치다.
+                if (processed == 100) {
+                    var next = new OffsetAndMetadata(record.offset(), record.leaderEpoch(), "");
+                    consumer.commitSync(Map.of(partition, next));
+                    processed = 0;
+                }
+
+                System.out.printf("partition=%d offset=%d order=%s%n",
+                        record.partition(), record.offset(), record.value());
+                processed++;
+            }
+
+            consumer.commitSync(Map.of(partition, records.nextOffsets().get(partition)));
+        }
+    }
+}
+```
+
+## 7. 리밸런스 리스너
+
+컨슈머에 할당된 파티션이 해제될 것이라는 것을 알게 된다면 해당 파티션에서 마지막으로 처리한 이벤트 오프셋을 커밋해야 한다.
+파일 핸들이나 데이터베이스 연결 등도 닫아 주어야 한다.
+
+컨슈머 API는 컨슈머에 파티션이 할당되거나 해제될 때 사용자 코드가 실행되도록 하는 메커니즘을 제공한다.
+`subscribe()`를 호출할 때 `ConsumerRebalanceListener`를 전달하면 된다.
+
+```java
+// 컨슈머 그룹이 파티션을 자동 할당할 때 소유권 변화를 알리는 리스너다.
+// consumer.subscribe(List.of("orders"), listener)로 등록한다.
+// 리밸런스 콜백은 poll()을 호출한 스레드에서 실행된다.
+// 콜백이 던진 예외는 poll() 호출자에게 전파된다. 할당 변경은 적용되며 콜백은 자동 재시도되지 않는다.
+public interface ConsumerRebalanceListener {
+
+    // 파티션을 정상적으로 반납하기 직전에 호출된다.
+    // 수동 커밋을 사용하면 반납할 파티션에서 연속으로 처리한 구간의 다음 오프셋을 커밋하고 자원을 정리한다.
+    // classic/eager는 할당 전체를 반납한다. classic/cooperative와 consumer는 반납 대상이 있을 때 그 대상만 전달한다.
+    void onPartitionsRevoked(Collection<TopicPartition> partitions);
+
+    // 리밸런스가 끝나면 새 레코드를 가져오기 전에 한 번 호출된다. 새 파티션이 없어도 빈 컬렉션으로 호출된다.
+    // 새 파티션의 상태를 초기화하거나 외부에 저장한 오프셋으로 seek()한다.
+    // classic/cooperative와 consumer에서는 계속 보유하는 파티션이 인자에서 제외된다.
+    void onPartitionsAssigned(Collection<TopicPartition> partitions);
+
+    // 세션 타임아웃 등으로 소유권을 잃은 뒤 호출된다. 다른 컨슈머가 이미 파티션을 맡았을 수 있다.
+    // 기본 구현은 반납 콜백을 호출한다. 반납 시 커밋하는 리스너라면 이 메서드를 재정의해
+    // 소유권을 잃은 파티션의 작업을 중단하고 로컬 자원만 정리한다.
+    default void onPartitionsLost(Collection<TopicPartition> partitions) {
+        onPartitionsRevoked(partitions);
+    }
+}
+```
+
+## 8. 특정 오프셋의 레코드를 읽어 오기
+
+파티션의 맨 앞에서부터 모든 메시지를 읽고자 하거나, 앞의 메시지는 전부 건너뛰고 파티션에 새로 들어온 메시지부터 읽기를 시작하고자 한다면 `seekToBeginning(Collection<TopicPartition> tp)`와 `seekToEnd(Collection<TopicPartition> tp)`를 사용하면 된다.
+
+카프카 API를 사용하면 특정한 오프셋으로 탐색(seek)해 갈 수도 있다. 이 기능은 다양한 방법으로 사용될 수 있다.
+예를 들어, 시간에 민감한 애플리케이션에서 처리가 늦어져서 몇 초간 메시지를 건너뛰어야 하는 경우나 컨슈머가 데이터를 쓰던 파일이 유실되어 데이터를 복구하기 위해 특정한 과거 시점으로 되돌아가야 할 때 사용할 수 있다.
+
+```java
+import java.time.Duration;
+import java.util.List;
+import java.util.Optional;
+import java.util.Properties;
+import java.util.concurrent.TimeoutException;
+
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.StringDeserializer;
+
+// API 문서: https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html
+public class ReadAtOffset {
+    public static void main(String[] args) throws TimeoutException {
+        var props = new Properties();
+        props.setProperty("bootstrap.servers", "localhost:9092");
+        props.setProperty("enable.auto.commit", "false");
+        // 보관 범위를 벗어나면 다른 위치로 이동하지 않고 오류를 받는다.
+        props.setProperty("auto.offset.reset", "none");
+
+        var partition = new TopicPartition("orders", 0);
+        long offset = 42L;
+        try (var consumer = new KafkaConsumer<>(
+                props, new StringDeserializer(), new StringDeserializer())) {
+            var result = readAt(consumer, partition, offset, Duration.ofSeconds(5));
+            result.ifPresentOrElse(
+                    record -> System.out.printf("%s offset=%d value=%s%n",
+                            partition, record.offset(), record.value()),
+                    () -> System.out.printf("%s의 오프셋 %d에 레코드가 없습니다.%n", partition, offset));
+        }
+    }
+
+    static Optional<ConsumerRecord<String, String>> readAt(Consumer<String, String> consumer, TopicPartition partition, long offset, Duration timeout) throws TimeoutException {
+        consumer.assign(List.of(partition));
+        // seek()는 다음 읽기 위치를 정한다. 해당 오프셋이 비어 있으면 poll()은 더 큰 오프셋을 반환할 수 있다.
+        consumer.seek(partition, offset);
+
+        long deadline = System.nanoTime() + timeout.toNanos();
+        long remaining;
+        while ((remaining = deadline - System.nanoTime()) > 0) {
+            var batch = consumer.poll(Duration.ofNanos(remaining));
+            var records = batch.records(partition);
+            if (!records.isEmpty()) {
+                var first = records.get(0);
+                return first.offset() == offset ? Optional.of(first) : Optional.empty();
+            }
+        }
+
+        // 빈 poll()만으로는 해당 레코드가 없다고 단정할 수 없다.
+        throw new TimeoutException(partition + "의 오프셋 " + offset + " 조회 시간 초과");
+    }
+}
+```
+
+## 9. 폴링 루프를 벗어나는 방법
+
+컨슈머를 종료하고자 할 때, 컨슈머가 `poll()`을 오랫동안 기다리고 있더라도 즉시 루프를 탈출하고 싶다면 다른 스레드에서 `consumer.wakeup()`을 호출해야 한다.
+만약 메인 스레드에서 컨슈머 루프를 돌고 있다면 `ShutdownHook`을 사용할 수 있다. `consumer.wakeup()`은 다른 스레드에서도 안전하게 호출할 수 있는 유일한 컨슈머 메서드라는 점을 명심해야 한다.
+`wakeup()`을 호출하면 `poll()`이 `WakeupException`을 발생시키며 중단되거나 대기 중이 아닐 경우에는 다음번에 `poll()`이 호출될 때 예외가 발생한다.
+`WakeupException`을 딱히 처리해 줄 필요는 없지만 스레드를 종료하기 전에 `consumer.close()`는 호출해야 한다.
+자동 커밋이 켜져 있으면 `close()`는 제한 시간 안에 현재 오프셋 커밋을 시도한다. 기본 종료 동작에서 동적 멤버는 그룹 탈퇴를 시도하므로, 탈퇴 요청이 전달되면 그룹은 세션 타임아웃 전에 파티션을 재할당할 수 있다. [Apache Kafka · KafkaConsumer.close()](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html#close())
+
+```java
+import java.time.Duration;
+import java.util.List;
+import java.util.Properties;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.common.errors.WakeupException;
+import org.apache.kafka.common.serialization.StringDeserializer;
+
+public class PollLoopShutdown {
+    public static void main(String[] args) {
+        var props = new Properties();
+        props.setProperty("bootstrap.servers", args.length == 0 ? "localhost:9092" : args[0]);
+        props.setProperty("group.id", "poll-loop-shutdown-example");
+        props.setProperty("enable.auto.commit", "true");
+
+        var stopping = new AtomicBoolean();
+        var closed = new CountDownLatch(1);
+        try (var consumer = new KafkaConsumer<>(
+                props, new StringDeserializer(), new StringDeserializer())) {
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                if (closed.getCount() == 0) {
+                    return;
+                }
+                // Ctrl+C로 종료를 요청하면 플래그를 먼저 설정한 뒤 대기 중인 poll()을 깨운다.
+                stopping.set(true);
+                consumer.wakeup();
+                try {
+                    // 메인 스레드가 컨슈머를 닫을 때까지 JVM 종료를 기다린다.
+                    closed.await();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }, "consumer-shutdown"));
+
+            try {
+                consumer.subscribe(List.of("orders"));
+                while (!stopping.get()) {
+                    var records = consumer.poll(Duration.ofSeconds(30));
+                    for (var record : records) {
+                        System.out.printf("partition=%d offset=%d value=%s%n",
+                                record.partition(), record.offset(), record.value());
+                    }
+                }
+            } catch (WakeupException e) {
+                // 종료 요청으로 깨어난 경우에만 정상적으로 루프를 끝낸다.
+                if (!stopping.get()) {
+                    throw e;
+                }
+            }
+        } finally {
+            // try-with-resources의 close()가 끝나면 종료 훅의 대기를 해제한다.
+            closed.countDown();
+        }
+    }
+}
+```
+
+## 10. 디시리얼라이저
+
+카프카 프로듀서는 카프카에 데이터를 쓰기 전 커스텀 객체를 바이트 배열로 변환하기 위해 시리얼라이저가 필요하다.
+마찬가지로, 카프카 컨슈머는 카프카로부터 받은 바이트 배열을 자바 객체로 변환하기 위해 디시리얼라이저가 필요하다.
+
+> Serdes
+>
+> - `Serde<T>`는 같은 타입 `T`의 직렬화기와 역직렬화기를 한 쌍으로 묶는 인터페이스다. [Apache Kafka · Serde](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/Serde.html)
+> - `Serdes`는 타입별 `Serde`를 제공하는 클래스다. 예를 들어 `Serdes.String()`은 문자열용 `Serde<String>`을, `Serdes.Long()`은 정수형 `Long`용 `Serde<Long>`을 반환한다. [Apache Kafka · Serdes](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/Serdes.html)
+>
+```java
+try (Serde<String> serde = Serdes.String()) {
+    String topic = "orders";
+    // 프로듀서가 값을 쓸 때처럼 문자열을 바이트 배열로 변환한다.
+    byte[] bytes = serde.serializer().serialize(topic, "주문-42");
+
+    // 컨슈머가 값을 읽을 때처럼 같은 바이트 배열에서 문자열을 복원한다.
+    String order = serde.deserializer().deserialize(topic, bytes);
+    System.out.println(order); // 주문-42
+}
+```
+
+### 커스텀 디시리얼라이저
+
+`Deserializer<Order>`를 구현하면 컨슈머가 받은 바이트 배열을 `Order`로 복원할 수 있다. 컨슈머의 `value.deserializer`에 구현 클래스를 등록한다. [Apache Kafka · Deserializer](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/Deserializer.html) · [컨슈머 설정](https://kafka.apache.org/43/configuration/consumer-configs/#value.deserializer)
+
+```java
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+
+import org.apache.kafka.common.errors.SerializationException;
+import org.apache.kafka.common.serialization.Deserializer;
+
+record Order(long orderId, int quantity) {}
+
+public class OrderDeserializer implements Deserializer<Order> {
+    @Override
+    public Order deserialize(String topic, byte[] data) {
+        if (data == null) {
+            return null;
+        }
+
+        // 프로듀서와 약속한 형식: 주문 번호 8바이트 + 수량 4바이트, 모두 빅 엔디언.
+        if (data.length != Long.BYTES + Integer.BYTES) {
+            throw new SerializationException(
+                    "주문 값은 12바이트여야 합니다. topic=" + topic + ", length=" + data.length);
+        }
+
+        ByteBuffer buffer = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN);
+        return new Order(buffer.getLong(), buffer.getInt());
+    }
+}
+```
+
+```java
+// 브로커 주소와 group.id를 설정한 기존 컨슈머 설정에 추가한다.
+props.put("key.deserializer", StringDeserializer.class);
+props.put("value.deserializer", OrderDeserializer.class);
+
+try (var consumer = new KafkaConsumer<String, Order>(props)) {
+    consumer.subscribe(List.of("orders"));
+    while (true) {
+        for (var record : consumer.poll(Duration.ofSeconds(1))) {
+            Order order = record.value();
+            if (order != null) {
+                System.out.printf("주문 번호=%d, 수량=%d%n", order.orderId(), order.quantity());
+            }
+        }
+    }
+}
+```
+
+### Avro 디시리얼라이저
+
+```java
+import java.io.IOException;
+
+import org.apache.avro.AvroRuntimeException;
+import org.apache.avro.Schema;
+import org.apache.avro.generic.GenericDatumReader;
+import org.apache.avro.generic.GenericRecord;
+import org.apache.avro.io.DecoderFactory;
+import org.apache.kafka.common.errors.SerializationException;
+import org.apache.kafka.common.serialization.Deserializer;
+
+public class AvroOrderDeserializer implements Deserializer<GenericRecord> {
+    // 프로듀서와 같은 필드 이름, 타입, 순서로 주문 한 건을 읽는다.
+    private static final Schema ORDER_SCHEMA = new Schema.Parser().parse("""
+            {"type":"record","name":"Order","fields":[
+                {"name":"orderId","type":"long"},
+                {"name":"item","type":"string"}
+            ]}
+            """);
+    private final GenericDatumReader<GenericRecord> reader = new GenericDatumReader<>(ORDER_SCHEMA);
+
+    @Override
+    public GenericRecord deserialize(String topic, byte[] data) {
+        if (data == null) {
+            return null;
+        }
+        var decoder = DecoderFactory.get().binaryDecoder(data, null);
+        try {
+            var order = reader.read(null, decoder);
+            if (!decoder.isEnd()) {
+                throw new SerializationException("주문 한 건 뒤에 추가 바이트가 있습니다. topic=" + topic);
+            }
+            return order;
+        } catch (IOException | AvroRuntimeException e) {
+            throw new SerializationException("Avro 주문을 읽을 수 없습니다. topic=" + topic, e);
+        }
+    }
+}
+```
+
+```java
+// 앞 절의 문자열 키 설정은 그대로 사용한다.
+props.put("value.deserializer", AvroOrderDeserializer.class);
+try (var consumer = new KafkaConsumer<String, GenericRecord>(props)) {
+    consumer.subscribe(List.of("orders"));
+    while (true) {
+        for (var record : consumer.poll(Duration.ofSeconds(1))) {
+            var order = record.value();
+            if (order != null) {
+                System.out.printf("주문 번호=%s, 상품=%s%n", order.get("orderId"), order.get("item"));
+            }
+        }
+    }
+}
+```
+
+프로듀서가 Confluent의 `KafkaAvroSerializer`로 기록한 토픽에서는 `KafkaAvroDeserializer`에 같은 Schema Registry의 URL을 설정한다. 기본 설정에서 Avro 레코드는 `GenericRecord`로 복원된다. [Confluent · Avro Deserializer](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html)
+
+```java
+// Confluent 형식의 토픽은 위 컨슈머를 생성하기 전에 다음 두 속성을 설정한다.
+// KafkaAvroDeserializer는 io.confluent:kafka-avro-serializer 의존성에 포함된다.
+props.put("value.deserializer", io.confluent.kafka.serializers.KafkaAvroDeserializer.class);
+props.put("schema.registry.url", "http://localhost:8081");
+```
