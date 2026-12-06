@@ -821,3 +821,71 @@ try (var consumer = new KafkaConsumer<String, GenericRecord>(props)) {
 props.put("value.deserializer", io.confluent.kafka.serializers.KafkaAvroDeserializer.class);
 props.put("schema.registry.url", "http://localhost:8081");
 ```
+
+## 11. 독립 실행 컨슈머(standalone consumer), 컨슈머 그룹 없이 컨슈머를 사용해야 하는 이유와 방법
+
+장애 조사 중에 `orders` 토픽의 0번 파티션만 다시 읽거나, 파티션별 로컬 인덱스를 복구할 때는 애플리케이션이 읽을 파티션을 직접 지정할 수 있다. `assign()`으로 직접 할당하면 다른 컨슈머가 시작되거나 종료되어도 담당 파티션이 바뀌지 않는다. 장애가 난 인스턴스의 파티션을 다른 인스턴스에 넘기는 일도 애플리케이션이 맡는다. [Apache Kafka · Manual Partition Assignment](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html#manualassignment)
+
+운영 그룹의 읽기 위치를 건드리지 않는 일회성 조회라면 `group.id`를 생략하고 `enable.auto.commit=false`로 설정한다. 파티션은 `subscribe()` 대신 `assign()`으로 지정한다. 직접 할당하면서 Kafka에 오프셋을 커밋하려면 `group.id`가 필요하다. [Apache Kafka · Consumer Configs · group.id](https://kafka.apache.org/43/configuration/consumer-configs/#group.id)
+
+```java
+import java.time.Duration;
+import java.util.List;
+import java.util.Properties;
+import java.util.concurrent.TimeoutException;
+
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.KafkaConsumer;
+import org.apache.kafka.common.TopicPartition;
+import org.apache.kafka.common.serialization.StringDeserializer;
+
+public class StandaloneConsumer {
+    public static void main(String[] args) throws TimeoutException {
+        var props = new Properties();
+        props.setProperty("bootstrap.servers", "localhost:9092");
+        props.setProperty("enable.auto.commit", "false"); // group.id 없이 조회한다.
+        props.setProperty("auto.offset.reset", "none");
+
+        try (var consumer = new KafkaConsumer<>(
+                props, new StringDeserializer(), new StringDeserializer())) {
+            readPartition(consumer, new TopicPartition("orders", 0));
+        }
+    }
+
+    static void readPartition(Consumer<String, String> consumer, TopicPartition partition)
+            throws TimeoutException {
+        var partitions = List.of(partition);
+        consumer.assign(partitions);
+        consumer.seekToBeginning(partitions); // 재실행해도 현재 보관 중인 첫 위치에서 시작한다.
+
+        // 조회 시작 시점의 끝 오프셋은 범위에 포함하지 않는다.
+        long end = consumer.endOffsets(partitions).get(partition);
+        long deadline = System.nanoTime() + Duration.ofSeconds(30).toNanos();
+        while (consumer.position(partition) < end) {
+            if (System.nanoTime() - deadline >= 0) {
+                throw new TimeoutException(partition + " 조회를 완료하지 못했습니다.");
+            }
+            var records = consumer.poll(Duration.ofMillis(500));
+            for (var record : records.records(partition)) {
+                if (record.offset() >= end) {
+                    break;
+                }
+                System.out.printf("%s offset=%d value=%s%n",
+                        partition, record.offset(), record.value());
+            }
+        }
+    }
+}
+```
+
+매번 처음부터 조사하려면 `seekToBeginning()`을 사용한다. 중단 지점부터 이어 읽으려면 처리를 마친 뒤 파티션별로 **다음에 읽을 오프셋**을 외부에 저장하고, 재시작할 때 `assign()` 후 `seek(partition, savedOffset)`으로 복원한다. [Apache Kafka · Storing Offsets Outside Kafka](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html#storeoffsetsoutsidekafka)
+
+토픽의 모든 파티션을 한 컨슈머가 맡아야 한다면 `partitionsFor(topic)`으로 현재 목록을 조회해 `assign()`에 한 번에 전달한다. 이후 추가된 파티션도 읽으려면 목록을 다시 조회하고 전체 할당 목록을 갱신한다. [Apache Kafka · KafkaConsumer.assign](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html#assign(java.util.Collection))
+
+```java
+var partitions = consumer.partitionsFor("orders").stream()
+        .map(info -> new TopicPartition(info.topic(), info.partition()))
+        .toList();
+consumer.assign(partitions);
+consumer.seekToBeginning(partitions);
+```
