@@ -22,15 +22,17 @@ PostgreSQL에서 여러 요청이 같은 데이터를 읽고 쓰는 방식과, �
 
 직렬화 실패 SQLSTATE `40001`을 재시도할 때는 트랜잭션 전체를 다시 실행한다. 중간에 외부 시스템을 호출한다면 같은 요청을 재실행해도 부작용이 중복되지 않도록 설계한다.
 
+![여러 SQL을 한 트랜잭션으로 묶은 뒤 정상 커밋하거나 40001에서는 트랜잭션 전체를 재시도하는 흐름](image/05_transaction_commit_rollback_and_retry.png)
+
 **공식 문서** [PostgreSQL 트랜잭션](https://www.postgresql.org/docs/current/tutorial-transactions.html) · [트랜잭션 격리 수준](https://www.postgresql.org/docs/current/transaction-iso.html) · [오류 코드](https://www.postgresql.org/docs/current/errcodes-appendix.html)
 
 ## 2. MVCC와 락으로 읽기·쓰기 흐름 이해하기
 
 MVCC는 같은 행의 여러 버전을 관리하고, 각 문장이나 트랜잭션의 스냅샷에 따라 어떤 버전을 읽을지 결정한다. 다른 트랜잭션이 행을 갱신 중일 때 일반 `SELECT`는 스냅샷에 보이는 커밋 버전을 읽을 수 있다. 같은 행을 갱신하는 두 쓰기나 `SELECT ... FOR UPDATE`는 행 락 때문에 기다릴 수 있다. 일반 조회도 DDL 등이 잡은 `ACCESS EXCLUSIVE` 테이블 락에는 대기한다.
 
-아래 실습에서 T2는 트랜잭션 하나를 열고 같은 `SELECT`를 두 번 실행한다. T1의 커밋을 두 조회 사이에 배치해, T2가 각 문장 시작 시점에 볼 수 있는 잔액이 어떻게 바뀌는지 확인한다. [PostgreSQL 18 · READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)
+아래 실습에서 T2는 트랜잭션 하나를 열고 같은 `SELECT`를 두 번 실행한다. T1의 커밋을 두 조회 사이에 배치해, T2가 각 문장 시작 시점에 볼 수 있는 잔액이 어떻게 바뀌는지 확인한다.
 
-![T1이 잔액 100을 80으로 갱신하고 트랜잭션을 열어 둔다. T2의 첫 SELECT는 스냅샷 1로 100을 읽는다. T1이 커밋한 뒤 같은 T2의 두 번째 SELECT가 스냅샷 2로 80을 읽는다.](image/mvcc_read_committed_visibility.png)
+![T1이 잔액 100을 80으로 갱신하고 트랜잭션을 열어 둔다. T2의 첫 SELECT는 스냅샷 1로 100을 읽는다. T1이 커밋한 뒤 같은 T2의 두 번째 SELECT가 스냅샷 2로 80을 읽는다.](image/05_mvcc_read_committed_visibility.png)
 
 실습 데이터베이스에 다음 테이블을 준비한다.
 
@@ -66,12 +68,12 @@ SELECT balance FROM mvcc_accounts WHERE id = 1;
 COMMIT;
 ```
 
-같은 순서를 `REPEATABLE READ`로 비교하려면 먼저 잔액을 `100`으로 복원해 커밋하고, 2단계에서 T2의 격리 수준을 바꿔 실행한다. T2가 첫 조회에서 얻은 스냅샷을 재사용하므로 결과는 `100 → 100`이다. [PostgreSQL 18 · REPEATABLE READ](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ)
+같은 순서를 `REPEATABLE READ`로 비교하려면 먼저 잔액을 `100`으로 복원해 커밋하고, 2단계에서 T2의 격리 수준을 바꿔 실행한다. T2가 첫 조회에서 얻은 스냅샷을 재사용하므로 결과는 `100 → 100`이다.
 
 - **교착 상태**는 두 트랜잭션이 서로 상대가 가진 락을 기다릴 때 발생한다. 예를 들어 T1은 계좌 A를 수정한 뒤 B를 요구하고, T2는 B를 수정한 뒤 A를 요구하면 순환 대기가 생긴다. PostgreSQL은 데드락을 감지해 한 트랜잭션을 `40P01` 오류로 중단한다. 여러 행을 잠글 때 모든 경로에서 같은 순서로 획득하고, 필요한 작업이 끝나면 트랜잭션을 닫는다.
 - **오래 열린 스냅샷**은 이전 행 버전이 계속 필요할 수 있어 `VACUUM`이 정리할 수 있는 시점을 늦춘다. 장기 트랜잭션이 보이면 어떤 작업을 기다리고 있는지 확인한다.
 
-**공식 문서** [MVCC 소개](https://www.postgresql.org/docs/current/mvcc-intro.html) · [행 락과 데드락](https://www.postgresql.org/docs/current/explicit-locking.html) · [VACUUM과 이전 행 버전](https://www.postgresql.org/docs/current/routine-vacuuming.html)
+**공식 문서** [PostgreSQL 18 · READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 18 · REPEATABLE READ](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ) · [MVCC 소개](https://www.postgresql.org/docs/current/mvcc-intro.html) · [행 락과 데드락](https://www.postgresql.org/docs/current/explicit-locking.html) · [VACUUM과 이전 행 버전](https://www.postgresql.org/docs/current/routine-vacuuming.html)
 
 ## 3. pgvector로 임베딩 저장하고 유사 문서 검색하기
 
@@ -109,6 +111,8 @@ LIMIT 3;
 ```
 
 아직 벡터 인덱스를 만들지 않았으므로 정확 검색을 수행한다. 예제의 결과는 거리 순서대로 `1`, `2`, `3`이다. 인덱스를 추가한 뒤에도 벡터 거리 연산자를 오름차순 `ORDER BY`에 직접 쓰고 `LIMIT`을 적용하면 벡터 인덱스 경로를 검토할 수 있다.
+
+![vector(3)에 문서 임베딩을 저장하고 벡터 인덱스가 없는 예제에서 코사인 거리 상위 3건을 읽는 흐름](image/05_pgvector_exact_cosine_search.png)
 
 **공식 문서** [pgvector 설치, 거리 연산자와 정확 검색](https://github.com/pgvector/pgvector)
 
@@ -173,8 +177,6 @@ LIMIT 5;
 
 ![키워드 점수와 벡터 코사인 거리에서 각각 상위 세 문서의 순위를 얻는다. FULL JOIN으로 한 목록에만 있는 ID도 유지하고 RRF로 순위 점수를 더해 실습 문서 ID 1, 3, 2, 4를 반환한다.](image/05_hybrid_search_candidate_ranks_and_rrf.png)
 
-그림의 근거 · [공식 문서](https://github.com/pgvector/pgvector#hybrid-search) · [PostgreSQL 전문 검색 순위](https://www.postgresql.org/docs/18/textsearch-controls.html#TEXTSEARCH-RANKING) · [PostgreSQL 조인](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN)
-
 예제 데이터가 작으므로 인덱스를 생성했더라도 플래너가 순차 스캔을 선택할 수 있다. 실제 규모에서는 후보 수, 인덱스 설정, 검색 품질을 함께 비교한다.
 
-**공식 문서** [pgvector 근사 인덱스와 하이브리드 검색](https://github.com/pgvector/pgvector) · [PostgreSQL 전문 검색 인덱스](https://www.postgresql.org/docs/current/textsearch-tables.html) · [전문 검색 쿼리와 순위](https://www.postgresql.org/docs/current/textsearch-controls.html) · [RRF 공식](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
+**공식 문서** [pgvector · 하이브리드 검색](https://github.com/pgvector/pgvector#hybrid-search) · [PostgreSQL 전문 검색 순위](https://www.postgresql.org/docs/18/textsearch-controls.html#TEXTSEARCH-RANKING) · [PostgreSQL 조인](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [pgvector 근사 인덱스와 하이브리드 검색](https://github.com/pgvector/pgvector) · [PostgreSQL 전문 검색 인덱스](https://www.postgresql.org/docs/current/textsearch-tables.html) · [전문 검색 쿼리와 순위](https://www.postgresql.org/docs/current/textsearch-controls.html) · [RRF 공식](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
