@@ -1310,6 +1310,336 @@
     }
   },
   {
+    "page": "spring-mvc/01_web_application_architecture.md",
+    "claim": "![서블릿 컨테이너의 서로 다른 작업 스레드가 같은 서블릿 인스턴스에서 요청별 객체로 동기 요청을 처리하는 흐름](image/01_servlet_concurrent_requests.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 서블릿과 동시 요청 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§2.3.3 Request Handling과 §2.3.3.1 Multithreading Issues의 동시 service 호출"
+    }
+  },
+  {
+    "page": "spring-mvc/01_web_application_architecture.md",
+    "claim": "![서버가 첫 화면은 HTML로 응답하고 브라우저에서 시작한 후속 검색은 JSON API로 처리하는 흐름](image/01_html_render_and_json_api.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · HTML과 HTTP API 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responsebody.html",
+      "locator": "@ResponseBody의 HttpMessageConverter를 통한 응답 본문 작성"
+    }
+  },
+  {
+    "page": "spring-mvc/01_web_application_architecture.md",
+    "claim": "![서블릿 요청의 공통 진입점인 DispatcherServlet이 컨트롤러 실행을 위임하고 모델과 뷰의 결과로 화면을 만드는 흐름](image/01_servlet_to_spring_mvc_dispatch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 서블릿에서 Spring MVC까지 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet.html",
+      "locator": "DispatcherServlet의 공통 요청 처리와 구성 요소에 대한 위임"
+    }
+  },
+  {
+    "page": "spring-mvc/02_jakarta_servlets_and_http_messages.md",
+    "claim": "![서블릿이 URL 인코딩 폼에서는 요청 파라미터를 읽고 JSON에서는 본문 스트림을 해석하는 비교](image/02_servlet_form_and_json_input.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 요청 데이터 읽기 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§3.1 HTTP Protocol Parameters, §3.1.1 When Parameters Are Available 및 §3.13 문자 인코딩"
+    }
+  },
+  {
+    "page": "spring-mvc/02_jakarta_servlets_and_http_messages.md",
+    "claim": "![서블릿이 응답 커밋 전에 상태와 헤더를 정하고 Writer로 본문을 작성한 뒤 컨테이너가 클라이언트에 전송하는 순서](image/02_servlet_response_commit.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 응답 작성하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§5.1 Buffering, §5.2 Headers 및 §5.6 Internationalization의 응답 커밋과 인코딩"
+    }
+  },
+  {
+    "page": "spring-mvc/03_servlets_jsp_and_mvc_pattern.md",
+    "claim": "![서블릿 컨트롤러가 검색한 메모를 요청 속성으로 전달하고 JSP가 그 모델로 HTML을 만드는 흐름](image/03_servlet_controller_model_and_jsp.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 요청 처리와 화면 렌더링 분리하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§9 Dispatching Requests와 §9.4 The Forward Method의 동일 요청 전달"
+    }
+  },
+  {
+    "page": "spring-mvc/03_servlets_jsp_and_mvc_pattern.md",
+    "claim": "![메모 저장이 성공하면 서버가 303과 목록 URL을 보내고 브라우저가 목록을 GET으로 다시 조회하는 순서](image/03_post_redirect_get_notes.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "RFC 9110 · 저장 후 목록으로 이동하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.4",
+      "locator": "RFC 9110 §15.4.4의 303 See Other와 Location"
+    }
+  },
+  {
+    "page": "spring-mvc/04_building_a_front_controller_framework.md",
+    "claim": "![MiniFrontController가 경로로 PageHandler를 호출해 모델과 뷰 이름을 받은 뒤 메모 JSP로 포워드하는 흐름](image/04_mini_front_controller_route.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 경로를 모델과 뷰로 연결하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§9.4 The Forward Method와 §12 Mapping Requests to Servlets"
+    }
+  },
+  {
+    "page": "spring-mvc/04_building_a_front_controller_framework.md",
+    "claim": "![공통 진입점이 핸들러를 지원하는 어댑터를 고르고 어댑터가 해당 규약으로 핸들러를 실행하는 흐름](image/04_front_controller_adapter_selection.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 호출 규약이 늘어나면 어댑터 두기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html",
+      "locator": "Special Bean Types의 HandlerAdapter 역할"
+    }
+  },
+  {
+    "page": "spring-mvc/05_spring_mvc_request_dispatch_and_view_resolution.md",
+    "claim": "![Spring MVC에서 HandlerMapping이 요청을 처리할 핸들러를 정하고 HandlerAdapter가 인자를 준비해 호출하는 순서](image/05_handler_mapping_and_adapter_invocation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 핸들러 매핑과 호출 방식 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html",
+      "locator": "Special Bean Types의 HandlerMapping과 HandlerAdapter"
+    }
+  },
+  {
+    "page": "spring-mvc/05_spring_mvc_request_dispatch_and_view_resolution.md",
+    "claim": "![컨트롤러가 반환한 논리 뷰 이름 notes를 Spring MVC 뷰 리졸버가 JSP 경로로 해석하고 모델을 렌더링하는 흐름](image/05_logical_view_name_to_jsp.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 모델과 뷰 이름 반환하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/viewresolver.html",
+      "locator": "View Resolution의 InternalResourceViewResolver 설명"
+    }
+  },
+  {
+    "page": "spring-mvc/06_spring_mvc_request_binding_and_http_responses.md",
+    "claim": "![Spring MVC가 메서드와 경로 및 미디어 타입으로 핸들러를 고른 뒤 경로 값과 쿼리 또는 본문에서 컨트롤러 인자를 구성하는 흐름](image/06_mvc_request_mapping_and_arguments.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 요청 매핑과 데이터 위치 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-requestmapping.html",
+      "locator": "Mapping Requests의 URI Patterns, Consumable Media Types 및 Producible Media Types"
+    }
+  },
+  {
+    "page": "spring-mvc/06_spring_mvc_request_binding_and_http_responses.md",
+    "claim": "![메모 API가 POST 성공에 201과 Location을 반환하면 클라이언트가 해당 URL로 GET해 메모를 조회하는 흐름](image/06_create_note_then_fetch_location.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "RFC 9110 · JSON으로 메모 생성하고 조회하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2",
+      "locator": "RFC 9110 §15.3.2 201 Created의 Location으로 생성 자원 식별"
+    }
+  },
+  {
+    "page": "spring-mvc/06_spring_mvc_request_binding_and_http_responses.md",
+    "claim": "![HTTP 메서드, 경로, Content-Type, Accept를 대조하고 필요한 경우 Boot의 로거 설정으로 진단 로그를 확인하는 순서](image/06_request_mapping_diagnostics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · 요청 처리 경로 확인하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/features/logging.html",
+      "locator": "Logging의 Log Levels와 logging.level.<logger-name> 설정"
+    }
+  },
+  {
+    "page": "spring-mvc/07_thymeleaf_template_fundamentals.md",
+    "claim": "![컨트롤러가 모델과 뷰 이름을 제공하면 서버 템플릿이 표현식을 평가해 HTML을 생성하는 흐름](image/07_template_model_to_html.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Thymeleaf 3.1 · 모델 값을 HTML로 렌더링하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html",
+      "locator": "Getting Started의 SpringTemplateEngine, Views and View Resolvers"
+    }
+  },
+  {
+    "page": "spring-mvc/07_thymeleaf_template_fundamentals.md",
+    "claim": "![서버 템플릿이 메모 목록에 데이터가 있으면 행을 반복 렌더링하고 비어 있으면 빈 상태 문구를 표시하는 흐름](image/07_template_iteration_and_empty_state.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Thymeleaf 3.1 · 반복과 조건 절의 설명용 흐름",
+    "source": {
+      "url": "https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html",
+      "locator": "Iteration의 th:each 및 Conditional Evaluation의 th:if, Using and displaying variables"
+    }
+  },
+  {
+    "page": "spring-mvc/08_thymeleaf_spring_integration_and_forms.md",
+    "claim": "![GET에서 noteForm을 모델에 넣고 템플릿으로 입력 이름을 만든 뒤 POST에서 같은 모델 이름으로 바인딩하는 흐름](image/08_form_model_binding_round_trip.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Thymeleaf 3.1 · 폼 모델 연결하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form",
+      "locator": "Creating a Form의 Handling the command object와 Inputs"
+    }
+  },
+  {
+    "page": "spring-mvc/08_thymeleaf_spring_integration_and_forms.md",
+    "claim": "![체크 해제된 값을 브라우저가 보내지 않아도 폼의 숨은 마커를 읽은 Spring 바인더가 해제를 반영할 수 있는 흐름](image/08_unchecked_checkbox_field_marker.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Thymeleaf 3.1 · 체크박스와 선택 입력 절의 설명용 흐름",
+    "source": {
+      "url": "https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form",
+      "locator": "Creating a Form의 Checkbox Fields와 체크 해제용 숨은 입력"
+    }
+  },
+  {
+    "page": "spring-mvc/09_spring_mvc_messages_and_internationalization.md",
+    "claim": "![템플릿이 메시지 코드와 로케일로 MessageSource에서 해당 문구를 찾아 화면에 렌더링하는 흐름](image/09_message_code_to_localized_text.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 화면 문구를 메시지 코드로 관리하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/beans/context-introduction.html#context-functionality-messagesource",
+      "locator": "Internationalization using MessageSource의 코드·인자·Locale 조회"
+    }
+  },
+  {
+    "page": "spring-mvc/10_spring_mvc_form_validation_and_binding_errors.md",
+    "claim": "![입력값의 타입 변환이 실패하면 Spring이 후보 오류 코드를 만들고 템플릿에서 값을 복원해 사용자 메시지를 표시하는 흐름](image/10_binding_error_message_resolution.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 오류 코드를 사용자 메시지로 바꾸기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/validation/DefaultMessageCodesResolver.html",
+      "locator": "DefaultMessageCodesResolver의 필드 오류용 코드 생성 순서"
+    }
+  },
+  {
+    "page": "spring-mvc/11_spring_mvc_bean_validation.md",
+    "claim": "![폼 요청은 바인딩 후 검증 오류를 BindingResult에 담을 수 있고 JSON 요청은 역직렬화 후 검증 실패가 예외 처리 경로로 이어지는 비교](image/11_form_and_json_validation_paths.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 폼과 JSON 요청의 처리 차이 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-validation.html",
+      "locator": "Validation의 개별 모델·본문 인자 검증, BindingResult 및 메서드 검증"
+    }
+  },
+  {
+    "page": "spring-mvc/12_login_with_cookies_and_http_sessions.md",
+    "claim": "![브라우저의 쿠키 Max-Age와 서버의 세션 최대 비활성 시간이 별도로 적용되어 서로 다른 시점에 만료되는 흐름](image/12_independent_cookie_and_session_expiry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 쿠키 수명과 세션 타임아웃 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§7.1의 쿠키 세션 추적과 §7.5 Session Timeouts"
+    }
+  },
+  {
+    "page": "spring-mvc/12_login_with_cookies_and_http_sessions.md",
+    "claim": "![세션을 공유하는 서버 구성에서 다른 노드가 쿠키의 세션 식별자로 기존 상태를 조회하는 예시](image/12_session_scope_across_servers.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 세션 정보의 범위 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§7.7.2 Distributed Environments의 세션 이동과 공유"
+    }
+  },
+  {
+    "page": "spring-mvc/13_servlet_filters_and_spring_mvc_interceptors.md",
+    "claim": "![필터가 요청 체인을 감싸서 경과 시간을 재고 MVC 인터셉터가 핸들러 선택 후 컨트롤러 정보를 기록하는 동기 요청 예시](image/13_filter_timing_and_handler_logging.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 공통 처리의 적용 범위 정하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/interceptors.html",
+      "locator": "Interceptors의 경로 매핑과 요청 전후 콜백, HandlerInterceptor"
+    }
+  },
+  {
+    "page": "spring-mvc/13_servlet_filters_and_spring_mvc_interceptors.md",
+    "claim": "![필터가 넣은 요청 속성을 컨트롤러가 읽고 비동기 재디스패치에서 등록 조건에 따라 필터가 다시 실행되는 흐름](image/13_request_attribute_and_async_dispatch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 요청 속성과 재디스패치 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§2.3.3.3 Asynchronous processing과 §6.2.5 Filters and the RequestDispatcher"
+    }
+  },
+  {
+    "page": "spring-mvc/14_servlet_exception_dispatch_and_error_pages.md",
+    "claim": "![Spring Boot의 기본 오류 처리에서 HTML 응답 요청을 받아 상태별 템플릿이나 상태 범위 템플릿을 찾는 흐름](image/14_boot_error_page_selection.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Spring Boot의 오류 화면 연결하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/web/servlet.html#web.servlet.spring-mvc.error-handling",
+      "locator": "Error Handling의 /error 매핑과 Custom Error Pages"
+    }
+  },
+  {
+    "page": "spring-mvc/14_servlet_exception_dispatch_and_error_pages.md",
+    "claim": "![오류 처리 요청이 ERROR 필터 등록 범위에 들고 MVC의 오류 경로와 인터셉터 매핑이 맞으면 각각 실행되는 예시](image/14_error_dispatch_filter_and_interceptor.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Servlet 6.0 · 오류 처리 중 필터와 인터셉터의 실행 절의 설명용 흐름",
+    "source": {
+      "url": "https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0",
+      "locator": "§6.2.5 Filters and the RequestDispatcher의 dispatcher 매핑"
+    }
+  },
+  {
+    "page": "spring-mvc/15_spring_mvc_api_exception_handling.md",
+    "claim": "![DispatcherServlet이 컨트롤러 예외를 HandlerExceptionResolver 체인에 넘기고 처리 가능한 리졸버가 오류 응답을 만드는 흐름](image/15_mvc_exception_resolver_chain.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 예외가 HTTP 응답으로 바뀌는 위치 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/exceptionhandlers.html",
+      "locator": "Exceptions의 HandlerExceptionResolver 체인과 컨테이너 오류 처리"
+    }
+  },
+  {
+    "page": "spring-mvc/15_spring_mvc_api_exception_handling.md",
+    "claim": "![JSON 읽기와 DTO 검증의 서로 다른 예외를 ResponseEntityExceptionHandler 기반 조언이 공통 오류 응답 형식으로 바꾸는 흐름](image/15_standard_mvc_errors_to_problem_details.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 공통 요청 오류 묶기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html",
+      "locator": "Error Responses의 ResponseEntityExceptionHandler와 렌더링"
+    }
+  },
+  {
+    "page": "spring-mvc/16_spring_mvc_type_conversion_and_formatting.md",
+    "claim": "![Spring MVC가 경로 변수 문자열에 맞는 등록된 Converter를 골라 NoteId로 변환한 뒤 컨트롤러에 전달하는 흐름](image/16_path_variable_to_domain_id.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 문자열 요청 값을 도메인 타입으로 변환하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/validation/convert.html",
+      "locator": "Spring Type Conversion의 Converter SPI 및 ConversionService API"
+    }
+  },
+  {
+    "page": "spring-mvc/16_spring_mvc_type_conversion_and_formatting.md",
+    "claim": "![Formatter가 로케일에 맞춰 숫자를 문자열로 표시하고 제출된 문자열을 같은 로케일의 규칙으로 파싱하는 흐름](image/16_locale_format_print_parse.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 로케일을 사용해 표시하고 다시 읽기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/validation/format.html",
+      "locator": "Spring Field Formatting의 Printer와 Parser 및 Formatter 인터페이스"
+    }
+  },
+  {
+    "page": "spring-mvc/17_spring_mvc_multipart_file_uploads.md",
+    "claim": "![파일과 요청 전체 크기를 각각 확인한 뒤 정상 업로드를 서버가 정한 식별자로 저장하는 흐름](image/17_multipart_limits_and_storage_id.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · 크기 제한과 저장 경로 분리하기 절의 설명용 흐름",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html#application-properties.web.spring.servlet.multipart.max-file-size",
+      "locator": "애플리케이션 속성의 spring.servlet.multipart.max-file-size 및 max-request-size"
+    }
+  },
+  {
+    "page": "spring-mvc/17_spring_mvc_multipart_file_uploads.md",
+    "claim": "![다운로드 요청에서 서버가 파일의 식별자를 조회해 접근 권한을 확인한 뒤 Content-Disposition과 파일 본문을 보내는 흐름](image/17_authorized_attachment_download.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "RFC 6266 · 첨부 파일 조회와 다운로드 절의 설명용 흐름",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6266.html",
+      "locator": "RFC 6266 §4.2 Disposition Type 및 §4.3 Disposition Parameter filename"
+    }
+  },
+  {
     "page": "spring-db/01_jdbc_fundamentals_and_crud.md",
     "claim": "![JDBC의 ResultSet.next() 결과에 따라 계좌나 빈 결과를 만들고 반환 전에 조회 자원을 닫는 흐름](image/01_jdbc_account_lookup.png)",
     "checked_on": "2026-11-21",
