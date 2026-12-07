@@ -22,7 +22,9 @@ SELECT citus_add_node('citus-worker-2', 5432);
 SELECT * FROM citus_get_active_worker_nodes();
 ```
 
-**공식 문서** [PostgreSQL 대기 서버와 읽기 복제](https://www.postgresql.org/docs/current/hot-standby.html) · [Citus 멀티노드 설치](https://docs.citusdata.com/en/stable/installation/multi_node_debian.html) · [Citus 노드 등록 함수](https://docs.citusdata.com/en/stable/develop/api_udf.html#metadata-configuration-information)
+![읽기는 대기 서버, 분산 쿼리는 코디네이터와 워커, 예약 작업은 pg_cron에 연결하는 세 경로](image/07_choose_replica_shards_or_scheduled_sql.png)
+
+**공식 문서** [PostgreSQL 대기 서버와 읽기 복제](https://www.postgresql.org/docs/current/hot-standby.html) · [Citus 멀티노드 설치](https://docs.citusdata.com/en/stable/installation/multi_node_debian.html) · [Citus 노드 등록 함수](https://docs.citusdata.com/en/stable/develop/api_udf.html#metadata-configuration-information) · [pg_cron 작업 실행 방식](https://github.com/citusdata/pg_cron#how-pg_cron-works)
 
 ## 2. Citus 분산 테이블과 분산 쿼리
 
@@ -63,6 +65,8 @@ GROUP BY tenant_id;
 
 첫 쿼리는 분산 키의 값으로 대상 샤드를 좁힌다. 두 번째 쿼리는 여러 샤드에서 테넌트별 집계를 수행할 수 있다. 실행 계획의 `Task Count`를 비교하면 두 쿼리의 작업 범위를 확인할 수 있다. 같은 방식으로 배치된 테이블을 분산 키로 조인하면 관련 행을 같은 워커에서 처리할 수 있다.
 
+![tenant_id를 지정한 단일 샤드 조회와 여러 샤드의 테넌트별 집계 처리 범위를 비교하는 흐름](image/07_route_distributed_query_by_tenant.png)
+
 **공식 문서** [Citus 분산 테이블과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [Citus 분산 쿼리 처리](https://docs.citusdata.com/en/stable/develop/reference_processing.html)
 
 ## 3. pg_cron 설치와 작업 실행 방식
@@ -84,6 +88,8 @@ CREATE EXTENSION pg_cron;
 - `cron.schedule(작업명, 스케줄, SQL)`로 작업을 등록한다. `* * * * *`는 매분, `0 3 * * *`는 스케줄러 시간대 기준 매일 오전 3시다.
 - 기본 설정에서는 pg_cron이 libpq로 접속한다. 작업을 등록한 역할의 접속 인증과 SQL 실행 권한을 확인한다.
 - 같은 작업의 이전 실행이 끝나지 않았다면 다음 실행은 대기한다. 서로 다른 작업은 동시에 실행될 수 있다.
+
+![pg_cron에 등록한 SQL이 예약 시각에 실행되며 같은 작업의 이전 회차가 끝날 때까지 다음 회차가 대기하는 흐름](image/07_schedule_sql_and_wait_for_previous_run.png)
 
 **공식 문서** [pg_cron 설치와 연결 설정](https://github.com/citusdata/pg_cron#setting-up-pg_cron) · [pg_cron 작업 실행 방식](https://github.com/citusdata/pg_cron#how-pg_cron-works)
 
@@ -133,8 +139,6 @@ ORDER BY tenant_id, bucket_start;
 
 ![pg_cron이 코디네이터에서 완료된 직전 10분을 집계하는 SQL을 매분 실행한다. Citus는 코로케이션된 샤드에 작업을 전달하고 워커는 테넌트별 UTC 분 단위 건수를 계산하여 해당 결과 샤드에 업서트한다.](image/07_citus_cron_colocated_minute_rollup.png)
 
-그림의 근거 · [공식 문서](https://docs.citusdata.com/en/stable/develop/reference_dml.html#from-select-clause-distributed-rollups) · [pg_cron 작업 실행](https://github.com/citusdata/pg_cron#how-pg_cron-works) · [Citus DDL과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [PostgreSQL UTC 분 경계](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC)
-
 ```sql
 SELECT cron.schedule(
     'rollup-tenant-events',
@@ -163,4 +167,4 @@ ORDER BY d.start_time DESC
 LIMIT 10;
 ```
 
-**공식 문서** [Citus 분산 집계와 UPSERT](https://docs.citusdata.com/en/stable/develop/reference_dml.html#from-select-clause-distributed-rollups) · [PostgreSQL date_trunc](https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC) · [pg_cron 실행 이력](https://github.com/citusdata/pg_cron#monitoring-jobs)
+**공식 문서** [Citus · 분산 롤업](https://docs.citusdata.com/en/stable/develop/reference_dml.html#from-select-clause-distributed-rollups) · [pg_cron 작업 실행](https://github.com/citusdata/pg_cron#how-pg_cron-works) · [Citus DDL과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [PostgreSQL UTC 분 경계](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC) · [PostgreSQL date_trunc](https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC) · [pg_cron 실행 이력](https://github.com/citusdata/pg_cron#monitoring-jobs)
