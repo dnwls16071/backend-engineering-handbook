@@ -17,11 +17,9 @@ NGINX의 마스터 프로세스는 설정을 읽고 워커를 관리한다. 실�
 
 `worker_processes auto`는 워커 수를 사용 가능한 CPU 코어 수에 맞춰 구성할 때 쓴다. `worker_connections`에는 클라이언트와의 연결과 업스트림 서버와의 연결이 모두 포함된다. 실제 동시 연결 수에는 열린 파일 디스크립터 한도도 영향을 주므로, 이 값을 그대로 동시 사용자 수로 해석하기 어렵다.
 
-**공식 문서** [Apache prefork](https://httpd.apache.org/docs/2.4/mod/prefork.html) · [Apache worker](https://httpd.apache.org/docs/2.4/mod/worker.html) · [Apache event](https://httpd.apache.org/docs/2.4/mod/event.html) · [NGINX 시작 가이드](https://nginx.org/en/docs/beginners_guide.html) · [NGINX 연결 처리 방식](https://nginx.org/en/docs/events.html) · [NGINX 코어 지시어](https://nginx.org/en/docs/ngx_core_module.html#worker_connections)
-
 ![NGINX 마스터는 설정을 읽고 워커를 관리한다. 워커의 이벤트 루프는 연결 A와 C처럼 읽기 또는 쓰기가 준비된 연결을 처리하고, 대기 중인 연결은 다음 통지를 기다린다.](image/01_master_workers_and_connection_event_loop.png)
 
-그림의 근거 · [마스터와 워커의 역할](https://nginx.org/en/docs/beginners_guide.html) · [연결 처리 방식](https://nginx.org/en/docs/events.html)
+**공식 문서** [Apache prefork](https://httpd.apache.org/docs/2.4/mod/prefork.html) · [Apache worker](https://httpd.apache.org/docs/2.4/mod/worker.html) · [Apache event](https://httpd.apache.org/docs/2.4/mod/event.html) · [NGINX 시작 가이드](https://nginx.org/en/docs/beginners_guide.html) · [NGINX 연결 처리 방식](https://nginx.org/en/docs/events.html) · [NGINX 코어 지시어](https://nginx.org/en/docs/ngx_core_module.html#worker_connections)
 
 ## 2. 설치와 로컬 실습 환경 구성
 
@@ -63,7 +61,7 @@ nginx -p "$lab_dir/" -c nginx.conf -t &&
 
 `-p`로 실습용 경로를 지정하고 `-c`로 읽을 설정 파일을 선택한다. `events`에는 연결 처리에 관한 설정을, `http`에는 HTTP 서버 설정을 둔다. 마지막 명령에서 `version 1`이 출력되면 응답을 확인한 것이다.
 
-**공식 문서** [Ubuntu NGINX 설치](https://documentation.ubuntu.com/server/how-to/web-services/install-nginx/) · [Homebrew NGINX 패키지](https://formulae.brew.sh/formula/nginx) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html)
+![실습 디렉터리의 설정을 검사한 뒤 루프백에 NGINX를 띄우고 /health의 version 1 응답을 확인하는 순서](image/01_start_local_instance_and_check_health.png)
 
 ### 설정을 검사하고 무중단으로 반영하기
 
@@ -80,8 +78,6 @@ nginx -p "$lab_dir/" -c nginx.conf -t &&
 
 ![nginx -t를 통과하면 실습에서 리로드를 요청한다. 마스터가 새 설정 적용에 실패하면 기존 설정이 유지된다. 성공하면 새 워커가 시작되고, 기존 워커는 새 연결 수락을 멈춘 뒤 기존 클라이언트 처리를 마치고 종료한다.](image/01_graceful_reload_worker_handoff.png)
 
-그림의 근거 · [설정 리로드](https://nginx.org/en/docs/control.html#reconfiguration) · [설정 검사 옵션](https://nginx.org/en/docs/switches.html)
-
 리로드 신호를 보낸 직후에는 새 워커가 준비되는 중일 수 있다. 같은 URL에 새로 접속해 `version 2`가 응답되는지 확인한다. 반영되지 않으면 실습 디렉터리의 `error.log`를 확인한다.
 
 ```sh
@@ -91,4 +87,4 @@ nginx -p "$lab_dir/" -c nginx.conf -s quit
 
 Ubuntu에서 systemd로 관리하는 NGINX에는 `sudo nginx -t && sudo systemctl reload nginx`를 사용할 수 있다. 설정 리로드는 NGINX 워커를 교체한다. 프록시 뒤의 애플리케이션도 함께 배포한다면 새 인스턴스가 요청을 받을 준비를 마쳤는지, 기존 인스턴스의 처리 중인 요청이 끝났는지 확인하는 절차가 별도로 필요하다.
 
-**공식 문서** [NGINX 설정 리로드와 종료 신호](https://nginx.org/en/docs/control.html#reconfiguration) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html) · [Ubuntu NGINX 설정 반영](https://documentation.ubuntu.com/server/how-to/web-services/configure-nginx/)
+**공식 문서** [Ubuntu NGINX 설치](https://documentation.ubuntu.com/server/how-to/web-services/install-nginx/) · [Homebrew NGINX 패키지](https://formulae.brew.sh/formula/nginx) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html) · [설정 리로드](https://nginx.org/en/docs/control.html#reconfiguration) · [Ubuntu NGINX 설정 반영](https://documentation.ubuntu.com/server/how-to/web-services/configure-nginx/) · [NGINX 시작 가이드](https://nginx.org/en/docs/beginners_guide.html)
