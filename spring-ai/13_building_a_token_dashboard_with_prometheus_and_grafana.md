@@ -1,10 +1,10 @@
 # Building a Token Dashboard with Prometheus and Grafana
 
-Spring Boot 앱이 모델 호출 지표를 노출하면 Prometheus가 주기적으로 읽고 Grafana가 그래프로 보여 준다. Docker Compose에서 Prometheus는 `app:8080`, Grafana는 `prometheus:9090`으로 연결된다. 호스트에서는 루프백으로 테스트 API와 대시보드를 연다. [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/)
+Spring Boot 앱이 모델 호출 지표를 노출하면 Prometheus가 주기적으로 읽고 Grafana가 그래프로 보여 준다. Docker Compose에서 Prometheus는 `app:8080`, Grafana는 `prometheus:9090`으로 연결된다. 호스트에서는 루프백으로 테스트 API와 대시보드를 연다.
 
 ![Compose에서 Prometheus는 app의 Actuator를 스크레이프하고 Grafana는 Prometheus 서버를 조회한다. 토큰 사용량, 모델 호출 p95, HTTP 오류율은 서로 다른 시계열로 그린다.](image/13_compose_prometheus_grafana_token_dashboard.png)
 
-그림의 근거 · [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/) · [Prometheus 쿼리 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/)
+**공식 문서** [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/) · [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Prometheus 쿼리 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/)
 
 ## 1. Compose와 Prometheus 설정
 
@@ -85,7 +85,11 @@ docker compose config --quiet
 docker compose up -d
 ```
 
-Prometheus의 `http://localhost:9090/targets`에서 `spring-ai`가 `UP`인지 확인한다. Grafana의 `http://localhost:3000`에서 로그인한 뒤 Prometheus 데이터 소스로 패널을 추가한다. 최초 기본 자격 증명으로 로그인한 경우 화면에서 암호를 변경한다. [Grafana Docker 설치](https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/) · [Grafana Provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/)
+Prometheus의 `http://localhost:9090/targets`에서 `spring-ai`가 `UP`인지 확인한다. Grafana의 `http://localhost:3000`에서 로그인한 뒤 Prometheus 데이터 소스로 패널을 추가한다. 최초 기본 자격 증명으로 로그인한 경우 화면에서 암호를 변경한다.
+
+![Compose 안에서 Prometheus가 채팅 앱의 Actuator를 스크레이프하고 Grafana가 시작 시 데이터 소스를 등록하는 흐름](image/13_compose_scrape_and_grafana_provisioning.png)
+
+**공식 문서** [Grafana Docker 설치](https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/) · [Grafana Provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/) · [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) · [Prometheus · Configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config)
 
 ## 2. 토큰, 지연, 오류 패널
 
@@ -125,4 +129,8 @@ sum(rate(http_server_requests_seconds_count{
 }[5m]))
 ```
 
-토큰 패널의 단위는 토큰, 지연은 초, 오류는 0~1 범위의 비율로 설정한다. 요청이 없는 구간이나 아직 5xx 시계열이 없는 구간은 빈 값으로 나타날 수 있다. `increase`는 스크레이프 사이 값을 추정하므로 집계값에 소수점이 생길 수 있다. 개별 요청의 사용량은 [비용 비교 실습](14_analyzing_and_controlling_rag_token_costs.md)의 응답 메타데이터에서 확인한다. [Prometheus Query Functions](https://prometheus.io/docs/prometheus/latest/querying/functions/)
+토큰 패널의 단위는 토큰, 지연은 초, 오류는 0~1 범위의 비율로 설정한다. 요청이 없는 구간이나 아직 5xx 시계열이 없는 구간은 빈 값으로 나타날 수 있다. `increase`는 스크레이프 사이 값을 추정하므로 집계값에 소수점이 생길 수 있다. 개별 요청의 사용량은 [비용 비교 실습](14_analyzing_and_controlling_rag_token_costs.md)의 응답 메타데이터에서 확인한다.
+
+![Grafana가 충분한 스크레이프 표본으로 토큰 증가량과 모델 p95와 채팅 API 오류 비율을 각각 질의하는 흐름](image/13_token_latency_and_error_panels.png)
+
+**공식 문서** [Prometheus Query Functions](https://prometheus.io/docs/prometheus/latest/querying/functions/)
