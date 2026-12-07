@@ -11,7 +11,11 @@ Spring Batch 5.2의 카탈로그 적재를 예로 들어 Processor, Step, Job에
 | 개별 Step | `JobLauncherTestUtils.launchStep(name, parameters)` | 해당 단계의 읽기·쓰기·스킵 건수와 출력 데이터가 맞는다. |
 | 전체 Job | `JobLauncherTestUtils.launchJob(parameters)` | 실제 Flow를 타고 종료되며, 실패 후 같은 인스턴스를 재시작하면 체크포인트부터 이어진다. |
 
-`@SpringBatchTest`는 테스트 유틸리티와 Job·Step 스코프 리스너를 등록한다. Job 빈이 여러 개면 `setJob(...)`으로 검증할 대상을 정한다. Step 스코프만 검증할 때는 `doInStepScope(...)`에 필요한 `StepExecution`을 전달한다. `ItemStream` Reader를 직접 호출하는 테스트는 `open(...)`과 `close()`도 책임진다. [Spring Batch 5.2 · Unit Testing](https://docs.spring.io/spring-batch/reference/5.2/testing.html) · [StepScopeTestUtils API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/test/StepScopeTestUtils.html)
+`@SpringBatchTest`는 테스트 유틸리티와 Job·Step 스코프 리스너를 등록한다. Job 빈이 여러 개면 `setJob(...)`으로 검증할 대상을 정한다. Step 스코프만 검증할 때는 `doInStepScope(...)`에 필요한 `StepExecution`을 전달한다. `ItemStream` Reader를 직접 호출하는 테스트는 `open(...)`과 `close()`도 책임진다.
+
+![직접 Processor 테스트와 StepScope 테스트 및 실제 Step이나 Job 실행에서 각각 검증할 결과를 보여 주는 흐름](image/24_batch_test_slices_and_state.png)
+
+**공식 문서** [Spring Batch 5.2 · Unit Testing](https://docs.spring.io/spring-batch/reference/5.2/testing.html) · [StepScopeTestUtils API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/test/StepScopeTestUtils.html)
 
 ## 2. DB 오류로 청크 롤백과 재시작을 검증한다
 
@@ -60,13 +64,13 @@ class CatalogRestartTest {
 }
 ```
 
-실패한 첫 실행과 재시작 사이에는 입력과 메타데이터를 그대로 둔다. `JobRepositoryTestUtils.removeJobExecutions()`은 격리된 테스트 저장소의 정리가 필요할 때 사용한다. Spring Boot에서 Job을 테스트가 직접 시작한다면 `spring.batch.job.enabled=false`로 자동 실행을 끌 수 있다. [Spring Batch 5.2 · Testing](https://docs.spring.io/spring-batch/reference/5.2/testing.html) · [JobRepositoryTestUtils API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/test/JobRepositoryTestUtils.html) · [Spring Boot 3.4 · Batch Applications](https://docs.spring.io/spring-boot/3.4/how-to/batch.html)
+실패한 첫 실행과 재시작 사이에는 입력과 메타데이터를 그대로 둔다. `JobRepositoryTestUtils.removeJobExecutions()`은 격리된 테스트 저장소의 정리가 필요할 때 사용한다. Spring Boot에서 Job을 테스트가 직접 시작한다면 `spring.batch.job.enabled=false`로 자동 실행을 끌 수 있다.
 
 Spring Batch 5.2.2와 Docker의 PostgreSQL 17에서 이 JUnit 테스트가 통과했다. 첫 실행에서 DB 제약 위반이 발생해 ID 1·2만 남았고, 같은 JobInstance로 재시작하자 ID 1~4가 모두 한 번씩 저장됐다.
 
 ![DB 제약 위반 뒤 첫 청크의 ID 1과 2만 남는다. 같은 인스턴스로 새 실행을 시작하면 ID 3과 4를 저장한다. 두 실행 ID와 인스턴스 ID, 상태, 최종 업무 행을 모두 확인한다.](image/24_restartability_integration_test_database_evidence.png)
 
-그림의 근거 · [Spring Batch 테스트](https://docs.spring.io/spring-batch/reference/5.2/testing.html) · [Step 재시작](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)
+**공식 문서** [Spring Batch 5.2 · Testing](https://docs.spring.io/spring-batch/reference/5.2/testing.html) · [JobRepositoryTestUtils API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/test/JobRepositoryTestUtils.html) · [Spring Boot 3.4 · Batch Applications](https://docs.spring.io/spring-boot/3.4/how-to/batch.html) · [Spring Batch 테스트](https://docs.spring.io/spring-batch/reference/5.2/testing.html) · [Step 재시작](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)
 
 ## 3. 마지막 검증에서 볼 항목
 
@@ -77,3 +81,7 @@ Spring Batch 5.2.2와 Docker의 PostgreSQL 17에서 이 JUnit 테스트가 통�
 - **운영 확인**. 실행 ID로 마지막 Step, 실패 원인, 원래 식별 파라미터를 찾고 동일 인스턴스를 재시작할 수 있다.
 
 관련 문서 [Spring Batch Testing and Operations](12_spring_batch_testing_and_operations.md) · [Spring Batch Job Launching, Operations, and Flow Control](22_spring_batch_job_launching_operations_and_flow_control.md) · [Spring Batch Parallel and Distributed Processing](23_spring_batch_parallel_and_distributed_processing.md)
+
+![정상 실행과 오류 분류 및 중간 실패 복구를 실제 업무 키와 실행 메타데이터로 대조하는 흐름](image/24_final_batch_restart_acceptance_checks.png)
+
+**공식 문서** [Spring Batch 5.2 · Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html) · [Spring Batch 5.2 · Testing](https://docs.spring.io/spring-batch/reference/5.2/testing.html) · [Spring Batch 5.2 · Advanced Metadata Usage](https://docs.spring.io/spring-batch/reference/5.2/job/advanced-meta-data.html)
