@@ -13,6 +13,8 @@ NGINX가 요청을 처리할 때 어느 `server`를 고르는지, 선택한 URI�
 
 URL 구조가 디렉터리 구조와 같으면 `root`가 간단하다. URL 접두어와 실제 디렉터리 이름이 다르면 `alias`로 매핑할 수 있다. 디렉터리 접두어를 매핑할 때는 예제처럼 `location /downloads/`와 `alias shared/` 양쪽을 `/`로 끝낸다. 여기서 상대 파일 경로는 실습에서 `nginx -p`로 지정한 디렉터리를 기준으로 한다.
 
+![NGINX가 root로 URI 경로를 덧붙이고 alias로 일치한 접두어를 바꿔 각각 파일을 응답하는 순서](image/03_serve_static_files_with_root_and_alias.png)
+
 **공식 문서** [root](https://nginx.org/en/docs/http/ngx_http_core_module.html#root) · [alias](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias) · [location 매칭](https://nginx.org/en/docs/http/ngx_http_core_module.html#location)
 
 ## 2. 여러 도메인을 호스팅하는 가상 서버
@@ -23,11 +25,9 @@ URL 구조가 디렉터리 구조와 같으면 `root`가 간단하다. URL 접�
 - 일치하는 이름이 없으면 해당 주소와 포트의 `default_server`가 요청을 맡는다. 명시하지 않으면 그 주소와 포트에 대해 처음 선언된 `server`가 기본 서버가 된다.
 - 실습의 `server_name _;`는 예시 이름이다. 미등록 호스트를 받는 동작은 `listen`의 `default_server`가 결정한다.
 
-**공식 문서** [NGINX의 요청 처리 순서](https://nginx.org/en/docs/http/request_processing.html) · [server_name 규칙](https://nginx.org/en/docs/http/server_names.html) · [listen과 default_server](https://nginx.org/en/docs/http/ngx_http_core_module.html#listen)
-
 ![예제의 같은 주소와 포트에서 Host가 docs.test이면 요청 URI로 파일 경로를 고르고, status.test이면 별도 응답을 보낸다. 이름이 일치하지 않으면 default_server가 404를 반환한다. root는 URI 경로를 덧붙이고 alias는 일치한 접두어를 바꾼다.](image/03_virtual_server_selection_and_static_paths.png)
 
-그림의 근거 · [가상 서버 선택](https://nginx.org/en/docs/http/request_processing.html) · [root 경로 매핑](https://nginx.org/en/docs/http/ngx_http_core_module.html#root) · [alias 경로 매핑](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias)
+**공식 문서** [NGINX의 요청 처리 순서](https://nginx.org/en/docs/http/request_processing.html) · [server_name 규칙](https://nginx.org/en/docs/http/server_names.html) · [listen과 default_server](https://nginx.org/en/docs/http/ngx_http_core_module.html#listen) · [root 경로 매핑](https://nginx.org/en/docs/http/ngx_http_core_module.html#root) · [alias 경로 매핑](https://nginx.org/en/docs/http/ngx_http_core_module.html#alias)
 
 ## 3. 클라이언트 리다이렉트와 내부 rewrite
 
@@ -41,11 +41,9 @@ URL 구조가 디렉터리 구조와 같으면 `root`가 간단하다. URL 접�
 
 정규식으로 URI를 바꾸는 `rewrite`는 `last`로 새 `location`을 찾게 하거나 `break`로 현재 블록에서 처리를 이어갈 수 있다. `last`로 돌아간 위치에서 같은 규칙이 반복 적용되면, NGINX는 URI 재검색을 최대 10회 시도한 뒤 500을 반환할 수 있다.
 
-**공식 문서** [NGINX rewrite 모듈](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) · [$args와 $is_args](https://nginx.org/en/docs/http/ngx_http_core_module.html#variables) · [RFC 9110 리다이렉션 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx)
-
 ![실습에서 /old-guide는 308과 Location을 보내고, 클라이언트가 이를 따르면 /guide.txt로 새 요청을 보낸다. /internal-guide는 rewrite last가 NGINX 내부에서 /guide.txt로 URI를 바꾸고 location을 다시 선택해 원래 요청에 응답한다.](image/03_redirect_round_trip_vs_internal_rewrite.png)
 
-그림의 근거 · [rewrite 동작](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) · [HTTP 308](https://www.rfc-editor.org/rfc/rfc9110.html#name-308-permanent-redirect) · [상대 Location](https://nginx.org/en/docs/http/ngx_http_core_module.html#absolute_redirect)
+**공식 문서** [NGINX rewrite 모듈](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) · [$args와 $is_args](https://nginx.org/en/docs/http/ngx_http_core_module.html#variables) · [RFC 9110 리다이렉션 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx) · [HTTP 308](https://www.rfc-editor.org/rfc/rfc9110.html#name-308-permanent-redirect) · [상대 Location](https://nginx.org/en/docs/http/ngx_http_core_module.html#absolute_redirect)
 
 ## 4. 실습 · 같은 포트에서 두 사이트와 URL 두 가지 처리하기
 
@@ -137,4 +135,6 @@ nginx -p "$lab_dir/" -c nginx.conf -s quit
 
 정적 파일 두 개가 각각 `root`와 `alias` 경로에서 제공되고, `status.test`에는 별도 응답이 나온다. 등록하지 않은 호스트는 404를 받는다. `/old-guide`는 308과 `Location: /guide.txt?lang=ko`를 반환한다. `/internal-guide`는 200과 `current guide` 본문을 반환한다. 이때 `X-Lab-Route: guide` 헤더는 NGINX가 변경된 URI로 `location = /guide.txt`를 다시 선택했음을 보여준다.
 
-**공식 문서** [absolute_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#absolute_redirect) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html)
+![루프백에 연결해 Host를 바꿔 사이트를 검증하고 308 Location과 내부 rewrite 확인 헤더를 비교하는 순서](image/03_verify_virtual_hosts_and_redirects_locally.png)
+
+**공식 문서** [absolute_redirect](https://nginx.org/en/docs/http/ngx_http_core_module.html#absolute_redirect) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html) · [NGINX의 요청 처리 순서](https://nginx.org/en/docs/http/request_processing.html) · [NGINX rewrite 모듈](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html) · [add_header 상속 규칙](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header)
