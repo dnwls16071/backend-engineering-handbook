@@ -15,6 +15,8 @@ Redis의 Geospatial 인덱스는 좌표를 인코딩한 점수와 멤버를 Sort
 
 `GEOADD`가 허용하는 경도는 `-180`부터 `180`, 위도는 약 `-85.05112878`부터 `85.05112878`까지다. 이미 저장된 매장을 중심으로 검색한다면 `GEOSEARCH`에서 `FROMMEMBER`로 해당 ID를 지정할 수 있다.
 
+![카페 ID에 경도와 위도를 저장하고 GEOPOS와 GEODIST로 저장된 두 카페 위치와 거리를 읽는 흐름](image/08_geo_index_add_position_and_distance.png)
+
 **공식 문서** [Redis Geospatial](https://redis.io/docs/latest/develop/data-types/geospatial/) · [GEOADD](https://redis.io/docs/latest/commands/geoadd/) · [GEOPOS](https://redis.io/docs/latest/commands/geopos/) · [GEODIST](https://redis.io/docs/latest/commands/geodist/)
 
 ## 2. 현재 위치에서 1km 이내 카페 검색하기
@@ -44,6 +46,8 @@ GEOSEARCH lab:geo:cafes FROMLONLAT 127.0276 37.4979 BYRADIUS 1 km ASC COUNT 10 W
 
 이 거리는 두 좌표 사이의 지리적 거리다. 도보나 차량으로 이동하는 거리가 요구되면 경로를 별도로 계산한다.
 
+![사용자 좌표를 중심으로 GEOSEARCH하고 반경 안의 station과 office를 거리순으로 받는 흐름](image/08_geosearch_current_location_within_one_km.png)
+
 **공식 문서** [GEOSEARCH의 검색 범위, 정렬과 반환값](https://redis.io/docs/latest/commands/geosearch/)
 
 ## 3. 검색 결과에 카페 정보 붙이기
@@ -61,8 +65,6 @@ API에서는 현재 좌표의 범위를 검사하고, `GEOSEARCH` 결과를 받�
 
 ![카페 좌표를 GEOADD로 인덱스에 기록한다. 현재 좌표에서 반경 1km로 GEOSEARCH하면 cafe:station 약 69m, cafe:office 약 662m 순으로 반환되며 cafe:north는 반경 밖이다. API는 각 결과의 카페 ID로 Redis Hash의 이름과 주소를 읽는다.](image/08_geosearch_radius_and_cafe_details.png)
 
-그림의 근거 · [Redis 공식 문서](https://redis.io/docs/latest/commands/geosearch/) · [GEOADD](https://redis.io/docs/latest/commands/geoadd/) · [HMGET](https://redis.io/docs/latest/commands/hmget/)
-
 카페가 이전하면 같은 ID의 좌표를 `GEOADD`로 갱신한다. 폐점한 카페의 위치를 인덱스에서 제거할 때는 `ZREM`을 사용한다. 위치와 상세 정보를 별도 키에 둔다면 매장 변경 시 두 데이터를 함께 관리한다. [Redis Hash 사용법](01_redis_data_structures_and_usage_patterns.md)
 
-**공식 문서** [HMGET](https://redis.io/docs/latest/commands/hmget/) · [ZREM](https://redis.io/docs/latest/commands/zrem/)
+**공식 문서** [Redis 공식 문서](https://redis.io/docs/latest/commands/geosearch/) · [GEOADD](https://redis.io/docs/latest/commands/geoadd/) · [HMGET](https://redis.io/docs/latest/commands/hmget/) · [ZREM](https://redis.io/docs/latest/commands/zrem/)
