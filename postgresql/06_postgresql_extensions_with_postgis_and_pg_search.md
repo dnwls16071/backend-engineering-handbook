@@ -8,6 +8,8 @@ PostgreSQL 확장으로 데이터 타입, SQL 함수, 연산자, 인덱스 방�
 
 확장에 따라 서버에 제어 파일과 SQL 스크립트, 공유 라이브러리가 필요하다. 서버에서 파일을 준비하면 `CREATE EXTENSION`으로 현재 데이터베이스에 객체를 등록할 수 있다. 같은 서버에 데이터베이스가 여러 개 있다면 필요한 데이터베이스마다 활성화한다.
 
+![PostgreSQL 서버 파일을 준비하고 필요한 데이터베이스에서 CREATE EXTENSION으로 객체를 등록하는 흐름](image/06_extension_files_to_database_objects.png)
+
 **공식 문서** [PostgreSQL 확장 패키징](https://www.postgresql.org/docs/current/extend-extensions.html) · [CREATE EXTENSION](https://www.postgresql.org/docs/current/sql-createextension.html)
 
 ## 2. 실습 환경 준비하고 확장 상태 확인하기
@@ -33,6 +35,8 @@ ORDER BY extname;
 ```
 
 `pg_available_extensions`에 행은 있고 `installed_version`이 `NULL`이면, 서버에서 사용할 수 있으나 현재 데이터베이스에서는 활성화 전이다. `pg_extension`은 현재 데이터베이스에 설치된 확장과 버전을 보여준다. ParadeDB에서 `CREATE EXTENSION pg_search CASCADE`를 실행하면 서버에 준비되어 있는 의존 확장 `vector`도 필요한 경우 함께 활성화한다.
+
+![확장 패키지와 필요한 시작 설정을 준비하고 대상 DB의 제공 목록과 설치 목록을 대조하는 흐름](image/06_distinguish_available_and_installed_extensions.png)
 
 **공식 문서** [pg_available_extensions](https://www.postgresql.org/docs/current/view-pg-available-extensions.html) · [pg_extension](https://www.postgresql.org/docs/current/catalog-pg-extension.html) · [PostGIS 설치와 활성화](https://postgis.net/documentation/getting_started/) · [ParadeDB 로컬 설치](https://www.paradedb.com/docs/start/install) · [기존 PostgreSQL에 pg_search 설치](https://www.paradedb.com/docs/operate/deploy/self-hosted/extension)
 
@@ -66,6 +70,8 @@ VALUES
     (3, 'North Store', ST_SetSRID(ST_MakePoint(127.0440, 37.5110), 4326)::geography);
 ```
 
+![이미 경위도인 좌표로 Point를 만들고 SRID 4326을 부여해 geography에 저장하는 흐름](image/06_postgis_point_srid_and_geography.png)
+
 **공식 문서** [PostGIS 공간 타입과 좌표계](https://postgis.net/docs/using_postgis_dbmanagement.html) · [ST_MakePoint](https://postgis.net/docs/ST_MakePoint.html) · [ST_SetSRID와 좌표 변환의 차이](https://postgis.net/docs/ST_SetSRID.html)
 
 ## 4. 1km 이내 매장 조회와 GiST 인덱스
@@ -91,9 +97,7 @@ LIMIT 10;
 
 ![PostGIS 지리 반경 쿼리에서 GiST를 쓰면 경계 상자로 후보를 좁힐 수 있고, 순차 스캔을 선택하면 테이블을 읽으며 조건을 평가한다. ST_DWithin을 통과한 Station Store와 Office Store를 ST_Distance의 미터 거리 순서로 반환한다.](image/06_postgis_gist_candidates_and_exact_distance.png)
 
-그림의 근거 · [공식 문서](https://postgis.net/docs/ST_DWithin.html) · [PostGIS 거리 반환값](https://postgis.net/docs/ST_Distance.html) · [PostgreSQL 실행 계획](https://www.postgresql.org/docs/18/using-explain.html)
-
-**공식 문서** [PostGIS 공간 인덱스](https://postgis.net/docs/using_postgis_dbmanagement.html) · [ST_DWithin](https://postgis.net/docs/ST_DWithin.html) · [ST_Distance](https://postgis.net/docs/ST_Distance.html)
+**공식 문서** [PostGIS · ST_DWithin](https://postgis.net/docs/ST_DWithin.html) · [PostGIS 거리 반환값](https://postgis.net/docs/ST_Distance.html) · [PostgreSQL 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostGIS 공간 인덱스](https://postgis.net/docs/using_postgis_dbmanagement.html)
 
 ## 5. pg_search로 PostgreSQL 안에서 전문 검색하기
 
@@ -130,5 +134,7 @@ LIMIT 10;
 - `pdb.score(id)`는 검색 조건을 만족하는 행의 관련도를 반환한다. 예제에서는 점수가 같은 경우 ID로 순서를 정한다.
 - 토크나이저에 따라 같은 문장도 다른 단위로 검색된다. 한국어 검색이라면 Lindera 한국어 사전 같은 선택지를 실제 문장과 검색어로 비교하고 인덱스를 만든다.
 - 검색을 같은 서버에서 처리하면 쓰기와 검색이 CPU, 메모리, 저장 장치를 공유한다. 검색 지연과 함께 인덱스 크기, 쓰기 지연, 확장 업그레이드 절차를 확인한다.
+
+![ParadeDB에서 글의 본문 인덱스를 만들고 모든 토큰이 맞는 문서를 BM25 점수와 ID로 정렬하는 흐름](image/06_paradedb_token_matches_and_bm25_score.png)
 
 **공식 문서** [ParadeDB 인덱스 생성](https://www.paradedb.com/docs/reference/indexing/create-index) · [검색 토큰 매칭](https://www.paradedb.com/docs/reference/full-text/match) · [BM25 점수](https://www.paradedb.com/docs/reference/full-text/score) · [Lindera 토크나이저](https://www.paradedb.com/docs/reference/tokenizers/available-tokenizers/lindera)
