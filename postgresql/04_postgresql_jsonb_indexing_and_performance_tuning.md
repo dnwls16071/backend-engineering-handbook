@@ -24,6 +24,10 @@ FROM generate_series(1, 200000) AS sample(n);
 ANALYZE payment_events;
 ```
 
+![200,000개 정수에서 결제 이벤트 시각과 JSONB 속성을 만든 뒤 ANALYZE로 플래너 통계를 준비하는 순서](image/04_seed_payment_events_and_collect_statistics.png)
+
+**공식 문서** [PostgreSQL generate_series](https://www.postgresql.org/docs/18/functions-srf.html) · [PostgreSQL JSON 함수](https://www.postgresql.org/docs/18/functions-json.html) · [PostgreSQL ANALYZE](https://www.postgresql.org/docs/18/sql-analyze.html)
+
 ## 1. JSONB와 GIN 역인덱스
 
 `json`은 입력 텍스트를 저장하고 읽을 때 파싱한다. `jsonb`는 입력을 분해한 형식으로 저장하며 GIN 인덱스를 지원한다. 자주 필터링하거나 조인하는 계좌 ID와 시각은 일반 열로 두고, 이벤트 유형에 따라 달라지는 부가 값은 `payload`에 둘 수 있다.
@@ -51,11 +55,9 @@ PostgreSQL 18.4 실습에서는 GIN의 `Bitmap Index Scan`으로 후보를 찾�
 
 ![PostgreSQL 18.4 실습에서 JSONB 포함 검색은 jsonb_path_ops GIN의 Bitmap Index Scan으로 후보 위치를 모으고, Bitmap Heap Scan으로 실제 행을 읽어 포함 조건을 재검사한다. COUNT는 통과한 환불 이벤트 2,061건을 집계한다.](image/04_jsonb_gin_bitmap_and_heap_recheck.png)
 
-그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING) · [PostgreSQL 18 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 18 JSONB GIN 소스](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/utils/adt/jsonb_gin.c)
-
 특정 JSON 필드를 텍스트로 꺼내 `payload ->> 'type' = 'refund'`로 자주 비교한다면 그 표현식을 대상으로 B-tree 인덱스를 검토한다. 쿼리에서 쓰는 표현식과 연산자가 인덱스의 지원 범위에 들어가는지 확인한다.
 
-**공식 문서** [JSON 타입과 JSONB 인덱싱](https://www.postgresql.org/docs/current/datatype-json.html) · [JSON 함수와 연산자](https://www.postgresql.org/docs/current/functions-json.html) · [표현식 인덱스](https://www.postgresql.org/docs/current/indexes-expressional.html)
+**공식 문서** [PostgreSQL 18 · JSONB 인덱싱](https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING) · [PostgreSQL 18 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 18 JSONB GIN 소스](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/utils/adt/jsonb_gin.c) · [JSON 타입과 JSONB 인덱싱](https://www.postgresql.org/docs/current/datatype-json.html) · [JSON 함수와 연산자](https://www.postgresql.org/docs/current/functions-json.html) · [표현식 인덱스](https://www.postgresql.org/docs/current/indexes-expressional.html)
 
 ## 2. 조회 조건에 맞는 인덱스 고르기
 
@@ -71,6 +73,8 @@ PostgreSQL 18.4 실습에서는 GIN의 `Bitmap Index Scan`으로 후보를 찾�
 | BRIN | 시각처럼 값의 순서가 실제 페이지 저장 순서와 잘 맞는 대형 테이블의 범위 조회 |
 
 복합 B-tree 인덱스는 `account_id = 42`처럼 앞 열을 동등 조건으로 고정하고, 뒤 열에 범위나 정렬을 적용하는 조회에 적합하다. 예를 들어 `(account_id, occurred_at DESC, id DESC)`는 계좌별 최신 목록의 조건과 정렬을 한 번에 지원한다.
+
+![최신 계좌별 조회의 동등 조건과 정렬을 복합 B-tree 후보로 연결하고 다른 연산 조건은 별도 인덱스를 검토하는 흐름](image/04_choose_index_for_predicate_and_order.png)
 
 **공식 문서** [PostgreSQL 인덱스 유형](https://www.postgresql.org/docs/current/indexes-types.html) · [다중 열 인덱스](https://www.postgresql.org/docs/current/indexes-multicolumn.html)
 
@@ -108,7 +112,9 @@ PostgreSQL 18.4에서 두 쿼리 모두 같은 순서로 20행을 반환했다. 
 
 `EXPLAIN ANALYZE`는 쿼리를 실제 실행한다. 변경 쿼리를 조사할 때는 부작용을 통제할 수 있는 환경에서 실행한다. 작은 테이블이나 대부분의 행을 읽는 조건에서는 순차 스캔이 더 저렴할 수 있다.
 
-**공식 문서** [EXPLAIN 실행 계획 읽기](https://www.postgresql.org/docs/current/using-explain.html) · [EXPLAIN 명령](https://www.postgresql.org/docs/current/sql-explain.html)
+![계좌 42의 최신 거래 20건을 같은 조건에서 실행하고 순차 스캔·정렬과 복합 인덱스 경로를 비교하는 실습](image/04_compare_execution_before_and_after_timeline_index.png)
+
+**공식 문서** [EXPLAIN 실행 계획 읽기](https://www.postgresql.org/docs/current/using-explain.html) · [EXPLAIN 명령](https://www.postgresql.org/docs/current/sql-explain.html) · [PostgreSQL 18 실행 계획](https://www.postgresql.org/docs/18/using-explain.html)
 
 ## 4. 쿼리와 인덱스 최적화 전략
 
@@ -120,6 +126,8 @@ PostgreSQL 18.4에서 두 쿼리 모두 같은 순서로 20행을 반환했다. 
 | 일부 열만 반환하는 반복 조회에서 테이블 접근이 많음 | `INCLUDE`로 반환 열을 인덱스에 추가하는 방식을 검토한다. Index-Only Scan의 효과는 힙 페이지의 가시성 상태에 따라 달라지므로 `Heap Fetches`도 확인한다. |
 
 운영 중 인덱스를 추가할 때는 쓰기 영향도 고려한다. `CREATE INDEX CONCURRENTLY`는 인덱스를 만드는 동안 일반적인 쓰기를 허용하지만, 더 많은 작업과 대기 시간이 들 수 있으며 트랜잭션 블록 밖에서 실행해야 한다.
+
+![반복 조회의 표현식과 상태 조건을 인덱스 정의에 맞추고 INCLUDE의 효과를 Heap Fetches로 확인하는 흐름](image/04_match_index_predicate_expression_or_payload.png)
 
 **공식 문서** [표현식 인덱스](https://www.postgresql.org/docs/current/indexes-expressional.html) · [부분 인덱스](https://www.postgresql.org/docs/current/indexes-partial.html) · [Index-Only Scan과 INCLUDE](https://www.postgresql.org/docs/current/indexes-index-only-scans.html) · [CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html)
 
@@ -140,5 +148,7 @@ FROM pg_stat_statements
 ORDER BY total_exec_time DESC
 LIMIT 10;
 ```
+
+![누적 비용으로 개선 쿼리를 고른 뒤 실행 중 대기와 행 추정 오차를 분리해서 확인하는 순서](image/04_diagnose_query_waits_and_statistics.png)
 
 **공식 문서** [pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html) · [pg_stat_activity와 대기 이벤트](https://www.postgresql.org/docs/current/monitoring-stats.html) · [VACUUM과 통계 갱신](https://www.postgresql.org/docs/current/routine-vacuuming.html)
