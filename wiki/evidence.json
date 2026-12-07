@@ -137122,5 +137122,495 @@
       "url": "https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html#assign(java.util.Collection)",
       "locator": "KafkaConsumer.assign"
     }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![QTask 경로로 조건과 정렬을 조립한 뒤 EntityManager에 JPQL을 넘기고 SQL 결과를 작업 목록으로 받는 흐름](image/01_qtype_predicates_and_query_execution.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 조회 조건과 결과 타입 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java",
+      "locator": "JPAQuery 생성과 EntityManager 연결"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![QTask 경로로 조건과 정렬을 조립한 뒤 EntityManager에 JPQL을 넘기고 SQL 결과를 작업 목록으로 받는 흐름](image/01_qtype_predicates_and_query_execution.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 조회 조건과 결과 타입 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java",
+      "locator": "DefaultQueryMetadata의 addWhere와 AND 결합"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![QTask 경로로 조건과 정렬을 조립한 뒤 EntityManager에 JPQL을 넘기고 SQL 결과를 작업 목록으로 받는 흐름](image/01_qtype_predicates_and_query_execution.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 조회 조건과 결과 타입 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java",
+      "locator": "AbstractJPAQuery의 createQuery와 fetch"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![LEFT JOIN ON에서 작업 행을 유지하는 결과와 LEFT FETCH JOIN에서 연관 프로젝트를 함께 로딩하는 흐름](image/01_left_join_on_and_fetch_join.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 연관관계 조인과 페치 조인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/JPAQueryBase.java",
+      "locator": "JPAQueryBase의 FETCH 조인 플래그"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![LEFT JOIN ON에서 작업 행을 유지하는 결과와 LEFT FETCH JOIN에서 연관 프로젝트를 함께 로딩하는 흐름](image/01_left_join_on_and_fetch_join.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Hibernate 6.6 · 연관관계 조인과 페치 조인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#explicit-fetch-join",
+      "locator": "연관 로딩과 컬렉션 페치 조인 제약"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![LEFT JOIN ON에서 작업 행을 유지하는 결과와 LEFT FETCH JOIN에서 연관 프로젝트를 함께 로딩하는 흐름](image/01_left_join_on_and_fetch_join.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Persistence 3.1 · 연관관계 조인과 페치 조인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1",
+      "locator": "LEFT JOIN ON과 WHERE 및 FETCH JOIN"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![GROUP BY와 HAVING을 적용해 프로젝트별 집계를 얻고 별도 별칭의 MAX 서브쿼리로 최고 우선순위 작업을 선택하는 흐름](image/01_group_filter_and_max_priority_subquery.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 집계, 서브쿼리, 조건식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/JPAExpressions.java",
+      "locator": "select를 사용한 서브쿼리 구성"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![GROUP BY와 HAVING을 적용해 프로젝트별 집계를 얻고 별도 별칭의 MAX 서브쿼리로 최고 우선순위 작업을 선택하는 흐름](image/01_group_filter_and_max_priority_subquery.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Persistence 3.1 · 집계, 서브쿼리, 조건식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196",
+      "locator": "WHERE 또는 HAVING의 서브쿼리"
+    }
+  },
+  {
+    "page": "querydsl/01_querydsl_jpa_fundamentals.md",
+    "claim": "![GROUP BY와 HAVING을 적용해 프로젝트별 집계를 얻고 별도 별칭의 MAX 서브쿼리로 최고 우선순위 작업을 선택하는 흐름](image/01_group_filter_and_max_priority_subquery.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Persistence 3.1 · 집계, 서브쿼리, 조건식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1",
+      "locator": "§4.7 GROUP BY, HAVING"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![선택 목록에 따라 문자열, Tuple, 생성자 DTO로 결과를 받고 QueryProjection을 쓰면 Q DTO가 빌드에서 생성되는 예](image/02_projection_to_scalar_tuple_or_task_summary.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 스칼라, 튜플, DTO 프로젝션 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/Projections.java",
+      "locator": "Projections의 bean, fields, constructor"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![선택 목록에 따라 문자열, Tuple, 생성자 DTO로 결과를 받고 QueryProjection을 쓰면 Q DTO가 빌드에서 생성되는 예](image/02_projection_to_scalar_tuple_or_task_summary.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 스칼라, 튜플, DTO 프로젝션 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/annotations/QueryProjection.java",
+      "locator": "생성자 어노테이션과 Q DTO 생성"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![선택 목록에 따라 문자열, Tuple, 생성자 DTO로 결과를 받고 QueryProjection을 쓰면 Q DTO가 빌드에서 생성되는 예](image/02_projection_to_scalar_tuple_or_task_summary.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 스칼라, 튜플, DTO 프로젝션 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java",
+      "locator": "AbstractJPAQuery의 프로젝션과 fetch"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![제목과 최소 우선순위가 있을 때만 조건식을 만들고 AND로 조합해 조회하는 흐름](image/02_optional_search_predicates.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 입력에 따라 달라지는 검색 조건 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/BooleanBuilder.java",
+      "locator": "and로 조건 누적"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![제목과 최소 우선순위가 있을 때만 조건식을 만들고 AND로 조합해 조회하는 흐름](image/02_optional_search_predicates.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 입력에 따라 달라지는 검색 조건 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java",
+      "locator": "DefaultQueryMetadata에서 비어 있는 조건 건너뛰기"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![같은 쓰기 트랜잭션에서 대기 변경을 flush하고 페치한 엔티티를 거치지 않는 벌크 갱신 뒤 영속성 컨텍스트를 clear하는 흐름](image/02_bulk_update_flush_execute_clear.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 일괄 갱신과 삭제 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAUpdateClause.java",
+      "locator": "JPAUpdateClause의 JPQL 직렬화 및 executeUpdate"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![같은 쓰기 트랜잭션에서 대기 변경을 flush하고 페치한 엔티티를 거치지 않는 벌크 갱신 뒤 영속성 컨텍스트를 clear하는 흐름](image/02_bulk_update_flush_execute_clear.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Persistence 3.1 · 일괄 갱신과 삭제 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5636",
+      "locator": "DB 직접 갱신과 영속성 컨텍스트 비동기화"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![replace의 함수 이름과 세 인자를 Querydsl 템플릿에 제공하고 JPA 구현체와 DB가 지원할 때 변환된 문자열을 받는 흐름](image/02_string_template_database_function.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 함수 호출 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/dsl/Expressions.java",
+      "locator": "템플릿 문자열과 개별 인자를 받는 오버로드"
+    }
+  },
+  {
+    "page": "querydsl/02_advanced_querydsl_projections_and_dynamic_queries.md",
+    "claim": "![replace의 함수 이름과 세 인자를 Querydsl 템플릿에 제공하고 JPA 구현체와 DB가 지원할 때 변환된 문자열을 받는 흐름](image/02_string_template_database_function.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Persistence 3.1 · 함수 호출 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1",
+      "locator": "§4.6.17.3 FUNCTION 구문과 반환 타입"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![리포지토리가 저장은 persist로 수행하고 검색은 JPAQueryFactory를 거쳐 트랜잭션에 연결된 EntityManager로 실행하는 흐름](image/03_repository_transaction_bound_entity_manager.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · EntityManager를 사용하는 리포지토리 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/orm/jpa/SharedEntityManagerCreator.html",
+      "locator": "SharedEntityManagerCreator의 트랜잭션 위임"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![리포지토리가 저장은 persist로 수행하고 검색은 JPAQueryFactory를 거쳐 트랜잭션에 연결된 EntityManager로 실행하는 흐름](image/03_repository_transaction_bound_entity_manager.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · EntityManager를 사용하는 리포지토리 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java",
+      "locator": "주입받은 EntityManager로 JPAQuery 생성"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![TaskFilters가 제목·프로젝트·우선순위 입력을 표현식 배열로 변환하고 조회와 카운트의 검색 범위를 맞추는 흐름](image/03_reuse_task_filters_for_content_and_count.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 검색 조건을 재사용 가능한 표현식으로 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java",
+      "locator": "표현식 배열의 null 건너뛰기"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![TaskFilters가 제목·프로젝트·우선순위 입력을 표현식 배열로 변환하고 조회와 카운트의 검색 범위를 맞추는 흐름](image/03_reuse_task_filters_for_content_and_count.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 검색 조건을 재사용 가능한 표현식으로 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/Projections.java",
+      "locator": "TaskRow 생성자 매핑"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![TaskFilters가 제목·프로젝트·우선순위 입력을 표현식 배열로 변환하고 조회와 카운트의 검색 범위를 맞추는 흐름](image/03_reuse_task_filters_for_content_and_count.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Persistence 3.1 · 검색 조건을 재사용 가능한 표현식으로 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1",
+      "locator": "LEFT JOIN 결과와 WHERE 조건의 관계"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![검색 API가 입력을 조건 객체로 바꾸고 통합 테스트에서 프로젝트 유무와 우선순위 범위에 따른 반환 작업을 검증하는 흐름](image/03_task_search_endpoint_and_integration_cases.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 조회 API와 실행 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestparam.html",
+      "locator": "Servlet MVC 요청 값과 컨트롤러 인자 바인딩"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![검색 API가 입력을 조건 객체로 바꾸고 통합 테스트에서 프로젝트 유무와 우선순위 범위에 따른 반환 작업을 검증하는 흐름](image/03_task_search_endpoint_and_integration_cases.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 조회 API와 실행 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java",
+      "locator": "빈 검색 입력을 표현식에서 생략"
+    }
+  },
+  {
+    "page": "querydsl/03_querydsl_repositories_with_plain_jpa.md",
+    "claim": "![검색 API가 입력을 조건 객체로 바꾸고 통합 테스트에서 프로젝트 유무와 우선순위 범위에 따른 반환 작업을 검증하는 흐름](image/03_task_search_endpoint_and_integration_cases.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 조회 API와 실행 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/Projections.java",
+      "locator": "선택한 값을 TaskRow 생성자로 전달"
+    }
+  },
+  {
+    "page": "querydsl/04_spring_data_jpa_querydsl_repositories_and_pagination.md",
+    "claim": "![Spring Data가 TaskRepository에 기본 JpaRepository와 TaskSearchRepositoryImpl을 조합하고 각 호출을 해당 구현으로 보내는 흐름](image/04_compose_crud_base_and_search_fragment.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · 프래그먼트 인터페이스와 구현 클래스 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html",
+      "locator": "프래그먼트 인터페이스 및 Impl 탐색과 조합"
+    }
+  },
+  {
+    "page": "querydsl/04_spring_data_jpa_querydsl_repositories_and_pagination.md",
+    "claim": "![같은 필터로 데이터와 카운트를 구성하고 페이지 내용만으로 전체 건수를 확정할 수 있는지에 따라 카운트를 실행하는 흐름](image/04_page_content_and_lazy_count_query.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data Commons 3.5 · 내용과 카운트 쿼리 나누기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/support/PageableExecutionUtils.html",
+      "locator": "getPage의 지연 카운트 공급자 계약"
+    }
+  },
+  {
+    "page": "querydsl/04_spring_data_jpa_querydsl_repositories_and_pagination.md",
+    "claim": "![같은 필터로 데이터와 카운트를 구성하고 페이지 내용만으로 전체 건수를 확정할 수 있는지에 따라 카운트를 실행하는 흐름](image/04_page_content_and_lazy_count_query.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data Commons 3.5 · 내용과 카운트 쿼리 나누기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-data-commons/blob/3.5.4/src/main/java/org/springframework/data/support/PageableExecutionUtils.java",
+      "locator": "3.5.4 getPage의 unpaged, partial page, 빈 후속 페이지 분기"
+    }
+  },
+  {
+    "page": "querydsl/04_spring_data_jpa_querydsl_repositories_and_pagination.md",
+    "claim": "![MVC가 페이징 요청을 Pageable로 만든 뒤 리포지토리가 허용된 정렬 필드만 조회 경로로 변환하고 ID를 동점 기준으로 넣는 흐름](image/04_bind_pageable_and_map_allowed_sort_paths.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · 요청의 페이징과 정렬 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.basic.paging-and-sorting",
+      "locator": "Pageable 및 Sort 웹 요청 인자 해석"
+    }
+  },
+  {
+    "page": "querydsl/04_spring_data_jpa_querydsl_repositories_and_pagination.md",
+    "claim": "![MVC가 페이징 요청을 Pageable로 만든 뒤 리포지토리가 허용된 정렬 필드만 조회 경로로 변환하고 ID를 동점 기준으로 넣는 흐름](image/04_bind_pageable_and_map_allowed_sort_paths.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · 요청의 페이징과 정렬 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java",
+      "locator": "DefaultQueryMetadata의 addOrderBy"
+    }
+  },
+  {
+    "page": "querydsl/05_built_in_querydsl_support_in_spring_data_jpa.md",
+    "claim": "![미완료 작업 조건과 Pageable을 기본 실행기에 전달해 Task 엔티티 페이지를 받는 흐름](image/05_execute_predicate_as_entity_page.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · QuerydslPredicateExecutor 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.extensions.querydsl",
+      "locator": "Predicate 기반 조회와 count, exists"
+    }
+  },
+  {
+    "page": "querydsl/05_built_in_querydsl_support_in_spring_data_jpa.md",
+    "claim": "![미완료 작업 조건과 Pageable을 기본 실행기에 전달해 Task 엔티티 페이지를 받는 흐름](image/05_execute_predicate_as_entity_page.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · QuerydslPredicateExecutor 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-data-jpa/blob/3.5.4/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/QuerydslJpaPredicateExecutor.java",
+      "locator": "findAll(Predicate, Pageable) 구현"
+    }
+  },
+  {
+    "page": "querydsl/05_built_in_querydsl_support_in_spring_data_jpa.md",
+    "claim": "![웹 요청의 허용된 필드만 Predicate에 포함하고 서버에서 별도로 사용자 접근 범위를 더하는 흐름](image/05_bind_allowed_web_filters_and_add_scope.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · Querydsl Web 바인딩 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.type-safe",
+      "locator": "@QuerydslPredicate와 QuerydslBinderCustomizer"
+    }
+  },
+  {
+    "page": "querydsl/05_built_in_querydsl_support_in_spring_data_jpa.md",
+    "claim": "![웹 요청의 허용된 필드만 Predicate에 포함하고 서버에서 별도로 사용자 접근 범위를 더하는 흐름](image/05_bind_allowed_web_filters_and_add_scope.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data Commons 3.5 · Querydsl Web 바인딩 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/querydsl/binding/QuerydslBindings.html",
+      "locator": "허용 목록과 excludeUnlistedProperties"
+    }
+  },
+  {
+    "page": "querydsl/05_built_in_querydsl_support_in_spring_data_jpa.md",
+    "claim": "![기반 클래스에서는 from과 applyPagination을 호출하고 프래그먼트에서는 조회 열과 조인, 데이터 및 카운트를 직접 구성하는 비교](image/05_pagination_helper_or_explicit_query_factory.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · QuerydslRepositorySupport와 직접 구성 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/QuerydslRepositorySupport.html",
+      "locator": "EntityManager 설정 및 from 보조 메서드"
+    }
+  },
+  {
+    "page": "querydsl/05_built_in_querydsl_support_in_spring_data_jpa.md",
+    "claim": "![기반 클래스에서는 from과 applyPagination을 호출하고 프래그먼트에서는 조회 열과 조인, 데이터 및 카운트를 직접 구성하는 비교](image/05_pagination_helper_or_explicit_query_factory.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · QuerydslRepositorySupport와 직접 구성 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/Querydsl.html",
+      "locator": "applyPagination의 offset, limit와 Sort"
+    }
+  },
+  {
+    "page": "querydsl/05_built_in_querydsl_support_in_spring_data_jpa.md",
+    "claim": "![기반 클래스에서는 from과 applyPagination을 호출하고 프래그먼트에서는 조회 열과 조인, 데이터 및 카운트를 직접 구성하는 비교](image/05_pagination_helper_or_explicit_query_factory.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · QuerydslRepositorySupport와 직접 구성 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java",
+      "locator": "select, selectFrom과 EntityManager 위임"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![Gradle의 실행 의존성과 APT를 Querydsl 5.0 Jakarta로 맞추고 compileJava 중 생성된 QTask.java를 확인하는 흐름](image/06_gradle_jakarta_apt_generates_q_types.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Spring Boot 3.x와 Gradle 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/gradle-plugin/managing-dependencies.html#managing-dependencies.dependency-management-plugin.customizing",
+      "locator": "관리 버전을 Gradle 속성으로 재정의"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![Gradle의 실행 의존성과 APT를 Querydsl 5.0 Jakarta로 맞추고 compileJava 중 생성된 QTask.java를 확인하는 흐름](image/06_gradle_jakarta_apt_generates_q_types.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data JPA 3.5 · Spring Boot 3.x와 Gradle 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html",
+      "locator": "Gradle의 Jakarta APT 구성"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![Gradle의 실행 의존성과 APT를 Querydsl 5.0 Jakarta로 맞추고 compileJava 중 생성된 QTask.java를 확인하는 흐름](image/06_gradle_jakarta_apt_generates_q_types.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · Spring Boot 3.x와 Gradle 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/releases/tag/QUERYDSL_5_0_0",
+      "locator": "jakarta 분류자로 지원"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![javax용 엔티티와 APT를 쓰던 구성에서 엔티티 import와 두 Jakarta 분류자를 맞추고 이전 Q 타입을 지운 뒤 재생성하는 흐름](image/06_switch_boot_javax_to_jakarta_querydsl.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.0 · Spring Boot 2.6·2.7과 3.x 비교 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee",
+      "locator": "Java EE 의존성의 jakarta 네임스페이스 전환"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![javax용 엔티티와 APT를 쓰던 구성에서 엔티티 import와 두 Jakarta 분류자를 맞추고 이전 Q 타입을 지운 뒤 재생성하는 흐름](image/06_switch_boot_javax_to_jakarta_querydsl.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · Spring Boot 2.6·2.7과 3.x 비교 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/releases/tag/QUERYDSL_5_0_0",
+      "locator": "jakarta 분류자로 별도 배포"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![javax용 엔티티와 APT를 쓰던 구성에서 엔티티 import와 두 Jakarta 분류자를 맞추고 이전 Q 타입을 지운 뒤 재생성하는 흐름](image/06_switch_boot_javax_to_jakarta_querydsl.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · Spring Boot 2.6·2.7과 3.x 비교 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://repo.maven.apache.org/maven2/com/querydsl/querydsl-apt/5.0.0/",
+      "locator": "jpa와 jakarta 분류자 제공"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![org.springframework.data.support에서 가져온 getPage에 내용과 Pageable 및 카운트 공급자를 넘기면 추론 불가 시에만 공급자가 실행되는 흐름](image/06_pageable_execution_utils_import_and_count_supplier.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data Commons 3.5 · PageableExecutionUtils 패키지 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/support/PageableExecutionUtils.html",
+      "locator": "org.springframework.data.support 패키지와 getPage 계약"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![org.springframework.data.support에서 가져온 getPage에 내용과 Pageable 및 카운트 공급자를 넘기면 추론 불가 시에만 공급자가 실행되는 흐름](image/06_pageable_execution_utils_import_and_count_supplier.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Data Commons 3.5 · PageableExecutionUtils 패키지 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-data-commons/blob/3.5.4/src/main/java/org/springframework/data/support/PageableExecutionUtils.java",
+      "locator": "필요할 때만 LongSupplier 실행"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![복합 JPQL에서 결과를 메모리에서 셀 수 있는 기존 API를 대신해 필요한 결과와 계산 기준을 명시한 별도 조회를 실행하는 흐름](image/06_replace_deprecated_page_and_count_methods.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · fetchResults()와 fetchCount() 전환 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/CHANGELOG.md#user-content-deprecations",
+      "locator": "fetchResults와 fetchCount 및 복합 집계의 메모리 처리"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![복합 JPQL에서 결과를 메모리에서 셀 수 있는 기존 API를 대신해 필요한 결과와 계산 기준을 명시한 별도 조회를 실행하는 흐름](image/06_replace_deprecated_page_and_count_methods.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Querydsl 5.0.0 · fetchResults()와 fetchCount() 전환 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java",
+      "locator": "GROUP BY 또는 HAVING에서의 fallback 및 fetch"
+    }
+  },
+  {
+    "page": "querydsl/06_querydsl_5_configuration_for_spring_boot.md",
+    "claim": "![복합 JPQL에서 결과를 메모리에서 셀 수 있는 기존 API를 대신해 필요한 결과와 계산 기준을 명시한 별도 조회를 실행하는 흐름](image/06_replace_deprecated_page_and_count_methods.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jakarta Persistence 3.1 · fetchResults()와 fetchCount() 전환 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196",
+      "locator": "표준 JPQL의 서브쿼리 위치"
+    }
   }
 ]
