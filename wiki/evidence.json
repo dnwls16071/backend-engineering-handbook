@@ -4160,28 +4160,8 @@
     }
   },
   {
-    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
-    "claim": "그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/sql-insert.html#SQL-ON-CONFLICT) · [IDENTITY가 생성하는 값](https://www.postgresql.org/docs/18/ddl-identity-columns.html) · [INSERT와 RETURNING](https://www.postgresql.org/docs/18/sql-insert.html)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18, products의 UNIQUE(sku)와 GENERATED ALWAYS AS IDENTITY. 다른 제약 오류가 없는 문서의 UPSERT 예제.",
-    "source": {
-      "url": "https://www.postgresql.org/docs/18/sql-insert.html#SQL-ON-CONFLICT",
-      "locator": "ON CONFLICT Clause의 conflict_target, EXCLUDED, atomic INSERT or UPDATE 및 RETURNING."
-    }
-  },
-  {
     "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
     "claim": "![같은 2월 조건을 LEFT JOIN의 ON에 넣으면 계좌 101, 102, 201, 202가 모두 남고 거래 수는 각각 2, 1, 0, 0이다. WHERE로 옮기면 3월 거래만 있는 201과 거래가 없는 202가 결과에서 빠진다.](image/02_left_join_date_filter_and_row_preservation.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18, 문서의 서울 2월 계좌별 거래 수 예제와 기간 조건만 WHERE로 옮긴 비교.",
-    "source": {
-      "url": "https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN",
-      "locator": "7.2.1.1 Joined Tables의 ON과 WHERE 비교 및 7.2.2 WHERE Clause."
-    }
-  },
-  {
-    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
-    "claim": "그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [COUNT(e.id)와 COUNT(*)](https://www.postgresql.org/docs/18/functions-aggregate.html)",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18, 문서의 서울 2월 계좌별 거래 수 예제와 기간 조건만 WHERE로 옮긴 비교.",
     "source": {
@@ -4200,28 +4180,8 @@
     }
   },
   {
-    "page": "postgresql/03_advanced_postgresql_query_patterns.md",
-    "claim": "그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) · [윈도우 함수의 행 유지](https://www.postgresql.org/docs/18/tutorial-window.html)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18, 계좌 101의 거래 1001·1002·1003에 대한 본문 누적액 예제.",
-    "source": {
-      "url": "https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS",
-      "locator": "4.2.8 Window Function Calls의 기본 RANGE, CURRENT ROW, peer 및 ROWS 프레임."
-    }
-  },
-  {
     "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
     "claim": "![PostgreSQL 18.4 실습에서 JSONB 포함 검색은 jsonb_path_ops GIN의 Bitmap Index Scan으로 후보 위치를 모으고, Bitmap Heap Scan으로 실제 행을 읽어 포함 조건을 재검사한다. COUNT는 통과한 환불 이벤트 2,061건을 집계한다.](image/04_jsonb_gin_bitmap_and_heap_recheck.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18.4 payment_events 실습 데이터 20만 건과 jsonb_path_ops GIN에서 관측한 계획.",
-    "source": {
-      "url": "https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING",
-      "locator": "JSONB Indexing의 jsonb_path_ops 해시 항목과 포함 연산. 해당 그림은 본문 실습에서 관측된 계획."
-    }
-  },
-  {
-    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
-    "claim": "그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING) · [PostgreSQL 18 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 18 JSONB GIN 소스](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/utils/adt/jsonb_gin.c)",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4 payment_events 실습 데이터 20만 건과 jsonb_path_ops GIN에서 관측한 계획.",
     "source": {
@@ -4240,16 +4200,6 @@
     }
   },
   {
-    "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
-    "claim": "그림의 근거 · [공식 문서](https://github.com/pgvector/pgvector#hybrid-search) · [PostgreSQL 전문 검색 순위](https://www.postgresql.org/docs/18/textsearch-controls.html#TEXTSEARCH-RANKING) · [PostgreSQL 조인](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18 및 pgvector 지원 환경. 본문 4개 문서와 두 목록의 상위 3개 후보를 합치는 SQL.",
-    "source": {
-      "url": "https://github.com/pgvector/pgvector#hybrid-search",
-      "locator": "Hybrid Search에서 PostgreSQL 전문 검색과 결합, RRF를 이용한 결과 융합. 단계와 결과는 본문 SQL과 데이터."
-    }
-  },
-  {
     "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
     "claim": "![PostGIS 지리 반경 쿼리에서 GiST를 쓰면 경계 상자로 후보를 좁힐 수 있고, 순차 스캔을 선택하면 테이블을 읽으며 조건을 평가한다. ST_DWithin을 통과한 Station Store와 Office Store를 ST_Distance의 미터 거리 순서로 반환한다.](image/06_postgis_gist_candidates_and_exact_distance.png)",
     "checked_on": "2026-11-21",
@@ -4260,28 +4210,8 @@
     }
   },
   {
-    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
-    "claim": "그림의 근거 · [공식 문서](https://postgis.net/docs/ST_DWithin.html) · [PostGIS 거리 반환값](https://postgis.net/docs/ST_Distance.html) · [PostgreSQL 실행 계획](https://www.postgresql.org/docs/18/using-explain.html)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostGIS geography(Point, 4326) 반경 1km 예시. 실제 접근 경로는 플래너 선택에 따름.",
-    "source": {
-      "url": "https://postgis.net/docs/ST_DWithin.html",
-      "locator": "Description의 geography 미터 단위와 경계 상자 비교를 이용한 인덱스 지원."
-    }
-  },
-  {
     "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
     "claim": "![pg_cron이 코디네이터에서 완료된 직전 10분을 집계하는 SQL을 매분 실행한다. Citus는 코로케이션된 샤드에 작업을 전달하고 워커는 테넌트별 UTC 분 단위 건수를 계산하여 해당 결과 샤드에 업서트한다.](image/07_citus_cron_colocated_minute_rollup.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "Citus 문서 13.0.1의 분산 INSERT SELECT 동작과 pg_cron의 매분 등록 작업. 각 워커는 보유 샤드를 나타내며 테넌트와 노드의 고정 매핑은 가정하지 않는다.",
-    "source": {
-      "url": "https://docs.citusdata.com/en/stable/develop/reference_dml.html#from-select-clause-distributed-rollups",
-      "locator": "From Select Clause (Distributed Rollups). 원본과 대상 테이블이 코로케이션되어 있고 SELECT와 INSERT에 분산 열을 넣는 경로."
-    }
-  },
-  {
-    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
-    "claim": "그림의 근거 · [공식 문서](https://docs.citusdata.com/en/stable/develop/reference_dml.html#from-select-clause-distributed-rollups) · [pg_cron 작업 실행](https://github.com/citusdata/pg_cron#how-pg_cron-works) · [Citus DDL과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [PostgreSQL UTC 분 경계](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC)",
     "checked_on": "2026-11-21",
     "applies_to": "Citus 문서 13.0.1의 분산 INSERT SELECT 동작과 pg_cron의 매분 등록 작업. 각 워커는 보유 샤드를 나타내며 테넌트와 노드의 고정 매핑은 가정하지 않는다.",
     "source": {
@@ -4301,7 +4231,7 @@
   },
   {
     "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
-    "claim": "그림의 근거 · [PostgreSQL 18 · IDENTITY의 명시 값과 자동 생성](https://www.postgresql.org/docs/18/ddl-identity-columns.html) · [PostgreSQL 18 · 연결된 시퀀스 찾기](https://www.postgresql.org/docs/18/functions-info.html)",
+    "claim": "![빈 migration_demo.orders에 기존 ID 300·301을 명시해 넣으면 연결된 IDENTITY 시퀀스는 호출되지 않는다. 시퀀스를 max(id)인 301로 setval한 후 ID를 생략해 삽입하면 기본 증가폭 1에 따라 302가 생성된다.](image/08_identity_sequence_realign_after_import.png)",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18의 빈 migration_demo.orders 실습 · BY DEFAULT IDENTITY의 기본 시퀀스, 기존 ID 300·301을 적재한 뒤 다른 세션이 시퀀스를 사용하지 않는 경우.",
     "source": {
@@ -4320,28 +4250,8 @@
     }
   },
   {
-    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
-    "claim": "그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY) · [PostgreSQL 18 · REPEATABLE READ 스냅샷](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18에서 2절 pg_vacuum_demo의 id=2를 갱신하는 예. 첫 읽기로 스냅샷을 확보한 REPEATABLE READ 세션을 종료한 뒤 정리 보존 조건이 따로 없는 경우.",
-    "source": {
-      "url": "https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY",
-      "locator": "Recovering Disk Space · 보일 수 있는 이전 행 버전의 보존과 일반 VACUUM의 공간 재사용"
-    }
-  },
-  {
     "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
     "claim": "![세션 A는 Repeatable Read의 첫 조회에서 quantity 10을 읽는다. 같은 행을 B가 9로 갱신해 커밋하면 A의 UPDATE는 40001로 실패한다. A는 롤백한 뒤 새 트랜잭션에서 다시 읽고 조건을 계산할 수 있다.](image/10_repeatable_read_update_conflict.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18 Repeatable Read의 pg_lock_demo 실습. B가 먼저 갱신하고 커밋한 단일 행의 충돌.",
-    "source": {
-      "url": "https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ",
-      "locator": "Repeatable Read Isolation Level · 첫 명령 시점의 스냅샷과 동시 UPDATE에 대한 40001"
-    }
-  },
-  {
-    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
-    "claim": "그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ)",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18 Repeatable Read의 pg_lock_demo 실습. B가 먼저 갱신하고 커밋한 단일 행의 충돌.",
     "source": {
@@ -4361,7 +4271,7 @@
   },
   {
     "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
-    "claim": "그림의 근거 · [EXPLAIN의 예상 행 수와 실제 행 수](https://www.postgresql.org/docs/18/using-explain.html)",
+    "claim": "![pg_plan_demo에서 값이 같은 두 열에 등호 조건을 적용하면 PostgreSQL 18.4 실습에서 독립 추정은 1행이었다. CREATE STATISTICS dependencies와 ANALYZE 후 예상은 100행으로 바뀌었다. 두 실행에서 실제 반환량은 100행, loops는 1이었다.](image/11_extended_statistics_row_estimates.png)",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 문서의 10,000행 실습과 동일한 스키마, 데이터, ANALYZE, dependencies 설정에서 관측.",
     "source": {
@@ -4380,18 +4290,8 @@
     }
   },
   {
-    "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING) · [Bitmap Index Scan과 Bitmap Heap Scan](https://www.postgresql.org/docs/18/using-explain.html)",
-    "checked_on": "2026-11-21",
-    "applies_to": "PostgreSQL 18.4에서 enable_partition_pruning이 켜진 문서의 상수 조건 예제. Bitmap 스캔은 실습 환경의 관측 결과.",
-    "source": {
-      "url": "https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING",
-      "locator": "5.12.4 Partition Pruning · WHERE 조건, 파티션 경계와 접근 경로의 구분"
-    }
-  },
-  {
     "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
-    "claim": "아래 실습에서 T2는 트랜잭션 하나를 열고 같은 `SELECT`를 두 번 실행한다. T1의 커밋을 두 조회 사이에 배치해, T2가 각 문장 시작 시점에 볼 수 있는 잔액이 어떻게 바뀌는지 확인한다. [PostgreSQL 18 · READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)",
+    "claim": "아래 실습에서 T2는 트랜잭션 하나를 열고 같은 `SELECT`를 두 번 실행한다. T1의 커밋을 두 조회 사이에 배치해, T2가 각 문장 시작 시점에 볼 수 있는 잔액이 어떻게 바뀌는지 확인한다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18의 일반 SELECT. 이 문서의 두 세션과 mvcc_accounts 초기 잔액 100 실습.",
     "source": {
@@ -4401,7 +4301,7 @@
   },
   {
     "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
-    "claim": "![T1이 잔액 100을 80으로 갱신하고 트랜잭션을 열어 둔다. T2의 첫 SELECT는 스냅샷 1로 100을 읽는다. T1이 커밋한 뒤 같은 T2의 두 번째 SELECT가 스냅샷 2로 80을 읽는다.](image/mvcc_read_committed_visibility.png)",
+    "claim": "![T1이 잔액 100을 80으로 갱신하고 트랜잭션을 열어 둔다. T2의 첫 SELECT는 스냅샷 1로 100을 읽는다. T1이 커밋한 뒤 같은 T2의 두 번째 SELECT가 스냅샷 2로 80을 읽는다.](image/05_mvcc_read_committed_visibility.png)",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18의 일반 SELECT. 이 문서의 두 세션과 mvcc_accounts 초기 잔액 100 실습.",
     "source": {
@@ -4451,7 +4351,7 @@
   },
   {
     "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
-    "claim": "같은 순서를 `REPEATABLE READ`로 비교하려면 먼저 잔액을 `100`으로 복원해 커밋하고, 2단계에서 T2의 격리 수준을 바꿔 실행한다. T2가 첫 조회에서 얻은 스냅샷을 재사용하므로 결과는 `100 → 100`이다. [PostgreSQL 18 · REPEATABLE READ](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ)",
+    "claim": "같은 순서를 `REPEATABLE READ`로 비교하려면 먼저 잔액을 `100`으로 복원해 커밋하고, 2단계에서 T2의 격리 수준을 바꿔 실행한다. T2가 첫 조회에서 얻은 스냅샷을 재사용하므로 결과는 `100 → 100`이다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18 Repeatable Read에서 T2가 첫 조회 후 같은 트랜잭션으로 두 번째 조회를 실행하는 실습.",
     "source": {
@@ -4461,7 +4361,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "블록 0의 메타페이지에서 루트 블록을 찾는다. 루트와 중간 페이지에서는 **pivot**이 자식의 키 범위를 나누고, **downlink**가 자식 블록을 가리킨다. 오른쪽 끝이 아닌 페이지의 첫 항목인 **high key**는 그 페이지의 키 상한이다. 리프 분할은 자식 링크를 부모에 추가한다. 동시 분할 중 먼저 내려간 페이지의 high key를 넘으면 오른쪽 형제 링크를 따라간다. [PostgreSQL 18.4 B-tree 구현](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/access/nbtree/README)",
+    "claim": "블록 0의 메타페이지에서 루트 블록을 찾는다. 루트와 중간 페이지에서는 **pivot**이 자식의 키 범위를 나누고, **downlink**가 자식 블록을 가리킨다. 오른쪽 끝이 아닌 페이지의 첫 항목인 **high key**는 그 페이지의 키 상한이다. 리프 분할은 자식 링크를 부모에 추가한다. 동시 분할 중 먼저 내려간 페이지의 high key를 넘으면 오른쪽 형제 링크를 따라간다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4471,7 +4371,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "리프 데이터 항목에는 `tenant_id`, `occurred_at DESC`, `id DESC` 순의 복합 키와 `INCLUDE` 값인 `status`, 힙 행 위치인 **TID(블록, 항목 번호)**가 들어 있다. 상위 페이지에서는 경계를 구분하는 데 필요한 키 접두사를 남길 수 있다. `Index Only Scan`에서는 TID가 가리키는 힙 페이지의 visibility map 비트를 확인해, all-visible인 페이지의 힙 접근을 생략한다. [PostgreSQL 18 · INCLUDE와 Index Only Scan](https://www.postgresql.org/docs/18/indexes-index-only-scans.html)",
+    "claim": "리프 데이터 항목에는 `tenant_id`, `occurred_at DESC`, `id DESC` 순의 복합 키와 `INCLUDE` 값인 `status`, 힙 행 위치인 TID(블록, 항목 번호)가 들어 있다. 상위 페이지에서는 경계를 구분하는 데 필요한 키 접두사를 남길 수 있다. `Index Only Scan`에서는 TID가 가리키는 힙 페이지의 visibility map 비트를 확인해, all-visible인 페이지의 힙 접근을 생략한다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4491,7 +4391,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "실습 DB의 슈퍼유저로 `pageinspect`를 활성화하고 아래 순서로 페이지를 읽는다. 이 실습의 루트는 블록 3, 레벨 1이었다. 블록 1은 리프이고 오른쪽 링크는 블록 2였다. `bt_page_items`의 루트 `ctid`에서 자식 블록 번호를, 리프의 `htid`에서 실제 힙 위치를 확인한다. 이 리프의 1번 항목은 high key였다. 첫 데이터 항목의 `htid`인 `(266,31)`을 힙의 `ctid`로 찾아보면 `id = 19982`가 나온다. [PostgreSQL 18 · pageinspect의 B-tree 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-BTREE-FUNCS)",
+    "claim": "실습 DB의 슈퍼유저로 `pageinspect`를 활성화하고 아래 순서로 페이지를 읽는다. 이 실습의 루트는 블록 3, 레벨 1이었다. 블록 1은 리프이고 오른쪽 링크는 블록 2였다. `bt_page_items`의 루트 `ctid`에서 자식 블록 번호를, 리프의 `htid`에서 실제 힙 위치를 확인한다. 이 리프의 1번 항목은 high key였다. 첫 데이터 항목의 `htid`인 `(266,31)`을 힙의 `ctid`로 찾아보면 `id = 19982`가 나온다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4501,7 +4401,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "같은 조회를 `EXPLAIN (ANALYZE, BUFFERS)`로 실행하고, 별도 문장으로 `VACUUM pg_index_demo`를 실행한 뒤 다시 비교한다. 삽입 직후와 VACUUM 직후를 비교한 실습에서는 두 계획 모두 `Index Only Scan`이었고, `Heap Fetches`는 `10 → 0`이었다. [PostgreSQL 18 · Index Only Scan의 가시성 검사](https://www.postgresql.org/docs/18/indexes-index-only-scans.html) · [일상적 VACUUM](https://www.postgresql.org/docs/18/routine-vacuuming.html)",
+    "claim": "같은 조회를 `EXPLAIN (ANALYZE, BUFFERS)`로 실행하고, 별도 문장으로 `VACUUM pg_index_demo`를 실행한 뒤 다시 비교한다. 삽입 직후와 VACUUM 직후를 비교한 실습에서는 두 계획 모두 `Index Only Scan`이었고, `Heap Fetches`는 `10 → 0`이었다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4511,7 +4411,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "`{\"kind\":\"review\"}`에서 `jsonb_ops`는 `kind` 키와 `review` 값을 별도 항목으로 만든다. `jsonb_path_ops`는 `kind` 경로와 `review`를 묶어 해시한 항목을 만든다. 이 항목을 **엔트리 B-tree**에서 찾으면 힙 TID 목록을 얻는다. 목록이 엔트리 튜플에 들어가면 **posting list**, 더 큰 목록은 별도의 **posting tree**에 저장한다. 경로와 값을 해시한 항목만으로는 원래 JSON 구조나 해시 충돌을 판별할 수 없으므로, 예제의 `@>`는 후보 행의 실제 JSONB에서 포함 조건을 재검사한다. [PostgreSQL 18 · JSONB 색인](https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING) · [GIN 구현](https://www.postgresql.org/docs/18/gin.html#GIN-IMPLEMENTATION) · [포함 조건 재검사 구현](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/utils/adt/jsonb_gin.c#L1232-L1250)",
+    "claim": "`{\"kind\":\"review\"}`에서 `jsonb_ops`는 `kind` 키와 `review` 값을 별도 항목으로 만든다. `jsonb_path_ops`는 `kind` 경로와 `review`를 묶어 해시한 항목을 만든다. 이 항목을 **엔트리 B-tree**에서 찾으면 힙 TID 목록을 얻는다. 목록이 엔트리 튜플에 들어가면 **posting list**, 더 큰 목록은 별도의 **posting tree**에 저장한다. 경로와 값을 해시한 항목만으로는 원래 JSON 구조나 해시 충돌을 판별할 수 없으므로, 예제의 `@>`는 후보 행의 실제 JSONB에서 포함 조건을 재검사한다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4531,7 +4431,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "생성 직후 실습의 메타페이지에는 엔트리 2개, 엔트리 페이지 1개, 데이터 페이지 4개, 대기 페이지 0개가 기록됐다. 블록 2는 내부 데이터 페이지이고 블록 3–5는 압축된 데이터 리프였다. 각 리프의 TID를 펼쳐 힙의 `ctid`와 조인하면 `kind = done`인 19,800행으로 연결된다. [PostgreSQL 18 · pageinspect의 GIN 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-GIN-FUNCS)",
+    "claim": "생성 직후 실습의 메타페이지에는 엔트리 2개, 엔트리 페이지 1개, 데이터 페이지 4개, 대기 페이지 0개가 기록됐다. 블록 2는 내부 데이터 페이지이고 블록 3–5는 압축된 데이터 리프였다. 각 리프의 TID를 펼쳐 힙의 `ctid`와 조인하면 `kind = done`인 19,800행으로 연결된다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4541,7 +4441,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "`fastupdate`가 켜진 GIN에서는 새 쓰기를 먼저 **pending list**에 쌓을 수 있다. 조회는 본 인덱스와 이 목록을 모두 확인한다. VACUUM 또는 대기 목록 크기 한도에 따른 정리에서 항목을 본 인덱스로 합치므로, 쓰기가 많은 환경에서는 쌓인 대기 페이지와 정리 시점도 함께 본다. [PostgreSQL 18 · GIN Fast Update](https://www.postgresql.org/docs/18/gin.html#GIN-FAST-UPDATE)",
+    "claim": "`fastupdate`가 켜진 GIN에서는 새 쓰기를 먼저 **pending list**에 쌓을 수 있다. 조회는 본 인덱스와 이 목록을 모두 확인한다. VACUUM 또는 대기 목록 크기 한도에 따른 정리에서 항목을 본 인덱스로 합치므로, 쓰기가 많은 환경에서는 쌓인 대기 페이지와 정리 시점도 함께 본다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4551,7 +4451,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "메타페이지에는 `pages_per_range`가 저장된다. **범위 맵(revmap)**은 힙 블록 범위의 순번을 그 범위의 요약 튜플이 있는 인덱스 위치로 연결한다. 이 예제의 minmax 요약은 범위별 `occurred_at`의 최솟값과 최댓값을 담는다. WHERE의 시간 범위와 겹치면 블록 범위 전체를 후보로 넘기고, 요약이 없는 범위도 후보에 남긴다. [PostgreSQL 18 · BRIN](https://www.postgresql.org/docs/18/brin.html) · [PostgreSQL 18.4 BRIN 저장 구조](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/access/brin/README#L72-L104)",
+    "claim": "메타페이지에는 `pages_per_range`가 저장된다. 범위 맵(revmap)은 힙 블록 범위의 순번을 그 범위의 요약 튜플이 있는 인덱스 위치로 연결한다. 이 예제의 minmax 요약은 범위별 `occurred_at`의 최솟값과 최댓값을 담는다. WHERE의 시간 범위와 겹치면 블록 범위 전체를 후보로 넘기고, 요약이 없는 범위도 후보에 남긴다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4571,7 +4471,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "실습에서는 메타페이지의 `pagesperrange`가 `32`, 마지막 revmap 페이지가 `1`이었다. 힙 블록 `64–95`의 범위 맵 항목 `(2,3)`은 **인덱스 블록 2의 요약 튜플 3번**을 가리킨다. 요약을 풀면 1월 5일 조회와 겹치는 시간이 들어 있고, 계획에서 `Heap Blocks: lossy=32`, `Rows Removed by Index Recheck: 2340`, 통과 행 60개를 확인할 수 있다. [PostgreSQL 18 · pageinspect의 BRIN 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-BRIN-FUNCS) · [EXPLAIN과 Recheck](https://www.postgresql.org/docs/18/using-explain.html)",
+    "claim": "실습에서는 메타페이지의 `pagesperrange`가 `32`, 마지막 revmap 페이지가 `1`이었다. 힙 블록 `64–95`의 범위 맵 항목 `(2,3)`은 **인덱스 블록 2의 요약 튜플 3번**을 가리킨다. 요약을 풀면 1월 5일 조회와 겹치는 시간이 들어 있고, 계획에서 `Heap Blocks: lossy=32`, `Rows Removed by Index Recheck: 2340`, 통과 행 60개를 확인할 수 있다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -4581,7 +4481,7 @@
   },
   {
     "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
-    "claim": "이 실습은 BRIN의 힙 재검사를 보기 위해 `SET LOCAL enable_indexonlyscan = off`를 측정 트랜잭션에만 적용한다. 앞 절의 VACUUM을 실행한 뒤 기본 설정으로 같은 조회를 했을 때는 B-tree `Index Only Scan`이 선택됐다. [PostgreSQL 18 · 실행 계획 설정](https://www.postgresql.org/docs/18/runtime-config-query.html#GUC-ENABLE-INDEXONLYSCAN) · [SET LOCAL](https://www.postgresql.org/docs/18/sql-set.html)",
+    "claim": "이 실습은 BRIN의 힙 재검사를 보기 위해 `SET LOCAL enable_indexonlyscan = off`를 측정 트랜잭션에만 적용한다. 앞 절의 VACUUM을 실행한 뒤 기본 설정으로 같은 조회를 했을 때는 B-tree `Index Only Scan`이 선택됐다.",
     "checked_on": "2026-11-21",
     "applies_to": "PostgreSQL 18.4, 이 문서의 pg_index_demo 20,000행과 지정한 생성 순서. 블록 번호·계획의 숫자는 해당 실습에서 관측.",
     "source": {
@@ -87157,7 +87057,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "PostgreSQL 19.0을 기준으로 같은 데이터베이스의 세션 사이에서 변경을 알리는 방법을 정리한다. `LISTEN`으로 채널을 구독하고 `NOTIFY`로 구독 중인 세션에 알림을 보낸다. [PostgreSQL 릴리스 현황](https://www.postgresql.org/support/versioning/) · [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html)",
+    "claim": "PostgreSQL 19.0을 기준으로 같은 데이터베이스의 세션 사이에서 변경을 알리는 방법을 정리한다. `LISTEN`으로 채널을 구독하고 `NOTIFY`로 구독 중인 세션에 알림을 보낸다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19.0 릴리스",
     "source": {
@@ -87167,7 +87067,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "PostgreSQL 19.0을 기준으로 같은 데이터베이스의 세션 사이에서 변경을 알리는 방법을 정리한다. `LISTEN`으로 채널을 구독하고 `NOTIFY`로 구독 중인 세션에 알림을 보낸다. [PostgreSQL 릴리스 현황](https://www.postgresql.org/support/versioning/) · [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html)",
+    "claim": "PostgreSQL 19.0을 기준으로 같은 데이터베이스의 세션 사이에서 변경을 알리는 방법을 정리한다. `LISTEN`으로 채널을 구독하고 `NOTIFY`로 구독 중인 세션에 알림을 보낸다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 같은 데이터베이스의 세션",
     "source": {
@@ -87177,7 +87077,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "- `LISTEN catalog_changed`는 현재 세션을 채널에 등록한다. `UNLISTEN catalog_changed`는 해당 채널의 구독을 해제하고, `UNLISTEN *`는 현재 세션의 모든 구독을 해제한다. 세션이 끝나면 구독도 해제된다. [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html)",
+    "claim": "- `LISTEN catalog_changed`는 현재 세션을 채널에 등록한다. `UNLISTEN catalog_changed`는 해당 채널의 구독을 해제하고, `UNLISTEN *`는 현재 세션의 모든 구독을 해제한다. 세션이 끝나면 구독도 해제된다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87187,7 +87087,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "- `LISTEN catalog_changed`는 현재 세션을 채널에 등록한다. `UNLISTEN catalog_changed`는 해당 채널의 구독을 해제하고, `UNLISTEN *`는 현재 세션의 모든 구독을 해제한다. 세션이 끝나면 구독도 해제된다. [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html)",
+    "claim": "- `LISTEN catalog_changed`는 현재 세션을 채널에 등록한다. `UNLISTEN catalog_changed`는 해당 채널의 구독을 해제하고, `UNLISTEN *`는 현재 세션의 모든 구독을 해제한다. 세션이 끝나면 구독도 해제된다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87197,7 +87097,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "- `NOTIFY catalog_changed, '42'`는 같은 데이터베이스에서 해당 채널을 구독하는 모든 세션에 전달된다. 발행 세션도 구독 중이면 알림을 받는다. 수신 정보는 채널명, 발행 세션의 서버 프로세스 PID, 문자열 payload이며 payload를 생략하면 빈 문자열이 전달된다. [NOTIFY](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "- `NOTIFY catalog_changed, '42'`는 같은 데이터베이스에서 해당 채널을 구독하는 모든 세션에 전달된다. 발행 세션도 구독 중이면 알림을 받는다. 수신 정보는 채널명, 발행 세션의 서버 프로세스 PID, 문자열 payload이며 payload를 생략하면 빈 문자열이 전달된다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87207,7 +87107,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "- `NOTIFY`의 채널명은 SQL 식별자이고 payload는 문자열 리터럴이다. 동적으로 계산한 채널명이나 값을 보내려면 `pg_notify(text, text)`를 사용한다. 기본 구성에서 payload는 8,000바이트 미만이어야 한다. 같은 데이터베이스의 사용자에게 알림이 공개되므로 비밀이나 개인정보를 담지 않고, 상세 데이터는 테이블에 두고 조회에 필요한 키만 보낸다. [NOTIFY의 Description, Parameters, pg_notify](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "- `NOTIFY`의 채널명은 SQL 식별자이고 payload는 문자열 리터럴이다. 동적으로 계산한 채널명이나 값을 보내려면 `pg_notify(text, text)`를 사용한다. 기본 구성에서 payload는 8,000바이트 미만이어야 한다. 같은 데이터베이스의 사용자에게 알림이 공개되므로 비밀이나 개인정보를 담지 않고, 상세 데이터는 테이블에 두고 조회에 필요한 키만 보낸다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 기본 서버 구성 및 pg_notify 함수",
     "source": {
@@ -87217,7 +87117,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "- 구독 등록과 해제는 커밋할 때 적용된다. `LISTEN` 또는 `UNLISTEN`을 실행한 트랜잭션을 롤백하면 기존 구독이 유지된다. [LISTEN의 Notes](https://www.postgresql.org/docs/19/sql-listen.html)",
+    "claim": "- 구독 등록과 해제는 커밋할 때 적용된다. `LISTEN` 또는 `UNLISTEN`을 실행한 트랜잭션을 롤백하면 기존 구독이 유지된다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87227,7 +87127,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "- `NOTIFY`는 발행 트랜잭션이 커밋된 경우에만 전달된다. 수신 세션에 열린 트랜잭션이 있으면 그 트랜잭션이 커밋되거나 롤백된 뒤에 클라이언트가 알림을 받는다. 발행과 수신 양쪽의 트랜잭션을 짧게 유지하면 전달 지연을 줄일 수 있다. [NOTIFY의 Description](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "- `NOTIFY`는 발행 트랜잭션이 커밋된 경우에만 전달된다. 수신 세션에 열린 트랜잭션이 있으면 그 트랜잭션이 커밋되거나 롤백된 뒤에 클라이언트가 알림을 받는다. 발행과 수신 양쪽의 트랜잭션을 짧게 유지하면 전달 지연을 줄일 수 있다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87237,7 +87137,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "- 같은 트랜잭션에서 채널과 payload가 모두 같은 알림은 하나로 합쳐진다. 남은 알림은 트랜잭션 안에서 발행 순서대로, 트랜잭션 사이에서는 커밋 순서대로 전달된다. 서로 다른 트랜잭션의 알림은 payload가 같아도 각각 전달된다. [NOTIFY의 Description](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "- 같은 트랜잭션에서 채널과 payload가 모두 같은 알림은 하나로 합쳐진다. 남은 알림은 트랜잭션 안에서 발행 순서대로, 트랜잭션 사이에서는 커밋 순서대로 전달된다. 서로 다른 트랜잭션의 알림은 payload가 같아도 각각 전달된다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87247,7 +87147,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "같은 실습 데이터베이스에 `psql` 세션 A와 B를 연다. 먼저 A에서 아래 명령으로 구독을 커밋한다. [LISTEN의 Notes 및 Examples](https://www.postgresql.org/docs/19/sql-listen.html)",
+    "claim": "같은 실습 데이터베이스에 `psql` 세션 A와 B를 연다. 먼저 A에서 아래 명령으로 구독을 커밋한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 같은 실습 데이터베이스의 psql 세션",
     "source": {
@@ -87257,7 +87157,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "B에서 아래 두 트랜잭션을 실행한다. A에서는 `42`, `43`을 순서대로 한 번씩 받고 `44`는 받지 않는다. A 화면에 바로 나타나지 않으면 A에서 `SELECT 1;`을 실행해 출력된 알림을 확인한다. [NOTIFY의 Description 및 Examples](https://www.postgresql.org/docs/19/sql-notify.html) · [libpq 비동기 알림](https://www.postgresql.org/docs/19/libpq-notify.html)",
+    "claim": "B에서 아래 두 트랜잭션을 실행한다. A에서는 `42`, `43`을 순서대로 한 번씩 받고 `44`는 받지 않는다. A 화면에 바로 나타나지 않으면 A에서 `SELECT 1;`을 실행해 출력된 알림을 확인한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 psql 두 세션 실습",
     "source": {
@@ -87267,7 +87167,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "B에서 아래 두 트랜잭션을 실행한다. A에서는 `42`, `43`을 순서대로 한 번씩 받고 `44`는 받지 않는다. A 화면에 바로 나타나지 않으면 A에서 `SELECT 1;`을 실행해 출력된 알림을 확인한다. [NOTIFY의 Description 및 Examples](https://www.postgresql.org/docs/19/sql-notify.html) · [libpq 비동기 알림](https://www.postgresql.org/docs/19/libpq-notify.html)",
+    "claim": "B에서 아래 두 트랜잭션을 실행한다. A에서는 `42`, `43`을 순서대로 한 번씩 받고 `44`는 받지 않는다. A 화면에 바로 나타나지 않으면 A에서 `SELECT 1;`을 실행해 출력된 알림을 확인한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 libpq의 소켓 입력과 알림 수신",
     "source": {
@@ -87277,7 +87177,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "A에서 `BEGIN;`을 실행한 뒤 B에서 `NOTIFY catalog_changed, '45';`를 자동 커밋으로 실행한다. A에서 `SELECT 1;`을 실행해도 알림이 보류되고, A의 `COMMIT;` 뒤에 `45`가 표시된다. 확인을 마치면 A에서 `UNLISTEN catalog_changed;`를 실행한다. [NOTIFY의 Description](https://www.postgresql.org/docs/19/sql-notify.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html)",
+    "claim": "A에서 `BEGIN;`을 실행한 뒤 B에서 `NOTIFY catalog_changed, '45';`를 자동 커밋으로 실행한다. A에서 `SELECT 1;`을 실행해도 알림이 보류되고, A의 `COMMIT;` 뒤에 `45`가 표시된다. 확인을 마치면 A에서 `UNLISTEN catalog_changed;`를 실행한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 psql 두 세션 실습",
     "source": {
@@ -87287,7 +87187,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "A에서 `BEGIN;`을 실행한 뒤 B에서 `NOTIFY catalog_changed, '45';`를 자동 커밋으로 실행한다. A에서 `SELECT 1;`을 실행해도 알림이 보류되고, A의 `COMMIT;` 뒤에 `45`가 표시된다. 확인을 마치면 A에서 `UNLISTEN catalog_changed;`를 실행한다. [NOTIFY의 Description](https://www.postgresql.org/docs/19/sql-notify.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html)",
+    "claim": "A에서 `BEGIN;`을 실행한 뒤 B에서 `NOTIFY catalog_changed, '45';`를 자동 커밋으로 실행한다. A에서 `SELECT 1;`을 실행해도 알림이 보류되고, A의 `COMMIT;` 뒤에 `45`가 표시된다. 확인을 마치면 A에서 `UNLISTEN catalog_changed;`를 실행한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 psql 두 세션 실습",
     "source": {
@@ -87297,7 +87197,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "새로 연결하면 먼저 `LISTEN`을 커밋하고, 그다음 새 트랜잭션에서 현재 상태를 읽는다. 이후 알림이 오면 해당 상태를 다시 읽는다. 상태를 먼저 읽으면 조회와 구독 사이에 커밋된 변경을 놓칠 수 있다. 구독을 먼저 해도 초기 조회에 이미 반영된 변경의 알림이 올 수 있다. 캐시 무효화에 사용한다면 알림이 올 때마다 테이블에서 읽은 현재 값으로 캐시를 갱신한다. [LISTEN의 초기 구독 경합 설명](https://www.postgresql.org/docs/19/sql-listen.html)",
+    "claim": "새로 연결하면 먼저 `LISTEN`을 커밋하고, 그다음 새 트랜잭션에서 현재 상태를 읽는다. 이후 알림이 오면 해당 상태를 다시 읽는다. 상태를 먼저 읽으면 조회와 구독 사이에 커밋된 변경을 놓칠 수 있다. 구독을 먼저 해도 초기 조회에 이미 반영된 변경의 알림이 올 수 있다. 캐시 무효화에 사용한다면 알림이 올 때마다 테이블에서 읽은 현재 값으로 캐시를 갱신한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 구독 초기화 및 캐시 갱신 예시",
     "source": {
@@ -87307,7 +87207,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "연결이 끊기면 새 연결에서 같은 절차로 구독과 상태를 복구한다. 구독이 없던 동안의 알림은 다시 받을 수 없다. 개별 이벤트마다 처리가 필요하면 업무 변경과 같은 트랜잭션에서 아웃박스 테이블에 이벤트를 저장하고, 소비자가 시작·재연결 시와 주기적으로 미처리 행을 조회하도록 설계한다. 이때 `NOTIFY`는 소비자가 조회를 앞당기는 신호로 쓰고, 중복 처리는 이벤트 ID로 제어한다. [LISTEN의 세션 수명과 초기 조회](https://www.postgresql.org/docs/19/sql-listen.html) · [AWS Transactional outbox 패턴](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
+    "claim": "연결이 끊기면 새 연결에서 같은 절차로 구독과 상태를 복구한다. 구독이 없던 동안의 알림은 다시 받을 수 없다. 개별 이벤트마다 처리가 필요하면 업무 변경과 같은 트랜잭션에서 아웃박스 테이블에 이벤트를 저장하고, 소비자가 시작·재연결 시와 주기적으로 미처리 행을 조회하도록 설계한다. 이때 `NOTIFY`는 소비자가 조회를 앞당기는 신호로 쓰고, 중복 처리는 이벤트 ID로 제어한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 리스너의 연결 복구와 상태 재조회",
     "source": {
@@ -87317,7 +87217,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "연결이 끊기면 새 연결에서 같은 절차로 구독과 상태를 복구한다. 구독이 없던 동안의 알림은 다시 받을 수 없다. 개별 이벤트마다 처리가 필요하면 업무 변경과 같은 트랜잭션에서 아웃박스 테이블에 이벤트를 저장하고, 소비자가 시작·재연결 시와 주기적으로 미처리 행을 조회하도록 설계한다. 이때 `NOTIFY`는 소비자가 조회를 앞당기는 신호로 쓰고, 중복 처리는 이벤트 ID로 제어한다. [LISTEN의 세션 수명과 초기 조회](https://www.postgresql.org/docs/19/sql-listen.html) · [AWS Transactional outbox 패턴](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
+    "claim": "연결이 끊기면 새 연결에서 같은 절차로 구독과 상태를 복구한다. 구독이 없던 동안의 알림은 다시 받을 수 없다. 개별 이벤트마다 처리가 필요하면 업무 변경과 같은 트랜잭션에서 아웃박스 테이블에 이벤트를 저장하고, 소비자가 시작·재연결 시와 주기적으로 미처리 행을 조회하도록 설계한다. 이때 `NOTIFY`는 소비자가 조회를 앞당기는 신호로 쓰고, 중복 처리는 이벤트 ID로 제어한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19에서 NOTIFY를 사용하는 트랜잭션 아웃박스 설계 예시",
     "source": {
@@ -87327,7 +87227,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "리스너는 구독을 등록한 연결을 유지한다. PgBouncer의 트랜잭션 풀링에서는 `NOTIFY` 발행은 지원하지만 `LISTEN` 구독은 지원하지 않으므로, 리스너에는 세션 풀링 또는 직접 연결을 사용한다. PostgreSQL 핫 스탠바이에서는 `LISTEN`과 `NOTIFY`를 실행할 수 없으므로 기본 서버에 연결한다. [PgBouncer 풀링 기능표](https://www.pgbouncer.org/features.html) · [PostgreSQL Hot Standby](https://www.postgresql.org/docs/19/hot-standby.html)",
+    "claim": "리스너는 구독을 등록한 연결을 유지한다. PgBouncer의 트랜잭션 풀링에서는 `NOTIFY` 발행은 지원하지만 `LISTEN` 구독은 지원하지 않으므로, 리스너에는 세션 풀링 또는 직접 연결을 사용한다. PostgreSQL 핫 스탠바이에서는 `LISTEN`과 `NOTIFY`를 실행할 수 없으므로 기본 서버에 연결한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PgBouncer 세션 풀링 및 트랜잭션 풀링",
     "source": {
@@ -87337,7 +87237,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "리스너는 구독을 등록한 연결을 유지한다. PgBouncer의 트랜잭션 풀링에서는 `NOTIFY` 발행은 지원하지만 `LISTEN` 구독은 지원하지 않으므로, 리스너에는 세션 풀링 또는 직접 연결을 사용한다. PostgreSQL 핫 스탠바이에서는 `LISTEN`과 `NOTIFY`를 실행할 수 없으므로 기본 서버에 연결한다. [PgBouncer 풀링 기능표](https://www.pgbouncer.org/features.html) · [PostgreSQL Hot Standby](https://www.postgresql.org/docs/19/hot-standby.html)",
+    "claim": "리스너는 구독을 등록한 연결을 유지한다. PgBouncer의 트랜잭션 풀링에서는 `NOTIFY` 발행은 지원하지만 `LISTEN` 구독은 지원하지 않으므로, 리스너에는 세션 풀링 또는 직접 연결을 사용한다. PostgreSQL 핫 스탠바이에서는 `LISTEN`과 `NOTIFY`를 실행할 수 없으므로 기본 서버에 연결한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 물리 복제 핫 스탠바이",
     "source": {
@@ -87347,7 +87247,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "`pg_listening_channels()`는 현재 세션이 구독 중인 채널을 반환한다. `pg_notification_queue_usage()`는 처리 대기 중인 알림이 큐 한도에서 차지하는 비율을 `0`과 `1` 사이의 값으로 반환한다. [PostgreSQL 세션 정보 함수](https://www.postgresql.org/docs/19/functions-info.html)",
+    "claim": "`pg_listening_channels()`는 현재 세션이 구독 중인 채널을 반환한다. `pg_notification_queue_usage()`는 처리 대기 중인 알림이 큐 한도에서 차지하는 비율을 `0`과 `1` 사이의 값으로 반환한다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87357,7 +87257,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "구독 세션이 트랜잭션을 오래 열어 두면 큐 정리가 막힐 수 있다. 큐가 절반 차면 서버 로그에 정리를 막는 세션이 표시된다. 로그에서 해당 세션을 찾아 트랜잭션을 종료할 수 있는지 확인한다. 큐가 가득 차면 `NOTIFY`를 실행한 트랜잭션은 `COMMIT`에서 실패한다. 같은 트랜잭션에 업무 데이터 쓰기를 묶었다면 그 쓰기도 커밋되지 않는다. [NOTIFY의 Notes](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "구독 세션이 트랜잭션을 오래 열어 두면 큐 정리가 막힐 수 있다. 큐가 절반 차면 서버 로그에 정리를 막는 세션이 표시된다. 로그에서 해당 세션을 찾아 트랜잭션을 종료할 수 있는지 확인한다. 큐가 가득 차면 `NOTIFY`를 실행한 트랜잭션은 `COMMIT`에서 실패한다. 같은 트랜잭션에 업무 데이터 쓰기를 묶었다면 그 쓰기도 커밋되지 않는다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87367,7 +87267,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "`max_notify_queue_pages`의 기본값은 1,048,576페이지로, 페이지 크기가 8 KiB이면 큐가 디스크를 최대 8 GiB 사용한다. 이 설정은 서버를 시작할 때 적용된다. [PostgreSQL max_notify_queue_pages](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-MAX-NOTIFY-QUEUE-PAGES)",
+    "claim": "`max_notify_queue_pages`의 기본값은 1,048,576페이지로, 페이지 크기가 8 KiB이면 큐가 디스크를 최대 8 GiB 사용한다. 이 설정은 서버를 시작할 때 적용된다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 기본 큐 페이지 수와 8 KiB 페이지",
     "source": {
@@ -87377,7 +87277,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "`LISTEN`, `UNLISTEN`, `NOTIFY`를 실행한 트랜잭션은 2단계 커밋을 위해 `PREPARE TRANSACTION` 할 수 없다. [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html) · [NOTIFY](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "`LISTEN`, `UNLISTEN`, `NOTIFY`를 실행한 트랜잭션은 2단계 커밋을 위해 `PREPARE TRANSACTION` 할 수 없다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87387,7 +87287,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "`LISTEN`, `UNLISTEN`, `NOTIFY`를 실행한 트랜잭션은 2단계 커밋을 위해 `PREPARE TRANSACTION` 할 수 없다. [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html) · [NOTIFY](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "`LISTEN`, `UNLISTEN`, `NOTIFY`를 실행한 트랜잭션은 2단계 커밋을 위해 `PREPARE TRANSACTION` 할 수 없다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87397,7 +87297,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "`LISTEN`, `UNLISTEN`, `NOTIFY`를 실행한 트랜잭션은 2단계 커밋을 위해 `PREPARE TRANSACTION` 할 수 없다. [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html) · [NOTIFY](https://www.postgresql.org/docs/19/sql-notify.html)",
+    "claim": "`LISTEN`, `UNLISTEN`, `NOTIFY`를 실행한 트랜잭션은 2단계 커밋을 위해 `PREPARE TRANSACTION` 할 수 없다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 LISTEN·NOTIFY 동작",
     "source": {
@@ -87407,7 +87307,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "PostgreSQL 19부터 `NOTIFY`는 해당 알림을 구독하는 백엔드만 깨우도록 개선됐다. [PostgreSQL 19 릴리스 노트](https://www.postgresql.org/docs/19/release-19.html)",
+    "claim": "PostgreSQL 19부터 `NOTIFY`는 해당 알림을 구독하는 백엔드만 깨우도록 개선됐다.",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19의 NOTIFY 내부 처리",
     "source": {
@@ -87437,27 +87337,7 @@
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "그림 근거 · [LISTEN 구독 시점](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY 전달 시점](https://www.postgresql.org/docs/19/sql-notify.html) · [PostgreSQL 공식 로고](https://www.postgresql.org/about/press/presskit19/base/)",
-    "checked_on": "2026-11-24",
-    "applies_to": "PostgreSQL 19 수신 세션의 구독 커밋",
-    "source": {
-      "url": "https://www.postgresql.org/docs/19/sql-listen.html",
-      "locator": "Notes의 LISTEN 구독 등록이 적용되는 시점"
-    }
-  },
-  {
-    "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "그림 근거 · [LISTEN 구독 시점](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY 전달 시점](https://www.postgresql.org/docs/19/sql-notify.html) · [PostgreSQL 공식 로고](https://www.postgresql.org/about/press/presskit19/base/)",
-    "checked_on": "2026-11-24",
-    "applies_to": "PostgreSQL 19 두 세션의 알림 전달 예시",
-    "source": {
-      "url": "https://www.postgresql.org/docs/19/sql-notify.html",
-      "locator": "Description의 발행 트랜잭션 커밋·롤백과 수신 트랜잭션 종료 후 전달"
-    }
-  },
-  {
-    "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "그림 근거 · [LISTEN 구독 시점](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY 전달 시점](https://www.postgresql.org/docs/19/sql-notify.html) · [PostgreSQL 공식 로고](https://www.postgresql.org/about/press/presskit19/base/)",
+    "claim": "![수신 세션 A가 LISTEN을 커밋하고 새 트랜잭션을 시작한다. 발행 세션 B가 NOTIFY를 커밋하면 알림은 A의 트랜잭션이 끝난 뒤 전달된다. B가 롤백하면 알림도 취소된다.](image/13_listen_notify_transaction_boundaries.png)",
     "checked_on": "2026-11-24",
     "applies_to": "PostgreSQL 19 공식 보도 자료에 게시된 로고",
     "source": {
@@ -87496,33 +87376,1293 @@
     }
   },
   {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![가격과 추가 속성을 각각 numeric과 jsonb로 저장하고 같은 절대 시각을 세션 시간대에 맞춰 표시하는 흐름](image/01_choose_column_types_and_render_timestamps.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 데이터 타입 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/datatype.html",
+      "locator": "숫자, 문자, 불리언 및 JSON 타입"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![가격과 추가 속성을 각각 numeric과 jsonb로 저장하고 같은 절대 시각을 세션 시간대에 맞춰 표시하는 흐름](image/01_choose_column_types_and_render_timestamps.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 데이터 타입 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/datatype-datetime.html",
+      "locator": "timestamptz 입력 변환 및 세션 표시"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![상품의 ID 기본 생성과 SKU 고유성, 카테고리 존재 여부, 가격과 수량 제약을 검사하는 개념 흐름](image/01_validate_new_product_against_constraints.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 테이블과 관계를 제약 조건으로 선언하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/ddl-identity-columns.html",
+      "locator": "생성 방식과 IDENTITY의 자동 값"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![상품의 ID 기본 생성과 SKU 고유성, 카테고리 존재 여부, 가격과 수량 제약을 검사하는 개념 흐름](image/01_validate_new_product_against_constraints.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 테이블과 관계를 제약 조건으로 선언하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "locator": "NOT NULL, CHECK, UNIQUE 및 FK"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![생성된 상품 ID와 시각을 INSERT RETURNING으로 받고 카테고리와 조인한 활성 상품 목록을 조회하는 흐름](image/01_insert_returning_then_joined_product_read.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · INSERT로 추가하고 SELECT로 조회하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-insert.html",
+      "locator": "INSERT와 RETURNING"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![생성된 상품 ID와 시각을 INSERT RETURNING으로 받고 카테고리와 조인한 활성 상품 목록을 조회하는 흐름](image/01_insert_returning_then_joined_product_read.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · INSERT로 추가하고 SELECT로 조회하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-select.html",
+      "locator": "JOIN, ORDER BY와 LIMIT"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![같은 WHERE로 대상을 먼저 살펴보고 트랜잭션에서 수정·삭제한 결과를 확인하는 순서](image/01_validate_target_rows_and_finish_transaction.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · UPDATE와 DELETE의 대상 행 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-update.html",
+      "locator": "WHERE와 RETURNING"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![같은 WHERE로 대상을 먼저 살펴보고 트랜잭션에서 수정·삭제한 결과를 확인하는 순서](image/01_validate_target_rows_and_finish_transaction.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · UPDATE와 DELETE의 대상 행 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-delete.html",
+      "locator": "삭제 조건과 RETURNING"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![같은 WHERE로 대상을 먼저 살펴보고 트랜잭션에서 수정·삭제한 결과를 확인하는 순서](image/01_validate_target_rows_and_finish_transaction.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · UPDATE와 DELETE의 대상 행 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "locator": "BEGIN, COMMIT, ROLLBACK"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![상품의 활성 조건과 설명 유무 및 가격 범위를 평가하고 NULL이 있는 NOT IN의 결과를 확인하는 흐름](image/01_select_rows_with_where_and_null_tests.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · WHERE에서 업무 조건 표현하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-comparison.html",
+      "locator": "IS NULL, BETWEEN과 3값 논리"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![상품의 활성 조건과 설명 유무 및 가격 범위를 평가하고 NULL이 있는 NOT IN의 결과를 확인하는 흐름](image/01_select_rows_with_where_and_null_tests.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · WHERE에서 업무 조건 표현하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-matching.html",
+      "locator": "LIKE 및 ILIKE"
+    }
+  },
+  {
+    "page": "postgresql/01_postgresql_tables_constraints_and_sql_basics.md",
+    "claim": "![상품의 활성 조건과 설명 유무 및 가격 범위를 평가하고 NULL이 있는 NOT IN의 결과를 확인하는 흐름](image/01_select_rows_with_where_and_null_tests.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · WHERE에서 업무 조건 표현하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+      "locator": "NULL을 포함한 NOT IN의 결과"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![고객과 계좌를 먼저 만들고 참조할 계좌가 생긴 뒤 장부 거래를 삽입하는 실습 순서](image/02_build_customer_account_and_ledger_fixture.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 실습 데이터 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/ddl-constraints.html",
+      "locator": "기본 키와 외래 키"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![고객과 계좌를 먼저 만들고 참조할 계좌가 생긴 뒤 장부 거래를 삽입하는 실습 순서](image/02_build_customer_account_and_ledger_fixture.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 실습 데이터 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-insert.html",
+      "locator": "VALUES를 사용하는 행 입력"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![거래의 시각과 ID로 다음 페이지를 구하고 서울 기준 월 경계를 시작 포함·끝 제외로 비교하는 순서](image/02_ledger_keyset_and_business_time_bounds.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 정렬, 페이징, 시간대별 경계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/queries-order.html",
+      "locator": "여러 정렬 기준"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![거래의 시각과 ID로 다음 페이지를 구하고 서울 기준 월 경계를 시작 포함·끝 제외로 비교하는 순서](image/02_ledger_keyset_and_business_time_bounds.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 정렬, 페이징, 시간대별 경계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-comparisons.html",
+      "locator": "행 생성자 비교의 사전식 규칙"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![거래의 시각과 ID로 다음 페이지를 구하고 서울 기준 월 경계를 시작 포함·끝 제외로 비교하는 순서](image/02_ledger_keyset_and_business_time_bounds.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 정렬, 페이징, 시간대별 경계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-datetime.html",
+      "locator": "AT TIME ZONE과 date_trunc"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![월 범위의 거래를 통화별로 합친 뒤 HAVING으로 고르고 최신 거래 조회는 실행 계획으로 비교하는 흐름](image/02_group_ledger_entries_and_measure_index_path.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 집계와 그룹화, 실행 계획 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "locator": "COUNT와 SUM"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![월 범위의 거래를 통화별로 합친 뒤 HAVING으로 고르고 최신 거래 조회는 실행 계획으로 비교하는 흐름](image/02_group_ledger_entries_and_measure_index_path.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 집계와 그룹화, 실행 계획 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "locator": "입력 필터 후 그룹 판정"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![월 범위의 거래를 통화별로 합친 뒤 HAVING으로 고르고 최신 거래 조회는 실행 계획으로 비교하는 흐름](image/02_group_ledger_entries_and_measure_index_path.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 집계와 그룹화, 실행 계획 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/using-explain.html",
+      "locator": "실제 계획과 buffers 출력"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![계좌가 유효한 고객을 가리키는지 검사하고 FK에 UNIQUE를 더할 때 생기는 1대1 제약을 설명하는 흐름](image/02_foreign_keys_and_relationship_cardinality.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · PK와 FK로 테이블 관계 설계하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+      "locator": "FK 대상의 제약과 참조하는 쪽 인덱스"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![월중 장부를 계좌별로 미리 집계하고 각 계좌의 마지막 거래 한 건을 LEFT JOIN LATERAL로 붙이는 흐름](image/02_monthly_account_report_with_lateral.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 고객·계좌·거래를 한 보고서로 조회하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/queries-with.html",
+      "locator": "단계 결과에 이름 지정"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![월중 장부를 계좌별로 미리 집계하고 각 계좌의 마지막 거래 한 건을 LEFT JOIN LATERAL로 붙이는 흐름](image/02_monthly_account_report_with_lateral.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 고객·계좌·거래를 한 보고서로 조회하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "locator": "바깥 계좌별 조회 및 행 보존"
+    }
+  },
+  {
+    "page": "postgresql/02_postgresql_sorting_aggregation_and_join_patterns.md",
+    "claim": "![월중 장부를 계좌별로 미리 집계하고 각 계좌의 마지막 거래 한 건을 LEFT JOIN LATERAL로 붙이는 흐름](image/02_monthly_account_report_with_lateral.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 고객·계좌·거래를 한 보고서로 조회하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+      "locator": "COUNT, SUM과 결과가 없는 경우"
+    }
+  },
+  {
+    "page": "postgresql/03_advanced_postgresql_query_patterns.md",
+    "claim": "![평균값과 비교하는 스칼라, 출금 여부를 확인하는 EXISTS, 계좌별 집계 테이블을 각각 사용하는 예](image/03_scalar_exists_and_derived_table.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 서브쿼리 결과를 조건과 데이터로 사용하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-expressions.html",
+      "locator": "최대 한 행 한 열 및 빈 결과"
+    }
+  },
+  {
+    "page": "postgresql/03_advanced_postgresql_query_patterns.md",
+    "claim": "![평균값과 비교하는 스칼라, 출금 여부를 확인하는 EXISTS, 계좌별 집계 테이블을 각각 사용하는 예](image/03_scalar_exists_and_derived_table.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 서브쿼리 결과를 조건과 데이터로 사용하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-subquery.html",
+      "locator": "상관 서브쿼리의 존재 판단"
+    }
+  },
+  {
+    "page": "postgresql/03_advanced_postgresql_query_patterns.md",
+    "claim": "![평균값과 비교하는 스칼라, 출금 여부를 확인하는 EXISTS, 계좌별 집계 테이블을 각각 사용하는 예](image/03_scalar_exists_and_derived_table.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 서브쿼리 결과를 조건과 데이터로 사용하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+      "locator": "파생 테이블"
+    }
+  },
+  {
+    "page": "postgresql/03_advanced_postgresql_query_patterns.md",
+    "claim": "![2월 거래 필터, 계좌 집계, 통화 JOIN을 WITH로 구성하고 참조 횟수에 따른 실행 계획을 확인하는 흐름](image/03_cte_filter_aggregate_and_join.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · WITH 절로 쿼리를 단계별로 나누기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/queries-with.html",
+      "locator": "CTE의 합치기와 중간 결과 사용 조건"
+    }
+  },
+  {
+    "page": "postgresql/03_advanced_postgresql_query_patterns.md",
+    "claim": "![같은 계좌의 거래 행을 보존하면서 각 행에 집계값을 붙이고 바깥 조회에서 순번 2까지 남기는 흐름](image/03_window_totals_and_top_two_by_account.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 윈도우 함수로 집계하면서 거래 행 유지하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/tutorial-window.html",
+      "locator": "윈도우 행 보존과 하위 쿼리의 필터 순서"
+    }
+  },
+  {
+    "page": "postgresql/03_advanced_postgresql_query_patterns.md",
+    "claim": "![같은 계좌의 거래 행을 보존하면서 각 행에 집계값을 붙이고 바깥 조회에서 순번 2까지 남기는 흐름](image/03_window_totals_and_top_two_by_account.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 윈도우 함수로 집계하면서 거래 행 유지하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/functions-window.html",
+      "locator": "ROW_NUMBER와 집계 윈도우"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![200,000개 정수에서 결제 이벤트 시각과 JSONB 속성을 만든 뒤 ANALYZE로 플래너 통계를 준비하는 순서](image/04_seed_payment_events_and_collect_statistics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 실습 데이터 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/functions-srf.html",
+      "locator": "정수 범위 생성 함수"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![200,000개 정수에서 결제 이벤트 시각과 JSONB 속성을 만든 뒤 ANALYZE로 플래너 통계를 준비하는 순서](image/04_seed_payment_events_and_collect_statistics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 실습 데이터 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/functions-json.html",
+      "locator": "jsonb_build_object"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![200,000개 정수에서 결제 이벤트 시각과 JSONB 속성을 만든 뒤 ANALYZE로 플래너 통계를 준비하는 순서](image/04_seed_payment_events_and_collect_statistics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 실습 데이터 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-analyze.html",
+      "locator": "플래너 통계 수집"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![최신 계좌별 조회의 동등 조건과 정렬을 복합 B-tree 후보로 연결하고 다른 연산 조건은 별도 인덱스를 검토하는 흐름](image/04_choose_index_for_predicate_and_order.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 조회 조건에 맞는 인덱스 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+      "locator": "B-tree, GIN, BRIN 등의 조건"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![최신 계좌별 조회의 동등 조건과 정렬을 복합 B-tree 후보로 연결하고 다른 연산 조건은 별도 인덱스를 검토하는 흐름](image/04_choose_index_for_predicate_and_order.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 조회 조건에 맞는 인덱스 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+      "locator": "선두 열 조건과 복합 B-tree"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![계좌 42의 최신 거래 20건을 같은 조건에서 실행하고 순차 스캔·정렬과 복합 인덱스 경로를 비교하는 실습](image/04_compare_execution_before_and_after_timeline_index.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · EXPLAIN으로 인덱스 전후 비교하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "locator": "실제 행 수와 계획 및 버퍼 해석"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![계좌 42의 최신 거래 20건을 같은 조건에서 실행하고 순차 스캔·정렬과 복합 인덱스 경로를 비교하는 실습](image/04_compare_execution_before_and_after_timeline_index.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · EXPLAIN으로 인덱스 전후 비교하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-explain.html",
+      "locator": "ANALYZE 옵션의 실제 실행"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![반복 조회의 표현식과 상태 조건을 인덱스 정의에 맞추고 INCLUDE의 효과를 Heap Fetches로 확인하는 흐름](image/04_match_index_predicate_expression_or_payload.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 쿼리와 인덱스 최적화 전략 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/indexes-expressional.html",
+      "locator": "인덱스 표현식과 조회 조건 일치"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![반복 조회의 표현식과 상태 조건을 인덱스 정의에 맞추고 INCLUDE의 효과를 Heap Fetches로 확인하는 흐름](image/04_match_index_predicate_expression_or_payload.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 쿼리와 인덱스 최적화 전략 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/indexes-partial.html",
+      "locator": "WHERE 조건의 포함 관계"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![반복 조회의 표현식과 상태 조건을 인덱스 정의에 맞추고 INCLUDE의 효과를 Heap Fetches로 확인하는 흐름](image/04_match_index_predicate_expression_or_payload.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 쿼리와 인덱스 최적화 전략 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
+      "locator": "반환 열과 가시성 맵"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![반복 조회의 표현식과 상태 조건을 인덱스 정의에 맞추고 INCLUDE의 효과를 Heap Fetches로 확인하는 흐름](image/04_match_index_predicate_expression_or_payload.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 쿼리와 인덱스 최적화 전략 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-createindex.html",
+      "locator": "쓰기를 허용하는 동시 인덱스 생성"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![누적 비용으로 개선 쿼리를 고른 뒤 실행 중 대기와 행 추정 오차를 분리해서 확인하는 순서](image/04_diagnose_query_waits_and_statistics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 운영 지표로 병목 좁히기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/pgstatstatements.html",
+      "locator": "호출 수와 실행 시간 집계"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![누적 비용으로 개선 쿼리를 고른 뒤 실행 중 대기와 행 추정 오차를 분리해서 확인하는 순서](image/04_diagnose_query_waits_and_statistics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 운영 지표로 병목 좁히기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/monitoring-stats.html",
+      "locator": "현재 실행 및 대기"
+    }
+  },
+  {
+    "page": "postgresql/04_postgresql_jsonb_indexing_and_performance_tuning.md",
+    "claim": "![누적 비용으로 개선 쿼리를 고른 뒤 실행 중 대기와 행 추정 오차를 분리해서 확인하는 순서](image/04_diagnose_query_waits_and_statistics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 운영 지표로 병목 좁히기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+      "locator": "ANALYZE와 공간 재사용"
+    }
+  },
+  {
+    "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
+    "claim": "![여러 SQL을 한 트랜잭션으로 묶은 뒤 정상 커밋하거나 40001에서는 트랜잭션 전체를 재시도하는 흐름](image/05_transaction_commit_rollback_and_retry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 트랜잭션, ACID, 격리 수준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+      "locator": "트랜잭션 블록과 커밋·롤백"
+    }
+  },
+  {
+    "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
+    "claim": "![여러 SQL을 한 트랜잭션으로 묶은 뒤 정상 커밋하거나 40001에서는 트랜잭션 전체를 재시도하는 흐름](image/05_transaction_commit_rollback_and_retry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 트랜잭션, ACID, 격리 수준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+      "locator": "직렬화 실패와 재시도"
+    }
+  },
+  {
+    "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
+    "claim": "![여러 SQL을 한 트랜잭션으로 묶은 뒤 정상 커밋하거나 40001에서는 트랜잭션 전체를 재시도하는 흐름](image/05_transaction_commit_rollback_and_retry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 트랜잭션, ACID, 격리 수준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+      "locator": "SQLSTATE 40001"
+    }
+  },
+  {
+    "page": "postgresql/05_postgresql_transactions_mvcc_and_hybrid_search.md",
+    "claim": "![vector(3)에 문서 임베딩을 저장하고 벡터 인덱스가 없는 예제에서 코사인 거리 상위 3건을 읽는 흐름](image/05_pgvector_exact_cosine_search.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "pgvector 설치, 거리 연산자와 정확 검색 · pgvector로 임베딩 저장하고 유사 문서 검색하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/pgvector/pgvector",
+      "locator": "CREATE EXTENSION, vector 타입, cosine distance와 Exact Search"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![PostgreSQL 서버 파일을 준비하고 필요한 데이터베이스에서 CREATE EXTENSION으로 객체를 등록하는 흐름](image/06_extension_files_to_database_objects.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · PostgreSQL 확장 생태계 이해하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/extend-extensions.html",
+      "locator": "제어 파일과 설치 스크립트"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![PostgreSQL 서버 파일을 준비하고 필요한 데이터베이스에서 CREATE EXTENSION으로 객체를 등록하는 흐름](image/06_extension_files_to_database_objects.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · PostgreSQL 확장 생태계 이해하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/sql-createextension.html",
+      "locator": "현재 데이터베이스에 확장 등록"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![확장 패키지와 필요한 시작 설정을 준비하고 대상 DB의 제공 목록과 설치 목록을 대조하는 흐름](image/06_distinguish_available_and_installed_extensions.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 실습 환경 준비하고 확장 상태 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/view-pg-available-extensions.html",
+      "locator": "사용 가능한 버전과 installed_version"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![확장 패키지와 필요한 시작 설정을 준비하고 대상 DB의 제공 목록과 설치 목록을 대조하는 흐름](image/06_distinguish_available_and_installed_extensions.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 실습 환경 준비하고 확장 상태 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/catalog-pg-extension.html",
+      "locator": "현재 DB의 활성 확장"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![확장 패키지와 필요한 시작 설정을 준비하고 대상 DB의 제공 목록과 설치 목록을 대조하는 흐름](image/06_distinguish_available_and_installed_extensions.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ParadeDB · 실습 환경 준비하고 확장 상태 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.paradedb.com/docs/operate/deploy/self-hosted/extension",
+      "locator": "서버 패키지와 시작 설정"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![이미 경위도인 좌표로 Point를 만들고 SRID 4326을 부여해 geography에 저장하는 흐름](image/06_postgis_point_srid_and_geography.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostGIS · PostGIS 공간 타입과 기본 함수 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://postgis.net/docs/using_postgis_dbmanagement.html",
+      "locator": "geometry와 geography의 좌표계 및 단위"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![이미 경위도인 좌표로 Point를 만들고 SRID 4326을 부여해 geography에 저장하는 흐름](image/06_postgis_point_srid_and_geography.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostGIS · PostGIS 공간 타입과 기본 함수 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://postgis.net/docs/ST_MakePoint.html",
+      "locator": "경도 X와 위도 Y"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![이미 경위도인 좌표로 Point를 만들고 SRID 4326을 부여해 geography에 저장하는 흐름](image/06_postgis_point_srid_and_geography.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostGIS · PostGIS 공간 타입과 기본 함수 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://postgis.net/docs/ST_SetSRID.html",
+      "locator": "SRID 메타데이터와 ST_Transform 구분"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![ParadeDB에서 글의 본문 인덱스를 만들고 모든 토큰이 맞는 문서를 BM25 점수와 ID로 정렬하는 흐름](image/06_paradedb_token_matches_and_bm25_score.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ParadeDB 0.26 이상 · pg_search로 PostgreSQL 안에서 전문 검색하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.paradedb.com/docs/reference/indexing/create-index",
+      "locator": "USING paradedb의 검색 인덱스"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![ParadeDB에서 글의 본문 인덱스를 만들고 모든 토큰이 맞는 문서를 BM25 점수와 ID로 정렬하는 흐름](image/06_paradedb_token_matches_and_bm25_score.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ParadeDB 0.26 이상 · pg_search로 PostgreSQL 안에서 전문 검색하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.paradedb.com/docs/reference/full-text/match",
+      "locator": "&&&와 OR 매칭"
+    }
+  },
+  {
+    "page": "postgresql/06_postgresql_extensions_with_postgis_and_pg_search.md",
+    "claim": "![ParadeDB에서 글의 본문 인덱스를 만들고 모든 토큰이 맞는 문서를 BM25 점수와 ID로 정렬하는 흐름](image/06_paradedb_token_matches_and_bm25_score.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ParadeDB 0.26 이상 · pg_search로 PostgreSQL 안에서 전문 검색하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.paradedb.com/docs/reference/full-text/score",
+      "locator": "pdb.score로 점수 조회"
+    }
+  },
+  {
+    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
+    "claim": "![읽기는 대기 서버, 분산 쿼리는 코디네이터와 워커, 예약 작업은 pg_cron에 연결하는 세 경로](image/07_choose_replica_shards_or_scheduled_sql.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL · 문서의 SQL 및 시스템 동작 예제 · 분산 처리와 스케줄링을 도입하는 기준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/current/hot-standby.html",
+      "locator": "Hot Standby와 조회 가시성 지연"
+    }
+  },
+  {
+    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
+    "claim": "![읽기는 대기 서버, 분산 쿼리는 코디네이터와 워커, 예약 작업은 pg_cron에 연결하는 세 경로](image/07_choose_replica_shards_or_scheduled_sql.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Citus · 분산 처리와 스케줄링을 도입하는 기준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.citusdata.com/en/stable/installation/multi_node_debian.html",
+      "locator": "코디네이터와 워커 구성"
+    }
+  },
+  {
+    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
+    "claim": "![읽기는 대기 서버, 분산 쿼리는 코디네이터와 워커, 예약 작업은 pg_cron에 연결하는 세 경로](image/07_choose_replica_shards_or_scheduled_sql.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "pg_cron · 분산 처리와 스케줄링을 도입하는 기준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/citusdata/pg_cron#how-pg_cron-works",
+      "locator": "예약된 SQL 실행"
+    }
+  },
+  {
+    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
+    "claim": "![tenant_id를 지정한 단일 샤드 조회와 여러 샤드의 테넌트별 집계 처리 범위를 비교하는 흐름](image/07_route_distributed_query_by_tenant.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Citus · Citus 분산 테이블과 분산 쿼리 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.citusdata.com/en/stable/develop/reference_ddl.html",
+      "locator": "분산 키와 colocate_with"
+    }
+  },
+  {
+    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
+    "claim": "![tenant_id를 지정한 단일 샤드 조회와 여러 샤드의 테넌트별 집계 처리 범위를 비교하는 흐름](image/07_route_distributed_query_by_tenant.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Citus · Citus 분산 테이블과 분산 쿼리 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.citusdata.com/en/stable/develop/reference_processing.html",
+      "locator": "분산 플래너와 워커 태스크"
+    }
+  },
+  {
+    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
+    "claim": "![pg_cron에 등록한 SQL이 예약 시각에 실행되며 같은 작업의 이전 회차가 끝날 때까지 다음 회차가 대기하는 흐름](image/07_schedule_sql_and_wait_for_previous_run.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "pg_cron · pg_cron 설치와 작업 실행 방식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/citusdata/pg_cron#setting-up-pg_cron",
+      "locator": "shared_preload_libraries와 대상 DB"
+    }
+  },
+  {
+    "page": "postgresql/07_distributed_postgresql_with_citus_and_pg_cron.md",
+    "claim": "![pg_cron에 등록한 SQL이 예약 시각에 실행되며 같은 작업의 이전 회차가 끝날 때까지 다음 회차가 대기하는 흐름](image/07_schedule_sql_and_wait_for_previous_run.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "pg_cron · pg_cron 설치와 작업 실행 방식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/citusdata/pg_cron#how-pg_cron-works",
+      "locator": "기본 libpq 접속 및 동일 작업의 순차 실행"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![PostgreSQL의 힙 버전과 InnoDB의 undo를 구분하고 갱신 전후에 같은 기준으로 크기를 비교하는 흐름](image/08_compare_update_versions_and_allocated_size.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 같은 UPDATE의 저장 공간 비용 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/routine-vacuuming.html",
+      "locator": "공간 재사용과 이전 행 버전"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![PostgreSQL의 힙 버전과 InnoDB의 undo를 구분하고 갱신 전후에 같은 기준으로 크기를 비교하는 흐름](image/08_compare_update_versions_and_allocated_size.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MySQL 8.4 · 같은 UPDATE의 저장 공간 비용 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html",
+      "locator": "undo 레코드의 이전 버전"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![PostgreSQL의 힙 버전과 InnoDB의 undo를 구분하고 갱신 전후에 같은 기준으로 크기를 비교하는 흐름](image/08_compare_update_versions_and_allocated_size.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 같은 UPDATE의 저장 공간 비용 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-DBSIZE",
+      "locator": "테이블 기본 포크와 전체 크기"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![한 데이터베이스에 연결한 뒤 스키마를 지정하거나 search_path 순서로 테이블 이름을 해석하는 흐름](image/08_connect_database_and_resolve_schema_name.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 데이터베이스, 스키마, 역할 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/ddl-schemas.html",
+      "locator": "스키마 한정 이름과 경로 순서"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![한 데이터베이스에 연결한 뒤 스키마를 지정하거나 search_path 순서로 테이블 이름을 해석하는 흐름](image/08_connect_database_and_resolve_schema_name.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 데이터베이스, 스키마, 역할 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/user-manag.html",
+      "locator": "역할의 클러스터 범위"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![콜레이션과 식별자 규칙을 확인하고 업무에서 빈 문자열을 미입력으로 볼 때만 NULL로 변환하는 절차](image/08_choose_collation_and_normalize_blank_values.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MySQL 8.4 · 대소문자, 콜레이션과 빈 문자열 비교하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/charset-server.html",
+      "locator": "서버 기본 문자 집합과 콜레이션"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![콜레이션과 식별자 규칙을 확인하고 업무에서 빈 문자열을 미입력으로 볼 때만 NULL로 변환하는 절차](image/08_choose_collation_and_normalize_blank_values.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 대소문자, 콜레이션과 빈 문자열 비교하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/collation.html",
+      "locator": "문자 비교와 정렬"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![콜레이션과 식별자 규칙을 확인하고 업무에서 빈 문자열을 미입력으로 볼 때만 NULL로 변환하는 절차](image/08_choose_collation_and_normalize_blank_values.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 대소문자, 콜레이션과 빈 문자열 비교하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-syntax-lexical.html",
+      "locator": "인용 식별자와 소문자 접기"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![금액 문자열을 검증해 numeric으로 적재하고 external_ref가 중복인 경우 금액을 갱신하는 흐름](image/08_rewrite_upsert_with_explicit_conflict_key.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 업서트와 형 변환 다시 쓰기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-insert.html",
+      "locator": "ON CONFLICT 대상 추론과 EXCLUDED"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![금액 문자열을 검증해 numeric으로 적재하고 external_ref가 중복인 경우 금액을 갱신하는 흐름](image/08_rewrite_upsert_with_explicit_conflict_key.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MySQL 8.4 · 업서트와 형 변환 다시 쓰기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html",
+      "locator": "ON DUPLICATE KEY UPDATE 충돌 조건"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![주문 시각은 내림차순 NULLS LAST로 정하고 시각 구간에서 NULL 구간으로 넘어갈 때 조건을 나누는 흐름](image/08_null_ordering_and_keyset_cursor_transition.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · NULL의 정렬 위치와 페이지 경계 고정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/queries-order.html",
+      "locator": "NULLS FIRST와 NULLS LAST"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![주문 시각은 내림차순 NULLS LAST로 정하고 시각 구간에서 NULL 구간으로 넘어갈 때 조건을 나누는 흐름](image/08_null_ordering_and_keyset_cursor_transition.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MySQL 8.4 · NULL의 정렬 위치와 페이지 경계 고정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html",
+      "locator": "정렬에서 NULL의 기본 위치"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![MySQL DATETIME의 실제 업무 시간대를 정해 PostgreSQL timestamptz로 변환한 뒤 세션별 표시를 확인하는 순서](image/08_interpret_mysql_local_datetime_in_source_timezone.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · DATETIME과 timestamptz의 시간대 의미 정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/datatype-datetime.html",
+      "locator": "timestamp와 timestamptz의 해석·표시"
+    }
+  },
+  {
+    "page": "postgresql/08_mysql_to_postgresql_sql_semantics_and_migration.md",
+    "claim": "![MySQL DATETIME의 실제 업무 시간대를 정해 PostgreSQL timestamptz로 변환한 뒤 세션별 표시를 확인하는 순서](image/08_interpret_mysql_local_datetime_in_source_timezone.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MySQL 8.4 · DATETIME과 timestamptz의 시간대 의미 정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/datetime.html",
+      "locator": "DATETIME의 시간대 속성"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![UPDATE가 새 행 버전을 쓰고 스냅샷마다 가시성이 달라지며 ctid는 진단에만 쓰는 흐름](image/09_update_creates_new_heap_tuple_version.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 새 행 버전과 힙 페이지 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/ddl-system-columns.html",
+      "locator": "ctid, xmin, xmax의 의미"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![UPDATE가 새 행 버전을 쓰고 스냅샷마다 가시성이 달라지며 ctid는 진단에만 쓰는 흐름](image/09_update_creates_new_heap_tuple_version.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 새 행 버전과 힙 페이지 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/routine-vacuuming.html",
+      "locator": "UPDATE의 이전 버전과 공간 정리"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![같은 테이블에서 갱신 전후 크기를 측정하고 통계 추정치와 실제 공간 분포를 구분하는 흐름](image/09_measure_dead_tuples_and_relation_size.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 죽은 튜플과 테이블 크기 측정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/monitoring-stats.html",
+      "locator": "pg_stat_user_tables의 n_dead_tup 추정치"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![같은 테이블에서 갱신 전후 크기를 측정하고 통계 추정치와 실제 공간 분포를 구분하는 흐름](image/09_measure_dead_tuples_and_relation_size.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 죽은 튜플과 테이블 크기 측정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/pgstattuple.html",
+      "locator": "힙의 튜플 및 공간 분포와 스캔 비용"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![같은 테이블에서 갱신 전후 크기를 측정하고 통계 추정치와 실제 공간 분포를 구분하는 흐름](image/09_measure_dead_tuples_and_relation_size.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 죽은 튜플과 테이블 크기 측정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-DBSIZE",
+      "locator": "pg_relation_size와 pg_total_relation_size"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![제거 가능한 공간을 테이블 내부에서 재사용하는 VACUUM과 파일을 다시 쓰는 VACUUM FULL을 비교하는 흐름](image/09_choose_vacuum_reuse_or_full_rewrite.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · VACUUM과 VACUUM FULL 선택하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-vacuum.html",
+      "locator": "일반 동작과 FULL의 재작성·락, 트랜잭션 블록 제약"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![자동 VACUUM의 발생 조건을 살피고 진행 뷰와 완료 이력 및 로그를 연결하는 흐름](image/09_trace_autovacuum_progress_and_completion.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · autovacuum 실행 기록 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/runtime-config-vacuum.html",
+      "locator": "threshold, scale factor, 로그 기록"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![자동 VACUUM의 발생 조건을 살피고 진행 뷰와 완료 이력 및 로그를 연결하는 흐름](image/09_trace_autovacuum_progress_and_completion.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · autovacuum 실행 기록 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/progress-reporting.html",
+      "locator": "pg_stat_progress_vacuum의 단계와 진행 수치"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![자동 VACUUM의 발생 조건을 살피고 진행 뷰와 완료 이력 및 로그를 연결하는 흐름](image/09_trace_autovacuum_progress_and_completion.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · autovacuum 실행 기록 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/monitoring-stats.html",
+      "locator": "last_autovacuum과 autovacuum_count"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![새 버전이 같은 힙 페이지에 맞고 일반 인덱스 대상 열이 그대로일 때 HOT 경로를 사용할 수 있는 흐름](image/09_hot_update_checks_page_space_and_index_columns.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · HOT 업데이트와 fillfactor 조정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/storage-hot.html",
+      "locator": "페이지 공간, 변경 열과 요약 인덱스 예외"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![새 버전이 같은 힙 페이지에 맞고 일반 인덱스 대상 열이 그대로일 때 HOT 경로를 사용할 수 있는 흐름](image/09_hot_update_checks_page_space_and_index_columns.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · HOT 업데이트와 fillfactor 조정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/monitoring-stats.html",
+      "locator": "n_tup_hot_upd와 n_tup_upd"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![인덱스 공간을 진단한 뒤 REINDEX CONCURRENTLY를 실행하고 대기나 실패 시 무효 인덱스 상태를 확인하는 흐름](image/09_reindex_concurrently_and_check_state.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 인덱스 팽창과 REINDEX 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-reindex.html",
+      "locator": "CONCURRENTLY의 단계, 대기 및 실패 시 무효 인덱스"
+    }
+  },
+  {
+    "page": "postgresql/09_postgresql_mvcc_vacuum_and_bloat_management.md",
+    "claim": "![데이터베이스와 테이블의 XID 나이를 기록하고 VACUUM 동결을 방해하는 대기나 스냅샷을 확인하는 순서](image/09_monitor_xid_age_and_freezing.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 트랜잭션 ID 나이와 랩어라운드 감시하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND",
+      "locator": "XID 순환, 동결과 datfrozenxid·relfrozenxid"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![두 SELECT 사이에 다른 세션이 커밋했을 때 PostgreSQL 기본 읽기와 InnoDB 기본 일관 읽기의 차이](image/10_check_statement_and_transaction_snapshots.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 기본 격리 수준과 스냅샷 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html",
+      "locator": "READ COMMITTED의 문장별 스냅샷"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![두 SELECT 사이에 다른 세션이 커밋했을 때 PostgreSQL 기본 읽기와 InnoDB 기본 일관 읽기의 차이](image/10_check_statement_and_transaction_snapshots.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MySQL 8.4 · 기본 격리 수준과 스냅샷 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html",
+      "locator": "REPEATABLE READ의 첫 일관 읽기 스냅샷"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![두 트랜잭션이 같은 범위의 조건을 읽고 쓰기를 시도할 때 SSI가 충돌을 탐지해 재시도를 요구할 수 있는 흐름](image/10_serializable_detects_write_skew_dependencies.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 범위의 불변식과 SERIALIZABLE 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/transaction-iso.html#XACT-SERIALIZABLE",
+      "locator": "SSI의 읽기·쓰기 의존성 및 비차단 predicate lock"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![세션 A가 1번을 잡았을 때 세션 B의 기본 대기, NOWAIT 오류, SKIP LOCKED에서 2번 선택을 비교](image/10_compare_wait_nowait_and_skip_locked.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · FOR UPDATE, NOWAIT, SKIP LOCKED 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE",
+      "locator": "FOR UPDATE와 NOWAIT·SKIP LOCKED 동작"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![두 실행 경로가 같은 트랜잭션 수준 advisory lock 키를 사용하면 앞 작업의 트랜잭션 종료 뒤 다음 작업이 진행되는 흐름](image/10_advisory_transaction_lock_serializes_business_key.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · advisory lock으로 애플리케이션 작업 조율하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html#ADVISORY-LOCKS",
+      "locator": "공통 키 및 트랜잭션·세션 수준의 해제 범위"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![기존 조회 트랜잭션의 잠금이 ALTER TABLE을 막고 대기 중인 DDL 뒤로 새 조회가 줄을 서는 흐름](image/10_ddl_access_exclusive_lock_wait_queue.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 트랜잭션 DDL과 잠금 대기 줄 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html",
+      "locator": "ACCESS SHARE와 ACCESS EXCLUSIVE의 충돌"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![기존 조회 트랜잭션의 잠금이 ALTER TABLE을 막고 대기 중인 DDL 뒤로 새 조회가 줄을 서는 흐름](image/10_ddl_access_exclusive_lock_wait_queue.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 트랜잭션 DDL과 잠금 대기 줄 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html",
+      "locator": "CONCURRENTLY의 트랜잭션 블록 제약"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![트랜잭션에서 세 타임아웃을 설정하고 각각 잠금 대기, 문장 실행, 유휴 상태에 적용되는 흐름](image/10_lock_statement_and_idle_timeout_boundaries.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 세 가지 타임아웃의 적용 범위 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/runtime-config-client.html",
+      "locator": "lock_timeout, statement_timeout 및 idle_in_transaction_session_timeout"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![A가 1번, B가 2번을 잠근 상태에서 상대 행을 요구하면 순환이 생겨 한 트랜잭션이 중단되는 흐름](image/10_deadlock_cycle_and_victim_retry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 데드락 메시지에서 순환 대기 찾기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-DEADLOCKS",
+      "locator": "데드락 감지와 하나의 트랜잭션 중단"
+    }
+  },
+  {
+    "page": "postgresql/10_postgresql_transaction_isolation_and_locking.md",
+    "claim": "![A가 1번, B가 2번을 잠근 상태에서 상대 행을 요구하면 순환이 생겨 한 트랜잭션이 중단되는 흐름](image/10_deadlock_cycle_and_victim_retry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 데드락 메시지에서 순환 대기 찾기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/errcodes-appendix.html",
+      "locator": "40P01 deadlock_detected"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![스캔 노드의 출력이 조인이나 정렬 노드로 올라가고 추정 cost와 행 수를 읽는 흐름](image/11_read_plan_from_leaves_to_root.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 실행 계획을 트리로 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "locator": "스캔과 상위 노드, cost, rows, width"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![실제 실행에서 행 수에 loops를 곱해 노드의 반환량을 해석하고 공유 버퍼 hit·read를 확인하는 흐름](image/11_interpret_actual_rows_loops_and_buffers.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · EXPLAIN ANALYZE와 BUFFERS로 실제 비용 보기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-explain.html",
+      "locator": "ANALYZE, BUFFERS와 실제 실행"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![실제 실행에서 행 수에 loops를 곱해 노드의 반환량을 해석하고 공유 버퍼 hit·read를 확인하는 흐름](image/11_interpret_actual_rows_loops_and_buffers.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · EXPLAIN ANALYZE와 BUFFERS로 실제 비용 보기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "locator": "실행 노드별 rows와 loops의 평균"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![계획에서 예상과 실제가 처음 크게 달라지는 노드를 찾고 분석 시점과 변경량을 비교하는 순서](image/11_find_row_estimate_divergence_and_analyze.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 통계 갱신이 필요한지 판단하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/planner-stats.html",
+      "locator": "ANALYZE 결과와 행 추정"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![계획에서 예상과 실제가 처음 크게 달라지는 노드를 찾고 분석 시점과 변경량을 비교하는 순서](image/11_find_row_estimate_divergence_and_analyze.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 통계 갱신이 필요한지 판단하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/monitoring-stats.html",
+      "locator": "last_analyze, last_autoanalyze와 변경량"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![Nested Loop의 반복 내부 조회와 Hash의 빌드·탐색, Merge의 정렬된 두 입력을 비교](image/11_compare_nested_hash_and_merge_join.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · Nested Loop, Hash Join, Merge Join 비교하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/using-explain.html",
+      "locator": "Nested Loop, Hash Join과 Merge Join의 실행 경로"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![인덱스 항목에 필요한 열이 있으면 visibility map을 확인하고 필요할 때만 힙에서 가시성을 확인하는 흐름](image/11_check_visibility_before_index_only_heap_fetch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 힙 구조와 Index Only Scan 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/indexes-index-only-scans.html",
+      "locator": "필요한 열과 가시성 맵의 all-visible 검사"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![인덱스 항목에 필요한 열이 있으면 visibility map을 확인하고 필요할 때만 힙에서 가시성을 확인하는 흐름](image/11_check_visibility_before_index_only_heap_fetch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 힙 구조와 Index Only Scan 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-cluster.html",
+      "locator": "물리적 재작성의 범위"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![정확한 COUNT가 보이는 행을 세고 깊은 OFFSET이 생략 행도 처리하는 이유와 키셋의 좁은 범위를 비교](image/11_count_visibility_and_offset_work.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · COUNT와 깊은 OFFSET의 비용 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/functions-aggregate.html",
+      "locator": "COUNT 전체 접근 비용"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![정확한 COUNT가 보이는 행을 세고 깊은 OFFSET이 생략 행도 처리하는 이유와 키셋의 좁은 범위를 비교](image/11_count_visibility_and_offset_work.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · COUNT와 깊은 OFFSET의 비용 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/queries-limit.html",
+      "locator": "건너뛰는 행도 계산"
+    }
+  },
+  {
+    "page": "postgresql/11_postgresql_execution_plans_and_query_diagnostics.md",
+    "claim": "![확장 통계에서 누적 실행 시간과 호출 빈도 및 평균을 함께 비교해 개선 대상을 선택하는 흐름](image/11_rank_queries_by_total_and_mean_time.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · pg_stat_statements로 개선 대상 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/pgstatstatements.html",
+      "locator": "미리 로드와 호출·실행 시간 지표, queryid 범위"
+    }
+  },
+  {
+    "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
+    "claim": "![부분 인덱스의 READY 조건을 리터럴 WHERE는 증명할 수 있지만 모든 값에 재사용되는 일반 계획에서는 증명하기 어려운 흐름](image/12_planner_matches_ready_partial_index.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 부분 인덱스로 필요한 행만 인덱싱하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/indexes-partial.html",
+      "locator": "계획 시 조건 함의와 매개변수화된 쿼리 제한"
+    }
+  },
+  {
+    "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
+    "claim": "![lower(actor_email)로 인덱싱하고 조회에도 같은 표현식을 사용해 대소문자를 무시한 이메일 검색을 지원하는 흐름](image/12_index_and_query_matching_lower_expression.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 표현식 인덱스로 LOWER(email) 검색하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/indexes-expressional.html",
+      "locator": "계산한 키의 조회와 유지 비용"
+    }
+  },
+  {
+    "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
+    "claim": "![lower(actor_email)로 인덱싱하고 조회에도 같은 표현식을 사용해 대소문자를 무시한 이메일 검색을 지원하는 흐름](image/12_index_and_query_matching_lower_expression.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · 표현식 인덱스로 LOWER(email) 검색하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html",
+      "locator": "인덱스 식의 불변 함수 요구"
+    }
+  },
+  {
+    "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
+    "claim": "![트랜잭션 블록 밖에서 CREATE INDEX CONCURRENTLY를 실행하고 스캔·트랜잭션 대기·실패 상태를 확인하는 순서](image/12_concurrent_index_build_wait_and_verify.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · CREATE INDEX CONCURRENTLY로 쓰기 중 인덱스 생성하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/sql-createindex.html",
+      "locator": "Building Indexes Concurrently와 INVALID"
+    }
+  },
+  {
+    "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
+    "claim": "![트랜잭션 블록 밖에서 CREATE INDEX CONCURRENTLY를 실행하고 스캔·트랜잭션 대기·실패 상태를 확인하는 순서](image/12_concurrent_index_build_wait_and_verify.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · CREATE INDEX CONCURRENTLY로 쓰기 중 인덱스 생성하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/progress-reporting.html",
+      "locator": "pg_stat_progress_create_index 단계"
+    }
+  },
+  {
+    "page": "postgresql/12_postgresql_index_design_and_partition_pruning.md",
+    "claim": "![트랜잭션 블록 밖에서 CREATE INDEX CONCURRENTLY를 실행하고 스캔·트랜잭션 대기·실패 상태를 확인하는 순서](image/12_concurrent_index_build_wait_and_verify.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 18 · CREATE INDEX CONCURRENTLY로 쓰기 중 인덱스 생성하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/18/ddl-partitioning.html",
+      "locator": "자식 인덱스를 부모 인덱스에 붙이기"
+    }
+  },
+  {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "그림 근거 · [LISTEN 구독 복구 순서](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY 전달 조건](https://www.postgresql.org/docs/19/sql-notify.html) · [AWS 트랜잭션 아웃박스 패턴](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
-    "checked_on": "2026-11-24",
-    "applies_to": "PostgreSQL 19 새 연결의 구독 등록과 초기 조회",
+    "claim": "![같은 DB에서 LISTEN을 커밋하고 발행된 키 알림을 받은 뒤 UNLISTEN으로 구독을 해제하는 흐름](image/13_listen_notify_and_unlisten_a_channel.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · 채널 구독과 알림 발행 절의 설명용 시퀀스",
     "source": {
       "url": "https://www.postgresql.org/docs/19/sql-listen.html",
-      "locator": "Description의 세션 종료 시 구독 해제와 Notes의 LISTEN 커밋 후 새 트랜잭션에서 초기 조회"
+      "locator": "세션 등록과 종료"
     }
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "그림 근거 · [LISTEN 구독 복구 순서](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY 전달 조건](https://www.postgresql.org/docs/19/sql-notify.html) · [AWS 트랜잭션 아웃박스 패턴](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
-    "checked_on": "2026-11-24",
-    "applies_to": "PostgreSQL 19 구독이 끊긴 세션의 알림 전달 조건",
+    "claim": "![같은 DB에서 LISTEN을 커밋하고 발행된 키 알림을 받은 뒤 UNLISTEN으로 구독을 해제하는 흐름](image/13_listen_notify_and_unlisten_a_channel.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · 채널 구독과 알림 발행 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/19/sql-unlisten.html",
+      "locator": "구독 해제"
+    }
+  },
+  {
+    "page": "postgresql/13_postgresql_listen_and_notify.md",
+    "claim": "![같은 DB에서 LISTEN을 커밋하고 발행된 키 알림을 받은 뒤 UNLISTEN으로 구독을 해제하는 흐름](image/13_listen_notify_and_unlisten_a_channel.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · 채널 구독과 알림 발행 절의 설명용 시퀀스",
     "source": {
       "url": "https://www.postgresql.org/docs/19/sql-notify.html",
-      "locator": "Description의 이미 구독한 세션에 전달, 발행 트랜잭션 커밋 및 테이블에 상세 데이터 저장"
+      "locator": "대상 세션과 반환 정보, 문자열 payload"
     }
   },
   {
     "page": "postgresql/13_postgresql_listen_and_notify.md",
-    "claim": "그림 근거 · [LISTEN 구독 복구 순서](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY 전달 조건](https://www.postgresql.org/docs/19/sql-notify.html) · [AWS 트랜잭션 아웃박스 패턴](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)",
-    "checked_on": "2026-11-24",
-    "applies_to": "PostgreSQL 19에서 NOTIFY와 트랜잭션 아웃박스를 조합한 재연결 예시",
+    "claim": "![A가 구독한 뒤 B가 같은 42와 다른 43을 커밋하고 44를 롤백하면 A가 42와 43만 순서대로 받는 실습](image/13_psql_two_session_notify_transactions.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · psql 세션 두 개로 확인하기 절의 설명용 시퀀스",
     "source": {
-      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
-      "locator": "Issues and considerations의 중복 처리와 Using an outbox table with a relational database 및 Sample code의 같은 트랜잭션 저장과 미처리 행 조회"
+      "url": "https://www.postgresql.org/docs/19/sql-listen.html",
+      "locator": "먼저 LISTEN을 커밋하는 예"
+    }
+  },
+  {
+    "page": "postgresql/13_postgresql_listen_and_notify.md",
+    "claim": "![A가 구독한 뒤 B가 같은 42와 다른 43을 커밋하고 44를 롤백하면 A가 42와 43만 순서대로 받는 실습](image/13_psql_two_session_notify_transactions.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · psql 세션 두 개로 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/19/sql-notify.html",
+      "locator": "중복 접기와 트랜잭션 경계"
+    }
+  },
+  {
+    "page": "postgresql/13_postgresql_listen_and_notify.md",
+    "claim": "![A가 구독한 뒤 B가 같은 42와 다른 43을 커밋하고 44를 롤백하면 A가 42와 43만 순서대로 받는 실습](image/13_psql_two_session_notify_transactions.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · psql 세션 두 개로 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/19/libpq-notify.html",
+      "locator": "클라이언트 알림 읽기"
+    }
+  },
+  {
+    "page": "postgresql/13_postgresql_listen_and_notify.md",
+    "claim": "![구독 세션이 트랜잭션을 오래 열어 알림 큐가 쌓일 때 사용률과 로그를 확인하고 큐 포화 시 발행 커밋이 실패하는 흐름](image/13_diagnose_full_notification_queue_and_commit_failure.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · 큐 사용률과 커밋 실패 진단 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/19/functions-info.html",
+      "locator": "pg_notification_queue_usage와 pg_listening_channels"
+    }
+  },
+  {
+    "page": "postgresql/13_postgresql_listen_and_notify.md",
+    "claim": "![구독 세션이 트랜잭션을 오래 열어 알림 큐가 쌓일 때 사용률과 로그를 확인하고 큐 포화 시 발행 커밋이 실패하는 흐름](image/13_diagnose_full_notification_queue_and_commit_failure.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · 큐 사용률과 커밋 실패 진단 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/19/sql-notify.html",
+      "locator": "장기 구독 트랜잭션, 절반 경고 및 큐 한도에서의 커밋 실패"
+    }
+  },
+  {
+    "page": "postgresql/13_postgresql_listen_and_notify.md",
+    "claim": "![구독 세션이 트랜잭션을 오래 열어 알림 큐가 쌓일 때 사용률과 로그를 확인하고 큐 포화 시 발행 커밋이 실패하는 흐름](image/13_diagnose_full_notification_queue_and_commit_failure.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 19 · 큐 사용률과 커밋 실패 진단 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-MAX-NOTIFY-QUEUE-PAGES",
+      "locator": "서버 시작 시 적용되는 큐 한도"
     }
   },
   {
