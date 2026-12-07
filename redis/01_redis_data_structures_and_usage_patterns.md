@@ -6,7 +6,7 @@ Redis에서는 필요한 연산을 기준으로 자료구조를 고른다. 값 �
 
 ![Redis 키 공간에서 각 키의 값은 자료구조 하나를 가진다. String은 값과 카운터, List는 순서가 있는 큐, Set은 중복 없는 원소, Sorted Set은 점수순 조회, Hash는 필드 단위 변경에 사용한다.](image/01_keyspace_and_data_structure_choices.png)
 
-그림의 근거 · [Redis 자료구조 개요](https://redis.io/docs/latest/develop/data-types/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/)
+**공식 문서** [Redis 자료구조 개요](https://redis.io/docs/latest/develop/data-types/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/)
 
 ## 1. String · 값 저장과 만료
 
@@ -19,6 +19,8 @@ TTL lab:message
 ```
 
 `SET ... EX 60`은 값을 저장하는 명령에 60초 만료를 함께 설정한다. 일반 `SET`으로 기존 키를 덮어쓰면 TTL이 제거된다. 이전 TTL을 유지하려면 `KEEPTTL`을 사용한다. `TTL`의 `-1`은 만료 시간이 없는 키, `-2`는 존재하지 않는 키를 뜻한다.
+
+![SET EX로 값을 쓰고 TTL을 조회한 뒤 키가 만료되거나 일반 SET으로 교체되는 두 경우](image/01_string_value_and_expiration.png)
 
 **공식 문서** [Redis Strings](https://redis.io/docs/latest/develop/data-types/strings/) · [SET](https://redis.io/docs/latest/commands/set/) · [TTL](https://redis.io/docs/latest/commands/ttl/)
 
@@ -63,7 +65,9 @@ GET lab:cache:product:42
 
 캐시 미스에서는 값이 없고, 저장 후에는 JSON을 읽을 수 있다. 삭제 후 다시 캐시 미스가 난다. DB 변경과 캐시 삭제는 별도 연산이다. 갱신 전 데이터를 읽은 요청이 삭제 이후에 캐시를 채울 수도 있으므로, 허용할 데이터 지연에 맞춰 TTL과 무효화 전략을 정한다.
 
-**공식 문서** [INCR](https://redis.io/docs/latest/commands/incr/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/)
+![Redis에서 INCR와 SET NX EX를 실행하고 상품 캐시 미스를 원본 DB에서 채우는 세 흐름](image/01_string_counter_claim_and_cache_aside.png)
+
+**공식 문서** [INCR](https://redis.io/docs/latest/commands/incr/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [SET](https://redis.io/docs/latest/commands/set/)
 
 ## 3. List · 순서가 있는 작업 큐
 
@@ -77,6 +81,8 @@ LLEN lab:queue:emails
 ```
 
 조회하면 왼쪽부터 `job-2`, `job-1`이 나오고, `RPOP`은 `job-1`을 꺼낸다. 빈 큐에서 새 작업을 기다릴 때는 `BRPOP`을 쓸 수 있다. 꺼낸 후 처리 도중 워커가 종료되는 경우까지 고려한다면 `LMOVE`로 작업을 처리 중인 목록에 옮기고, 완료 확인과 재처리 정책을 둔다.
+
+![LPUSH한 두 작업을 RPOP으로 FIFO 처리하는 예와 LMOVE를 이용한 확인형 큐 흐름](image/01_list_fifo_and_processing_queue.png)
 
 **공식 문서** [Redis Lists](https://redis.io/docs/latest/develop/data-types/lists/) · [LMOVE](https://redis.io/docs/latest/commands/lmove/)
 
@@ -94,6 +100,8 @@ SINTER lab:tags:42 lab:tags:43
 
 중복으로 넣은 `cache`는 한 번만 저장된다. 태그 개수는 `2`이고, 두 상품의 공통 태그는 `redis`다. 집합이 커서 전체를 한 번에 응답받기 부담스러우면 `SSCAN`으로 나누어 조회한다.
 
+![상품 42와 43의 태그를 Set에 등록하고 중복 제거 후 교집합을 조회하는 순서](image/01_sets_deduplication_and_intersection.png)
+
 **공식 문서** [Redis Sets](https://redis.io/docs/latest/develop/data-types/sets/) · [SINTER](https://redis.io/docs/latest/commands/sinter/)
 
 ## 5. Sorted Set · 점수와 순위
@@ -109,6 +117,8 @@ ZREVRANK lab:leaderboard alice
 
 상위 두 명은 `alice 135`, `bob 120`이다. `ZRANGE`의 범위 인덱스는 0부터 시작하며 끝 인덱스를 포함한다. `ZREVRANK`에서 1위의 반환값은 `0`이다. 점수가 같을 때는 멤버 값을 바이트 기준 사전식 순서로 비교하며 `REV` 조회에서는 그 순서도 반대가 된다.
 
+![alice의 점수를 110에서 135로 올려 alice와 bob을 상위 두 명으로 조회하는 순서](image/01_sorted_set_high_score_ranking.png)
+
 **공식 문서** [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [ZREVRANK](https://redis.io/docs/latest/commands/zrevrank/)
 
 ## 6. Hash · 객체의 필드 단위 읽기와 변경
@@ -123,5 +133,7 @@ HINCRBY lab:product:42 views 1
 ```
 
 `HMGET`으로 필요한 필드만 읽고, `HINCRBY`로 조회 수만 `1`로 바꾼다. `EXPIRE`는 Hash 키 전체에 적용된다. Redis 7.4 이상에서는 `HEXPIRE`로 특정 필드에도 만료 시간을 줄 수 있다.
+
+![상품 Hash에서 이름과 가격을 읽고 조회 수만 증가시킨 뒤 키 만료와 필드 만료를 구분하는 흐름](image/01_hash_fields_read_update_and_expire.png)
 
 **공식 문서** [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/) · [HMGET](https://redis.io/docs/latest/commands/hmget/) · [HEXPIRE](https://redis.io/docs/latest/commands/hexpire/)
