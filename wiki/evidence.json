@@ -51,7 +51,7 @@
   },
   {
     "page": "terraform/01_terraform_workflow_and_aws_cli_setup.md",
-    "claim": "![AWS VPC 예시에서 구성의 목표, 상태의 리소스 매핑, 공급자가 조회한 실제 값으로 계획을 만들고 저장된 계획을 적용해 리소스와 상태를 갱신하는 흐름](image/terraform_plan_and_apply.png)",
+    "claim": "![AWS VPC 예시에서 구성의 목표, 상태의 리소스 매핑, 공급자가 조회한 실제 값으로 계획을 만들고 저장된 계획을 적용해 리소스와 상태를 갱신하는 흐름](image/01_terraform_plan_and_apply.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Terraform CLI의 기본 계획 모드에서 저장한 계획을 적용하는 예시",
     "source": {
@@ -61,12 +61,162 @@
   },
   {
     "page": "terraform/03_terraform_state_variables_and_team_workflows.md",
-    "claim": "![S3 원격 상태의 적용 시퀀스. 작업 A가 잠금 파일을 생성하고, 같은 잠금을 얻지 못한 작업 B는 적용 없이 종료하며, A는 변경 결과를 상태에 기록한 뒤 잠금을 해제한다.](image/terraform_s3_remote_state_locking.png)",
+    "claim": "![S3 원격 상태의 적용 시퀀스. 작업 A가 잠금 파일을 생성하고, 같은 잠금을 얻지 못한 작업 B는 적용 없이 종료하며, A는 변경 결과를 상태에 기록한 뒤 잠금을 해제한다.](image/03_terraform_s3_remote_state_locking.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Terraform 1.10 이상의 S3 백엔드에서 use_lockfile을 활성화하고 같은 상태 키에 적용하는 두 작업",
     "source": {
       "url": "https://developer.hashicorp.com/terraform/language/state/locking",
       "locator": "State Locking의 상태 쓰기 작업 자동 잠금 및 잠금 획득 실패 시 동작"
+    }
+  },
+  {
+    "page": "terraform/01_terraform_workflow_and_aws_cli_setup.md",
+    "claim": "![IAM Identity Center로 sandbox 프로파일에 로그인한 뒤 AWS STS에서 현재 계정과 호출자 ARN을 확인하는 순서](image/01_aws_cli_sso_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "IAM Identity Center가 구성된 계정의 AWS CLI v2 명명된 프로파일 실습",
+    "source": {
+      "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html",
+      "locator": "Configure your profile, Sign in to an IAM Identity Center session, Run a command with your IAM Identity Center profile"
+    }
+  },
+  {
+    "page": "terraform/01_terraform_workflow_and_aws_cli_setup.md",
+    "claim": "![로컬 terraform_data 예제의 초기화, 검증, 생성 계획 저장과 적용, 상태 확인, 삭제 계획 적용 순서](image/01_terraform_local_cli_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Terraform 1.10 이상과 terraform_data를 사용하는 로컬 실습",
+    "source": {
+      "url": "https://developer.hashicorp.com/terraform/tutorials/cli/plan",
+      "locator": "계획을 파일로 저장하고 적용하는 절과 Create Destroy Plan 예제"
+    }
+  },
+  {
+    "page": "terraform/02_provisioning_aws_network_storage_and_iam.md",
+    "claim": "![프라이빗 인스턴스의 외부 IPv4 요청이 기본 경로로 퍼블릭 NAT Gateway와 인터넷 게이트웨이를 거쳐 나가고 응답이 돌아오는 흐름](image/02_private_subnet_egress_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "NAT 생성이 활성화되어 있고 인터넷 게이트웨이 경로와 EIP가 있는 예제",
+    "source": {
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "locator": "NAT gateways의 Public NAT gateway와 source address translation 설명"
+    }
+  },
+  {
+    "page": "terraform/02_provisioning_aws_network_storage_and_iam.md",
+    "claim": "![EC2 앱이 인스턴스 역할의 임시 자격 증명으로 S3의 assets 경로에서 객체를 읽는 순서](image/02_ec2_s3_role_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "인스턴스 프로파일과 assets 접두사 GetObject 권한을 설정한 EC2 애플리케이션 예제",
+    "source": {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html",
+      "locator": "Retrieve security credentials from instance metadata의 인스턴스 역할 자격 증명과 S3 요청 예시"
+    }
+  },
+  {
+    "page": "terraform/03_terraform_state_variables_and_team_workflows.md",
+    "claim": "![stage 입력으로 private 서브넷 CIDR과 for_each 주소를 만들고 moved로 키 변경 시 기존 객체의 주소를 연결하는 흐름](image/03_terraform_for_each_address_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "문서의 stage CIDR 예제와 for_each 인스턴스 키 이름을 바꾸는 Terraform 구성",
+    "source": {
+      "url": "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring",
+      "locator": "Renaming a resource instance key와 moved 블록 예시"
+    }
+  },
+  {
+    "page": "terraform/03_terraform_state_variables_and_team_workflows.md",
+    "claim": "![PR에서 검사와 계획을 검토하고 병합한 뒤 GitHub Actions가 OIDC로 AWS 단기 역할을 얻어 대상 환경에 적용하는 흐름](image/03_github_oidc_terraform_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "GitHub Actions에서 AWS OIDC 신뢰 정책을 설정하고 환경별 적용을 직렬화한 팀 워크플로 예시",
+    "source": {
+      "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws",
+      "locator": "Adding the identity provider to AWS와 Updating your GitHub Actions workflow"
+    }
+  },
+  {
+    "page": "terraform/04_operating_terraform_with_cost_and_secret_controls.md",
+    "claim": "![변경 계획, 사용량 기반 비용 추정, 적용 후 AWS Budgets 확인, 환경 삭제 계획과 잔여 자원 점검 순서](image/04_aws_cost_change_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "문서에서 예시로 든 AWS 환경의 계획, 비용 모니터링 및 정리 작업",
+    "source": {
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+      "locator": "Managing your costs with AWS Budgets의 비용과 사용량 추적 범위"
+    }
+  },
+  {
+    "page": "terraform/04_operating_terraform_with_cost_and_secret_controls.md",
+    "claim": "![라이선스 확인과 백업 후 테스트 환경에서 OpenTofu의 초기화와 상태 읽기, 계획 및 CI 호환성을 점검하는 순서](image/04_opentofu_evaluation_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "사용 예정 버전을 정하고 테스트 환경에서 Terraform에서 OpenTofu로 전환을 검토하는 예시",
+    "source": {
+      "url": "https://opentofu.org/docs/intro/migration/",
+      "locator": "Before you begin과 Migration process overview"
+    }
+  },
+  {
+    "page": "terraform/04_operating_terraform_with_cost_and_secret_controls.md",
+    "claim": "![SOPS가 파일별 키 규칙으로 구성을 암호화하고 Git에는 암호문을 저장하며 CI에서 권한을 가진 실행만 복호화하는 흐름](image/04_sops_secret_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "SOPS creation_rules로 키를 선택하고 인가된 실행 환경에서 암호화된 구성을 사용하는 예시",
+    "source": {
+      "url": "https://getsops.io/docs/reference/",
+      "locator": "Config file format의 Creation rule object와 Encryption Protocol"
+    }
+  },
+  {
+    "page": "terraform/05_advanced_vpc_connectivity_with_terraform.md",
+    "claim": "![겹치지 않는 두 VPC에서 요청은 A의 피어링 경로를 사용하고 응답은 B의 반환 경로를 사용하는 왕복 흐름](image/05_vpc_round_trip_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "두 VPC의 피어링을 통한 사설 IP 통신 예시",
+    "source": {
+      "url": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html",
+      "locator": "How VPC peering connections work의 양쪽 라우팅 테이블과 보안 그룹 설정"
+    }
+  },
+  {
+    "page": "terraform/05_advanced_vpc_connectivity_with_terraform.md",
+    "claim": "![제공자 NLB와 소비자 Interface Endpoint가 연결된 뒤 소비자 요청이 PrivateLink로 서비스에 전달되는 흐름](image/05_privatelink_service_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "NLB를 연결한 PrivateLink Endpoint Service에 소비자 VPC에서 Interface Endpoint로 접속하는 예시",
+    "source": {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-endpoint-service.html",
+      "locator": "Prerequisites와 Create an endpoint service의 NLB, 연결 권한 및 수락 설명"
+    }
+  },
+  {
+    "page": "terraform/05_advanced_vpc_connectivity_with_terraform.md",
+    "claim": "![두 VPC는 피어링으로 서로 통신하지만 첫 번째 VPC의 S3 Gateway Endpoint는 지정된 라우팅 테이블에서만 사용하는 예제](image/05_vpc_s3_endpoint_scope_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "같은 계정·리전의 두 VPC 피어링과 첫 VPC에만 연결한 S3 Gateway Endpoint",
+    "source": {
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+      "locator": "Considerations의 VPC peering을 통한 Gateway Endpoint 접근 제한"
+    }
+  },
+  {
+    "page": "terraform/06_three_tier_aws_infrastructure_and_terraform_import.md",
+    "claim": "![외부 HTTPS 요청이 퍼블릭 ALB에서 사설 API로 전달되고 API가 사설 DB를 조회한 뒤 응답을 돌려주는 흐름](image/06_three_tier_request_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "퍼블릭 ALB와 사설 API·데이터 계층을 배치한 문서의 3계층 요청 예시",
+    "source": {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html",
+      "locator": "Recommended rules의 ALB 보안 그룹과 대상 보안 그룹 간 리스너·헬스 체크 포트 설명"
+    }
+  },
+  {
+    "page": "terraform/06_three_tier_aws_infrastructure_and_terraform_import.md",
+    "claim": "![Auto Scaling 그룹이 API 인스턴스를 등록하면 ALB가 8080 포트로 헬스 체크를 보내고 정상 대상에 요청을 전달하는 순서](image/06_alb_asg_health_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "문서의 두 가용 영역 예제에서 정상 대상이 있는 ALB instance 대상 그룹과 API 포트 8080",
+    "source": {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html",
+      "locator": "Health check settings와 Target health status의 initial·healthy 상태 및 대상 등록 설명"
+    }
+  },
+  {
+    "page": "terraform/06_three_tier_aws_infrastructure_and_terraform_import.md",
+    "claim": "![기존 ALB의 ARN과 주소를 import 블록에 지정하고 계획에서 변경을 검토한 뒤 적용하여 상태에 매핑하는 순서](image/06_existing_alb_import_sequence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "기존 AWS ALB를 aws_lb.api로 가져오는 Terraform import 블록 예제",
+    "source": {
+      "url": "https://developer.hashicorp.com/terraform/language/import",
+      "locator": "Overview의 resource 설정, import 블록, 계획 및 적용 절차"
     }
   },
   {
