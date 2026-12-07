@@ -2441,7 +2441,7 @@
   },
   {
     "page": "spring-advanced/01_threadlocal_and_request_context.md",
-    "claim": "그림의 구현 근거 · [Java 17 · 풀 스레드 재사용](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html#newFixedThreadPool(int)) · [Java 17 언어 명세 · finally 실행](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.2)",
+    "claim": "![같은 워커가 요청 A에서 ThreadLocal에 ID를 설정하고 요청 B가 새 ID를 설정하기 전에 읽는 예시. 정리를 생략하면 A의 ID를 읽고, 이전 ID가 없어 finally에서 remove를 실행하면 기본 초기값인 null을 읽는다. 중첩 호출에서는 바깥 ID를 복원한다.](image/01_threadlocal_cleanup_on_reused_worker.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Java 17 · new ThreadLocal<>()를 사용하는 TraceContext 예제에서 같은 풀 워커가 두 요청을 순서대로 처리하는 경우",
     "source": {
@@ -2461,7 +2461,7 @@
   },
   {
     "page": "spring-advanced/02_template_method_strategy_and_callbacks.md",
-    "claim": "그림의 구현 근거 · [Java 17 언어 명세 · try와 finally](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.2) · [Java 17 · Supplier](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html)",
+    "claim": "![템플릿 메서드는 하위 클래스의 재정의로, 전략은 전략 객체에 위임하는 합성으로, 콜백 방식은 호출자가 넘기는 람다로 조회를 바꾼다. TimingTemplate은 시작 시각을 읽고 Supplier를 실행한다. 정상 반환과 예외가 모두 finally의 경과 시간 로깅을 거치고, finally가 정상 완료되면 조회 결과나 원래 예외가 호출자에게 전달된다.](image/02_template_changes_and_timing_callback.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Java 17 · TimingTemplate.run 예제와 finally가 정상 완료되는 경우",
     "source": {
@@ -2481,7 +2481,7 @@
   },
   {
     "page": "spring-advanced/03_proxy_and_decorator_patterns.md",
-    "claim": "그림의 구현 근거 · [Java 17 언어 명세 · 산술 연산](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)",
+    "claim": "![PriceLookup에 캐시 프록시를 연결한 예에서는 캐시 적중 시 저장한 20,000원을 반환하고, 미스 시 FixedPriceLookup을 호출해 가격을 저장한다. 할인 데코레이터를 연결한 예에서는 FixedPriceLookup이 반환한 정가 20,000원에 10퍼센트 할인을 적용해 18,000원을 반환한다.](image/03_price_lookup_proxy_and_decorator.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Java 17 · BOOK-1의 정가를 20,000원으로 둔 순수 Java 예제의 정상 반환 경로",
     "source": {
@@ -2501,7 +2501,7 @@
   },
   {
     "page": "spring-advanced/04_jdk_dynamic_proxies_and_cglib.md",
-    "claim": "그림의 구현 근거 · [Java 17 · InvocationHandler.invoke](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/InvocationHandler.html) · [Spring 6.2 · MethodProxy.invokeSuper](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/cglib/proxy/MethodProxy.html#invokeSuper(java.lang.Object,java.lang.Object%5B%5D)) · [Spring 6.2 · 상속과 재정의 제약](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html)",
+    "claim": "![PriceLookup의 JDK 프록시는 인터페이스 호출을 InvocationHandler에 전달하고, 예제 핸들러는 별도의 FixedPriceLookup 객체를 Method.invoke로 호출한다. Spring 내장 CGLIB의 Enhancer를 직접 사용한 예제는 FixedPriceLookup의 하위 클래스를 만들며, MethodInterceptor는 invokeSuper로 같은 프록시 객체에서 상위 클래스의 메서드 본문을 실행한다.](image/04_jdk_proxy_and_enhancer_dispatch.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Java 17 JDK Proxy와 Spring Framework 6.2.19에 포함된 CGLIB Enhancer 직접 사용 예제. 컨테이너의 Spring AOP 생성 경로와는 별개의 API 예제.",
     "source": {
@@ -2521,7 +2521,7 @@
   },
   {
     "page": "spring-advanced/05_spring_proxyfactory_and_advisors.md",
-    "claim": "그림의 구현 근거 · [JdkDynamicAopProxy 호출 분기](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/JdkDynamicAopProxy.java#L187-L209) · [DefaultAdvisorChainFactory 포인트컷 매칭](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/DefaultAdvisorChainFactory.java#L53-L88) · [ReflectiveMethodInvocation의 proceed](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/ReflectiveMethodInvocation.java#L149-L174)",
+    "claim": "![ProxyFactory 예제의 JDK 프록시는 메서드별 인터셉터 체인을 조회한다. quote 호출은 등록한 시간 측정 인터셉터가 proceed로 대상까지 진행하고 finally에서 시간을 기록한다. 다른 이름의 일반 업무 메서드를 추가한다면 이 어드바이저가 매칭되지 않아 빈 체인 경로에서 프록시가 대상 메서드를 직접 호출한다.](image/05_proxyfactory_advisor_chain_dispatch.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Framework 6.2.19에서 본문의 ProxyFactory(target) 기본 인터페이스 프록시, 단일 정적 NameMatchMethodPointcut 어드바이저, 일반 업무 메서드. 이름 불일치는 다른 업무 메서드를 인터페이스에 추가했을 때의 가정.",
     "source": {
@@ -2541,7 +2541,7 @@
   },
   {
     "page": "spring-advanced/06_bean_post_processors_and_auto_proxying.md",
-    "claim": "그림의 구현 근거 · [AbstractAutoProxyCreator 초기화 후 처리](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAutoProxyCreator.java#L286-L355) · [AbstractAdvisorAutoProxyCreator 후보 선택](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAdvisorAutoProxyCreator.java#L69-L127) · [ReflectiveMethodInvocation 호출 인자 검사](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/ReflectiveMethodInvocation.java#L151-L174)",
+    "claim": "![일반 빈 생성 경로에서 DefaultAdvisorAutoProxyCreator는 초기화 후 적용 가능한 어드바이저를 찾는다. 적용할 어드바이저가 있으면 초기화된 priceLookup 빈을 타깃으로 하는 프록시를 반환하고, 적용 대상이 아니면 기존 빈을 그대로 반환한다. 호출 인자에 의존하는 조건은 프록시 호출 중 검사한다.](image/06_bean_lifecycle_to_advisor_auto_proxy.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Framework 6.2.19 DefaultAdvisorAutoProxyCreator 일반 사후 초기화 경로. 다른 교체 후처리기, 순환 참조의 조기 노출, 사용자 정의 TargetSource는 예제에서 생략.",
     "source": {
@@ -2561,7 +2561,7 @@
   },
   {
     "page": "spring-advanced/07_aspectj_annotations_in_spring_aop.md",
-    "claim": "그림의 구현 근거 · [애스펙트 검색](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/aspectj/annotation/BeanFactoryAspectJAdvisorsBuilder.java#L81-L114) · [애스펙트 어드바이저 생성](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/aspectj/annotation/ReflectiveAspectJAdvisorFactory.java#L114-L138) · [자동 프록시 생성기의 후보 검색](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/aspectj/annotation/AnnotationAwareAspectJAutoProxyCreator.java#L71-L89) · [빈별 어드바이저 선택](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAdvisorAutoProxyCreator.java#L69-L103)",
+    "claim": "![@EnableAspectJAutoProxy 구성에서 Spring은 등록된 QuoteTimingAspect 타입의 @Around 메서드를 Advisor로 만들고, FixedPriceLookup에 적용할 Advisor를 골라 프록시를 준비한다. 실행 시 PriceLookup 프록시가 measure()를 호출하고 proceed()가 대상 조회로 진행한다.](image/07_aspect_advisor_registration_and_invocation.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Framework 6.2의 @EnableAspectJAutoProxy 구성과 관리 빈 예제. 내부 구성은 6.2.19 소스 기준.",
     "source": {
@@ -2581,7 +2581,7 @@
   },
   {
     "page": "spring-advanced/08_spring_aop_fundamentals.md",
-    "claim": "그림의 구현 근거 · [Spring Framework 6.2 · AOP 용어](https://docs.spring.io/spring-framework/reference/6.2/core/aop/introduction-defn.html)",
+    "claim": "![가격 조회의 시간 측정 애스펙트는 quote() 메서드 실행을 고르는 포인트컷과 측정 코드를 담은 어드바이스를 묶는다. Spring AOP 프록시는 일치하는 호출에 어드바이스를 실행하고 타깃 빈에 위임한다. 조인 포인트는 FixedPriceLookup의 quote() 메서드 실행이다.](image/08_aop_pointcut_advice_and_target_roles.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Framework 6.2 프록시 기반 AOP와 앞 문서의 quote() 측정 예제. 포인트컷과 일치하는 프록시 경유 호출.",
     "source": {
@@ -2601,7 +2601,7 @@
   },
   {
     "page": "spring-advanced/09_spring_aop_advice_and_ordering.md",
-    "claim": "그림의 구현 근거 · [순서 미지정 애스펙트의 기본 우선순위](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/aspectj/annotation/BeanFactoryAspectInstanceFactory.java#L110-L135) · [Spring Framework 6.2 · After Throwing Advice](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html#aop-ataspectj-after-throwing-advice)",
+    "claim": "![QuoteAuditAspect의 @Order(10)이 순서 미지정인 QuoteTimingAspect보다 바깥에서 동작한다. @Before로 시작을 기록한 뒤 안쪽 @Around가 quote()를 실행한다. @Around의 finally가 먼저 시간을 기록하고, RuntimeException이면 바깥 @AfterThrowing이 실패를 기록한다. 정상 반환값이나 대상에서 던진 RuntimeException 또는 Error는 호출자에게 전달된다.](image/09_nested_advice_order_and_outcomes.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Framework 6.2.19. 07번의 순서 미지정 QuoteTimingAspect와 09번의 QuoteAuditAspect를 모두 빈으로 등록하고 같은 quote() 호출에 적용한 예시. 기록 코드가 정상 실행되고 예외를 변환하지 않는 호출.",
     "source": {
@@ -2631,7 +2631,7 @@
   },
   {
     "page": "spring-advanced/11_spring_aop_tracing_and_retries.md",
-    "claim": "그림의 구현 근거 · [MethodInvocationProceedingJoinPoint.proceed](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/aspectj/MethodInvocationProceedingJoinPoint.java#L79-L83) · [ReflectiveMethodInvocation의 체인과 호출 복제](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/ReflectiveMethodInvocation.java#L148-L225)",
+    "claim": "![RetryQuoteAspect는 시도마다 proceed()로 현재 어드바이스 뒤의 체인을 다시 실행한다. 성공하면 결과를 반환하고, 일시적 조회 실패는 남은 시도가 있을 때만 반복하며, 마지막 실패나 다른 예외는 호출자에게 전달한다.](image/11_around_advice_retry_loop.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Framework 6.2.19의 MethodInvocationProceedingJoinPoint 및 문서의 읽기 전용 RetryQuote 예제. maxAttempts는 첫 호출을 포함.",
     "source": {
@@ -86497,7 +86497,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "ShedLock 7.12.0을 기준으로, 여러 Spring 인스턴스에서 같은 `@Scheduled` 작업이 동시에 시작될 때 실행을 조율하는 방법을 정리한다. 예제는 `JdbcTemplateLockProvider`와 공유 PostgreSQL을 사용한다. [Maven Central 배포 정보](https://repo.maven.apache.org/maven2/net/javacrumbs/shedlock/shedlock-spring/maven-metadata.xml) · [ShedLock 7.12.0 공식 문서](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md)",
+    "claim": "ShedLock 7.12.0을 기준으로, 여러 Spring 인스턴스에서 같은 `@Scheduled` 작업이 동시에 시작될 때 실행을 조율하는 방법을 정리한다. 예제는 `JdbcTemplateLockProvider`와 공유 PostgreSQL을 사용한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 Spring 스케줄 및 PostgreSQL JDBC 예제",
     "source": {
@@ -86507,7 +86507,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "ShedLock 7.12.0을 기준으로, 여러 Spring 인스턴스에서 같은 `@Scheduled` 작업이 동시에 시작될 때 실행을 조율하는 방법을 정리한다. 예제는 `JdbcTemplateLockProvider`와 공유 PostgreSQL을 사용한다. [Maven Central 배포 정보](https://repo.maven.apache.org/maven2/net/javacrumbs/shedlock/shedlock-spring/maven-metadata.xml) · [ShedLock 7.12.0 공식 문서](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md)",
+    "claim": "ShedLock 7.12.0을 기준으로, 여러 Spring 인스턴스에서 같은 `@Scheduled` 작업이 동시에 시작될 때 실행을 조율하는 방법을 정리한다. 예제는 `JdbcTemplateLockProvider`와 공유 PostgreSQL을 사용한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 Spring 스케줄 및 PostgreSQL JDBC 예제",
     "source": {
@@ -86517,7 +86517,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "각 인스턴스의 Spring 스케줄러가 작업 시각에 메서드를 호출한다. ShedLock은 `@SchedulerLock`이 붙은 메서드를 실행하기 전에 `LockProvider`에 락을 요청한다. 같은 저장소에서 같은 이름으로 요청한 인스턴스 중 락을 얻은 인스턴스가 메서드 본문을 실행하고, 락이 이미 잡혀 있어 얻지 못한 인스턴스는 이번 호출을 건너뛴다. 건너뛴 호출은 대기열에 쌓이거나 락 해제 시 자동으로 재실행되지 않는다. [ShedLock 동작 규칙](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [락 실행기 소스](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/shedlock-core/src/main/java/net/javacrumbs/shedlock/core/DefaultLockingTaskExecutor.java)",
+    "claim": "각 인스턴스의 Spring 스케줄러가 작업 시각에 메서드를 호출한다. ShedLock은 `@SchedulerLock`이 붙은 메서드를 실행하기 전에 `LockProvider`에 락을 요청한다. 같은 저장소에서 같은 이름으로 요청한 인스턴스 중 락을 얻은 인스턴스가 메서드 본문을 실행하고, 락이 이미 잡혀 있어 얻지 못한 인스턴스는 이번 호출을 건너뛴다. 건너뛴 호출은 대기열에 쌓이거나 락 해제 시 자동으로 재실행되지 않는다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 기본 Spring 메서드 프록시와 공유 LockProvider",
     "source": {
@@ -86527,7 +86527,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "각 인스턴스의 Spring 스케줄러가 작업 시각에 메서드를 호출한다. ShedLock은 `@SchedulerLock`이 붙은 메서드를 실행하기 전에 `LockProvider`에 락을 요청한다. 같은 저장소에서 같은 이름으로 요청한 인스턴스 중 락을 얻은 인스턴스가 메서드 본문을 실행하고, 락이 이미 잡혀 있어 얻지 못한 인스턴스는 이번 호출을 건너뛴다. 건너뛴 호출은 대기열에 쌓이거나 락 해제 시 자동으로 재실행되지 않는다. [ShedLock 동작 규칙](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [락 실행기 소스](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/shedlock-core/src/main/java/net/javacrumbs/shedlock/core/DefaultLockingTaskExecutor.java)",
+    "claim": "각 인스턴스의 Spring 스케줄러가 작업 시각에 메서드를 호출한다. ShedLock은 `@SchedulerLock`이 붙은 메서드를 실행하기 전에 `LockProvider`에 락을 요청한다. 같은 저장소에서 같은 이름으로 요청한 인스턴스 중 락을 얻은 인스턴스가 메서드 본문을 실행하고, 락이 이미 잡혀 있어 얻지 못한 인스턴스는 이번 호출을 건너뛴다. 건너뛴 호출은 대기열에 쌓이거나 락 해제 시 자동으로 재실행되지 않는다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 기본 Spring 메서드 프록시와 공유 LockProvider",
     "source": {
@@ -86557,7 +86557,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "그림의 근거 · [ShedLock 동작 규칙](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [PostgreSQL DB 시각 기반 SQL](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/providers/sql/shedlock-sql-support/src/main/java/net/javacrumbs/shedlock/provider/sql/PostgresSqlServerTimeStatementsSource.java)",
+    "claim": "![인스턴스 A와 B가 공유 PostgreSQL에서 catalogCacheCleanup 락을 요청한다. A는 락을 얻고 작업을 실행한다. 락이 유효한 동안 B가 요청하면 이번 호출은 건너뛴다. A가 작업을 마치면 최소 보유 시간을 반영해 lock_until을 갱신한다.](image/13_shedlock_acquire_skip_and_release.png)",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 PostgreSQL 락 시퀀스 그림",
     "source": {
@@ -86567,7 +86567,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "그림의 근거 · [ShedLock 동작 규칙](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [PostgreSQL DB 시각 기반 SQL](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/providers/sql/shedlock-sql-support/src/main/java/net/javacrumbs/shedlock/provider/sql/PostgresSqlServerTimeStatementsSource.java)",
+    "claim": "![인스턴스 A와 B가 공유 PostgreSQL에서 catalogCacheCleanup 락을 요청한다. A는 락을 얻고 작업을 실행한다. 락이 유효한 동안 B가 요청하면 이번 호출은 건너뛴다. A가 작업을 마치면 최소 보유 시간을 반영해 lock_until을 갱신한다.](image/13_shedlock_acquire_skip_and_release.png)",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 PostgreSQL 락 시퀀스 그림",
     "source": {
@@ -86577,7 +86577,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "ShedLock은 만료 시각이 있는 락으로 동시 실행을 줄인다. 예약 회차마다 반드시 한 번 실행돼야 하는 작업은 실행 이력과 누락분 처리 정책이 필요하다. 같은 업무가 재시도되거나 만료 경계를 넘어 겹쳐 실행될 수 있으므로, 쓰기나 외부 호출은 업무 키로 중복 처리를 제어한다. [ShedLock 적용 범위와 제약](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#shedlock-is-not-a-distributed-scheduler) · [ShedLock 만료 시 동작](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#caveats)",
+    "claim": "ShedLock은 만료 시각이 있는 락으로 동시 실행을 줄인다. 예약 회차마다 반드시 한 번 실행돼야 하는 작업은 실행 이력과 누락분 처리 정책이 필요하다. 같은 업무가 재시도되거나 만료 경계를 넘어 겹쳐 실행될 수 있으므로, 쓰기나 외부 호출은 업무 키로 중복 처리를 제어한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0을 사용하는 예약 작업의 실행 이력과 멱등성 설계",
     "source": {
@@ -86587,7 +86587,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "ShedLock은 만료 시각이 있는 락으로 동시 실행을 줄인다. 예약 회차마다 반드시 한 번 실행돼야 하는 작업은 실행 이력과 누락분 처리 정책이 필요하다. 같은 업무가 재시도되거나 만료 경계를 넘어 겹쳐 실행될 수 있으므로, 쓰기나 외부 호출은 업무 키로 중복 처리를 제어한다. [ShedLock 적용 범위와 제약](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#shedlock-is-not-a-distributed-scheduler) · [ShedLock 만료 시 동작](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#caveats)",
+    "claim": "ShedLock은 만료 시각이 있는 락으로 동시 실행을 줄인다. 예약 회차마다 반드시 한 번 실행돼야 하는 작업은 실행 이력과 누락분 처리 정책이 필요하다. 같은 업무가 재시도되거나 만료 경계를 넘어 겹쳐 실행될 수 있으므로, 쓰기나 외부 호출은 업무 키로 중복 처리를 제어한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0을 사용하는 예약 작업의 실행 이력과 멱등성 설계",
     "source": {
@@ -86597,7 +86597,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "`LockProvider`가 락을 보관할 공유 저장소를 정한다. ShedLock은 JDBC 외에도 Redis, MongoDB 등의 구현을 제공한다. [ShedLock 구성 요소와 저장소](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#components)",
+    "claim": "`LockProvider`가 락을 보관할 공유 저장소를 정한다. ShedLock은 JDBC 외에도 Redis, MongoDB 등의 구현을 제공한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0의 공유 저장소별 provider",
     "source": {
@@ -86607,7 +86607,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다. [Spring Boot DataSource 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.datasource) · [ShedLock Spring 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate) · [호환성 표](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#compatibility-matrix)",
+    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0과 Spring Boot 3.5의 PostgreSQL DataSource 예제",
     "source": {
@@ -86617,7 +86617,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다. [Spring Boot DataSource 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.datasource) · [ShedLock Spring 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate) · [호환성 표](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#compatibility-matrix)",
+    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0과 Spring Boot 3.5의 PostgreSQL DataSource 예제",
     "source": {
@@ -86627,7 +86627,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다. [Spring Boot DataSource 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.datasource) · [ShedLock Spring 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate) · [호환성 표](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#compatibility-matrix)",
+    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0과 Spring Boot 3.5의 PostgreSQL DataSource 예제",
     "source": {
@@ -86637,7 +86637,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다. [Spring Boot DataSource 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.datasource) · [ShedLock Spring 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate) · [호환성 표](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#compatibility-matrix)",
+    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0과 Spring Boot 3.5의 PostgreSQL DataSource 예제",
     "source": {
@@ -86647,7 +86647,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다. [Spring Boot DataSource 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.datasource) · [ShedLock Spring 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate) · [호환성 표](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#compatibility-matrix)",
+    "claim": "Spring Boot 3.5가 관리하는 `DataSource`를 사용하는 예제다. `shedlock-spring`과 `shedlock-provider-jdbc-template`을 같은 버전으로 두고, 모든 인스턴스의 `spring.datasource.*` 설정이 같은 PostgreSQL 데이터베이스와 `shedlock` 테이블을 사용하도록 맞춘다. ShedLock 7.x의 최소 JVM 버전은 17이다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0과 Spring Boot 3.5의 PostgreSQL DataSource 예제",
     "source": {
@@ -86657,7 +86657,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "서비스 시작 전에 DB 마이그레이션으로 락 테이블을 만든다. `name`은 기본 키다. `catalog_cache`는 예제 작업이 사용하는 별도 테이블이다. [ShedLock의 PostgreSQL 테이블 정의](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate)",
+    "claim": "서비스 시작 전에 DB 마이그레이션으로 락 테이블을 만든다. `name`은 기본 키다. `catalog_cache`는 예제 작업이 사용하는 별도 테이블이다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 PostgreSQL용 초기 스키마",
     "source": {
@@ -86667,7 +86667,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "`@EnableScheduling`으로 스케줄링을 켜고 `@EnableSchedulerLock`으로 ShedLock을 연결한다. Spring은 UTC 기준 매분 0초에 실행을 시도한다. 락을 얻은 호출이 만료된 캐시 행을 삭제한다. `usingDbTime()`은 락의 획득과 만료를 계산할 때 PostgreSQL 서버의 UTC 시각을 사용한다. [Spring 스케줄링](https://docs.spring.io/spring-framework/reference/6.2/integration/scheduling.html) · [ShedLock Spring 활성화](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정과 DB 시각](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate)",
+    "claim": "`@EnableScheduling`으로 스케줄링을 켜고 `@EnableSchedulerLock`으로 ShedLock을 연결한다. Spring은 UTC 기준 매분 0초에 실행을 시도한다. 락을 얻은 호출이 만료된 캐시 행을 삭제한다. `usingDbTime()`은 락의 획득과 만료를 계산할 때 PostgreSQL 서버의 UTC 시각을 사용한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0, Spring Framework 6.2의 cron과 PostgreSQL 서버 시각",
     "source": {
@@ -86677,7 +86677,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "`@EnableScheduling`으로 스케줄링을 켜고 `@EnableSchedulerLock`으로 ShedLock을 연결한다. Spring은 UTC 기준 매분 0초에 실행을 시도한다. 락을 얻은 호출이 만료된 캐시 행을 삭제한다. `usingDbTime()`은 락의 획득과 만료를 계산할 때 PostgreSQL 서버의 UTC 시각을 사용한다. [Spring 스케줄링](https://docs.spring.io/spring-framework/reference/6.2/integration/scheduling.html) · [ShedLock Spring 활성화](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정과 DB 시각](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate)",
+    "claim": "`@EnableScheduling`으로 스케줄링을 켜고 `@EnableSchedulerLock`으로 ShedLock을 연결한다. Spring은 UTC 기준 매분 0초에 실행을 시도한다. 락을 얻은 호출이 만료된 캐시 행을 삭제한다. `usingDbTime()`은 락의 획득과 만료를 계산할 때 PostgreSQL 서버의 UTC 시각을 사용한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0, Spring Framework 6.2의 cron과 PostgreSQL 서버 시각",
     "source": {
@@ -86687,7 +86687,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "`@EnableScheduling`으로 스케줄링을 켜고 `@EnableSchedulerLock`으로 ShedLock을 연결한다. Spring은 UTC 기준 매분 0초에 실행을 시도한다. 락을 얻은 호출이 만료된 캐시 행을 삭제한다. `usingDbTime()`은 락의 획득과 만료를 계산할 때 PostgreSQL 서버의 UTC 시각을 사용한다. [Spring 스케줄링](https://docs.spring.io/spring-framework/reference/6.2/integration/scheduling.html) · [ShedLock Spring 활성화](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#enable-and-configure-scheduled-locking-spring) · [JDBC 설정과 DB 시각](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate)",
+    "claim": "`@EnableScheduling`으로 스케줄링을 켜고 `@EnableSchedulerLock`으로 ShedLock을 연결한다. Spring은 UTC 기준 매분 0초에 실행을 시도한다. 락을 얻은 호출이 만료된 캐시 행을 삭제한다. `usingDbTime()`은 락의 획득과 만료를 계산할 때 PostgreSQL 서버의 UTC 시각을 사용한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0, Spring Framework 6.2의 cron과 PostgreSQL 서버 시각",
     "source": {
@@ -86697,7 +86697,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "기본 `PROXY_METHOD` 모드는 Spring AOP로 `@SchedulerLock` 메서드를 가로챈다. 예제처럼 메서드를 `public`으로 선언하고 `final`을 붙이지 않는다. 같은 빈의 `this`로 호출하면 프록시를 거치지 않는다. `LockAssert.assertLocked()`를 작업 시작에 두면 락 없이 본문에 들어가는 설정 오류를 발견할 수 있다. [ShedLock 프록시 모드](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#modes-of-spring-integration) · [LockAssert](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#lock-assert) · [Spring AOP 공식 문서](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [위키의 자기 호출 예제](12_spring_aop_proxy_limitations_and_self_invocation.md)",
+    "claim": "기본 `PROXY_METHOD` 모드는 Spring AOP로 `@SchedulerLock` 메서드를 가로챈다. 예제처럼 메서드를 `public`으로 선언하고 `final`을 붙이지 않는다. 같은 빈의 `this`로 호출하면 프록시를 거치지 않는다. `LockAssert.assertLocked()`를 작업 시작에 두면 락 없이 본문에 들어가는 설정 오류를 발견할 수 있다. [위키의 자기 호출 예제](12_spring_aop_proxy_limitations_and_self_invocation.md)",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 기본 메서드 프록시와 Spring Framework 6.2의 자기 호출",
     "source": {
@@ -86707,7 +86707,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "기본 `PROXY_METHOD` 모드는 Spring AOP로 `@SchedulerLock` 메서드를 가로챈다. 예제처럼 메서드를 `public`으로 선언하고 `final`을 붙이지 않는다. 같은 빈의 `this`로 호출하면 프록시를 거치지 않는다. `LockAssert.assertLocked()`를 작업 시작에 두면 락 없이 본문에 들어가는 설정 오류를 발견할 수 있다. [ShedLock 프록시 모드](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#modes-of-spring-integration) · [LockAssert](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#lock-assert) · [Spring AOP 공식 문서](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [위키의 자기 호출 예제](12_spring_aop_proxy_limitations_and_self_invocation.md)",
+    "claim": "기본 `PROXY_METHOD` 모드는 Spring AOP로 `@SchedulerLock` 메서드를 가로챈다. 예제처럼 메서드를 `public`으로 선언하고 `final`을 붙이지 않는다. 같은 빈의 `this`로 호출하면 프록시를 거치지 않는다. `LockAssert.assertLocked()`를 작업 시작에 두면 락 없이 본문에 들어가는 설정 오류를 발견할 수 있다. [위키의 자기 호출 예제](12_spring_aop_proxy_limitations_and_self_invocation.md)",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 기본 메서드 프록시와 Spring Framework 6.2의 자기 호출",
     "source": {
@@ -86717,7 +86717,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "기본 `PROXY_METHOD` 모드는 Spring AOP로 `@SchedulerLock` 메서드를 가로챈다. 예제처럼 메서드를 `public`으로 선언하고 `final`을 붙이지 않는다. 같은 빈의 `this`로 호출하면 프록시를 거치지 않는다. `LockAssert.assertLocked()`를 작업 시작에 두면 락 없이 본문에 들어가는 설정 오류를 발견할 수 있다. [ShedLock 프록시 모드](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#modes-of-spring-integration) · [LockAssert](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#lock-assert) · [Spring AOP 공식 문서](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [위키의 자기 호출 예제](12_spring_aop_proxy_limitations_and_self_invocation.md)",
+    "claim": "기본 `PROXY_METHOD` 모드는 Spring AOP로 `@SchedulerLock` 메서드를 가로챈다. 예제처럼 메서드를 `public`으로 선언하고 `final`을 붙이지 않는다. 같은 빈의 `this`로 호출하면 프록시를 거치지 않는다. `LockAssert.assertLocked()`를 작업 시작에 두면 락 없이 본문에 들어가는 설정 오류를 발견할 수 있다. [위키의 자기 호출 예제](12_spring_aop_proxy_limitations_and_self_invocation.md)",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 기본 메서드 프록시와 Spring Framework 6.2의 자기 호출",
     "source": {
@@ -86727,7 +86727,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "- `lockAtLeastFor`는 락을 획득한 뒤 유지하는 최소 시간이다. 예제에서는 A가 `12:00:00`에 락을 얻고 `12:00:04`에 메서드를 마치면 `12:00:30`부터 다른 인스턴스가 같은 락을 얻을 수 있다. 이를 이용해 매우 짧은 작업이 인스턴스별 실행 시각 차이로 연달아 수행되는 일을 줄인다. [ShedLock 동작 규칙](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [PostgreSQL 락 해제 SQL](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/providers/sql/shedlock-sql-support/src/main/java/net/javacrumbs/shedlock/provider/sql/PostgresSqlServerTimeStatementsSource.java)",
+    "claim": "- `lockAtLeastFor`는 락을 획득한 뒤 유지하는 최소 시간이다. 예제에서는 A가 `12:00:00`에 락을 얻고 `12:00:04`에 메서드를 마치면 `12:00:30`부터 다른 인스턴스가 같은 락을 얻을 수 있다. 이를 이용해 매우 짧은 작업이 인스턴스별 실행 시각 차이로 연달아 수행되는 일을 줄인다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 PostgreSQL 서버 시각 및 30초 최소 보유 예제",
     "source": {
@@ -86737,7 +86737,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "- `lockAtLeastFor`는 락을 획득한 뒤 유지하는 최소 시간이다. 예제에서는 A가 `12:00:00`에 락을 얻고 `12:00:04`에 메서드를 마치면 `12:00:30`부터 다른 인스턴스가 같은 락을 얻을 수 있다. 이를 이용해 매우 짧은 작업이 인스턴스별 실행 시각 차이로 연달아 수행되는 일을 줄인다. [ShedLock 동작 규칙](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [PostgreSQL 락 해제 SQL](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/providers/sql/shedlock-sql-support/src/main/java/net/javacrumbs/shedlock/provider/sql/PostgresSqlServerTimeStatementsSource.java)",
+    "claim": "- `lockAtLeastFor`는 락을 획득한 뒤 유지하는 최소 시간이다. 예제에서는 A가 `12:00:00`에 락을 얻고 `12:00:04`에 메서드를 마치면 `12:00:30`부터 다른 인스턴스가 같은 락을 얻을 수 있다. 이를 이용해 매우 짧은 작업이 인스턴스별 실행 시각 차이로 연달아 수행되는 일을 줄인다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 PostgreSQL 서버 시각 및 30초 최소 보유 예제",
     "source": {
@@ -86747,7 +86747,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "- `lockAtMostFor`는 획득한 노드가 종료 처리를 하지 못했을 때 다음 시도가 락을 다시 얻을 수 있게 하는 만료 시간이다. 연장하지 않는 예제에서는 `12:00:00`에 락을 얻은 A가 종료 처리 없이 죽으면 `12:05:00`부터 다음 요청이 획득할 수 있다. A가 그 시각 이후에도 실행 중이면 다른 노드의 작업과 겹칠 수 있다. 만료 시간이 작업을 중단시키지는 않으므로 최대 예상 실행 시간을 충분히 넘겨 설정한다. [ShedLock 동작 규칙과 예시](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior)",
+    "claim": "- `lockAtMostFor`는 획득한 노드가 종료 처리를 하지 못했을 때 다음 시도가 락을 다시 얻을 수 있게 하는 만료 시간이다. 연장하지 않는 예제에서는 `12:00:00`에 락을 얻은 A가 종료 처리 없이 죽으면 `12:05:00`부터 다음 요청이 획득할 수 있다. A가 그 시각 이후에도 실행 중이면 다른 노드의 작업과 겹칠 수 있다. 만료 시간이 작업을 중단시키지는 않으므로 최대 예상 실행 시간을 충분히 넘겨 설정한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 PostgreSQL JDBC 예제에서 연장 없이 만료되는 락",
     "source": {
@@ -86757,7 +86757,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "메서드의 `@SchedulerLock`에 `lockAtMostFor`를 생략하면 `@EnableSchedulerLock`의 `defaultLockAtMostFor`를 사용한다. `lockAtLeastFor`는 적용되는 `lockAtMostFor`를 넘을 수 없다. [ShedLock 기본 만료 시간](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [LockConfiguration 검증](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/shedlock-core/src/main/java/net/javacrumbs/shedlock/core/LockConfiguration.java)",
+    "claim": "메서드의 `@SchedulerLock`에 `lockAtMostFor`를 생략하면 `@EnableSchedulerLock`의 `defaultLockAtMostFor`를 사용한다. `lockAtLeastFor`는 적용되는 `lockAtMostFor`를 넘을 수 없다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 Spring 기본 락 기간 및 두 기간의 검증",
     "source": {
@@ -86767,7 +86767,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "메서드의 `@SchedulerLock`에 `lockAtMostFor`를 생략하면 `@EnableSchedulerLock`의 `defaultLockAtMostFor`를 사용한다. `lockAtLeastFor`는 적용되는 `lockAtMostFor`를 넘을 수 없다. [ShedLock 기본 만료 시간](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior) · [LockConfiguration 검증](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/shedlock-core/src/main/java/net/javacrumbs/shedlock/core/LockConfiguration.java)",
+    "claim": "메서드의 `@SchedulerLock`에 `lockAtMostFor`를 생략하면 `@EnableSchedulerLock`의 `defaultLockAtMostFor`를 사용한다. `lockAtLeastFor`는 적용되는 `lockAtMostFor`를 넘을 수 없다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 Spring 기본 락 기간 및 두 기간의 검증",
     "source": {
@@ -86777,7 +86777,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "`usingDbTime()`을 쓰면 PostgreSQL의 락 SQL은 같은 `name`의 행이 없을 때 삽입하고, 행이 있으면 `lock_until`이 DB의 UTC 시각 이하인 경우에만 갱신한다. 획득이 성공하면 `locked_at`과 `locked_by`가 바뀌고, 종료 시에는 `lock_until`이 종료 시각과 최소 유지 시각 중 늦은 값으로 갱신된다. `locked_by`는 마지막 획득 시 기록된 값이므로 현재 작업 실행 여부는 애플리케이션 로그나 메트릭과 대조한다. [PostgreSQL DB 시각 기반 SQL](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/providers/sql/shedlock-sql-support/src/main/java/net/javacrumbs/shedlock/provider/sql/PostgresSqlServerTimeStatementsSource.java)",
+    "claim": "`usingDbTime()`을 쓰면 PostgreSQL의 락 SQL은 같은 `name`의 행이 없을 때 삽입하고, 행이 있으면 `lock_until`이 DB의 UTC 시각 이하인 경우에만 갱신한다. 획득이 성공하면 `locked_at`과 `locked_by`가 바뀌고, 종료 시에는 `lock_until`이 종료 시각과 최소 유지 시각 중 늦은 값으로 갱신된다. `locked_by`는 마지막 획득 시 기록된 값이므로 현재 작업 실행 여부는 애플리케이션 로그나 메트릭과 대조한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 JdbcTemplateLockProvider의 PostgreSQL 서버 시각 기반 SQL",
     "source": {
@@ -86787,7 +86787,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "JDBC 락 행은 직접 삭제하지 않는다. Provider가 이미 존재하는 행의 이름을 메모리에 기억하므로 실행 중에 행을 삭제하면 재시작 없이 다시 삽입되지 않을 수 있다. 작업이 실행되지 않으면 `net.javacrumbs.shedlock`의 DEBUG 로그와 락 테이블을 확인한다. [ShedLock JDBC의 행 삭제 주의](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#warning) · [문제 진단](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#troubleshooting)",
+    "claim": "JDBC 락 행은 직접 삭제하지 않는다. Provider가 이미 존재하는 행의 이름을 메모리에 기억하므로 실행 중에 행을 삭제하면 재시작 없이 다시 삽입되지 않을 수 있다. 작업이 실행되지 않으면 `net.javacrumbs.shedlock`의 DEBUG 로그와 락 테이블을 확인한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 JDBC provider의 락 행 캐시 및 진단",
     "source": {
@@ -86797,7 +86797,7 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "JDBC 락 행은 직접 삭제하지 않는다. Provider가 이미 존재하는 행의 이름을 메모리에 기억하므로 실행 중에 행을 삭제하면 재시작 없이 다시 삽입되지 않을 수 있다. 작업이 실행되지 않으면 `net.javacrumbs.shedlock`의 DEBUG 로그와 락 테이블을 확인한다. [ShedLock JDBC의 행 삭제 주의](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#warning) · [문제 진단](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#troubleshooting)",
+    "claim": "JDBC 락 행은 직접 삭제하지 않는다. Provider가 이미 존재하는 행의 이름을 메모리에 기억하므로 실행 중에 행을 삭제하면 재시작 없이 다시 삽입되지 않을 수 있다. 작업이 실행되지 않으면 `net.javacrumbs.shedlock`의 DEBUG 로그와 락 테이블을 확인한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 JDBC provider의 락 행 캐시 및 진단",
     "source": {
@@ -86807,12 +86807,482 @@
   },
   {
     "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
-    "claim": "`shedlock-micrometer`를 추가하고 `MicrometerLockingTaskExecutorListener` 빈을 등록하면 `lock.name` 태그로 획득 시도·성공·미획득과 실행 시간을 볼 수 있다. `shedlock.lock.not.acquired`로 건너뛴 시도를, `shedlock.execution.duration`으로 실행 시간이 만료 설정에 가까워지는지 관찰한다. [ShedLock Micrometer 연동](https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#micrometer-integration-spring)",
+    "claim": "`shedlock-micrometer`를 추가하고 `MicrometerLockingTaskExecutorListener` 빈을 등록하면 `lock.name` 태그로 획득 시도·성공·미획득과 실행 시간을 볼 수 있다. `shedlock.lock.not.acquired`로 건너뛴 시도를, `shedlock.execution.duration`으로 실행 시간이 만료 설정에 가까워지는지 관찰한다.",
     "checked_on": "2026-11-24",
     "applies_to": "ShedLock 7.12.0 Spring Micrometer 연동",
     "source": {
       "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#micrometer-integration-spring",
       "locator": "Micrometer 의존성, LockingTaskExecutorListener 빈과 lock.name 메트릭 표"
+    }
+  },
+  {
+    "page": "spring-advanced/01_threadlocal_and_request_context.md",
+    "claim": "![제출자가 필요한 추적 ID를 작업 인자로 넘기고 기존 풀 워커가 자기 ThreadLocal에 설정한 뒤 정리하는 흐름](image/01_explicit_trace_context_across_workers.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 스레드 전환과 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ThreadLocal.html",
+      "locator": "스레드별 get, set 및 remove 계약"
+    }
+  },
+  {
+    "page": "spring-advanced/01_threadlocal_and_request_context.md",
+    "claim": "![제출자가 필요한 추적 ID를 작업 인자로 넘기고 기존 풀 워커가 자기 ThreadLocal에 설정한 뒤 정리하는 흐름](image/01_explicit_trace_context_across_workers.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 스레드 전환과 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/InheritableThreadLocal.html",
+      "locator": "자식 스레드 생성 시 초기 값 상속"
+    }
+  },
+  {
+    "page": "spring-advanced/02_template_method_strategy_and_callbacks.md",
+    "claim": "![템플릿 메서드는 상속 훅을 호출하고 전략과 템플릿 콜백은 외부에서 연결한 동작으로 위임하는 비교](image/02_template_method_strategy_and_callback_dispatch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 공통 실행 순서를 두는 방식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.8.1",
+      "locator": "§8.4.8.1 인스턴스 메서드 재정의"
+    }
+  },
+  {
+    "page": "spring-advanced/02_template_method_strategy_and_callbacks.md",
+    "claim": "![템플릿 메서드는 상속 훅을 호출하고 전략과 템플릿 콜백은 외부에서 연결한 동작으로 위임하는 비교](image/02_template_method_strategy_and_callback_dispatch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 공통 실행 순서를 두는 방식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html",
+      "locator": "Supplier.get과 함수형 인터페이스 계약"
+    }
+  },
+  {
+    "page": "spring-advanced/02_template_method_strategy_and_callbacks.md",
+    "claim": "![템플릿 메서드는 상속 훅을 호출하고 전략과 템플릿 콜백은 외부에서 연결한 동작으로 위임하는 비교](image/02_template_method_strategy_and_callback_dispatch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 공통 실행 순서를 두는 방식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html",
+      "locator": "JdbcTemplate의 공통 JDBC 처리와 콜백"
+    }
+  },
+  {
+    "page": "spring-advanced/03_proxy_and_decorator_patterns.md",
+    "claim": "![호출자가 PriceLookup 타입을 유지하고 FixedPriceLookup이 SKU에 따라 가격을 반환하거나 입력 오류를 발생시키는 흐름](image/03_price_lookup_interface_and_fixed_target.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 가격 조회 계약과 실제 구현 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-9.html#jls-9.4",
+      "locator": "§9.4 인터페이스 메서드 선언과 구현"
+    }
+  },
+  {
+    "page": "spring-advanced/03_proxy_and_decorator_patterns.md",
+    "claim": "![할인 데코레이터가 PriceLookup 타입을 유지하면서 대상의 20,000원에 10퍼센트 할인을 적용하는 흐름](image/03_discount_decorator_with_same_price_contract.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 할인 동작을 추가하는 데코레이터 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2",
+      "locator": "§15.17.2 정수 나눗셈과 §15.18.2 수치 가감"
+    }
+  },
+  {
+    "page": "spring-advanced/03_proxy_and_decorator_patterns.md",
+    "claim": "![할인 데코레이터가 PriceLookup 타입을 유지하면서 대상의 20,000원에 10퍼센트 할인을 적용하는 흐름](image/03_discount_decorator_with_same_price_contract.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 할인 동작을 추가하는 데코레이터 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-9.html#jls-9.4",
+      "locator": "§9.4 인터페이스 계약 구현"
+    }
+  },
+  {
+    "page": "spring-advanced/04_jdk_dynamic_proxies_and_cglib.md",
+    "claim": "![PriceLookup 호출이 InvocationHandler와 Method.invoke를 거쳐 대상에 도달하고 예제 핸들러가 대상 예외의 원인을 전달하는 흐름](image/04_jdk_proxy_reflection_and_cause_propagation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · JDK 프록시와 InvocationHandler 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Proxy.html",
+      "locator": "Proxy.newProxyInstance의 인터페이스 및 핸들러 계약"
+    }
+  },
+  {
+    "page": "spring-advanced/04_jdk_dynamic_proxies_and_cglib.md",
+    "claim": "![PriceLookup 호출이 InvocationHandler와 Method.invoke를 거쳐 대상에 도달하고 예제 핸들러가 대상 예외의 원인을 전달하는 흐름](image/04_jdk_proxy_reflection_and_cause_propagation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · JDK 프록시와 InvocationHandler 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/InvocationHandler.html",
+      "locator": "invoke의 프록시와 Method 및 인자"
+    }
+  },
+  {
+    "page": "spring-advanced/04_jdk_dynamic_proxies_and_cglib.md",
+    "claim": "![PriceLookup 호출이 InvocationHandler와 Method.invoke를 거쳐 대상에 도달하고 예제 핸들러가 대상 예외의 원인을 전달하는 흐름](image/04_jdk_proxy_reflection_and_cause_propagation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · JDK 프록시와 InvocationHandler 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/reflect/Method.html",
+      "locator": "Method.invoke의 InvocationTargetException"
+    }
+  },
+  {
+    "page": "spring-advanced/05_spring_proxyfactory_and_advisors.md",
+    "claim": "![ProxyFactory에 적용 조건과 어드바이스를 등록하고 프록시가 호출 대상에 맞는 로직만 실행하는 흐름](image/05_advisor_groups_pointcut_and_advice.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 포인트컷, 어드바이스와 어드바이저 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop-api/pointcuts.html",
+      "locator": "Pointcut의 ClassFilter와 MethodMatcher"
+    }
+  },
+  {
+    "page": "spring-advanced/05_spring_proxyfactory_and_advisors.md",
+    "claim": "![ProxyFactory에 적용 조건과 어드바이스를 등록하고 프록시가 호출 대상에 맞는 로직만 실행하는 흐름](image/05_advisor_groups_pointcut_and_advice.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 포인트컷, 어드바이스와 어드바이저 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop-api/advisor.html",
+      "locator": "Spring Advisor의 포인트컷과 어드바이스 구성"
+    }
+  },
+  {
+    "page": "spring-advanced/05_spring_proxyfactory_and_advisors.md",
+    "claim": "![프록시 타입을 구성하고 시간 측정이 바깥에서 안쪽 재시도와 대상 호출을 감싸는 예시](image/05_proxy_selection_and_nested_advisors.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 프록시 타입과 여러 어드바이저 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html",
+      "locator": "JDK 프록시와 클래스 기반 프록시 선택"
+    }
+  },
+  {
+    "page": "spring-advanced/05_spring_proxyfactory_and_advisors.md",
+    "claim": "![프록시 타입을 구성하고 시간 측정이 바깥에서 안쪽 재시도와 대상 호출을 감싸는 예시](image/05_proxy_selection_and_nested_advisors.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 프록시 타입과 여러 어드바이저 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop-api/advisor.html",
+      "locator": "Advisor chain의 여러 적용 규칙"
+    }
+  },
+  {
+    "page": "spring-advanced/05_spring_proxyfactory_and_advisors.md",
+    "claim": "![프록시 타입을 구성하고 시간 측정이 바깥에서 안쪽 재시도와 대상 호출을 감싸는 예시](image/05_proxy_selection_and_nested_advisors.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 프록시 타입과 여러 어드바이저 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop-api/advice.html",
+      "locator": "MethodInterceptor.proceed의 체인 진행"
+    }
+  },
+  {
+    "page": "spring-advanced/06_bean_post_processors_and_auto_proxying.md",
+    "claim": "![후처리기가 초기화된 빈의 이름과 타입을 검사하고 선택한 priceLookup만 ProxyFactory로 감싸는 흐름](image/06_post_processor_replaces_selected_bean.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 선택한 빈을 프록시로 바꾸기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-extension.html",
+      "locator": "조기 등록과 static BeanPostProcessor 메서드"
+    }
+  },
+  {
+    "page": "spring-advanced/06_bean_post_processors_and_auto_proxying.md",
+    "claim": "![후처리기가 초기화된 빈의 이름과 타입을 검사하고 선택한 priceLookup만 ProxyFactory로 감싸는 흐름](image/06_post_processor_replaces_selected_bean.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 선택한 빈을 프록시로 바꾸기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/config/BeanPostProcessor.html",
+      "locator": "postProcessAfterInitialization의 래퍼 반환"
+    }
+  },
+  {
+    "page": "spring-advanced/07_aspectj_annotations_in_spring_aop.md",
+    "claim": "![등록한 애스펙트의 Around가 일치하는 가격 조회를 실행하고 성공과 실패 양쪽에서 시간을 기록하는 흐름](image/07_aspectj_around_quote_timing.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 조회에 측정 어드바이스 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/at-aspectj.html",
+      "locator": "Aspect 선언의 Spring 빈 등록"
+    }
+  },
+  {
+    "page": "spring-advanced/07_aspectj_annotations_in_spring_aop.md",
+    "claim": "![등록한 애스펙트의 Around가 일치하는 가격 조회를 실행하고 성공과 실패 양쪽에서 시간을 기록하는 흐름](image/07_aspectj_around_quote_timing.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 조회에 측정 어드바이스 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html",
+      "locator": "proceed와 반환값"
+    }
+  },
+  {
+    "page": "spring-advanced/07_aspectj_annotations_in_spring_aop.md",
+    "claim": "![등록한 애스펙트의 Around가 일치하는 가격 조회를 실행하고 성공과 실패 양쪽에서 시간을 기록하는 흐름](image/07_aspectj_around_quote_timing.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Java 17 · 조회에 측정 어드바이스 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.2",
+      "locator": "§14.20.2 정상·예외 종료에서 finally 실행"
+    }
+  },
+  {
+    "page": "spring-advanced/08_spring_aop_fundamentals.md",
+    "claim": "![가격 조회를 받은 프록시가 포인트컷으로 적용 여부를 정하고 일치한 어드바이스를 실행한 뒤 타깃으로 진행하는 흐름](image/08_aop_roles_in_price_lookup.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 호출 경로를 이해하기 위한 용어 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/introduction-defn.html",
+      "locator": "Aspect, Join point, Pointcut, Advice, Target 및 AOP proxy"
+    }
+  },
+  {
+    "page": "spring-advanced/09_spring_aop_advice_and_ordering.md",
+    "claim": "![대상 호출의 성공과 예외에 따라 실행되는 어드바이스 종류를 구분하는 예시](image/09_advice_timing_for_return_and_exception.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 실행 시점에 따른 어드바이스 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html",
+      "locator": "Before, After Returning, After Throwing, After Finally 및 Around 계약"
+    }
+  },
+  {
+    "page": "spring-advanced/09_spring_aop_advice_and_ordering.md",
+    "claim": "![QuoteAuditAspect가 quoteOperation을 Before와 AfterThrowing에서 공유해 시작과 대응하는 실패를 기록하는 흐름](image/09_named_pointcut_reuse_in_audit_aspect.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 이름을 붙인 포인트컷 공유 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html",
+      "locator": "Declaring a Pointcut의 명명된 시그니처 참조"
+    }
+  },
+  {
+    "page": "spring-advanced/10_spring_aop_pointcut_expressions.md",
+    "claim": "![args가 실제 SKU 인자를 어드바이스의 sku에 바인딩하고 ProceedingJoinPoint가 계속해서 대상 호출로 진행하는 흐름](image/10_args_binding_into_around_advice.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 인자를 어드바이스에서 받기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html",
+      "locator": "Advice Parameters의 args, argNames와 ProceedingJoinPoint"
+    }
+  },
+  {
+    "page": "spring-advanced/10_spring_aop_pointcut_expressions.md",
+    "claim": "![JDK 프록시에서는 this가 인터페이스를 구현한 프록시를 보고 target은 실제 구현을 보며 클래스 프록시에서는 this의 타입 결과가 달라지는 비교](image/10_pointcut_this_and_target_type_checks.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 프록시 타입과 조건 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html",
+      "locator": "Supported Pointcut Designators의 this와 target"
+    }
+  },
+  {
+    "page": "spring-advanced/10_spring_aop_pointcut_expressions.md",
+    "claim": "![JDK 프록시에서는 this가 인터페이스를 구현한 프록시를 보고 target은 실제 구현을 보며 클래스 프록시에서는 this의 타입 결과가 달라지는 비교](image/10_pointcut_this_and_target_type_checks.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 프록시 타입과 조건 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html",
+      "locator": "Proxying Mechanisms의 JDK와 CGLIB 타입 관계"
+    }
+  },
+  {
+    "page": "spring-advanced/11_spring_aop_tracing_and_retries.md",
+    "claim": "![TracedQuote가 붙은 프록시 호출에서 Before 어드바이스가 현재 추적 ID와 메서드 시그니처를 남기는 흐름](image/11_annotated_quote_trace_id_logging.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 조회 지점 표시와 추적 정보 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html",
+      "locator": "Supported Pointcut Designators의 @annotation"
+    }
+  },
+  {
+    "page": "spring-advanced/11_spring_aop_tracing_and_retries.md",
+    "claim": "![TracedQuote가 붙은 프록시 호출에서 Before 어드바이스가 현재 추적 ID와 메서드 시그니처를 남기는 흐름](image/11_annotated_quote_trace_id_logging.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 조회 지점 표시와 추적 정보 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html",
+      "locator": "Before Advice와 JoinPoint 정보"
+    }
+  },
+  {
+    "page": "spring-advanced/11_spring_aop_tracing_and_retries.md",
+    "claim": "![재시도 어드바이스가 트랜잭션 어드바이스를 바깥에서 감싸도록 배치하고 시도별 실제 트랜잭션과 추가 시도 조건을 확인하는 예시](image/11_retry_attempts_and_transaction_boundaries.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 운영 경계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html#aop-ataspectj-advice-ordering",
+      "locator": "Advice Ordering의 외부·내부 어드바이스"
+    }
+  },
+  {
+    "page": "spring-advanced/11_spring_aop_tracing_and_retries.md",
+    "claim": "![재시도 어드바이스가 트랜잭션 어드바이스를 바깥에서 감싸도록 배치하고 시도별 실제 트랜잭션과 추가 시도 조건을 확인하는 예시](image/11_retry_attempts_and_transaction_boundaries.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 운영 경계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html",
+      "locator": "REQUIRES_NEW와 REQUIRED의 물리 트랜잭션 범위"
+    }
+  },
+  {
+    "page": "spring-advanced/11_spring_aop_tracing_and_retries.md",
+    "claim": "![재시도 어드바이스가 트랜잭션 어드바이스를 바깥에서 감싸도록 배치하고 시도별 실제 트랜잭션과 추가 시도 조건을 확인하는 예시](image/11_retry_attempts_and_transaction_boundaries.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 운영 경계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/rolling-back.html",
+      "locator": "예외에 따른 롤백 여부 결정"
+    }
+  },
+  {
+    "page": "spring-advanced/12_spring_aop_proxy_limitations_and_self_invocation.md",
+    "claim": "![JDK 프록시와 클래스 프록시의 주입 타입과 가로채기 제약을 실제 외부 빈 호출에서 비교하는 흐름](image/12_jdk_and_cglib_interception_constraints.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 타입과 가로채기 한계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html",
+      "locator": "JDK와 CGLIB의 타입, final 및 private 제한과 Objenesis"
+    }
+  },
+  {
+    "page": "spring-advanced/12_spring_aop_proxy_limitations_and_self_invocation.md",
+    "claim": "![JDK 프록시와 클래스 프록시의 주입 타입과 가로채기 제약을 실제 외부 빈 호출에서 비교하는 흐름](image/12_jdk_and_cglib_interception_constraints.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · 타입과 가로채기 한계 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/features/aop.html",
+      "locator": "Boot의 기본 클래스 프록시와 선택 설정"
+    }
+  },
+  {
+    "page": "spring-advanced/12_spring_aop_proxy_limitations_and_self_invocation.md",
+    "claim": "![컨테이너에서 얻은 실제 빈의 프록시 여부와 호출 경계 및 포인트컷 일치 여부를 순서대로 검사하는 흐름](image/12_diagnose_missing_spring_aop_advice.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 어드바이스가 실행되지 않을 때 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/aop/support/AopUtils.html",
+      "locator": "isAopProxy와 프록시 유형 확인"
+    }
+  },
+  {
+    "page": "spring-advanced/12_spring_aop_proxy_limitations_and_self_invocation.md",
+    "claim": "![컨테이너에서 얻은 실제 빈의 프록시 여부와 호출 경계 및 포인트컷 일치 여부를 순서대로 검사하는 흐름](image/12_diagnose_missing_spring_aop_advice.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 어드바이스가 실행되지 않을 때 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html",
+      "locator": "외부 프록시 호출과 자기 호출 제약"
+    }
+  },
+  {
+    "page": "spring-advanced/12_spring_aop_proxy_limitations_and_self_invocation.md",
+    "claim": "![컨테이너에서 얻은 실제 빈의 프록시 여부와 호출 경계 및 포인트컷 일치 여부를 순서대로 검사하는 흐름](image/12_diagnose_missing_spring_aop_advice.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · 어드바이스가 실행되지 않을 때 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html",
+      "locator": "Spring AOP 포인트컷의 적용 조건"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![Spring 예약 호출이 ShedLock 메서드 프록시로 들어가 PostgreSQL DB 시각 기준 락을 얻은 뒤 캐시 정리 본문을 실행하는 흐름](image/13_schedule_proxy_and_postgres_lock_provider.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Framework 6.2 · Spring에서 PostgreSQL 락 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-framework/reference/6.2/integration/scheduling.html",
+      "locator": "EnableScheduling과 Scheduled의 예약 호출"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![Spring 예약 호출이 ShedLock 메서드 프록시로 들어가 PostgreSQL DB 시각 기준 락을 얻은 뒤 캐시 정리 본문을 실행하는 흐름](image/13_schedule_proxy_and_postgres_lock_provider.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · Spring에서 PostgreSQL 락 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#jdbctemplate",
+      "locator": "JdbcTemplateLockProvider와 usingDbTime"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![Spring 예약 호출이 ShedLock 메서드 프록시로 들어가 PostgreSQL DB 시각 기준 락을 얻은 뒤 캐시 정리 본문을 실행하는 흐름](image/13_schedule_proxy_and_postgres_lock_provider.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · Spring에서 PostgreSQL 락 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#modes-of-spring-integration",
+      "locator": "PROXY_METHOD의 가로채기 규칙"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![Spring 예약 호출이 ShedLock 메서드 프록시로 들어가 PostgreSQL DB 시각 기준 락을 얻은 뒤 캐시 정리 본문을 실행하는 흐름](image/13_schedule_proxy_and_postgres_lock_provider.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · Spring에서 PostgreSQL 락 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#lock-assert",
+      "locator": "실행 중 락 확인 계약"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![최소 30초를 둔 짧은 작업과 최대 5분 동안 종료되지 않은 작업에서 다시 락을 얻을 수 있는 DB 시각을 비교하는 흐름](image/13_minimum_lock_hold_and_maximum_expiry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · 최소 보유 시간과 만료 시간 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#behavior",
+      "locator": "Behavior의 lockAtLeastFor와 lockAtMostFor"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![최소 30초를 둔 짧은 작업과 최대 5분 동안 종료되지 않은 작업에서 다시 락을 얻을 수 있는 DB 시각을 비교하는 흐름](image/13_minimum_lock_hold_and_maximum_expiry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · 최소 보유 시간과 만료 시간 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/providers/sql/shedlock-sql-support/src/main/java/net/javacrumbs/shedlock/provider/sql/PostgresSqlServerTimeStatementsSource.java",
+      "locator": "해제 시 최소 보유 시간과 DB 시각 비교"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![최소 30초를 둔 짧은 작업과 최대 5분 동안 종료되지 않은 작업에서 다시 락을 얻을 수 있는 DB 시각을 비교하는 흐름](image/13_minimum_lock_hold_and_maximum_expiry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · 최소 보유 시간과 만료 시간 고르기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/shedlock-core/src/main/java/net/javacrumbs/shedlock/core/LockConfiguration.java",
+      "locator": "최소 시간이 최대 시간을 초과하지 않는 조건"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![PostgreSQL에서 DB 시각과 lock_until을 대조한 뒤 로그와 미획득 횟수 및 실행 시간으로 예약 작업 상태를 확인하는 흐름](image/13_inspect_lock_row_and_execution_metrics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · PostgreSQL에서 락 상태 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/providers/sql/shedlock-sql-support/src/main/java/net/javacrumbs/shedlock/provider/sql/PostgresSqlServerTimeStatementsSource.java",
+      "locator": "행 삽입·조건 갱신과 해제 시 lock_until 계산"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![PostgreSQL에서 DB 시각과 lock_until을 대조한 뒤 로그와 미획득 횟수 및 실행 시간으로 예약 작업 상태를 확인하는 흐름](image/13_inspect_lock_row_and_execution_metrics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · PostgreSQL에서 락 상태 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#warning",
+      "locator": "Provider의 기존 락 행 캐시"
+    }
+  },
+  {
+    "page": "spring-advanced/13_coordinating_scheduled_jobs_with_shedlock.md",
+    "claim": "![PostgreSQL에서 DB 시각과 lock_until을 대조한 뒤 로그와 미획득 횟수 및 실행 시간으로 예약 작업 상태를 확인하는 흐름](image/13_inspect_lock_row_and_execution_metrics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "ShedLock 7.12.0 · PostgreSQL에서 락 상태 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/lukas-krecan/ShedLock/blob/shedlock-parent-7.12.0/README.md#micrometer-integration-spring",
+      "locator": "미획득과 실행 시간 메트릭"
     }
   },
   {
