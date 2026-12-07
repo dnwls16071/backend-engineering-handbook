@@ -4500,28 +4500,8 @@
     }
   },
   {
-    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
-    "claim": "그림의 근거 · [Jib Gradle 3.5.4](https://github.com/GoogleContainerTools/jib/blob/v3.5.4-gradle/jib-gradle-plugin/README.md) · [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/)",
-    "checked_on": "2026-11-21",
-    "applies_to": "Jib Gradle 3.5.4 · Java 21 · 문서의 로컬 Docker Compose 구성에서 앱 포트만 게시",
-    "source": {
-      "url": "https://github.com/GoogleContainerTools/jib/blob/v3.5.4-gradle/jib-gradle-plugin/README.md",
-      "locator": "Build your image to a Docker daemon · jibDockerBuild"
-    }
-  },
-  {
     "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
     "claim": "![GatewayClass, Gateway, HTTPRoute는 Traefik이 읽는 설정이다. 호스트 요청은 포트 포워딩으로 Traefik에 들어가고, sns.localhost의 /api에 매칭되면 sns-api Service에서 발견한 백엔드 엔드포인트로 전달된다.](image/02_kind_gateway_request_and_route_configuration.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "로컬 kind-sns · Gateway API v1 · 문서의 Traefik Helm Chart 42.4.1과 sns 네임스페이스 라우팅 구성",
-    "source": {
-      "url": "https://gateway-api.sigs.k8s.io/reference/api-types/httproute/",
-      "locator": "Hostnames, ParentRefs, Rules와 BackendRefs"
-    }
-  },
-  {
-    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
-    "claim": "그림의 근거 · [Gateway API HTTPRoute](https://gateway-api.sigs.k8s.io/reference/api-types/httproute/) · [Traefik Kubernetes Gateway](https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/gateway-api/)",
     "checked_on": "2026-11-21",
     "applies_to": "로컬 kind-sns · Gateway API v1 · 문서의 Traefik Helm Chart 42.4.1과 sns 네임스페이스 라우팅 구성",
     "source": {
@@ -4540,28 +4520,8 @@
     }
   },
   {
-    "page": "observability/03_building_container_ci_with_github_actions.md",
-    "claim": "그림의 근거 · [GitHub Actions Job 출력](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [Workflow 의존성](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds) · [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)",
-    "checked_on": "2026-11-21",
-    "applies_to": "문서의 GitHub Actions Workflow · Jib Gradle 3.5.4 · main과 deploy-config의 분리",
-    "source": {
-      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs",
-      "locator": "Defining and using job outputs · needs로 의존 Job의 출력 소비"
-    }
-  },
-  {
     "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
     "claim": "![repo-server가 deploy-config의 매니페스트를 생성하면 application-controller가 Kubernetes의 실제 상태와 비교한다. Sync 상태와 Health는 별도로 표시하고, 동기화에서는 설정에 따라 수동 적용, Self-Heal이나 Prune을 수행한다.](image/04_argocd_desired_live_reconciliation.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "Argo CD 3.5.7 · 문서의 sns-api Application · 첫 수동 동기화와 이후 자동 정책 실습",
-    "source": {
-      "url": "https://argo-cd.readthedocs.io/en/release-3.5/operator-manual/architecture/",
-      "locator": "Repository Server와 Application Controller의 역할, OutOfSync 상태"
-    }
-  },
-  {
-    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
-    "claim": "그림의 근거 · [Argo CD 3.5 아키텍처](https://argo-cd.readthedocs.io/en/release-3.5/operator-manual/architecture/) · [Argo CD 3.5 자동 동기화](https://argo-cd.readthedocs.io/en/release-3.5/user-guide/auto_sync/) · [Argo CD 상태 개념](https://argo-cd.readthedocs.io/en/stable/core_concepts/)",
     "checked_on": "2026-11-21",
     "applies_to": "Argo CD 3.5.7 · 문서의 sns-api Application · 첫 수동 동기화와 이후 자동 정책 실습",
     "source": {
@@ -4580,28 +4540,8 @@
     }
   },
   {
-    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
-    "claim": "그림의 근거 · [Prometheus Operator의 ServiceMonitor](https://prometheus-operator.dev/docs/getting-started/design/) · [Spring Boot 3.5 Actuator Metrics](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html) · [PromQL 히스토그램 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile)",
-    "checked_on": "2026-11-21",
-    "applies_to": "Spring Boot 3.5 Actuator · kube-prometheus-stack 92.10.0 · 문서의 15초 ServiceMonitor 및 클래식 히스토그램",
-    "source": {
-      "url": "https://prometheus-operator.dev/docs/getting-started/design/",
-      "locator": "Config-Based Resources → ServiceMonitor · Service와 Pod 엔드포인트 발견"
-    }
-  },
-  {
     "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
     "claim": "![노드 런타임이 Spring Boot의 표준 출력을 CRI 로그로 기록한다. 같은 노드의 Collector가 파일을 읽고 Kubernetes 속성을 붙여 Loki로 보낸다. Loki에서 서비스와 네임스페이스는 인덱스 라벨, Pod 이름은 구조화 메타데이터, traceId는 JSON 본문에 둔다.](image/06_node_log_collection_and_loki_storage.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "Spring Boot 3.5의 Logstash JSON · Collector Helm Chart 0.179.0의 DaemonSet · 문서의 Loki OTLP 속성 매핑",
-    "source": {
-      "url": "https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/",
-      "locator": "Logs Collection Preset와 Kubernetes Attributes Preset"
-    }
-  },
-  {
-    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
-    "claim": "그림의 근거 · [Collector Helm Chart의 로그 수집](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/) · [OpenTelemetry CRI 로그 파서](https://opentelemetry.io/blog/2024/otel-collector-container-log-parser/) · [Loki OTLP 속성 매핑](https://grafana.com/docs/loki/latest/send-data/otel/)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Boot 3.5의 Logstash JSON · Collector Helm Chart 0.179.0의 DaemonSet · 문서의 Loki OTLP 속성 매핑",
     "source": {
@@ -4621,27 +4561,7 @@
   },
   {
     "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
-    "claim": "그림의 근거 · [W3C traceparent 헤더](https://www.w3.org/TR/trace-context/#traceparent-header) · [OpenTelemetry Context Propagation](https://opentelemetry.io/docs/concepts/context-propagation/)",
-    "checked_on": "2026-11-21",
-    "applies_to": "Spring Boot 3.5와 Go otelhttp를 사용한 문서의 동기 HTTP 호출 · W3C Trace Context",
-    "source": {
-      "url": "https://www.w3.org/TR/trace-context/#traceparent-header",
-      "locator": "trace-id, parent-id, trace-flags"
-    }
-  },
-  {
-    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
     "claim": "![Spring과 Go의 Exporter가 Span을 Collector의 4318번 포트로 전송한다. traces 파이프라인은 memory_limiter와 batch를 거쳐 Tempo의 4317번 포트로 내보낸다. Grafana는 Tempo의 3200번 포트에서 트레이스를 조회한다.](image/07_otlp_trace_pipeline_to_tempo.png)",
-    "checked_on": "2026-11-21",
-    "applies_to": "Collector Helm Chart 0.179.0 · Tempo 3.0.2 단일 바이너리 · 문서의 평문 OTLP 실습 설정과 포트",
-    "source": {
-      "url": "https://opentelemetry.io/docs/collector/configuration/",
-      "locator": "Service pipelines · receivers, processors, exporters"
-    }
-  },
-  {
-    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
-    "claim": "그림의 근거 · [OpenTelemetry Collector 파이프라인 설정](https://opentelemetry.io/docs/collector/configuration/) · [OpenTelemetry Collector에서 Tempo로 전송](https://grafana.com/docs/tempo/latest/set-up-for-tracing/instrument-send/set-up-collector/otel-collector/) · [Grafana Tempo 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/)",
     "checked_on": "2026-11-21",
     "applies_to": "Collector Helm Chart 0.179.0 · Tempo 3.0.2 단일 바이너리 · 문서의 평문 OTLP 실습 설정과 포트",
     "source": {
@@ -4660,16 +4580,6 @@
     }
   },
   {
-    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
-    "claim": "그림의 근거 · [Prometheus 알림 규칙](https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/) · [Alertmanager 라우팅](https://prometheus.io/docs/alerting/latest/configuration/#route) · [Grafana Drilldown](https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/)",
-    "checked_on": "2026-11-21",
-    "applies_to": "sns-api의 /lab/observability 실습 · 규칙 평가 15초, 데이터 창 2분, for 1분 · 수신자는 선택 설정",
-    "source": {
-      "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
-      "locator": "for, pending 및 firing과 평가 상태"
-    }
-  },
-  {
     "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
     "claim": "![같은 UTC 구간에서 Prometheus로 지연 범위를 좁히고, Tempo의 정상 및 느린 트레이스를 비교한 뒤 Loki에서 같은 Trace ID의 로그를 읽는다. 캐시 미스 가설은 반례와 대조해 관측 사실과 구분해 보고한다.](image/09_incident_evidence_correlation_and_hypotheses.png)",
     "checked_on": "2026-11-21",
@@ -4680,13 +4590,933 @@
     }
   },
   {
-    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
-    "claim": "그림의 근거 · [Grafana의 트레이스와 로그 연계](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/) · [Prometheus HTTP API](https://prometheus.io/docs/prometheus/latest/querying/api/#range-queries) · [Loki HTTP API](https://grafana.com/docs/loki/latest/reference/loki-http-api/) · [OpenTelemetry Sampling](https://opentelemetry.io/docs/concepts/sampling/)",
-    "checked_on": "2026-11-21",
-    "applies_to": "문서의 SNS 지연 가상 조사 · Prometheus, Loki, Tempo 읽기 접근만 허용된 조건 · cache_miss는 실습용 속성",
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Gradle의 Jib 설정을 읽어 플랫폼에 맞는 Java 앱 이미지를 만들고 로컬 Docker 데몬에서 태그를 확인하는 흐름](image/01_jib_local_image_build_and_platform.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jib Gradle 문서 · Jib으로 로컬 Docker 이미지 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/GoogleContainerTools/jib/blob/master/jib-gradle-plugin/README.md",
+      "locator": "jibDockerBuild, jib 및 레이어 구성"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Gradle의 Jib 설정을 읽어 플랫폼에 맞는 Java 앱 이미지를 만들고 로컬 Docker 데몬에서 태그를 확인하는 흐름](image/01_jib_local_image_build_and_platform.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jib 플랫폼 설정 · Jib으로 로컬 Docker 이미지 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/GoogleContainerTools/jib/blob/master/docs/faq.md#how-do-i-specify-a-platform-in-the-manifest-list-or-oci-index-of-a-base-image",
+      "locator": "기본 이미지의 OS·아키텍처 선택"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Compose가 환경과 볼륨을 적용한 뒤 SNS 앱이 서비스 DNS로 DB, 캐시, 객체 저장소에 접속하는 흐름](image/01_compose_dns_and_persistent_dependencies.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Compose 환경변수 보간 · Compose에서 앱과 의존 서비스 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
+      "locator": "env 파일로 변수 치환"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Compose가 환경과 볼륨을 적용한 뒤 SNS 앱이 서비스 DNS로 DB, 캐시, 객체 저장소에 접속하는 흐름](image/01_compose_dns_and_persistent_dependencies.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Compose 네트워크 · Compose에서 앱과 의존 서비스 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/networking/",
+      "locator": "기본 네트워크와 서비스 이름 DNS"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Compose가 환경과 볼륨을 적용한 뒤 SNS 앱이 서비스 DNS로 DB, 캐시, 객체 저장소에 접속하는 흐름](image/01_compose_dns_and_persistent_dependencies.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 공식 이미지 · Compose에서 앱과 의존 서비스 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://hub.docker.com/_/postgres",
+      "locator": "데이터 경로와 초기화 설정"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Compose가 환경과 볼륨을 적용한 뒤 SNS 앱이 서비스 DNS로 DB, 캐시, 객체 저장소에 접속하는 흐름](image/01_compose_dns_and_persistent_dependencies.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "RustFS Docker 설치 · Compose에서 앱과 의존 서비스 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.rustfs.com/en/installation/container/docker",
+      "locator": "S3 API와 스토리지"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Compose가 초기 헬스체크를 기다린 뒤 앱을 시작하고 운영자가 헬스 표시와 실제 DB·캐시·첨부파일 기능을 각각 확인하는 순서](image/01_compose_startup_health_and_functional_check.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Compose 시작 순서 · 시작 순서와 실제 기능을 각각 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+      "locator": "depends_on과 service_healthy"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Compose가 초기 헬스체크를 기다린 뒤 앱을 시작하고 운영자가 헬스 표시와 실제 DB·캐시·첨부파일 기능을 각각 확인하는 순서](image/01_compose_startup_health_and_functional_check.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot Actuator 헬스 엔드포인트 · 시작 순서와 실제 기능을 각각 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes",
+      "locator": "헬스 그룹과 readiness"
+    }
+  },
+  {
+    "page": "observability/01_containerizing_spring_boot_with_jib_and_docker_compose.md",
+    "claim": "![Compose가 초기 헬스체크를 기다린 뒤 앱을 시작하고 운영자가 헬스 표시와 실제 DB·캐시·첨부파일 기능을 각각 확인하는 순서](image/01_compose_startup_health_and_functional_check.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Compose down · 시작 순서와 실제 기능을 각각 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/compose/down/",
+      "locator": "리소스 정리와 이름 있는 볼륨의 기본 처리"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![로컬 이미지를 kind 노드에 로드하고 Kubernetes에서 Pod 실행, 실습 환경 값과 스토리지 및 Service 연결을 준비하는 흐름](image/02_map_compose_services_into_kind_resources.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "kind Quick Start · Compose의 서비스 구성을 kind로 옮긴다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/",
+      "locator": "클러스터 생성과 호스트 이미지 로드"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![로컬 이미지를 kind 노드에 로드하고 Kubernetes에서 Pod 실행, 실습 환경 값과 스토리지 및 Service 연결을 준비하는 흐름](image/02_map_compose_services_into_kind_resources.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes Secret · Compose의 서비스 구성을 kind로 옮긴다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "locator": "Pod에 Secret 전달"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![로컬 이미지를 kind 노드에 로드하고 Kubernetes에서 Pod 실행, 실습 환경 값과 스토리지 및 Service 연결을 준비하는 흐름](image/02_map_compose_services_into_kind_resources.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes Persistent Volumes · Compose의 서비스 구성을 kind로 옮긴다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/storage/persistent-volumes/",
+      "locator": "PV, PVC, 동적 프로비저닝"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![단일 인스턴스 PostgreSQL·RustFS의 PVC를 마운트하고 Redis를 시작한 뒤 볼륨·컨테이너 상태와 실제 연결을 확인하는 순서](image/02_kind_storage_and_dependencies_readiness.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes StatefulSet · PostgreSQL·Redis·RustFS 실행하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/",
+      "locator": "지속 스토리지와 고유 저장 공간"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![단일 인스턴스 PostgreSQL·RustFS의 PVC를 마운트하고 Redis를 시작한 뒤 볼륨·컨테이너 상태와 실제 연결을 확인하는 순서](image/02_kind_storage_and_dependencies_readiness.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes 볼륨 권한 · PostgreSQL·Redis·RustFS 실행하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/",
+      "locator": "fsGroup 적용과 볼륨 권한"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![단일 인스턴스 PostgreSQL·RustFS의 PVC를 마운트하고 Redis를 시작한 뒤 볼륨·컨테이너 상태와 실제 연결을 확인하는 순서](image/02_kind_storage_and_dependencies_readiness.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PostgreSQL 공식 이미지 · PostgreSQL·Redis·RustFS 실행하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://hub.docker.com/_/postgres",
+      "locator": "DB 데이터 저장 및 환경 변수"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![단일 인스턴스 PostgreSQL·RustFS의 PVC를 마운트하고 Redis를 시작한 뒤 볼륨·컨테이너 상태와 실제 연결을 확인하는 순서](image/02_kind_storage_and_dependencies_readiness.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "RustFS Docker 설치 · PostgreSQL·Redis·RustFS 실행하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.rustfs.com/en/installation/container/docker",
+      "locator": "객체 저장소 연결과 실행 권한"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![kind에 새 태그를 로드한 뒤 Deployment를 갱신하면 probe를 통과한 Pod가 Service의 요청 대상이 되는 흐름](image/02_rollout_and_route_to_ready_pods.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "kind 이미지 로드 · Spring Boot Deployment와 Service 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster",
+      "locator": "노드에 로컬 이미지 제공"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![kind에 새 태그를 로드한 뒤 Deployment를 갱신하면 probe를 통과한 Pod가 Service의 요청 대상이 되는 흐름](image/02_rollout_and_route_to_ready_pods.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes Deployment · Spring Boot Deployment와 Service 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "locator": "Pod 템플릿 변경에 따른 롤아웃"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![kind에 새 태그를 로드한 뒤 Deployment를 갱신하면 probe를 통과한 Pod가 Service의 요청 대상이 되는 흐름](image/02_rollout_and_route_to_ready_pods.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes Probes · Spring Boot Deployment와 Service 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+      "locator": "startup, readiness와 liveness 동작"
+    }
+  },
+  {
+    "page": "observability/02_deploying_spring_boot_on_kind_with_gateway_api.md",
+    "claim": "![kind에 새 태그를 로드한 뒤 Deployment를 갱신하면 probe를 통과한 Pod가 Service의 요청 대상이 되는 흐름](image/02_rollout_and_route_to_ready_pods.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes Service · Spring Boot Deployment와 Service 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "locator": "selector와 트래픽이 전달되는 엔드포인트"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![Build가 테스트를 통과한 뒤 Jib으로 멀티플랫폼 이미지를 GHCR에 게시하고 digest를 다음 Job 출력으로 넘기는 흐름](image/03_github_actions_test_build_and_publish_digest.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "GHCR 인증 · Build에서 테스트하고 이미지를 게시한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry",
+      "locator": "GitHub Actions의 패키지 게시 권한"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![Build가 테스트를 통과한 뒤 Jib으로 멀티플랫폼 이미지를 GHCR에 게시하고 digest를 다음 Job 출력으로 넘기는 흐름](image/03_github_actions_test_build_and_publish_digest.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jib Gradle 문서 · Build에서 테스트하고 이미지를 게시한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/GoogleContainerTools/jib/blob/master/jib-gradle-plugin/README.md",
+      "locator": "jib 태스크와 빌드 digest 출력"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![Build가 테스트를 통과한 뒤 Jib으로 멀티플랫폼 이미지를 GHCR에 게시하고 digest를 다음 Job 출력으로 넘기는 흐름](image/03_github_actions_test_build_and_publish_digest.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Jib 플랫폼 설정 · Build에서 테스트하고 이미지를 게시한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/GoogleContainerTools/jib/blob/master/docs/faq.md#how-do-i-specify-a-platform-in-the-manifest-list-or-oci-index-of-a-base-image",
+      "locator": "멀티플랫폼 이미지 구성"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![Build가 테스트를 통과한 뒤 Jib으로 멀티플랫폼 이미지를 GHCR에 게시하고 digest를 다음 Job 출력으로 넘기는 흐름](image/03_github_actions_test_build_and_publish_digest.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "GitHub Actions Workflow 문법 · Build에서 테스트하고 이미지를 게시한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "locator": "Step output과 Job 의존성"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![현재 소스 커밋을 확인하고 로컬 Deployment YAML에 새 digest를 적용한 뒤 diff가 있을 때만 배포 브랜치에 반영하는 흐름](image/03_record_image_digest_in_deployment_manifest.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "kubectl set image · Update Manifest에서 배포 버전을 기록한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_image/",
+      "locator": "--local을 이용한 파일 변환"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![현재 소스 커밋을 확인하고 로컬 Deployment YAML에 새 digest를 적용한 뒤 diff가 있을 때만 배포 브랜치에 반영하는 흐름](image/03_record_image_digest_in_deployment_manifest.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "동시 실행 제어 · Update Manifest에서 배포 버전을 기록한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency",
+      "locator": "concurrency 그룹과 이전 실행 취소"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![현재 소스 커밋을 확인하고 로컬 Deployment YAML에 새 digest를 적용한 뒤 diff가 있을 때만 배포 브랜치에 반영하는 흐름](image/03_record_image_digest_in_deployment_manifest.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "GITHUB_TOKEN 이벤트 규칙 · Update Manifest에서 배포 버전을 기록한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs",
+      "locator": "워크플로 토큰으로 만든 push 이벤트 처리"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![GHCR의 digest와 배포 브랜치의 값이 같은지 확인하고 롤아웃 후 실제 SNS API 요청을 검증하는 순서](image/03_verify_registry_manifest_and_rollout.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "GHCR 이미지 조회 · 이미지 게시, 명세 변경과 롤아웃을 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry",
+      "locator": "레지스트리의 패키지와 digest"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![GHCR의 digest와 배포 브랜치의 값이 같은지 확인하고 롤아웃 후 실제 SNS API 요청을 검증하는 순서](image/03_verify_registry_manifest_and_rollout.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Workflow의 Job 의존성 · 이미지 게시, 명세 변경과 롤아웃을 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds",
+      "locator": "빌드가 실패한 경우 의존 Job"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![GHCR의 digest와 배포 브랜치의 값이 같은지 확인하고 롤아웃 후 실제 SNS API 요청을 검증하는 순서](image/03_verify_registry_manifest_and_rollout.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "kubectl rollout status · 이미지 게시, 명세 변경과 롤아웃을 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/",
+      "locator": "Deployment 롤아웃 진행 확인"
+    }
+  },
+  {
+    "page": "observability/03_building_container_ci_with_github_actions.md",
+    "claim": "![GHCR의 digest와 배포 브랜치의 값이 같은지 확인하고 롤아웃 후 실제 SNS API 요청을 검증하는 순서](image/03_verify_registry_manifest_and_rollout.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes Deployment 롤백 · 이미지 게시, 명세 변경과 롤아웃을 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment",
+      "locator": "이전 안정 버전 확인"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![노드의 OS와 CPU 아키텍처를 확인하고 게시된 digest나 로드할 로컬 이미지와 비교하는 흐름](image/04_check_image_platform_before_kind_rollout.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes · kind에서 이미지와 노드 아키텍처 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/containers/images/#multi-architecture-images-with-image-indexes",
+      "locator": "이미지 인덱스가 지원하는 아키텍처"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![노드의 OS와 CPU 아키텍처를 확인하고 게시된 digest나 로드할 로컬 이미지와 비교하는 흐름](image/04_check_image_platform_before_kind_rollout.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Docker · kind에서 이미지와 노드 아키텍처 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/",
+      "locator": "이미지 인덱스와 플랫폼 확인"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![노드의 OS와 CPU 아키텍처를 확인하고 게시된 digest나 로드할 로컬 이미지와 비교하는 흐름](image/04_check_image_platform_before_kind_rollout.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "kind · kind에서 이미지와 노드 아키텍처 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster",
+      "locator": "로컬 이미지를 노드에 전달"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![Argo CD Application이 deploy-config에서 지정한 Deployment 파일만 읽고 변경점을 확인한 후 sns Namespace에 처음 동기화하는 순서](image/04_connect_argocd_application_to_deploy_branch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Argo CD · Git 브랜치를 Argo CD Application에 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://argo-cd.readthedocs.io/en/stable/getting_started/",
+      "locator": "접속과 첫 동기화"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![Argo CD Application이 deploy-config에서 지정한 Deployment 파일만 읽고 변경점을 확인한 후 sns Namespace에 처음 동기화하는 순서](image/04_connect_argocd_application_to_deploy_branch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Argo CD · Git 브랜치를 Argo CD Application에 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/private-repositories/",
+      "locator": "비공개 Git 소스 인증"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![Argo CD Application이 deploy-config에서 지정한 Deployment 파일만 읽고 변경점을 확인한 후 sns Namespace에 처음 동기화하는 순서](image/04_connect_argocd_application_to_deploy_branch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Argo CD · Git 브랜치를 Argo CD Application에 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/",
+      "locator": "source와 destination"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![Argo CD Application이 deploy-config에서 지정한 Deployment 파일만 읽고 변경점을 확인한 후 sns Namespace에 처음 동기화하는 순서](image/04_connect_argocd_application_to_deploy_branch.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Argo CD · Git 브랜치를 Argo CD Application에 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/directory/",
+      "locator": "directory.include 파일 선택"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![새 digest를 Sync하고 selfHeal이 수정된 복제 수를 복원하는지 확인한 뒤 문제가 생기면 Git을 정상 digest로 복원하는 흐름](image/04_verify_gitops_drift_recovery_and_revert.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Argo CD · 변경과 복구 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/",
+      "locator": "automated, prune 및 selfHeal"
+    }
+  },
+  {
+    "page": "observability/04_deploying_applications_with_argo_cd_and_gitops.md",
+    "claim": "![새 digest를 Sync하고 selfHeal이 수정된 복제 수를 복원하는지 확인한 뒤 문제가 생기면 Git을 정상 digest로 복원하는 흐름](image/04_verify_gitops_drift_recovery_and_revert.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Argo CD · 변경과 복구 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/",
+      "locator": "Git 기준 배포 상태 관리"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![HTTP 요청 횟수와 지속 시간, JVM 메모리 관측값이 Actuator에서 노출되어 Prometheus에 수집되는 흐름](image/05_instrument_scrape_and_query_sns_metrics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · SNS API에서 수집할 메트릭 정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html",
+      "locator": "Micrometer HTTP 및 JVM 계측, Prometheus endpoint"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![HTTP 요청 횟수와 지속 시간, JVM 메모리 관측값이 Actuator에서 노출되어 Prometheus에 수집되는 흐름](image/05_instrument_scrape_and_query_sns_metrics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Prometheus 데이터 모델 · SNS API에서 수집할 메트릭 정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/concepts/data_model/",
+      "locator": "메트릭 이름과 라벨의 시계열 식별"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![HTTP 요청 횟수와 지속 시간, JVM 메모리 관측값이 Actuator에서 노출되어 Prometheus에 수집되는 흐름](image/05_instrument_scrape_and_query_sns_metrics.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Prometheus 구성 개요 · SNS API에서 수집할 메트릭 정하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/introduction/overview/",
+      "locator": "스크레이프와 시계열 모델"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![Prometheus Registry를 추가하고 히스토그램과 Actuator 노출을 설정한 뒤 클러스터 내부 경로에서 수집 응답을 확인하는 흐름](image/05_expose_actuator_registry_inside_cluster.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Actuator와 Micrometer Prometheus Registry 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html",
+      "locator": "Prometheus 노출 및 endpoint 설정"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![Prometheus Registry를 추가하고 히스토그램과 Actuator 노출을 설정한 뒤 클러스터 내부 경로에서 수집 응답을 확인하는 흐름](image/05_expose_actuator_registry_inside_cluster.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Actuator와 Micrometer Prometheus Registry 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html#actuator.metrics.customizing.per-meter-properties",
+      "locator": "per-meter histogram 설정"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![Prometheus Registry를 추가하고 히스토그램과 Actuator 노출을 설정한 뒤 클러스터 내부 경로에서 수집 응답을 확인하는 흐름](image/05_expose_actuator_registry_inside_cluster.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Actuator와 Micrometer Prometheus Registry 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.security",
+      "locator": "관리 엔드포인트의 접근 제어"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![같은 라우트의 카운터와 히스토그램 버킷을 쿼리해 Grafana에 요청률, 5xx 비율과 p95를 표시하는 흐름](image/05_plot_request_rate_error_ratio_and_p95.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Prometheus 데이터 소스 · Grafana에서 요청률·오류율·p95 대시보드 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/datasources/prometheus/",
+      "locator": "데이터 소스와 PromQL 조회"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![같은 라우트의 카운터와 히스토그램 버킷을 쿼리해 Grafana에 요청률, 5xx 비율과 p95를 표시하는 흐름](image/05_plot_request_rate_error_ratio_and_p95.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana 대시보드 만들기 · Grafana에서 요청률·오류율·p95 대시보드 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/",
+      "locator": "새 시계열 패널 구성"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![같은 라우트의 카운터와 히스토그램 버킷을 쿼리해 Grafana에 요청률, 5xx 비율과 p95를 표시하는 흐름](image/05_plot_request_rate_error_ratio_and_p95.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PromQL 함수 · Grafana에서 요청률·오류율·p95 대시보드 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/",
+      "locator": "rate, histogram_quantile"
+    }
+  },
+  {
+    "page": "observability/05_monitoring_spring_boot_with_prometheus_and_grafana.md",
+    "claim": "![같은 라우트의 카운터와 히스토그램 버킷을 쿼리해 Grafana에 요청률, 5xx 비율과 p95를 표시하는 흐름](image/05_plot_request_rate_error_ratio_and_p95.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Prometheus 히스토그램 · Grafana에서 요청률·오류율·p95 대시보드 만들기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/practices/histograms/",
+      "locator": "classic bucket의 집계와 quantile 추정"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![컨테이너 표준 출력이 노드 파일에 기록되고 노드별 Collector가 읽어 공유 Loki에 전달하는 흐름](image/06_collect_pod_stdout_across_nodes.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes 로깅 구조 · Pod 로그를 Loki에서 한곳에 조회한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/cluster-administration/logging/",
+      "locator": "컨테이너 표준 출력과 노드 로그"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![컨테이너 표준 출력이 노드 파일에 기록되고 노드별 Collector가 읽어 공유 Loki에 전달하는 흐름](image/06_collect_pod_stdout_across_nodes.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Collector Kubernetes 구성 · Pod 로그를 Loki에서 한곳에 조회한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://opentelemetry.io/docs/platforms/kubernetes/collector/components/",
+      "locator": "DaemonSet과 Filelog Receiver"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![컨테이너 표준 출력이 노드 파일에 기록되고 노드별 Collector가 읽어 공유 Loki에 전달하는 흐름](image/06_collect_pod_stdout_across_nodes.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · Pod 로그를 Loki에서 한곳에 조회한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/send-data/otel/",
+      "locator": "OTLP를 통한 Loki 로그 수집"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![활성 span 안에서 발생한 로그에는 MDC의 Trace ID와 Span ID가 들어가고 시작 로그는 ID 없이 수집되는 흐름](image/06_write_json_log_fields_with_active_span_context.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Spring Boot 로그를 JSON으로 출력한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/features/logging.html#features.logging.structured",
+      "locator": "Logstash JSON 포맷과 MDC 필드"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![활성 span 안에서 발생한 로그에는 MDC의 Trace ID와 Span ID가 들어가고 시작 로그는 ID 없이 수집되는 흐름](image/06_write_json_log_fields_with_active_span_context.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Spring Boot 로그를 JSON으로 출력한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html#actuator.micrometer-tracing.logging",
+      "locator": "활성 Trace의 MDC traceId 및 spanId"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![서비스와 네임스페이스는 Loki 인덱스 라벨에 두고 Pod 이름과 요청별 Trace ID는 구조화 메타데이터와 JSON 본문으로 저장하는 흐름](image/06_split_loki_stream_labels_and_log_fields.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · Loki에서 인덱스로 사용할 라벨을 고른다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/send-data/otel/",
+      "locator": "resource attribute의 인덱스·구조화 메타데이터 매핑"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![서비스와 네임스페이스는 Loki 인덱스 라벨에 두고 Pod 이름과 요청별 Trace ID는 구조화 메타데이터와 JSON 본문으로 저장하는 흐름](image/06_split_loki_stream_labels_and_log_fields.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · Loki에서 인덱스로 사용할 라벨을 고른다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/get-started/labels/cardinality/",
+      "locator": "고카디널리티 라벨 제한"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![서비스와 네임스페이스는 Loki 인덱스 라벨에 두고 Pod 이름과 요청별 Trace ID는 구조화 메타데이터와 JSON 본문으로 저장하는 흐름](image/06_split_loki_stream_labels_and_log_fields.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · Loki에서 인덱스로 사용할 라벨을 고른다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/setup/install/helm/install-monolithic/",
+      "locator": "단일 복제본 및 TSDB v13 구성"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![새 시작 로그를 kubectl에서 확인한 뒤 Loki의 같은 메시지와 상관관계 ID를 조회하고 결과가 없을 때 수집 경로를 점검하는 순서](image/06_verify_same_pod_log_in_loki_explore.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "kubectl logs · 앱과 Loki에서 같은 로그를 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/",
+      "locator": "Pod 콘솔 로그 조회"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![새 시작 로그를 kubectl에서 확인한 뒤 Loki의 같은 메시지와 상관관계 ID를 조회하고 결과가 없을 때 수집 경로를 점검하는 순서](image/06_verify_same_pod_log_in_loki_explore.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · 앱과 Loki에서 같은 로그를 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/query/log_queries/",
+      "locator": "스트림 셀렉터와 JSON 파싱"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![새 시작 로그를 kubectl에서 확인한 뒤 Loki의 같은 메시지와 상관관계 ID를 조회하고 결과가 없을 때 수집 경로를 점검하는 순서](image/06_verify_same_pod_log_in_loki_explore.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · 앱과 Loki에서 같은 로그를 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/send-data/otel/",
+      "locator": "수집 경로와 structured metadata"
+    }
+  },
+  {
+    "page": "observability/06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md",
+    "claim": "![새 시작 로그를 kubectl에서 확인한 뒤 Loki의 같은 메시지와 상관관계 ID를 조회하고 결과가 없을 때 수집 경로를 점검하는 순서](image/06_verify_same_pod_log_in_loki_explore.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · 앱과 Loki에서 같은 로그를 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/operations/troubleshooting/troubleshoot-ingest/",
+      "locator": "수집 실패 시 원인 조회"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![Spring Boot의 서버 요청 span에서 추천 호출의 클라이언트 span을 시작하고 traceparent를 넘긴 뒤 span을 Collector로 내보내는 흐름](image/07_instrument_server_and_propagate_restclient_context.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Spring Boot에서 서버와 HTTP 클라이언트를 계측한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html",
+      "locator": "Micrometer Tracing과 OTLP exporter"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![Spring Boot의 서버 요청 span에서 추천 호출의 클라이언트 span을 시작하고 traceparent를 넘긴 뒤 span을 Collector로 내보내는 흐름](image/07_instrument_server_and_propagate_restclient_context.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · Spring Boot에서 서버와 HTTP 클라이언트를 계측한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html#actuator.tracing.propagating-traces",
+      "locator": "자동 구성 RestClient.Builder 사용"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![Spring Boot의 서버 요청 span에서 추천 호출의 클라이언트 span을 시작하고 traceparent를 넘긴 뒤 span을 Collector로 내보내는 흐름](image/07_instrument_server_and_propagate_restclient_context.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenTelemetry Sampling · Spring Boot에서 서버와 HTTP 클라이언트를 계측한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "locator": "샘플링 결정"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![추천 서비스의 otelhttp가 W3C 헤더에서 부모 context를 복원하고 자식 span을 만든 뒤 OTLP로 내보내는 흐름](image/07_continue_w3c_parent_in_go_otelhttp.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenTelemetry Go 계측 · Go에서 부모 Span을 이어받고 추천 조회를 기록한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://opentelemetry.io/docs/languages/go/instrumentation/",
+      "locator": "요청 context로 span 만들기"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![추천 서비스의 otelhttp가 W3C 헤더에서 부모 context를 복원하고 자식 span을 만든 뒤 OTLP로 내보내는 흐름](image/07_continue_w3c_parent_in_go_otelhttp.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "otelhttp v0.64.0 · Go에서 부모 Span을 이어받고 추천 조회를 기록한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pkg.go.dev/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp@v0.64.0",
+      "locator": "HTTP 핸들러의 부모 컨텍스트 추출"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![추천 서비스의 otelhttp가 W3C 헤더에서 부모 context를 복원하고 자식 span을 만든 뒤 OTLP로 내보내는 흐름](image/07_continue_w3c_parent_in_go_otelhttp.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Go OTLP/HTTP Exporter 설정 · Go에서 부모 Span을 이어받고 추천 조회를 기록한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pkg.go.dev/go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp",
+      "locator": "HTTP trace endpoint와 span export"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![추천 서비스의 otelhttp가 W3C 헤더에서 부모 context를 복원하고 자식 span을 만든 뒤 OTLP로 내보내는 흐름](image/07_continue_w3c_parent_in_go_otelhttp.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenTelemetry Go TracerProvider · Go에서 부모 Span을 이어받고 추천 조회를 기록한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pkg.go.dev/go.opentelemetry.io/otel/sdk/trace#TracerProvider",
+      "locator": "샘플러와 종료 처리"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![TraceQL에서 SNS API와 추천 서비스가 연결된 Trace를 찾고 워터폴과 Trace ID로 부모·자식 span을 확인하는 순서](image/07_find_parent_child_spans_in_grafana_tempo.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Tempo · SNS 실습 · Grafana에서 두 서비스가 이어진 Trace를 확인한다 절의 설명용 시퀀스",
     "source": {
       "url": "https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/",
-      "locator": "Trace to logs와 Loki derived fields로 연결하는 방법"
+      "locator": "Tempo URL과 데이터 소스 검증"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![TraceQL에서 SNS API와 추천 서비스가 연결된 Trace를 찾고 워터폴과 Trace ID로 부모·자식 span을 확인하는 순서](image/07_find_parent_child_spans_in_grafana_tempo.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Tempo · SNS 실습 · Grafana에서 두 서비스가 이어진 Trace를 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/tempo/latest/traceql/construct-traceql-queries/",
+      "locator": "후손 구조 조건"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![TraceQL에서 SNS API와 추천 서비스가 연결된 Trace를 찾고 워터폴과 Trace ID로 부모·자식 span을 확인하는 순서](image/07_find_parent_child_spans_in_grafana_tempo.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Trace 뷰 · Grafana에서 두 서비스가 이어진 Trace를 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/visualizations/explore/trace-integration/",
+      "locator": "트레이스의 타임라인과 span 속성"
+    }
+  },
+  {
+    "page": "observability/07_tracing_distributed_requests_with_opentelemetry_and_tempo.md",
+    "claim": "![TraceQL에서 SNS API와 추천 서비스가 연결된 Trace를 찾고 워터폴과 Trace ID로 부모·자식 span을 확인하는 순서](image/07_find_parent_child_spans_in_grafana_tempo.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Tempo · SNS 실습 · Grafana에서 두 서비스가 이어진 Trace를 확인한다 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/datasources/tempo/query-editor/traceql-editor/#query-by-traceid",
+      "locator": "기존 ID로 바로 조회"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![Prometheus의 발화 알림을 Alertmanager가 네임스페이스와 라벨로 매칭하고 그룹 대기 뒤 Slack으로 전달하는 흐름](image/08_group_alert_and_deliver_slack_notification.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Alertmanager 설정 · Alertmanager의 라우팅과 Slack 전달 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/alerting/latest/configuration/",
+      "locator": "라우팅 구성 및 그룹 대기"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![Prometheus의 발화 알림을 Alertmanager가 네임스페이스와 라벨로 매칭하고 그룹 대기 뒤 Slack으로 전달하는 흐름](image/08_group_alert_and_deliver_slack_notification.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "AlertmanagerConfig API · Alertmanager의 라우팅과 Slack 전달 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1alpha1.AlertmanagerConfig",
+      "locator": "Namespace 범위와 Slack 수신자 설정"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![Prometheus의 발화 알림을 Alertmanager가 네임스페이스와 라벨로 매칭하고 그룹 대기 뒤 Slack으로 전달하는 흐름](image/08_group_alert_and_deliver_slack_notification.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Slack Incoming Webhooks · Alertmanager의 라우팅과 Slack 전달 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks/",
+      "locator": "웹훅과 지정한 채널"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![Prometheus의 발화 알림을 Alertmanager가 네임스페이스와 라벨로 매칭하고 그룹 대기 뒤 Slack으로 전달하는 흐름](image/08_group_alert_and_deliver_slack_notification.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Alertmanager 라우팅과 Slack 설정 · Alertmanager의 라우팅과 Slack 전달 확인하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/alerting/latest/configuration/#route",
+      "locator": "group_wait, group_interval 및 Slack"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![로컬 kind의 실습 프로필에서 정상, 지연, 정상 복귀, 오류를 한 구간씩 실행하며 HTTP와 메트릭을 확인하는 순서](image/08_reproduce_normal_latency_and_error_in_lab.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 3.5 · 로컬 kind에서 정상·지연·오류 재현하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/3.5/reference/features/profiles.html",
+      "locator": "실습 프로필과 조건부 컴포넌트"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![로컬 kind의 실습 프로필에서 정상, 지연, 정상 복귀, 오류를 한 구간씩 실행하며 HTTP와 메트릭을 확인하는 순서](image/08_reproduce_normal_latency_and_error_in_lab.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Kubernetes port-forward · 로컬 kind에서 정상·지연·오류 재현하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/",
+      "locator": "Service를 통한 로컬 포트 포워딩"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![로컬 kind의 실습 프로필에서 정상, 지연, 정상 복귀, 오류를 한 구간씩 실행하며 HTTP와 메트릭을 확인하는 순서](image/08_reproduce_normal_latency_and_error_in_lab.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Prometheus 알림 규칙 · 로컬 kind에서 정상·지연·오류 재현하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/",
+      "locator": "조건 평가 및 발화 상태"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![장애 시간 범위를 기준으로 지연과 오류를 메트릭·로그·트레이스에서 대조하고 정상 모드의 복구를 확인하는 흐름](image/08_drill_down_and_validate_recovery.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Drilldown · Grafana Drilldown으로 확인하고 복구 판단하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/",
+      "locator": "Metrics·Logs·Traces 탐색"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![장애 시간 범위를 기준으로 지연과 오류를 메트릭·로그·트레이스에서 대조하고 정상 모드의 복구를 확인하는 흐름](image/08_drill_down_and_validate_recovery.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Logs Drilldown 설정 · Grafana Drilldown으로 확인하고 복구 판단하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/visualizations/simplified-exploration/logs/access/",
+      "locator": "Loki Volume API와 서비스별 로그"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![장애 시간 범위를 기준으로 지연과 오류를 메트릭·로그·트레이스에서 대조하고 정상 모드의 복구를 확인하는 흐름](image/08_drill_down_and_validate_recovery.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Tempo · SNS 실습 · Grafana Drilldown으로 확인하고 복구 판단하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/tempo/latest/reference-tempo-architecture/components/live-store/",
+      "locator": "최근 TraceQL 메트릭 조회"
+    }
+  },
+  {
+    "page": "observability/08_alerting_and_responding_to_incidents_with_grafana.md",
+    "claim": "![장애 시간 범위를 기준으로 지연과 오류를 메트릭·로그·트레이스에서 대조하고 정상 모드의 복구를 확인하는 흐름](image/08_drill_down_and_validate_recovery.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "PromQL의 `rate()` · Grafana Drilldown으로 확인하고 복구 판단하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/#rate",
+      "locator": "범위 벡터의 변화율"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![UTC 시간과 경로를 맞춰 정상·지연 요청을 비교하고 캐시 미스가 있어도 빠른 반례를 함께 찾는 흐름](image/09_compare_slow_and_normal_traces_and_counterexamples.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenTelemetry · 일부 요청만 느린 상황을 조사하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "locator": "샘플링과 수집된 Trace의 범위"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![UTC 시간과 경로를 맞춰 정상·지연 요청을 비교하고 캐시 미스가 있어도 빠른 반례를 함께 찾는 흐름](image/09_compare_slow_and_normal_traces_and_counterexamples.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenTelemetry Traces · 일부 요청만 느린 상황을 조사하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/signals/traces/",
+      "locator": "trace와 span 구조 및 시간"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![UTC 시간과 경로를 맞춰 정상·지연 요청을 비교하고 캐시 미스가 있어도 빠른 반례를 함께 찾는 흐름](image/09_compare_slow_and_normal_traces_and_counterexamples.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Tempo · SNS 실습 · 일부 요청만 느린 상황을 조사하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/",
+      "locator": "Trace ID와 시간 범위의 로그 연결"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![통제된 SNS 실습 요청에서 Trace ID를 확보한 후 Tempo, Prometheus, Loki의 읽기 API를 같은 범위로 조회하는 흐름](image/09_reproduce_sns_trace_and_query_read_apis.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenTelemetry · SNS Trace API와 관측 도구 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/context-propagation/",
+      "locator": "서비스 호출의 Trace ID 전파"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![통제된 SNS 실습 요청에서 Trace ID를 확보한 후 Tempo, Prometheus, Loki의 읽기 API를 같은 범위로 조회하는 흐름](image/09_reproduce_sns_trace_and_query_read_apis.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Tempo · SNS 실습 · SNS Trace API와 관측 도구 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/tempo/latest/api_docs/",
+      "locator": "Trace ID로 데이터 조회"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![통제된 SNS 실습 요청에서 Trace ID를 확보한 후 Tempo, Prometheus, Loki의 읽기 API를 같은 범위로 조회하는 흐름](image/09_reproduce_sns_trace_and_query_read_apis.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Prometheus · SNS Trace API와 관측 도구 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/prometheus/latest/querying/api/",
+      "locator": "기간 조회"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![통제된 SNS 실습 요청에서 Trace ID를 확보한 후 Tempo, Prometheus, Loki의 읽기 API를 같은 범위로 조회하는 흐름](image/09_reproduce_sns_trace_and_query_read_apis.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Loki · SNS 실습 · SNS Trace API와 관측 도구 연결하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/loki/latest/reference/loki-http-api/",
+      "locator": "시간 범위 로그 조회"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![조사 스킬이 서비스와 UTC 구간을 받아 관측 데이터를 읽고 증거, 가설, 반례와 복구를 기록하는 절차](image/09_run_read_only_incident_investigation_skill.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI · Codex 스킬에 조사 절차를 담기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://learn.chatgpt.com/docs/build-skills",
+      "locator": "SKILL.md의 name, description 및 작업 절차"
+    }
+  },
+  {
+    "page": "observability/09_investigating_incidents_with_observability_data_and_ai.md",
+    "claim": "![조사 스킬이 서비스와 UTC 구간을 받아 관측 데이터를 읽고 증거, 가설, 반례와 복구를 기록하는 절차](image/09_run_read_only_incident_investigation_skill.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenTelemetry · Codex 스킬에 조사 절차를 담기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://opentelemetry.io/docs/concepts/sampling/",
+      "locator": "보고서에서 Trace 증거를 해석할 때 샘플링 범위"
     }
   },
   {
