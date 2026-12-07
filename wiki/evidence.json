@@ -3771,7 +3771,7 @@
   },
   {
     "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
-    "claim": "그림의 근거 · [OpenAI 프롬프트 설계](https://developers.openai.com/api/docs/guides/prompt-engineering) · [OpenAI 토큰](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them)",
+    "claim": "![배송 문의의 프롬프트에는 앱의 역할과 응답 규칙, 사용자 문의, 필요한 근거와 이력이 들어간다. 입력 토큰과 출력에 필요한 공간을 함께 고려하고, 앱이 응답 형식과 근거를 검증한다.](image/01_prompt_messages_and_context_budget.png)",
     "checked_on": "2026-11-21",
     "applies_to": "배송 문의의 설명용 예시 · 정확한 한도와 사용량은 공급자 및 모델별로 다름",
     "source": {
@@ -3791,7 +3791,7 @@
   },
   {
     "page": "spring-ai/02_spring_ai_fundamentals_and_langchain_comparison.md",
-    "claim": "그림의 근거 · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [LangChain Models](https://docs.langchain.com/oss/python/langchain/models) · [LangChain Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores)",
+    "claim": "![배송 FAQ를 구현하는 Java Spring AI와 Python LangChain 서비스가 각자의 벡터 검색과 채팅 모델 API를 연결한다. 검색 결과를 모델의 맥락에 넣고 근거가 부족할 때의 처리는 각 앱에서 정한다.](image/02_spring_ai_and_langchain_boundaries.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI 2.0.2와 LangChain Python의 문서에 나온 구성 방식 비교",
     "source": {
@@ -3811,7 +3811,7 @@
   },
   {
     "page": "spring-ai/03_spring_ai_core_components.md",
-    "claim": "그림의 근거 · [Spring AI Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)",
+    "claim": "![ChatClient가 구성한 요청은 예시 Advisor들을 order에 따라 거쳐 ChatModel로 전달된다. 응답이 돌아올 때는 반대 순서로 처리하며 결과를 텍스트, ChatResponse, Java 타입으로 읽을 수 있다.](image/03_chatclient_advisor_chain_and_result_types.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 체인을 위임하고 응답을 처리하는 일반 동기 Advisor 예시",
     "source": {
@@ -3831,7 +3831,7 @@
   },
   {
     "page": "spring-ai/04_building_chat_apis_with_openai_and_ollama.md",
-    "claim": "그림의 근거 · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI OpenAI Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html) · [Spring AI Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html)",
+    "claim": "![OpenAI와 Ollama 프로파일이 같은 ChatClient의 채팅 모델을 선택한다. 일반 채팅 API는 완성된 답변을 JSON으로, 스트리밍 API는 Flux의 조각을 SSE로 반환한다.](image/04_chat_provider_profiles_and_sse.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Boot 4.1.0 · Spring AI 2.0.2 · 문서의 단일 활성 공급자 프로파일과 MVC 예제",
     "source": {
@@ -3851,7 +3851,7 @@
   },
   {
     "page": "spring-ai/05_building_chatbots_with_memory_and_structured_output.md",
-    "claim": "그림의 근거 · [Spring AI Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)",
+    "claim": "![문의 대화는 conversationId로 메모리를 찾는 ChatClient를 사용한다. 문의 긴급도 분류는 별도의 ChatClient로 Java 타입을 읽고 필수 값을 확인한다.](image/05_chat_memory_and_stateless_triage.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 문서의 20개 메시지 윈도우와 별도 Triage 호출",
     "source": {
@@ -3871,7 +3871,7 @@
   },
   {
     "page": "spring-ai/06_vector_databases_and_similarity_search.md",
-    "claim": "그림의 근거 · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Elasticsearch dense_vector](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector)",
+    "claim": "![문서와 질문을 같은 임베딩 모델로 표현한다. 코사인 유사도, 서버가 정한 메타데이터 조건, topK를 조합하며 Elasticsearch cosine의 검색 점수는 코사인 값과 범위가 다르다.](image/06_vector_similarity_and_metadata_filters.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI 2.0 SearchRequest · Elasticsearch의 dense_vector cosine 점수 예시",
     "source": {
@@ -3891,7 +3891,7 @@
   },
   {
     "page": "spring-ai/07_building_rag_chatbots_with_elasticsearch.md",
-    "claim": "그림의 근거 · [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html)",
+    "claim": "![배송 정책을 읽어 분할하고 VectorStore에 임베딩을 적재한다. 질문 시 QuestionAnswerAdvisor가 검색 조건에 맞는 청크를 찾고 모델의 입력에 넣는다. 같은 흐름에서 인메모리 저장소와 Elasticsearch를 사용할 수 있다.](image/07_elasticsearch_rag_ingestion_and_query.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 문서의 TextReader, TokenTextSplitter, rag/index/elastic 프로파일",
     "source": {
@@ -3911,7 +3911,7 @@
   },
   {
     "page": "spring-ai/08_calling_external_apis_with_spring_ai_tools.md",
-    "claim": "그림의 근거 · [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [Open-Meteo Forecast API](https://open-meteo.com/en/docs)",
+    "claim": "![모델이 currentWeather 실행을 요청하면 ToolCallingAdvisor가 ToolCallingManager에 위임한다. 허용 도시를 검증한 등록 콜백이 날씨 API를 호출하고 반환한 값을 Advisor가 모델에 다시 전달한다.](image/08_weather_tool_call_execution_loop.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 문서의 currentWeather 동기 호출 · 모델이 도구 호출을 지원하는 조건",
     "source": {
@@ -3931,7 +3931,7 @@
   },
   {
     "page": "spring-ai/09_building_spring_ai_mcp_clients_and_servers.md",
-    "claim": "그림의 근거 · [Spring AI MCP Client](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)",
+    "claim": "![Spring AI 호스트는 모델에 도구 정의를 공개한다. 별도 프로세스의 MCP 날씨 서버에는 Streamable HTTP 클라이언트로 tools/list와 tools/call을 보내며 서버가 날씨 API를 호출한다.](image/09_mcp_streamable_http_tool_boundaries.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 동기 MCP 클라이언트 · 문서의 localhost:8091/mcp Streamable HTTP 실습",
     "source": {
@@ -3951,7 +3951,7 @@
   },
   {
     "page": "spring-ai/10_getting_started_with_llm_cost_monitoring.md",
-    "claim": "그림의 근거 · [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [OpenAI API 가격](https://developers.openai.com/api/docs/pricing)",
+    "claim": "![HTTP 요청 하나에 임베딩과 여러 번의 채팅 호출이 포함될 수 있다. 호출별로 입력, 출력, 캐시 등과 해당 단가를 적용해 합산한 뒤 공급자 비용 내역과 비교한다.](image/10_request_to_model_call_cost_breakdown.png)",
     "checked_on": "2026-11-21",
     "applies_to": "문서의 요청 단위 비용 분해 예시 · 구체적인 공급자 가격은 적용 시점에 확인",
     "source": {
@@ -3971,7 +3971,7 @@
   },
   {
     "page": "spring-ai/11_measuring_llm_cost_latency_errors_and_quality.md",
-    "claim": "그림의 근거 · [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html)",
+    "claim": "![HTTP 요청 전체 시간과 모델 실행 시간은 서로 다른 구간이다. 스트리밍 첫 텍스트까지의 시간도 따로 기록하고, 비용·지연·오류·품질을 각각의 지표로 비교한다.](image/11_measuring_latency_cost_errors_and_quality.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 검색과 스트리밍을 포함한 개념적 HTTP 타임라인으로 수치는 없음",
     "source": {
@@ -3991,7 +3991,7 @@
   },
   {
     "page": "spring-ai/12_exposing_spring_ai_metrics_with_actuator.md",
-    "claim": "그림의 근거 · [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring Boot 4.1 Actuator Metrics](https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html)",
+    "claim": "![Spring AI 모델 호출을 Micrometer Observation으로 기록한다. Actuator에서는 개별 미터를 조회하거나 등록된 Prometheus 레지스트리의 스크레이프 형식으로 메트릭을 노출한다.](image/12_model_observation_to_actuator_endpoints.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring Boot 4.1.0 · Spring AI 2.0.2 · Actuator와 Prometheus registry를 구성하고 사용량은 공급자가 보고하는 경우",
     "source": {
@@ -4011,7 +4011,7 @@
   },
   {
     "page": "spring-ai/13_building_a_token_dashboard_with_prometheus_and_grafana.md",
-    "claim": "그림의 근거 · [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/) · [Prometheus 쿼리 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/)",
+    "claim": "![Compose에서 Prometheus는 app의 Actuator를 스크레이프하고 Grafana는 Prometheus 서버를 조회한다. 토큰 사용량, 모델 호출 p95, HTTP 오류율은 서로 다른 시계열로 그린다.](image/13_compose_prometheus_grafana_token_dashboard.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Prometheus 3.5.0 · Grafana 12.4.11 · 문서의 서비스 DNS와 5초 스크레이프",
     "source": {
@@ -4031,7 +4031,7 @@
   },
   {
     "page": "spring-ai/14_analyzing_and_controlling_rag_token_costs.md",
-    "claim": "그림의 근거 · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [OpenAI API 가격](https://developers.openai.com/api/docs/pricing)",
+    "claim": "![같은 질문과 설정에서 검색 상한을 4와 20으로 비교한다. 가상 입력·출력 토큰과 단가를 대입한 예시 비용은 각각 0.00063달러와 0.00183달러이며 실제 반환 청크와 토큰은 앱에서 확인한다.](image/14_rag_topk_token_cost_comparison.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 문서의 합성 문서 24개와 가정한 단가로 계산한 예시",
     "source": {
@@ -4051,7 +4051,7 @@
   },
   {
     "page": "spring-ai/15_ai_types_and_how_language_models_work.md",
-    "claim": "그림의 근거 · [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)",
+    "claim": "![GPT 계열 생성 모델의 개념도다. 텍스트를 토큰으로 바꾸고 트랜스포머가 맥락을 반영해 다음 토큰을 선택한다. 선택한 토큰을 앞의 토큰에 붙여 생성 과정을 반복한다.](image/15_autoregressive_next_token_loop.png)",
     "checked_on": "2026-11-21",
     "applies_to": "자동회귀 트랜스포머의 일반적인 생성 과정 · 실제 구현의 디코딩 및 캐시 세부 단계는 추상화",
     "source": {
@@ -4071,7 +4071,7 @@
   },
   {
     "page": "spring-ai/16_designing_spring_ai_chatclient_services.md",
-    "claim": "그림의 근거 · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html)",
+    "claim": "![Controller, ChatService, ChatClient와 Advisor, ChatModel, Provider를 차례로 통과한다. 앱은 완성 응답과 SSE의 HTTP 계약을 별도로 정의하고, 스트리밍 조각과 최종 상태를 구별한다.](image/16_chatclient_service_layers_and_http_contracts.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 문서의 계층별 책임과 동기·스트리밍 호출 예시",
     "source": {
@@ -4091,7 +4091,7 @@
   },
   {
     "page": "spring-ai/17_stateful_streaming_chat_and_structured_review_analysis.md",
-    "claim": "그림의 근거 · [Spring AI Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)",
+    "claim": "![영화 챗봇은 소유권을 확인한 대화 ID로 최근 대화를 불러오고 스트림이 중단되면 부분 응답을 구별한다. 리뷰 분석기는 구조화된 전체 결과에서 라벨과 근거를 확인한 후 상태를 저장한다.](image/17_conversation_stream_state_and_review_validation.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 영화 대화와 리뷰 분류를 위한 예시 앱 정책",
     "source": {
@@ -4111,7 +4111,7 @@
   },
   {
     "page": "spring-ai/18_prompt_templates_evaluation_and_injection_defenses.md",
-    "claim": "그림의 근거 · [OWASP 프롬프트 인젝션 방어](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [Spring AI Prompts](https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html)",
+    "claim": "![앱의 템플릿과 외부 데이터를 메시지에서 구분하고 검색 범위 및 도구 권한을 서버가 적용한다. 모델 결과는 스키마와 권한을 검증해 사용하며 같은 입력으로 회귀 검사를 한다.](image/18_prompt_templates_and_untrusted_data_boundary.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI 2.0 PromptTemplate · 외부 입력을 신뢰하지 않는 예시 애플리케이션 경계",
     "source": {
@@ -4131,7 +4131,7 @@
   },
   {
     "page": "spring-ai/19_rag_fundamentals_and_vector_store_retrieval.md",
-    "claim": "그림의 근거 · [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)",
+    "claim": "![원문 청크와 사용자 질의를 같은 임베딩 공간으로 옮긴다. 문서 ID·버전·권한이 맞는 검색 결과를 바탕으로 답을 구성하고 인용을 검증하거나 근거가 부족하면 보류한다.](image/19_rag_ingestion_query_and_evidence_gate.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI 2.0 ETL 및 RAG · 문서의 반품, 교환, 배송 가상 데이터와 조회 정책",
     "source": {
@@ -4151,7 +4151,7 @@
   },
   {
     "page": "spring-ai/20_building_spring_ai_rag_with_pgvector.md",
-    "claim": "그림의 근거 · [Spring AI PgVectorStore](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/pgvector.html) · [pgvector 거리 연산](https://github.com/pgvector/pgvector) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html)",
+    "claim": "![문서와 질문은 같은 임베딩 모델을 쓰고 PgVectorStore에 연결한다. 앱의 실습 설정은 HNSW와 코사인 거리를 사용한다. 별도 합성 벡터 테이블에서 코사인 거리 오름차순은 shipping, return, repair다.](image/20_pgvector_embedding_index_and_retrieval.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · PostgreSQL 17과 pgvector 0.8.7 실습 설정 · 합성 세 벡터의 계산 순서",
     "source": {
@@ -4171,7 +4171,7 @@
   },
   {
     "page": "spring-ai/21_tuning_and_evaluating_rag_systems.md",
-    "claim": "그림의 근거 · [Spring AI 2.0.2 평가 테스트](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html)",
+    "claim": "![검색은 기대 청크가 상위 후보에 들어왔는지 Recall@k로 보고, 응답은 관련성과 근거 충족 여부를 평가한다. 문서의 기대 청크 두 건 중 한 건만 상위 세 건에 있어 Recall@3은 0.5다.](image/21_retrieval_recall_and_answer_evaluation.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 Evaluator · 문서의 고정 질문과 합성 Recall@3 예시",
     "source": {
@@ -4191,7 +4191,7 @@
   },
   {
     "page": "spring-ai/22_building_evidence_based_recommendation_systems.md",
-    "claim": "그림의 근거 · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI 평가 테스트](https://docs.spring.io/spring-ai/reference/2.0/api/testing.html)",
+    "claim": "![후보마다 같은 루브릭과 검색 조건으로 근거를 수집한다. 앱은 응답 형식, 검색 집합의 근거, 필수 조건을 확인하며 근거가 부족하거나 충돌할 때 담당자 검토로 보낸다.](image/22_recommendation_rubric_evidence_and_review.png)",
     "checked_on": "2026-11-21",
     "applies_to": "문서의 가상 사내 검색 도구 추천 정책 · Spring AI 구조화 응답을 사용하는 경우",
     "source": {
@@ -4211,7 +4211,7 @@
   },
   {
     "page": "spring-ai/23_tool_calling_and_read_only_mcp_integrations.md",
-    "claim": "그림의 근거 · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html)",
+    "claim": "![모델의 도구 이름과 인자 제안은 실행 코드의 검증을 거친다. 서버는 허용한 지역, 고정된 읽기 전용 DB 조회, 승인된 샘플 카탈로그에 한정해 데이터를 읽는다.](image/23_read_only_tool_access_boundaries.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI 2.0과 MCP 도구 · 문서의 읽기 전용 날씨·영화 DB·샘플 카탈로그 예시",
     "source": {
@@ -4231,7 +4231,7 @@
   },
   {
     "page": "spring-ai/24_multimodal_image_and_audio_workflows.md",
-    "claim": "그림의 근거 · [Spring AI Multimodality](https://docs.spring.io/spring-ai/reference/2.0/api/multimodality.html) · [Spring AI Audio Transcriptions](https://docs.spring.io/spring-ai/reference/2.0/api/audio/transcriptions/openai-transcriptions.html) · [Spring AI Text-to-Speech](https://docs.spring.io/spring-ai/reference/2.0/api/audio/speech/openai-speech.html)",
+    "claim": "![Vision은 텍스트와 이미지로 설명을 얻고, STT는 음성을 전사하고, TTS는 검증된 텍스트를 음성으로 만든다. 콜센터 예제는 전사 후 민감정보를 마스킹하고 분류·요약 뒤 근거 구간을 확인한다.](image/24_vision_speech_transcription_and_synthesis.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI 2.0 멀티모달 · 공급자 지원 여부에 따라 전사 구간이나 오디오 스트림의 반환이 달라짐",
     "source": {
@@ -4251,7 +4251,7 @@
   },
   {
     "page": "spring-ai/25_integrating_spring_ai_with_dify.md",
-    "claim": "그림의 근거 · [Dify Send Chat Message](https://docs.dify.ai/en/api-reference/chat-messages/send-chat-message) · [Dify Knowledge Retrieval](https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval)",
+    "claim": "![Spring 앱이 사용자와 대화 소유권을 확인한 뒤 Bearer 인증으로 Dify Chatflow를 호출한다. Dify가 돌려준 대화 ID는 내부 계정에 연결하고 답변과 출처를 앱의 계약으로 검증한다.](image/25_dify_chatflow_and_conversation_mapping.png)",
     "checked_on": "2026-11-21",
     "applies_to": "문서의 Spring RestClient와 Dify Chatflow 서비스 API · 예시 지식 범위는 애플리케이션이 관리",
     "source": {
@@ -4271,7 +4271,7 @@
   },
   {
     "page": "spring-ai/26_operating_ai_services_with_observability_and_guardrails.md",
-    "claim": "그림의 근거 · [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [OWASP 프롬프트 인젝션 방어](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)",
+    "claim": "![가드레일은 입력 권한과 형식, 호출 중 검색·도구·예산, 출력과 인용 검증에 배치한다. 관측에는 요청 ID와 결과를 기록하고 비용을 추적하며 원문 로깅은 기본적으로 끈다.](image/26_input_execution_output_guardrails.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 ChatClient 관측의 기본 설정 · 문서의 애플리케이션 가드레일 정책",
     "source": {
@@ -4291,7 +4291,7 @@
   },
   {
     "page": "spring-ai/27_designing_internal_document_assistants.md",
-    "claim": "그림의 근거 · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Dify Knowledge Retrieval](https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)",
+    "claim": "![내부 문서를 버전과 열람 범위를 담은 청크로 적재한다. 질의는 인증된 접근 범위 내에서 검색해 Spring AI나 Dify에 근거를 제공한다. 반환한 인용을 검증해 답하거나 보류한다.](image/27_internal_document_assistant_acl_and_citations.png)",
     "checked_on": "2026-11-21",
     "applies_to": "문서의 사내 어시스턴트 설계 예시 · Spring AI 2.0 또는 Dify 생성 · 서버가 접근 범위 정함",
     "source": {
@@ -4311,12 +4311,972 @@
   },
   {
     "page": "spring-ai/28_local_llm_workflows_with_ollama_and_spring_ai.md",
-    "claim": "그림의 근거 · [Ollama Docker](https://docs.ollama.com/docker) · [Spring AI Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html)",
+    "claim": "![호스트 Spring 앱이 루프백 11434번 포트를 통해 Docker Ollama에 요청한다. Ollama 모델 파일은 /root/.ollama에 마운트한 이름 있는 볼륨으로 보존한다.](image/28_ollama_local_runtime_and_model_volume.png)",
     "checked_on": "2026-11-21",
     "applies_to": "Spring AI v2.0.2 · 문서의 호스트 앱, backend-engineering-handbook-ollama 컨테이너, llama3.2:1b 모델 예시",
     "source": {
       "url": "https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html",
       "locator": "Connection properties, spring.ai.model.chat and Ollama chat model"
+    }
+  },
+  {
+    "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
+    "claim": "![시스템 메시지와 대화 이력과 검색 자료를 입력 토큰으로 합산하고 모델별 출력 공간을 남기는 예시](image/01_context_window_and_output_reserve.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI · 토큰과 컨텍스트 윈도우 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them",
+      "locator": "토큰의 분할과 입력·출력 사용량"
+    }
+  },
+  {
+    "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
+    "claim": "![시스템 메시지와 대화 이력과 검색 자료를 입력 토큰으로 합산하고 모델별 출력 공간을 남기는 예시](image/01_context_window_and_output_reserve.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI · 토큰과 컨텍스트 윈도우 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://developers.openai.com/api/docs/models",
+      "locator": "모델별 context window와 maximum output tokens"
+    }
+  },
+  {
+    "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
+    "claim": "![문서와 질의를 같은 임베딩 모델로 변환해 유사도를 비교하고 정확히 일치해야 하는 값은 메타데이터로 제한하는 흐름](image/01_shared_embedding_space_and_filtered_search.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI · 임베딩과 의미 공간 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://developers.openai.com/api/docs/guides/embeddings",
+      "locator": "What are embeddings와 의미 유사도 검색"
+    }
+  },
+  {
+    "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
+    "claim": "![반복되는 분류 오류는 파인튜닝의 효과를 평가하고 최신 정책은 요청할 때 검색해 답에 반영하는 비교](image/01_fine_tuning_or_retrieval_for_changes.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI · 파인튜닝과 RAG 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://developers.openai.com/api/docs/guides/supervised-fine-tuning",
+      "locator": "SFT의 데이터와 평가 흐름"
+    }
+  },
+  {
+    "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
+    "claim": "![반복되는 분류 오류는 파인튜닝의 효과를 평가하고 최신 정책은 요청할 때 검색해 답에 반영하는 비교](image/01_fine_tuning_or_retrieval_for_changes.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 파인튜닝과 RAG 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html",
+      "locator": "Retrieval Augmented Generation의 검색과 프롬프트 보강"
+    }
+  },
+  {
+    "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
+    "claim": "![애플리케이션이 채팅 또는 임베딩 작업을 선택하고 호스팅 API나 로컬 Ollama의 실행 조건을 대조하는 흐름](image/01_model_capabilities_and_runtime_contract.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 모델과 모델 공급자 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/index.html",
+      "locator": "Model API의 채팅·임베딩 인터페이스"
+    }
+  },
+  {
+    "page": "spring-ai/01_llm_fundamentals_for_backend_developers.md",
+    "claim": "![애플리케이션이 채팅 또는 임베딩 작업을 선택하고 호스팅 API나 로컬 Ollama의 실행 조건을 대조하는 흐름](image/01_model_capabilities_and_runtime_contract.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Ollama · 모델과 모델 공급자 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.ollama.com/api/introduction",
+      "locator": "로컬 API의 기본 주소와 API 계약"
+    }
+  },
+  {
+    "page": "spring-ai/02_spring_ai_fundamentals_and_langchain_comparison.md",
+    "claim": "![실습에서 Spring Boot 4.1.0과 Spring AI 2.0.2를 맞춘 뒤 선택한 모델 스타터를 확인하는 순서](image/02_spring_ai_bom_and_boot_compatibility.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 GA 발표 · Spring AI 1.0 GA와 실습 버전 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/",
+      "locator": "Spring AI 2.0 호환 범위와 릴리스 안내"
+    }
+  },
+  {
+    "page": "spring-ai/02_spring_ai_fundamentals_and_langchain_comparison.md",
+    "claim": "![실습에서 Spring Boot 4.1.0과 Spring AI 2.0.2를 맞춘 뒤 선택한 모델 스타터를 확인하는 순서](image/02_spring_ai_bom_and_boot_compatibility.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · Spring AI 1.0 GA와 실습 버전 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/getting-started.html",
+      "locator": "Dependency Management의 BOM과 starter 선택"
+    }
+  },
+  {
+    "page": "spring-ai/02_spring_ai_fundamentals_and_langchain_comparison.md",
+    "claim": "![Java 서비스에서는 Spring AI를 연결하고 Python 서비스에서는 LangChain 호출과 검색 통합을 연결하는 비교](image/02_spring_ai_and_langchain_runtime_choices.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "LangChain · Spring AI와 LangChain의 선택 기준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.langchain.com/oss/python/langchain/models",
+      "locator": "LangChain Python 모델의 invoke와 stream"
+    }
+  },
+  {
+    "page": "spring-ai/02_spring_ai_fundamentals_and_langchain_comparison.md",
+    "claim": "![Java 서비스에서는 Spring AI를 연결하고 Python 서비스에서는 LangChain 호출과 검색 통합을 연결하는 비교](image/02_spring_ai_and_langchain_runtime_choices.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "LangChain · Spring AI와 LangChain의 선택 기준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+      "locator": "Vector stores의 검색 통합"
+    }
+  },
+  {
+    "page": "spring-ai/02_spring_ai_fundamentals_and_langchain_comparison.md",
+    "claim": "![Java 서비스에서는 Spring AI를 연결하고 Python 서비스에서는 LangChain 호출과 검색 통합을 연결하는 비교](image/02_spring_ai_and_langchain_runtime_choices.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · Spring AI와 LangChain의 선택 기준 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html",
+      "locator": "Spring AI ChatClient 호출 계약"
+    }
+  },
+  {
+    "page": "spring-ai/03_spring_ai_core_components.md",
+    "claim": "![ChatClient가 메시지와 옵션을 조립하고 Advisor와 모델을 거친 응답을 Java 타입으로 변환한 뒤 검증하는 흐름](image/03_prompt_advisors_and_output_validation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 구성 요소별 역할 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html",
+      "locator": "Advisor 체인과 실행 순서"
+    }
+  },
+  {
+    "page": "spring-ai/03_spring_ai_core_components.md",
+    "claim": "![ChatClient가 메시지와 옵션을 조립하고 Advisor와 모델을 거친 응답을 Java 타입으로 변환한 뒤 검증하는 흐름](image/03_prompt_advisors_and_output_validation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 구성 요소별 역할 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html",
+      "locator": "출력 변환 및 적용 제약"
+    }
+  },
+  {
+    "page": "spring-ai/03_spring_ai_core_components.md",
+    "claim": "![ChatClient에서 응답 본문과 전체 메타데이터와 구조화 타입 및 스트림을 호출 계약에 따라 선택하는 흐름](image/03_chatclient_result_reading_paths.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · ChatClient로 결과 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html",
+      "locator": "call 및 stream의 결과 메서드"
+    }
+  },
+  {
+    "page": "spring-ai/03_spring_ai_core_components.md",
+    "claim": "![ChatClient에서 응답 본문과 전체 메타데이터와 구조화 타입 및 스트림을 호출 계약에 따라 선택하는 흐름](image/03_chatclient_result_reading_paths.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · ChatClient로 결과 읽기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html",
+      "locator": "entity와 구조화 출력 변환"
+    }
+  },
+  {
+    "page": "spring-ai/04_building_chat_apis_with_openai_and_ollama.md",
+    "claim": "![Gradle 프로젝트에 Boot와 Spring AI 의존성을 적용하고 채팅 애플리케이션 진입점과 CLI 표준 입력을 연결하는 흐름](image/04_gradle_boms_model_starters_and_boot_entry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · Gradle 프로젝트 구성 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/getting-started.html",
+      "locator": "Spring AI BOM과 모델 starter"
+    }
+  },
+  {
+    "page": "spring-ai/04_building_chat_apis_with_openai_and_ollama.md",
+    "claim": "![Gradle 프로젝트에 Boot와 Spring AI 의존성을 적용하고 채팅 애플리케이션 진입점과 CLI 표준 입력을 연결하는 흐름](image/04_gradle_boms_model_starters_and_boot_entry.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 4.1 · Gradle 프로젝트 구성 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/4.1/gradle-plugin/running.html",
+      "locator": "Spring Boot 애플리케이션 실행과 bootRun"
+    }
+  },
+  {
+    "page": "spring-ai/04_building_chat_apis_with_openai_and_ollama.md",
+    "claim": "![일반 채팅 API는 완성 문장을 JSON으로 응답하고 SSE API는 생성 과정의 텍스트 조각을 순서대로 보내는 비교](image/04_blocking_chat_and_sse_responses.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 동기 응답과 SSE 스트리밍 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html",
+      "locator": "Synchronous Responses와 Streaming Responses"
+    }
+  },
+  {
+    "page": "spring-ai/05_building_chatbots_with_memory_and_structured_output.md",
+    "claim": "![프로파일 기본 옵션에 요청별 모델 옵션을 추가하고 역할과 출력 규칙을 구성해 같은 평가 질문으로 비교하는 흐름](image/05_chat_options_and_prompt_policy.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · Chat Options와 프롬프트 패턴 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/chatmodel.html",
+      "locator": "Chat Options의 실행 시 옵션"
+    }
+  },
+  {
+    "page": "spring-ai/05_building_chatbots_with_memory_and_structured_output.md",
+    "claim": "![프로파일 기본 옵션에 요청별 모델 옵션을 추가하고 역할과 출력 규칙을 구성해 같은 평가 질문으로 비교하는 흐름](image/05_chat_options_and_prompt_policy.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI · Chat Options와 프롬프트 패턴 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "locator": "Prompt engineering의 역할과 예시"
+    }
+  },
+  {
+    "page": "spring-ai/05_building_chatbots_with_memory_and_structured_output.md",
+    "claim": "![CLI 또는 REST가 같은 채팅 서비스의 대화 ID를 넘기고 다른 ID에 이전 주문 번호가 섞이지 않는지 검증하는 흐름](image/05_shared_cli_rest_conversation_id.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · CLI와 REST에서 같은 서비스 호출 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc",
+      "locator": "Conversation ID 및 MessageChatMemoryAdvisor"
+    }
+  },
+  {
+    "page": "spring-ai/05_building_chatbots_with_memory_and_structured_output.md",
+    "claim": "![CLI 또는 REST가 같은 채팅 서비스의 대화 ID를 넘기고 다른 ID에 이전 주문 번호가 섞이지 않는지 검증하는 흐름](image/05_shared_cli_rest_conversation_id.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 4.1 · CLI와 REST에서 같은 서비스 호출 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/4.1/reference/features/profiles.html",
+      "locator": "프로파일 활성화와 설정 분리"
+    }
+  },
+  {
+    "page": "spring-ai/06_vector_databases_and_similarity_search.md",
+    "claim": "![애플리케이션이 질의와 topK 및 최소 유사도와 접근 메타데이터 조건을 적용해 적합한 청크만 가져오는 흐름](image/06_search_request_metadata_and_similarity.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · VectorStore와 SearchRequest 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html",
+      "locator": "Adding Documents 및 Querying Documents의 SearchRequest 필터"
+    }
+  },
+  {
+    "page": "spring-ai/07_building_rag_chatbots_with_elasticsearch.md",
+    "claim": "![문서를 다시 분할할 때 안정된 청크 ID를 사용하고 사라진 청크를 삭제하거나 새 인덱스로 교체하는 예시](image/07_deterministic_chunk_ids_and_reindex.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · ETL과 벡터 저장소 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html",
+      "locator": "DocumentReader와 Transformer와 DocumentWriter의 적재 흐름"
+    }
+  },
+  {
+    "page": "spring-ai/07_building_rag_chatbots_with_elasticsearch.md",
+    "claim": "![문서를 다시 분할할 때 안정된 청크 ID를 사용하고 사라진 청크를 삭제하거나 새 인덱스로 교체하는 예시](image/07_deterministic_chunk_ids_and_reindex.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · ETL과 벡터 저장소 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc",
+      "locator": "VectorStore add 및 delete 계약"
+    }
+  },
+  {
+    "page": "spring-ai/07_building_rag_chatbots_with_elasticsearch.md",
+    "claim": "![반품 질문에는 관련 청크를 찾는지 확인하고 근거가 없는 수리비 질문은 앱 계약에 따라 답을 보류하는 예시](image/07_rag_retrieval_and_abstention_checks.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · RAG 서비스와 CLI·REST 호출 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html",
+      "locator": "QuestionAnswerAdvisor의 검색 맥락 전달"
+    }
+  },
+  {
+    "page": "spring-ai/07_building_rag_chatbots_with_elasticsearch.md",
+    "claim": "![Elasticsearch 프로파일을 켜고 호환되는 임베딩으로 적재한 문서가 새로고침 후 검색되는지 확인하는 흐름](image/07_elasticsearch_profile_and_reindex.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · Elasticsearch로 전환 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html",
+      "locator": "Spring Boot Elasticsearch vector store 설정"
+    }
+  },
+  {
+    "page": "spring-ai/07_building_rag_chatbots_with_elasticsearch.md",
+    "claim": "![Elasticsearch 프로파일을 켜고 호환되는 임베딩으로 적재한 문서가 새로고침 후 검색되는지 확인하는 흐름](image/07_elasticsearch_profile_and_reindex.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Ollama nomic-embed-text-v2-moe · Elasticsearch로 전환 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.ollama.com/library/nomic-embed-text-v2-moe",
+      "locator": "임베딩 모델 선택"
+    }
+  },
+  {
+    "page": "spring-ai/07_building_rag_chatbots_with_elasticsearch.md",
+    "claim": "![Elasticsearch 프로파일을 켜고 호환되는 임베딩으로 적재한 문서가 새로고침 후 검색되는지 확인하는 흐름](image/07_elasticsearch_profile_and_reindex.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Elastic · Elasticsearch로 전환 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-refresh",
+      "locator": "검색에서 변경 사항이 보이는 refresh 의미"
+    }
+  },
+  {
+    "page": "spring-ai/08_calling_external_apis_with_spring_ai_tools.md",
+    "claim": "![날씨 도구가 서울과 부산만 허용하고 좌표로 현재 기온을 요청해 도시와 값과 단위를 반환하는 흐름](image/08_weather_allowlist_and_forecast_mapping.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Open-Meteo Forecast API · 지역별 날씨 도구 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://open-meteo.com/en/docs",
+      "locator": "Current weather와 temperature_2m 및 temperature_unit"
+    }
+  },
+  {
+    "page": "spring-ai/08_calling_external_apis_with_spring_ai_tools.md",
+    "claim": "![WeatherChat이 등록한 콜백을 Advisor로 연결하고 테스트가 모델의 도구 선택과 잘못된 도시 및 원격 타임아웃을 확인하는 흐름](image/08_weather_tool_callback_and_failure_tests.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 도구 연결과 실행 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc",
+      "locator": "ToolCallingAdvisor, defaultTools 및 ToolCallingManager"
+    }
+  },
+  {
+    "page": "spring-ai/09_building_spring_ai_mcp_clients_and_servers.md",
+    "claim": "![별도 Spring Boot MCP 서버가 날씨 도구를 등록하고 클라이언트의 Streamable HTTP 도구 호출을 실제 날씨 조회로 연결하는 흐름](image/09_mcp_weather_server_registered_tools.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · MCP 서버 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-server-boot-starter-docs.html",
+      "locator": "Streamable HTTP 서버 starter"
+    }
+  },
+  {
+    "page": "spring-ai/09_building_spring_ai_mcp_clients_and_servers.md",
+    "claim": "![별도 Spring Boot MCP 서버가 날씨 도구를 등록하고 클라이언트의 Streamable HTTP 도구 호출을 실제 날씨 조회로 연결하는 흐름](image/09_mcp_weather_server_registered_tools.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · MCP 서버 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-annotations-server.html",
+      "locator": "McpTool 애노테이션과 도구 등록"
+    }
+  },
+  {
+    "page": "spring-ai/09_building_spring_ai_mcp_clients_and_servers.md",
+    "claim": "![MCP 클라이언트 프로파일에서 서버에 연결해 가져온 도구 정의를 ChatClient의 허용 콜백으로 등록하는 흐름](image/09_mcp_tool_callbacks_to_chatclient.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · MCP 클라이언트와 ChatClient 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html",
+      "locator": "Streamable HTTP 클라이언트와 SyncMcpToolCallbackProvider"
+    }
+  },
+  {
+    "page": "spring-ai/09_building_spring_ai_mcp_clients_and_servers.md",
+    "claim": "![MCP 클라이언트 프로파일에서 서버에 연결해 가져온 도구 정의를 ChatClient의 허용 콜백으로 등록하는 흐름](image/09_mcp_tool_callbacks_to_chatclient.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · MCP 클라이언트와 ChatClient 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc",
+      "locator": "ChatClient의 콜백 등록"
+    }
+  },
+  {
+    "page": "spring-ai/09_building_spring_ai_mcp_clients_and_servers.md",
+    "claim": "![MCP 연결과 도구 목록과 도구 실행과 모델 응답을 순서대로 확인하고 CLI와 REST 응답에서 기온 단위를 대조하는 흐름](image/09_mcp_cli_and_rest_smoke_test.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MCP 2025-11-25 · CLI와 REST로 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle",
+      "locator": "Lifecycle의 초기화와 기능 합의"
+    }
+  },
+  {
+    "page": "spring-ai/09_building_spring_ai_mcp_clients_and_servers.md",
+    "claim": "![MCP 연결과 도구 목록과 도구 실행과 모델 응답을 순서대로 확인하고 CLI와 REST 응답에서 기온 단위를 대조하는 흐름](image/09_mcp_cli_and_rest_smoke_test.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MCP 2025-11-25 · CLI와 REST로 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "locator": "tools/list와 tools/call의 요청 및 결과"
+    }
+  },
+  {
+    "page": "spring-ai/10_getting_started_with_llm_cost_monitoring.md",
+    "claim": "![같은 채팅 앱에서 서버 키를 쓰는 OpenAI 호출과 로컬 Ollama 호출의 토큰과 지연을 비교하는 흐름](image/10_hosted_and_local_model_measurement.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI API Quickstart · 실습용 모델 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://developers.openai.com/api/docs/quickstart",
+      "locator": "서버 프로세스의 API 연결"
+    }
+  },
+  {
+    "page": "spring-ai/10_getting_started_with_llm_cost_monitoring.md",
+    "claim": "![같은 채팅 앱에서 서버 키를 쓰는 OpenAI 호출과 로컬 Ollama 호출의 토큰과 지연을 비교하는 흐름](image/10_hosted_and_local_model_measurement.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI API Key Safety · 실습용 모델 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety",
+      "locator": "API 키의 서버 측 보관"
+    }
+  },
+  {
+    "page": "spring-ai/10_getting_started_with_llm_cost_monitoring.md",
+    "claim": "![같은 채팅 앱에서 서버 키를 쓰는 OpenAI 호출과 로컬 Ollama 호출의 토큰과 지연을 비교하는 흐름](image/10_hosted_and_local_model_measurement.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Ollama · 실습용 모델 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.ollama.com/api/introduction",
+      "locator": "Ollama의 로컬 모델 API"
+    }
+  },
+  {
+    "page": "spring-ai/11_measuring_llm_cost_latency_errors_and_quality.md",
+    "claim": "![고정한 모델에 같은 질문을 보내 HTTP 전체 시간과 모델 관측값을 비교하고 RAG 질문은 근거 일치와 보류 여부를 평가하는 흐름](image/11_compare_http_observation_and_rag_quality.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 실습 프로젝트 준비 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc",
+      "locator": "Chat Model Observations와 metrics"
+    }
+  },
+  {
+    "page": "spring-ai/11_measuring_llm_cost_latency_errors_and_quality.md",
+    "claim": "![고정한 모델에 같은 질문을 보내 HTTP 전체 시간과 모델 관측값을 비교하고 RAG 질문은 근거 일치와 보류 여부를 평가하는 흐름](image/11_compare_http_observation_and_rag_quality.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 실습 프로젝트 준비 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc",
+      "locator": "질문과 근거 및 생성 응답의 평가"
+    }
+  },
+  {
+    "page": "spring-ai/12_exposing_spring_ai_metrics_with_actuator.md",
+    "claim": "![Actuator와 Prometheus 레지스트리를 추가하고 모델 호출 뒤 토큰 사용량이 메트릭으로 보이는지 확인하는 흐름](image/12_actuator_prometheus_registry_activation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 레지스트리와 엔드포인트 설정 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc",
+      "locator": "Chat Model Observations의 토큰 및 작업 지표"
+    }
+  },
+  {
+    "page": "spring-ai/12_exposing_spring_ai_metrics_with_actuator.md",
+    "claim": "![Actuator와 Prometheus 레지스트리를 추가하고 모델 호출 뒤 토큰 사용량이 메트릭으로 보이는지 확인하는 흐름](image/12_actuator_prometheus_registry_activation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 4.1 · 레지스트리와 엔드포인트 설정 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html",
+      "locator": "Prometheus 레지스트리와 endpoint 노출"
+    }
+  },
+  {
+    "page": "spring-ai/12_exposing_spring_ai_metrics_with_actuator.md",
+    "claim": "![앱의 모델과 HTTP 지표를 Actuator에서 확인하고 Prometheus에서 변환된 이름과 input output 태그로 조회하는 흐름](image/12_meter_names_to_prometheus_series.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring Boot 4.1 · Prometheus에 전달되는 이름 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-boot/4.1/reference/actuator/endpoints.html",
+      "locator": "Metrics와 Prometheus 엔드포인트"
+    }
+  },
+  {
+    "page": "spring-ai/12_exposing_spring_ai_metrics_with_actuator.md",
+    "claim": "![앱의 모델과 HTTP 지표를 Actuator에서 확인하고 Prometheus에서 변환된 이름과 input output 태그로 조회하는 흐름](image/12_meter_names_to_prometheus_series.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · Prometheus에 전달되는 이름 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc",
+      "locator": "Chat Model Observations의 gen_ai 지표 이름"
+    }
+  },
+  {
+    "page": "spring-ai/13_building_a_token_dashboard_with_prometheus_and_grafana.md",
+    "claim": "![Compose 안에서 Prometheus가 채팅 앱의 Actuator를 스크레이프하고 Grafana가 시작 시 데이터 소스를 등록하는 흐름](image/13_compose_scrape_and_grafana_provisioning.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Grafana Provisioning · Compose와 Prometheus 설정 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://grafana.com/docs/grafana/latest/administration/provisioning/",
+      "locator": "프로비저닝 파일로 Prometheus 데이터 소스 등록"
+    }
+  },
+  {
+    "page": "spring-ai/13_building_a_token_dashboard_with_prometheus_and_grafana.md",
+    "claim": "![Compose 안에서 Prometheus가 채팅 앱의 Actuator를 스크레이프하고 Grafana가 시작 시 데이터 소스를 등록하는 흐름](image/13_compose_scrape_and_grafana_provisioning.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Docker Compose Networking · Compose와 Prometheus 설정 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/networking/",
+      "locator": "Compose 서비스명으로 연결"
+    }
+  },
+  {
+    "page": "spring-ai/13_building_a_token_dashboard_with_prometheus_and_grafana.md",
+    "claim": "![Compose 안에서 Prometheus가 채팅 앱의 Actuator를 스크레이프하고 Grafana가 시작 시 데이터 소스를 등록하는 흐름](image/13_compose_scrape_and_grafana_provisioning.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Prometheus · Compose와 Prometheus 설정 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config",
+      "locator": "scrape_configs와 대상 설정"
+    }
+  },
+  {
+    "page": "spring-ai/13_building_a_token_dashboard_with_prometheus_and_grafana.md",
+    "claim": "![Grafana가 충분한 스크레이프 표본으로 토큰 증가량과 모델 p95와 채팅 API 오류 비율을 각각 질의하는 흐름](image/13_token_latency_and_error_panels.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Prometheus Query Functions · 토큰, 지연, 오류 패널 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/",
+      "locator": "increase와 rate 및 histogram_quantile"
+    }
+  },
+  {
+    "page": "spring-ai/14_analyzing_and_controlling_rag_token_costs.md",
+    "claim": "![테스트용 청크 24개를 넣고 모델과 질문과 필터를 고정해 선택 청크 수와 입력 및 출력 토큰을 비교하는 흐름](image/14_controlled_rag_cost_experiment.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 비교용 문서와 엔드포인트 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html",
+      "locator": "QuestionAnswerAdvisor의 검색 조건과 맥락"
+    }
+  },
+  {
+    "page": "spring-ai/14_analyzing_and_controlling_rag_token_costs.md",
+    "claim": "![테스트용 청크 24개를 넣고 모델과 질문과 필터를 고정해 선택 청크 수와 입력 및 출력 토큰을 비교하는 흐름](image/14_controlled_rag_cost_experiment.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 비교용 문서와 엔드포인트 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html",
+      "locator": "ChatResponse와 응답 메타데이터"
+    }
+  },
+  {
+    "page": "spring-ai/14_analyzing_and_controlling_rag_token_costs.md",
+    "claim": "![후보 검색과 최종 첨부 한도를 따로 적용하고 품질과 p95와 입력 토큰이 유지되는 값을 선택하는 흐름](image/14_rag_retrieval_and_prompt_budgets.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 운영 설정으로 옮기기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/retrieval-augmented-generation.adoc",
+      "locator": "검색 및 문서 후처리 단계"
+    }
+  },
+  {
+    "page": "spring-ai/14_analyzing_and_controlling_rag_token_costs.md",
+    "claim": "![후보 검색과 최종 첨부 한도를 따로 적용하고 품질과 p95와 입력 토큰이 유지되는 값을 선택하는 흐름](image/14_rag_retrieval_and_prompt_budgets.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 운영 설정으로 옮기기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc",
+      "locator": "토큰 사용량과 모델 시간 지표"
+    }
+  },
+  {
+    "page": "spring-ai/14_analyzing_and_controlling_rag_token_costs.md",
+    "claim": "![후보 검색과 최종 첨부 한도를 따로 적용하고 품질과 p95와 입력 토큰이 유지되는 값을 선택하는 흐름](image/14_rag_retrieval_and_prompt_budgets.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 운영 설정으로 옮기기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc",
+      "locator": "응답 관련성 및 근거 평가"
+    }
+  },
+  {
+    "page": "spring-ai/15_ai_types_and_how_language_models_work.md",
+    "claim": "![문의 분류에는 모델을 쓰고 승인이나 권한 정책은 서버 규칙으로 검사하며 허용된 답변만 초안으로 만드는 예시](image/15_classifier_rules_and_draft_generation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 능력 범위와 작동 방식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output/converters.adoc",
+      "locator": "분류 구조에 사용할 Java 타입 변환"
+    }
+  },
+  {
+    "page": "spring-ai/15_ai_types_and_how_language_models_work.md",
+    "claim": "![문의 분류에는 모델을 쓰고 승인이나 권한 정책은 서버 규칙으로 검사하며 허용된 답변만 초안으로 만드는 예시](image/15_classifier_rules_and_draft_generation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "NIST · 능력 범위와 작동 방식 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "locator": "Govern, Map, Measure, Manage의 역할과 위험 검증"
+    }
+  },
+  {
+    "page": "spring-ai/15_ai_types_and_how_language_models_work.md",
+    "claim": "![같은 요청 세트로 모델의 품질과 기능과 비용을 비교하고 임베딩이 바뀌면 문서와 질의의 모델을 맞추는 흐름](image/15_model_provider_evaluation_and_reindex.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OpenAI · 모델과 공급자 선택 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://platform.openai.com/docs/models",
+      "locator": "모델별 지원 기능과 컨텍스트 제한"
+    }
+  },
+  {
+    "page": "spring-ai/15_ai_types_and_how_language_models_work.md",
+    "claim": "![같은 요청 세트로 모델의 품질과 기능과 비용을 비교하고 임베딩이 바뀌면 문서와 질의의 모델을 맞추는 흐름](image/15_model_provider_evaluation_and_reindex.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 모델과 공급자 선택 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings.adoc",
+      "locator": "EmbeddingModel의 문서와 질의 벡터 일관성"
+    }
+  },
+  {
+    "page": "spring-ai/16_designing_spring_ai_chatclient_services.md",
+    "claim": "![서버가 모델 설정을 주입한 뒤 같은 질문으로 일반 응답과 스트리밍 첫 조각 및 전체 시간을 비교하는 흐름](image/16_server_side_model_options_and_stream_latency.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 환경 설정과 모델 옵션 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html",
+      "locator": "OpenAI chat properties와 runtime options"
+    }
+  },
+  {
+    "page": "spring-ai/16_designing_spring_ai_chatclient_services.md",
+    "claim": "![서버가 모델 설정을 주입한 뒤 같은 질문으로 일반 응답과 스트리밍 첫 조각 및 전체 시간을 비교하는 흐름](image/16_server_side_model_options_and_stream_latency.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 환경 설정과 모델 옵션 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.adoc",
+      "locator": "동기 응답과 스트리밍 결과 기본 계약"
+    }
+  },
+  {
+    "page": "spring-ai/17_stateful_streaming_chat_and_structured_review_analysis.md",
+    "claim": "![리뷰의 라벨과 점수와 근거 ID를 구조화한 뒤 애플리케이션이 검증해 완료된 결과만 반영하는 흐름](image/17_review_classification_to_validated_decision.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "TypeSafe · 리뷰를 구조화된 결정으로 바꾸기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.typesafe.ai/introduction",
+      "locator": "choice, score 및 noul 타입"
+    }
+  },
+  {
+    "page": "spring-ai/17_stateful_streaming_chat_and_structured_review_analysis.md",
+    "claim": "![리뷰의 라벨과 점수와 근거 ID를 구조화한 뒤 애플리케이션이 검증해 완료된 결과만 반영하는 흐름](image/17_review_classification_to_validated_decision.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 리뷰를 구조화된 결정으로 바꾸기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html",
+      "locator": "ChatClient entity 변환과 구조화 출력 제약"
+    }
+  },
+  {
+    "page": "spring-ai/18_prompt_templates_evaluation_and_injection_defenses.md",
+    "claim": "![버전이 있는 프롬프트에 리뷰를 런타임에 바인딩하고 고정 질문에서 구조와 근거를 비교하는 흐름](image/18_prompt_version_runtime_data_and_evaluation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 템플릿과 메시지 역할 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html",
+      "locator": "PromptTemplate 및 SystemMessage와 UserMessage"
+    }
+  },
+  {
+    "page": "spring-ai/18_prompt_templates_evaluation_and_injection_defenses.md",
+    "claim": "![버전이 있는 프롬프트에 리뷰를 런타임에 바인딩하고 고정 질문에서 구조와 근거를 비교하는 흐름](image/18_prompt_version_runtime_data_and_evaluation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 템플릿과 메시지 역할 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc",
+      "locator": "고정 평가 입력과 응답 검증"
+    }
+  },
+  {
+    "page": "spring-ai/19_rag_fundamentals_and_vector_store_retrieval.md",
+    "claim": "![반품 교환 배송 문서를 적재한 뒤 반품 질문에 맞는 청크가 먼저 검색되는지 확인하고 근거가 없는 요청의 보류를 검사하는 흐름](image/19_verify_retrieval_before_answer_generation.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 작은 데이터로 검색부터 검증하기 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html",
+      "locator": "SimpleVectorStore의 문서 추가와 유사도 검색"
+    }
+  },
+  {
+    "page": "spring-ai/20_building_spring_ai_rag_with_pgvector.md",
+    "claim": "![로컬 Compose에서 pgvector를 실행하고 세 합성 벡터를 코사인 거리 오름차순으로 확인하는 실습 흐름](image/20_pgvector_cosine_distance_smoke_test.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "pgvector · Docker Compose로 pgvector 실행 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/pgvector/pgvector",
+      "locator": "Docker 이미지와 코사인 거리 연산자 및 오름차순 검색"
+    }
+  },
+  {
+    "page": "spring-ai/20_building_spring_ai_rag_with_pgvector.md",
+    "claim": "![Spring AI가 pgvector 벡터 테이블에 연결하고 QuestionAnswerAdvisor가 질문과 관련된 청크를 모델 요청에 넣는 흐름](image/20_spring_ai_pgvector_and_retrieval_advisor.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · Spring AI 벡터 저장소 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs/pgvector.adoc",
+      "locator": "PgVectorStore의 schema initialization 및 차원 설정"
+    }
+  },
+  {
+    "page": "spring-ai/20_building_spring_ai_rag_with_pgvector.md",
+    "claim": "![Spring AI가 pgvector 벡터 테이블에 연결하고 QuestionAnswerAdvisor가 질문과 관련된 청크를 모델 요청에 넣는 흐름](image/20_spring_ai_pgvector_and_retrieval_advisor.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · Spring AI 벡터 저장소 연결 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html",
+      "locator": "검색 조건 전달과 프롬프트에 문서 추가"
+    }
+  },
+  {
+    "page": "spring-ai/20_building_spring_ai_rag_with_pgvector.md",
+    "claim": "![청크에 버전과 접근 범위를 기록하고 인증 정보의 필터를 적용해 모델 답의 출처가 검색한 집합에 맞는지 확인하는 흐름](image/20_index_document_versions_and_acl_filtered_query.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 적재와 질의 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/etl-pipeline.adoc",
+      "locator": "문서 읽기와 분할 및 저장"
+    }
+  },
+  {
+    "page": "spring-ai/20_building_spring_ai_rag_with_pgvector.md",
+    "claim": "![청크에 버전과 접근 범위를 기록하고 인증 정보의 필터를 적용해 모델 답의 출처가 검색한 집합에 맞는지 확인하는 흐름](image/20_index_document_versions_and_acl_filtered_query.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 적재와 질의 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc",
+      "locator": "SearchRequest의 metadata filter"
+    }
+  },
+  {
+    "page": "spring-ai/20_building_spring_ai_rag_with_pgvector.md",
+    "claim": "![청크에 버전과 접근 범위를 기록하고 인증 정보의 필터를 적용해 모델 답의 출처가 검색한 집합에 맞는지 확인하는 흐름](image/20_index_document_versions_and_acl_filtered_query.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 적재와 질의 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/retrieval-augmented-generation.adoc",
+      "locator": "검색 문서의 프롬프트 포함"
+    }
+  },
+  {
+    "page": "spring-ai/21_tuning_and_evaluating_rag_systems.md",
+    "claim": "![벡터 의미 검색과 전문 검색으로 후보를 모은 뒤 순위를 합쳐 배송 표현과 정확한 코드 질의를 평가하는 흐름](image/21_vector_full_text_and_rank_fusion.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "pgvector · 검색 튜닝과 하이브리드 검색 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/pgvector/pgvector#hybrid-search",
+      "locator": "PostgreSQL full text search와 벡터 검색, Reciprocal Rank Fusion"
+    }
+  },
+  {
+    "page": "spring-ai/21_tuning_and_evaluating_rag_systems.md",
+    "claim": "![고정된 질문과 근거 ID로 전후 Recall과 답변 보류 및 p95와 토큰을 함께 비교하는 흐름](image/21_rag_baseline_recall_and_answer_report.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 변경 전후 비교 리포트 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc",
+      "locator": "생성 응답의 관련성 및 근거 평가"
+    }
+  },
+  {
+    "page": "spring-ai/21_tuning_and_evaluating_rag_systems.md",
+    "claim": "![고정된 질문과 근거 ID로 전후 Recall과 답변 보류 및 p95와 토큰을 함께 비교하는 흐름](image/21_rag_baseline_recall_and_answer_report.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Stanford · 변경 전후 비교 리포트 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html",
+      "locator": "Recall의 관련 문서 집합 대비 검색 비율"
+    }
+  },
+  {
+    "page": "spring-ai/22_building_evidence_based_recommendation_systems.md",
+    "claim": "![동일한 기준으로 후보별 문서 근거를 찾고 모델의 구조화 결과를 정책과 출처로 검증해 검토로 보낼지 정하는 흐름](image/22_compare_candidates_with_rubric_and_evidence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 예제로 보는 추천 흐름 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc",
+      "locator": "메타데이터 조건 및 문서 유사도 검색"
+    }
+  },
+  {
+    "page": "spring-ai/22_building_evidence_based_recommendation_systems.md",
+    "claim": "![동일한 기준으로 후보별 문서 근거를 찾고 모델의 구조화 결과를 정책과 출처로 검증해 검토로 보낼지 정하는 흐름](image/22_compare_candidates_with_rubric_and_evidence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 예제로 보는 추천 흐름 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output/converters.adoc",
+      "locator": "정해진 타입으로 모델 결과 변환"
+    }
+  },
+  {
+    "page": "spring-ai/22_building_evidence_based_recommendation_systems.md",
+    "claim": "![동일한 기준으로 후보별 문서 근거를 찾고 모델의 구조화 결과를 정책과 출처로 검증해 검토로 보낼지 정하는 흐름](image/22_compare_candidates_with_rubric_and_evidence.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 예제로 보는 추천 흐름 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc",
+      "locator": "검색 근거와 생성 답변의 일치 평가"
+    }
+  },
+  {
+    "page": "spring-ai/23_tool_calling_and_read_only_mcp_integrations.md",
+    "claim": "![로컬 MCP가 읽기 전용으로 준비한 공개 가상 카탈로그에서 허용된 도구와 최대 개수 범위만 처리하는 흐름](image/23_restricted_readonly_catalog_listing.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Model Context Protocol · 로컬 MCP 실습 범위 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "locator": "Host, Client 및 Server의 책임"
+    }
+  },
+  {
+    "page": "spring-ai/23_tool_calling_and_read_only_mcp_integrations.md",
+    "claim": "![로컬 MCP가 읽기 전용으로 준비한 공개 가상 카탈로그에서 허용된 도구와 최대 개수 범위만 처리하는 흐름](image/23_restricted_readonly_catalog_listing.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "MCP 2025-11-25 · 로컬 MCP 실습 범위 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "locator": "Tools의 입력 스키마와 실행 제한"
+    }
+  },
+  {
+    "page": "spring-ai/24_multimodal_image_and_audio_workflows.md",
+    "claim": "![Vision은 이미지와 목적의 텍스트를 함께 보내고 STT는 음성에서 전사를, TTS는 텍스트에서 오디오를 얻는 비교](image/24_vision_stt_and_tts_response_contracts.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 입력과 응답 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/api/multimodality.html",
+      "locator": "UserMessage의 텍스트와 MIME 타입 Media 리소스"
+    }
+  },
+  {
+    "page": "spring-ai/24_multimodal_image_and_audio_workflows.md",
+    "claim": "![Vision은 이미지와 목적의 텍스트를 함께 보내고 STT는 음성에서 전사를, TTS는 텍스트에서 오디오를 얻는 비교](image/24_vision_stt_and_tts_response_contracts.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 입력과 응답 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/openai-transcriptions.html",
+      "locator": "음성 입력의 전사 응답"
+    }
+  },
+  {
+    "page": "spring-ai/24_multimodal_image_and_audio_workflows.md",
+    "claim": "![Vision은 이미지와 목적의 텍스트를 함께 보내고 STT는 음성에서 전사를, TTS는 텍스트에서 오디오를 얻는 비교](image/24_vision_stt_and_tts_response_contracts.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 입력과 응답 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/api/audio/speech/openai-speech.html",
+      "locator": "텍스트의 음성 합성 응답"
+    }
+  },
+  {
+    "page": "spring-ai/25_integrating_spring_ai_with_dify.md",
+    "claim": "![Spring 앱이 인증과 대화 소유권을 확인하고 Dify는 배포된 흐름으로 응답을 생성하며 앱이 출처를 다시 확인하는 흐름](image/25_application_policy_and_dify_chatflow.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Dify · 플랫폼과 코드의 역할 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose",
+      "locator": "Docker Compose의 로컬 배포"
+    }
+  },
+  {
+    "page": "spring-ai/25_integrating_spring_ai_with_dify.md",
+    "claim": "![Spring 앱이 인증과 대화 소유권을 확인하고 Dify는 배포된 흐름으로 응답을 생성하며 앱이 출처를 다시 확인하는 흐름](image/25_application_policy_and_dify_chatflow.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Dify · 플랫폼과 코드의 역할 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval",
+      "locator": "Chatflow 내 지식 검색"
+    }
+  },
+  {
+    "page": "spring-ai/25_integrating_spring_ai_with_dify.md",
+    "claim": "![Spring 앱이 인증과 대화 소유권을 확인하고 Dify는 배포된 흐름으로 응답을 생성하며 앱이 출처를 다시 확인하는 흐름](image/25_application_policy_and_dify_chatflow.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Dify · 플랫폼과 코드의 역할 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.dify.ai/en/api-reference/guides/end-user-identity",
+      "locator": "사용자 식별자와 대화 범위"
+    }
+  },
+  {
+    "page": "spring-ai/26_operating_ai_services_with_observability_and_guardrails.md",
+    "claim": "![프롬프트와 응답 원문 로깅을 기본값대로 비활성화하고 모델 및 작업별 입출력 토큰으로 비용을 추정하는 흐름](image/26_model_usage_without_prompt_logging.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 원문 로깅과 토큰 비용 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/observability/index.html",
+      "locator": "프롬프트·완성 로깅 기본값"
+    }
+  },
+  {
+    "page": "spring-ai/26_operating_ai_services_with_observability_and_guardrails.md",
+    "claim": "![프롬프트와 응답 원문 로깅을 기본값대로 비활성화하고 모델 및 작업별 입출력 토큰으로 비용을 추정하는 흐름](image/26_model_usage_without_prompt_logging.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0 · 원문 로깅과 토큰 비용 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.spring.io/spring-ai/reference/2.0/observability/index.html",
+      "locator": "모델 작업 및 토큰 유형의 사용량 태그"
+    }
+  },
+  {
+    "page": "spring-ai/26_operating_ai_services_with_observability_and_guardrails.md",
+    "claim": "![배포 검증에서 비용 급등과 공급자 실패와 근거가 없는 응답을 각각 다른 신호로 관측하는 흐름](image/26_predeployment_ai_guardrail_verification.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 배포 전 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc",
+      "locator": "모델 호출 지표와 실패 관측"
+    }
+  },
+  {
+    "page": "spring-ai/26_operating_ai_services_with_observability_and_guardrails.md",
+    "claim": "![배포 검증에서 비용 급등과 공급자 실패와 근거가 없는 응답을 각각 다른 신호로 관측하는 흐름](image/26_predeployment_ai_guardrail_verification.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OWASP · 배포 전 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "locator": "출력 검증과 최소 권한 및 관측"
+    }
+  },
+  {
+    "page": "spring-ai/26_operating_ai_services_with_observability_and_guardrails.md",
+    "claim": "![배포 검증에서 비용 급등과 공급자 실패와 근거가 없는 응답을 각각 다른 신호로 관측하는 흐름](image/26_predeployment_ai_guardrail_verification.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "NIST · 배포 전 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "locator": "배포 전후 위험 측정과 관리"
+    }
+  },
+  {
+    "page": "spring-ai/27_designing_internal_document_assistants.md",
+    "claim": "![Spring AI와 Dify를 비교할 때 동일한 평가 질문으로 접근 제외와 문서 버전과 답변 보류 여부를 대조하는 흐름](image/27_document_assistant_access_regression_checks.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Spring AI 2.0.2 · 구현 비교와 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/retrieval-augmented-generation.adoc",
+      "locator": "검색 필터와 검색 문서 맥락 구성"
+    }
+  },
+  {
+    "page": "spring-ai/27_designing_internal_document_assistants.md",
+    "claim": "![Spring AI와 Dify를 비교할 때 동일한 평가 질문으로 접근 제외와 문서 버전과 답변 보류 여부를 대조하는 흐름](image/27_document_assistant_access_regression_checks.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Dify · 구현 비교와 검증 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval",
+      "locator": "지식 검색 노드의 데이터 선택 및 설정"
+    }
+  },
+  {
+    "page": "spring-ai/28_local_llm_workflows_with_ollama_and_spring_ai.md",
+    "claim": "![로컬 모델 앱과 별도 코딩 도구의 데이터 전송 설정을 따로 확인하고 생성 코드의 변경 범위와 테스트를 리뷰하는 흐름](image/28_local_model_and_coding_tool_review.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Ollama · AI 도구로 개발할 때 검증 범위 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.ollama.com/faq",
+      "locator": "로컬 모델과 클라우드 기능의 설정"
+    }
+  },
+  {
+    "page": "spring-ai/28_local_llm_workflows_with_ollama_and_spring_ai.md",
+    "claim": "![로컬 모델 앱과 별도 코딩 도구의 데이터 전송 설정을 따로 확인하고 생성 코드의 변경 범위와 테스트를 리뷰하는 흐름](image/28_local_model_and_coding_tool_review.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "NIST · AI 도구로 개발할 때 검증 범위 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf",
+      "locator": "PW.7 코드 리뷰와 PW.8 실행 코드 테스트"
     }
   },
   {
