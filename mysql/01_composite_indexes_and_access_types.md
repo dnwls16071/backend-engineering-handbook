@@ -1,6 +1,6 @@
 # Composite Indexes and Access Types
 
-복합 인덱스는 여러 열을 하나의 정렬된 키로 저장한다. `(hub_id, status, dispatched_at)` 인덱스는 허브별로 묶이고, 각 허브 안에서 상태와 출고 시각 순서로 정렬된다. 이 순서는 인덱스 정의에 의해 정해지므로 `WHERE` 절에서 조건을 나열하는 순서를 바꿔도 그대로다. [Multiple-Column Indexes](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)
+복합 인덱스는 여러 열을 하나의 정렬된 키로 저장한다. `(hub_id, status, dispatched_at)` 인덱스는 허브별로 묶이고, 각 허브 안에서 상태와 출고 시각 순서로 정렬된다. 이 순서는 인덱스 정의에 의해 정해지므로 `WHERE` 절에서 조건을 나열하는 순서를 바꿔도 그대로다.
 
 ## 조건이 접근 범위를 만드는 방식
 
@@ -12,11 +12,11 @@
 | `hub_id BETWEEN 2 AND 5 AND status = 'SENT'` | 일반적인 복합 범위 접근에서는 허브 범위를 읽으며 상태를 추가로 검사한다. |
 | `status = 'SENT'` | 허브별로 해당 상태가 흩어진다. 요건과 비용에 따라 Skip Scan 등을 고려할 수 있다. |
 
-`EXPLAIN`에서 비유일 키의 동등 조회는 `ref`, 구간 읽기는 `range`로 나타날 수 있다. `index`는 인덱스 전체 스캔이다. `key`에 인덱스 이름이 있는 경우에도 `type`, `key_len`, 예상 행 수를 같이 확인하면 탐색 범위를 구분할 수 있다. [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html)
+`EXPLAIN`에서 비유일 키의 동등 조회는 `ref`, 구간 읽기는 `range`로 나타날 수 있다. `index`는 인덱스 전체 스캔이다. `key`에 인덱스 이름이 있는 경우에도 `type`, `key_len`, 예상 행 수를 같이 확인하면 탐색 범위를 구분할 수 있다.
 
 ![복합 세컨더리 B-tree가 허브와 상태, 출고 시각 순으로 키를 배치해 조건별 탐색 범위를 좁히는 예](image/01_composite_indexes_and_access_types.png)
 
-그림의 근거 · [선행 키](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [복합 탐색 범위](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [B-tree 리프](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [세컨더리 키 구성](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
+**공식 문서** [선행 키](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [B-tree 리프](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [세컨더리 키 구성](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
 
 ## 실습 · 접근 유형 비교
 
@@ -59,3 +59,7 @@ WHERE hub_id = 2 AND status = 'SENT' AND dispatched_at >= '2025-02-10';
 ```
 
 두 계획의 `type`과 `key_len`을 비교한다. 복합 인덱스로 스캔 범위를 줄이는 실습은 [Tuning Full Table Scans with Composite Indexes](../database-performance/04_tuning_full_table_scans_with_composite_indexes.md)에 있다.
+
+![실습 · 접근 유형 비교 · 복합 키에 두 가지 WHERE 조건을 적용해 EXPLAIN 실행. type·key·key_len·예상 rows를 함께 확인.](image/01_compare_index_access_types.png)
+
+**공식 문서** [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)
