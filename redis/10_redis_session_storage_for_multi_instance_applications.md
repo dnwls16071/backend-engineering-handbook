@@ -12,6 +12,8 @@ Hash는 Redis 키 하나 아래에 필드와 값을 저장한다. 세션 ID를 �
 | `HGET key field` | 지정한 필드만 읽는다. |
 | `HGETALL key` | 키의 전체 필드와 값을 조회한다. 응답 크기와 조회 비용은 필드 수에 비례한다. |
 
+![세션 ID로 Hash 키를 선택하고 사용자 ID와 권한을 기록한 뒤 단일 필드 조회와 전체 조회를 비교하는 흐름](image/10_session_hash_field_reads_and_updates.png)
+
 **공식 문서** [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/) · [HSET](https://redis.io/docs/latest/commands/hset/) · [HGET](https://redis.io/docs/latest/commands/hget/) · [HGETALL](https://redis.io/docs/latest/commands/hgetall/)
 
 ## 2. 서버가 두 대일 때 로컬 세션에서 생기는 문제
@@ -25,6 +27,8 @@ Hash는 Redis 키 하나 아래에 필드와 값을 저장한다. 세션 ID를 �
 | 서버 A가 재시작 | A 메모리에 있던 세션이 사라진다. | Redis 세션이 살아 있는 동안 다른 서버에서 계속 읽을 수 있다. |
 
 공유 Redis를 쓰는 서버들은 같은 저장소와 세션 네임스페이스를 사용한다. 브라우저가 같은 서비스의 요청에 쿠키를 보낼 수 있도록 쿠키 이름과 경로 정책도 맞춘다.
+
+![서버 A에서 발급한 세션 쿠키를 서버 B로 보냈을 때 로컬 메모리와 Redis 공유 저장소의 응답 차이](image/10_local_vs_shared_session_between_servers.png)
 
 **공식 문서** [Redis Session Store](https://redis.io/docs/latest/develop/use-cases/session-store/) · [Spring Session의 쿠키와 HttpSession](https://docs.spring.io/spring-session/reference/guides/boot-redis.html)
 
@@ -43,8 +47,6 @@ EXEC
 
 ![브라우저의 로그인 요청을 받은 애플리케이션 A가 Redis Hash와 만료 시간을 저장하고 세션 ID 쿠키를 발급한다. 같은 쿠키를 받은 애플리케이션 B가 같은 Redis의 유효한 세션에서 사용자 ID를 찾는다.](image/10_shared_session_across_app_instances.png)
 
-그림의 근거 · [Redis 공식 문서](https://redis.io/docs/latest/develop/use-cases/session-store/) · [MULTI/EXEC](https://redis.io/docs/latest/develop/using-commands/transactions/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/) · [HGET](https://redis.io/docs/latest/commands/hget/)
-
 터미널 B에서는 쿠키를 통해 같은 세션 ID를 받았다고 가정하고 조회한다.
 
 ```text
@@ -62,7 +64,7 @@ HGET lab:session:demo-42 user_id
 
 실제 로그인에서는 새로 발급한 예측하기 어려운 세션 ID를 사용한다. HTTPS 서비스는 쿠키의 `Secure`와 `HttpOnly`를 사용하고, 인증 흐름에 맞춰 `SameSite`를 정한다.
 
-**공식 문서** [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/) · [OWASP 세션 수명과 쿠키 속성](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+**공식 문서** [Redis 공식 문서](https://redis.io/docs/latest/develop/use-cases/session-store/) · [MULTI/EXEC](https://redis.io/docs/latest/develop/using-commands/transactions/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/) · [HGET](https://redis.io/docs/latest/commands/hget/) · [OWASP 세션 수명과 쿠키 속성](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
 
 ## 4. Spring Boot에서 Redis 세션 사용하기
 
@@ -87,4 +89,6 @@ spring.session.timeout=30m
 2. 그 쿠키로 서버 B의 인증 필요 API를 호출해 같은 사용자로 처리되는지 확인한다.
 3. 서버 B에서 로그아웃한 뒤 이전 쿠키를 서버 A에 다시 보내 접근이 거절되는지 확인한다.
 
-**공식 문서** [Spring Boot의 Spring Session 자동 구성](https://docs.spring.io/spring-boot/reference/web/spring-session.html) · [Spring Boot 4.0 설정 속성](https://docs.spring.io/spring-boot/4.0/appendix/application-properties/)
+![같은 Redis로 설정한 두 Spring Boot 서버에서 로그인 쿠키를 교차 사용하고 로그아웃 뒤 기존 세션이 무효화되는지 확인하는 흐름](image/10_spring_session_shared_login_and_logout.png)
+
+**공식 문서** [Spring Boot의 Spring Session 자동 구성](https://docs.spring.io/spring-boot/reference/web/spring-session.html) · [Spring Boot 4.0 설정 속성](https://docs.spring.io/spring-boot/4.0/appendix/application-properties/) · [Spring Session의 쿠키와 HttpSession](https://docs.spring.io/spring-session/reference/guides/boot-redis.html)
