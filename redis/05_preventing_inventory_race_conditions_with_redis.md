@@ -22,6 +22,8 @@ GET lab:stock:basic
 
 처음 `SETNX`는 기존 값이 있어 `0`을 반환한다. `DEL` 이후의 `SETNX`는 `1`을 반환하고, 마지막 값은 `5`다. 새 코드의 조건부 저장에는 `SET ... NX`를 사용할 수 있다. [Redis String과 조건부 등록](01_redis_data_structures_and_usage_patterns.md)
 
+![재고 키에 값을 설정하고 기존 키에 SETNX가 적용되지 않음을 확인한 뒤 삭제하는 순서](image/05_string_inventory_commands_and_nx.png)
+
 **공식 문서** [SET](https://redis.io/docs/latest/commands/set/) · [GET](https://redis.io/docs/latest/commands/get/) · [DEL](https://redis.io/docs/latest/commands/del/) · [SETNX](https://redis.io/docs/latest/commands/setnx/)
 
 ## 2. 재고 한 개를 두 요청이 동시에 차감하는 경우
@@ -38,6 +40,8 @@ GET lab:stock:basic
 최종 재고는 `0`이지만 두 요청 모두 차감에 성공했다고 판단한다. 각 명령은 따로 실행되므로 읽기와 쓰기 사이에 다른 요청이 들어갈 수 있다.
 
 `DECRBY` 자체는 원자적이어서 감소를 덮어쓰는 문제는 피한다. 재고가 `1`일 때 `DECRBY ... 1`을 두 번 실행하면 결과는 차례대로 `0`, `-1`이다. 재고가 충분한 요청만 성공시키려면 **수량 확인과 차감을 같은 원자적 연산으로 처리**해야 한다.
+
+![재고 한 개를 두 요청이 각각 읽고 0을 저장할 때 둘 다 성공으로 판단하며 WATCH가 재시도를 가능하게 하는 흐름](image/05_concurrent_inventory_read_and_write_race.png)
 
 **공식 문서** [DECRBY](https://redis.io/docs/latest/commands/decrby/) · [Redis 트랜잭션과 WATCH](https://redis.io/docs/latest/develop/using-commands/transactions/)
 
@@ -68,6 +72,8 @@ redis-cli --eval release_lock.lua lab:lock:stock:42 , lock-token-a
 ```
 
 같은 Redis에 연결해 락 유효 기간 안에 실행하면, 다른 토큰을 사용한 해제는 `0`, 소유자의 해제는 `1`을 반환한다. 락의 상호 배제는 유효 기간을 전제로 한다. 유효 기간이 지난 작업이 뒤늦게 재개될 수 있으므로, 영속 재고의 최종 조건은 원본 저장소의 갱신에도 적용한다.
+
+![A의 락이 만료된 뒤 B가 같은 키를 얻으면 A의 늦은 해제가 B의 토큰을 삭제하지 않는 흐름](image/05_lock_lease_and_ownership_checked_release.png)
 
 **공식 문서** [Redis 락의 TTL과 소유자 확인](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) · [Redis Lua 실행](https://redis.io/docs/latest/develop/programmability/eval-intro/)
 
@@ -116,8 +122,6 @@ redis-cli GET lab:stock:42
 
 ![초기 재고가 1이면 별도 GET과 SET 사이에 요청이 섞여 두 요청이 성공으로 판단할 수 있다. 한 Redis 인스턴스의 Lua 스크립트에 수량 확인과 DECRBY를 넣으면 먼저 실행된 A가 재고 0을 반환하고 다음 B는 0을 읽어 차감 없이 부족을 나타내는 -1을 반환한다.](image/05_inventory_check_and_decrement.png)
 
-그림의 근거 · [Redis 공식 문서](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [DECRBY](https://redis.io/docs/latest/commands/decrby/) · [GET](https://redis.io/docs/latest/commands/get/)
-
 재고의 원본이 DB라면 DB에서 `WHERE stock >= :quantity` 조건을 포함한 `UPDATE`를 수행하고, 갱신된 행 수로 성공 여부를 판단한다. 네트워크 재시도로 같은 업무 요청이 다시 도착할 수 있다면 요청 식별자에 따른 중복 처리 방지도 함께 설계한다.
 
-**공식 문서** [Lua 스크립트 원자 실행과 KEYS·ARGV](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [DECRBY](https://redis.io/docs/latest/commands/decrby/) · [PostgreSQL UPDATE](https://www.postgresql.org/docs/current/sql-update.html)
+**공식 문서** [Lua 스크립트 원자 실행과 KEYS·ARGV](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [DECRBY](https://redis.io/docs/latest/commands/decrby/) · [GET](https://redis.io/docs/latest/commands/get/) · [PostgreSQL UPDATE](https://www.postgresql.org/docs/current/sql-update.html)
