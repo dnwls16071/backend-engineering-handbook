@@ -51,7 +51,7 @@ try (var pool = Executors.newFixedThreadPool(2)) {
 
 한 이체가 계좌 A를 잠그고 B를 기다리는데 반대편은 B를 잠그고 A를 기다리면 둘 다 진행하지 못한다. 모든 이체가 고유한 계좌 ID 순서로 락을 얻도록 정하면 이 두 락의 순환 대기를 끊을 수 있다. Java 21에서 플랫폼 스레드의 모니터·소유 가능한 동기화 객체 교착은 `ThreadMXBean.findDeadlockedThreads()`로 조사할 수 있다.
 
-![두 스레드가 반대 순서로 락을 잡는 순환 대기와, 같은 순서로 잡아 순환을 방지하는 방법을 비교한다.](../java-internals/image/11_deadlock_cycle_lock_order_and_diagnostics.png)
+![두 스레드가 반대 순서로 락을 잡는 순환 대기와, 같은 순서로 잡아 순환을 방지하는 방법을 비교한다.](../java-internals⭐/image/11_deadlock_cycle_lock_order_and_diagnostics.png)
 
 **공식 문서** [ThreadMXBean](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html) · [JLS 21 §17 · 스레드와 락](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
 

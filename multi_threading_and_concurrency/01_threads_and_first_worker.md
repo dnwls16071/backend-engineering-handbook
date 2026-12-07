@@ -12,7 +12,7 @@ Java 21에서 메인 스레드가 주문을 접수하는 동안 다른 스레드
 
 논리 CPU 하나에 실행 가능한 플랫폼 스레드 두 개가 있으면 둘은 실행 시간을 나눠 쓴다. CPU 두 개를 쓸 수 있으면 두 스레드의 계산 시간이 겹칠 수 있다. CPU를 계속 쓰는 계산에서 스레드를 늘릴수록 실행 시간이 줄어든다는 보장은 없다. 가상 스레드도 계산에 쓸 CPU 수를 늘리지는 않는다.
 
-![플랫폼 스레드 두 개가 논리 CPU 하나에서는 번갈아 실행되고, CPU 두 개에서는 동시에 진행할 수 있다.](../java-internals/image/08_platform_threads_and_cpu_scheduling.png)
+![플랫폼 스레드 두 개가 논리 CPU 하나에서는 번갈아 실행되고, CPU 두 개에서는 동시에 진행할 수 있다.](../java-internals⭐/image/08_platform_threads_and_cpu_scheduling.png)
 
 **공식 문서** [JEP 444 · Virtual Threads](https://openjdk.org/jeps/444)
 

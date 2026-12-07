@@ -10,7 +10,7 @@
 
 Users·Catalogs·Orders가 담당할 업무와 직접 변경하는 데이터를 먼저 적는다. 예를 들어 주문과 주문 라인은 한 서비스의 로컬 트랜잭션 경계에 두고, 재고를 분리한다면 예약 요청·완료·실패에 대한 계약을 먼저 정한다. 팀의 배포와 장애 대응이 함께 움직이는 영역은 모듈로 두고 점진적으로 분리하는 편이 단순할 수 있다.
 
-SOA와 마이크로서비스를 비교할 때 SOA에서 자주 다루는 여러 시스템의 통합·재사용과 마이크로서비스에서 강조하는 작은 업무 기능의 독립 배포·데이터 소유를 살핀다. 실제 설계에서 경계를 판단할 때는 서비스 이름보다 변경 배포와 데이터 수정 책임을 확인한다. [서비스 경계의 운영 트레이드오프](../microservice-architecture/04_microservice_boundaries_and_operational_tradeoffs.md)
+SOA와 마이크로서비스를 비교할 때 SOA에서 자주 다루는 여러 시스템의 통합·재사용과 마이크로서비스에서 강조하는 작은 업무 기능의 독립 배포·데이터 소유를 살핀다. 실제 설계에서 경계를 판단할 때는 서비스 이름보다 변경 배포와 데이터 수정 책임을 확인한다. [서비스 경계의 운영 트레이드오프](../microservice-architecture⭐/04_microservice_boundaries_and_operational_tradeoffs.md)
 
 ![Orders가 주문과 주문 라인을 로컬에서 커밋하고 Catalogs에 재고 예약을 요청하는 분리 예시](image/01_order_and_inventory_write_boundaries.png)
 

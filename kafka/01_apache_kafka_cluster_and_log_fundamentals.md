@@ -111,4 +111,4 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh \
 
 Kafka 4.3.2에서 두 레코드가 파티션 1의 오프셋 0과 1로 읽혔다. 토픽의 세 파티션은 모두 브로커 1을 리더와 ISR로 표시했다. 호스트에서 조회한 메타데이터에는 브로커 주소가 `localhost:19092`로 표시됐다.
 
-관련 문서 [Kafka 설계의 배경과 비용](../engineering-design-training/10_understanding_kafkas_design_decisions_through_its_original_paper.md) · [Reliable Asynchronous Messaging Between Services](../microservice-architecture/08_reliable_asynchronous_messaging_between_services.md)
+관련 문서 [Kafka 설계의 배경과 비용](../engineering-design-training/10_understanding_kafkas_design_decisions_through_its_original_paper.md) · [Reliable Asynchronous Messaging Between Services](../microservice-architecture⭐/08_reliable_asynchronous_messaging_between_services.md)

@@ -20,7 +20,7 @@ flowchart LR
 
 ## 2. 주문 시스템에 적용해 보기
 
-주문 서비스에서 `OrderConfirmed`를 발행하고, 정산·알림·분석 서비스가 각자의 그룹으로 소비하는 설계를 가정한다. 같은 주문의 상태 변경 순서가 중요하므로 `orderId`를 키로 사용한다. Kafka의 순서 보장은 파티션 단위다. 동시 발행자가 같은 주문의 상태를 변경할 수 있다면 소비자도 이벤트 버전이나 업무 상태 전이 규칙을 검사한다. [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Kafka로 주문 Saga 구성하기](../microservice-architecture/25_choreographing_order_sagas_with_kafka.md)
+주문 서비스에서 `OrderConfirmed`를 발행하고, 정산·알림·분석 서비스가 각자의 그룹으로 소비하는 설계를 가정한다. 같은 주문의 상태 변경 순서가 중요하므로 `orderId`를 키로 사용한다. Kafka의 순서 보장은 파티션 단위다. 동시 발행자가 같은 주문의 상태를 변경할 수 있다면 소비자도 이벤트 버전이나 업무 상태 전이 규칙을 검사한다. [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Kafka로 주문 Saga 구성하기](../microservice-architecture⭐/25_choreographing_order_sagas_with_kafka.md)
 
 | 설계 결정 | 주문 시스템에서 확인할 항목 |
 | --- | --- |
@@ -29,7 +29,7 @@ flowchart LR
 | 처리 위치 | Kafka 안에서 보강·집계하려면 Kafka Streams를, 외부 시스템과 데이터를 옮기려면 Kafka Connect를 검토한다. |
 | 복구 범위 | 장애 감지·복구·재처리 시간을 고려해 보관 기간을 정한다. 결제·알림처럼 외부 부작용이 있는 소비자는 이벤트 ID로 중복 반영을 제어한다. |
 
-[Outbox와 CDC](../microservice-architecture/11_distributed_transactions_sagas_and_outbox.md) · [Kafka Streams 처리 모델](07_kafka_streams_dsl_joins_and_stateful_processing.md) · [Kafka Connect 파이프라인](08_building_and_operating_kafka_connect_pipelines.md)
+[Outbox와 CDC](../microservice-architecture⭐/11_distributed_transactions_sagas_and_outbox.md) · [Kafka Streams 처리 모델](07_kafka_streams_dsl_joins_and_stateful_processing.md) · [Kafka Connect 파이프라인](08_building_and_operating_kafka_connect_pipelines.md)
 
 ## 3. 운영 시나리오로 검증하기
 

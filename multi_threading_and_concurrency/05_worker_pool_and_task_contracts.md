@@ -4,7 +4,7 @@
 
 이미지 작업을 처리하는 워커가 둘이고 대기 자리가 넷이라고 하자. `ThreadPoolExecutor`에서 코어·최대 스레드를 모두 2로, 큐를 `ArrayBlockingQueue<>(4)`로 두면 여섯 작업이 실행 또는 대기 중인 순간의 일곱 번째 제출은 `AbortPolicy`에서 거부된다. 워커가 하나라도 먼저 끝나면 결과는 달라진다. `newFixedThreadPool`은 공유 무제한 큐를 사용하므로 워커 수만 정해서는 적체를 제한할 수 없다.
 
-![서버가 용량이 정해진 워커 풀에 작업을 넘기며 포화되면 거부 경로로 처리한다.](../java-internals/image/19_bounded_echo_workers_and_rejection.png)
+![서버가 용량이 정해진 워커 풀에 작업을 넘기며 포화되면 거부 경로로 처리한다.](../java-internals⭐/image/19_bounded_echo_workers_and_rejection.png)
 
 ```java
 import java.util.concurrent.*;

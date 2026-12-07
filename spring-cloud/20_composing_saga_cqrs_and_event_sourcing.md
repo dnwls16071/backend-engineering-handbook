@@ -26,7 +26,7 @@ Orders가 주문을 접수한 뒤 Catalogs에 재고 예약을 요청한다. 후
 
 Event Sourcing을 적용한 Catalogs는 예약·해제와 같은 이벤트를 추가하고 그 이력에서 재고 상태를 복원한다. 다른 서비스로 상태를 알릴 때는 커밋된 이벤트를 전달할 수 있는 경계를 정한다. Event Sourcing을 선택하지 않은 Orders는 현재 상태와 발행용 Outbox를 같은 트랜잭션에 저장할 수 있다.
 
-예약 이후 단계 실패, 동일 메시지 재전달, 조회 투영 재구축을 각각 재현한다. 보상이 완료돼 예약이 한 번만 해제되고, 조회 모델의 지연 뒤 원본과 기대 상태가 일치하는지 확인한다. 구현 예시는 [분산 트랜잭션과 Saga](../microservice-architecture/11_distributed_transactions_sagas_and_outbox.md)와 [Kafka Saga 코레오그래피](../microservice-architecture/25_choreographing_order_sagas_with_kafka.md)에 이어진다.
+예약 이후 단계 실패, 동일 메시지 재전달, 조회 투영 재구축을 각각 재현한다. 보상이 완료돼 예약이 한 번만 해제되고, 조회 모델의 지연 뒤 원본과 기대 상태가 일치하는지 확인한다. 구현 예시는 [분산 트랜잭션과 Saga](../microservice-architecture⭐/11_distributed_transactions_sagas_and_outbox.md)와 [Kafka Saga 코레오그래피](../microservice-architecture⭐/25_choreographing_order_sagas_with_kafka.md)에 이어진다.
 
 ![Catalogs는 이벤트 이력에서 재고를 복원하고 Orders는 현재 상태와 아웃박스를 함께 커밋해 두 발행 경계를 분리하는 예시](image/20_event_store_and_order_outbox_boundaries.png)
 
