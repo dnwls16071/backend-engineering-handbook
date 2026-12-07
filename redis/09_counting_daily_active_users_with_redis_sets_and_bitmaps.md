@@ -20,6 +20,8 @@ SCARD lab:dau:set:2026-11-19
 
 `SADD`는 차례로 `1`, `1`, `0`을 반환한다. 두 사용자만 멤버로 남으므로 DAU는 `2`다.
 
+![101과 205가 방문하고 101이 다시 방문해도 당일 Set의 멤버 수가 2로 유지되는 흐름](image/09_dau_set_deduplicates_repeat_visits.png)
+
 **공식 문서** [Redis Sets](https://redis.io/docs/latest/develop/data-types/sets/) · [SADD](https://redis.io/docs/latest/commands/sadd/) · [SMEMBERS](https://redis.io/docs/latest/commands/smembers/) · [SCARD](https://redis.io/docs/latest/commands/scard/)
 
 ## 2. Bitmap으로 방문 여부 기록하기
@@ -43,6 +45,8 @@ BITCOUNT lab:dau:bitmap:2026-11-19
 
 `SETBIT`는 차례로 `0`, `0`, `1`을 반환한다. 방문한 사용자 101번은 `1`, 방문 기록이 없는 309번은 `0`이다. DAU는 Set 예제와 같은 `2`다.
 
+![사용자 101과 205의 비트를 켜고 반복 방문 후에도 BITCOUNT가 2를 반환하는 흐름](image/09_dau_bitmap_sets_and_counts_visit_bits.png)
+
 **공식 문서** [Redis Bitmaps](https://redis.io/docs/latest/develop/data-types/strings/bitmaps/) · [SETBIT](https://redis.io/docs/latest/commands/setbit/) · [GETBIT](https://redis.io/docs/latest/commands/getbit/) · [BITCOUNT](https://redis.io/docs/latest/commands/bitcount/)
 
 ## 3. Set과 Bitmap 선택 기준
@@ -61,9 +65,7 @@ BITCOUNT lab:dau:bitmap:2026-11-19
 
 ![같은 날짜의 방문 101, 205, 101을 Set은 사용자 ID 두 개로 저장하고 Bitmap은 String의 101번과 205번 비트를 1로 저장한다. SCARD와 BITCOUNT 모두 2를 반환하며, 최대 오프셋 205까지의 String 본문은 26바이트다.](image/09_daily_active_users_set_and_bitmap.png)
 
-그림의 근거 · [Redis 공식 문서](https://redis.io/docs/latest/commands/setbit/) · [SADD](https://redis.io/docs/latest/commands/sadd/) · [SCARD](https://redis.io/docs/latest/commands/scard/) · [BITCOUNT](https://redis.io/docs/latest/commands/bitcount/)
-
-**공식 문서** [SCARD 복잡도](https://redis.io/docs/latest/commands/scard/) · [SETBIT 오프셋과 할당](https://redis.io/docs/latest/commands/setbit/) · [BITCOUNT 복잡도](https://redis.io/docs/latest/commands/bitcount/)
+**공식 문서** [SETBIT 오프셋과 할당](https://redis.io/docs/latest/commands/setbit/) · [SADD](https://redis.io/docs/latest/commands/sadd/) · [SCARD](https://redis.io/docs/latest/commands/scard/) · [BITCOUNT](https://redis.io/docs/latest/commands/bitcount/)
 
 ## 4. 날짜별 키로 일간 집계 분리하기
 
@@ -79,3 +81,7 @@ BITCOUNT lab:dau:bitmap:2026-11-20
 ```
 
 11월 19일 집계는 `2`, 11월 20일 집계는 `1`이다. API에서 날짜별 DAU를 조회할 때도 기록할 때와 같은 시간대로 날짜 키를 선택한다. [날짜별 Redis 키와 보관 기간](06_building_a_top_10_search_ranking_with_redis_sorted_sets.md)
+
+![같은 사용자가 서울 자정 전과 후에 방문하면 각각의 날짜 키에 기록하고 날짜별 방문자를 독립적으로 세는 흐름](image/09_dau_date_keys_across_seoul_midnight.png)
+
+**공식 문서** [SADD](https://redis.io/docs/latest/commands/sadd/) · [SETBIT](https://redis.io/docs/latest/commands/setbit/) · [SCARD](https://redis.io/docs/latest/commands/scard/) · [BITCOUNT](https://redis.io/docs/latest/commands/bitcount/)
