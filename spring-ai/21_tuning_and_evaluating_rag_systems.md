@@ -11,15 +11,19 @@
 | 벡터 + 전문 검색 | 의미가 비슷한 표현과 정확한 상품명·오류 코드가 포함된 요청을 각각 측정한다. |
 | Reranking | 후보 집합을 다시 정렬한 뒤 검색 누락과 지연을 함께 비교한다. |
 
-PostgreSQL에서 pgvector 검색 결과와 전문 검색 순위는 Reciprocal Rank Fusion 등으로 합칠 수 있다. 한국어 문서에서 토큰화와 표기 변형이 검색 순위에 미치는 영향은 별도의 평가 데이터로 측정한다. [pgvector · Hybrid Search](https://github.com/pgvector/pgvector#hybrid-search)
+PostgreSQL에서 pgvector 검색 결과와 전문 검색 순위는 Reciprocal Rank Fusion 등으로 합칠 수 있다. 한국어 문서에서 토큰화와 표기 변형이 검색 순위에 미치는 영향은 별도의 평가 데이터로 측정한다.
+
+![벡터 의미 검색과 전문 검색으로 후보를 모은 뒤 순위를 합쳐 배송 표현과 정확한 코드 질의를 평가하는 흐름](image/21_vector_full_text_and_rank_fusion.png)
+
+**공식 문서** [pgvector · Hybrid Search](https://github.com/pgvector/pgvector#hybrid-search)
 
 ## 2. Spring AI Evaluator로 답변 평가하기
 
-`EvaluationRequest`에 질문, 검색 맥락, 생성 응답을 담는다. `RelevancyEvaluator`로 질문과 맥락에 비춰 답변이 관련 있는지 확인한다. `FactCheckingEvaluator`로 답변이 제공된 근거에 의해 지지되는지 평가한다. 모델 심판의 합격 여부는 평가 모델과 프롬프트에도 영향을 받으므로, 근거 ID 대조 같은 결정적 검사와 사람이 검토한 사례를 함께 사용한다. [Spring AI · Evaluation Testing v2.0.2](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)
+`EvaluationRequest`에 질문, 검색 맥락, 생성 응답을 담는다. `RelevancyEvaluator`로 질문과 맥락에 비춰 답변이 관련 있는지 확인한다. `FactCheckingEvaluator`로 답변이 제공된 근거에 의해 지지되는지 평가한다. 모델 심판의 합격 여부는 평가 모델과 프롬프트에도 영향을 받으므로, 근거 ID 대조 같은 결정적 검사와 사람이 검토한 사례를 함께 사용한다.
 
 ![검색은 기대 청크가 상위 후보에 들어왔는지 Recall@k로 보고, 응답은 관련성과 근거 충족 여부를 평가한다. 문서의 기대 청크 두 건 중 한 건만 상위 세 건에 있어 Recall@3은 0.5다.](image/21_retrieval_recall_and_answer_evaluation.png)
 
-그림의 근거 · [Spring AI 2.0.2 평가 테스트](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html)
+**공식 문서** [Spring AI · Evaluation Testing v2.0.2](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc) · [Spring AI 2.0.2 평가 테스트](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html)
 
 ## 3. 변경 전후 비교 리포트
 
@@ -35,3 +39,7 @@ PostgreSQL에서 pgvector 검색 결과와 전문 검색 순위는 Reciprocal Ra
 예를 들어 기대 청크가 `R1`, `R2`이고 상위 세 건이 `R1`, `X`, `Y`면 해당 질문의 Recall@3은 `0.5`다. 단위 테스트에서 순위·근거 ID 계산은 고정 데이터로 검증하고, 모델을 호출하는 통합 평가는 모델 및 데이터 버전을 포함한 비교 리포트로 남긴다.
 
 관련 문서 [Building Spring AI RAG with pgvector](20_building_spring_ai_rag_with_pgvector.md) · [Analyzing and Controlling RAG Token Costs](14_analyzing_and_controlling_rag_token_costs.md)
+
+![고정된 질문과 근거 ID로 전후 Recall과 답변 보류 및 p95와 토큰을 함께 비교하는 흐름](image/21_rag_baseline_recall_and_answer_report.png)
+
+**공식 문서** [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc) · [Stanford · Information Retrieval Evaluation](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-unranked-retrieval-sets-1.html)
