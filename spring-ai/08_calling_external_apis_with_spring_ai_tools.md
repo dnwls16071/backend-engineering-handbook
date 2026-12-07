@@ -9,15 +9,15 @@ Tool Calling으로 채팅 요청을 처리하는 중 현재 날씨를 조회한�
 3. 메서드는 허용한 도시의 좌표를 찾아 날씨 API를 호출하고 기온과 단위를 반환한다.
 4. 모델은 도구 결과를 받아 사용자 언어로 답변을 생성한다.
 
-자동 실행 흐름에서 `ToolCallingAdvisor`가 모델과 도구 간의 반복 호출을 조정하고, `ToolCallingManager`가 도구 정의를 확인하고 요청된 실행을 처리한다. 도구는 앱 코드에서 외부 API 주소, 실행 시간 제한, 허용 인자를 정한다. [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html)
+자동 실행 흐름에서 `ToolCallingAdvisor`가 모델과 도구 간의 반복 호출을 조정하고, `ToolCallingManager`가 도구 정의를 확인하고 요청된 실행을 처리한다. 도구는 앱 코드에서 외부 API 주소, 실행 시간 제한, 허용 인자를 정한다.
 
 ![모델이 currentWeather 실행을 요청하면 ToolCallingAdvisor가 ToolCallingManager에 위임한다. 허용 도시를 검증한 등록 콜백이 날씨 API를 호출하고 반환한 값을 Advisor가 모델에 다시 전달한다.](image/08_weather_tool_call_execution_loop.png)
 
-그림의 근거 · [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
+**공식 문서** [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
 
 ## 2. 지역별 날씨 도구
 
-[채팅 API 예제](04_building_chat_apis_with_openai_and_ollama.md)에 다음 클래스를 추가한다. 실습 API는 Open-Meteo의 현재 기온 항목을 사용한다. [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
+[채팅 API 예제](04_building_chat_apis_with_openai_and_ollama.md)에 다음 클래스를 추가한다. 실습 API는 Open-Meteo의 현재 기온 항목을 사용한다.
 
 ```java
 package demo.ai;
@@ -86,6 +86,10 @@ public class WeatherTools {
     record Current(@JsonProperty("temperature_2m") Double temperature) {}
 }
 ```
+
+![날씨 도구가 서울과 부산만 허용하고 좌표로 현재 기온을 요청해 도시와 값과 단위를 반환하는 흐름](image/08_weather_allowlist_and_forecast_mapping.png)
+
+**공식 문서** [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
 
 ## 3. 도구 연결과 실행
 
@@ -174,3 +178,7 @@ curl -G http://localhost:8080/api/tools/weather \
 ```
 
 도구 단위 테스트에서는 HTTP 응답을 고정해 좌표와 기온 변환을 검사한다. 통합 테스트에서는 모델이 도구를 호출하는지 확인하고, 지원하지 않는 도시와 타임아웃에서 응답이 어떻게 처리되는지 확인한다.
+
+![WeatherChat이 등록한 콜백을 Advisor로 연결하고 테스트가 모델의 도구 선택과 잘못된 도시 및 원격 타임아웃을 확인하는 흐름](image/08_weather_tool_callback_and_failure_tests.png)
+
+**공식 문서** [Spring AI · Tool Calling](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc)
