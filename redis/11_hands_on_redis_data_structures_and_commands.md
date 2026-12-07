@@ -14,6 +14,8 @@ redis-server --bind 127.0.0.1 --protected-mode yes --port 16381 \
 
 다른 터미널에서 `redis-cli -h 127.0.0.1 -p 16381`로 접속하고 `PING`에 `PONG`이 오는지 확인한다. 아래 Redis 명령은 이 CLI에서 실행한다. 실습을 마치면 서버 터미널에서 `Ctrl+C`로 종료한다. [Redis 서버 구성](03_redis_server_setup_and_deployment_topologies.md)
 
+![영속화를 끈 별도 실습 Redis에 CLI로 접속해 PING으로 확인하는 순서](image/11_redis_cli_lab_start_ping_and_stop.png)
+
 **공식 문서** [Redis 구성과 명령줄 옵션](https://redis.io/docs/latest/operate/oss_and_stack/management/config/) · [Redis CLI](https://redis.io/docs/latest/develop/tools/cli/)
 
 ## 2. String · 캐시 값과 카운터
@@ -31,6 +33,8 @@ GET lab:cmd:views
 ```
 
 인사 문구에는 TTL이 있고, 조회 수는 두 번 증가해 `2`가 된다. 값 전체를 읽고 쓰는 캐시와 단일 키 카운터에 String을 활용할 수 있다.
+
+![Redis에 인사 문구를 TTL과 함께 저장하고 별도 조회 수 키를 두 번 증가시켜 2를 읽는 흐름](image/11_string_example_greeting_and_views.png)
 
 **공식 문서** [Redis Strings](https://redis.io/docs/latest/develop/data-types/strings/) · [SET](https://redis.io/docs/latest/commands/set/) · [INCR](https://redis.io/docs/latest/commands/incr/)
 
@@ -63,6 +67,8 @@ RPUSH lab:cmd:queue:normal normal-2
 
 `CLIENT LIST`에서 `name=lab-worker`인 연결의 `flags`에 `b`가 포함되고, `cmd=blpop`이 표시된다. 일반 큐에 작업이 들어오면 A는 `normal-2`를 받는다. 빈 큐에서 대기 중에는 먼저 작업이 들어온 큐로 실행이 재개된다. 미처리 작업을 회수해야 하는 큐에는 처리 목록을 별도로 둘 수 있다. [Redis List의 배치 처리와 작업 회수](04_reducing_database_write_load_with_redis_lists.md)
 
+![두 큐에 값이 있으면 high가 먼저 반환되고 빈 큐 대기 중에는 normal에 새 값이 도착하면 재개되는 흐름](image/11_blpop_key_priority_and_blocked_client.png)
+
 **공식 문서** [BLPOP의 키 선택과 블로킹 동작](https://redis.io/docs/latest/commands/blpop/) · [CLIENT SETNAME](https://redis.io/docs/latest/commands/client-setname/) · [CLIENT LIST의 상태 플래그](https://redis.io/docs/latest/commands/client-list/)
 
 ## 4. Set · 참여자 중복 제거
@@ -77,6 +83,8 @@ SMEMBERS lab:cmd:players
 ```
 
 `SADD`의 결과는 새로 추가된 인원인 `2`다. `SISMEMBER`로 참가 여부를 확인하고, 인원수만 필요할 때는 `SCARD`를 사용한다. `SMEMBERS`는 모든 멤버를 정해진 순서 없이 반환한다.
+
+![mina가 중복으로 포함된 신청을 Set으로 저장하고 참가 여부와 고유 인원수를 조회하는 흐름](image/11_set_player_membership_and_unique_count.png)
 
 **공식 문서** [Redis Sets](https://redis.io/docs/latest/develop/data-types/sets/) · [SADD](https://redis.io/docs/latest/commands/sadd/) · [SCARD](https://redis.io/docs/latest/commands/scard/)
 
@@ -107,9 +115,7 @@ MEMORY USAGE lab:cmd:profile:7:timezone
 
 ![같은 세 프로필 필드를 String 키 세 개 또는 Hash 키 하나로 저장한 Redis 8.0.1 실습이다. OBJECT ENCODING으로 Hash의 listpack을 확인했고, 이 실습에서 MEMORY USAGE는 String 키 세 개 합계 264바이트, Hash 키 136바이트였다.](image/11_redis_hash_listpack_and_string_key_memory.png)
 
-그림의 근거 · [Redis 공식 문서](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/) · [OBJECT ENCODING](https://redis.io/docs/latest/commands/object-encoding/) · [MEMORY USAGE](https://redis.io/docs/latest/commands/memory-usage/)
-
-**공식 문서** [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/) · [Redis 메모리 최적화](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/) · [MEMORY USAGE](https://redis.io/docs/latest/commands/memory-usage/)
+**공식 문서** [Redis 메모리 최적화](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/memory-optimization/) · [OBJECT ENCODING](https://redis.io/docs/latest/commands/object-encoding/) · [MEMORY USAGE](https://redis.io/docs/latest/commands/memory-usage/) · [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/)
 
 ## 6. Sorted Set · 게임 리더보드
 
@@ -123,5 +129,7 @@ ZREVRANK lab:cmd:game:leaderboard mina
 ```
 
 `mina`의 점수가 `1300`이 되면서 `jin`, `soo`보다 앞선다. `ZREVRANK` 결과는 0부터 시작하므로 화면에 표시할 순위는 결과에 1을 더한다. 예제에서 `mina`는 1위다. [인기 검색어 Top 10에서의 동점 처리](06_building_a_top_10_search_ranking_with_redis_sorted_sets.md)
+
+![mina의 점수를 1200에서 1300으로 올리고 Redis 순위 0을 화면의 1위로 바꾸는 흐름](image/11_game_leaderboard_score_and_display_rank.png)
 
 **공식 문서** [Redis Leaderboard](https://redis.io/docs/latest/develop/use-cases/leaderboard/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [ZREVRANK](https://redis.io/docs/latest/commands/zrevrank/)
