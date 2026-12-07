@@ -11,11 +11,11 @@
 | `SkipListener` | 최종적으로 스킵된 항목이나 읽기 오류 처리 |
 | Spring Retry의 `RetryListener` | 재시도 컨텍스트와 개별 실패 시도 관찰 |
 
-청크의 `beforeChunk()`는 트랜잭션이 시작된 뒤 읽기 전에 호출되고, `afterChunk()`는 커밋 뒤에 호출된다. `ItemWriteListener.afterWrite(...)`는 쓰기 호출 성공 뒤, 트랜잭션 커밋 전에 실행된다. 실패한 시도와 커밋된 기록을 구분하려면 사용하는 리스너의 호출 시점을 확인한다. [Spring Batch 5.2 · Intercepting Step Execution](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html) · [Spring Batch 5.2.2 API · ChunkListener](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/core/ChunkListener.html)
+청크의 `beforeChunk()`는 트랜잭션이 시작된 뒤 읽기 전에 호출되고, `afterChunk()`는 커밋 뒤에 호출된다. `ItemWriteListener.afterWrite(...)`는 쓰기 호출 성공 뒤, 트랜잭션 커밋 전에 실행된다. 실패한 시도와 커밋된 기록을 구분하려면 사용하는 리스너의 호출 시점을 확인한다.
 
 ![beforeChunk는 트랜잭션 시작 후 읽기 전에, afterWrite는 쓰기 반환 뒤 커밋 전에 호출된다. afterChunk는 성공 커밋 뒤 실행되며 스킵 콜백은 해당 청크의 커밋 전에 실행된다.](image/11_chunk_listener_commit_and_rollback_timing.png)
 
-그림의 근거 · [Step 리스너](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html) · [5.2.2 TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java)
+**공식 문서** [Spring Batch 5.2 · Intercepting Step Execution](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html) · [Spring Batch 5.2.2 API · ChunkListener](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/core/ChunkListener.html) · [Step 리스너](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html) · [5.2.2 TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java)
 
 ## 2. 스킵 결과로 Flow 분기하기
 
@@ -39,6 +39,14 @@ public class CatalogSkipExitStatus implements StepExecutionListener {
 }
 ```
 
+![완료한 Step에서 스킵 건수가 양수일 때 리스너가 종료 코드를 바꾸고 검토 Step으로 연결하는 흐름](image/11_skip_listener_to_review_transition.png)
+
+**공식 문서** [Spring Batch 5.2 · StepExecutionListener](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/core/StepExecutionListener.html) · [Spring Batch 5.2 · Controlling Step Flow](https://docs.spring.io/spring-batch/reference/5.2/step/controlling-flow.html)
+
 ## 3. 처리 시도와 최종 스킵을 구분하기
 
-읽기·변환·쓰기 예외를 알리는 리스너는 재시도할 실패에서도 호출될 수 있다. 제외된 행을 기록하려면 `SkipListener`를 사용할 수 있다. 프레임워크는 스킵 콜백을 트랜잭션 커밋 직전에 호출하도록 구성한다. 외부 시스템으로 내보내는 기록에는 자체 재실행 규칙을 두고, 실패 대응에 필요한 작업과 로그·지표 수집을 구분한다. [Spring Batch 5.2 · SkipListener and Transactions](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html)
+읽기·변환·쓰기 예외를 알리는 리스너는 재시도할 실패에서도 호출될 수 있다. 제외된 행을 기록하려면 `SkipListener`를 사용할 수 있다. 프레임워크는 스킵 콜백을 트랜잭션 커밋 직전에 호출하도록 구성한다. 외부 시스템으로 내보내는 기록에는 자체 재실행 규칙을 두고, 실패 대응에 필요한 작업과 로그·지표 수집을 구분한다.
+
+![처리 시도 중 오류 콜백과 최종 스킵 콜백이 다른 시점에 호출되는 흐름](image/11_attempt_error_vs_committed_skip.png)
+
+**공식 문서** [Spring Batch 5.2 · SkipListener and Transactions](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html)
