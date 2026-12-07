@@ -20,6 +20,8 @@ ZRANGE lab:search:demo 0 0 REV WITHSCORES
 
 두 번째 `ZADD`는 `redis`의 점수를 `4`로 설정한다. 이어서 `ZINCRBY`가 `2`를 더하므로 `redis`가 점수 `6`으로 1위가 된다. 점수와 함께 멤버를 읽으려면 `WITHSCORES`를 사용한다.
 
+![ZADD로 점수를 정하고 ZINCRBY로 누적한 뒤 ZRANGE로 순서와 점수를 확인하는 흐름](image/06_sorted_set_assign_increment_and_read.png)
+
 **공식 문서** [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZADD](https://redis.io/docs/latest/commands/zadd/) · [ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/)
 
 ## 2. 검색 횟수를 늘리고 Top 10 조회하기
@@ -36,8 +38,6 @@ ZRANGE lab:search:daily:2026-11-19 0 9 REV WITHSCORES
 상위 세 키워드는 `redis 15`, `nginx 14`, `postgresql 13`이다. 인덱스는 0부터 시작하고 끝 인덱스도 포함하므로 `0 9`가 최대 10개를 반환한다. `REV`에서는 동점인 멤버도 바이트를 기준으로 사전식 내림차순으로 정렬한다. 따라서 `kubernetes`가 `docker`보다 앞선다.
 
 ![날짜별 Sorted Set에서 ZINCRBY로 nginx의 점수를 11에서 14로 올린다. ZRANGE 0 9 REV WITHSCORES는 최대 10개를 높은 점수부터 조회한다. 상위 세 검색어는 redis, nginx, postgresql이며, 8점 동점인 kubernetes가 docker보다 앞선다.](image/06_search_ranking_score_updates_and_top_10.png)
-
-그림의 근거 · [Redis 공식 문서](https://redis.io/docs/latest/commands/zrange/) · [ZINCRBY](https://redis.io/docs/latest/commands/zincrby/)
 
 기록 요청마다 `ZINCRBY ... 1`을 실행한다. 아래는 `oauth` 검색 다섯 건을 한꺼번에 반영하는 예다.
 
@@ -65,5 +65,7 @@ TTL lab:search:daily:2026-11-20
 ```
 
 `EXPIRE ... NX`는 만료 시간이 없는 키에만 TTL을 설정하므로, 이후 검색이 들어와도 기존 만료 시각을 연장하지 않는다. 이 TTL은 키 전체의 보관 기간이다. 일간 집계의 경계는 애플리케이션이 키를 바꾸는 시점이며, 최근 24시간 순위가 필요하면 이동 구간에 맞춰 별도로 집계한다.
+
+![같은 시간대의 날짜로 랭킹 키를 만들고 MULTI EXEC에서 점수 증가와 최초 TTL 설정을 함께 실행하는 흐름](image/06_partition_rankings_by_day_with_ttl.png)
 
 **공식 문서** [EXPIRE와 NX 옵션](https://redis.io/docs/latest/commands/expire/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/)
