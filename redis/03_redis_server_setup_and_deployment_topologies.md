@@ -30,6 +30,8 @@ redis-cli -h 127.0.0.1 -p 16379 INFO replication
 
 `PING`에 `PONG`이 오면 접속된 것이다. `CONFIG GET`에서 `appendonly`가 `no`인지 확인하고, `INFO replication`에서 서버 역할과 연결된 복제본 수를 본다. 단일 서버는 `role:master`와 `connected_slaves:0`을 보고한다. 예제는 RDB 자동 저장과 AOF를 끈 상태로 실행한다.
 
+![임시 설정과 루프백 포트로 Redis 서버를 띄운 뒤 CLI에서 PING과 적용된 설정을 확인하는 순서](image/03_standalone_start_and_health_check.png)
+
 **공식 문서** [Redis 구성 파일과 실행 옵션](https://redis.io/docs/latest/operate/oss_and_stack/management/config/) · [CONFIG GET](https://redis.io/docs/latest/commands/config-get/) · [INFO](https://redis.io/docs/latest/commands/info/)
 
 ## 2. 설정 파일에서 결정할 항목
@@ -43,6 +45,8 @@ redis-cli -h 127.0.0.1 -p 16379 INFO replication
 | `maxmemory`, `maxmemory-policy` | 데이터 메모리 한도에 도달했을 때 어떤 키를 제거하거나 쓰기를 거절할지 정한다. |
 
 실행 중 일부 설정은 `CONFIG SET`으로 바꿀 수 있다. 변경을 재시작 이후에도 적용하려면 구성 파일에 반영한다. 파일로 시작한 서버는 `CONFIG REWRITE`를 사용해 현재 설정을 파일에 반영할 수도 있다.
+
+![Redis가 리스닝과 영속화, 메모리 설정을 읽고 실행 중 변경을 설정 파일에도 반영하는 순서](image/03_startup_configuration_and_runtime_changes.png)
 
 **공식 문서** [Redis 구성 변경](https://redis.io/docs/latest/operate/oss_and_stack/management/config/) · [Redis 보안과 Protected Mode](https://redis.io/docs/latest/operate/oss_and_stack/management/security/) · [RDB와 AOF](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [키 제거 정책](https://redis.io/docs/latest/develop/reference/eviction/)
 
@@ -69,6 +73,8 @@ Replica의 조회 결과는 `primary`다. 값이 아직 보이지 않으면 복�
 
 실습이 끝나면 복제본과 원본 서버를 실행한 각 터미널에서 `Ctrl+C`로 종료한다.
 
+![Redis Replica를 Primary에 연결한 뒤 Primary 쓰기와 Replica 조회 사이에서 비동기 지연이 생길 수 있는 흐름](image/03_asynchronous_primary_replica_write.png)
+
 **공식 문서** [Redis 복제](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/) · [REPLICAOF](https://redis.io/docs/latest/commands/replicaof/)
 
 ## 4. Standalone, Sentinel, Cluster 선택 기준
@@ -84,8 +90,6 @@ Sentinel은 비클러스터 구성의 Redis를 감시하고, Primary에 장애�
 
 Redis Cluster는 16,384개 해시 슬롯을 여러 Primary에 배분한다. 요청은 슬롯에 맞는 노드로 전달되므로 슬롯 관리와 리다이렉션을 지원하는 클라이언트가 필요하다. 각 Primary에 Replica를 추가하면 샤드별 장애 조치에 사용할 수 있다. [샤딩과 복제 동작](../cache/01_cache_fundamentals_and_redis_cluster.md)
 
-**공식 문서** [Redis Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) · [Redis Cluster 운영](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
-
 ![Standalone의 단일 서버와 일반 복제의 Primary가 쓰기를 받는다. Sentinel 구성에서 클라이언트는 Sentinel에 현재 Primary 주소를 물은 뒤 그 서버에 쓰고, 장애 시 Sentinel이 Replica를 승격한다. Cluster는 16,384개 슬롯을 여러 Primary에 분산하며 클라이언트는 키의 슬롯을 담당하는 노드에 쓴다.](image/03_deployment_topologies_and_write_paths.png)
 
-그림의 근거 · [Redis 비동기 복제](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
+**공식 문서** [Redis Sentinel](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) · [Redis Cluster 운영](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [Redis 비동기 복제](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/)
