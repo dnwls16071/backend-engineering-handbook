@@ -110871,7 +110871,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "폴링에서는 CPU가 장치의 완료 상태를 반복해서 확인한다. 계속 확인하는 바쁜 대기(busy polling)는 이벤트를 빨리 발견할 수 있지만, 처리할 일이 없는 동안에도 CPU 시간을 쓴다. 인터럽트 방식에서는 장치가 처리할 일이 생겼다고 CPU에 알린다. 그때까지 CPU는 다른 작업을 진행할 수 있다. Linux의 NAPI는 이 두 방식을 결합한다. 장치 인터럽트로 처리를 시작하고, 처리할 패킷이 몰리면 한 번의 알림 뒤에 여러 패킷을 폴링으로 처리한다. [Linux 6.12 NAPI · 기본 동작과 Busy polling](https://docs.kernel.org/6.12/networking/napi.html)",
+    "claim": "폴링에서는 CPU가 장치의 완료 상태를 반복해서 확인한다. 계속 확인하는 바쁜 대기(busy polling)는 이벤트를 빨리 발견할 수 있지만, 처리할 일이 없는 동안에도 CPU 시간을 쓴다. 인터럽트 방식에서는 장치가 처리할 일이 생겼다고 CPU에 알린다. 그때까지 CPU는 다른 작업을 진행할 수 있다. Linux의 NAPI는 이 두 방식을 결합한다. 장치 인터럽트로 처리를 시작하고, 처리할 패킷이 몰리면 한 번의 알림 뒤에 여러 패킷을 폴링으로 처리한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -110881,7 +110881,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "장치 알림과 커널의 지연 처리 흐름이다. [Linux 6.12 Generic IRQ · request_threaded_irq](https://docs.kernel.org/6.12/core-api/genericirq.html#c.request_threaded_irq) · [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api) · [Linux 6.12 커널 진입 · Syscalls와 Interrupts](https://docs.kernel.org/6.12/core-api/entry.html)",
+    "claim": "장치 알림과 커널의 지연 처리 흐름이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -110891,7 +110891,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "장치 알림과 커널의 지연 처리 흐름이다. [Linux 6.12 Generic IRQ · request_threaded_irq](https://docs.kernel.org/6.12/core-api/genericirq.html#c.request_threaded_irq) · [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api) · [Linux 6.12 커널 진입 · Syscalls와 Interrupts](https://docs.kernel.org/6.12/core-api/entry.html)",
+    "claim": "장치 알림과 커널의 지연 처리 흐름이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -110901,7 +110901,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "장치 알림과 커널의 지연 처리 흐름이다. [Linux 6.12 Generic IRQ · request_threaded_irq](https://docs.kernel.org/6.12/core-api/genericirq.html#c.request_threaded_irq) · [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api) · [Linux 6.12 커널 진입 · Syscalls와 Interrupts](https://docs.kernel.org/6.12/core-api/entry.html)",
+    "claim": "장치 알림과 커널의 지연 처리 흐름이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -110911,7 +110911,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "장치의 인터럽트 요청(IRQ)이 전달되면 커널이 등록된 인터럽트 서비스 루틴(ISR)을 실행한다. 첫 핸들러는 장치가 알림을 보낸 원인을 확인하고 필요한 장치 상태만 처리한 뒤, 길어질 작업을 후속 처리에 넘긴다. 예를 들어 Linux의 `request_threaded_irq()`에서는 주 핸들러가 공유 IRQ의 출처를 확인한 뒤 `IRQ_WAKE_THREAD`를 반환해 IRQ 스레드에서 `thread_fn`을 실행하게 할 수 있다. 네트워크 드라이버는 보통 NAPI를 예약하고 후속 처리를 소프트웨어 인터럽트 컨텍스트에서 수행한다. [Linux 6.12 Generic IRQ · request_threaded_irq](https://docs.kernel.org/6.12/core-api/genericirq.html#c.request_threaded_irq) · [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api)",
+    "claim": "장치의 인터럽트 요청(IRQ)이 전달되면 커널이 등록된 인터럽트 서비스 루틴(ISR)을 실행한다. 첫 핸들러는 장치가 알림을 보낸 원인을 확인하고 필요한 장치 상태만 처리한 뒤, 길어질 작업을 후속 처리에 넘긴다. 예를 들어 Linux의 `request_threaded_irq()`에서는 주 핸들러가 공유 IRQ의 출처를 확인한 뒤 `IRQ_WAKE_THREAD`를 반환해 IRQ 스레드에서 `thread_fn`을 실행하게 할 수 있다. 네트워크 드라이버는 보통 NAPI를 예약하고 후속 처리를 소프트웨어 인터럽트 컨텍스트에서 수행한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -110921,7 +110921,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "장치의 인터럽트 요청(IRQ)이 전달되면 커널이 등록된 인터럽트 서비스 루틴(ISR)을 실행한다. 첫 핸들러는 장치가 알림을 보낸 원인을 확인하고 필요한 장치 상태만 처리한 뒤, 길어질 작업을 후속 처리에 넘긴다. 예를 들어 Linux의 `request_threaded_irq()`에서는 주 핸들러가 공유 IRQ의 출처를 확인한 뒤 `IRQ_WAKE_THREAD`를 반환해 IRQ 스레드에서 `thread_fn`을 실행하게 할 수 있다. 네트워크 드라이버는 보통 NAPI를 예약하고 후속 처리를 소프트웨어 인터럽트 컨텍스트에서 수행한다. [Linux 6.12 Generic IRQ · request_threaded_irq](https://docs.kernel.org/6.12/core-api/genericirq.html#c.request_threaded_irq) · [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api)",
+    "claim": "장치의 인터럽트 요청(IRQ)이 전달되면 커널이 등록된 인터럽트 서비스 루틴(ISR)을 실행한다. 첫 핸들러는 장치가 알림을 보낸 원인을 확인하고 필요한 장치 상태만 처리한 뒤, 길어질 작업을 후속 처리에 넘긴다. 예를 들어 Linux의 `request_threaded_irq()`에서는 주 핸들러가 공유 IRQ의 출처를 확인한 뒤 `IRQ_WAKE_THREAD`를 반환해 IRQ 스레드에서 `thread_fn`을 실행하게 할 수 있다. 네트워크 드라이버는 보통 NAPI를 예약하고 후속 처리를 소프트웨어 인터럽트 컨텍스트에서 수행한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -110931,7 +110931,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "시스템 콜은 애플리케이션 스레드가 `read()`처럼 운영체제에 작업을 요청하는 동기적인 커널 진입이다. 장치 인터럽트는 장치 이벤트에 의해 비동기적으로 들어오며 CPU가 사용자 코드를 실행하는 동안이나 이미 커널 안에 있을 때도 처리할 수 있다. 소켓에 데이터가 이미 있다면 `read()`가 같은 스레드로 복귀할 수 있고, 데이터가 없어서 스레드가 대기하면 그사이에 커널이 다른 스레드를 실행할 수 있다. 커널 진입과 스레드 교체의 관계는 [컨텍스트 스위칭과 CPU 스케줄링](../interview/operation-system-interview/03_context_switching_and_cpu_scheduling.md)에서도 다룬다. [Linux 6.12 커널 진입 · Syscalls와 Interrupts](https://docs.kernel.org/6.12/core-api/entry.html) · [Linux read(2)](https://man7.org/linux/man-pages/man2/read.2.html)",
+    "claim": "시스템 콜은 애플리케이션 스레드가 `read()`처럼 운영체제에 작업을 요청하는 동기적인 커널 진입이다. 장치 인터럽트는 장치 이벤트에 의해 비동기적으로 들어오며 CPU가 사용자 코드를 실행하는 동안이나 이미 커널 안에 있을 때도 처리할 수 있다. 소켓에 데이터가 이미 있다면 `read()`가 같은 스레드로 복귀할 수 있고, 데이터가 없어서 스레드가 대기하면 그사이에 커널이 다른 스레드를 실행할 수 있다. 커널 진입과 스레드 교체의 관계는 [컨텍스트 스위칭과 CPU 스케줄링](../interview/operation-system-interview/03_context_switching_and_cpu_scheduling.md)에서도 다룬다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -110941,7 +110941,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "시스템 콜은 애플리케이션 스레드가 `read()`처럼 운영체제에 작업을 요청하는 동기적인 커널 진입이다. 장치 인터럽트는 장치 이벤트에 의해 비동기적으로 들어오며 CPU가 사용자 코드를 실행하는 동안이나 이미 커널 안에 있을 때도 처리할 수 있다. 소켓에 데이터가 이미 있다면 `read()`가 같은 스레드로 복귀할 수 있고, 데이터가 없어서 스레드가 대기하면 그사이에 커널이 다른 스레드를 실행할 수 있다. 커널 진입과 스레드 교체의 관계는 [컨텍스트 스위칭과 CPU 스케줄링](../interview/operation-system-interview/03_context_switching_and_cpu_scheduling.md)에서도 다룬다. [Linux 6.12 커널 진입 · Syscalls와 Interrupts](https://docs.kernel.org/6.12/core-api/entry.html) · [Linux read(2)](https://man7.org/linux/man-pages/man2/read.2.html)",
+    "claim": "시스템 콜은 애플리케이션 스레드가 `read()`처럼 운영체제에 작업을 요청하는 동기적인 커널 진입이다. 장치 인터럽트는 장치 이벤트에 의해 비동기적으로 들어오며 CPU가 사용자 코드를 실행하는 동안이나 이미 커널 안에 있을 때도 처리할 수 있다. 소켓에 데이터가 이미 있다면 `read()`가 같은 스레드로 복귀할 수 있고, 데이터가 없어서 스레드가 대기하면 그사이에 커널이 다른 스레드를 실행할 수 있다. 커널 진입과 스레드 교체의 관계는 [컨텍스트 스위칭과 CPU 스케줄링](../interview/operation-system-interview/03_context_switching_and_cpu_scheduling.md)에서도 다룬다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -110951,7 +110951,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "Windows에서 DirectX의 그래픽 API인 Direct3D 12를 쓰는 애플리케이션은 CPU에서 그리기나 리소스 복사 명령을 명령 목록(command list)에 기록한다. 목록을 닫고 `ID3D12CommandQueue::ExecuteCommandLists()`에 전달하면 큐에 GPU 작업이 제출된다. GPU는 큐에 제출된 일을 실행하는 동안 CPU는 다음 프레임의 명령을 준비할 수 있다. [Microsoft Learn · 명령 목록 기록](https://learn.microsoft.com/en-us/windows/win32/direct3d12/recording-command-lists-and-bundles) · [Microsoft Learn · ExecuteCommandLists](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12commandqueue-executecommandlists)",
+    "claim": "Windows에서 DirectX의 그래픽 API인 Direct3D 12를 쓰는 애플리케이션은 CPU에서 그리기나 리소스 복사 명령을 명령 목록(command list)에 기록한다. 목록을 닫고 `ID3D12CommandQueue::ExecuteCommandLists()`에 전달하면 큐에 GPU 작업이 제출된다. GPU는 큐에 제출된 일을 실행하는 동안 CPU는 다음 프레임의 명령을 준비할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -110961,7 +110961,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "Windows에서 DirectX의 그래픽 API인 Direct3D 12를 쓰는 애플리케이션은 CPU에서 그리기나 리소스 복사 명령을 명령 목록(command list)에 기록한다. 목록을 닫고 `ID3D12CommandQueue::ExecuteCommandLists()`에 전달하면 큐에 GPU 작업이 제출된다. GPU는 큐에 제출된 일을 실행하는 동안 CPU는 다음 프레임의 명령을 준비할 수 있다. [Microsoft Learn · 명령 목록 기록](https://learn.microsoft.com/en-us/windows/win32/direct3d12/recording-command-lists-and-bundles) · [Microsoft Learn · ExecuteCommandLists](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12commandqueue-executecommandlists)",
+    "claim": "Windows에서 DirectX의 그래픽 API인 Direct3D 12를 쓰는 애플리케이션은 CPU에서 그리기나 리소스 복사 명령을 명령 목록(command list)에 기록한다. 목록을 닫고 `ID3D12CommandQueue::ExecuteCommandLists()`에 전달하면 큐에 GPU 작업이 제출된다. GPU는 큐에 제출된 일을 실행하는 동안 CPU는 다음 프레임의 명령을 준비할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -110971,7 +110971,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "명령 제출, GPU 실행, 펜스로 확인한 완료 지점을 그렸다. [Microsoft Learn · 명령 목록 기록](https://learn.microsoft.com/en-us/windows/win32/direct3d12/recording-command-lists-and-bundles) · [Microsoft Learn · ExecuteCommandLists](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12commandqueue-executecommandlists) · [Microsoft Learn · Multi-engine synchronization의 Fences](https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization#fences)",
+    "claim": "명령 제출, GPU 실행, 펜스로 확인한 완료 지점을 그렸다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -110981,7 +110981,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "명령 제출, GPU 실행, 펜스로 확인한 완료 지점을 그렸다. [Microsoft Learn · 명령 목록 기록](https://learn.microsoft.com/en-us/windows/win32/direct3d12/recording-command-lists-and-bundles) · [Microsoft Learn · ExecuteCommandLists](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12commandqueue-executecommandlists) · [Microsoft Learn · Multi-engine synchronization의 Fences](https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization#fences)",
+    "claim": "명령 제출, GPU 실행, 펜스로 확인한 완료 지점을 그렸다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -110991,7 +110991,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "명령 제출, GPU 실행, 펜스로 확인한 완료 지점을 그렸다. [Microsoft Learn · 명령 목록 기록](https://learn.microsoft.com/en-us/windows/win32/direct3d12/recording-command-lists-and-bundles) · [Microsoft Learn · ExecuteCommandLists](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12commandqueue-executecommandlists) · [Microsoft Learn · Multi-engine synchronization의 Fences](https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization#fences)",
+    "claim": "명령 제출, GPU 실행, 펜스로 확인한 완료 지점을 그렸다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -111001,7 +111001,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "Windows 디스플레이 드라이버 모델(WDDM)에서는 사용자 모드 드라이버와 커널 모드 디스플레이 드라이버가 그래픽 작업을 처리한다. DirectX 그래픽 커널 하위 시스템에는 GPU 스케줄러와 비디오 메모리 관리자가 있다. Direct3D 12의 명령 큐는 이 드라이버 모델 위에서 GPU에 작업을 제출하는 API다. 실제 하드웨어 큐에 작업을 전달하는 경로는 WDDM과 드라이버의 기능에 따라 달라질 수 있다. [Microsoft Learn · WDDM 아키텍처](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/windows-vista-and-later-display-driver-model-architecture) · [Microsoft Learn · 사용자 모드 작업 제출](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/user-mode-work-submission)",
+    "claim": "Windows 디스플레이 드라이버 모델(WDDM)에서는 사용자 모드 드라이버와 커널 모드 디스플레이 드라이버가 그래픽 작업을 처리한다. DirectX 그래픽 커널 하위 시스템에는 GPU 스케줄러와 비디오 메모리 관리자가 있다. Direct3D 12의 명령 큐는 이 드라이버 모델 위에서 GPU에 작업을 제출하는 API다. 실제 하드웨어 큐에 작업을 전달하는 경로는 WDDM과 드라이버의 기능에 따라 달라질 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -111011,7 +111011,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "Windows 디스플레이 드라이버 모델(WDDM)에서는 사용자 모드 드라이버와 커널 모드 디스플레이 드라이버가 그래픽 작업을 처리한다. DirectX 그래픽 커널 하위 시스템에는 GPU 스케줄러와 비디오 메모리 관리자가 있다. Direct3D 12의 명령 큐는 이 드라이버 모델 위에서 GPU에 작업을 제출하는 API다. 실제 하드웨어 큐에 작업을 전달하는 경로는 WDDM과 드라이버의 기능에 따라 달라질 수 있다. [Microsoft Learn · WDDM 아키텍처](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/windows-vista-and-later-display-driver-model-architecture) · [Microsoft Learn · 사용자 모드 작업 제출](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/user-mode-work-submission)",
+    "claim": "Windows 디스플레이 드라이버 모델(WDDM)에서는 사용자 모드 드라이버와 커널 모드 디스플레이 드라이버가 그래픽 작업을 처리한다. DirectX 그래픽 커널 하위 시스템에는 GPU 스케줄러와 비디오 메모리 관리자가 있다. Direct3D 12의 명령 큐는 이 드라이버 모델 위에서 GPU에 작업을 제출하는 API다. 실제 하드웨어 큐에 작업을 전달하는 경로는 WDDM과 드라이버의 기능에 따라 달라질 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -111021,7 +111021,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "같은 큐에서 명령 목록 제출 뒤에 `ID3D12CommandQueue::Signal(fence, 42)`를 넣으면 그 앞의 작업이 끝났을 때 fence 값이 42로 갱신된다. CPU는 `GetCompletedValue()`로 진행 상태를 읽거나 `SetEventOnCompletion(42, event)`로 지정한 값에 도달할 때 이벤트를 받을 수 있다. 예를 들어 프레임의 명령을 담았던 command allocator를 재사용할 때는 이 값으로 GPU 사용이 끝났는지 확인한 후 `Reset()`한다. [Microsoft Learn · Multi-engine synchronization의 Fences](https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization#fences) · [Microsoft Learn · ID3D12CommandAllocator::Reset](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12commandallocator-reset)",
+    "claim": "같은 큐에서 명령 목록 제출 뒤에 `ID3D12CommandQueue::Signal(fence, 42)`를 넣으면 그 앞의 작업이 끝났을 때 fence 값이 42로 갱신된다. CPU는 `GetCompletedValue()`로 진행 상태를 읽거나 `SetEventOnCompletion(42, event)`로 지정한 값에 도달할 때 이벤트를 받을 수 있다. 예를 들어 프레임의 명령을 담았던 command allocator를 재사용할 때는 이 값으로 GPU 사용이 끝났는지 확인한 후 `Reset()`한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -111031,7 +111031,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "같은 큐에서 명령 목록 제출 뒤에 `ID3D12CommandQueue::Signal(fence, 42)`를 넣으면 그 앞의 작업이 끝났을 때 fence 값이 42로 갱신된다. CPU는 `GetCompletedValue()`로 진행 상태를 읽거나 `SetEventOnCompletion(42, event)`로 지정한 값에 도달할 때 이벤트를 받을 수 있다. 예를 들어 프레임의 명령을 담았던 command allocator를 재사용할 때는 이 값으로 GPU 사용이 끝났는지 확인한 후 `Reset()`한다. [Microsoft Learn · Multi-engine synchronization의 Fences](https://learn.microsoft.com/en-us/windows/win32/direct3d12/user-mode-heap-synchronization#fences) · [Microsoft Learn · ID3D12CommandAllocator::Reset](https://learn.microsoft.com/en-us/windows/win32/api/d3d12/nf-d3d12-id3d12commandallocator-reset)",
+    "claim": "같은 큐에서 명령 목록 제출 뒤에 `ID3D12CommandQueue::Signal(fence, 42)`를 넣으면 그 앞의 작업이 끝났을 때 fence 값이 42로 갱신된다. CPU는 `GetCompletedValue()`로 진행 상태를 읽거나 `SetEventOnCompletion(42, event)`로 지정한 값에 도달할 때 이벤트를 받을 수 있다. 예를 들어 프레임의 명령을 담았던 command allocator를 재사용할 때는 이 값으로 GPU 사용이 끝났는지 확인한 후 `Reset()`한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -111041,7 +111041,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "Fence는 CPU나 다른 큐가 기다릴 수 있는 진행 상태 값이다. IRQ는 그 상태가 바뀌었음을 CPU에 알리는 데 쓰일 수 있다. Microsoft가 설명하는 WDDM 명령 버퍼 제출 경로에서는 드라이버가 GPU의 DMA 버퍼 완료 인터럽트를 받은 뒤 스케줄러에 알리고, 나머지 처리를 DPC(Deferred Procedure Call)로 넘긴다. WDDM 3.2의 native GPU fence는 CPU가 기다리는 신호에만 조건부로 인터럽트를 발생시킬 수 있다. 따라서 프레임마다 fence 값을 올리는 코드만 보고 하드웨어 IRQ 발생 횟수를 추정할 수 없다. [Microsoft Learn · WDDM 명령 버퍼 제출 7–11단계](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/submitting-a-command-buffer) · [Microsoft Learn · Native GPU fence object](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/native-gpu-fence-objects)",
+    "claim": "Fence는 CPU나 다른 큐가 기다릴 수 있는 진행 상태 값이다. IRQ는 그 상태가 바뀌었음을 CPU에 알리는 데 쓰일 수 있다. Microsoft가 설명하는 WDDM 명령 버퍼 제출 경로에서는 드라이버가 GPU의 DMA 버퍼 완료 인터럽트를 받은 뒤 스케줄러에 알리고, 나머지 처리를 DPC(Deferred Procedure Call)로 넘긴다. WDDM 3.2의 native GPU fence는 CPU가 기다리는 신호에만 조건부로 인터럽트를 발생시킬 수 있다. 따라서 프레임마다 fence 값을 올리는 코드만 보고 하드웨어 IRQ 발생 횟수를 추정할 수 없다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -111051,7 +111051,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "Fence는 CPU나 다른 큐가 기다릴 수 있는 진행 상태 값이다. IRQ는 그 상태가 바뀌었음을 CPU에 알리는 데 쓰일 수 있다. Microsoft가 설명하는 WDDM 명령 버퍼 제출 경로에서는 드라이버가 GPU의 DMA 버퍼 완료 인터럽트를 받은 뒤 스케줄러에 알리고, 나머지 처리를 DPC(Deferred Procedure Call)로 넘긴다. WDDM 3.2의 native GPU fence는 CPU가 기다리는 신호에만 조건부로 인터럽트를 발생시킬 수 있다. 따라서 프레임마다 fence 값을 올리는 코드만 보고 하드웨어 IRQ 발생 횟수를 추정할 수 없다. [Microsoft Learn · WDDM 명령 버퍼 제출 7–11단계](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/submitting-a-command-buffer) · [Microsoft Learn · Native GPU fence object](https://learn.microsoft.com/en-us/windows-hardware/drivers/display/native-gpu-fence-objects)",
+    "claim": "Fence는 CPU나 다른 큐가 기다릴 수 있는 진행 상태 값이다. IRQ는 그 상태가 바뀌었음을 CPU에 알리는 데 쓰일 수 있다. Microsoft가 설명하는 WDDM 명령 버퍼 제출 경로에서는 드라이버가 GPU의 DMA 버퍼 완료 인터럽트를 받은 뒤 스케줄러에 알리고, 나머지 처리를 DPC(Deferred Procedure Call)로 넘긴다. WDDM 3.2의 native GPU fence는 CPU가 기다리는 신호에만 조건부로 인터럽트를 발생시킬 수 있다. 따라서 프레임마다 fence 값을 올리는 코드만 보고 하드웨어 IRQ 발생 횟수를 추정할 수 없다.",
     "checked_on": "2026-11-26",
     "applies_to": "Microsoft Direct3D 12 및 해당 WDDM 버전",
     "source": {
@@ -111061,7 +111061,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "DMA(Direct Memory Access)는 장치가 메모리에서 데이터를 읽거나 메모리에 쓰는 방식이다. CPU에서 실행되는 드라이버는 버퍼를 준비하고 장치가 사용할 DMA 주소를 설정한다. 장치는 그 주소로 데이터를 전송한다. DMA 주소는 CPU가 쓰는 가상 주소와 별개다. IOMMU를 사용하는 시스템에서는 IOMMU가 장치의 DMA 주소를 실제 메모리의 물리 주소로 변환한다. [Linux 6.12 Dynamic DMA mapping Guide · CPU and DMA addresses](https://docs.kernel.org/6.12/core-api/dma-api-howto.html#cpu-and-dma-addresses)",
+    "claim": "DMA(Direct Memory Access)는 장치가 메모리에서 데이터를 읽거나 메모리에 쓰는 방식이다. CPU에서 실행되는 드라이버는 버퍼를 준비하고 장치가 사용할 DMA 주소를 설정한다. 장치는 그 주소로 데이터를 전송한다. DMA 주소는 CPU가 쓰는 가상 주소와 별개다. IOMMU를 사용하는 시스템에서는 IOMMU가 장치의 DMA 주소를 실제 메모리의 물리 주소로 변환한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111071,7 +111071,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "NIC 수신에 쓰는 DMA와 일반 소켓 읽기에 쓰는 데이터 전달을 한 그림에 표시했다. [Linux 6.12 igb 드라이버 · 수신 버퍼 할당 및 링 갱신](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8450-L8555) · [Linux 6.12 NAPI · Scheduling and IRQ masking](https://docs.kernel.org/6.12/networking/napi.html#scheduling-and-irq-masking) · [Linux 6.12 TCP 소스 · tcp_recvmsg_locked](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp.c#L2588-L2602)",
+    "claim": "NIC 수신에 쓰는 DMA와 일반 소켓 읽기에 쓰는 데이터 전달을 한 그림에 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux v6.12 소스",
     "source": {
@@ -111081,7 +111081,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "NIC 수신에 쓰는 DMA와 일반 소켓 읽기에 쓰는 데이터 전달을 한 그림에 표시했다. [Linux 6.12 igb 드라이버 · 수신 버퍼 할당 및 링 갱신](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8450-L8555) · [Linux 6.12 NAPI · Scheduling and IRQ masking](https://docs.kernel.org/6.12/networking/napi.html#scheduling-and-irq-masking) · [Linux 6.12 TCP 소스 · tcp_recvmsg_locked](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp.c#L2588-L2602)",
+    "claim": "NIC 수신에 쓰는 DMA와 일반 소켓 읽기에 쓰는 데이터 전달을 한 그림에 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111091,7 +111091,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "NIC 수신에 쓰는 DMA와 일반 소켓 읽기에 쓰는 데이터 전달을 한 그림에 표시했다. [Linux 6.12 igb 드라이버 · 수신 버퍼 할당 및 링 갱신](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8450-L8555) · [Linux 6.12 NAPI · Scheduling and IRQ masking](https://docs.kernel.org/6.12/networking/napi.html#scheduling-and-irq-masking) · [Linux 6.12 TCP 소스 · tcp_recvmsg_locked](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp.c#L2588-L2602)",
+    "claim": "NIC 수신에 쓰는 DMA와 일반 소켓 읽기에 쓰는 데이터 전달을 한 그림에 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux v6.12 소스",
     "source": {
@@ -111101,7 +111101,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "1. **버퍼를 준비한다.** 드라이버는 수신 버퍼를 DMA용으로 매핑하고 주소를 수신 디스크립터 링(RX ring)에 적는다. 링은 디스크립터를 순환해서 쓰는 큐다. 패킷을 담는 공간은 각 디스크립터가 가리키는 버퍼다. [Linux 6.12 igb 드라이버 · 수신 버퍼 할당 및 링 갱신](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8450-L8555)",
+    "claim": "1. **버퍼를 준비한다.** 드라이버는 수신 버퍼를 DMA용으로 매핑하고 주소를 수신 디스크립터 링(RX ring)에 적는다. 링은 디스크립터를 순환해서 쓰는 큐다. 패킷을 담는 공간은 각 디스크립터가 가리키는 버퍼다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux v6.12 소스",
     "source": {
@@ -111111,7 +111111,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "2. **NIC가 패킷을 수신한다.** 네트워크 인터페이스 카드(NIC)는 수신 프레임을 DMA로 버퍼에 쓰고, 처리한 디스크립터에 길이 같은 완료 정보를 기록한다. CPU는 후속 처리에서 이 정보를 보고 어떤 버퍼를 읽을지 판단한다. [Linux 6.12 DMA 가이드 · DMA 방향](https://docs.kernel.org/6.12/core-api/dma-api-howto.html#dma-direction) · [Linux 6.12 igb 드라이버 · 수신 디스크립터 확인](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8304-L8347)",
+    "claim": "2. **NIC가 패킷을 수신한다.** 네트워크 인터페이스 카드(NIC)는 수신 프레임을 DMA로 버퍼에 쓰고, 처리한 디스크립터에 길이 같은 완료 정보를 기록한다. CPU는 후속 처리에서 이 정보를 보고 어떤 버퍼를 읽을지 판단한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111121,7 +111121,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "2. **NIC가 패킷을 수신한다.** 네트워크 인터페이스 카드(NIC)는 수신 프레임을 DMA로 버퍼에 쓰고, 처리한 디스크립터에 길이 같은 완료 정보를 기록한다. CPU는 후속 처리에서 이 정보를 보고 어떤 버퍼를 읽을지 판단한다. [Linux 6.12 DMA 가이드 · DMA 방향](https://docs.kernel.org/6.12/core-api/dma-api-howto.html#dma-direction) · [Linux 6.12 igb 드라이버 · 수신 디스크립터 확인](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8304-L8347)",
+    "claim": "2. **NIC가 패킷을 수신한다.** 네트워크 인터페이스 카드(NIC)는 수신 프레임을 DMA로 버퍼에 쓰고, 처리한 디스크립터에 길이 같은 완료 정보를 기록한다. CPU는 후속 처리에서 이 정보를 보고 어떤 버퍼를 읽을지 판단한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux v6.12 소스",
     "source": {
@@ -111131,7 +111131,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "3. **IRQ를 받아 NAPI를 예약한다.** 기본 동작에서는 NIC의 알림을 받은 드라이버가 NAPI 인스턴스를 예약한다. 폴링을 계속하는 동안 해당 IRQ를 마스킹해 같은 큐의 알림이 반복되는 일을 줄인다. [Linux 6.12 NAPI · Scheduling and IRQ masking](https://docs.kernel.org/6.12/networking/napi.html#scheduling-and-irq-masking)",
+    "claim": "3. **IRQ를 받아 NAPI를 예약한다.** 기본 동작에서는 NIC의 알림을 받은 드라이버가 NAPI 인스턴스를 예약한다. 폴링을 계속하는 동안 해당 IRQ를 마스킹해 같은 큐의 알림이 반복되는 일을 줄인다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111141,7 +111141,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "4. **완료된 수신 항목을 처리한다.** NAPI의 poll 콜백은 한 번에 `budget` 이하의 수신 패킷을 처리한다. 처리할 항목이 남으면 새 IRQ가 오지 않아도 다시 폴링한다. 기본 경로에서는 처리할 항목을 모두 비우고 `napi_complete_done()`이 성공한 뒤 IRQ 마스킹을 해제한다. 드라이버는 수신 링의 빈 자리에 다음 수신에 사용할 버퍼를 공급한다. [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api) · [Linux 6.12 NAPI · Scheduling and IRQ masking](https://docs.kernel.org/6.12/networking/napi.html#scheduling-and-irq-masking) · [Linux 6.12 igb 드라이버 · 수신 처리 후 버퍼 보충](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8390-L8447)",
+    "claim": "4. **완료된 수신 항목을 처리한다.** NAPI의 poll 콜백은 한 번에 `budget` 이하의 수신 패킷을 처리한다. 처리할 항목이 남으면 새 IRQ가 오지 않아도 다시 폴링한다. 기본 경로에서는 처리할 항목을 모두 비우고 `napi_complete_done()`이 성공한 뒤 IRQ 마스킹을 해제한다. 드라이버는 수신 링의 빈 자리에 다음 수신에 사용할 버퍼를 공급한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111151,7 +111151,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "4. **완료된 수신 항목을 처리한다.** NAPI의 poll 콜백은 한 번에 `budget` 이하의 수신 패킷을 처리한다. 처리할 항목이 남으면 새 IRQ가 오지 않아도 다시 폴링한다. 기본 경로에서는 처리할 항목을 모두 비우고 `napi_complete_done()`이 성공한 뒤 IRQ 마스킹을 해제한다. 드라이버는 수신 링의 빈 자리에 다음 수신에 사용할 버퍼를 공급한다. [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api) · [Linux 6.12 NAPI · Scheduling and IRQ masking](https://docs.kernel.org/6.12/networking/napi.html#scheduling-and-irq-masking) · [Linux 6.12 igb 드라이버 · 수신 처리 후 버퍼 보충](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8390-L8447)",
+    "claim": "4. **완료된 수신 항목을 처리한다.** NAPI의 poll 콜백은 한 번에 `budget` 이하의 수신 패킷을 처리한다. 처리할 항목이 남으면 새 IRQ가 오지 않아도 다시 폴링한다. 기본 경로에서는 처리할 항목을 모두 비우고 `napi_complete_done()`이 성공한 뒤 IRQ 마스킹을 해제한다. 드라이버는 수신 링의 빈 자리에 다음 수신에 사용할 버퍼를 공급한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111161,7 +111161,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "4. **완료된 수신 항목을 처리한다.** NAPI의 poll 콜백은 한 번에 `budget` 이하의 수신 패킷을 처리한다. 처리할 항목이 남으면 새 IRQ가 오지 않아도 다시 폴링한다. 기본 경로에서는 처리할 항목을 모두 비우고 `napi_complete_done()`이 성공한 뒤 IRQ 마스킹을 해제한다. 드라이버는 수신 링의 빈 자리에 다음 수신에 사용할 버퍼를 공급한다. [Linux 6.12 NAPI · Datapath API](https://docs.kernel.org/6.12/networking/napi.html#datapath-api) · [Linux 6.12 NAPI · Scheduling and IRQ masking](https://docs.kernel.org/6.12/networking/napi.html#scheduling-and-irq-masking) · [Linux 6.12 igb 드라이버 · 수신 처리 후 버퍼 보충](https://github.com/torvalds/linux/blob/v6.12/drivers/net/ethernet/intel/igb/igb_main.c#L8390-L8447)",
+    "claim": "4. **완료된 수신 항목을 처리한다.** NAPI의 poll 콜백은 한 번에 `budget` 이하의 수신 패킷을 처리한다. 처리할 항목이 남으면 새 IRQ가 오지 않아도 다시 폴링한다. 기본 경로에서는 처리할 항목을 모두 비우고 `napi_complete_done()`이 성공한 뒤 IRQ 마스킹을 해제한다. 드라이버는 수신 링의 빈 자리에 다음 수신에 사용할 버퍼를 공급한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux v6.12 소스",
     "source": {
@@ -111171,7 +111171,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "장치의 인터럽트 조절(interrupt moderation 또는 coalescing)은 NIC가 패킷을 몇 개 모으거나 지정된 시간까지 기다린 뒤 알림을 보내는 기능이다. IRQ 횟수를 줄일 수 있지만, 다음 알림을 기다리는 패킷의 수신 지연이 늘 수 있다. NAPI의 `budget`은 IRQ 이후 드라이버가 한 번의 poll에서 처리할 수신량을 제어한다. 장치의 알림 설정과 커널의 처리량 제한은 서로 다른 지점에 적용된다. [Linux ethtool Netlink · COALESCE_GET](https://docs.kernel.org/networking/ethtool-netlink.html#coalesce-get) · [Linux 6.12 NAPI · Datapath API와 Software IRQ coalescing](https://docs.kernel.org/6.12/networking/napi.html)",
+    "claim": "장치의 인터럽트 조절(interrupt moderation 또는 coalescing)은 NIC가 패킷을 몇 개 모으거나 지정된 시간까지 기다린 뒤 알림을 보내는 기능이다. IRQ 횟수를 줄일 수 있지만, 다음 알림을 기다리는 패킷의 수신 지연이 늘 수 있다. NAPI의 `budget`은 IRQ 이후 드라이버가 한 번의 poll에서 처리할 수신량을 제어한다. 장치의 알림 설정과 커널의 처리량 제한은 서로 다른 지점에 적용된다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111181,7 +111181,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "장치의 인터럽트 조절(interrupt moderation 또는 coalescing)은 NIC가 패킷을 몇 개 모으거나 지정된 시간까지 기다린 뒤 알림을 보내는 기능이다. IRQ 횟수를 줄일 수 있지만, 다음 알림을 기다리는 패킷의 수신 지연이 늘 수 있다. NAPI의 `budget`은 IRQ 이후 드라이버가 한 번의 poll에서 처리할 수신량을 제어한다. 장치의 알림 설정과 커널의 처리량 제한은 서로 다른 지점에 적용된다. [Linux ethtool Netlink · COALESCE_GET](https://docs.kernel.org/networking/ethtool-netlink.html#coalesce-get) · [Linux 6.12 NAPI · Datapath API와 Software IRQ coalescing](https://docs.kernel.org/6.12/networking/napi.html)",
+    "claim": "장치의 인터럽트 조절(interrupt moderation 또는 coalescing)은 NIC가 패킷을 몇 개 모으거나 지정된 시간까지 기다린 뒤 알림을 보내는 기능이다. IRQ 횟수를 줄일 수 있지만, 다음 알림을 기다리는 패킷의 수신 지연이 늘 수 있다. NAPI의 `budget`은 IRQ 이후 드라이버가 한 번의 poll에서 처리할 수신량을 제어한다. 장치의 알림 설정과 커널의 처리량 제한은 서로 다른 지점에 적용된다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111191,7 +111191,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "일반 TCP 소켓에서는 NIC가 커널의 수신 버퍼에 DMA로 프레임을 쓴 뒤, 네트워크 스택이 패킷을 처리한다. 애플리케이션이 `recv()`로 데이터를 가져갈 때 기본 수신 경로에서는 커널이 소켓에 대기 중인 데이터를 호출자가 제공한 버퍼로 복사한다. Linux 6.12의 일반 TCP 경로에서 이 복사가 `tcp_recvmsg_locked()`의 `skb_copy_datagram_msg()`에 해당한다. 장치에서 커널 메모리까지 DMA를 사용해도 소켓에서 사용자 버퍼까지의 복사 비용은 남는다. [Linux 6.12 TCP 소스 · tcp_recvmsg_locked](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp.c#L2588-L2602) · [Linux recv(2)](https://man7.org/linux/man-pages/man2/recv.2.html)",
+    "claim": "일반 TCP 소켓에서는 NIC가 커널의 수신 버퍼에 DMA로 프레임을 쓴 뒤, 네트워크 스택이 패킷을 처리한다. 애플리케이션이 `recv()`로 데이터를 가져갈 때 기본 수신 경로에서는 커널이 소켓에 대기 중인 데이터를 호출자가 제공한 버퍼로 복사한다. Linux 6.12의 일반 TCP 경로에서 이 복사가 `tcp_recvmsg_locked()`의 `skb_copy_datagram_msg()`에 해당한다. 장치에서 커널 메모리까지 DMA를 사용해도 소켓에서 사용자 버퍼까지의 복사 비용은 남는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux v6.12 소스",
     "source": {
@@ -111201,7 +111201,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "일반 TCP 소켓에서는 NIC가 커널의 수신 버퍼에 DMA로 프레임을 쓴 뒤, 네트워크 스택이 패킷을 처리한다. 애플리케이션이 `recv()`로 데이터를 가져갈 때 기본 수신 경로에서는 커널이 소켓에 대기 중인 데이터를 호출자가 제공한 버퍼로 복사한다. Linux 6.12의 일반 TCP 경로에서 이 복사가 `tcp_recvmsg_locked()`의 `skb_copy_datagram_msg()`에 해당한다. 장치에서 커널 메모리까지 DMA를 사용해도 소켓에서 사용자 버퍼까지의 복사 비용은 남는다. [Linux 6.12 TCP 소스 · tcp_recvmsg_locked](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp.c#L2588-L2602) · [Linux recv(2)](https://man7.org/linux/man-pages/man2/recv.2.html)",
+    "claim": "일반 TCP 소켓에서는 NIC가 커널의 수신 버퍼에 DMA로 프레임을 쓴 뒤, 네트워크 스택이 패킷을 처리한다. 애플리케이션이 `recv()`로 데이터를 가져갈 때 기본 수신 경로에서는 커널이 소켓에 대기 중인 데이터를 호출자가 제공한 버퍼로 복사한다. Linux 6.12의 일반 TCP 경로에서 이 복사가 `tcp_recvmsg_locked()`의 `skb_copy_datagram_msg()`에 해당한다. 장치에서 커널 메모리까지 DMA를 사용해도 소켓에서 사용자 버퍼까지의 복사 비용은 남는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111211,7 +111211,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "사용자 공간까지의 복사를 줄이는 별도 경로로 AF_XDP가 있다. AF_XDP는 인터페이스의 지정된 큐에 바인딩하고 XDP 프로그램의 리다이렉션을 통해 사용자 공간에 등록한 UMEM과 링으로 프레임을 처리한다. 드라이버가 지원하는 제로 카피 모드를 요구하려면 `XDP_ZEROCOPY`를 지정한다. 해당 모드로 바인딩할 수 없으면 실패한다. 이 경우 제로 카피의 범위는 그 AF_XDP 소켓의 프레임 전송 구간이다. [Linux 6.12 AF_XDP · UMEM과 바인드 플래그](https://docs.kernel.org/6.12/networking/af_xdp.html)",
+    "claim": "사용자 공간까지의 복사를 줄이는 별도 경로로 AF_XDP가 있다. AF_XDP는 인터페이스의 지정된 큐에 바인딩하고 XDP 프로그램의 리다이렉션을 통해 사용자 공간에 등록한 UMEM과 링으로 프레임을 처리한다. 드라이버가 지원하는 제로 카피 모드를 요구하려면 `XDP_ZEROCOPY`를 지정한다. 해당 모드로 바인딩할 수 없으면 실패한다. 이 경우 제로 카피의 범위는 그 AF_XDP 소켓의 프레임 전송 구간이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111221,7 +111221,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "- **IRQ 분포.** `/proc/interrupts`를 같은 간격으로 두 번 읽고 NIC 큐에 대응하는 IRQ의 CPU별 증가량을 비교한다. RX 큐의 처리가 특정 코어에 집중되는지 확인할 수 있다. NIC의 큐와 IRQ 매핑은 드라이버 구성을 기준으로 해석한다. [Linux 네트워킹 확장 · RSS IRQ Configuration](https://docs.kernel.org/networking/scaling.html#rss-irq-configuration) · [Linux 6.12 NAPI · Instance to queue mapping](https://docs.kernel.org/6.12/networking/napi.html#instance-to-queue-mapping)",
+    "claim": "- **IRQ 분포.** `/proc/interrupts`를 같은 간격으로 두 번 읽고 NIC 큐에 대응하는 IRQ의 CPU별 증가량을 비교한다. RX 큐의 처리가 특정 코어에 집중되는지 확인할 수 있다. NIC의 큐와 IRQ 매핑은 드라이버 구성을 기준으로 해석한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111231,7 +111231,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "- **IRQ 분포.** `/proc/interrupts`를 같은 간격으로 두 번 읽고 NIC 큐에 대응하는 IRQ의 CPU별 증가량을 비교한다. RX 큐의 처리가 특정 코어에 집중되는지 확인할 수 있다. NIC의 큐와 IRQ 매핑은 드라이버 구성을 기준으로 해석한다. [Linux 네트워킹 확장 · RSS IRQ Configuration](https://docs.kernel.org/networking/scaling.html#rss-irq-configuration) · [Linux 6.12 NAPI · Instance to queue mapping](https://docs.kernel.org/6.12/networking/napi.html#instance-to-queue-mapping)",
+    "claim": "- **IRQ 분포.** `/proc/interrupts`를 같은 간격으로 두 번 읽고 NIC 큐에 대응하는 IRQ의 CPU별 증가량을 비교한다. RX 큐의 처리가 특정 코어에 집중되는지 확인할 수 있다. NIC의 큐와 IRQ 매핑은 드라이버 구성을 기준으로 해석한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 6.12",
     "source": {
@@ -111241,7 +111241,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "- **수신 손실.** `ip -s -s link show dev <iface>`로 표준 통계를 확인하고, `ethtool -S <iface>`에서 드라이버가 제공하는 통계의 의미를 대조한다. 표준 `rx_missed_errors`는 수신 버퍼 여유가 부족해 장치에서 놓친 패킷을 나타낸다. 자원 부족이나 미지원 프로토콜 등으로 수신 후 처리하지 못한 패킷은 표준 `rx_dropped`의 범위다. `/proc/net/dev`의 drop 열에는 두 값이 합쳐진다. [Linux Interface statistics · Standard interface statistics와 Statistics definitions](https://docs.kernel.org/networking/statistics.html)",
+    "claim": "- **수신 손실.** `ip -s -s link show dev <iface>`로 표준 통계를 확인하고, `ethtool -S <iface>`에서 드라이버가 제공하는 통계의 의미를 대조한다. 표준 `rx_missed_errors`는 수신 버퍼 여유가 부족해 장치에서 놓친 패킷을 나타낸다. 자원 부족이나 미지원 프로토콜 등으로 수신 후 처리하지 못한 패킷은 표준 `rx_dropped`의 범위다. `/proc/net/dev`의 drop 열에는 두 값이 합쳐진다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111251,7 +111251,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "- **조절 효과.** 같은 트래픽 조건에서 IRQ 증가량, 처리량, p99 수신 지연, 수신 손실의 증가량을 함께 본다. 예를 들어 IRQ는 줄었는데 p99가 늘었다면 알림을 모으는 시간이 지연에 기여했는지 확인한다. 코어마다 RX 큐 부하가 다르면 NIC 코얼레싱 설정과 함께 큐 분배와 IRQ 친화성도 확인한다. [Linux ethtool Netlink · COALESCE_GET](https://docs.kernel.org/networking/ethtool-netlink.html#coalesce-get) · [Linux 네트워킹 확장 · RSS Configuration](https://docs.kernel.org/networking/scaling.html#rss-configuration)",
+    "claim": "- **조절 효과.** 같은 트래픽 조건에서 IRQ 증가량, 처리량, p99 수신 지연, 수신 손실의 증가량을 함께 본다. 예를 들어 IRQ는 줄었는데 p99가 늘었다면 알림을 모으는 시간이 지연에 기여했는지 확인한다. 코어마다 RX 큐 부하가 다르면 NIC 코얼레싱 설정과 함께 큐 분배와 IRQ 친화성도 확인한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111261,7 +111261,7 @@
   },
   {
     "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
-    "claim": "- **조절 효과.** 같은 트래픽 조건에서 IRQ 증가량, 처리량, p99 수신 지연, 수신 손실의 증가량을 함께 본다. 예를 들어 IRQ는 줄었는데 p99가 늘었다면 알림을 모으는 시간이 지연에 기여했는지 확인한다. 코어마다 RX 큐 부하가 다르면 NIC 코얼레싱 설정과 함께 큐 분배와 IRQ 친화성도 확인한다. [Linux ethtool Netlink · COALESCE_GET](https://docs.kernel.org/networking/ethtool-netlink.html#coalesce-get) · [Linux 네트워킹 확장 · RSS Configuration](https://docs.kernel.org/networking/scaling.html#rss-configuration)",
+    "claim": "- **조절 효과.** 같은 트래픽 조건에서 IRQ 증가량, 처리량, p99 수신 지연, 수신 손실의 증가량을 함께 본다. 예를 들어 IRQ는 줄었는데 p99가 늘었다면 알림을 모으는 시간이 지연에 기여했는지 확인한다. 코어마다 RX 큐 부하가 다르면 NIC 코얼레싱 설정과 함께 큐 분배와 IRQ 친화성도 확인한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111311,7 +111311,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "명령어 파이프라인은 명령 가져오기, 해석, 실행 같은 단계를 겹쳐 진행한다. 조건 분기의 결과가 아직 계산되지 않았을 때, 분기 예측기는 다음에 실행할 경로를 예상한다. 프런트엔드는 그 경로의 명령을 가져와 실행부가 일할 수 있게 준비한다. [Intel 64·IA-32 최적화 매뉴얼 §3.4 Front End Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf)",
+    "claim": "명령어 파이프라인은 명령 가져오기, 해석, 실행 같은 단계를 겹쳐 진행한다. 조건 분기의 결과가 아직 계산되지 않았을 때, 분기 예측기는 다음에 실행할 경로를 예상한다. 프런트엔드는 그 경로의 명령을 가져와 실행부가 일할 수 있게 준비한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111321,7 +111321,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "같은 조건 분기에서 예측 성공과 실패 후 프런트엔드의 흐름을 비교했다. [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "같은 조건 분기에서 예측 성공과 실패 후 프런트엔드의 흐름을 비교했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111331,7 +111331,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "같은 조건 분기에서 예측 성공과 실패 후 프런트엔드의 흐름을 비교했다. [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "같은 조건 분기에서 예측 성공과 실패 후 프런트엔드의 흐름을 비교했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111341,7 +111341,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "예를 들어 요청 목록에서 `if (request.isReady())`가 거의 항상 참이라면, CPU는 실행 이력 등에 따라 참 경로의 명령을 미리 가져올 수 있다. 조건 평가가 끝나 예상이 맞으면 이어서 진행한다. 빗나가면 잘못된 경로의 작업을 폐기하고 올바른 경로에서 다시 가져온다. 예측기 구조와 실패 비용은 프로세서 모델, 분기 형태, 주변 명령에 따라 달라진다. [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "예를 들어 요청 목록에서 `if (request.isReady())`가 거의 항상 참이라면, CPU는 실행 이력 등에 따라 참 경로의 명령을 미리 가져올 수 있다. 조건 평가가 끝나 예상이 맞으면 이어서 진행한다. 빗나가면 잘못된 경로의 작업을 폐기하고 올바른 경로에서 다시 가져온다. 예측기 구조와 실패 비용은 프로세서 모델, 분기 형태, 주변 명령에 따라 달라진다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111351,7 +111351,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "예를 들어 요청 목록에서 `if (request.isReady())`가 거의 항상 참이라면, CPU는 실행 이력 등에 따라 참 경로의 명령을 미리 가져올 수 있다. 조건 평가가 끝나 예상이 맞으면 이어서 진행한다. 빗나가면 잘못된 경로의 작업을 폐기하고 올바른 경로에서 다시 가져온다. 예측기 구조와 실패 비용은 프로세서 모델, 분기 형태, 주변 명령에 따라 달라진다. [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "예를 들어 요청 목록에서 `if (request.isReady())`가 거의 항상 참이라면, CPU는 실행 이력 등에 따라 참 경로의 명령을 미리 가져올 수 있다. 조건 평가가 끝나 예상이 맞으면 이어서 진행한다. 빗나가면 잘못된 경로의 작업을 폐기하고 올바른 경로에서 다시 가져온다. 예측기 구조와 실패 비용은 프로세서 모델, 분기 형태, 주변 명령에 따라 달라진다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111361,7 +111361,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "비순차 실행(out-of-order execution)을 지원하는 코어에서는 먼저 들어온 명령의 입력이 아직 준비되지 않았을 때, 입력과 실행 자원이 준비된 뒤쪽의 독립 명령을 먼저 실행할 수 있다. 예를 들어 메모리에서 값을 읽는 명령이 지연되는 동안, 그 값과 무관한 레지스터 연산을 수행할 수 있다. 입력이 앞 명령의 결과에 의존하는 연산은 그 결과를 기다려야 한다. [Intel 64·IA-32 최적화 매뉴얼 §2 Microarchitecture, Out-of-Order Engine](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf)",
+    "claim": "비순차 실행(out-of-order execution)을 지원하는 코어에서는 먼저 들어온 명령의 입력이 아직 준비되지 않았을 때, 입력과 실행 자원이 준비된 뒤쪽의 독립 명령을 먼저 실행할 수 있다. 예를 들어 메모리에서 값을 읽는 명령이 지연되는 동안, 그 값과 무관한 레지스터 연산을 수행할 수 있다. 입력이 앞 명령의 결과에 의존하는 연산은 그 결과를 기다려야 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111371,7 +111371,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "입력 준비 순서에 따른 실행과 프로그램 순서에 따른 퇴역을 나눠 그렸다. [Intel 64·IA-32 최적화 매뉴얼 §2 Microarchitecture, Out-of-Order Engine](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "입력 준비 순서에 따른 실행과 프로그램 순서에 따른 퇴역을 나눠 그렸다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111381,7 +111381,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "입력 준비 순서에 따른 실행과 프로그램 순서에 따른 퇴역을 나눠 그렸다. [Intel 64·IA-32 최적화 매뉴얼 §2 Microarchitecture, Out-of-Order Engine](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "입력 준비 순서에 따른 실행과 프로그램 순서에 따른 퇴역을 나눠 그렸다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111391,7 +111391,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "추측 실행(speculative execution)은 분기 결과처럼 확정되지 않은 조건을 가정해 실행을 먼저 진행하는 방식이다. 예측에 성공한 명령은 정상적으로 퇴역(retire)할 수 있고, x86의 비순차 실행 코어는 일반적으로 프로그램 순서대로 퇴역시켜 외부에 보이는 상태를 확정한다. 분기 예측은 다음 경로를 고르고, 비순차 실행은 준비된 작업 순서를 조정하며, 퇴역은 실제 프로그램 상태에 반영할 결과를 확정한다. [Intel 64·IA-32 최적화 매뉴얼 §2 Microarchitecture, Out-of-Order Engine](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "추측 실행(speculative execution)은 분기 결과처럼 확정되지 않은 조건을 가정해 실행을 먼저 진행하는 방식이다. 예측에 성공한 명령은 정상적으로 퇴역(retire)할 수 있고, x86의 비순차 실행 코어는 일반적으로 프로그램 순서대로 퇴역시켜 외부에 보이는 상태를 확정한다. 분기 예측은 다음 경로를 고르고, 비순차 실행은 준비된 작업 순서를 조정하며, 퇴역은 실제 프로그램 상태에 반영할 결과를 확정한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111401,7 +111401,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "추측 실행(speculative execution)은 분기 결과처럼 확정되지 않은 조건을 가정해 실행을 먼저 진행하는 방식이다. 예측에 성공한 명령은 정상적으로 퇴역(retire)할 수 있고, x86의 비순차 실행 코어는 일반적으로 프로그램 순서대로 퇴역시켜 외부에 보이는 상태를 확정한다. 분기 예측은 다음 경로를 고르고, 비순차 실행은 준비된 작업 순서를 조정하며, 퇴역은 실제 프로그램 상태에 반영할 결과를 확정한다. [Intel 64·IA-32 최적화 매뉴얼 §2 Microarchitecture, Out-of-Order Engine](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)",
+    "claim": "추측 실행(speculative execution)은 분기 결과처럼 확정되지 않은 조건을 가정해 실행을 먼저 진행하는 방식이다. 예측에 성공한 명령은 정상적으로 퇴역(retire)할 수 있고, x86의 비순차 실행 코어는 일반적으로 프로그램 순서대로 퇴역시켜 외부에 보이는 상태를 확정한다. 분기 예측은 다음 경로를 고르고, 비순차 실행은 준비된 작업 순서를 조정하며, 퇴역은 실제 프로그램 상태에 반영할 결과를 확정한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111411,7 +111411,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "하드웨어 **프리페치(prefetch)**는 앞으로 읽을 가능성이 있는 데이터를 캐시에 미리 가져온다. 예를 들어 배열의 원소를 연속으로 순회하면 일부 프로세서는 일정한 접근 간격을 알아차려 다음 캐시 라인을 준비할 수 있다. 분기 예측은 실행할 명령 경로를, 데이터 프리페치는 다음 메모리 접근을 예상한다. [Intel 64·IA-32 최적화 매뉴얼 §3.7.2–3.7.3 Hardware Data Prefetching](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf)",
+    "claim": "하드웨어 **프리페치**(prefetch)는 앞으로 읽을 가능성이 있는 데이터를 캐시에 미리 가져온다. 예를 들어 배열의 원소를 연속으로 순회하면 일부 프로세서는 일정한 접근 간격을 알아차려 다음 캐시 라인을 준비할 수 있다. 분기 예측은 실행할 명령 경로를, 데이터 프리페치는 다음 메모리 접근을 예상한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111421,7 +111421,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "분기 예측이 자주 틀리면 이미 가져오거나 실행한 명령이 폐기되어 실제 처리에 쓰일 수 있는 사이클이 줄어든다. 지원되는 Linux 환경에서는 같은 프로그램을 두 입력 집합으로 실행해 경과 시간과 분기 실패 비율을 비교한다. 알고리즘이나 메모리 접근도 함께 달라졌다면, 분기 실패 수 하나만으로 처리 시간 차이를 설명하기 어렵다. 하드웨어 카운터 지원 여부와 측정 권한은 실행 환경에 따라 달라진다. [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Linux perf stat · Events and examples](https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/perf-stat.txt) · [Linux perf 이벤트 보안과 권한](https://docs.kernel.org/admin-guide/perf-security.html)",
+    "claim": "분기 예측이 자주 틀리면 이미 가져오거나 실행한 명령이 폐기되어 실제 처리에 쓰일 수 있는 사이클이 줄어든다. 지원되는 Linux 환경에서는 같은 프로그램을 두 입력 집합으로 실행해 경과 시간과 분기 실패 비율을 비교한다. 알고리즘이나 메모리 접근도 함께 달라졌다면, 분기 실패 수 하나만으로 처리 시간 차이를 설명하기 어렵다. 하드웨어 카운터 지원 여부와 측정 권한은 실행 환경에 따라 달라진다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111431,7 +111431,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "분기 예측이 자주 틀리면 이미 가져오거나 실행한 명령이 폐기되어 실제 처리에 쓰일 수 있는 사이클이 줄어든다. 지원되는 Linux 환경에서는 같은 프로그램을 두 입력 집합으로 실행해 경과 시간과 분기 실패 비율을 비교한다. 알고리즘이나 메모리 접근도 함께 달라졌다면, 분기 실패 수 하나만으로 처리 시간 차이를 설명하기 어렵다. 하드웨어 카운터 지원 여부와 측정 권한은 실행 환경에 따라 달라진다. [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Linux perf stat · Events and examples](https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/perf-stat.txt) · [Linux perf 이벤트 보안과 권한](https://docs.kernel.org/admin-guide/perf-security.html)",
+    "claim": "분기 예측이 자주 틀리면 이미 가져오거나 실행한 명령이 폐기되어 실제 처리에 쓰일 수 있는 사이클이 줄어든다. 지원되는 Linux 환경에서는 같은 프로그램을 두 입력 집합으로 실행해 경과 시간과 분기 실패 비율을 비교한다. 알고리즘이나 메모리 접근도 함께 달라졌다면, 분기 실패 수 하나만으로 처리 시간 차이를 설명하기 어렵다. 하드웨어 카운터 지원 여부와 측정 권한은 실행 환경에 따라 달라진다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux perf 사용자 도구",
     "source": {
@@ -111441,7 +111441,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "분기 예측이 자주 틀리면 이미 가져오거나 실행한 명령이 폐기되어 실제 처리에 쓰일 수 있는 사이클이 줄어든다. 지원되는 Linux 환경에서는 같은 프로그램을 두 입력 집합으로 실행해 경과 시간과 분기 실패 비율을 비교한다. 알고리즘이나 메모리 접근도 함께 달라졌다면, 분기 실패 수 하나만으로 처리 시간 차이를 설명하기 어렵다. 하드웨어 카운터 지원 여부와 측정 권한은 실행 환경에 따라 달라진다. [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Linux perf stat · Events and examples](https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/perf-stat.txt) · [Linux perf 이벤트 보안과 권한](https://docs.kernel.org/admin-guide/perf-security.html)",
+    "claim": "분기 예측이 자주 틀리면 이미 가져오거나 실행한 명령이 폐기되어 실제 처리에 쓰일 수 있는 사이클이 줄어든다. 지원되는 Linux 환경에서는 같은 프로그램을 두 입력 집합으로 실행해 경과 시간과 분기 실패 비율을 비교한다. 알고리즘이나 메모리 접근도 함께 달라졌다면, 분기 실패 수 하나만으로 처리 시간 차이를 설명하기 어렵다. 하드웨어 카운터 지원 여부와 측정 권한은 실행 환경에 따라 달라진다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111451,7 +111451,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "잘못 예측한 명령의 레지스터 결과가 퇴역하지 않아도, 실행 과정에서 캐시나 예측기 같은 내부 상태는 바뀔 수 있다. 이 차이가 관측 시간을 통해 드러날 수 있다는 점이 Spectre 계열 문제의 출발점이다. Linux에서는 `/sys/devices/system/cpu/vulnerabilities/spectre_v1`과 `spectre_v2`에서 현재 커널의 판정과 적용한 완화를 확인할 수 있다. 실제 보호 범위는 CPU, 마이크로코드, 커널 및 가상화 환경에 따라 확인한다. [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux 커널 · Spectre sysfs 상태](https://docs.kernel.org/admin-guide/hw-vuln/spectre.html#spectre-system-information)",
+    "claim": "잘못 예측한 명령의 레지스터 결과가 퇴역하지 않아도, 실행 과정에서 캐시나 예측기 같은 내부 상태는 바뀔 수 있다. 이 차이가 관측 시간을 통해 드러날 수 있다는 점이 Spectre 계열 문제의 출발점이다. Linux에서는 `/sys/devices/system/cpu/vulnerabilities/spectre_v1`과 `spectre_v2`에서 현재 커널의 판정과 적용한 완화를 확인할 수 있다. 실제 보호 범위는 CPU, 마이크로코드, 커널 및 가상화 환경에 따라 확인한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -111461,7 +111461,7 @@
   },
   {
     "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
-    "claim": "잘못 예측한 명령의 레지스터 결과가 퇴역하지 않아도, 실행 과정에서 캐시나 예측기 같은 내부 상태는 바뀔 수 있다. 이 차이가 관측 시간을 통해 드러날 수 있다는 점이 Spectre 계열 문제의 출발점이다. Linux에서는 `/sys/devices/system/cpu/vulnerabilities/spectre_v1`과 `spectre_v2`에서 현재 커널의 판정과 적용한 완화를 확인할 수 있다. 실제 보호 범위는 CPU, 마이크로코드, 커널 및 가상화 환경에 따라 확인한다. [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux 커널 · Spectre sysfs 상태](https://docs.kernel.org/admin-guide/hw-vuln/spectre.html#spectre-system-information)",
+    "claim": "잘못 예측한 명령의 레지스터 결과가 퇴역하지 않아도, 실행 과정에서 캐시나 예측기 같은 내부 상태는 바뀔 수 있다. 이 차이가 관측 시간을 통해 드러날 수 있다는 점이 Spectre 계열 문제의 출발점이다. Linux에서는 `/sys/devices/system/cpu/vulnerabilities/spectre_v1`과 `spectre_v2`에서 현재 커널의 판정과 적용한 완화를 확인할 수 있다. 실제 보호 범위는 CPU, 마이크로코드, 커널 및 가상화 환경에 따라 확인한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111541,7 +111541,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "운영체제는 실행 가능한 작업에 CPU 시간을 배분한다. 작업이 다른 프로세스와 데이터를 주고받거나 공유 상태를 갱신하면, 누가 언제 진행할 수 있는지를 정하는 규칙도 필요하다. [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "운영체제는 실행 가능한 작업에 CPU 시간을 배분한다. 작업이 다른 프로세스와 데이터를 주고받거나 공유 상태를 갱신하면, 누가 언제 진행할 수 있는지를 정하는 규칙도 필요하다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111551,7 +111551,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "운영체제는 실행 가능한 작업에 CPU 시간을 배분한다. 작업이 다른 프로세스와 데이터를 주고받거나 공유 상태를 갱신하면, 누가 언제 진행할 수 있는지를 정하는 규칙도 필요하다. [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "운영체제는 실행 가능한 작업에 CPU 시간을 배분한다. 작업이 다른 프로세스와 데이터를 주고받거나 공유 상태를 갱신하면, 누가 언제 진행할 수 있는지를 정하는 규칙도 필요하다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111561,7 +111561,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "운영체제는 실행 가능한 작업에 CPU 시간을 배분한다. 작업이 다른 프로세스와 데이터를 주고받거나 공유 상태를 갱신하면, 누가 언제 진행할 수 있는지를 정하는 규칙도 필요하다. [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "운영체제는 실행 가능한 작업에 CPU 시간을 배분한다. 작업이 다른 프로세스와 데이터를 주고받거나 공유 상태를 갱신하면, 누가 언제 진행할 수 있는지를 정하는 규칙도 필요하다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111571,7 +111571,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "CPU 스케줄러는 실행할 준비가 된 작업 중 다음에 CPU를 사용할 작업을 선택한다. **준비(ready)** 상태의 작업은 CPU 차례를 기다리고, **실행(running)** 상태의 작업은 CPU에서 명령을 수행한다. 실행 중인 작업이 읽을 데이터가 도착하기를 기다리면 **대기(blocked)** 상태로 이동한다. 데이터가 준비되면 작업이 깨어나 준비 상태로 돌아가고, 스케줄러가 선택할 때 다시 실행된다. [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf)",
+    "claim": "CPU 스케줄러는 실행할 준비가 된 작업 중 다음에 CPU를 사용할 작업을 선택한다. **준비(ready)** 상태의 작업은 CPU 차례를 기다리고, **실행(running)** 상태의 작업은 CPU에서 명령을 수행한다. 실행 중인 작업이 읽을 데이터가 도착하기를 기다리면 **대기(blocked)** 상태로 이동한다. 데이터가 준비되면 작업이 깨어나 준비 상태로 돌아가고, 스케줄러가 선택할 때 다시 실행된다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111581,7 +111581,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "스케줄링 상태와 단일 코어 라운드 로빈의 시간표다. [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §7.7 라운드 로빈](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §6 실행 제어와 문맥 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf)",
+    "claim": "스케줄링 상태와 단일 코어 라운드 로빈의 시간표다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111591,7 +111591,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "스케줄링 상태와 단일 코어 라운드 로빈의 시간표다. [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §7.7 라운드 로빈](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §6 실행 제어와 문맥 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf)",
+    "claim": "스케줄링 상태와 단일 코어 라운드 로빈의 시간표다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111601,7 +111601,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "스케줄링 상태와 단일 코어 라운드 로빈의 시간표다. [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §7.7 라운드 로빈](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §6 실행 제어와 문맥 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf)",
+    "claim": "스케줄링 상태와 단일 코어 라운드 로빈의 시간표다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111611,7 +111611,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "**선점(preemption)**은 커널이 실행 중인 작업에서 CPU를 회수하는 일이다. 예를 들어 타이머 인터럽트로 커널에 제어가 돌아오면 스케줄러가 다음 작업을 선택할 수 있다. 선점된 작업이 계속 실행 가능하면 준비 상태로 돌아간다. 다른 작업을 실행할 때 커널은 이전 작업의 실행 문맥을 보존하고 다음 작업의 문맥을 복원한다. [컨텍스트 스위칭과 CPU 스케줄링](../interview/operation-system-interview/03_context_switching_and_cpu_scheduling.md) · [OSTEP §6 실행 제어와 문맥 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf)",
+    "claim": "**선점**(preemption)은 커널이 실행 중인 작업에서 CPU를 회수하는 일이다. 예를 들어 타이머 인터럽트로 커널에 제어가 돌아오면 스케줄러가 다음 작업을 선택할 수 있다. 선점된 작업이 계속 실행 가능하면 준비 상태로 돌아간다. 다른 작업을 실행할 때 커널은 이전 작업의 실행 문맥을 보존하고 다음 작업의 문맥을 복원한다. [컨텍스트 스위칭과 CPU 스케줄링](../interview/operation-system-interview/03_context_switching_and_cpu_scheduling.md)",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111621,7 +111621,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "**라운드 로빈(Round Robin)**은 준비 큐의 맨 앞 작업에 정해진 시간 할당량을 주고, 시간이 끝났을 때 작업이 계속 실행 가능하면 큐 뒤에 넣는다. 단일 코어에서 A와 B가 이 순서로 동시에 준비됐고, A에 3 ms, B에 2 ms의 CPU 시간이 필요하다고 하자. 할당량이 2 ms이고 전환 비용과 I/O 대기가 없으면 0–2 ms에 A, 2–4 ms에 B, 4–5 ms에 A가 실행된다. B는 4 ms, A는 5 ms에 끝난다. 할당량을 줄이면 각 작업의 첫 실행 기회를 앞당길 수 있지만 전환 비용의 비중이 커질 수 있다. [OSTEP §7.7 라운드 로빈](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf)",
+    "claim": "**라운드 로빈**(Round Robin)은 준비 큐의 맨 앞 작업에 정해진 시간 할당량을 주고, 시간이 끝났을 때 작업이 계속 실행 가능하면 큐 뒤에 넣는다. 단일 코어에서 A와 B가 이 순서로 동시에 준비됐고, A에 3 ms, B에 2 ms의 CPU 시간이 필요하다고 하자. 할당량이 2 ms이고 전환 비용과 I/O 대기가 없으면 0–2 ms에 A, 2–4 ms에 B, 4–5 ms에 A가 실행된다. B는 4 ms, A는 5 ms에 끝난다. 할당량을 줄이면 각 작업의 첫 실행 기회를 앞당길 수 있지만 전환 비용의 비중이 커질 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111631,7 +111631,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "POSIX는 라운드 로빈 정책을 `SCHED_RR`로 정의한다. Linux에서는 정책을 개별 스레드에 적용한다. 그중 실시간 정책 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드끼리 라운드 로빈으로 차례를 돌리며, 더 높은 실시간 우선순위의 스레드가 실행 가능해지면 현재 스레드는 선점될 수 있다. 일반 스레드의 기본 정책은 `SCHED_OTHER`다. Linux 커널 문서는 6.6부터 공정 스케줄링 구현이 CFS에서 EEVDF로 전환되기 시작했다고 설명한다. [POSIX `<sched.h>`](https://man7.org/linux/man-pages/man0/sched.h.0p.html) · [Linux `sched(7)`](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux 커널 EEVDF 문서](https://docs.kernel.org/scheduler/sched-eevdf.html)",
+    "claim": "POSIX는 라운드 로빈 정책을 `SCHED_RR`로 정의한다. Linux에서는 정책을 개별 스레드에 적용한다. 그중 실시간 정책 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드끼리 라운드 로빈으로 차례를 돌리며, 더 높은 실시간 우선순위의 스레드가 실행 가능해지면 현재 스레드는 선점될 수 있다. 일반 스레드의 기본 정책은 `SCHED_OTHER`다. Linux 커널 문서는 6.6부터 공정 스케줄링 구현이 CFS에서 EEVDF로 전환되기 시작했다고 설명한다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -111641,7 +111641,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "POSIX는 라운드 로빈 정책을 `SCHED_RR`로 정의한다. Linux에서는 정책을 개별 스레드에 적용한다. 그중 실시간 정책 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드끼리 라운드 로빈으로 차례를 돌리며, 더 높은 실시간 우선순위의 스레드가 실행 가능해지면 현재 스레드는 선점될 수 있다. 일반 스레드의 기본 정책은 `SCHED_OTHER`다. Linux 커널 문서는 6.6부터 공정 스케줄링 구현이 CFS에서 EEVDF로 전환되기 시작했다고 설명한다. [POSIX `<sched.h>`](https://man7.org/linux/man-pages/man0/sched.h.0p.html) · [Linux `sched(7)`](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux 커널 EEVDF 문서](https://docs.kernel.org/scheduler/sched-eevdf.html)",
+    "claim": "POSIX는 라운드 로빈 정책을 `SCHED_RR`로 정의한다. Linux에서는 정책을 개별 스레드에 적용한다. 그중 실시간 정책 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드끼리 라운드 로빈으로 차례를 돌리며, 더 높은 실시간 우선순위의 스레드가 실행 가능해지면 현재 스레드는 선점될 수 있다. 일반 스레드의 기본 정책은 `SCHED_OTHER`다. Linux 커널 문서는 6.6부터 공정 스케줄링 구현이 CFS에서 EEVDF로 전환되기 시작했다고 설명한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111651,7 +111651,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "POSIX는 라운드 로빈 정책을 `SCHED_RR`로 정의한다. Linux에서는 정책을 개별 스레드에 적용한다. 그중 실시간 정책 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드끼리 라운드 로빈으로 차례를 돌리며, 더 높은 실시간 우선순위의 스레드가 실행 가능해지면 현재 스레드는 선점될 수 있다. 일반 스레드의 기본 정책은 `SCHED_OTHER`다. Linux 커널 문서는 6.6부터 공정 스케줄링 구현이 CFS에서 EEVDF로 전환되기 시작했다고 설명한다. [POSIX `<sched.h>`](https://man7.org/linux/man-pages/man0/sched.h.0p.html) · [Linux `sched(7)`](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux 커널 EEVDF 문서](https://docs.kernel.org/scheduler/sched-eevdf.html)",
+    "claim": "POSIX는 라운드 로빈 정책을 `SCHED_RR`로 정의한다. Linux에서는 정책을 개별 스레드에 적용한다. 그중 실시간 정책 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드끼리 라운드 로빈으로 차례를 돌리며, 더 높은 실시간 우선순위의 스레드가 실행 가능해지면 현재 스레드는 선점될 수 있다. 일반 스레드의 기본 정책은 `SCHED_OTHER`다. Linux 커널 문서는 6.6부터 공정 스케줄링 구현이 CFS에서 EEVDF로 전환되기 시작했다고 설명한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111661,7 +111661,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux `pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html) · [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)",
+    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md)",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -111671,7 +111671,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux `pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html) · [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)",
+    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md)",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111681,7 +111681,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux `pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html) · [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)",
+    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md)",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111691,7 +111691,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux `pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html) · [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html)",
+    "claim": "서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수 있다. [스레드와 동시성 모델](../interview/operation-system-interview/02_threads_and_concurrency_models.md)",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111701,7 +111701,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **파이프와 소켓**은 커널이 제공하는 통신 채널이다. 파이프는 한쪽이 쓴 바이트를 다른 쪽이 읽는 단방향 채널이다. 같은 호스트의 두 프로세스가 요청과 응답을 주고받으려면 Unix 도메인 스트림 소켓을 사용할 수 있다. 파이프와 스트림 소켓은 바이트 스트림을 전달하므로 메시지 경계가 필요하면 길이 필드 같은 규칙을 프로토콜에 둔다. [Linux `pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html)",
+    "claim": "- **파이프와 소켓**은 커널이 제공하는 통신 채널이다. 파이프는 한쪽이 쓴 바이트를 다른 쪽이 읽는 단방향 채널이다. 같은 호스트의 두 프로세스가 요청과 응답을 주고받으려면 Unix 도메인 스트림 소켓을 사용할 수 있다. 파이프와 스트림 소켓은 바이트 스트림을 전달하므로 메시지 경계가 필요하면 길이 필드 같은 규칙을 프로토콜에 둔다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111711,7 +111711,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **파이프와 소켓**은 커널이 제공하는 통신 채널이다. 파이프는 한쪽이 쓴 바이트를 다른 쪽이 읽는 단방향 채널이다. 같은 호스트의 두 프로세스가 요청과 응답을 주고받으려면 Unix 도메인 스트림 소켓을 사용할 수 있다. 파이프와 스트림 소켓은 바이트 스트림을 전달하므로 메시지 경계가 필요하면 길이 필드 같은 규칙을 프로토콜에 둔다. [Linux `pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html)",
+    "claim": "- **파이프와 소켓**은 커널이 제공하는 통신 채널이다. 파이프는 한쪽이 쓴 바이트를 다른 쪽이 읽는 단방향 채널이다. 같은 호스트의 두 프로세스가 요청과 응답을 주고받으려면 Unix 도메인 스트림 소켓을 사용할 수 있다. 파이프와 스트림 소켓은 바이트 스트림을 전달하므로 메시지 경계가 필요하면 길이 필드 같은 규칙을 프로토콜에 둔다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111721,7 +111721,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다. [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [Linux `mmap(2)`](https://man7.org/linux/man-pages/man2/mmap.2.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html)",
+    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111731,7 +111731,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다. [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [Linux `mmap(2)`](https://man7.org/linux/man-pages/man2/mmap.2.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html)",
+    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111741,7 +111741,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다. [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [Linux `mmap(2)`](https://man7.org/linux/man-pages/man2/mmap.2.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html)",
+    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111751,7 +111751,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다. [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [Linux `mmap(2)`](https://man7.org/linux/man-pages/man2/mmap.2.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html)",
+    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111761,7 +111761,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다. [Linux `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [Linux `mmap(2)`](https://man7.org/linux/man-pages/man2/mmap.2.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html)",
+    "claim": "- **공유 메모리**를 쓰려면 두 프로세스가 `shm_open()`으로 같은 공유 메모리 객체를 열고 `mmap()`의 `MAP_SHARED`로 같은 영역을 매핑할 수 있다. 각 프로세스는 자신의 주소 공간에 놓인 매핑에서 데이터를 직접 읽고 쓴다. 데이터를 한 번 전달할 때는 초기값이 0인 프로세스 간 공유 세마포어를 두고, 생산자가 버퍼에 데이터를 다 쓴 뒤 `sem_post()`를 호출한다. 소비자는 `sem_wait()`에 성공한 뒤 버퍼를 읽는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111771,7 +111771,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "스레드가 공유 카운터나 큐를 갱신할 때 접근 순서에 따라 결과가 달라져 프로그램의 규칙이 깨질 수 있다. 이를 **경쟁 상태(race condition)**라고 한다. 공유 상태의 일관성을 지키기 위해 한 번에 하나의 실행 주체만 수행하도록 보호할 코드 구간을 **임계 구역(critical section)**이라고 한다. [OSTEP §26.3 경쟁 상태와 임계 구역](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "스레드가 공유 카운터나 큐를 갱신할 때 접근 순서에 따라 결과가 달라져 프로그램의 규칙이 깨질 수 있다. 이를 **경쟁 상태**(race condition)라고 한다. 공유 상태의 일관성을 지키기 위해 한 번에 하나의 실행 주체만 수행하도록 보호할 코드 구간을 **임계 구역**(critical section)이라고 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111781,7 +111781,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "읽기·수정·쓰기 사이에 다른 스레드가 들어오면 증가 한 번이 유실된다. [OSTEP §26.3 경쟁 상태와 임계 구역](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [JLS 21 §15.14.2 후위 증가](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2)",
+    "claim": "읽기·수정·쓰기 사이에 다른 스레드가 들어오면 증가 한 번이 유실된다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111791,7 +111791,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "읽기·수정·쓰기 사이에 다른 스레드가 들어오면 증가 한 번이 유실된다. [OSTEP §26.3 경쟁 상태와 임계 구역](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [JLS 21 §15.14.2 후위 증가](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2)",
+    "claim": "읽기·수정·쓰기 사이에 다른 스레드가 들어오면 증가 한 번이 유실된다.",
     "checked_on": "2026-11-26",
     "applies_to": "Java SE 21",
     "source": {
@@ -111801,7 +111801,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 동기화 없이 `count++`를 한 번씩 실행한다고 하자. 증가에는 값 읽기, 1 더하기, 결과 쓰기가 필요하다. A가 `0`을 읽고 B도 `0`을 읽은 뒤 두 스레드가 차례로 `1`을 쓰면 최종값은 `1`이다. 두 번의 증가 중 하나가 사라지는 **갱신 손실(lost update)**이다. 단일 코어에서도 읽기와 쓰기 사이에 실행 주체가 바뀌면 이 순서가 가능하다. [JLS 21 §15.14.2 후위 증가](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2) · [OSTEP §26.3 공유 카운터 예제](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 동기화 없이 `count++`를 한 번씩 실행한다고 하자. 증가에는 값 읽기, 1 더하기, 결과 쓰기가 필요하다. A가 `0`을 읽고 B도 `0`을 읽은 뒤 두 스레드가 차례로 `1`을 쓰면 최종값은 `1`이다. 두 번의 증가 중 하나가 사라지는 **갱신 손실**(lost update)이다. 단일 코어에서도 읽기와 쓰기 사이에 실행 주체가 바뀌면 이 순서가 가능하다.",
     "checked_on": "2026-11-26",
     "applies_to": "Java SE 21",
     "source": {
@@ -111811,7 +111811,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 동기화 없이 `count++`를 한 번씩 실행한다고 하자. 증가에는 값 읽기, 1 더하기, 결과 쓰기가 필요하다. A가 `0`을 읽고 B도 `0`을 읽은 뒤 두 스레드가 차례로 `1`을 쓰면 최종값은 `1`이다. 두 번의 증가 중 하나가 사라지는 **갱신 손실(lost update)**이다. 단일 코어에서도 읽기와 쓰기 사이에 실행 주체가 바뀌면 이 순서가 가능하다. [JLS 21 §15.14.2 후위 증가](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2) · [OSTEP §26.3 공유 카운터 예제](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 동기화 없이 `count++`를 한 번씩 실행한다고 하자. 증가에는 값 읽기, 1 더하기, 결과 쓰기가 필요하다. A가 `0`을 읽고 B도 `0`을 읽은 뒤 두 스레드가 차례로 `1`을 쓰면 최종값은 `1`이다. 두 번의 증가 중 하나가 사라지는 **갱신 손실**(lost update)이다. 단일 코어에서도 읽기와 쓰기 사이에 실행 주체가 바뀌면 이 순서가 가능하다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111821,7 +111821,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "생산자와 소비자가 공유 큐를 쓸 때는 큐의 내부 상태를 보호하고, 큐가 비어 있으면 소비자를 기다리게 해야 한다. 뮤텍스로 상태 변경을 보호하고 조건 변수로 소비자를 대기시킬 수 있다. [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [POSIX `pthread_cond_wait()`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html)",
+    "claim": "생산자와 소비자가 공유 큐를 쓸 때는 큐의 내부 상태를 보호하고, 큐가 비어 있으면 소비자를 기다리게 해야 한다. 뮤텍스로 상태 변경을 보호하고 조건 변수로 소비자를 대기시킬 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -111831,7 +111831,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "생산자와 소비자가 공유 큐를 쓸 때는 큐의 내부 상태를 보호하고, 큐가 비어 있으면 소비자를 기다리게 해야 한다. 뮤텍스로 상태 변경을 보호하고 조건 변수로 소비자를 대기시킬 수 있다. [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [POSIX `pthread_cond_wait()`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html)",
+    "claim": "생산자와 소비자가 공유 큐를 쓸 때는 큐의 내부 상태를 보호하고, 큐가 비어 있으면 소비자를 기다리게 해야 한다. 뮤텍스로 상태 변경을 보호하고 조건 변수로 소비자를 대기시킬 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -111841,7 +111841,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **뮤텍스(mutex)**는 한 번에 하나의 스레드에 임계 구역 진입을 허용한다. 락을 획득한 스레드가 해제한다. 카운터 증가를 보호하려면 같은 뮤텍스로 읽기부터 쓰기까지를 묶고, 카운터에 접근하는 다른 경로도 그 뮤텍스를 사용한다. [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [OSTEP §26.3 상호 배제](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "- **뮤텍스**(mutex)는 한 번에 하나의 스레드에 임계 구역 진입을 허용한다. 락을 획득한 스레드가 해제한다. 카운터 증가를 보호하려면 같은 뮤텍스로 읽기부터 쓰기까지를 묶고, 카운터에 접근하는 다른 경로도 그 뮤텍스를 사용한다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -111851,7 +111851,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **뮤텍스(mutex)**는 한 번에 하나의 스레드에 임계 구역 진입을 허용한다. 락을 획득한 스레드가 해제한다. 카운터 증가를 보호하려면 같은 뮤텍스로 읽기부터 쓰기까지를 묶고, 카운터에 접근하는 다른 경로도 그 뮤텍스를 사용한다. [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [OSTEP §26.3 상호 배제](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "- **뮤텍스**(mutex)는 한 번에 하나의 스레드에 임계 구역 진입을 허용한다. 락을 획득한 스레드가 해제한다. 카운터 증가를 보호하려면 같은 뮤텍스로 읽기부터 쓰기까지를 묶고, 카운터에 접근하는 다른 경로도 그 뮤텍스를 사용한다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111861,7 +111861,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **세마포어(semaphore)**는 가용 허가의 수를 센다. `sem_wait()`는 허가 하나를 차감하며, 가용 수가 0이면 허가가 생길 때까지 대기한다. `sem_post()`는 허가를 추가하며, 획득한 주체와 다른 주체도 호출할 수 있다. 예를 들어 동시 실행을 3개로 제한할 때 초기값을 3으로 두고, 작업마다 시작 전에 획득하고 끝나면 반환한다. [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html)",
+    "claim": "- **세마포어**(semaphore)는 가용 허가의 수를 센다. `sem_wait()`는 허가 하나를 차감하며, 가용 수가 0이면 허가가 생길 때까지 대기한다. `sem_post()`는 허가를 추가하며, 획득한 주체와 다른 주체도 호출할 수 있다. 예를 들어 동시 실행을 3개로 제한할 때 초기값을 3으로 두고, 작업마다 시작 전에 획득하고 끝나면 반환한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111871,7 +111871,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **세마포어(semaphore)**는 가용 허가의 수를 센다. `sem_wait()`는 허가 하나를 차감하며, 가용 수가 0이면 허가가 생길 때까지 대기한다. `sem_post()`는 허가를 추가하며, 획득한 주체와 다른 주체도 호출할 수 있다. 예를 들어 동시 실행을 3개로 제한할 때 초기값을 3으로 두고, 작업마다 시작 전에 획득하고 끝나면 반환한다. [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html)",
+    "claim": "- **세마포어**(semaphore)는 가용 허가의 수를 센다. `sem_wait()`는 허가 하나를 차감하며, 가용 수가 0이면 허가가 생길 때까지 대기한다. `sem_post()`는 허가를 추가하며, 획득한 주체와 다른 주체도 호출할 수 있다. 예를 들어 동시 실행을 3개로 제한할 때 초기값을 3으로 두고, 작업마다 시작 전에 획득하고 끝나면 반환한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111881,7 +111881,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **세마포어(semaphore)**는 가용 허가의 수를 센다. `sem_wait()`는 허가 하나를 차감하며, 가용 수가 0이면 허가가 생길 때까지 대기한다. `sem_post()`는 허가를 추가하며, 획득한 주체와 다른 주체도 호출할 수 있다. 예를 들어 동시 실행을 3개로 제한할 때 초기값을 3으로 두고, 작업마다 시작 전에 획득하고 끝나면 반환한다. [Linux `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html) · [Linux `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html)",
+    "claim": "- **세마포어**(semaphore)는 가용 허가의 수를 센다. `sem_wait()`는 허가 하나를 차감하며, 가용 수가 0이면 허가가 생길 때까지 대기한다. `sem_post()`는 허가를 추가하며, 획득한 주체와 다른 주체도 호출할 수 있다. 예를 들어 동시 실행을 3개로 제한할 때 초기값을 3으로 두고, 작업마다 시작 전에 획득하고 끝나면 반환한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -111891,7 +111891,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **조건 변수(condition variable)**는 공유 상태가 특정 조건을 만족하기를 기다릴 때 쓴다. 소비자는 뮤텍스를 획득한 뒤 큐가 비어 있는 동안 `while`로 `pthread_cond_wait()`를 호출한다. 호출은 뮤텍스 해제와 대기 시작을 원자적으로 처리하고, 반환 전에 뮤텍스를 다시 획득한다. 생산자는 같은 뮤텍스로 큐에 항목을 넣고 조건 변수에 신호를 보낸다. 소비자는 신호 없이 깨어나거나 락을 다시 얻기 전에 다른 소비자가 항목을 가져갈 수 있으므로, 반환 후 큐가 비어 있는지 다시 확인한다. [POSIX `pthread_cond_wait()`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [POSIX `pthread_cond_signal()`](https://man7.org/linux/man-pages/man3/pthread_cond_broadcast.3p.html)",
+    "claim": "- **조건 변수**(condition variable)는 공유 상태가 특정 조건을 만족하기를 기다릴 때 쓴다. 소비자는 뮤텍스를 획득한 뒤 큐가 비어 있는 동안 `while`로 `pthread_cond_wait()`를 호출한다. 호출은 뮤텍스 해제와 대기 시작을 원자적으로 처리하고, 반환 전에 뮤텍스를 다시 획득한다. 생산자는 같은 뮤텍스로 큐에 항목을 넣고 조건 변수에 신호를 보낸다. 소비자는 신호 없이 깨어나거나 락을 다시 얻기 전에 다른 소비자가 항목을 가져갈 수 있으므로, 반환 후 큐가 비어 있는지 다시 확인한다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -111901,7 +111901,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **조건 변수(condition variable)**는 공유 상태가 특정 조건을 만족하기를 기다릴 때 쓴다. 소비자는 뮤텍스를 획득한 뒤 큐가 비어 있는 동안 `while`로 `pthread_cond_wait()`를 호출한다. 호출은 뮤텍스 해제와 대기 시작을 원자적으로 처리하고, 반환 전에 뮤텍스를 다시 획득한다. 생산자는 같은 뮤텍스로 큐에 항목을 넣고 조건 변수에 신호를 보낸다. 소비자는 신호 없이 깨어나거나 락을 다시 얻기 전에 다른 소비자가 항목을 가져갈 수 있으므로, 반환 후 큐가 비어 있는지 다시 확인한다. [POSIX `pthread_cond_wait()`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [POSIX `pthread_cond_signal()`](https://man7.org/linux/man-pages/man3/pthread_cond_broadcast.3p.html)",
+    "claim": "- **조건 변수**(condition variable)는 공유 상태가 특정 조건을 만족하기를 기다릴 때 쓴다. 소비자는 뮤텍스를 획득한 뒤 큐가 비어 있는 동안 `while`로 `pthread_cond_wait()`를 호출한다. 호출은 뮤텍스 해제와 대기 시작을 원자적으로 처리하고, 반환 전에 뮤텍스를 다시 획득한다. 생산자는 같은 뮤텍스로 큐에 항목을 넣고 조건 변수에 신호를 보낸다. 소비자는 신호 없이 깨어나거나 락을 다시 얻기 전에 다른 소비자가 항목을 가져갈 수 있으므로, 반환 후 큐가 비어 있는지 다시 확인한다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -111911,7 +111911,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **원자적 증가(atomic increment)**는 독립된 카운터 하나를 갱신할 때 적합하다. Java SE 21의 `AtomicInteger.incrementAndGet()`은 값 읽기와 증가, 저장을 한 번의 원자 연산으로 처리한다. 여러 스레드가 같은 변수에 갱신을 집중시키면 경합이 생길 수 있다. 재고가 남았는지 확인하고 재고와 예약 건수를 함께 바꾸는 작업처럼 여러 값을 한 묶음으로 보호해야 하면 하나의 락 아래에서 전체 상태 변경을 수행할 수 있다. [Java SE 21 `AtomicInteger.incrementAndGet()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#incrementAndGet()) · [Java SE 21 `LongAdder` 클래스 설명](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html) · [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html)",
+    "claim": "- **원자적 증가**(atomic increment)는 독립된 카운터 하나를 갱신할 때 적합하다. Java SE 21의 `AtomicInteger.incrementAndGet()`은 값 읽기와 증가, 저장을 한 번의 원자 연산으로 처리한다. 여러 스레드가 같은 변수에 갱신을 집중시키면 경합이 생길 수 있다. 재고가 남았는지 확인하고 재고와 예약 건수를 함께 바꾸는 작업처럼 여러 값을 한 묶음으로 보호해야 하면 하나의 락 아래에서 전체 상태 변경을 수행할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Java SE 21",
     "source": {
@@ -111921,7 +111921,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **원자적 증가(atomic increment)**는 독립된 카운터 하나를 갱신할 때 적합하다. Java SE 21의 `AtomicInteger.incrementAndGet()`은 값 읽기와 증가, 저장을 한 번의 원자 연산으로 처리한다. 여러 스레드가 같은 변수에 갱신을 집중시키면 경합이 생길 수 있다. 재고가 남았는지 확인하고 재고와 예약 건수를 함께 바꾸는 작업처럼 여러 값을 한 묶음으로 보호해야 하면 하나의 락 아래에서 전체 상태 변경을 수행할 수 있다. [Java SE 21 `AtomicInteger.incrementAndGet()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#incrementAndGet()) · [Java SE 21 `LongAdder` 클래스 설명](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html) · [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html)",
+    "claim": "- **원자적 증가**(atomic increment)는 독립된 카운터 하나를 갱신할 때 적합하다. Java SE 21의 `AtomicInteger.incrementAndGet()`은 값 읽기와 증가, 저장을 한 번의 원자 연산으로 처리한다. 여러 스레드가 같은 변수에 갱신을 집중시키면 경합이 생길 수 있다. 재고가 남았는지 확인하고 재고와 예약 건수를 함께 바꾸는 작업처럼 여러 값을 한 묶음으로 보호해야 하면 하나의 락 아래에서 전체 상태 변경을 수행할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Java SE 21",
     "source": {
@@ -111931,7 +111931,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "- **원자적 증가(atomic increment)**는 독립된 카운터 하나를 갱신할 때 적합하다. Java SE 21의 `AtomicInteger.incrementAndGet()`은 값 읽기와 증가, 저장을 한 번의 원자 연산으로 처리한다. 여러 스레드가 같은 변수에 갱신을 집중시키면 경합이 생길 수 있다. 재고가 남았는지 확인하고 재고와 예약 건수를 함께 바꾸는 작업처럼 여러 값을 한 묶음으로 보호해야 하면 하나의 락 아래에서 전체 상태 변경을 수행할 수 있다. [Java SE 21 `AtomicInteger.incrementAndGet()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#incrementAndGet()) · [Java SE 21 `LongAdder` 클래스 설명](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html) · [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html)",
+    "claim": "- **원자적 증가**(atomic increment)는 독립된 카운터 하나를 갱신할 때 적합하다. Java SE 21의 `AtomicInteger.incrementAndGet()`은 값 읽기와 증가, 저장을 한 번의 원자 연산으로 처리한다. 여러 스레드가 같은 변수에 갱신을 집중시키면 경합이 생길 수 있다. 재고가 남았는지 확인하고 재고와 예약 건수를 함께 바꾸는 작업처럼 여러 값을 한 묶음으로 보호해야 하면 하나의 락 아래에서 전체 상태 변경을 수행할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -111941,7 +111941,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "**교착 상태(deadlock)**는 작업들이 서로가 보유한 자원을 기다려 어느 쪽도 진행할 수 없는 상태다. 스레드 T1이 락 A를 가진 채 B를 기다리고, T2가 락 B를 가진 채 A를 기다린다고 하자. 두 스레드 모두 두 번째 락을 획득하기 전에는 첫 번째 락을 놓지 않는 경로에 들어섰으므로 서로의 해제를 영원히 기다린다. [OSTEP §32.3 교착 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)",
+    "claim": "**교착 상태**(deadlock)는 작업들이 서로가 보유한 자원을 기다려 어느 쪽도 진행할 수 없는 상태다. 스레드 T1이 락 A를 가진 채 B를 기다리고, T2가 락 B를 가진 채 A를 기다린다고 하자. 두 스레드 모두 두 번째 락을 획득하기 전에는 첫 번째 락을 놓지 않는 경로에 들어섰으므로 서로의 해제를 영원히 기다린다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111951,7 +111951,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "두 스레드의 대기 그래프와 일관된 락 획득 순서를 비교했다. [OSTEP §32.3 교착 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf)",
+    "claim": "두 스레드의 대기 그래프와 일관된 락 획득 순서를 비교했다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -111961,7 +111961,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "두 스레드의 대기 그래프와 일관된 락 획득 순서를 비교했다. [OSTEP §32.3 교착 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf)",
+    "claim": "두 스레드의 대기 그래프와 일관된 락 획득 순서를 비교했다.",
     "checked_on": "2026-11-26",
     "applies_to": "인용한 규격, 역사적 구현 또는 논문 모델",
     "source": {
@@ -111971,7 +111971,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "자원 교착에는 네 조건이 함께 성립한다. **상호 배제**는 한 자원을 한 작업이 독점하는 조건이다. **점유 및 대기**는 자원을 보유한 채 다른 자원을 기다리는 조건이다. **비선점**은 다른 작업이 보유한 자원을 강제로 회수할 수 없다는 조건이다. **순환 대기**는 각 작업이 다음 작업의 자원을 기다리는 관계가 닫힌 고리를 이루는 조건이다. [Coffman 외, System Deadlocks §2](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf)",
+    "claim": "자원 교착에는 네 조건이 함께 성립한다. **상호 배제**는 한 자원을 한 작업이 독점하는 조건이다. **점유 및 대기**는 자원을 보유한 채 다른 자원을 기다리는 조건이다. **비선점**은 다른 작업이 보유한 자원을 강제로 회수할 수 없다는 조건이다. **순환 대기**는 각 작업이 다음 작업의 자원을 기다리는 관계가 닫힌 고리를 이루는 조건이다.",
     "checked_on": "2026-11-26",
     "applies_to": "인용한 규격, 역사적 구현 또는 논문 모델",
     "source": {
@@ -111981,7 +111981,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "두 락을 함께 쓰는 모든 경로에서 항상 A를 먼저, B를 나중에 획득하면 순환 대기를 예방할 수 있다. T2는 A를 획득하기 전에는 B를 잡지 않으므로, A를 가진 T1과 서로의 락을 기다리는 고리가 생기지 않는다. 락이 더 많아지면 락의 전역 순서를 정하고 중첩 획득이 그 순서를 따르게 한다. [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf) · [OSTEP §32.3 락 획득 순서](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)",
+    "claim": "두 락을 함께 쓰는 모든 경로에서 항상 A를 먼저, B를 나중에 획득하면 순환 대기를 예방할 수 있다. T2는 A를 획득하기 전에는 B를 잡지 않으므로, A를 가진 T1과 서로의 락을 기다리는 고리가 생기지 않는다. 락이 더 많아지면 락의 전역 순서를 정하고 중첩 획득이 그 순서를 따르게 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "인용한 규격, 역사적 구현 또는 논문 모델",
     "source": {
@@ -111991,7 +111991,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "두 락을 함께 쓰는 모든 경로에서 항상 A를 먼저, B를 나중에 획득하면 순환 대기를 예방할 수 있다. T2는 A를 획득하기 전에는 B를 잡지 않으므로, A를 가진 T1과 서로의 락을 기다리는 고리가 생기지 않는다. 락이 더 많아지면 락의 전역 순서를 정하고 중첩 획득이 그 순서를 따르게 한다. [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf) · [OSTEP §32.3 락 획득 순서](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)",
+    "claim": "두 락을 함께 쓰는 모든 경로에서 항상 A를 먼저, B를 나중에 획득하면 순환 대기를 예방할 수 있다. T2는 A를 획득하기 전에는 B를 잡지 않으므로, A를 가진 T1과 서로의 락을 기다리는 고리가 생기지 않는다. 락이 더 많아지면 락의 전역 순서를 정하고 중첩 획득이 그 순서를 따르게 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112001,7 +112001,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "**기아(starvation)**는 다른 작업들이 진행하는 동안 특정 작업에 CPU나 자원이 계속 배정되지 않는 상태다. 락 배정이 불공정하면 순환 대기가 없어도 다른 스레드가 먼저 획득하는 일이 반복될 수 있다. 락을 기다리는 스레드의 순서와 준비 상태의 스레드에 CPU를 배정하는 정책은 각각 공정성에 영향을 준다. [경쟁 상태, 동기화와 교착 상태](../interview/operation-system-interview/05_race_conditions_synchronization_and_deadlocks.md) · [Java SE 21 `ReentrantLock`의 공정성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [OSTEP §8.3 스케줄링 기아](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf)",
+    "claim": "**기아**(starvation)는 다른 작업들이 진행하는 동안 특정 작업에 CPU나 자원이 계속 배정되지 않는 상태다. 락 배정이 불공정하면 순환 대기가 없어도 다른 스레드가 먼저 획득하는 일이 반복될 수 있다. 락을 기다리는 스레드의 순서와 준비 상태의 스레드에 CPU를 배정하는 정책은 각각 공정성에 영향을 준다. [경쟁 상태, 동기화와 교착 상태](../interview/operation-system-interview/05_race_conditions_synchronization_and_deadlocks.md)",
     "checked_on": "2026-11-26",
     "applies_to": "Java SE 21",
     "source": {
@@ -112011,7 +112011,7 @@
   },
   {
     "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
-    "claim": "**기아(starvation)**는 다른 작업들이 진행하는 동안 특정 작업에 CPU나 자원이 계속 배정되지 않는 상태다. 락 배정이 불공정하면 순환 대기가 없어도 다른 스레드가 먼저 획득하는 일이 반복될 수 있다. 락을 기다리는 스레드의 순서와 준비 상태의 스레드에 CPU를 배정하는 정책은 각각 공정성에 영향을 준다. [경쟁 상태, 동기화와 교착 상태](../interview/operation-system-interview/05_race_conditions_synchronization_and_deadlocks.md) · [Java SE 21 `ReentrantLock`의 공정성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [OSTEP §8.3 스케줄링 기아](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf)",
+    "claim": "**기아**(starvation)는 다른 작업들이 진행하는 동안 특정 작업에 CPU나 자원이 계속 배정되지 않는 상태다. 락 배정이 불공정하면 순환 대기가 없어도 다른 스레드가 먼저 획득하는 일이 반복될 수 있다. 락을 기다리는 스레드의 순서와 준비 상태의 스레드에 CPU를 배정하는 정책은 각각 공정성에 영향을 준다. [경쟁 상태, 동기화와 교착 상태](../interview/operation-system-interview/05_race_conditions_synchronization_and_deadlocks.md)",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112101,7 +112101,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "페이징을 사용하는 시스템에서 운영체제는 프로세스가 사용할 가상 주소 범위와 권한을 관리하고, 물리 메모리를 할당하거나 회수한다. 커널이 페이지 테이블에 가상 페이지와 물리 프레임의 매핑을 기록하면, 메모리 관리 장치(MMU)는 그 정보를 바탕으로 가상 주소를 물리 주소로 변환하고 접근 권한을 검사한다. [Linux 메모리 관리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 페이지 테이블](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "페이징을 사용하는 시스템에서 운영체제는 프로세스가 사용할 가상 주소 범위와 권한을 관리하고, 물리 메모리를 할당하거나 회수한다. 커널이 페이지 테이블에 가상 페이지와 물리 프레임의 매핑을 기록하면, 메모리 관리 장치(MMU)는 그 정보를 바탕으로 가상 주소를 물리 주소로 변환하고 접근 권한을 검사한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112111,7 +112111,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "페이징을 사용하는 시스템에서 운영체제는 프로세스가 사용할 가상 주소 범위와 권한을 관리하고, 물리 메모리를 할당하거나 회수한다. 커널이 페이지 테이블에 가상 페이지와 물리 프레임의 매핑을 기록하면, 메모리 관리 장치(MMU)는 그 정보를 바탕으로 가상 주소를 물리 주소로 변환하고 접근 권한을 검사한다. [Linux 메모리 관리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 페이지 테이블](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "페이징을 사용하는 시스템에서 운영체제는 프로세스가 사용할 가상 주소 범위와 권한을 관리하고, 물리 메모리를 할당하거나 회수한다. 커널이 페이지 테이블에 가상 페이지와 물리 프레임의 매핑을 기록하면, 메모리 관리 장치(MMU)는 그 정보를 바탕으로 가상 주소를 물리 주소로 변환하고 접근 권한을 검사한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112121,7 +112121,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "절대 주소는 선택한 주소 공간에서 위치를 주소값으로 직접 지정하고, 상대 주소는 기준점에서 얼마나 떨어져 있는지를 오프셋으로 표현한다. 절대·상대는 주소를 표현하는 방식이고, 가상·물리는 주소가 어느 공간에 속하는지를 나타낸다. 따라서 프로그램이 절대 주소 형식으로 지정한 주소도 가상 주소일 수 있다. [GNU 어셈블러 · x86 메모리 참조](https://sourceware.org/binutils/docs/as/i386_002dMemory.html) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer)",
+    "claim": "절대 주소는 선택한 주소 공간에서 위치를 주소값으로 직접 지정하고, 상대 주소는 기준점에서 얼마나 떨어져 있는지를 오프셋으로 표현한다. 절대·상대는 주소를 표현하는 방식이고, 가상·물리는 주소가 어느 공간에 속하는지를 나타낸다. 따라서 프로그램이 절대 주소 형식으로 지정한 주소도 가상 주소일 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "GNU assembler의 x86-64 구문",
     "source": {
@@ -112131,7 +112131,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "절대 주소는 선택한 주소 공간에서 위치를 주소값으로 직접 지정하고, 상대 주소는 기준점에서 얼마나 떨어져 있는지를 오프셋으로 표현한다. 절대·상대는 주소를 표현하는 방식이고, 가상·물리는 주소가 어느 공간에 속하는지를 나타낸다. 따라서 프로그램이 절대 주소 형식으로 지정한 주소도 가상 주소일 수 있다. [GNU 어셈블러 · x86 메모리 참조](https://sourceware.org/binutils/docs/as/i386_002dMemory.html) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer)",
+    "claim": "절대 주소는 선택한 주소 공간에서 위치를 주소값으로 직접 지정하고, 상대 주소는 기준점에서 얼마나 떨어져 있는지를 오프셋으로 표현한다. 절대·상대는 주소를 표현하는 방식이고, 가상·물리는 주소가 어느 공간에 속하는지를 나타낸다. 따라서 프로그램이 절대 주소 형식으로 지정한 주소도 가상 주소일 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112141,7 +112141,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "초기 동적 재배치 모델인 **베이스·한계(base and bounds)** 방식에서는 프로세스가 만든 가상 주소를 시작점 `0`으로부터의 오프셋으로 취급한다. 하드웨어는 `0 <= offset < limit`를 만족하는 접근에 `base + offset`을 적용하고, 범위를 벗어나면 예외를 발생시킨다. 예를 들어 베이스가 `0x4000`, 한계가 `0x1000`이면 오프셋 `0x0140`은 물리 주소 `0x4140`이 된다. [OSTEP · 동적 재배치](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf)",
+    "claim": "초기 동적 재배치 모델인 **베이스·한계(base and bounds)** 방식에서는 프로세스가 만든 가상 주소를 시작점 `0`으로부터의 오프셋으로 취급한다. 하드웨어는 `0 <= offset < limit`를 만족하는 접근에 `base + offset`을 적용하고, 범위를 벗어나면 예외를 발생시킨다. 예를 들어 베이스가 `0x4000`, 한계가 `0x1000`이면 오프셋 `0x0140`은 물리 주소 `0x4140`이 된다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112151,7 +112151,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "x86-64의 위치 독립 코드에서는 명령어와 같은 모듈 안의 데이터가 함께 이동할 때 RIP 상대 주소 지정을 사용할 수 있다. 예를 들어 다음 명령어의 주소가 `0x1000`이고 데이터가 `0x1020`에 있다면 변위는 `0x20`이다. 둘을 함께 옮겨 다음 명령어가 `0x5000`에 놓이면 같은 변위로 `0x5020`을 참조한다. [GNU 어셈블러 · RIP 상대 주소 지정](https://sourceware.org/binutils/docs/as/i386_002dMemory.html) · [x86-64 psABI · 위치 독립 코드 모델](https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex)",
+    "claim": "x86-64의 위치 독립 코드에서는 명령어와 같은 모듈 안의 데이터가 함께 이동할 때 RIP 상대 주소 지정을 사용할 수 있다. 예를 들어 다음 명령어의 주소가 `0x1000`이고 데이터가 `0x1020`에 있다면 변위는 `0x20`이다. 둘을 함께 옮겨 다음 명령어가 `0x5000`에 놓이면 같은 변위로 `0x5020`을 참조한다.",
     "checked_on": "2026-11-26",
     "applies_to": "GNU assembler의 x86-64 구문",
     "source": {
@@ -112161,7 +112161,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "x86-64의 위치 독립 코드에서는 명령어와 같은 모듈 안의 데이터가 함께 이동할 때 RIP 상대 주소 지정을 사용할 수 있다. 예를 들어 다음 명령어의 주소가 `0x1000`이고 데이터가 `0x1020`에 있다면 변위는 `0x20`이다. 둘을 함께 옮겨 다음 명령어가 `0x5000`에 놓이면 같은 변위로 `0x5020`을 참조한다. [GNU 어셈블러 · RIP 상대 주소 지정](https://sourceware.org/binutils/docs/as/i386_002dMemory.html) · [x86-64 psABI · 위치 독립 코드 모델](https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex)",
+    "claim": "x86-64의 위치 독립 코드에서는 명령어와 같은 모듈 안의 데이터가 함께 이동할 때 RIP 상대 주소 지정을 사용할 수 있다. 예를 들어 다음 명령어의 주소가 `0x1000`이고 데이터가 `0x1020`에 있다면 변위는 `0x20`이다. 둘을 함께 옮겨 다음 명령어가 `0x5000`에 놓이면 같은 변위로 `0x5020`을 참조한다.",
     "checked_on": "2026-11-26",
     "applies_to": "인용한 규격, 역사적 구현 또는 논문 모델",
     "source": {
@@ -112171,7 +112171,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**오버레이(overlay)**는 한 프로그램에서 동시에 필요하지 않은 부분을 같은 메모리 영역에 번갈아 적재하는 방식이다. IBM System/360의 예에서는 루트 부분을 메모리에 유지하고, 함께 실행할 필요가 없는 두 서브루틴에 같은 적재 주소를 배정해 호출 순서에 따라 교대로 불러왔다. [IBM System/360 FORTRAN 프로그래머 가이드 · Linkage Editor Overlay Feature](https://bitsavers.computerhistory.org/pdf/ibm/360/fortran/GC28-6817-2_OS360_FORTRAN_IV_G_and_H_Programmers_Guide_197006.pdf)",
+    "claim": "**오버레이**(overlay)는 한 프로그램에서 동시에 필요하지 않은 부분을 같은 메모리 영역에 번갈아 적재하는 방식이다. IBM System/360의 예에서는 루트 부분을 메모리에 유지하고, 함께 실행할 필요가 없는 두 서브루틴에 같은 적재 주소를 배정해 호출 순서에 따라 교대로 불러왔다.",
     "checked_on": "2026-11-26",
     "applies_to": "인용한 규격, 역사적 구현 또는 논문 모델",
     "source": {
@@ -112181,7 +112181,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**고전적 스와핑(swapping)**은 운영체제가 프로세스의 메모리 이미지를 단위로 하여 RAM과 디스크 사이에서 옮기는 방식이다. Ritchie와 Thompson이 설명한 초기 UNIX에서는 실행할 프로세스의 이미지가 RAM에 있어야 했으며, 더 높은 우선순위의 활성 프로세스를 위해 다른 프로세스의 이미지를 디스크로 내보낼 수 있었다. [Ritchie·Thompson · The UNIX Time-Sharing System, V. Processes and Images](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html)",
+    "claim": "**고전적 스와핑**(swapping)은 운영체제가 프로세스의 메모리 이미지를 단위로 하여 RAM과 디스크 사이에서 옮기는 방식이다. Ritchie와 Thompson이 설명한 초기 UNIX에서는 실행할 프로세스의 이미지가 RAM에 있어야 했으며, 더 높은 우선순위의 활성 프로세스를 위해 다른 프로세스의 이미지를 디스크로 내보낼 수 있었다.",
     "checked_on": "2026-11-26",
     "applies_to": "인용한 규격, 역사적 구현 또는 논문 모델",
     "source": {
@@ -112191,7 +112191,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "오늘날 Linux의 메모리 회수는 페이지 단위로 이루어진다. 커널은 원본에서 다시 읽을 수 있는 깨끗한 파일 캐시 페이지를 버리거나, 스왑 공간을 사용할 수 있을 때 보존해야 할 익명 페이지를 스왑으로 내보낼 수 있다. [Linux 익명 메모리](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory) · [Linux 메모리 회수](https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim)",
+    "claim": "오늘날 Linux의 메모리 회수는 페이지 단위로 이루어진다. 커널은 원본에서 다시 읽을 수 있는 깨끗한 파일 캐시 페이지를 버리거나, 스왑 공간을 사용할 수 있을 때 보존해야 할 익명 페이지를 스왑으로 내보낼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112201,7 +112201,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "오늘날 Linux의 메모리 회수는 페이지 단위로 이루어진다. 커널은 원본에서 다시 읽을 수 있는 깨끗한 파일 캐시 페이지를 버리거나, 스왑 공간을 사용할 수 있을 때 보존해야 할 익명 페이지를 스왑으로 내보낼 수 있다. [Linux 익명 메모리](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory) · [Linux 메모리 회수](https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim)",
+    "claim": "오늘날 Linux의 메모리 회수는 페이지 단위로 이루어진다. 커널은 원본에서 다시 읽을 수 있는 깨끗한 파일 캐시 페이지를 버리거나, 스왑 공간을 사용할 수 있을 때 보존해야 할 익명 페이지를 스왑으로 내보낼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112211,7 +112211,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "연속 할당 모델에서는 프로세스에 물리적으로 이어진 구간 하나를 준다. **고정 분할**은 미리 크기를 정한 파티션을 배정한다. 16 KiB 파티션을 10 KiB 프로세스에 통째로 배정하면 파티션 안에 남는 6 KiB가 **내부 단편화**다. [OSTEP · 동적 재배치의 고정 슬롯과 내부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf)",
+    "claim": "연속 할당 모델에서는 프로세스에 물리적으로 이어진 구간 하나를 준다. **고정 분할**은 미리 크기를 정한 파티션을 배정한다. 16 KiB 파티션을 10 KiB 프로세스에 통째로 배정하면 파티션 안에 남는 6 KiB가 **내부 단편화**다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112221,7 +112221,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "내부 단편화와 외부 단편화의 차이를 크기 예시로 표시했다. [OSTEP · 동적 재배치의 고정 슬롯과 내부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) · [OSTEP · 가변 크기 할당과 외부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf)",
+    "claim": "내부 단편화와 외부 단편화의 차이를 크기 예시로 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112231,7 +112231,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "내부 단편화와 외부 단편화의 차이를 크기 예시로 표시했다. [OSTEP · 동적 재배치의 고정 슬롯과 내부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) · [OSTEP · 가변 크기 할당과 외부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf)",
+    "claim": "내부 단편화와 외부 단편화의 차이를 크기 예시로 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112241,7 +112241,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**가변 분할**은 요청 크기에 맞는 연속 구간을 빈 공간에서 잘라 배정한다. 할당과 반환을 반복하면 빈 공간이 여러 조각으로 나뉠 수 있다. 예를 들어 8 KiB와 6 KiB의 빈 구간이 서로 떨어져 있으면 총 14 KiB가 비어 있어도 연속된 12 KiB 요청을 처리할 수 없다. 이렇게 할당된 구간 바깥의 빈 공간이 흩어지는 현상이 **외부 단편화**다. [OSTEP · 가변 크기 할당과 외부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf)",
+    "claim": "**가변 분할**은 요청 크기에 맞는 연속 구간을 빈 공간에서 잘라 배정한다. 할당과 반환을 반복하면 빈 공간이 여러 조각으로 나뉠 수 있다. 예를 들어 8 KiB와 6 KiB의 빈 구간이 서로 떨어져 있으면 총 14 KiB가 비어 있어도 연속된 12 KiB 요청을 처리할 수 없다. 이렇게 할당된 구간 바깥의 빈 공간이 흩어지는 현상이 **외부 단편화**다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112251,7 +112251,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "가상 메모리는 프로그램이 사용하는 주소와 실제 물리 메모리의 배치를 분리한다. 서로 다른 주소 공간의 같은 가상 주소를 다른 프레임에 연결해 격리할 수 있고, 공유 메모리처럼 함께 쓸 데이터는 서로 다른 주소 공간에 같은 프레임을 매핑할 수 있다. [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 프로세스 주소 공간](https://docs.kernel.org/mm/process_addrs.html)",
+    "claim": "가상 메모리는 프로그램이 사용하는 주소와 실제 물리 메모리의 배치를 분리한다. 서로 다른 주소 공간의 같은 가상 주소를 다른 프레임에 연결해 격리할 수 있고, 공유 메모리처럼 함께 쓸 데이터는 서로 다른 주소 공간에 같은 프레임을 매핑할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112261,7 +112261,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "가상 메모리는 프로그램이 사용하는 주소와 실제 물리 메모리의 배치를 분리한다. 서로 다른 주소 공간의 같은 가상 주소를 다른 프레임에 연결해 격리할 수 있고, 공유 메모리처럼 함께 쓸 데이터는 서로 다른 주소 공간에 같은 프레임을 매핑할 수 있다. [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 프로세스 주소 공간](https://docs.kernel.org/mm/process_addrs.html)",
+    "claim": "가상 메모리는 프로그램이 사용하는 주소와 실제 물리 메모리의 배치를 분리한다. 서로 다른 주소 공간의 같은 가상 주소를 다른 프레임에 연결해 격리할 수 있고, 공유 메모리처럼 함께 쓸 데이터는 서로 다른 주소 공간에 같은 프레임을 매핑할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112271,7 +112271,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**요구 페이징(demand paging)**은 접근이 필요한 시점에 페이지를 물리 메모리에 준비한다. 예를 들어 Linux의 일반적인 익명 매핑은 먼저 접근 가능한 가상 주소 범위를 만들고, 처음 쓰는 페이지에 실제 프레임을 할당할 수 있다. 따라서 가상 주소 범위를 확보한 크기와 RAM에 상주하는 크기는 따로 봐야 한다. [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 익명 메모리](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory)",
+    "claim": "**요구 페이징**(demand paging)은 접근이 필요한 시점에 페이지를 물리 메모리에 준비한다. 예를 들어 Linux의 일반적인 익명 매핑은 먼저 접근 가능한 가상 주소 범위를 만들고, 처음 쓰는 페이지에 실제 프레임을 할당할 수 있다. 따라서 가상 주소 범위를 확보한 크기와 RAM에 상주하는 크기는 따로 봐야 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112281,7 +112281,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**요구 페이징(demand paging)**은 접근이 필요한 시점에 페이지를 물리 메모리에 준비한다. 예를 들어 Linux의 일반적인 익명 매핑은 먼저 접근 가능한 가상 주소 범위를 만들고, 처음 쓰는 페이지에 실제 프레임을 할당할 수 있다. 따라서 가상 주소 범위를 확보한 크기와 RAM에 상주하는 크기는 따로 봐야 한다. [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 익명 메모리](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory)",
+    "claim": "**요구 페이징**(demand paging)은 접근이 필요한 시점에 페이지를 물리 메모리에 준비한다. 예를 들어 Linux의 일반적인 익명 매핑은 먼저 접근 가능한 가상 주소 범위를 만들고, 처음 쓰는 페이지에 실제 프레임을 할당할 수 있다. 따라서 가상 주소 범위를 확보한 크기와 RAM에 상주하는 크기는 따로 봐야 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112291,7 +112291,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "페이징은 가상 주소 공간을 **페이지(page)**로, 물리 메모리를 같은 크기의 **프레임(frame)**으로 나눈다. 연속된 가상 페이지를 서로 떨어진 물리 프레임에 배치할 수 있다. 주소를 변환할 때는 가상 페이지 번호(VPN)를 물리 프레임 번호(PFN)로 바꾸고 페이지 안의 오프셋은 유지한다. [OSTEP · 페이징과 주소 변환](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf)",
+    "claim": "페이징은 가상 주소 공간을 **페이지**(page)로, 물리 메모리를 같은 크기의 **프레임**(frame)으로 나눈다. 연속된 가상 페이지를 서로 떨어진 물리 프레임에 배치할 수 있다. 주소를 변환할 때는 가상 페이지 번호(VPN)를 물리 프레임 번호(PFN)로 바꾸고 페이지 안의 오프셋은 유지한다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112301,7 +112301,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "MMU는 주소 변환 정보를 캐시하는 **TLB(Translation Lookaside Buffer)**를 조회한다. TLB에 매핑이 있고 접근이 허용되면 페이지 테이블 순회를 생략한다. x86-64에서 TLB 미스가 발생하면 하드웨어가 페이지 테이블을 순회해 매핑을 찾을 수 있다. 유효한 매핑과 필요한 권한이 있으면 TLB 미스 뒤에도 접근을 계속할 수 있다. [Linux 페이지 테이블](https://docs.kernel.org/mm/page_tables.html) · [Intel SDM Vol. 3A · Caching Translation Information](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf)",
+    "claim": "MMU는 주소 변환 정보를 캐시하는 **TLB**(Translation Lookaside Buffer)를 조회한다. TLB에 매핑이 있고 접근이 허용되면 페이지 테이블 순회를 생략한다. x86-64에서 TLB 미스가 발생하면 하드웨어가 페이지 테이블을 순회해 매핑을 찾을 수 있다. 유효한 매핑과 필요한 권한이 있으면 TLB 미스 뒤에도 접근을 계속할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112311,7 +112311,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "MMU는 주소 변환 정보를 캐시하는 **TLB(Translation Lookaside Buffer)**를 조회한다. TLB에 매핑이 있고 접근이 허용되면 페이지 테이블 순회를 생략한다. x86-64에서 TLB 미스가 발생하면 하드웨어가 페이지 테이블을 순회해 매핑을 찾을 수 있다. 유효한 매핑과 필요한 권한이 있으면 TLB 미스 뒤에도 접근을 계속할 수 있다. [Linux 페이지 테이블](https://docs.kernel.org/mm/page_tables.html) · [Intel SDM Vol. 3A · Caching Translation Information](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf)",
+    "claim": "MMU는 주소 변환 정보를 캐시하는 **TLB**(Translation Lookaside Buffer)를 조회한다. TLB에 매핑이 있고 접근이 허용되면 페이지 테이블 순회를 생략한다. x86-64에서 TLB 미스가 발생하면 하드웨어가 페이지 테이블을 순회해 매핑을 찾을 수 있다. 유효한 매핑과 필요한 권한이 있으면 TLB 미스 뒤에도 접근을 계속할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -112321,7 +112321,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**다단계 페이지 테이블**은 VPN의 비트들을 단계별 인덱스로 사용한다. 상위 엔트리부터 하위 테이블을 따라가며, 기본 페이지를 매핑하는 최하위 엔트리(PTE)에서 프레임 번호와 관련 속성을 얻는다. 사용하지 않는 주소 범위는 하위 테이블을 만들지 않아 테이블 메모리를 절약할 수 있다. [Linux 페이지 테이블 계층](https://docs.kernel.org/mm/page_tables.html) · [OSTEP · Multi-level Page Tables](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf)",
+    "claim": "**다단계 페이지 테이블**은 VPN의 비트들을 단계별 인덱스로 사용한다. 상위 엔트리부터 하위 테이블을 따라가며, 기본 페이지를 매핑하는 최하위 엔트리(PTE)에서 프레임 번호와 관련 속성을 얻는다. 사용하지 않는 주소 범위는 하위 테이블을 만들지 않아 테이블 메모리를 절약할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112331,7 +112331,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**다단계 페이지 테이블**은 VPN의 비트들을 단계별 인덱스로 사용한다. 상위 엔트리부터 하위 테이블을 따라가며, 기본 페이지를 매핑하는 최하위 엔트리(PTE)에서 프레임 번호와 관련 속성을 얻는다. 사용하지 않는 주소 범위는 하위 테이블을 만들지 않아 테이블 메모리를 절약할 수 있다. [Linux 페이지 테이블 계층](https://docs.kernel.org/mm/page_tables.html) · [OSTEP · Multi-level Page Tables](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf)",
+    "claim": "**다단계 페이지 테이블**은 VPN의 비트들을 단계별 인덱스로 사용한다. 상위 엔트리부터 하위 테이블을 따라가며, 기본 페이지를 매핑하는 최하위 엔트리(PTE)에서 프레임 번호와 관련 속성을 얻는다. 사용하지 않는 주소 범위는 하위 테이블을 만들지 않아 테이블 메모리를 절약할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112341,7 +112341,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "다음은 페이지 크기가 4 KiB(`0x1000`)이고, 가상 주소 `0x004032AC`의 페이지가 PFN `0x91`에 매핑되어 있으며 접근이 허용된 경우의 계산 예다. 4 KiB에서는 주소의 하위 12비트가 오프셋이다. [Linux 페이지 프레임 번호 설명](https://docs.kernel.org/mm/page_tables.html) · [OSTEP · 가상 페이지 번호와 오프셋](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf)",
+    "claim": "다음은 페이지 크기가 4 KiB(`0x1000`)이고, 가상 주소 `0x004032AC`의 페이지가 PFN `0x91`에 매핑되어 있으며 접근이 허용된 경우의 계산 예다. 4 KiB에서는 주소의 하위 12비트가 오프셋이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112351,7 +112351,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "다음은 페이지 크기가 4 KiB(`0x1000`)이고, 가상 주소 `0x004032AC`의 페이지가 PFN `0x91`에 매핑되어 있으며 접근이 허용된 경우의 계산 예다. 4 KiB에서는 주소의 하위 12비트가 오프셋이다. [Linux 페이지 프레임 번호 설명](https://docs.kernel.org/mm/page_tables.html) · [OSTEP · 가상 페이지 번호와 오프셋](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf)",
+    "claim": "다음은 페이지 크기가 4 KiB(`0x1000`)이고, 가상 주소 `0x004032AC`의 페이지가 PFN `0x91`에 매핑되어 있으며 접근이 허용된 경우의 계산 예다. 4 KiB에서는 주소의 하위 12비트가 오프셋이다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112361,7 +112361,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "예시 페이지 프레임 매핑에서 가상 페이지 번호가 바뀌고 오프셋이 유지되는 과정이다. [OSTEP · 페이징과 주소 변환](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) · [Intel SDM Vol. 3A · Caching Translation Information](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf) · [Linux 페이지 프레임 번호 설명](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "예시 페이지 프레임 매핑에서 가상 페이지 번호가 바뀌고 오프셋이 유지되는 과정이다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112371,7 +112371,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "예시 페이지 프레임 매핑에서 가상 페이지 번호가 바뀌고 오프셋이 유지되는 과정이다. [OSTEP · 페이징과 주소 변환](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) · [Intel SDM Vol. 3A · Caching Translation Information](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf) · [Linux 페이지 프레임 번호 설명](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "예시 페이지 프레임 매핑에서 가상 페이지 번호가 바뀌고 오프셋이 유지되는 과정이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -112381,7 +112381,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "예시 페이지 프레임 매핑에서 가상 페이지 번호가 바뀌고 오프셋이 유지되는 과정이다. [OSTEP · 페이징과 주소 변환](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) · [Intel SDM Vol. 3A · Caching Translation Information](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf) · [Linux 페이지 프레임 번호 설명](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "예시 페이지 프레임 매핑에서 가상 페이지 번호가 바뀌고 오프셋이 유지되는 과정이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112391,7 +112391,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "메모리 보호에서는 읽기(R), 쓰기(W), 명령어 실행(X)을 구분한다. Linux의 `mprotect()`는 이러한 접근 유형을 매핑 권한으로 지정하며, 실제 하드웨어에서 권한이 서로 독립적인지는 아키텍처와 설정에 따라 달라진다. x86-64에서는 페이지 변환의 사용자·슈퍼바이저(U/S) 권한으로 사용자 모드의 커널 전용 매핑 접근을 막는다. 실행 금지 기능이 활성화된 경우 XD(NX) 비트는 데이터를 읽을 수 있는 페이지에서도 명령어 인출을 차단할 수 있다. [Linux `mprotect(2)`](https://man7.org/linux/man-pages/man2/mprotect.2.html) · [Intel SDM Vol. 3A · Access Rights](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf)",
+    "claim": "메모리 보호에서는 읽기(R), 쓰기(W), 명령어 실행(X)을 구분한다. Linux의 `mprotect()`는 이러한 접근 유형을 매핑 권한으로 지정하며, 실제 하드웨어에서 권한이 서로 독립적인지는 아키텍처와 설정에 따라 달라진다. x86-64에서는 페이지 변환의 사용자·슈퍼바이저(U/S) 권한으로 사용자 모드의 커널 전용 매핑 접근을 막는다. 실행 금지 기능이 활성화된 경우 XD(NX) 비트는 데이터를 읽을 수 있는 페이지에서도 명령어 인출을 차단할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112401,7 +112401,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "메모리 보호에서는 읽기(R), 쓰기(W), 명령어 실행(X)을 구분한다. Linux의 `mprotect()`는 이러한 접근 유형을 매핑 권한으로 지정하며, 실제 하드웨어에서 권한이 서로 독립적인지는 아키텍처와 설정에 따라 달라진다. x86-64에서는 페이지 변환의 사용자·슈퍼바이저(U/S) 권한으로 사용자 모드의 커널 전용 매핑 접근을 막는다. 실행 금지 기능이 활성화된 경우 XD(NX) 비트는 데이터를 읽을 수 있는 페이지에서도 명령어 인출을 차단할 수 있다. [Linux `mprotect(2)`](https://man7.org/linux/man-pages/man2/mprotect.2.html) · [Intel SDM Vol. 3A · Access Rights](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf)",
+    "claim": "메모리 보호에서는 읽기(R), 쓰기(W), 명령어 실행(X)을 구분한다. Linux의 `mprotect()`는 이러한 접근 유형을 매핑 권한으로 지정하며, 실제 하드웨어에서 권한이 서로 독립적인지는 아키텍처와 설정에 따라 달라진다. x86-64에서는 페이지 변환의 사용자·슈퍼바이저(U/S) 권한으로 사용자 모드의 커널 전용 매핑 접근을 막는다. 실행 금지 기능이 활성화된 경우 XD(NX) 비트는 데이터를 읽을 수 있는 페이지에서도 명령어 인출을 차단할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -112411,7 +112411,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "유효한 지연 할당 폴트와 접근 권한 위반의 처리 결과를 비교했다. [Linux 페이지 폴트 처리](https://docs.kernel.org/mm/page_tables.html) · [Linux `sigaction(2)` · SEGV_MAPERR와 SEGV_ACCERR](https://man7.org/linux/man-pages/man2/sigaction.2.html) · [Intel SDM Vol. 3A · Access Rights](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf)",
+    "claim": "유효한 지연 할당 폴트와 접근 권한 위반의 처리 결과를 비교했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112421,7 +112421,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "유효한 지연 할당 폴트와 접근 권한 위반의 처리 결과를 비교했다. [Linux 페이지 폴트 처리](https://docs.kernel.org/mm/page_tables.html) · [Linux `sigaction(2)` · SEGV_MAPERR와 SEGV_ACCERR](https://man7.org/linux/man-pages/man2/sigaction.2.html) · [Intel SDM Vol. 3A · Access Rights](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf)",
+    "claim": "유효한 지연 할당 폴트와 접근 권한 위반의 처리 결과를 비교했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112431,7 +112431,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "유효한 지연 할당 폴트와 접근 권한 위반의 처리 결과를 비교했다. [Linux 페이지 폴트 처리](https://docs.kernel.org/mm/page_tables.html) · [Linux `sigaction(2)` · SEGV_MAPERR와 SEGV_ACCERR](https://man7.org/linux/man-pages/man2/sigaction.2.html) · [Intel SDM Vol. 3A · Access Rights](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf)",
+    "claim": "유효한 지연 할당 폴트와 접근 권한 위반의 처리 결과를 비교했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -112441,7 +112441,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**페이지 폴트**는 CPU가 현재 매핑으로 접근을 진행할 수 없을 때 커널에 전달하는 예외다. Linux 커널은 접근이 허용된 범위라면 필요한 페이지를 준비해 명령을 재시도할 수 있다. 예를 들어 쓰기 시 복사(COW) 때문에 읽기 전용으로 둔 페이지에 허용된 쓰기가 발생하면, 커널은 쓰기 가능한 매핑을 준비한다. 사용자 주소가 매핑되지 않았거나 매핑이 해당 접근을 허용하지 않으면 Linux는 현재 스레드에 `SIGSEGV`를 전달한다. [Linux 페이지 폴트 처리](https://docs.kernel.org/mm/page_tables.html) · [Linux `sigaction(2)` · SEGV_MAPERR와 SEGV_ACCERR](https://man7.org/linux/man-pages/man2/sigaction.2.html)",
+    "claim": "**페이지 폴트**는 CPU가 현재 매핑으로 접근을 진행할 수 없을 때 커널에 전달하는 예외다. Linux 커널은 접근이 허용된 범위라면 필요한 페이지를 준비해 명령을 재시도할 수 있다. 예를 들어 쓰기 시 복사(COW) 때문에 읽기 전용으로 둔 페이지에 허용된 쓰기가 발생하면, 커널은 쓰기 가능한 매핑을 준비한다. 사용자 주소가 매핑되지 않았거나 매핑이 해당 접근을 허용하지 않으면 Linux는 현재 스레드에 `SIGSEGV`를 전달한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112451,7 +112451,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "**페이지 폴트**는 CPU가 현재 매핑으로 접근을 진행할 수 없을 때 커널에 전달하는 예외다. Linux 커널은 접근이 허용된 범위라면 필요한 페이지를 준비해 명령을 재시도할 수 있다. 예를 들어 쓰기 시 복사(COW) 때문에 읽기 전용으로 둔 페이지에 허용된 쓰기가 발생하면, 커널은 쓰기 가능한 매핑을 준비한다. 사용자 주소가 매핑되지 않았거나 매핑이 해당 접근을 허용하지 않으면 Linux는 현재 스레드에 `SIGSEGV`를 전달한다. [Linux 페이지 폴트 처리](https://docs.kernel.org/mm/page_tables.html) · [Linux `sigaction(2)` · SEGV_MAPERR와 SEGV_ACCERR](https://man7.org/linux/man-pages/man2/sigaction.2.html)",
+    "claim": "**페이지 폴트**는 CPU가 현재 매핑으로 접근을 진행할 수 없을 때 커널에 전달하는 예외다. Linux 커널은 접근이 허용된 범위라면 필요한 페이지를 준비해 명령을 재시도할 수 있다. 예를 들어 쓰기 시 복사(COW) 때문에 읽기 전용으로 둔 페이지에 허용된 쓰기가 발생하면, 커널은 쓰기 가능한 매핑을 준비한다. 사용자 주소가 매핑되지 않았거나 매핑이 해당 접근을 허용하지 않으면 Linux는 현재 스레드에 `SIGSEGV`를 전달한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112461,7 +112461,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "Linux에서 RSS는 상주 메모리 크기를 나타내며, `getrusage()`는 페이지 폴트를 I/O 필요 여부에 따라 minor와 major로 센다. 두 지표의 해석 예시는 [메모리 관리와 가상 메모리 면접 문서](../interview/operation-system-interview/04_memory_management_and_virtual_memory.md)에 있다. [Linux `/proc` · VmRSS](https://docs.kernel.org/filesystems/proc.html) · [Linux `getrusage(2)`](https://man7.org/linux/man-pages/man2/getrusage.2.html)",
+    "claim": "Linux에서 RSS는 상주 메모리 크기를 나타내며, `getrusage()`는 페이지 폴트를 I/O 필요 여부에 따라 minor와 major로 센다. 두 지표의 해석 예시는 [메모리 관리와 가상 메모리 면접 문서](../interview/operation-system-interview/04_memory_management_and_virtual_memory.md)에 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112471,7 +112471,7 @@
   },
   {
     "page": "operating-system/04_understanding_memory_management_and_paging.md",
-    "claim": "Linux에서 RSS는 상주 메모리 크기를 나타내며, `getrusage()`는 페이지 폴트를 I/O 필요 여부에 따라 minor와 major로 센다. 두 지표의 해석 예시는 [메모리 관리와 가상 메모리 면접 문서](../interview/operation-system-interview/04_memory_management_and_virtual_memory.md)에 있다. [Linux `/proc` · VmRSS](https://docs.kernel.org/filesystems/proc.html) · [Linux `getrusage(2)`](https://man7.org/linux/man-pages/man2/getrusage.2.html)",
+    "claim": "Linux에서 RSS는 상주 메모리 크기를 나타내며, `getrusage()`는 페이지 폴트를 I/O 필요 여부에 따라 minor와 major로 센다. 두 지표의 해석 예시는 [메모리 관리와 가상 메모리 면접 문서](../interview/operation-system-interview/04_memory_management_and_virtual_memory.md)에 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112591,7 +112591,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**동시성**은 여러 작업이 겹치는 시간 동안 진행될 수 있게 실행을 구성하는 성질이다. 코어 하나에서도 스케줄러가 두 스레드를 번갈아 실행하면 두 작업이 동시적으로 진행된다. **병렬성**은 여러 작업이 실제로 같은 시점에 실행되는 성질이다. 실행 가능한 두 스레드를 서로 다른 코어에 배치하면 CPU에서 병렬로 처리할 수 있다. [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "**동시성**은 여러 작업이 겹치는 시간 동안 진행될 수 있게 실행을 구성하는 성질이다. 코어 하나에서도 스케줄러가 두 스레드를 번갈아 실행하면 두 작업이 동시적으로 진행된다. **병렬성**은 여러 작업이 실제로 같은 시점에 실행되는 성질이다. 실행 가능한 두 스레드를 서로 다른 코어에 배치하면 CPU에서 병렬로 처리할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "동시성과 병렬성의 실행 모델",
     "source": {
@@ -112601,7 +112601,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**동시성**은 여러 작업이 겹치는 시간 동안 진행될 수 있게 실행을 구성하는 성질이다. 코어 하나에서도 스케줄러가 두 스레드를 번갈아 실행하면 두 작업이 동시적으로 진행된다. **병렬성**은 여러 작업이 실제로 같은 시점에 실행되는 성질이다. 실행 가능한 두 스레드를 서로 다른 코어에 배치하면 CPU에서 병렬로 처리할 수 있다. [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "**동시성**은 여러 작업이 겹치는 시간 동안 진행될 수 있게 실행을 구성하는 성질이다. 코어 하나에서도 스케줄러가 두 스레드를 번갈아 실행하면 두 작업이 동시적으로 진행된다. **병렬성**은 여러 작업이 실제로 같은 시점에 실행되는 성질이다. 실행 가능한 두 스레드를 서로 다른 코어에 배치하면 CPU에서 병렬로 처리할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112611,7 +112611,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**동시성**은 여러 작업이 겹치는 시간 동안 진행될 수 있게 실행을 구성하는 성질이다. 코어 하나에서도 스케줄러가 두 스레드를 번갈아 실행하면 두 작업이 동시적으로 진행된다. **병렬성**은 여러 작업이 실제로 같은 시점에 실행되는 성질이다. 실행 가능한 두 스레드를 서로 다른 코어에 배치하면 CPU에서 병렬로 처리할 수 있다. [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "**동시성**은 여러 작업이 겹치는 시간 동안 진행될 수 있게 실행을 구성하는 성질이다. 코어 하나에서도 스케줄러가 두 스레드를 번갈아 실행하면 두 작업이 동시적으로 진행된다. **병렬성**은 여러 작업이 실제로 같은 시점에 실행되는 성질이다. 실행 가능한 두 스레드를 서로 다른 코어에 배치하면 CPU에서 병렬로 처리할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112621,7 +112621,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "같은 두 작업이 CPU 시간을 나눠 쓰거나 서로 다른 코어에서 병렬로 실행되는 예다. [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "같은 두 작업이 CPU 시간을 나눠 쓰거나 서로 다른 코어에서 병렬로 실행되는 예다.",
     "checked_on": "2026-11-26",
     "applies_to": "동시성과 병렬성의 실행 모델",
     "source": {
@@ -112631,7 +112631,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "같은 두 작업이 CPU 시간을 나눠 쓰거나 서로 다른 코어에서 병렬로 실행되는 예다. [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "같은 두 작업이 CPU 시간을 나눠 쓰거나 서로 다른 코어에서 병렬로 실행되는 예다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112641,7 +112641,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "같은 두 작업이 CPU 시간을 나눠 쓰거나 서로 다른 코어에서 병렬로 실행되는 예다. [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "같은 두 작업이 CPU 시간을 나눠 쓰거나 서로 다른 코어에서 병렬로 실행되는 예다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112651,7 +112651,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "예를 들어 요청 A가 소켓 응답을 기다리는 동안 요청 B가 실행될 수 있다. 요청을 함께 진행시키는 데는 코어 하나로도 충분할 수 있다. 독립된 CPU 계산 두 개를 같은 시간에 실행하려면 실행 자원도 둘 이상 필요하다. 코어 수와 별개로, 공유 상태에 접근하는 코드에는 실행 순서에 따른 오류가 생길 수 있다. 준비 큐와 선점 예제는 [CPU 스케줄링과 동기화](03_understanding_scheduling_ipc_and_synchronization.md)에서 이어서 볼 수 있다. [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §26.3 경쟁 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "예를 들어 요청 A가 소켓 응답을 기다리는 동안 요청 B가 실행될 수 있다. 요청을 함께 진행시키는 데는 코어 하나로도 충분할 수 있다. 독립된 CPU 계산 두 개를 같은 시간에 실행하려면 실행 자원도 둘 이상 필요하다. 코어 수와 별개로, 공유 상태에 접근하는 코드에는 실행 순서에 따른 오류가 생길 수 있다. 준비 큐와 선점 예제는 [CPU 스케줄링과 동기화](03_understanding_scheduling_ipc_and_synchronization.md)에서 이어서 볼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112661,7 +112661,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "예를 들어 요청 A가 소켓 응답을 기다리는 동안 요청 B가 실행될 수 있다. 요청을 함께 진행시키는 데는 코어 하나로도 충분할 수 있다. 독립된 CPU 계산 두 개를 같은 시간에 실행하려면 실행 자원도 둘 이상 필요하다. 코어 수와 별개로, 공유 상태에 접근하는 코드에는 실행 순서에 따른 오류가 생길 수 있다. 준비 큐와 선점 예제는 [CPU 스케줄링과 동기화](03_understanding_scheduling_ipc_and_synchronization.md)에서 이어서 볼 수 있다. [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §26.3 경쟁 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf)",
+    "claim": "예를 들어 요청 A가 소켓 응답을 기다리는 동안 요청 B가 실행될 수 있다. 요청을 함께 진행시키는 데는 코어 하나로도 충분할 수 있다. 독립된 CPU 계산 두 개를 같은 시간에 실행하려면 실행 자원도 둘 이상 필요하다. 코어 수와 별개로, 공유 상태에 접근하는 코드에는 실행 순서에 따른 오류가 생길 수 있다. 준비 큐와 선점 예제는 [CPU 스케줄링과 동기화](03_understanding_scheduling_ipc_and_synchronization.md)에서 이어서 볼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112671,7 +112671,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**원자성**은 공유 상태의 한 연산이 다른 실행 주체에게 중간 상태로 드러나지 않고 한 단계처럼 수행되는 성질이다. 카운터 증가처럼 읽기·계산·쓰기로 이루어진 연산에는 원자적 증가 연산을 쓸 수 있다. 큐의 항목과 개수처럼 함께 바꿔야 하는 상태라면 같은 뮤텍스로 전체 임계 구역을 보호한다. 여기서 다루는 원자성의 범위는 스레드가 관찰하는 메모리 갱신이다. [OSTEP §26.3 공유 카운터와 원자성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [POSIX pthread_mutex_lock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html)",
+    "claim": "**원자성**은 공유 상태의 한 연산이 다른 실행 주체에게 중간 상태로 드러나지 않고 한 단계처럼 수행되는 성질이다. 카운터 증가처럼 읽기·계산·쓰기로 이루어진 연산에는 원자적 증가 연산을 쓸 수 있다. 큐의 항목과 개수처럼 함께 바꿔야 하는 상태라면 같은 뮤텍스로 전체 임계 구역을 보호한다. 여기서 다루는 원자성의 범위는 스레드가 관찰하는 메모리 갱신이다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112681,7 +112681,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**원자성**은 공유 상태의 한 연산이 다른 실행 주체에게 중간 상태로 드러나지 않고 한 단계처럼 수행되는 성질이다. 카운터 증가처럼 읽기·계산·쓰기로 이루어진 연산에는 원자적 증가 연산을 쓸 수 있다. 큐의 항목과 개수처럼 함께 바꿔야 하는 상태라면 같은 뮤텍스로 전체 임계 구역을 보호한다. 여기서 다루는 원자성의 범위는 스레드가 관찰하는 메모리 갱신이다. [OSTEP §26.3 공유 카운터와 원자성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [POSIX pthread_mutex_lock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html)",
+    "claim": "**원자성**은 공유 상태의 한 연산이 다른 실행 주체에게 중간 상태로 드러나지 않고 한 단계처럼 수행되는 성질이다. 카운터 증가처럼 읽기·계산·쓰기로 이루어진 연산에는 원자적 증가 연산을 쓸 수 있다. 큐의 항목과 개수처럼 함께 바꿔야 하는 상태라면 같은 뮤텍스로 전체 임계 구역을 보호한다. 여기서 다루는 원자성의 범위는 스레드가 관찰하는 메모리 갱신이다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -112691,7 +112691,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**동기화**는 여러 실행 주체가 공유 상태를 접근하는 순서나 조건을 맞추는 일이다. 뮤텍스는 동시에 같은 임계 구역으로 들어가는 일을 막고, 조건 변수는 큐에 항목이 생기는 등 필요한 상태가 될 때까지 작업을 기다리게 할 수 있다. 여러 락을 사용할 때는 T1이 A를 가진 채 B를 기다리고 T2가 B를 가진 채 A를 기다리는 교착 상태를 살핀다. 모든 경로가 같은 순서로 두 락을 획득하면 이런 순환 대기를 막을 수 있다. [POSIX pthread_cond_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [OSTEP §32.3 교착 상태와 락 순서](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)",
+    "claim": "**동기화**는 여러 실행 주체가 공유 상태를 접근하는 순서나 조건을 맞추는 일이다. 뮤텍스는 동시에 같은 임계 구역으로 들어가는 일을 막고, 조건 변수는 큐에 항목이 생기는 등 필요한 상태가 될 때까지 작업을 기다리게 할 수 있다. 여러 락을 사용할 때는 T1이 A를 가진 채 B를 기다리고 T2가 B를 가진 채 A를 기다리는 교착 상태를 살핀다. 모든 경로가 같은 순서로 두 락을 획득하면 이런 순환 대기를 막을 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "POSIX Programmer’s Manual",
     "source": {
@@ -112701,7 +112701,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**동기화**는 여러 실행 주체가 공유 상태를 접근하는 순서나 조건을 맞추는 일이다. 뮤텍스는 동시에 같은 임계 구역으로 들어가는 일을 막고, 조건 변수는 큐에 항목이 생기는 등 필요한 상태가 될 때까지 작업을 기다리게 할 수 있다. 여러 락을 사용할 때는 T1이 A를 가진 채 B를 기다리고 T2가 B를 가진 채 A를 기다리는 교착 상태를 살핀다. 모든 경로가 같은 순서로 두 락을 획득하면 이런 순환 대기를 막을 수 있다. [POSIX pthread_cond_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [OSTEP §32.3 교착 상태와 락 순서](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)",
+    "claim": "**동기화**는 여러 실행 주체가 공유 상태를 접근하는 순서나 조건을 맞추는 일이다. 뮤텍스는 동시에 같은 임계 구역으로 들어가는 일을 막고, 조건 변수는 큐에 항목이 생기는 등 필요한 상태가 될 때까지 작업을 기다리게 할 수 있다. 여러 락을 사용할 때는 T1이 A를 가진 채 B를 기다리고 T2가 B를 가진 채 A를 기다리는 교착 상태를 살핀다. 모든 경로가 같은 순서로 두 락을 획득하면 이런 순환 대기를 막을 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112711,7 +112711,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데이터를 담는다. 저장 장치는 파일을 보존하고, 네트워크 인터페이스는 패킷을 송수신한다. 커널은 스케줄러, 메모리 관리자, 파일 시스템, 드라이버를 통해 이 자원을 여러 실행 주체에 제공한다. 장치가 전송을 맡는 경우의 데이터 경로는 [인터럽트와 DMA](01_understanding_interrupts_dma_and_device_io.md)에서 볼 수 있다. [OSTEP §4 프로세스의 추상화](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §36.2 시스템 구조와 I/O 장치](https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf) · [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer)",
+    "claim": "CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데이터를 담는다. 저장 장치는 파일을 보존하고, 네트워크 인터페이스는 패킷을 송수신한다. 커널은 스케줄러, 메모리 관리자, 파일 시스템, 드라이버를 통해 이 자원을 여러 실행 주체에 제공한다. 장치가 전송을 맡는 경우의 데이터 경로는 [인터럽트와 DMA](01_understanding_interrupts_dma_and_device_io.md)에서 볼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112721,7 +112721,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데이터를 담는다. 저장 장치는 파일을 보존하고, 네트워크 인터페이스는 패킷을 송수신한다. 커널은 스케줄러, 메모리 관리자, 파일 시스템, 드라이버를 통해 이 자원을 여러 실행 주체에 제공한다. 장치가 전송을 맡는 경우의 데이터 경로는 [인터럽트와 DMA](01_understanding_interrupts_dma_and_device_io.md)에서 볼 수 있다. [OSTEP §4 프로세스의 추상화](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §36.2 시스템 구조와 I/O 장치](https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf) · [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer)",
+    "claim": "CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데이터를 담는다. 저장 장치는 파일을 보존하고, 네트워크 인터페이스는 패킷을 송수신한다. 커널은 스케줄러, 메모리 관리자, 파일 시스템, 드라이버를 통해 이 자원을 여러 실행 주체에 제공한다. 장치가 전송을 맡는 경우의 데이터 경로는 [인터럽트와 DMA](01_understanding_interrupts_dma_and_device_io.md)에서 볼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112731,7 +112731,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데이터를 담는다. 저장 장치는 파일을 보존하고, 네트워크 인터페이스는 패킷을 송수신한다. 커널은 스케줄러, 메모리 관리자, 파일 시스템, 드라이버를 통해 이 자원을 여러 실행 주체에 제공한다. 장치가 전송을 맡는 경우의 데이터 경로는 [인터럽트와 DMA](01_understanding_interrupts_dma_and_device_io.md)에서 볼 수 있다. [OSTEP §4 프로세스의 추상화](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §36.2 시스템 구조와 I/O 장치](https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf) · [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer)",
+    "claim": "CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데이터를 담는다. 저장 장치는 파일을 보존하고, 네트워크 인터페이스는 패킷을 송수신한다. 커널은 스케줄러, 메모리 관리자, 파일 시스템, 드라이버를 통해 이 자원을 여러 실행 주체에 제공한다. 장치가 전송을 맡는 경우의 데이터 경로는 [인터럽트와 DMA](01_understanding_interrupts_dma_and_device_io.md)에서 볼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112741,7 +112741,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "실행 파일을 띄우면 운영체제는 실행 중인 프로그램을 **프로세스**로 관리한다. 같은 실행 파일을 두 번 띄워도 각 프로세스는 별도의 실행 상태와 주소 공간을 가질 수 있다. 한 프로세스 안의 스레드는 주소 공간을 함께 쓰면서도 각각 프로그램 카운터, 레지스터 상태, 호출 스택을 갖는다. 프로세스를 프로그램의 실행 중인 ‘아바타’로 떠올리면, 디스크에 보관된 파일과 실행에 필요한 상태를 구분하기 쉽다. [OSTEP §4.1–4.3 프로세스와 생성](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §26 스레드의 실행 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [Linux 커널 · Process Addresses](https://docs.kernel.org/mm/process_addrs.html)",
+    "claim": "실행 파일을 띄우면 운영체제는 실행 중인 프로그램을 **프로세스**로 관리한다. 같은 실행 파일을 두 번 띄워도 각 프로세스는 별도의 실행 상태와 주소 공간을 가질 수 있다. 한 프로세스 안의 스레드는 주소 공간을 함께 쓰면서도 각각 프로그램 카운터, 레지스터 상태, 호출 스택을 갖는다. 프로세스를 프로그램의 실행 중인 ‘아바타’로 떠올리면, 디스크에 보관된 파일과 실행에 필요한 상태를 구분하기 쉽다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112751,7 +112751,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "실행 파일을 띄우면 운영체제는 실행 중인 프로그램을 **프로세스**로 관리한다. 같은 실행 파일을 두 번 띄워도 각 프로세스는 별도의 실행 상태와 주소 공간을 가질 수 있다. 한 프로세스 안의 스레드는 주소 공간을 함께 쓰면서도 각각 프로그램 카운터, 레지스터 상태, 호출 스택을 갖는다. 프로세스를 프로그램의 실행 중인 ‘아바타’로 떠올리면, 디스크에 보관된 파일과 실행에 필요한 상태를 구분하기 쉽다. [OSTEP §4.1–4.3 프로세스와 생성](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §26 스레드의 실행 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [Linux 커널 · Process Addresses](https://docs.kernel.org/mm/process_addrs.html)",
+    "claim": "실행 파일을 띄우면 운영체제는 실행 중인 프로그램을 **프로세스**로 관리한다. 같은 실행 파일을 두 번 띄워도 각 프로세스는 별도의 실행 상태와 주소 공간을 가질 수 있다. 한 프로세스 안의 스레드는 주소 공간을 함께 쓰면서도 각각 프로그램 카운터, 레지스터 상태, 호출 스택을 갖는다. 프로세스를 프로그램의 실행 중인 ‘아바타’로 떠올리면, 디스크에 보관된 파일과 실행에 필요한 상태를 구분하기 쉽다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112761,7 +112761,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "실행 파일을 띄우면 운영체제는 실행 중인 프로그램을 **프로세스**로 관리한다. 같은 실행 파일을 두 번 띄워도 각 프로세스는 별도의 실행 상태와 주소 공간을 가질 수 있다. 한 프로세스 안의 스레드는 주소 공간을 함께 쓰면서도 각각 프로그램 카운터, 레지스터 상태, 호출 스택을 갖는다. 프로세스를 프로그램의 실행 중인 ‘아바타’로 떠올리면, 디스크에 보관된 파일과 실행에 필요한 상태를 구분하기 쉽다. [OSTEP §4.1–4.3 프로세스와 생성](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §26 스레드의 실행 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [Linux 커널 · Process Addresses](https://docs.kernel.org/mm/process_addrs.html)",
+    "claim": "실행 파일을 띄우면 운영체제는 실행 중인 프로그램을 **프로세스**로 관리한다. 같은 실행 파일을 두 번 띄워도 각 프로세스는 별도의 실행 상태와 주소 공간을 가질 수 있다. 한 프로세스 안의 스레드는 주소 공간을 함께 쓰면서도 각각 프로그램 카운터, 레지스터 상태, 호출 스택을 갖는다. 프로세스를 프로그램의 실행 중인 ‘아바타’로 떠올리면, 디스크에 보관된 파일과 실행에 필요한 상태를 구분하기 쉽다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112771,7 +112771,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "‘국가와 국민’에 비유하면, 운영체제는 자원 이용 규칙을 집행하고 프로세스는 규칙에 따라 파일이나 장치의 사용을 요청하는 주체에 가깝다. 실제 시스템에서 요청의 통로는 **시스템 콜**이다. 예를 들어 앱이 파일을 열 때 Linux의 `open()`은 접근이 허용되면 파일 디스크립터를 반환한다. 접근 권한이 없으면 `EACCES` 같은 오류를 받을 수 있다. [OSTEP §6.2 보호 모드와 시스템 콜](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux open(2) · 반환값과 EACCES](https://man7.org/linux/man-pages/man2/open.2.html)",
+    "claim": "‘국가와 국민’에 비유하면, 운영체제는 자원 이용 규칙을 집행하고 프로세스는 규칙에 따라 파일이나 장치의 사용을 요청하는 주체에 가깝다. 실제 시스템에서 요청의 통로는 **시스템 콜**이다. 예를 들어 앱이 파일을 열 때 Linux의 `open()`은 접근이 허용되면 파일 디스크립터를 반환한다. 접근 권한이 없으면 `EACCES` 같은 오류를 받을 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112781,7 +112781,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "‘국가와 국민’에 비유하면, 운영체제는 자원 이용 규칙을 집행하고 프로세스는 규칙에 따라 파일이나 장치의 사용을 요청하는 주체에 가깝다. 실제 시스템에서 요청의 통로는 **시스템 콜**이다. 예를 들어 앱이 파일을 열 때 Linux의 `open()`은 접근이 허용되면 파일 디스크립터를 반환한다. 접근 권한이 없으면 `EACCES` 같은 오류를 받을 수 있다. [OSTEP §6.2 보호 모드와 시스템 콜](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux open(2) · 반환값과 EACCES](https://man7.org/linux/man-pages/man2/open.2.html)",
+    "claim": "‘국가와 국민’에 비유하면, 운영체제는 자원 이용 규칙을 집행하고 프로세스는 규칙에 따라 파일이나 장치의 사용을 요청하는 주체에 가깝다. 실제 시스템에서 요청의 통로는 **시스템 콜**이다. 예를 들어 앱이 파일을 열 때 Linux의 `open()`은 접근이 허용되면 파일 디스크립터를 반환한다. 접근 권한이 없으면 `EACCES` 같은 오류를 받을 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112791,7 +112791,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "이미 열어 둔 파일을 `read(fd, buf, len)`으로 읽을 때는 커널이 디스크립터를 통해 열린 대상을 찾고, 읽은 데이터를 사용자 버퍼에 돌려준다. 성공하면 요청한 크기보다 적은 바이트가 반환될 수도 있다. 파일을 여는 권한과 읽기 요청의 결과를 따로 확인하면, 권한 오류와 EOF를 구분할 수 있다. [Linux open(2) · 파일 디스크립터](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2) · 동작과 반환값](https://man7.org/linux/man-pages/man2/read.2.html)",
+    "claim": "이미 열어 둔 파일을 `read(fd, buf, len)`으로 읽을 때는 커널이 디스크립터를 통해 열린 대상을 찾고, 읽은 데이터를 사용자 버퍼에 돌려준다. 성공하면 요청한 크기보다 적은 바이트가 반환될 수도 있다. 파일을 여는 권한과 읽기 요청의 결과를 따로 확인하면, 권한 오류와 EOF를 구분할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112801,7 +112801,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "이미 열어 둔 파일을 `read(fd, buf, len)`으로 읽을 때는 커널이 디스크립터를 통해 열린 대상을 찾고, 읽은 데이터를 사용자 버퍼에 돌려준다. 성공하면 요청한 크기보다 적은 바이트가 반환될 수도 있다. 파일을 여는 권한과 읽기 요청의 결과를 따로 확인하면, 권한 오류와 EOF를 구분할 수 있다. [Linux open(2) · 파일 디스크립터](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2) · 동작과 반환값](https://man7.org/linux/man-pages/man2/read.2.html)",
+    "claim": "이미 열어 둔 파일을 `read(fd, buf, len)`으로 읽을 때는 커널이 디스크립터를 통해 열린 대상을 찾고, 읽은 데이터를 사용자 버퍼에 돌려준다. 성공하면 요청한 크기보다 적은 바이트가 반환될 수도 있다. 파일을 여는 권한과 읽기 요청의 결과를 따로 확인하면, 권한 오류와 EOF를 구분할 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112811,7 +112811,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "파일 읽기를 따라가며 사용자 모드에서 커널 모드로 진입하고 돌아오는 경로를 표시했다. [OSTEP §6.2 보호 모드와 시스템 콜](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux open(2) · 파일 디스크립터](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2) · 동작과 반환값](https://man7.org/linux/man-pages/man2/read.2.html)",
+    "claim": "파일 읽기를 따라가며 사용자 모드에서 커널 모드로 진입하고 돌아오는 경로를 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112821,7 +112821,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "파일 읽기를 따라가며 사용자 모드에서 커널 모드로 진입하고 돌아오는 경로를 표시했다. [OSTEP §6.2 보호 모드와 시스템 콜](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux open(2) · 파일 디스크립터](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2) · 동작과 반환값](https://man7.org/linux/man-pages/man2/read.2.html)",
+    "claim": "파일 읽기를 따라가며 사용자 모드에서 커널 모드로 진입하고 돌아오는 경로를 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112831,7 +112831,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "파일 읽기를 따라가며 사용자 모드에서 커널 모드로 진입하고 돌아오는 경로를 표시했다. [OSTEP §6.2 보호 모드와 시스템 콜](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux open(2) · 파일 디스크립터](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2) · 동작과 반환값](https://man7.org/linux/man-pages/man2/read.2.html)",
+    "claim": "파일 읽기를 따라가며 사용자 모드에서 커널 모드로 진입하고 돌아오는 경로를 표시했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux man-pages의 해당 호출 또는 파일 인터페이스",
     "source": {
@@ -112841,7 +112841,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**사용자 모드**에서는 애플리케이션이 자신의 주소 공간에 허용된 접근과 일반 명령을 실행한다. **커널 모드**에서는 운영체제가 페이지 테이블과 장치 접근처럼 높은 권한이 필요한 작업을 처리한다. 시스템 콜은 정해진 진입점을 통해 실행을 커널로 넘긴다. 커널은 요청을 처리한 뒤 반환 경로를 거쳐 사용자 코드 실행을 이어갈 수 있다. 장치 인터럽트도 별도의 경로로 커널에 진입한다. 권한 모드 전환은 더 높은 권한의 코드를 실행할 수 있게 바꾸는 일이고, 문맥 교환은 CPU에 실행시킬 스레드를 바꾸는 일이다. [OSTEP §6.2–6.3 보호 모드와 실행 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux 커널 · 시스템 콜과 인터럽트 진입](https://docs.kernel.org/core-api/entry.html)",
+    "claim": "**사용자 모드**에서는 애플리케이션이 자신의 주소 공간에 허용된 접근과 일반 명령을 실행한다. **커널 모드**에서는 운영체제가 페이지 테이블과 장치 접근처럼 높은 권한이 필요한 작업을 처리한다. 시스템 콜은 정해진 진입점을 통해 실행을 커널로 넘긴다. 커널은 요청을 처리한 뒤 반환 경로를 거쳐 사용자 코드 실행을 이어갈 수 있다. 장치 인터럽트도 별도의 경로로 커널에 진입한다. 권한 모드 전환은 더 높은 권한의 코드를 실행할 수 있게 바꾸는 일이고, 문맥 교환은 CPU에 실행시킬 스레드를 바꾸는 일이다.",
     "checked_on": "2026-11-26",
     "applies_to": "OSTEP의 운영체제 설명 및 예제 모델",
     "source": {
@@ -112851,7 +112851,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**사용자 모드**에서는 애플리케이션이 자신의 주소 공간에 허용된 접근과 일반 명령을 실행한다. **커널 모드**에서는 운영체제가 페이지 테이블과 장치 접근처럼 높은 권한이 필요한 작업을 처리한다. 시스템 콜은 정해진 진입점을 통해 실행을 커널로 넘긴다. 커널은 요청을 처리한 뒤 반환 경로를 거쳐 사용자 코드 실행을 이어갈 수 있다. 장치 인터럽트도 별도의 경로로 커널에 진입한다. 권한 모드 전환은 더 높은 권한의 코드를 실행할 수 있게 바꾸는 일이고, 문맥 교환은 CPU에 실행시킬 스레드를 바꾸는 일이다. [OSTEP §6.2–6.3 보호 모드와 실행 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux 커널 · 시스템 콜과 인터럽트 진입](https://docs.kernel.org/core-api/entry.html)",
+    "claim": "**사용자 모드**에서는 애플리케이션이 자신의 주소 공간에 허용된 접근과 일반 명령을 실행한다. **커널 모드**에서는 운영체제가 페이지 테이블과 장치 접근처럼 높은 권한이 필요한 작업을 처리한다. 시스템 콜은 정해진 진입점을 통해 실행을 커널로 넘긴다. 커널은 요청을 처리한 뒤 반환 경로를 거쳐 사용자 코드 실행을 이어갈 수 있다. 장치 인터럽트도 별도의 경로로 커널에 진입한다. 권한 모드 전환은 더 높은 권한의 코드를 실행할 수 있게 바꾸는 일이고, 문맥 교환은 CPU에 실행시킬 스레드를 바꾸는 일이다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112861,7 +112861,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**시스템 가상화**는 게스트 운영체제가 사용할 vCPU, 메모리, 장치를 갖춘 가상 머신을 제공한다. 예를 들어 Linux 호스트에서 QEMU는 가상 머신을 구성하고 KVM을 가속기로 사용할 수 있다. KVM API로 가상 CPU를 만들고 실행하며, 일부 장치 처리가 필요하면 가상 머신을 관리하는 호스트 구성 요소가 제어를 받는다. [QEMU · 시스템 에뮬레이션 소개](https://www.qemu.org/docs/master/system/introduction.html) · [Linux KVM API · 가상 CPU 생성과 KVM_RUN](https://docs.kernel.org/virt/kvm/api.html)",
+    "claim": "**시스템 가상화**는 게스트 운영체제가 사용할 vCPU, 메모리, 장치를 갖춘 가상 머신을 제공한다. 예를 들어 Linux 호스트에서 QEMU는 가상 머신을 구성하고 KVM을 가속기로 사용할 수 있다. KVM API로 가상 CPU를 만들고 실행하며, 일부 장치 처리가 필요하면 가상 머신을 관리하는 호스트 구성 요소가 제어를 받는다.",
     "checked_on": "2026-11-26",
     "applies_to": "QEMU 시스템 에뮬레이션과 KVM 가속 사용 시",
     "source": {
@@ -112871,7 +112871,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "**시스템 가상화**는 게스트 운영체제가 사용할 vCPU, 메모리, 장치를 갖춘 가상 머신을 제공한다. 예를 들어 Linux 호스트에서 QEMU는 가상 머신을 구성하고 KVM을 가속기로 사용할 수 있다. KVM API로 가상 CPU를 만들고 실행하며, 일부 장치 처리가 필요하면 가상 머신을 관리하는 호스트 구성 요소가 제어를 받는다. [QEMU · 시스템 에뮬레이션 소개](https://www.qemu.org/docs/master/system/introduction.html) · [Linux KVM API · 가상 CPU 생성과 KVM_RUN](https://docs.kernel.org/virt/kvm/api.html)",
+    "claim": "**시스템 가상화**는 게스트 운영체제가 사용할 vCPU, 메모리, 장치를 갖춘 가상 머신을 제공한다. 예를 들어 Linux 호스트에서 QEMU는 가상 머신을 구성하고 KVM을 가속기로 사용할 수 있다. KVM API로 가상 CPU를 만들고 실행하며, 일부 장치 처리가 필요하면 가상 머신을 관리하는 호스트 구성 요소가 제어를 받는다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112881,7 +112881,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "게스트의 앱과 커널도 각각 사용자 모드와 커널 모드로 나뉜다. Intel VT-x를 예로 들면, 게스트 커널은 VMX non-root에서 높은 권한 수준으로 실행될 수 있다. VMX root/non-root와 사용자/커널 권한 수준은 별개의 구분이다. 그래서 게스트 커널이 자기 프로세스의 시스템 콜을 처리하는 경우와, 가상화 설정에 따라 게스트 실행이 호스트로 넘어가는 VM exit를 구분해야 한다. [Intel · Privilege domains and VMX transitions](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux KVM API · kvm_run의 exit_reason](https://docs.kernel.org/virt/kvm/api.html#the-kvm-run-structure)",
+    "claim": "게스트의 앱과 커널도 각각 사용자 모드와 커널 모드로 나뉜다. Intel VT-x를 예로 들면, 게스트 커널은 VMX non-root에서 높은 권한 수준으로 실행될 수 있다. VMX root/non-root와 사용자/커널 권한 수준은 별개의 구분이다. 그래서 게스트 커널이 자기 프로세스의 시스템 콜을 처리하는 경우와, 가상화 설정에 따라 게스트 실행이 호스트로 넘어가는 VM exit를 구분해야 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -112891,7 +112891,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "게스트의 앱과 커널도 각각 사용자 모드와 커널 모드로 나뉜다. Intel VT-x를 예로 들면, 게스트 커널은 VMX non-root에서 높은 권한 수준으로 실행될 수 있다. VMX root/non-root와 사용자/커널 권한 수준은 별개의 구분이다. 그래서 게스트 커널이 자기 프로세스의 시스템 콜을 처리하는 경우와, 가상화 설정에 따라 게스트 실행이 호스트로 넘어가는 VM exit를 구분해야 한다. [Intel · Privilege domains and VMX transitions](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux KVM API · kvm_run의 exit_reason](https://docs.kernel.org/virt/kvm/api.html#the-kvm-run-structure)",
+    "claim": "게스트의 앱과 커널도 각각 사용자 모드와 커널 모드로 나뉜다. Intel VT-x를 예로 들면, 게스트 커널은 VMX non-root에서 높은 권한 수준으로 실행될 수 있다. VMX root/non-root와 사용자/커널 권한 수준은 별개의 구분이다. 그래서 게스트 커널이 자기 프로세스의 시스템 콜을 처리하는 경우와, 가상화 설정에 따라 게스트 실행이 호스트로 넘어가는 VM exit를 구분해야 한다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112901,7 +112901,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "게스트 내부의 권한 모드 전환과 게스트에서 호스트로 제어가 넘어가는 VM exit를 구분했다. [QEMU · 시스템 에뮬레이션 소개](https://www.qemu.org/docs/master/system/introduction.html) · [Intel · Privilege domains and VMX transitions](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux KVM API · kvm_run의 exit_reason](https://docs.kernel.org/virt/kvm/api.html#the-kvm-run-structure)",
+    "claim": "게스트 내부의 권한 모드 전환과 게스트에서 호스트로 제어가 넘어가는 VM exit를 구분했다.",
     "checked_on": "2026-11-26",
     "applies_to": "QEMU 시스템 에뮬레이션과 KVM 가속 사용 시",
     "source": {
@@ -112911,7 +112911,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "게스트 내부의 권한 모드 전환과 게스트에서 호스트로 제어가 넘어가는 VM exit를 구분했다. [QEMU · 시스템 에뮬레이션 소개](https://www.qemu.org/docs/master/system/introduction.html) · [Intel · Privilege domains and VMX transitions](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux KVM API · kvm_run의 exit_reason](https://docs.kernel.org/virt/kvm/api.html#the-kvm-run-structure)",
+    "claim": "게스트 내부의 권한 모드 전환과 게스트에서 호스트로 제어가 넘어가는 VM exit를 구분했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Intel 64·IA-32 아키텍처 또는 해당 매뉴얼의 마이크로아키텍처",
     "source": {
@@ -112921,7 +112921,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "게스트 내부의 권한 모드 전환과 게스트에서 호스트로 제어가 넘어가는 VM exit를 구분했다. [QEMU · 시스템 에뮬레이션 소개](https://www.qemu.org/docs/master/system/introduction.html) · [Intel · Privilege domains and VMX transitions](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux KVM API · kvm_run의 exit_reason](https://docs.kernel.org/virt/kvm/api.html#the-kvm-run-structure)",
+    "claim": "게스트 내부의 권한 모드 전환과 게스트에서 호스트로 제어가 넘어가는 VM exit를 구분했다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112931,7 +112931,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "가상 메모리 환경에서 프로그램은 **가상 주소**로 메모리를 읽고 쓴다. 커널이 각 주소 공간의 매핑을 관리하고 CPU의 MMU가 가상 주소를 **물리 주소**로 변환해 접근 권한을 검사한다. 예를 들어 두 프로세스가 같은 가상 주소를 사용해도 서로 다른 물리 프레임을 읽을 수 있다. 서로 공유하도록 설정한 메모리는 두 주소 공간에서 같은 물리 프레임으로 매핑할 수도 있다. [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 커널 · 페이지 테이블과 주소 변환](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "가상 메모리 환경에서 프로그램은 **가상 주소**로 메모리를 읽고 쓴다. 커널이 각 주소 공간의 매핑을 관리하고 CPU의 MMU가 가상 주소를 **물리 주소**로 변환해 접근 권한을 검사한다. 예를 들어 두 프로세스가 같은 가상 주소를 사용해도 서로 다른 물리 프레임을 읽을 수 있다. 서로 공유하도록 설정한 메모리는 두 주소 공간에서 같은 물리 프레임으로 매핑할 수도 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112941,7 +112941,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "가상 메모리 환경에서 프로그램은 **가상 주소**로 메모리를 읽고 쓴다. 커널이 각 주소 공간의 매핑을 관리하고 CPU의 MMU가 가상 주소를 **물리 주소**로 변환해 접근 권한을 검사한다. 예를 들어 두 프로세스가 같은 가상 주소를 사용해도 서로 다른 물리 프레임을 읽을 수 있다. 서로 공유하도록 설정한 메모리는 두 주소 공간에서 같은 물리 프레임으로 매핑할 수도 있다. [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 커널 · 페이지 테이블과 주소 변환](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "가상 메모리 환경에서 프로그램은 **가상 주소**로 메모리를 읽고 쓴다. 커널이 각 주소 공간의 매핑을 관리하고 CPU의 MMU가 가상 주소를 **물리 주소**로 변환해 접근 권한을 검사한다. 예를 들어 두 프로세스가 같은 가상 주소를 사용해도 서로 다른 물리 프레임을 읽을 수 있다. 서로 공유하도록 설정한 메모리는 두 주소 공간에서 같은 물리 프레임으로 매핑할 수도 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112951,7 +112951,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "같은 가상 주소를 사용해도 프로세스마다 주소 변환 결과가 달라질 수 있다. [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 커널 · 페이지 테이블과 주소 변환](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "같은 가상 주소를 사용해도 프로세스마다 주소 변환 결과가 달라질 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112961,7 +112961,7 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "같은 가상 주소를 사용해도 프로세스마다 주소 변환 결과가 달라질 수 있다. [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 커널 · 페이지 테이블과 주소 변환](https://docs.kernel.org/mm/page_tables.html)",
+    "claim": "같은 가상 주소를 사용해도 프로세스마다 주소 변환 결과가 달라질 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
@@ -112971,12 +112971,342 @@
   },
   {
     "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
-    "claim": "가상 머신에서는 게스트 운영체제가 사용하는 주소 변환 위에 게스트 물리 주소를 호스트 물리 주소로 변환하는 단계가 더해질 수 있다. 예를 들어 x86 하드웨어의 2단계 페이징 경로는 게스트 가상 주소 → 게스트 물리 주소 → 호스트 물리 주소로 이어진다. 한 운영체제 안에서의 페이지 크기, TLB, 접근 권한 계산은 [메모리 관리와 페이징](04_understanding_memory_management_and_paging.md)에서 볼 수 있다. [Linux KVM x86 MMU · 주소 변환과 TDP](https://docs.kernel.org/virt/kvm/x86/mmu.html)",
+    "claim": "가상 머신에서는 게스트 운영체제가 사용하는 주소 변환 위에 게스트 물리 주소를 호스트 물리 주소로 변환하는 단계가 더해질 수 있다. 예를 들어 x86 하드웨어의 2단계 페이징 경로는 게스트 가상 주소 → 게스트 물리 주소 → 호스트 물리 주소로 이어진다. 한 운영체제 안에서의 페이지 크기, TLB, 접근 권한 계산은 [메모리 관리와 페이징](04_understanding_memory_management_and_paging.md)에서 볼 수 있다.",
     "checked_on": "2026-11-26",
     "applies_to": "Linux 커널의 해당 하위 시스템",
     "source": {
       "url": "https://docs.kernel.org/virt/kvm/x86/mmu.html",
       "locator": "Linux KVM x86 MMU · 주소 변환과 TDP"
+    }
+  },
+  {
+    "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
+    "claim": "![일반 TCP의 커널 수신 버퍼와 사용자 버퍼 사이 복사, AF_XDP의 지원되는 제로 카피 경로를 비교](image/01_tcp_socket_copy_and_af_xdp_receive.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 6.12 · 소켓 복사와 수신 성능 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp.c#L2588-L2602",
+      "locator": "skb_copy_datagram_msg 호출"
+    }
+  },
+  {
+    "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
+    "claim": "![일반 TCP의 커널 수신 버퍼와 사용자 버퍼 사이 복사, AF_XDP의 지원되는 제로 카피 경로를 비교](image/01_tcp_socket_copy_and_af_xdp_receive.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux man-pages · 소켓 복사와 수신 성능 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man2/recv.2.html",
+      "locator": "호출자 버퍼와 반환 바이트 수"
+    }
+  },
+  {
+    "page": "operating-system/01_understanding_interrupts_dma_and_device_io.md",
+    "claim": "![일반 TCP의 커널 수신 버퍼와 사용자 버퍼 사이 복사, AF_XDP의 지원되는 제로 카피 경로를 비교](image/01_tcp_socket_copy_and_af_xdp_receive.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 6.12 · 소켓 복사와 수신 성능 확인 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/6.12/networking/af_xdp.html",
+      "locator": "UMEM 링, XDP_REDIRECT, XDP_ZEROCOPY"
+    }
+  },
+  {
+    "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
+    "claim": "![잘못 예측한 명령의 결과를 폐기하고 올바른 경로를 다시 실행한 뒤 지원 환경에서 두 입력군의 분기 실패와 실행 시간을 비교하는 흐름](image/02_branch_miss_recovery_and_performance_counters.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Intel 64·IA-32 · 예측 실패가 성능과 격리에 주는 영향 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf",
+      "locator": "잘못 예측한 분기의 복구 비용"
+    }
+  },
+  {
+    "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
+    "claim": "![잘못 예측한 명령의 결과를 폐기하고 올바른 경로를 다시 실행한 뒤 지원 환경에서 두 입력군의 분기 실패와 실행 시간을 비교하는 흐름](image/02_branch_miss_recovery_and_performance_counters.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 예측 실패가 성능과 격리에 주는 영향 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/perf-stat.txt",
+      "locator": "이벤트 지정과 분기 실패 보고"
+    }
+  },
+  {
+    "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
+    "claim": "![잘못 예측한 명령의 결과를 폐기하고 올바른 경로를 다시 실행한 뒤 지원 환경에서 두 입력군의 분기 실패와 실행 시간을 비교하는 흐름](image/02_branch_miss_recovery_and_performance_counters.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 예측 실패가 성능과 격리에 주는 영향 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/admin-guide/perf-security.html",
+      "locator": "이벤트 접근 권한과 범위"
+    }
+  },
+  {
+    "page": "operating-system/02_understanding_cpu_prediction_and_speculation.md",
+    "claim": "![잘못 예측한 명령의 결과를 폐기하고 올바른 경로를 다시 실행한 뒤 지원 환경에서 두 입력군의 분기 실패와 실행 시간을 비교하는 흐름](image/02_branch_miss_recovery_and_performance_counters.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 예측 실패가 성능과 격리에 주는 영향 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/admin-guide/hw-vuln/spectre.html#spectre-system-information",
+      "locator": "CPU 및 커널 판정과 완화 상태 확인"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![파이프나 소켓으로 데이터를 전달하는 경로와 MAP_SHARED의 공통 버퍼를 세마포어로 맞추는 경로](image/03_pipe_socket_and_shared_memory_ipc.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux man-pages · 프로세스 간 통신(IPC) 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man7/pipe.7.html",
+      "locator": "단방향 바이트 스트림"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![파이프나 소켓으로 데이터를 전달하는 경로와 MAP_SHARED의 공통 버퍼를 세마포어로 맞추는 경로](image/03_pipe_socket_and_shared_memory_ipc.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux man-pages · 프로세스 간 통신(IPC) 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man7/unix.7.html",
+      "locator": "Unix 도메인 스트림 소켓"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![파이프나 소켓으로 데이터를 전달하는 경로와 MAP_SHARED의 공통 버퍼를 세마포어로 맞추는 경로](image/03_pipe_socket_and_shared_memory_ipc.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux man-pages · 프로세스 간 통신(IPC) 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man7/shm_overview.7.html",
+      "locator": "공유 객체의 매핑"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![파이프나 소켓으로 데이터를 전달하는 경로와 MAP_SHARED의 공통 버퍼를 세마포어로 맞추는 경로](image/03_pipe_socket_and_shared_memory_ipc.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux man-pages · 프로세스 간 통신(IPC) 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man2/mmap.2.html",
+      "locator": "MAP_SHARED 가시성"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![파이프나 소켓으로 데이터를 전달하는 경로와 MAP_SHARED의 공통 버퍼를 세마포어로 맞추는 경로](image/03_pipe_socket_and_shared_memory_ipc.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux man-pages · 프로세스 간 통신(IPC) 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man3/sem_wait.3.html",
+      "locator": "세마포어 대기"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![파이프나 소켓으로 데이터를 전달하는 경로와 MAP_SHARED의 공통 버퍼를 세마포어로 맞추는 경로](image/03_pipe_socket_and_shared_memory_ipc.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux man-pages · 프로세스 간 통신(IPC) 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man3/sem_post.3.html",
+      "locator": "세마포어 신호"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![소비자가 빈 큐에서 뮤텍스를 놓고 기다리면 생산자가 항목을 추가한 뒤 소비자가 락을 재획득하고 큐를 다시 검사하는 흐름](image/03_mutex_and_condition_variable_queue_handoff.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "POSIX · Linux man-pages · 뮤텍스, 세마포어, 조건 변수와 원자 연산 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html",
+      "locator": "락 획득과 임계 구역"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![소비자가 빈 큐에서 뮤텍스를 놓고 기다리면 생산자가 항목을 추가한 뒤 소비자가 락을 재획득하고 큐를 다시 검사하는 흐름](image/03_mutex_and_condition_variable_queue_handoff.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "POSIX · Linux man-pages · 뮤텍스, 세마포어, 조건 변수와 원자 연산 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html",
+      "locator": "뮤텍스 해제·대기·재획득 및 술어 재검사"
+    }
+  },
+  {
+    "page": "operating-system/03_understanding_scheduling_ipc_and_synchronization.md",
+    "claim": "![소비자가 빈 큐에서 뮤텍스를 놓고 기다리면 생산자가 항목을 추가한 뒤 소비자가 락을 재획득하고 큐를 다시 검사하는 흐름](image/03_mutex_and_condition_variable_queue_handoff.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "POSIX · Linux man-pages · 뮤텍스, 세마포어, 조건 변수와 원자 연산 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_cond_broadcast.3p.html",
+      "locator": "조건 변수 대기 스레드 깨우기"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![커널이 가상 페이지와 물리 프레임의 매핑 및 권한을 설정하고 CPU 접근 시 MMU가 이를 적용하는 흐름](image/04_kernel_mapping_and_mmu_permission_check.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 메모리 관리 개요 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer",
+      "locator": "가상 메모리와 MMU"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![커널이 가상 페이지와 물리 프레임의 매핑 및 권한을 설정하고 CPU 접근 시 MMU가 이를 적용하는 흐름](image/04_kernel_mapping_and_mmu_permission_check.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 메모리 관리 개요 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/mm/page_tables.html",
+      "locator": "계층, 권한 비트와 주소 변환"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![베이스·한계 모델의 범위 검사와 x86-64 RIP 상대 주소의 변위 계산을 별개 예제로 비교](image/04_base_bounds_and_rip_relative_addresses.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OSTEP · 운영체제 개념 · 절대 주소와 상대 주소 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf",
+      "locator": "베이스와 한계, 범위 확인"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![베이스·한계 모델의 범위 검사와 x86-64 RIP 상대 주소의 변위 계산을 별개 예제로 비교](image/04_base_bounds_and_rip_relative_addresses.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "GNU Binutils · x86-64 · 절대 주소와 상대 주소 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://sourceware.org/binutils/docs/as/i386_002dMemory.html",
+      "locator": "다음 명령어 기준 변위"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![베이스·한계 모델의 범위 검사와 x86-64 RIP 상대 주소의 변위 계산을 별개 예제로 비교](image/04_base_bounds_and_rip_relative_addresses.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 절대 주소와 상대 주소 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer",
+      "locator": "가상 주소 공간과 물리 메모리 구분"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![오버레이의 부분 적재와 초기 UNIX의 프로세스 이미지 이동, Linux 페이지 회수의 단위를 비교하는 흐름](image/04_compare_overlay_swapping_and_linux_reclaim.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "IBM System/360 · OS/360 · 오버레이와 스와핑 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://bitsavers.computerhistory.org/pdf/ibm/360/fortran/GC28-6817-2_OS360_FORTRAN_IV_G_and_H_Programmers_Guide_197006.pdf",
+      "locator": "루트와 같은 위치에 교대로 적재되는 세그먼트"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![오버레이의 부분 적재와 초기 UNIX의 프로세스 이미지 이동, Linux 페이지 회수의 단위를 비교하는 흐름](image/04_compare_overlay_swapping_and_linux_reclaim.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "UNIX · Ritchie와 Thompson의 설명 · 오버레이와 스와핑 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html",
+      "locator": "초기 UNIX 프로세스 이미지 스와핑"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![오버레이의 부분 적재와 초기 UNIX의 프로세스 이미지 이동, Linux 페이지 회수의 단위를 비교하는 흐름](image/04_compare_overlay_swapping_and_linux_reclaim.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 오버레이와 스와핑 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim",
+      "locator": "파일 페이지 재사용 및 익명 페이지 스왑"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![프로세스가 익명 가상 범위를 확보한 뒤 처음 쓴 페이지에 실제 프레임이 할당되는 흐름](image/04_demand_allocate_anonymous_frames_on_write.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 가상 메모리 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer",
+      "locator": "프로세스별 주소 공간 및 페이지 매핑"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![프로세스가 익명 가상 범위를 확보한 뒤 처음 쓴 페이지에 실제 프레임이 할당되는 흐름](image/04_demand_allocate_anonymous_frames_on_write.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 가상 메모리 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/mm/process_addrs.html",
+      "locator": "VMA와 페이지 테이블, 공유 매핑"
+    }
+  },
+  {
+    "page": "operating-system/04_understanding_memory_management_and_paging.md",
+    "claim": "![프로세스가 익명 가상 범위를 확보한 뒤 처음 쓴 페이지에 실제 프레임이 할당되는 흐름](image/04_demand_allocate_anonymous_frames_on_write.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · 가상 메모리 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory",
+      "locator": "익명 매핑의 첫 쓰기와 물리 페이지 할당"
+    }
+  },
+  {
+    "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
+    "claim": "![독립 카운터에는 원자적 증가를 사용하고 큐의 항목과 개수는 하나의 임계 구역에서 갱신하는 비교](image/05_atomic_counter_and_locked_multifield_update.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OSTEP · 운영체제 개념 · 원자성, 동기화와 교착 상태 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+      "locator": "카운터 경쟁과 임계 구역"
+    }
+  },
+  {
+    "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
+    "claim": "![독립 카운터에는 원자적 증가를 사용하고 큐의 항목과 개수는 하나의 임계 구역에서 갱신하는 비교](image/05_atomic_counter_and_locked_multifield_update.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "POSIX · Linux man-pages · 원자성, 동기화와 교착 상태 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html",
+      "locator": "뮤텍스 소유권과 동기화"
+    }
+  },
+  {
+    "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
+    "claim": "![독립 카운터에는 원자적 증가를 사용하고 큐의 항목과 개수는 하나의 임계 구역에서 갱신하는 비교](image/05_atomic_counter_and_locked_multifield_update.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OSTEP · 운영체제 개념 · 원자성, 동기화와 교착 상태 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf",
+      "locator": "여러 자원의 일관된 획득 순서"
+    }
+  },
+  {
+    "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
+    "claim": "![같은 파일에서 두 프로세스가 시작되어 서로 다른 주소 공간을 사용하고 한 프로세스의 스레드들은 주소 공간만 공유하는 흐름](image/05_start_processes_and_schedule_thread_contexts.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OSTEP · 운영체제 개념 · CPU, 메모리, 장치와 프로세스 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf",
+      "locator": "프로그램에서 프로세스 생성 및 실행 상태"
+    }
+  },
+  {
+    "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
+    "claim": "![같은 파일에서 두 프로세스가 시작되어 서로 다른 주소 공간을 사용하고 한 프로세스의 스레드들은 주소 공간만 공유하는 흐름](image/05_start_processes_and_schedule_thread_contexts.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "OSTEP · 운영체제 개념 · CPU, 메모리, 장치와 프로세스 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf",
+      "locator": "주소 공간 공유와 스레드별 레지스터·스택"
+    }
+  },
+  {
+    "page": "operating-system/05_understanding_os_abstractions_and_virtualization.md",
+    "claim": "![같은 파일에서 두 프로세스가 시작되어 서로 다른 주소 공간을 사용하고 한 프로세스의 스레드들은 주소 공간만 공유하는 흐름](image/05_start_processes_and_schedule_thread_contexts.png)",
+    "checked_on": "2026-12-07",
+    "applies_to": "Linux 커널 · CPU, 메모리, 장치와 프로세스 절의 설명용 시퀀스",
+    "source": {
+      "url": "https://docs.kernel.org/mm/process_addrs.html",
+      "locator": "프로세스별 가상 주소 공간"
     }
   },
   {
