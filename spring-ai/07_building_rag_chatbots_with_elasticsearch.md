@@ -13,8 +13,6 @@ RAG는 질문과 관련된 문서를 검색해 모델에 전달한다. 배송 �
 
 ![배송 정책을 읽어 분할하고 VectorStore에 임베딩을 적재한다. 질문 시 QuestionAnswerAdvisor가 검색 조건에 맞는 청크를 찾고 모델의 입력에 넣는다. 같은 흐름에서 인메모리 저장소와 Elasticsearch를 사용할 수 있다.](image/07_elasticsearch_rag_ingestion_and_query.png)
 
-그림의 근거 · [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html)
-
 [채팅 API 예제](04_building_chat_apis_with_openai_and_ollama.md)에 다음 의존성을 추가한다. 먼저 인메모리 저장소로 같은 흐름을 실행한다.
 
 ```groovy
@@ -39,6 +37,8 @@ spring.ai.ollama.embedding.model=nomic-embed-text-v2-moe
 결제가 완료되면 영업일 기준 2일 이내에 상품을 발송합니다.
 단순 변심에 의한 반품은 상품을 받은 날부터 7일 이내에 신청할 수 있습니다.
 ```
+
+**공식 문서** [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html)
 
 ## 2. ETL과 벡터 저장소
 
@@ -97,7 +97,11 @@ class RagIndexConfiguration {
 }
 ```
 
-같은 문서를 다시 적재할 때 동일한 청크 ID를 쓴다. 원문이 짧아져 청크 수가 줄면 예전 청크를 명시적으로 삭제하거나 새 인덱스를 만들어 교체한다. 인메모리 저장소는 앱을 종료하면 사라지므로 실행 시 `index` 프로파일을 활성화한다. [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html)
+같은 문서를 다시 적재할 때 동일한 청크 ID를 쓴다. 원문이 짧아져 청크 수가 줄면 예전 청크를 명시적으로 삭제하거나 새 인덱스를 만들어 교체한다. 인메모리 저장소는 앱을 종료하면 사라지므로 실행 시 `index` 프로파일을 활성화한다.
+
+![문서를 다시 분할할 때 안정된 청크 ID를 사용하고 사라진 청크를 삭제하거나 새 인덱스로 교체하는 예시](image/07_deterministic_chunk_ids_and_reindex.png)
+
+**공식 문서** [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI · Vector Store API](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc)
 
 ## 3. RAG 서비스와 CLI·REST 호출
 
@@ -199,7 +203,11 @@ curl http://localhost:8080/api/policy \
   -d '{"text":"반품은 언제까지 신청할 수 있나요?"}'
 ```
 
-검색 결과와 모델 답변을 따로 확인한다. 먼저 반품 질문에 원문 청크가 검색되는지 확인하고, 다음으로 원문에 없는 수리비 질문에 답변을 보류하는지 확인한다. `0.7`은 실습 시작값이다. 검색 모델과 문서가 바뀌면 실제 질문과 관련 청크를 기준으로 다시 조정한다. [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html)
+검색 결과와 모델 답변을 따로 확인한다. 먼저 반품 질문에 원문 청크가 검색되는지 확인하고, 다음으로 원문에 없는 수리비 질문에 답변을 보류하는지 확인한다. `0.7`은 실습 시작값이다. 검색 모델과 문서가 바뀌면 실제 질문과 관련 청크를 기준으로 다시 조정한다.
+
+![반품 질문에는 관련 청크를 찾는지 확인하고 근거가 없는 수리비 질문은 앱 계약에 따라 답을 보류하는 예시](image/07_rag_retrieval_and_abstention_checks.png)
+
+**공식 문서** [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html)
 
 ## 4. Elasticsearch로 전환
 
@@ -234,4 +242,8 @@ spring.ai.vectorstore.elasticsearch.dimensions=768
 ./gradlew bootRun --args='--spring.profiles.active=ollama,rag,elastic,index'
 ```
 
-적재 후 새 문서가 검색될 때까지 인덱스가 새로고침될 시간을 준다. 동일한 Elasticsearch 인스턴스에서 자료가 이미 적재되어 있으면 이후 서버 실행에서 `index` 프로파일을 생략할 수 있다. 임베딩 차원이나 모델을 바꿀 때는 인덱스를 새로 만들고 원문을 다시 임베딩한다. [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html), [Ollama nomic-embed-text-v2-moe](https://www.ollama.com/library/nomic-embed-text-v2-moe), [Elastic Docker 이미지](https://www.docker.elastic.co/r/elasticsearch/elasticsearch)
+적재 후 새 문서가 검색될 때까지 인덱스가 새로고침될 시간을 준다. 동일한 Elasticsearch 인스턴스에서 자료가 이미 적재되어 있으면 이후 서버 실행에서 `index` 프로파일을 생략할 수 있다. 임베딩 차원이나 모델을 바꿀 때는 인덱스를 새로 만들고 원문을 다시 임베딩한다.
+
+![Elasticsearch 프로파일을 켜고 호환되는 임베딩으로 적재한 문서가 새로고침 후 검색되는지 확인하는 흐름](image/07_elasticsearch_profile_and_reindex.png)
+
+**공식 문서** [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html) · [Ollama nomic-embed-text-v2-moe](https://www.ollama.com/library/nomic-embed-text-v2-moe) · [Elastic Docker 이미지](https://www.docker.elastic.co/r/elasticsearch/elasticsearch) · [Elastic · 인덱스 새로고침](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-refresh)
