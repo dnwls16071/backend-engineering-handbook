@@ -45,9 +45,13 @@ VALUES (101, 'ops'), (101, 'ops-weekly'), (102, 'review'), (201, 'ops');
 COMMIT;
 ```
 
+![모의 데이터 스크립트 · 프로젝트와 작업 테이블 및 관계 정의. 후속 DML과 순위 예제의 입력 행을 확인.](image/18_create_demo_projects_and_tasks.png)
+
+**공식 문서** [MySQL 8.4 · Create Table](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [INSERT Statement](https://dev.mysql.com/doc/refman/8.4/en/insert.html)
+
 ## 2. INSERT · 기본값과 업서트
 
-넣을 열을 명시하면 데이터와 열이 어떻게 대응하는지 드러난다. 여러 행은 하나의 VALUES 절로 넣을 수 있다. 고유 키 충돌이 입력을 갱신한다는 업무 의미라면 `ON DUPLICATE KEY UPDATE`로 업서트를 표현할 수 있다. 유일 인덱스가 여러 개면 어느 제약에서 충돌할 수 있는지 검토한다. `INSERT ... SELECT`는 검증한 조회 결과를 다른 테이블에 적재할 때 쓸 수 있다. [INSERT Statement](https://dev.mysql.com/doc/refman/8.4/en/insert.html) · [INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
+넣을 열을 명시하면 데이터와 열이 어떻게 대응하는지 드러난다. 여러 행은 하나의 VALUES 절로 넣을 수 있다. 고유 키 충돌이 입력을 갱신한다는 업무 의미라면 `ON DUPLICATE KEY UPDATE`로 업서트를 표현할 수 있다. 유일 인덱스가 여러 개면 어느 제약에서 충돌할 수 있는지 검토한다. `INSERT ... SELECT`는 검증한 조회 결과를 다른 테이블에 적재할 때 쓸 수 있다.
 
 ```sql
 START TRANSACTION;
@@ -60,9 +64,13 @@ ON DUPLICATE KEY UPDATE title = incoming.title;
 ROLLBACK;
 ```
 
+![INSERT · 기본값과 업서트 · 필요한 열을 지정해 INSERT 실행. 삽입과 갱신이 발생한 키의 최종 값을 확인.](image/18_apply_insert_defaults_and_upsert_on_unique_key.png)
+
+**공식 문서** [INSERT Statement](https://dev.mysql.com/doc/refman/8.4/en/insert.html) · [INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
+
 ## 3. UPDATE와 DELETE · 행의 범위와 실행 순서
 
-단일 행 변경은 기본 키로 대상을 좁힌다. 여러 테이블의 조건이 필요하면 UPDATE에 조인을 사용할 수 있다. 삭제 전에 같은 조건으로 대상을 읽고, 범위가 크면 안정적인 키 순서로 제한된 행을 반복 삭제하는 방식과 트랜잭션 크기를 검토한다. 외래 키가 있으면 제약에 따라 삭제 가능 여부와 연쇄 동작이 달라진다. [UPDATE Statement](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [DELETE Statement](https://dev.mysql.com/doc/refman/8.4/en/delete.html)
+단일 행 변경은 기본 키로 대상을 좁힌다. 여러 테이블의 조건이 필요하면 UPDATE에 조인을 사용할 수 있다. 삭제 전에 같은 조건으로 대상을 읽고, 범위가 크면 안정적인 키 순서로 제한된 행을 반복 삭제하는 방식과 트랜잭션 크기를 검토한다. 외래 키가 있으면 제약에 따라 삭제 가능 여부와 연쇄 동작이 달라진다.
 
 ```sql
 START TRANSACTION;
@@ -83,11 +91,11 @@ ROLLBACK;
 
 ![프로젝트 작업 실습에서 완료 상태를 그룹으로 집계하는 쿼리와 ROW_NUMBER로 최신 작업을 선택하는 쿼리의 결과](image/18_task_grouping_and_latest_row.png)
 
-그림의 근거 · [MySQL SELECT의 WHERE와 HAVING](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 윈도 함수 개념](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL ROW_NUMBER](https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html)
+**공식 문서** [UPDATE Statement](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [DELETE Statement](https://dev.mysql.com/doc/refman/8.4/en/delete.html) · [MySQL SELECT의 WHERE와 HAVING](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 윈도 함수 개념](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL ROW_NUMBER](https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html)
 
 ## 4. SELECT · 행 필터, 그룹 필터, 순위
 
-`WHERE`는 그룹을 만들기 전 행을 필터링하고, `HAVING`은 집계된 그룹을 필터링한다. 윈도 함수는 각 행을 유지하면서 그룹별 순위나 누계를 계산할 수 있다. 순위를 조건으로 조회하려면 아래처럼 CTE로 결과를 만든 후 바깥에서 비교한다. [SELECT Statement](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [Window Functions](https://dev.mysql.com/doc/refman/8.4/en/window-functions.html)
+`WHERE`는 그룹을 만들기 전 행을 필터링하고, `HAVING`은 집계된 그룹을 필터링한다. 윈도 함수는 각 행을 유지하면서 그룹별 순위나 누계를 계산할 수 있다. 순위를 조건으로 조회하려면 아래처럼 CTE로 결과를 만든 후 바깥에서 비교한다.
 
 ```sql
 SELECT project_id, COUNT(*) AS completed_tasks
@@ -109,3 +117,7 @@ FROM ranked_tasks
 WHERE task_rank = 1
 ORDER BY project_id;
 ```
+
+![SELECT · 행 필터, 그룹 필터, 순위 · WHERE로 입력 작업 행을 먼저 제한. 최종 그룹 결과와 각 파티션의 순위를 확인.](image/18_separate_row_filter_group_filter_and_window_ranking.png)
+
+**공식 문서** [SELECT Statement](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [Window Functions](https://dev.mysql.com/doc/refman/8.4/en/window-functions.html) · [순위와 파티션](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html)
