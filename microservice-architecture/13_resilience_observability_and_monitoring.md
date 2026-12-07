@@ -1,6 +1,6 @@
 # Resilience, Observability, and Monitoring
 
-기술 장애가 일어나도 주문 도메인은 주문이 어디까지 처리됐는지 설명할 수 있어야 한다. 회복성 정책은 원격 호출을 보호하고, 관측 지표는 기술 오류와 업무 처리 지연을 드러낸다. [실패 전파를 막는 패턴](../architecture-pattern/06_preventing_failure_propagation_in_microservices.md)
+기술 장애가 일어나도 주문 도메인은 주문이 어디까지 처리됐는지 설명할 수 있어야 한다. 회복성 정책은 원격 호출을 보호하고, 관측 지표는 기술 오류와 업무 처리 지연을 드러낸다. [실패 전파를 막는 패턴](../architecture-pattern⭐/06_preventing_failure_propagation_in_microservices.md)
 
 ![Spring Boot 주문 서비스의 재고·결제 출력 어댑터에서 동시 실행 자원을 격리하고 재고 조회 지연 시 주문을 대기 상태로 두며 메트릭·트레이스·로그를 수집하는 흐름](image/13_resilience_and_observability.png)
 
@@ -28,4 +28,4 @@ Resilience4j는 Retry, CircuitBreaker, Bulkhead, TimeLimiter 같은 도구를 �
 
 OpenTelemetry로 구간을 계측하고 HTTP·메시지 경계에서 컨텍스트를 전달한다. Zipkin은 호환되는 연동 경로로 받은 트레이스를 조회하고, Fluentd는 구조화 로그를 수집·전달할 수 있다. 트레이스 ID와 업무 주문 ID는 목적이 다르다. 요청별 식별자는 로그·트레이스에서 조회하고, 메트릭 태그에는 동작·결과처럼 값의 종류가 통제되는 항목을 사용한다. [OpenTelemetry · Context Propagation](https://opentelemetry.io/docs/concepts/context-propagation/) · [Zipkin](https://zipkin.io/) · [Fluentd 문서](https://docs.fluentd.org/)
 
-재고 서비스가 느려진 상황을 검토할 때는 주문의 대기 상태와 호출 제한, 결제 경로에 대한 영향, 회복 후 지표를 함께 확인한다. 운영의 기준값은 [SLI·SLO와 오류 예산](../architecture-design-for-operations/01_managing_reliability_with_slis_slos_and_error_budgets.md)을 참고한다.
+재고 서비스가 느려진 상황을 검토할 때는 주문의 대기 상태와 호출 제한, 결제 경로에 대한 영향, 회복 후 지표를 함께 확인한다. 운영의 기준값은 [SLI·SLO와 오류 예산](../architecture-design-for-operations⭐/01_managing_reliability_with_slis_slos_and_error_budgets.md)을 참고한다.

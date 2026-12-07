@@ -12,7 +12,7 @@
 - Utility Tree는 품질 요구를 계층적으로 정리하고, 구체적인 시나리오까지 상세화한 구조이다.
 - 시나리오는 업무상 중요도와 달성의 어려움·위험을 기준으로 우선순위를 정한다.
 - 중요하고 달성 위험이 큰 시나리오가 주요 분석 대상이 된다.
-- 시나리오의 작성 요소는 [품질 목표와 시나리오](../architecture-quality/03_defining_measurable_quality_goals_and_scenarios.md)에서 확인할 수 있다.
+- 시나리오의 작성 요소는 [품질 목표와 시나리오](../architecture-quality⭐/03_defining_measurable_quality_goals_and_scenarios.md)에서 확인할 수 있다.
 
 ### Utility Tree의 일부를 작성하는 예시
 

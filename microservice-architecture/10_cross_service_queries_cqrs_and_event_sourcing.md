@@ -20,4 +20,4 @@ CQRS의 중심은 명령 모델과 조회 모델의 책임 분리다. 같은 DB�
 
 그림의 근거 · [Martin Fowler · CQRS](https://martinfowler.com/bliki/CQRS.html) · [Microservices.io · CQRS](https://microservices.io/patterns/data/cqrs.html)
 
-이벤트 소싱을 선택한 모델은 이벤트 스트림을 재생해 애그리거트를 복원한다. 새 기록을 추가할 때 기대 스트림 버전을 비교하고, 스냅샷으로 재생 비용을 낮출 수 있다. 투영을 재구축할 때 원본 이벤트의 보존 범위와 계약 버전을 확인한다. [읽기·쓰기 모델 분리](../architecture-pattern/03_separating_read_and_write_models.md) · [이벤트 소싱의 원본과 스냅샷](../architecture-pattern/07_why_store_change_history_as_the_source_of_truth.md)
+이벤트 소싱을 선택한 모델은 이벤트 스트림을 재생해 애그리거트를 복원한다. 새 기록을 추가할 때 기대 스트림 버전을 비교하고, 스냅샷으로 재생 비용을 낮출 수 있다. 투영을 재구축할 때 원본 이벤트의 보존 범위와 계약 버전을 확인한다. [읽기·쓰기 모델 분리](../architecture-pattern⭐/03_separating_read_and_write_models.md) · [이벤트 소싱의 원본과 스냅샷](../architecture-pattern⭐/07_why_store_change_history_as_the_source_of_truth.md)

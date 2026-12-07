@@ -10,7 +10,7 @@
 
 그림의 근거 · [Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture) · [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2)
 
-패키지명이나 인터페이스 개수보다 경계를 건너는 타입이 중요하다. 입력 포트는 가입 명령과 결과를 정의한다. 출력 포트는 가입에 필요한 조회와 저장 능력을 표현한다. 컨트롤러의 요청 객체와 JPA의 조회 타입은 각 어댑터에서 변환한다. 하나의 목적을 수행하는 관련 작업은 한 포트로 묶을 수 있다. [포트와 어댑터 개요](../architecture-pattern/09_decoupling_business_logic_from_technology_with_ports_and_adapters.md)
+패키지명이나 인터페이스 개수보다 경계를 건너는 타입이 중요하다. 입력 포트는 가입 명령과 결과를 정의한다. 출력 포트는 가입에 필요한 조회와 저장 능력을 표현한다. 컨트롤러의 요청 객체와 JPA의 조회 타입은 각 어댑터에서 변환한다. 하나의 목적을 수행하는 관련 작업은 한 포트로 묶을 수 있다. [포트와 어댑터 개요](../architecture-pattern⭐/09_decoupling_business_logic_from_technology_with_ports_and_adapters.md)
 
 ## 2. 회원 가입의 책임 나누기
 

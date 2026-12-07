@@ -97,6 +97,6 @@
 
 ## 8. 관련 문서
 
-- [문제와 트레이드오프로 이해하는 설계 해법](../architecture-pattern/01_design_solutions_through_problems_and_tradeoffs.md): Dual Write와 Transactional Outbox의 보장 범위를 비교한다.
-- [Load Leveling: 폭주하는 요청을 큐로 완충하는 방법](../architecture-pattern/10_buffering_traffic_spikes_with_queues.md): 비동기 작업의 적체와 처리 용량을 관리하는 방법을 설명한다.
-- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../architecture-quality/03_defining_measurable_quality_goals_and_scenarios.md): 후속 작업 완료 기한과 장애 복구 조건을 검증 가능하게 정하는 방법을 설명한다.
+- [문제와 트레이드오프로 이해하는 설계 해법](../architecture-pattern⭐/01_design_solutions_through_problems_and_tradeoffs.md): Dual Write와 Transactional Outbox의 보장 범위를 비교한다.
+- [Load Leveling: 폭주하는 요청을 큐로 완충하는 방법](../architecture-pattern⭐/10_buffering_traffic_spikes_with_queues.md): 비동기 작업의 적체와 처리 용량을 관리하는 방법을 설명한다.
+- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../architecture-quality⭐/03_defining_measurable_quality_goals_and_scenarios.md): 후속 작업 완료 기한과 장애 복구 조건을 검증 가능하게 정하는 방법을 설명한다.

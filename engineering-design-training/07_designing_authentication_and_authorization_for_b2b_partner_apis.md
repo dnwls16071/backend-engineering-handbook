@@ -111,7 +111,7 @@ Signature    = HMAC-SHA256(SecretKey, StringToSign)
 
 ## 9. 관련 문서와 레퍼런스
 
-- [품질 목표와 시나리오](../architecture-quality/03_defining_measurable_quality_goals_and_scenarios.md): 차단 시간·연동 비용과 검증 지연을 측정 가능한 목표로 구체화한다.
+- [품질 목표와 시나리오](../architecture-quality⭐/03_defining_measurable_quality_goals_and_scenarios.md): 차단 시간·연동 비용과 검증 지연을 측정 가능한 목표로 구체화한다.
 - [횡단 관심사의 코드 수준 설계](03_code_level_strategies_for_cross_cutting_concerns.md): 공통 검증과 도메인 책임의 배치를 함께 검토한다.
 - [RFC 9421 — HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421.html): 서명 대상·정규화와 재전송 방지 시 고려할 조건을 설명한다.
 - [OWASP — API1:2023 BOLA](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/): 자원 식별자를 받는 API의 객체 수준 인가 필요성을 설명한다.

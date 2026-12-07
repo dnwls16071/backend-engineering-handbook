@@ -82,6 +82,6 @@
 
 ## 8. 관련 문서
 
-- [품질 목표와 시나리오](../architecture-quality/03_defining_measurable_quality_goals_and_scenarios.md): 수집·검색 지연과 복구 목표를 측정 가능한 기준으로 구체화한다.
-- [큐로 트래픽 급증 흡수하기](../architecture-pattern/10_buffering_traffic_spikes_with_queues.md): 버퍼를 도입할 조건과 적체·복구를 검토한다.
+- [품질 목표와 시나리오](../architecture-quality⭐/03_defining_measurable_quality_goals_and_scenarios.md): 수집·검색 지연과 복구 목표를 측정 가능한 기준으로 구체화한다.
+- [큐로 트래픽 급증 흡수하기](../architecture-pattern⭐/10_buffering_traffic_spikes_with_queues.md): 버퍼를 도입할 조건과 적체·복구를 검토한다.
 - [분산 시스템 설계의 세 가지 기준](02_three_criteria_for_designing_distributed_systems.md): 장애와 데이터 경계를 함께 판단한다.

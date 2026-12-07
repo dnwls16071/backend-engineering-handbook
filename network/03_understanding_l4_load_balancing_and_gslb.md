@@ -21,7 +21,7 @@ GSLB(Global Server Load Balancing)는 여러 지역의 서비스 엔드포인트
 
 검증할 때는 장애 감지 시점, 권한 DNS가 B를 반환하기 시작한 시점, 실제 사용자가 쓰는 리졸버의 응답, 새 연결의 성공 시점을 나눠 기록한다. TTL은 캐시 정책의 입력이다. 권한 서버에 질의할 수 없을 때 만료된 데이터를 이용하는 리졸버도 있어 TTL만으로 복구 시간을 계산하기 어렵다. 대기 지역에서 함께 사용할 데이터나 쓰기 작업 상태까지 이어지는지는 별도로 확인한다. [RFC 8767 §4–5 · Serve Stale 구현과 절차](https://www.rfc-editor.org/rfc/rfc8767.html#section-4) · [Amazon Route 53 · DNS 모범 사례](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html) · [Amazon Route 53 · DNS Failover](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html)
 
-DNS와 CDN의 역할, 읽기와 쓰기가 다른 경로를 선택하는 예는 [CDN과 글로벌 부하 분산 설계](../system-design/11_designing_content_delivery_and_global_load_balancing.md)에서 다룬다. DNS는 연결 위치를 알려주고 HTTP 캐시는 적합한 응답을 재사용한다. [Amazon Route 53 · Routing policies](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html) · [RFC 9111 §4 · 캐시의 저장 응답 사용](https://www.rfc-editor.org/rfc/rfc9111.html#section-4)
+DNS와 CDN의 역할, 읽기와 쓰기가 다른 경로를 선택하는 예는 [CDN과 글로벌 부하 분산 설계](../system-design⭐/11_designing_content_delivery_and_global_load_balancing.md)에서 다룬다. DNS는 연결 위치를 알려주고 HTTP 캐시는 적합한 응답을 재사용한다. [Amazon Route 53 · Routing policies](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html) · [RFC 9111 §4 · 캐시의 저장 응답 사용](https://www.rfc-editor.org/rfc/rfc9111.html#section-4)
 
 ![권한 DNS가 지역 A 장애를 반영해 B 주소를 응답해도, 재귀 리졸버가 예전 A 응답을 일시적으로 반환할 수 있다. 클라이언트가 받은 주소로 새 연결을 맺는다.](image/03_gslb_dns_failover_and_resolver_cache.png)
 

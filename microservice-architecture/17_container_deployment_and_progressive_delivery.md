@@ -21,4 +21,4 @@ Sidecar는 같은 Pod에서 앱과 함께 동작하는 보조 컨테이너다. �
 
 NGINX를 이용한 설계 검토에서는 Blue-Green의 라우트 전환, Canary의 가중치, A/B의 안정된 집단 키를 구분한다. 시험에서 쓰기 요청을 두 버전에 각각 보내면 부작용이 중복될 수 있으므로, 실제 배포 경로의 호출과 데이터 변경을 확인한다. [NGINX · HTTP Upstream](https://nginx.org/en/docs/http/ngx_http_upstream_module.html) · [NGINX · Split Clients](https://nginx.org/en/docs/http/ngx_http_split_clients_module.html)
 
-새 필드는 추가 후 사용 전환, 이전 필드 제거를 나눌 수 있다. 같은 기간 동안 이벤트 소비자와 읽기 모델이 이전·새 스키마를 처리하는지 검사하고 롤백 기준을 정한다. [서비스와 DB의 무중단 배포](../architecture-design-for-operations/05_designing_zero_downtime_deployments_for_services_and_databases.md)
+새 필드는 추가 후 사용 전환, 이전 필드 제거를 나눌 수 있다. 같은 기간 동안 이벤트 소비자와 읽기 모델이 이전·새 스키마를 처리하는지 검사하고 롤백 기준을 정한다. [서비스와 DB의 무중단 배포](../architecture-design-for-operations⭐/05_designing_zero_downtime_deployments_for_services_and_databases.md)

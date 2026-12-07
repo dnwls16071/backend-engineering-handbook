@@ -49,7 +49,7 @@
 | 배치와 실패 범위를 확인한다. | 다른 API 인스턴스로 재요청되어도 이전 처리 상태를 확인할 수 있는지 점검한다. |
 
 - 시나리오에 등장하는 책임이나 통신이 다른 관점에 없으면 설계 누락인지 문서 누락인지 확인한다.
-- 기능 흐름에 부하·장애 조건과 측정 기준을 더하려면 [품질 목표와 시나리오](../architecture-quality/03_defining_measurable_quality_goals_and_scenarios.md)를 함께 사용한다.
+- 기능 흐름에 부하·장애 조건과 측정 기준을 더하려면 [품질 목표와 시나리오](../architecture-quality⭐/03_defining_measurable_quality_goals_and_scenarios.md)를 함께 사용한다.
 
 ## 5. 문서에 적용할 때는 질문부터 정한다
 

@@ -78,5 +78,5 @@
 ## 7. 관련 문서
 
 - [선착순 예매: 좌석 선점과 만료 경계 설계하기](04_designing_seat_holds_and_expiration_for_first_come_first_served_booking.md): 결제 시작과 좌석 만료가 경합할 때의 상태 전이를 설명한다.
-- [Saga: 긴 트랜잭션을 나누고 보상하는 방법](../architecture-pattern/04_saga_pattern.md): 이미 확정된 단계의 효과를 취소·환불 같은 업무 작업으로 상쇄하는 방식을 설명한다.
-- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../architecture-quality/03_defining_measurable_quality_goals_and_scenarios.md): 복구 시간과 정합성 조건을 검증 가능한 형태로 정하는 방법을 설명한다.
+- [Saga: 긴 트랜잭션을 나누고 보상하는 방법](../architecture-pattern⭐/04_saga_pattern.md): 이미 확정된 단계의 효과를 취소·환불 같은 업무 작업으로 상쇄하는 방식을 설명한다.
+- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../architecture-quality⭐/03_defining_measurable_quality_goals_and_scenarios.md): 복구 시간과 정합성 조건을 검증 가능한 형태로 정하는 방법을 설명한다.

@@ -16,4 +16,4 @@
 
 ## 3. 첫 번째 완료 조건을 정한다
 
-같은 좌석에 여러 건이 몰렸을 때 유효 선점이 하나이고 확정 주문도 하나인지 먼저 검증한다. 다른 좌석은 서로 진행할 수 있어야 한다. DB 경쟁과 결제 응답 유실을 체크한 뒤 분산 배치에서 같은 계약을 재검증한다. 관련 기본 설명은 [티켓 예매 설계](../system-design/22_designing_a_ticket_reservation_service.md)에서 이어 읽는다. [PostgreSQL 18 · Transaction Isolation](https://www.postgresql.org/docs/18/transaction-iso.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+같은 좌석에 여러 건이 몰렸을 때 유효 선점이 하나이고 확정 주문도 하나인지 먼저 검증한다. 다른 좌석은 서로 진행할 수 있어야 한다. DB 경쟁과 결제 응답 유실을 체크한 뒤 분산 배치에서 같은 계약을 재검증한다. 관련 기본 설명은 [티켓 예매 설계](../system-design⭐/22_designing_a_ticket_reservation_service.md)에서 이어 읽는다. [PostgreSQL 18 · Transaction Isolation](https://www.postgresql.org/docs/18/transaction-iso.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

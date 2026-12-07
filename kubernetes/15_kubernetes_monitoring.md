@@ -71,7 +71,7 @@
 | 애플리케이션 | 워크로드별 CPU·메모리, 요청량, 오류율, 응답 시간 | 자원 변화가 어느 서비스의 요청 처리에 영향을 주었는가? |
 
 - `Capacity`는 노드가 보고하는 전체 자원이고, `Allocatable`은 시스템 예약분 등을 고려해 Pod가 사용할 수 있는 자원이다. 배치 여유를 판단할 때는 노드별 `Allocatable`과 그 노드에 배치된 Pod의 requests를 비교한다. limits 합계가 `Allocatable`보다 클 수 있으므로 실제 사용량과 함께 해석한다. [Kubernetes 노드 자원 예약 문서](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/)
-- 패널의 단위·조회 구간·집계 기준을 맞춘다. 노드나 Pod를 여러 그룹으로 나누어 비교할 때는 같은 시간대에 자원 사용과 요청 결과가 어떻게 변했는지 확인한다. [Grafana 대시보드 문서](https://grafana.com/docs/grafana/latest/visualizations/dashboards/), [서비스와 인프라 모니터링 지표](../architecture-design-for-operations/03_monitoring_infrastructure_and_services_with_use_and_red.md)
+- 패널의 단위·조회 구간·집계 기준을 맞춘다. 노드나 Pod를 여러 그룹으로 나누어 비교할 때는 같은 시간대에 자원 사용과 요청 결과가 어떻게 변했는지 확인한다. [Grafana 대시보드 문서](https://grafana.com/docs/grafana/latest/visualizations/dashboards/), [서비스와 인프라 모니터링 지표](../architecture-design-for-operations⭐/03_monitoring_infrastructure_and_services_with_use_and_red.md)
 
 ## 7. PromQL 벡터 매칭으로 다른 시계열의 라벨을 연결한다
 
