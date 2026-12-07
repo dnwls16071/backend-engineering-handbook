@@ -44,6 +44,8 @@ ORDER BY totals.account_id;
 
 첫 쿼리는 거래 `1001`, 두 번째는 계좌 `101`을 반환한다. 마지막 쿼리는 계좌 `101`의 전체 거래 3건과 순거래액 `59000.00`을 반환한다.
 
+![평균값과 비교하는 스칼라, 출금 여부를 확인하는 EXISTS, 계좌별 집계 테이블을 각각 사용하는 예](image/03_scalar_exists_and_derived_table.png)
+
 **공식 문서** [스칼라 서브쿼리](https://www.postgresql.org/docs/current/sql-expressions.html) · [EXISTS와 IN](https://www.postgresql.org/docs/current/functions-subquery.html) · [FROM 절의 서브쿼리](https://www.postgresql.org/docs/current/queries-table-expressions.html)
 
 ## 2. WITH 절로 쿼리를 단계별로 나누기
@@ -69,6 +71,8 @@ ORDER BY t.account_id;
 ```
 
 PostgreSQL은 재귀나 부작용이 없는 `SELECT` CTE를 한 번만 참조하면 일반적으로 바깥 쿼리에 합쳐 최적화한다. 여러 번 참조하면 기본적으로 중간 결과를 만들어 재사용한다. 성능을 판단할 때는 `EXPLAIN`에서 계획을 확인하고, 중복 계산 비용과 바깥 조건을 안으로 밀어 넣을 여지를 비교한다.
+
+![2월 거래 필터, 계좌 집계, 통화 JOIN을 WITH로 구성하고 참조 횟수에 따른 실행 계획을 확인하는 흐름](image/03_cte_filter_aggregate_and_join.png)
 
 **공식 문서** [WITH 절과 CTE의 Materialization](https://www.postgresql.org/docs/current/queries-with.html)
 
@@ -104,6 +108,8 @@ WHERE entry_rank <= 2
 ORDER BY account_id, entry_rank;
 ```
 
+![같은 계좌의 거래 행을 보존하면서 각 행에 집계값을 붙이고 바깥 조회에서 순번 2까지 남기는 흐름](image/03_window_totals_and_top_two_by_account.png)
+
 **공식 문서** [PostgreSQL 윈도우 함수 튜토리얼](https://www.postgresql.org/docs/current/tutorial-window.html) · [윈도우 함수 목록](https://www.postgresql.org/docs/current/functions-window.html)
 
 ## 4. 프레임으로 누적값을 계산하고 NTILE로 분위 나누기
@@ -136,8 +142,6 @@ ORDER BY booked_at, id;
 
 ![계좌 101의 거래 1002를 계산할 때 ORDER BY booked_at의 기본 RANGE는 같은 시각인 1003까지 포함해 59000.00을 반환한다. booked_at, id로 정렬한 ROWS 현재 행 프레임은 1003을 포함하지 않아 62000.00을 반환한다. 두 계산 모두 거래 세 행을 유지한다.](image/03_window_frames_for_transactions_at_same_time.png)
 
-그림의 근거 · [공식 문서](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) · [윈도우 함수의 행 유지](https://www.postgresql.org/docs/18/tutorial-window.html)
-
 `NTILE(n)`은 정렬된 파티션의 행을 비슷한 개수의 그룹으로 나눈다. 예제는 통화별 거래액을 정렬한 다음, 거래 수 기준으로 두 그룹을 만든다.
 
 ```sql
@@ -153,4 +157,4 @@ ORDER BY a.currency, amount_bucket, e.amount DESC, e.id;
 
 예제에서 KRW 거래 4건은 2건씩 나뉘고, USD 거래 1건은 첫 번째 그룹에 속한다. 그룹 간 행 수는 비슷하지만 금액 간격은 일정하지 않다. 금액이 같은 행도 그룹 경계에서 나뉠 수 있다.
 
-**공식 문서** [윈도우 함수 호출과 프레임](https://www.postgresql.org/docs/current/sql-expressions.html) · [SELECT의 WINDOW 절](https://www.postgresql.org/docs/current/sql-select.html) · [NTILE](https://www.postgresql.org/docs/current/functions-window.html)
+**공식 문서** [PostgreSQL 18 · 윈도우 프레임](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) · [윈도우 함수의 행 유지](https://www.postgresql.org/docs/18/tutorial-window.html) · [윈도우 함수 호출과 프레임](https://www.postgresql.org/docs/current/sql-expressions.html) · [SELECT의 WINDOW 절](https://www.postgresql.org/docs/current/sql-select.html) · [NTILE](https://www.postgresql.org/docs/current/functions-window.html)
