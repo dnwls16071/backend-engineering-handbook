@@ -10,11 +10,11 @@ Model Context Protocol(MCP)은 애플리케이션이 다른 프로세스의 도�
 | 호스트와 MCP 서버 | 호스트 안의 MCP 클라이언트가 연결을 초기화하고 `tools/list`와 `tools/call`을 사용한다. |
 | MCP 서버와 날씨 API | 서버가 요청을 검증하고 날씨 API에 접근한 뒤 결과를 반환한다. |
 
-[Java 메서드로 만든 날씨 도구](08_calling_external_apis_with_spring_ai_tools.md)와 모델이 상호작용하는 방식은 동일하다. MCP를 추가하면 도구 발견과 실행이 별도 서버와의 프로토콜 호출을 거친다. 실습에서는 별도 프로세스를 HTTP로 연결하는 Streamable HTTP 전송을 사용한다. [MCP Architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+[Java 메서드로 만든 날씨 도구](08_calling_external_apis_with_spring_ai_tools.md)와 모델이 상호작용하는 방식은 동일하다. MCP를 추가하면 도구 발견과 실행이 별도 서버와의 프로토콜 호출을 거친다. 실습에서는 별도 프로세스를 HTTP로 연결하는 Streamable HTTP 전송을 사용한다.
 
 ![Spring AI 호스트는 모델에 도구 정의를 공개한다. 별도 프로세스의 MCP 날씨 서버에는 Streamable HTTP 클라이언트로 tools/list와 tools/call을 보내며 서버가 날씨 API를 호출한다.](image/09_mcp_streamable_http_tool_boundaries.png)
 
-그림의 근거 · [Spring AI MCP Client](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+**공식 문서** [MCP Architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Spring AI MCP Client](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 
 ## 2. MCP 서버
 
@@ -87,7 +87,11 @@ public class McpWeatherTools {
 }
 ```
 
-서버는 모델에 연결하지 않으므로 OpenAI API 키가 필요하지 않다. 서버 디렉터리에서 `./gradlew bootRun`을 실행한다. [Spring AI MCP Server Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-server-boot-starter-docs.html), [MCP Server Annotations](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-annotations-server.html)
+서버는 모델에 연결하지 않으므로 OpenAI API 키가 필요하지 않다. 서버 디렉터리에서 `./gradlew bootRun`을 실행한다.
+
+![별도 Spring Boot MCP 서버가 날씨 도구를 등록하고 클라이언트의 Streamable HTTP 도구 호출을 실제 날씨 조회로 연결하는 흐름](image/09_mcp_weather_server_registered_tools.png)
+
+**공식 문서** [Spring AI MCP Server Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-server-boot-starter-docs.html) · [MCP Server Annotations](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-annotations-server.html)
 
 ## 3. MCP 클라이언트와 ChatClient
 
@@ -105,7 +109,7 @@ spring.ai.mcp.client.streamable-http.connections.weather.url=http://127.0.0.1:80
 spring.ai.mcp.client.streamable-http.connections.weather.endpoint=/mcp
 ```
 
-스타터가 등록한 `SyncMcpToolCallbackProvider`를 `ChatClient`에 연결한다. 외부 서버를 연결할 때는 그 서버의 전송 방식과 정확한 엔드포인트, 인증 조건을 확인한다. 모델에 공개할 도구에는 필요한 권한만 부여한다. [Spring AI MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html)
+스타터가 등록한 `SyncMcpToolCallbackProvider`를 `ChatClient`에 연결한다. 외부 서버를 연결할 때는 그 서버의 전송 방식과 정확한 엔드포인트, 인증 조건을 확인한다. 모델에 공개할 도구에는 필요한 권한만 부여한다.
 
 ```java
 package demo.ai;
@@ -175,6 +179,10 @@ class McpWeatherCliConfiguration {
 }
 ```
 
+![MCP 클라이언트 프로파일에서 서버에 연결해 가져온 도구 정의를 ChatClient의 허용 콜백으로 등록하는 흐름](image/09_mcp_tool_callbacks_to_chatclient.png)
+
+**공식 문서** [Spring AI MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [Spring AI · Tool Calling](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc)
+
 ## 4. CLI와 REST로 확인
 
 ```bash
@@ -187,3 +195,7 @@ curl -G http://localhost:8080/api/mcp/weather \
 ```
 
 연동이 실패하면 서버 연결, 도구 목록, 도구 호출, 모델 답변 순서로 확인한다. 같은 질문을 CLI와 REST로 보내고 둘 다 MCP 도구를 통해 기온과 단위를 응답하는지 확인한다.
+
+![MCP 연결과 도구 목록과 도구 실행과 모델 응답을 순서대로 확인하고 CLI와 REST 응답에서 기온 단위를 대조하는 흐름](image/09_mcp_cli_and_rest_smoke_test.png)
+
+**공식 문서** [MCP · 초기 연결](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) · [MCP · Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
