@@ -21,7 +21,7 @@
 
 ![Spring Boot 상품 API와 DB를 순서대로 거치는 예시. 충분한 부하에서 DB 한계가 300 RPS면 앱만 늘려도 최대 처리량은 300 RPS이고 DB를 1,500 RPS로 개선하면 앱의 1,000 RPS가 새 한계가 된다. 실측에서는 처리량 정체, 응답 지연과 구성요소별 대기를 같은 시간대에 대조한다.](image/02_trace_the_bottleneck_and_its_shift.png)
 
-그림의 근거 · [AWS Well-Architected 부하 테스트](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf_process_culture_load_test.html) · [Google SRE 핵심 관측 지표](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
+**공식 문서** [AWS Well-Architected 부하 테스트](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp02.html) · [Google SRE 핵심 관측 지표](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
 
 ## 2. 목표 설정부터 개선 검증까지 반복한다
 
@@ -38,6 +38,10 @@
 - 최대 처리량뿐 아니라 목표 응답 시간을 유지할 수 있는 처리량도 확인한다.
 - 목표에 미치지 못하면 병목 진단, 개선과 재측정을 반복한다.
 
+![예상 사용자 행동에서 부하 조건을 만들고 기준을 측정한 뒤 가설 검증과 목표 판정을 반복하는 흐름](image/02_repeat_baseline_measurement_bottleneck_fix_and_retest.png)
+
+**공식 문서** [AWS Well-Architected 부하 테스트](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp02.html) · [Grafana k6 부하 모델](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/) · [Grafana k6 임계값](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
+
 ## 3. 테스트 시간과 데이터, 실행 환경을 맞춘다
 
 | 준비 항목 | 확인할 내용 | 이유 |
@@ -50,6 +54,10 @@
 - 데이터가 거의 없는 DB에서 얻은 결과를 운영 규모의 성능으로 판단하지 않는다.
 - 운영과 유사한 테스트 데이터를 구성하거나 DB 복제본을 활용해 데이터 준비 시간을 줄일 수 있다.
 - 개선 전후에는 부하, 데이터와 환경 조건을 맞춰야 변경 효과를 비교할 수 있다.
+
+![운영과 분리된 테스트 환경의 데이터 분포와 관찰 구간을 맞춰 전후 시험을 비교하는 흐름](image/02_align_dataset_environment_and_test_window.png)
+
+**공식 문서** [AWS Well-Architected 부하 테스트](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp02.html) · [Google SRE 핵심 관측 지표](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
 
 ## 4. 모니터링으로 자원 상태를 지속해서 확인한다
 
@@ -66,6 +74,10 @@
 - CPU와 메모리에 여유가 있어도 연결 풀 고갈, 잠금 대기나 외부 서비스 지연으로 요청이 밀릴 수 있다.
 - **사용률이 높다는 사실과 실제로 전체 성능을 제한한다는 판단을 구분한다.**
 
+![부하 결과와 앱, DB, 캐시 구간의 자원·대기 지표를 동일한 시간대에 정렬해 병목 후보를 확인하는 흐름](image/02_correlate_resource_metrics_with_latency_and_queueing.png)
+
+**공식 문서** [Google SRE 핵심 관측 지표](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals) · [Oracle JDK 21 · JFR 성능 병목](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html)
+
 ## 5. CPU, 메모리와 디스크의 역할을 구분한다
 
 | 자원 | 역할 | 사용이 늘어나는 작업의 예 |
@@ -78,6 +90,10 @@
 - 단순 계산을 계속 반복하면 CPU 사용이 늘고, 큰 데이터를 메모리에 할당하고 유지하면 메모리 사용이 늘어난다.
 - 하나의 작업이 여러 자원을 함께 사용한다. 큰 배열 생성도 메모리 할당뿐 아니라 반복 연산에 CPU를 사용한다.
 - 디스크 저장 공간의 부족과 디스크 읽기·쓰기 성능의 한계는 구분한다.
+
+![요청 계산, 객체 할당과 보유, 파일 읽고 쓰기에서 어느 자원이 쓰이고 어느 구간에서 기다리는지 구분하는 예](image/02_distinguish_cpu_memory_and_disk_work.png)
+
+**공식 문서** [Oracle JDK 21 · JFR 성능 병목](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html) · [Google SRE 핵심 관측 지표](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
 
 ## 6. 구성요소별 작업 특성으로 원인 후보를 좁힌다
 
@@ -93,6 +109,10 @@
 - CPU와 메모리를 우선 확인하되, 원인이 설명되지 않으면 Disk I/O와 Network I/O까지 범위를 넓힌다.
 - Disk I/O는 디스크 읽기·쓰기 작업이며, Network I/O는 네트워크를 통한 데이터 송수신 작업이다.
 
+![상품 조회 경로에서 앱 요청 처리, Redis 캐시 조회, DB 원본 접근의 측정 지점을 구분하는 예](image/02_narrow_bottleneck_candidates_by_component_work.png)
+
+**공식 문서** [Oracle JDK 21 · JFR 성능 병목](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshoot-performance-issues-using-jfr.html) · [Redis Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [AWS 쿼리 성능 개선](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03-bp04.html)
+
 ## 7. 측정 결과를 개선 판단으로 연결한다
 
 - 부하를 높일 때 처리량이 더 늘지 않는 구간과 응답 시간이 증가하는 시점을 확인한다.
@@ -100,3 +120,7 @@
 - 후보 지점이 어떤 요청이나 작업을 제한하는지 확인하고 개선한다.
 - 같은 조건으로 다시 테스트해 처리량과 응답 시간이 실제로 나아졌는지 검증한다.
 - 목표 달성 여부와 새로운 병목을 확인한 뒤 다음 개선 대상을 정한다.
+
+![처리량이 정체되고 응답이 느려지는 구간에서 대기 데이터를 찾아 개선 후 동일 부하로 재검증하는 흐름](image/02_verify_bottleneck_hypothesis_by_same_load_retest.png)
+
+**공식 문서** [AWS Well-Architected 부하 테스트](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp02.html) · [Google SRE 핵심 관측 지표](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
