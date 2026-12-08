@@ -16,11 +16,13 @@
 - ConfigMap을 만들었다고 앱의 환경변수가 자동으로 바뀌거나, Secret을 만들었다고 파일이 자동 생성되는 것은 아니다. Pod에 주입·마운트 관계를 선언해야 한다.
 - Secret을 파일로만, ConfigMap을 환경변수로만 사용해야 하는 것은 아니다. 앱이 설정을 읽는 방식에 맞춰 선택한다.
 
+![실행 이미지와 환경별 설정을 분리한다 · 같은 이미지 버전 배포. 앱은 환경에 맞는 값으로 기동.](image/05_shared_image_environment_configuration.png)
+
+**공식 문서** [Kubernetes 이미지](https://kubernetes.io/docs/concepts/containers/images/) · [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secret](https://kubernetes.io/docs/concepts/configuration/secret/)
+
 ## 2. 환경변수와 파일은 서로 다른 주입 경로이다
 
 ![ConfigMap은 envFrom을 통해 환경변수로, Secret은 volumes와 volumeMounts를 통해 파일로 전달되고 앱이 두 설정을 읽어 적용하는 예시](image/kubernetes_configmap_secret_injection.png)
-
-그림의 근거 · [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secret](https://kubernetes.io/docs/concepts/configuration/secret/) · [Spring Boot 외부 설정](https://docs.spring.io/spring-boot/reference/features/external-config.html)
 
 | 방식 | Pod에서 지정할 필드 | 동작 |
 | :--- | :--- | :--- |
@@ -32,6 +34,8 @@
 - 예를 들어 Secret의 키가 `postgresql-info.yaml`이고 마운트 경로가 `/etc/db`라면 파일은 `/etc/db/postgresql-info.yaml`로 제공된다.
 - 앱은 이 환경변수나 파일을 실제로 읽어야 한다. 임의의 파일 경로를 환경변수로 전달하는 것만으로 모든 프레임워크가 자동 로딩하지는 않는다.
 - 볼륨을 기존 파일이 있는 디렉터리에 마운트하면 이미지에 있던 파일이 가려질 수 있다. 설정 전용 경로를 사용한다.
+
+**공식 문서** [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secret](https://kubernetes.io/docs/concepts/configuration/secret/) · [Spring Boot 외부 설정](https://docs.spring.io/spring-boot/reference/features/external-config.html)
 
 ## 3. Spring Boot에서는 프로필과 외부 설정 로딩을 연결한다
 
@@ -92,13 +96,11 @@ spec:
 
 ![ConfigMap의 envFrom은 Spring Boot의 활성 프로필과 외부 파일 위치를 정한다. Secret 볼륨이 제공한 YAML은 해당 파일 위치에서 기동 시 읽는다. 주입 시점과 애플리케이션 적용 시점은 다르다.](image/05_spring_boot_profile_and_config_import.png)
 
-그림의 근거 · [Kubernetes ConfigMap 주입](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes Secret](https://kubernetes.io/docs/concepts/configuration/secret/) · [Spring Boot 외부 설정](https://docs.spring.io/spring-boot/reference/features/external-config.html) · [Spring Boot 프로필](https://docs.spring.io/spring-boot/reference/features/profiles.html)
+**공식 문서** [Kubernetes ConfigMap 주입](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes Secret](https://kubernetes.io/docs/concepts/configuration/secret/) · [Spring Boot 외부 설정](https://docs.spring.io/spring-boot/reference/features/external-config.html) · [Spring Boot 프로필](https://docs.spring.io/spring-boot/reference/features/profiles.html)
 
 ## 4. 객체 변경, 컨테이너 반영과 앱 적용을 구분한다
 
 ![설정 객체를 수정해도 기존 환경변수는 유지되어 컨테이너를 새로 시작해야 하고, 일반 볼륨은 파일이 나중에 갱신되지만 앱 재로딩이 필요하며, subPath 마운트는 자동 갱신되지 않는 차이](image/kubernetes_configuration_update_paths.png)
-
-그림의 근거 · [ConfigMap 변경 반영](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secret 변경 반영](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 | 주입 방식 | ConfigMap·Secret을 수정한 뒤 | 앱에 적용하려면 |
 | :--- | :--- | :--- |
@@ -112,6 +114,8 @@ spec:
 - 같은 이름의 ConfigMap이나 Secret만 수정하면 Deployment의 Pod 템플릿이 바뀌지 않으므로 롤링 업데이트가 자동으로 시작되지는 않는다.
 - 변경 후 Pod 교체를 배포 절차에 포함하거나, 버전별 설정 이름·체크섬 등으로 Pod 템플릿도 갱신하는 방법을 사용할 수 있다.
 - 단일 Pod를 수동 삭제하는 방법과 Deployment를 통한 점진적 교체는 가용성에 미치는 영향이 다르다. 운영 중 반영 절차를 미리 정한다.
+
+**공식 문서** [ConfigMap 변경 반영](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secret 변경 반영](https://kubernetes.io/docs/concepts/configuration/secret/)
 
 ## 5. 환경별 값과 관리 책임을 함께 정한다
 
@@ -128,6 +132,10 @@ spec:
 
 - 앱 코드, CI/CD 스크립트와 서버 환경에 흩어져 있던 값을 공통 리소스로 관리할 수 있다. 다만 값을 옮겼다고 관리 주체와 변경 책임까지 자동으로 정해지지는 않는다.
 - 환경별 값을 무작정 이미지에 넣거나 배포 스크립트에 중복하지 않고, 어떤 계층에서 어떤 설정을 관리할지 합의한다.
+
+![환경별 값과 관리 책임을 함께 정한다 · 일반 설정과 민감 값의 담당·권한 지정. 변경 이후 앱이 읽은 설정과 적용 시점 확인.](image/05_environment_configuration_ownership.png)
+
+**공식 문서** [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes · Good Practices for Kubernetes Secrets](https://kubernetes.io/docs/concepts/security/secrets-good-practices/)
 
 ## 6. Secret의 데이터 표현과 보안 관리를 구분한다
 
@@ -146,6 +154,10 @@ spec:
 - 클러스터 안에서 직접 관리하거나, Vault 같은 외부 비밀 관리 시스템과 연동할 수 있다. 외부 연동도 인증·주입·갱신 경로를 구성해야 한다.
 - 자체 암호화를 추가한다면 복호화 키의 보관·권한·교체 책임이 생긴다. 암호문과 키를 같은 접근 범위에 함께 두는 방식만으로 보호가 완성되지는 않는다.
 - 자격증명 교체는 Secret 수정에서 끝나지 않는다. 앱에 새 값이 반영되고 기존 연결이 필요한 방식으로 갱신되는지 확인한다.
+
+![Secret의 데이터 표현과 보안 관리를 구분한다 · 민감 값을 Secret으로 등록. base64 표현과 별개로 접근 권한·저장 암호화 관리.](image/05_secret_encoding_and_access.png)
+
+**공식 문서** [Secret](https://kubernetes.io/docs/concepts/configuration/secret/) · [Kubernetes · Good Practices for Kubernetes Secrets](https://kubernetes.io/docs/concepts/security/secrets-good-practices/)
 
 ## 7. 리소스, 주입 결과와 앱의 실제 사용값을 순서대로 확인한다
 
@@ -168,3 +180,7 @@ kubectl logs <pod> -n <namespace> -c <container>
 - 컨테이너 이미지에 `printenv`나 `test` 같은 실행 도구가 있어야 예시 명령을 사용할 수 있다.
 - 파일 경로가 맞아도 앱이 읽는 설정 경로가 다르거나 더 높은 우선순위의 값이 있으면 기대와 다르게 동작할 수 있다.
 - 디버깅 로그나 설정 조회 API에 비밀번호·토큰 등 전체 설정을 노출하지 않는다. 민감한 값은 마스킹하고 필요한 동작 중심으로 확인한다.
+
+![리소스, 주입 결과와 앱의 실제 사용값을 순서대로 확인한다 · 리소스의 이름·키·Namespace 확인. 민감 값 노출 없이 앱의 사용값과 갱신 여부 검증.](image/05_trace_config_injection_to_app.png)
+
+**공식 문서** [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secret](https://kubernetes.io/docs/concepts/configuration/secret/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
