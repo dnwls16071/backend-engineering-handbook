@@ -14,11 +14,11 @@
 
 ![orders Service가 라벨과 준비 상태에 따라 기존 Pod와 새 Pod를 연결하고 종료 중인 Pod를 요청 대상에서 제외하는 흐름](image/kubernetes_service_membership_update.png)
 
-그림의 근거 · [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
-
 - 준비되지 않은 Pod도 EndpointSlice에 기록될 수 있다. **목록에 주소가 존재하는 것과 일반 트래픽 대상으로 사용되는 것은 다르다.** 기본적으로 준비된 대상을 사용하며 `publishNotReadyAddresses` 같은 예외 설정을 구분한다.
 - Readiness 실패는 Service의 일반 요청 대상에서 제외하는 동작이다. Pod IP 직접 접근이나 기존 연결까지 일괄 차단하는 네트워크 정책은 아니다.
-- Service의 대상 조회에는 기존 `Endpoints` 대신 EndpointSlice를 사용한다. Service 하나에 여러 Slice가 연결될 수 있으며 이름이 Service와 같을 필요도 없다. [EndpointSlice 공식 문서](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+- Service의 대상 조회에는 기존 `Endpoints` 대신 EndpointSlice를 사용한다. Service 하나에 여러 Slice가 연결될 수 있으며 이름이 Service와 같을 필요도 없다.
+
+**공식 문서** [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 ## 2. DNS 조회와 패킷 전달은 서로 다른 구성 요소가 담당한다
 
@@ -43,7 +43,7 @@
 
 ![클라이언트가 DNS에서 orders Service의 ClusterIP를 얻는다. Service 구현이 EndpointSlice 등에서 전달 규칙을 갱신하고 패킷은 준비된 Pod IP와 포트로 전달된다.](image/10_service_dns_control_and_packets.png)
 
-그림의 근거 · [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+**공식 문서** [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 ## 3. Service 유형과 세 가지 포트를 구분한다
 
@@ -55,8 +55,6 @@
 | `ExternalName` | Service 이름을 다른 DNS 이름의 별칭으로 연결한다. | 호출 대상의 DNS 이름을 Service 정의로 관리한다. |
 
 ![내부 요청은 orders Service의 port 80을 사용하고 외부 요청은 Node IP의 nodePort 31231로 들어오며 targetPort http를 통해 Pod의 8080 포트로 연결되는 구조](image/kubernetes_service_port_mapping.png)
-
-그림의 근거 · [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 | 필드 | 의미 | 예시 |
 | :--- | :--- | :--- |
@@ -85,8 +83,10 @@ spec:
 
 - 대상 Pod에는 `app: orders` 라벨과 `name: http`인 컨테이너 포트가 있어야 한다. 앱도 해당 포트에서 실제로 수신해야 한다.
 - NodePort는 대상 Pod가 없는 노드에서도 진입점이 될 수 있다. 실제 접근 가능 여부는 노드 주소 설정·방화벽과 트래픽 정책에 따라 달라진다.
-- NodePort의 기본 범위는 `30000~32767`이며, 수동 지정도 클러스터의 설정 범위 안에서 해야 한다. [NodePort 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)
+- NodePort의 기본 범위는 `30000~32767`이며, 수동 지정도 클러스터의 설정 범위 안에서 해야 한다.
 - 요청이 Service라는 별도 서버를 순서대로 방문하는 것은 아니다. `NodePort → Service → Pod`는 노출 포트와 대상 선택 관계를 설명하는 논리적 경로이다.
+
+**공식 문서** [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/) · [NodePort 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)
 
 ## 4. LoadBalancer와 externalIPs는 외부 주소를 준비하는 방식이 다르다
 
@@ -102,7 +102,11 @@ spec:
 - 외부 로드밸런서는 사내망 전용 주소를 제공할 수도 있다. 인터넷 공개 여부는 주소·라우팅·방화벽과 인프라 설정으로 결정한다.
 - `externalIPs`는 지정한 IP를 노드에 자동 할당하거나 외부 경로를 광고하지 않는다. 외부 IP와 `port`로 들어온 트래픽을 Service 대상으로 전달하는 설정이다.
 - `externalIPs`의 포트는 NodePort 할당 범위와 별개이지만, 실제 도달 가능성과 기존 포트·서비스와의 충돌을 확인해야 한다.
-- `loadBalancerIP`는 Kubernetes v1.24부터 deprecated이며, `externalIPs`도 v1.36부터 deprecated이다. 사용하는 클러스터 버전을 확인하고 외부 IP 지정에는 지원되는 로드밸런서 구현의 설정을 따른다. [LoadBalancer 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-loadbalancer), [External IPs 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#external-ips)
+- `loadBalancerIP`는 Kubernetes v1.24부터 deprecated이며, `externalIPs`도 v1.36부터 deprecated이다. 사용하는 클러스터 버전을 확인하고 외부 IP 지정에는 지원되는 로드밸런서 구현의 설정을 따른다.
+
+![LoadBalancer와 externalIPs는 외부 주소를 준비하는 방식이 다르다 · 준비된 외부 IP로 연결. Service를 통해 준비된 백엔드로 전달.](image/10_load_balancer_and_external_ips.png)
+
+**공식 문서** [LoadBalancer 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-loadbalancer) · [External IPs 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#external-ips)
 
 ## 5. ExternalName은 DNS 별칭이며 HTTP와 TLS를 변환하지 않는다
 
@@ -129,7 +133,11 @@ ext-github.shop-prod.svc.<cluster-domain>
 
 - 별칭을 유지하고 `externalName`을 바꾸면 호출 대상의 DNS 이름을 한곳에서 관리할 수 있다. 다만 클라이언트의 DNS 캐시와 연결 재사용에 따라 반영 시점이 달라질 수 있다.
 - `https://ext-github`로 호출하면 클라이언트가 사용하는 TLS 서버 이름과 인증서의 `github.com`이 일치하지 않을 수 있다. HTTP `Host`도 대상 서버가 기대하는 이름과 다를 수 있다.
-- 따라서 DNS 별칭만으로 HTTP·HTTPS 대상 변경이 항상 투명해지는 것은 아니다. 대상 이름으로 호출하거나 필요한 프록시·클라이언트 설정을 함께 설계한다. [ExternalName 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-externalname)
+- 따라서 DNS 별칭만으로 HTTP·HTTPS 대상 변경이 항상 투명해지는 것은 아니다. 대상 이름으로 호출하거나 필요한 프록시·클라이언트 설정을 함께 설계한다.
+
+![ExternalName은 DNS 별칭이며 HTTP와 TLS를 변환하지 않는다 · ExternalName의 이름 조회. HTTP Host와 TLS 서버 이름을 따로 확인.](image/10_external_name_dns_and_tls.png)
+
+**공식 문서** [ExternalName 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-externalname)
 
 ## 6. Headless Service는 Pod 목록을 찾고 직접 연결할 때 사용한다
 
@@ -164,7 +172,11 @@ spec:
 - 모니터링 수집기가 Service 이름을 조회하면 Pod별 IP를 발견해 각각 수집할 수 있다. 일반 ClusterIP를 반복 호출하면 일부 Pod만 선택되어 Pod별 상태를 빠뜨릴 수 있다.
 - Kubernetes API로 EndpointSlice를 직접 조회하는 디스커버리도 가능하다. 이 경우 API 접근 권한과 대상 변경의 추적을 별도로 관리한다.
 - `publishNotReadyAddresses: true`를 사용하면 준비되지 않은 대상도 발견할 수 있다. 초기 DB 구성원 탐색 등에 필요할 수 있지만, 연결할 준비가 끝났다는 뜻은 아니다.
-- 여러 IP를 받았을 때의 선택·재시도와 DNS 캐시 처리는 클라이언트가 담당한다. [Service와 Pod의 DNS 공식 문서](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/)
+- 여러 IP를 받았을 때의 선택·재시도와 DNS 캐시 처리는 클라이언트가 담당한다.
+
+![Headless Service는 Pod 목록을 찾고 직접 연결할 때 사용한다 · Headless Service 이름 조회. 선택한 Pod 주소로 직접 연결.](image/10_headless_dns_to_pod.png)
+
+**공식 문서** [Service와 Pod의 DNS 공식 문서](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 ## 7. sessionAffinity는 클라이언트 IP를 기준으로 연결 대상을 유지한다
 
@@ -182,10 +194,14 @@ sessionAffinityConfig:
     timeoutSeconds: 10800
 ```
 
-- 기본 유지 시간은 `10800`초, 즉 3시간이다. 플랫폼에 따라 시간 설정 지원이 다를 수 있다. [Session affinity 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#session-affinity)
+- 기본 유지 시간은 `10800`초, 즉 3시간이다. 플랫폼에 따라 시간 설정 지원이 다를 수 있다.
 - 사용자 계정·쿠키가 아닌 IP를 기준으로 한다. 앞단 프록시나 NAT 때문에 여러 사용자가 같은 IP로 보이면 한 Pod에 부하가 몰릴 수 있다.
 - 선택된 Pod가 제거되면 다른 Pod로 연결될 수 있다. 서버 메모리에만 저장한 로그인 세션을 복제하거나 복구해 주지는 않는다.
 - `None`이어도 기존 TCP 연결은 같은 대상과 통신한다. HTTP keep-alive나 연결 풀을 사용하는 실험에서 요청이 반복해서 같은 Pod에 도달하는 현상을 세션 고정과 혼동하지 않는다.
+
+![sessionAffinity는 클라이언트 IP를 기준으로 연결 대상을 유지한다 · 동일한 출발지 IP로 후속 연결. ClientIP 세션 고정은 앱의 세션 상태와 별도로 동작.](image/10_client_ip_session_affinity.png)
+
+**공식 문서** [Session affinity 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#session-affinity)
 
 ## 8. 트래픽 정책은 클러스터 전체와 현재 노드 중 대상 범위를 정한다
 
@@ -201,7 +217,11 @@ sessionAffinityConfig:
 - `internalTrafficPolicy: Local`도 호출 위치에 따라 성공 여부가 달라질 수 있다. 같은 Service를 호출해도 대상 Pod와 같은 노드의 앱만 정상 연결될 수 있다.
 - `externalTrafficPolicy: Local`은 노드 사이의 추가 전달과 원본 IP 변환을 줄이고 클라이언트 IP를 보존할 때 사용한다. 앞단 로드밸런서·프록시가 주소를 바꾸는지도 함께 확인한다.
 - `Local`을 사용하면 노드별 Pod 배치와 외부 로드밸런서의 상태 검사가 중요하다. 노드별 대상 수가 다르면 Pod별 부하도 불균등해질 수 있다.
-- 두 정책은 각각 설정할 수 있다. 대상의 위치를 제한하는 정책과 클라이언트별 대상을 유지하는 `sessionAffinity`는 서로 다른 기능이다. [트래픽 정책 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies)
+- 두 정책은 각각 설정할 수 있다. 대상의 위치를 제한하는 정책과 클라이언트별 대상을 유지하는 `sessionAffinity`는 서로 다른 기능이다.
+
+![트래픽 정책은 클러스터 전체와 현재 노드 중 대상 범위를 정한다 · 내부 또는 외부 트래픽 진입. Cluster는 클러스터 전체, Local은 현재 노드의 엔드포인트 사용.](image/10_cluster_vs_local_traffic_policy.png)
+
+**공식 문서** [트래픽 정책 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies)
 
 ## 9. 장애를 찾을 때는 이름 조회부터 외부 진입 경로까지 나눠 확인한다
 
@@ -235,3 +255,7 @@ kubectl exec -n shop-prod test-client -- nslookup db-0.db
 - Pod IP·ClusterIP·NodePort·로드밸런서 주소를 같은 호출 위치와 시간대에서 비교하면 실패 구간을 좁힐 수 있다. 외부 진입 경로는 실제 클러스터 외부의 클라이언트에서도 검증한다.
 - Headless와 ExternalName은 ClusterIP가 없는 방식이다. 일반 Service와 같은 가상 IP 경로를 가정하지 않고 DNS 응답과 직접 연결 대상을 확인한다.
 - Service 상태만으로 앱의 정상 동작을 판단하지 않는다. 대상 Pod의 로그·이벤트, 준비 상태와 실제 업무 API 응답을 함께 확인한다.
+
+![장애를 찾을 때는 이름 조회부터 외부 진입 경로까지 나눠 확인한다 · DNS 이름과 Service IP·port 확인. Pod 직접 호출과 외부 진입점 호출을 각각 검증.](image/10_service_path_diagnostics.png)
+
+**공식 문서** [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
