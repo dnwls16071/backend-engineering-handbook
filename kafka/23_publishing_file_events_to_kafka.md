@@ -1,6 +1,6 @@
 # Publishing File Events to Kafka
 
-피자 주문을 UTF-8 텍스트로 받아 Kafka 레코드로 발행한다. 완성된 파일은 처음부터 한 번 읽고, 계속 추가되는 파일은 EOF 이후에 새 줄을 기다린다. 한 파일에서 읽은 이벤트를 같은 프로듀서로 발행하면 전송 확인과 종료를 한곳에서 관리할 수 있다. [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
+피자 주문을 UTF-8 텍스트로 받아 Kafka 레코드로 발행한다. 완성된 파일은 처음부터 한 번 읽고, 계속 추가되는 파일은 EOF 이후에 새 줄을 기다린다. 한 파일에서 읽은 이벤트를 같은 프로듀서로 발행하면 전송 확인과 종료를 한곳에서 관리할 수 있다.
 
 ## 1. 파일 한 줄을 Kafka 레코드로 바꾼다
 
@@ -11,11 +11,15 @@
 | 일괄 읽기 | 파일 끝에서 종료한다. 마지막 줄에 줄바꿈이 빠져 있으면 오류를 반환한다. |
 | 추가 내용 추적 | EOF에서 짧게 대기한다. 쓰는 쪽이 줄바꿈을 추가할 때까지 미완성 줄의 시작 위치를 유지한다. |
 
-실습 파일은 기존 줄을 유지하고 뒤에만 추가한다. 파일 회전과 중간 수정까지 지원할 때는 파일 식별자와 위치를 함께 추적한다. 변경 알림을 사용하더라도 알림 자체는 새 레코드가 아니므로 마지막 위치부터 완성된 줄을 읽어야 한다. [JDK 17 · RandomAccessFile](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/RandomAccessFile.html)
+실습 파일은 기존 줄을 유지하고 뒤에만 추가한다. 파일 회전과 중간 수정까지 지원할 때는 파일 식별자와 위치를 함께 추적한다. 변경 알림을 사용하더라도 알림 자체는 새 레코드가 아니므로 마지막 위치부터 완성된 줄을 읽어야 한다.
+
+![파일 한 줄을 Kafka 레코드로 바꾼다 · 한 줄의 이벤트 읽기. 전송 결과와 원본 줄의 진행 위치 대조.](image/23_file_line_to_keyed_record.png)
+
+**공식 문서** [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [JDK 17 · RandomAccessFile](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/RandomAccessFile.html)
 
 ## 2. Java에서 파일 읽기와 전송을 연결한다
 
-다음을 `FileOrderProducer.java`로 저장한다. `send().get()`은 한 줄의 전송 결과를 확인한 뒤 다음 줄을 읽게 한다. 읽기와 전송을 병렬화하려면 콜백을 사용하는 동안 미확인 요청 수를 제한하고, 체크포인트는 연속해서 확인된 위치까지만 전진시킨다. 이 예제는 파일 위치를 저장하지 않아 재시작 시 처음부터 읽는다. 재발행을 구분할 수 있도록 원본 `eventId`를 보존한다. [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Kafka 멱등성과 트랜잭션](06_kafka_producer_idempotence_and_transactions.md)
+다음을 `FileOrderProducer.java`로 저장한다. `send().get()`은 한 줄의 전송 결과를 확인한 뒤 다음 줄을 읽게 한다. 읽기와 전송을 병렬화하려면 콜백을 사용하는 동안 미확인 요청 수를 제한하고, 체크포인트는 연속해서 확인된 위치까지만 전진시킨다. 이 예제는 파일 위치를 저장하지 않아 재시작 시 처음부터 읽는다. 재발행을 구분할 수 있도록 원본 `eventId`를 보존한다. [Kafka 멱등성과 트랜잭션](06_kafka_producer_idempotence_and_transactions.md)
 
 ```java
 import java.io.IOException;
@@ -95,6 +99,10 @@ record PizzaOrderEvent(String eventId, String orderId, String status) {
 }
 ```
 
+![Java에서 파일 읽기와 전송을 연결한다 · 파일 읽기와 새 줄 감지. 전송 콜백에서 오류와 메타데이터 확인.](image/23_file_reader_and_async_send.png)
+
+**공식 문서** [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
+
 ## 3. 이미 있는 줄과 나중에 추가한 줄을 확인한다
 
 01번의 Kafka 컨테이너에서 클라이언트 라이브러리를 받아 JDK 17 이상으로 컴파일한다. 새 토픽과 파일로 실습을 시작한다. [01번 Docker Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
@@ -123,3 +131,7 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh \
 ```
 
 Kafka 4.3.2에서 기존 줄과 나중에 추가한 줄이 같은 파티션에 순서대로 발행됐다. UTF-8 한글을 포함한 줄은 줄바꿈을 추가한 뒤에만 발행되는 것도 확인했다.
+
+![이미 있는 줄과 나중에 추가한 줄을 확인한다 · 기존 줄이 있는 파일에서 발행 시작. 소비 CLI 출력에서 발행 범위 확인.](image/23_existing_lines_and_appended_events.png)
+
+**공식 문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)
