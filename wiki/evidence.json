@@ -20139,26 +20139,6 @@
   },
   {
     "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
-    "claim": "그림의 근거 · [gRPC 서비스 계약과 실행](https://grpc.io/docs/what-is-grpc/core-concepts/) · [gRPC HTTP/2 전송 규칙](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Protocol Buffers와 HTTP/2를 사용하는 기본 네이티브 gRPC의 InventoryService Unary 예시",
-    "source": {
-      "url": "https://grpc.io/docs/what-is-grpc/core-concepts/",
-      "locator": "Service definition and RPC life cycle · stub and server handlers"
-    }
-  },
-  {
-    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
-    "claim": "그림의 근거 · [gRPC 서비스 계약과 실행](https://grpc.io/docs/what-is-grpc/core-concepts/) · [gRPC HTTP/2 전송 규칙](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Protocol Buffers와 HTTP/2를 사용하는 기본 네이티브 gRPC의 InventoryService Unary 예시",
-    "source": {
-      "url": "https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md",
-      "locator": "Requests and Responses · length-prefixed message and trailers"
-    }
-  },
-  {
-    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
     "claim": "![ReserveStock의 서버 저장이 끝났어도 클라이언트가 기한 안에 응답을 못 받으면 DEADLINE_EXCEEDED를 보고, 재시도 시 동일 식별자로 처리 결과를 확인하는 예시](image/01_grpc_deadline_and_unknown_write_outcome.png)",
     "checked_on": "2026-11-22",
     "applies_to": "응답이 늦어지는 쓰기 RPC 예시. 요청 식별자와 재실행 시 상태 중복 방지는 애플리케이션 계약으로 가정",
@@ -20188,36 +20168,6 @@
     }
   },
   {
-    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
-    "claim": "그림의 근거 · [gRPC Deadline](https://grpc.io/docs/guides/deadlines/) · [gRPC 상태 코드](https://grpc.io/docs/guides/status-codes/) · [gRPC 재시도](https://grpc.io/docs/guides/retry/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "응답이 늦어지는 쓰기 RPC 예시. 요청 식별자와 재실행 시 상태 중복 방지는 애플리케이션 계약으로 가정",
-    "source": {
-      "url": "https://grpc.io/docs/guides/deadlines/",
-      "locator": "Deadlines on the Client and Server · exceeded deadline and cancellation"
-    }
-  },
-  {
-    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
-    "claim": "그림의 근거 · [gRPC Deadline](https://grpc.io/docs/guides/deadlines/) · [gRPC 상태 코드](https://grpc.io/docs/guides/status-codes/) · [gRPC 재시도](https://grpc.io/docs/guides/retry/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "응답이 늦어지는 쓰기 RPC 예시. 요청 식별자와 재실행 시 상태 중복 방지는 애플리케이션 계약으로 가정",
-    "source": {
-      "url": "https://grpc.io/docs/guides/status-codes/",
-      "locator": "DEADLINE_EXCEEDED · state-changing operation may already have completed"
-    }
-  },
-  {
-    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
-    "claim": "그림의 근거 · [gRPC Deadline](https://grpc.io/docs/guides/deadlines/) · [gRPC 상태 코드](https://grpc.io/docs/guides/status-codes/) · [gRPC 재시도](https://grpc.io/docs/guides/retry/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "응답이 늦어지는 쓰기 RPC 예시. 요청 식별자와 재실행 시 상태 중복 방지는 애플리케이션 계약으로 가정",
-    "source": {
-      "url": "https://grpc.io/docs/guides/retry/",
-      "locator": "Retry overview and configuration · replay and backoff"
-    }
-  },
-  {
     "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
     "claim": "![재고 예제의 GetStock, WatchStock, UploadCounts, SyncStock을 사용해 Unary와 세 스트리밍 RPC의 요청·응답 방향 및 메시지 개수를 비교한 그림](image/02_grpc_four_rpc_message_patterns.png)",
     "checked_on": "2026-11-22",
@@ -20230,26 +20180,6 @@
   {
     "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
     "claim": "![재고 예제의 GetStock, WatchStock, UploadCounts, SyncStock을 사용해 Unary와 세 스트리밍 RPC의 요청·응답 방향 및 메시지 개수를 비교한 그림](image/02_grpc_four_rpc_message_patterns.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "gRPC 서비스 정의의 네 가지 RPC 유형. 스트리밍 예시에 그린 메시지의 개수와 교차 타이밍은 설명용",
-    "source": {
-      "url": "https://protobuf.dev/programming-guides/proto3/#services",
-      "locator": "Defining Services · RPC service declaration"
-    }
-  },
-  {
-    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
-    "claim": "그림의 근거 · [gRPC 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition) · [Proto3 서비스 선언](https://protobuf.dev/programming-guides/proto3/#services)",
-    "checked_on": "2026-11-22",
-    "applies_to": "gRPC 서비스 정의의 네 가지 RPC 유형. 스트리밍 예시에 그린 메시지의 개수와 교차 타이밍은 설명용",
-    "source": {
-      "url": "https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition",
-      "locator": "Service definition · unary, server streaming, client streaming and bidirectional streaming"
-    }
-  },
-  {
-    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
-    "claim": "그림의 근거 · [gRPC 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition) · [Proto3 서비스 선언](https://protobuf.dev/programming-guides/proto3/#services)",
     "checked_on": "2026-11-22",
     "applies_to": "gRPC 서비스 정의의 네 가지 RPC 유형. 스트리밍 예시에 그린 메시지의 개수와 교차 타이밍은 설명용",
     "source": {
@@ -20288,36 +20218,6 @@
     }
   },
   {
-    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
-    "claim": "그림의 근거 · [gRPC 양방향 호출 수명](https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc) · [gRPC HTTP/2 스트림 종료](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) · [gRPC 취소](https://grpc.io/docs/guides/cancellation/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "이 문서의 SyncStock 서비스 계약과 양방향 gRPC의 가능한 정상 종료 예시. report_id 매칭과 재개는 애플리케이션 책임",
-    "source": {
-      "url": "https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc",
-      "locator": "Bidirectional streaming RPC · independent streams and per-stream order"
-    }
-  },
-  {
-    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
-    "claim": "그림의 근거 · [gRPC 양방향 호출 수명](https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc) · [gRPC HTTP/2 스트림 종료](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) · [gRPC 취소](https://grpc.io/docs/guides/cancellation/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "이 문서의 SyncStock 서비스 계약과 양방향 gRPC의 가능한 정상 종료 예시. report_id 매칭과 재개는 애플리케이션 책임",
-    "source": {
-      "url": "https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md",
-      "locator": "EOS · half-closing request side and receiving response trailers"
-    }
-  },
-  {
-    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
-    "claim": "그림의 근거 · [gRPC 양방향 호출 수명](https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc) · [gRPC HTTP/2 스트림 종료](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) · [gRPC 취소](https://grpc.io/docs/guides/cancellation/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "이 문서의 SyncStock 서비스 계약과 양방향 gRPC의 가능한 정상 종료 예시. report_id 매칭과 재개는 애플리케이션 책임",
-    "source": {
-      "url": "https://grpc.io/docs/guides/cancellation/",
-      "locator": "Cancelling an RPC · how the server handles cancellation"
-    }
-  },
-  {
     "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
     "claim": "![송신 앱 큐의 용량 정책과 gRPC 런타임의 전송 여유를 구분하고, 읽기가 늦을 때 전송 여유가 제한되는 관계를 보여주는 그림](image/03_grpc_stream_flow_control_and_bounded_queue.png)",
     "checked_on": "2026-11-22",
@@ -20330,26 +20230,6 @@
   {
     "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
     "claim": "![송신 앱 큐의 용량 정책과 gRPC 런타임의 전송 여유를 구분하고, 읽기가 늦을 때 전송 여유가 제한되는 관계를 보여주는 그림](image/03_grpc_stream_flow_control_and_bounded_queue.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "일반 gRPC 스트리밍의 한 방향을 설명한 예시. 수동 흐름 제어는 해당 API에서 지원할 때 사용",
-    "source": {
-      "url": "https://www.rfc-editor.org/rfc/rfc9113.html#name-flow-control",
-      "locator": "Section 5.2 Flow Control · stream and connection window updates"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC 흐름 제어](https://grpc.io/docs/guides/flow-control/) · [HTTP/2 흐름 제어](https://www.rfc-editor.org/rfc/rfc9113.html#name-flow-control)",
-    "checked_on": "2026-11-22",
-    "applies_to": "일반 gRPC 스트리밍의 한 방향을 설명한 예시. 수동 흐름 제어는 해당 API에서 지원할 때 사용",
-    "source": {
-      "url": "https://grpc.io/docs/guides/flow-control/",
-      "locator": "Flow control · receiver capacity, write buffering and manual flow control"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC 흐름 제어](https://grpc.io/docs/guides/flow-control/) · [HTTP/2 흐름 제어](https://www.rfc-editor.org/rfc/rfc9113.html#name-flow-control)",
     "checked_on": "2026-11-22",
     "applies_to": "일반 gRPC 스트리밍의 한 방향을 설명한 예시. 수동 흐름 제어는 해당 API에서 지원할 때 사용",
     "source": {
@@ -20389,292 +20269,282 @@
   },
   {
     "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC 로드 밸런싱 정책](https://grpc.io/docs/guides/custom-load-balancing/) · [gRPC Service Config](https://grpc.io/docs/guides/service-config/) · [gRPC 스트림 성능](https://grpc.io/docs/guides/performance/)",
+    "claim": "![외부 라우팅에서 새 트래픽을 빼고 서버 정상 종료를 시작한 뒤, 진행 중인 호출을 유예 시간 동안 처리하고 만료되면 남은 호출을 강제 종료하는 흐름](image/03_grpc_graceful_shutdown_and_drain.png)",
     "checked_on": "2026-11-22",
-    "applies_to": "백엔드별 주소가 해석되어 두 연결을 사용할 수 있는 클라이언트 측 gRPC 실습 예시",
+    "applies_to": "배포에서 readiness 또는 로드 밸런서와 gRPC 서버 정상 종료를 조합한 운영 예시",
     "source": {
-      "url": "https://grpc.io/docs/guides/custom-load-balancing/",
-      "locator": "Overview · resolver, picker, pick_first and round_robin"
+      "url": "https://grpc.io/docs/guides/server-graceful-stop/",
+      "locator": "Graceful shutdown and forceful shutdown · in-flight RPCs and deadline"
     }
   },
   {
     "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC 로드 밸런싱 정책](https://grpc.io/docs/guides/custom-load-balancing/) · [gRPC Service Config](https://grpc.io/docs/guides/service-config/) · [gRPC 스트림 성능](https://grpc.io/docs/guides/performance/)",
+    "claim": "![외부 라우팅에서 새 트래픽을 빼고 서버 정상 종료를 시작한 뒤, 진행 중인 호출을 유예 시간 동안 처리하고 만료되면 남은 호출을 강제 종료하는 흐름](image/03_grpc_graceful_shutdown_and_drain.png)",
     "checked_on": "2026-11-22",
-    "applies_to": "백엔드별 주소가 해석되어 두 연결을 사용할 수 있는 클라이언트 측 gRPC 실습 예시",
+    "applies_to": "배포에서 readiness 또는 로드 밸런서와 gRPC 서버 정상 종료를 조합한 운영 예시",
     "source": {
-      "url": "https://grpc.io/docs/guides/service-config/",
-      "locator": "Call behavior · load balancing policy"
+      "url": "https://grpc.io/docs/guides/cancellation/",
+      "locator": "Cancellation notification and application cleanup"
     }
   },
   {
     "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC 로드 밸런싱 정책](https://grpc.io/docs/guides/custom-load-balancing/) · [gRPC Service Config](https://grpc.io/docs/guides/service-config/) · [gRPC 스트림 성능](https://grpc.io/docs/guides/performance/)",
+    "claim": "![GetStock의 첫 응답이 50ms 안에 오지 않으면 공통 300ms 기한 안에서 추가 시도를 시작할 수 있고, 처음 성공한 응답을 사용하며 남은 시도를 취소하는 예시](image/03_grpc_hedging_shared_deadline_timeline.png)",
     "checked_on": "2026-11-22",
-    "applies_to": "백엔드별 주소가 해석되어 두 연결을 사용할 수 있는 클라이언트 측 gRPC 실습 예시",
+    "applies_to": "헤징을 지원하는 gRPC 클라이언트의 읽기 전용 GetStock 예시. maxAttempts=2, hedgingDelay=50ms, 공유 deadline=300ms",
+    "source": {
+      "url": "https://grpc.io/docs/guides/request-hedging/",
+      "locator": "Hedging policy · delay, success, cancellation and overall deadline"
+    }
+  },
+  {
+    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
+    "claim": "![GetStock의 첫 응답이 50ms 안에 오지 않으면 공통 300ms 기한 안에서 추가 시도를 시작할 수 있고, 처음 성공한 응답을 사용하며 남은 시도를 취소하는 예시](image/03_grpc_hedging_shared_deadline_timeline.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "헤징을 지원하는 gRPC 클라이언트의 읽기 전용 GetStock 예시. maxAttempts=2, hedgingDelay=50ms, 공유 deadline=300ms",
+    "source": {
+      "url": "https://github.com/grpc/proposal/blob/master/A6-client-retries.md",
+      "locator": "Hedging Policy · maximum attempts include the original"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![commerce.proto에서 Python과 Go의 메시지 파일과 gRPC 서비스 파일을 각각 생성하고, Python 스텁이 CreateOrder와 Chat을 호출 유형에 맞게 바인딩하는 그림](image/04_grpc_proto_codegen_and_method_bindings.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
+    "source": {
+      "url": "https://grpc.io/docs/languages/python/generated-code/",
+      "locator": "Generated Code Reference · message and gRPC modules, stub and servicer"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![commerce.proto에서 Python과 Go의 메시지 파일과 gRPC 서비스 파일을 각각 생성하고, Python 스텁이 CreateOrder와 Chat을 호출 유형에 맞게 바인딩하는 그림](image/04_grpc_proto_codegen_and_method_bindings.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
+    "source": {
+      "url": "https://protobuf.dev/reference/go/go-generated/",
+      "locator": "Compiler Invocation · .pb.go outputs"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![commerce.proto에서 Python과 Go의 메시지 파일과 gRPC 서비스 파일을 각각 생성하고, Python 스텁이 CreateOrder와 Chat을 호출 유형에 맞게 바인딩하는 그림](image/04_grpc_proto_codegen_and_method_bindings.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
+    "source": {
+      "url": "https://grpc.io/docs/languages/go/generated-code/",
+      "locator": "Generated Code Reference · client and server interfaces"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![CreateOrder의 첫 요청에서 재고가 3에서 1이 되고, 같은 식별자와 같은 내용이면 응답을 재사용하며 같은 식별자로 다른 내용을 보내면 ALREADY_EXISTS를 반환하는 예시](image/04_grpc_create_order_idempotent_state.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
+    "source": {
+      "url": "https://grpc.github.io/grpc/python/grpc_asyncio.html",
+      "locator": "Server-side Context · request handling and abort"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![CreateOrder의 첫 요청에서 재고가 3에서 1이 되고, 같은 식별자와 같은 내용이면 응답을 재사용하며 같은 식별자로 다른 내용을 보내면 ALREADY_EXISTS를 반환하는 예시](image/04_grpc_create_order_idempotent_state.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
+    "source": {
+      "url": "https://grpc.io/docs/guides/status-codes/",
+      "locator": "ALREADY_EXISTS, INVALID_ARGUMENT, NOT_FOUND and FAILED_PRECONDITION"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![CreateOrder의 첫 요청에서 재고가 3에서 1이 되고, 같은 식별자와 같은 내용이면 응답을 재사용하며 같은 식별자로 다른 내용을 보내면 ALREADY_EXISTS를 반환하는 예시](image/04_grpc_create_order_idempotent_state.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
+    "source": {
+      "url": "https://grpc.io/docs/guides/retry/",
+      "locator": "Retry design · a retried call can replay the call history"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![Python Chat에서 입장 확인이 송신 태스크를 깨우고, 두 메시지를 보낸 뒤 done_writing으로 송신을 닫아도 두 접수 이벤트와 최종 OK 상태를 확인하는 순서](image/04_grpc_async_chat_join_ack_and_shutdown.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
+    "source": {
+      "url": "https://grpc.github.io/grpc/python/grpc_asyncio.html",
+      "locator": "StreamStreamCall · write, done_writing, async iteration and code"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![Python Chat에서 입장 확인이 송신 태스크를 깨우고, 두 메시지를 보낸 뒤 done_writing으로 송신을 닫아도 두 접수 이벤트와 최종 OK 상태를 확인하는 순서](image/04_grpc_async_chat_join_ack_and_shutdown.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
+    "source": {
+      "url": "https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py",
+      "locator": "StreamRequestMixin done_writing and StreamResponseMixin async iteration"
+    }
+  },
+  {
+    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
+    "claim": "![Python Chat에서 입장 확인이 송신 태스크를 깨우고, 두 메시지를 보낸 뒤 done_writing으로 송신을 닫아도 두 접수 이벤트와 최종 OK 상태를 확인하는 순서](image/04_grpc_async_chat_join_ack_and_shutdown.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
+    "source": {
+      "url": "https://protobuf.dev/programming-guides/proto3/#oneof",
+      "locator": "Oneof · choose one message member at a time"
+    }
+  },
+  {
+    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
+    "claim": "![HTTP API는 리소스 규칙과 JSON 표현을 HTTP/2 위에서 사용할 수 있다. gRPC는 서비스 메서드와 Protobuf 메시지를 같은 HTTP/2 위에서 사용할 수 있다. WebSocket의 앱 메시지 형식은 별도 계약으로 정한다. 필드 1의 값 150을 담은 Protobuf 메시지는 3바이트다.](image/01_grpc_api_encoding_transport_layers.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "HTTP API·WebSocket·gRPC over HTTP/2 비교 예시 · 1. 통신 프로토콜이 다양해진 이유",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "locator": "HTTP 의미론"
+    }
+  },
+  {
+    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
+    "claim": "![HTTP API는 리소스 규칙과 JSON 표현을 HTTP/2 위에서 사용할 수 있다. gRPC는 서비스 메서드와 Protobuf 메시지를 같은 HTTP/2 위에서 사용할 수 있다. WebSocket의 앱 메시지 형식은 별도 계약으로 정한다. 필드 1의 값 150을 담은 Protobuf 메시지는 3바이트다.](image/01_grpc_api_encoding_transport_layers.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "HTTP API·WebSocket·gRPC over HTTP/2 비교 예시 · 1. 통신 프로토콜이 다양해진 이유",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc9113.html",
+      "locator": "HTTP/2"
+    }
+  },
+  {
+    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
+    "claim": "![HTTP API는 리소스 규칙과 JSON 표현을 HTTP/2 위에서 사용할 수 있다. gRPC는 서비스 메서드와 Protobuf 메시지를 같은 HTTP/2 위에서 사용할 수 있다. WebSocket의 앱 메시지 형식은 별도 계약으로 정한다. 필드 1의 값 150을 담은 Protobuf 메시지는 3바이트다.](image/01_grpc_api_encoding_transport_layers.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "HTTP API·WebSocket·gRPC over HTTP/2 비교 예시 · 1. 통신 프로토콜이 다양해진 이유",
+    "source": {
+      "url": "https://www.rfc-editor.org/rfc/rfc6455.html",
+      "locator": "WebSocket"
+    }
+  },
+  {
+    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
+    "claim": "![HTTP API는 리소스 규칙과 JSON 표현을 HTTP/2 위에서 사용할 수 있다. gRPC는 서비스 메서드와 Protobuf 메시지를 같은 HTTP/2 위에서 사용할 수 있다. WebSocket의 앱 메시지 형식은 별도 계약으로 정한다. 필드 1의 값 150을 담은 Protobuf 메시지는 3바이트다.](image/01_grpc_api_encoding_transport_layers.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "HTTP API·WebSocket·gRPC over HTTP/2 비교 예시 · 1. 통신 프로토콜이 다양해진 이유",
+    "source": {
+      "url": "https://protobuf.dev/overview/",
+      "locator": "Protocol Buffers 개요"
+    }
+  },
+  {
+    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
+    "claim": "![HTTP API는 리소스 규칙과 JSON 표현을 HTTP/2 위에서 사용할 수 있다. gRPC는 서비스 메서드와 Protobuf 메시지를 같은 HTTP/2 위에서 사용할 수 있다. WebSocket의 앱 메시지 형식은 별도 계약으로 정한다. 필드 1의 값 150을 담은 Protobuf 메시지는 3바이트다.](image/01_grpc_api_encoding_transport_layers.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "HTTP API·WebSocket·gRPC over HTTP/2 비교 예시 · 1. 통신 프로토콜이 다양해진 이유",
+    "source": {
+      "url": "https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md",
+      "locator": "gRPC · HTTP/2 메시지 프레이밍"
+    }
+  },
+  {
+    "page": "grpc/01_distributed_systems_rpc_and_the_origins_of_grpc.md",
+    "claim": "![HTTP API는 리소스 규칙과 JSON 표현을 HTTP/2 위에서 사용할 수 있다. gRPC는 서비스 메서드와 Protobuf 메시지를 같은 HTTP/2 위에서 사용할 수 있다. WebSocket의 앱 메시지 형식은 별도 계약으로 정한다. 필드 1의 값 150을 담은 Protobuf 메시지는 3바이트다.](image/01_grpc_api_encoding_transport_layers.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "HTTP API·WebSocket·gRPC over HTTP/2 비교 예시 · 1. 통신 프로토콜이 다양해진 이유",
+    "source": {
+      "url": "https://protobuf.dev/programming-guides/encoding/",
+      "locator": "Protocol Buffers · Wire Format과 varint"
+    }
+  },
+  {
+    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
+    "claim": "![채널과 스텁을 재사용해도 연결의 동시 스트림 한도가 차면 세 번째 Unary 호출은 클라이언트에서 대기한다. 이전 호출이 끝나 슬롯이 비면 새 스트림을 열 수 있다.](image/02_grpc_unary_stream_slots_and_queued_call.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "gRPC Unary·HTTP/2 동시 스트림 예시 · 1. Unary RPC와 최적화",
     "source": {
       "url": "https://grpc.io/docs/guides/performance/",
-      "locator": "General · streams cannot be load balanced once started"
+      "locator": "gRPC 성능 가이드"
     }
   },
   {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "![외부 라우팅에서 새 트래픽을 빼고 서버 정상 종료를 시작한 뒤, 진행 중인 호출을 유예 시간 동안 처리하고 만료되면 남은 호출을 강제 종료하는 흐름](image/03_grpc_graceful_shutdown_and_drain.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "배포에서 readiness 또는 로드 밸런서와 gRPC 서버 정상 종료를 조합한 운영 예시",
+    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
+    "claim": "![채널과 스텁을 재사용해도 연결의 동시 스트림 한도가 차면 세 번째 Unary 호출은 클라이언트에서 대기한다. 이전 호출이 끝나 슬롯이 비면 새 스트림을 열 수 있다.](image/02_grpc_unary_stream_slots_and_queued_call.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "gRPC Unary·HTTP/2 동시 스트림 예시 · 1. Unary RPC와 최적화",
     "source": {
-      "url": "https://grpc.io/docs/guides/server-graceful-stop/",
-      "locator": "Graceful shutdown and forceful shutdown · in-flight RPCs and deadline"
+      "url": "https://grpc.io/docs/guides/deadlines/",
+      "locator": "Deadline"
     }
   },
   {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "![외부 라우팅에서 새 트래픽을 빼고 서버 정상 종료를 시작한 뒤, 진행 중인 호출을 유예 시간 동안 처리하고 만료되면 남은 호출을 강제 종료하는 흐름](image/03_grpc_graceful_shutdown_and_drain.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "배포에서 readiness 또는 로드 밸런서와 gRPC 서버 정상 종료를 조합한 운영 예시",
-    "source": {
-      "url": "https://grpc.io/docs/guides/cancellation/",
-      "locator": "Cancellation notification and application cleanup"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC Graceful Shutdown](https://grpc.io/docs/guides/server-graceful-stop/) · [gRPC 취소와 서버 처리](https://grpc.io/docs/guides/cancellation/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "배포에서 readiness 또는 로드 밸런서와 gRPC 서버 정상 종료를 조합한 운영 예시",
-    "source": {
-      "url": "https://grpc.io/docs/guides/server-graceful-stop/",
-      "locator": "Graceful shutdown and forceful shutdown · in-flight RPCs and deadline"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC Graceful Shutdown](https://grpc.io/docs/guides/server-graceful-stop/) · [gRPC 취소와 서버 처리](https://grpc.io/docs/guides/cancellation/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "배포에서 readiness 또는 로드 밸런서와 gRPC 서버 정상 종료를 조합한 운영 예시",
-    "source": {
-      "url": "https://grpc.io/docs/guides/cancellation/",
-      "locator": "Cancellation notification and application cleanup"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "![GetStock의 첫 응답이 50ms 안에 오지 않으면 공통 300ms 기한 안에서 추가 시도를 시작할 수 있고, 처음 성공한 응답을 사용하며 남은 시도를 취소하는 예시](image/03_grpc_hedging_shared_deadline_timeline.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "헤징을 지원하는 gRPC 클라이언트의 읽기 전용 GetStock 예시. maxAttempts=2, hedgingDelay=50ms, 공유 deadline=300ms",
-    "source": {
-      "url": "https://grpc.io/docs/guides/request-hedging/",
-      "locator": "Hedging policy · delay, success, cancellation and overall deadline"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "![GetStock의 첫 응답이 50ms 안에 오지 않으면 공통 300ms 기한 안에서 추가 시도를 시작할 수 있고, 처음 성공한 응답을 사용하며 남은 시도를 취소하는 예시](image/03_grpc_hedging_shared_deadline_timeline.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "헤징을 지원하는 gRPC 클라이언트의 읽기 전용 GetStock 예시. maxAttempts=2, hedgingDelay=50ms, 공유 deadline=300ms",
-    "source": {
-      "url": "https://github.com/grpc/proposal/blob/master/A6-client-retries.md",
-      "locator": "Hedging Policy · maximum attempts include the original"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC Request Hedging](https://grpc.io/docs/guides/request-hedging/) · [gRPC 재시도·헤징 설계](https://github.com/grpc/proposal/blob/master/A6-client-retries.md)",
-    "checked_on": "2026-11-22",
-    "applies_to": "헤징을 지원하는 gRPC 클라이언트의 읽기 전용 GetStock 예시. maxAttempts=2, hedgingDelay=50ms, 공유 deadline=300ms",
-    "source": {
-      "url": "https://grpc.io/docs/guides/request-hedging/",
-      "locator": "Hedging policy · delay, success, cancellation and overall deadline"
-    }
-  },
-  {
-    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
-    "claim": "그림의 근거 · [gRPC Request Hedging](https://grpc.io/docs/guides/request-hedging/) · [gRPC 재시도·헤징 설계](https://github.com/grpc/proposal/blob/master/A6-client-retries.md)",
-    "checked_on": "2026-11-22",
-    "applies_to": "헤징을 지원하는 gRPC 클라이언트의 읽기 전용 GetStock 예시. maxAttempts=2, hedgingDelay=50ms, 공유 deadline=300ms",
-    "source": {
-      "url": "https://github.com/grpc/proposal/blob/master/A6-client-retries.md",
-      "locator": "Hedging Policy · maximum attempts include the original"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![commerce.proto에서 Python과 Go의 메시지 파일과 gRPC 서비스 파일을 각각 생성하고, Python 스텁이 CreateOrder와 Chat을 호출 유형에 맞게 바인딩하는 그림](image/04_grpc_proto_codegen_and_method_bindings.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
-    "source": {
-      "url": "https://grpc.io/docs/languages/python/generated-code/",
-      "locator": "Generated Code Reference · message and gRPC modules, stub and servicer"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![commerce.proto에서 Python과 Go의 메시지 파일과 gRPC 서비스 파일을 각각 생성하고, Python 스텁이 CreateOrder와 Chat을 호출 유형에 맞게 바인딩하는 그림](image/04_grpc_proto_codegen_and_method_bindings.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
-    "source": {
-      "url": "https://protobuf.dev/reference/go/go-generated/",
-      "locator": "Compiler Invocation · .pb.go outputs"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![commerce.proto에서 Python과 Go의 메시지 파일과 gRPC 서비스 파일을 각각 생성하고, Python 스텁이 CreateOrder와 Chat을 호출 유형에 맞게 바인딩하는 그림](image/04_grpc_proto_codegen_and_method_bindings.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
-    "source": {
-      "url": "https://grpc.io/docs/languages/go/generated-code/",
-      "locator": "Generated Code Reference · client and server interfaces"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python 생성 코드](https://grpc.io/docs/languages/python/generated-code/) · [Protobuf Go 메시지 파일](https://protobuf.dev/reference/go/go-generated/) · [gRPC Go 서비스 파일](https://grpc.io/docs/languages/go/generated-code/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
-    "source": {
-      "url": "https://grpc.io/docs/languages/python/generated-code/",
-      "locator": "Generated Code Reference · message and gRPC modules, stub and servicer"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python 생성 코드](https://grpc.io/docs/languages/python/generated-code/) · [Protobuf Go 메시지 파일](https://protobuf.dev/reference/go/go-generated/) · [gRPC Go 서비스 파일](https://grpc.io/docs/languages/go/generated-code/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
-    "source": {
-      "url": "https://protobuf.dev/reference/go/go-generated/",
-      "locator": "Compiler Invocation · .pb.go outputs"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python 생성 코드](https://grpc.io/docs/languages/python/generated-code/) · [Protobuf Go 메시지 파일](https://protobuf.dev/reference/go/go-generated/) · [gRPC Go 서비스 파일](https://grpc.io/docs/languages/go/generated-code/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "grpcio-tools 1.80.1을 쓰는 Python 실습과 Go 생성 파일 비교. 주문은 Unary, 채팅은 양방향 스트리밍",
-    "source": {
-      "url": "https://grpc.io/docs/languages/go/generated-code/",
-      "locator": "Generated Code Reference · client and server interfaces"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![CreateOrder의 첫 요청에서 재고가 3에서 1이 되고, 같은 식별자와 같은 내용이면 응답을 재사용하며 같은 식별자로 다른 내용을 보내면 ALREADY_EXISTS를 반환하는 예시](image/04_grpc_create_order_idempotent_state.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
-    "source": {
-      "url": "https://grpc.github.io/grpc/python/grpc_asyncio.html",
-      "locator": "Server-side Context · request handling and abort"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![CreateOrder의 첫 요청에서 재고가 3에서 1이 되고, 같은 식별자와 같은 내용이면 응답을 재사용하며 같은 식별자로 다른 내용을 보내면 ALREADY_EXISTS를 반환하는 예시](image/04_grpc_create_order_idempotent_state.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
-    "source": {
-      "url": "https://grpc.io/docs/guides/status-codes/",
-      "locator": "ALREADY_EXISTS, INVALID_ARGUMENT, NOT_FOUND and FAILED_PRECONDITION"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![CreateOrder의 첫 요청에서 재고가 3에서 1이 되고, 같은 식별자와 같은 내용이면 응답을 재사용하며 같은 식별자로 다른 내용을 보내면 ALREADY_EXISTS를 반환하는 예시](image/04_grpc_create_order_idempotent_state.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
+    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
+    "claim": "![채널과 스텁을 재사용해도 연결의 동시 스트림 한도가 차면 세 번째 Unary 호출은 클라이언트에서 대기한다. 이전 호출이 끝나 슬롯이 비면 새 스트림을 열 수 있다.](image/02_grpc_unary_stream_slots_and_queued_call.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "gRPC Unary·HTTP/2 동시 스트림 예시 · 1. Unary RPC와 최적화",
     "source": {
       "url": "https://grpc.io/docs/guides/retry/",
-      "locator": "Retry design · a retried call can replay the call history"
+      "locator": "Retry"
     }
   },
   {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python AsyncIO 서버](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC 상태 매핑](https://grpc.io/docs/guides/status-codes/) · [gRPC 재시도](https://grpc.io/docs/guides/retry/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
+    "page": "grpc/02_grpc_unary_and_streaming_rpc_patterns.md",
+    "claim": "![채널과 스텁을 재사용해도 연결의 동시 스트림 한도가 차면 세 번째 Unary 호출은 클라이언트에서 대기한다. 이전 호출이 끝나 슬롯이 비면 새 스트림을 열 수 있다.](image/02_grpc_unary_stream_slots_and_queued_call.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "gRPC Unary·HTTP/2 동시 스트림 예시 · 1. Unary RPC와 최적화",
     "source": {
-      "url": "https://grpc.github.io/grpc/python/grpc_asyncio.html",
-      "locator": "Server-side Context · request handling and abort"
+      "url": "https://www.rfc-editor.org/rfc/rfc9113.html#section-5.1.2",
+      "locator": "RFC 9113 §5.1.2 · 동시 스트림 수 제한 (#section-5.1.2)"
     }
   },
   {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python AsyncIO 서버](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC 상태 매핑](https://grpc.io/docs/guides/status-codes/) · [gRPC 재시도](https://grpc.io/docs/guides/retry/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
+    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
+    "claim": "![첫 호출에서 이름 해석과 연결 설정을 따로 확인한다. 전체 호출 시간과 개별 시도 시간, 서버 쪽 호출 시간은 포함 범위가 서로 다르므로 압축된 메시지 크기와 함께 비교한다.](image/03_grpc_performance_measurement_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "gRPC 성능과 OpenTelemetry 지표 예시 · 1. 성능 측정과 최적화",
     "source": {
-      "url": "https://grpc.io/docs/guides/status-codes/",
-      "locator": "ALREADY_EXISTS, INVALID_ARGUMENT, NOT_FOUND and FAILED_PRECONDITION"
+      "url": "https://grpc.io/docs/guides/performance/",
+      "locator": "gRPC 성능 가이드"
     }
   },
   {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python AsyncIO 서버](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC 상태 매핑](https://grpc.io/docs/guides/status-codes/) · [gRPC 재시도](https://grpc.io/docs/guides/retry/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Orders.CreateOrder 단일 Python AsyncIO 프로세스와 메모리 상태 예시. 요청 식별자 조회와 정책은 애플리케이션이 구현",
+    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
+    "claim": "![첫 호출에서 이름 해석과 연결 설정을 따로 확인한다. 전체 호출 시간과 개별 시도 시간, 서버 쪽 호출 시간은 포함 범위가 서로 다르므로 압축된 메시지 크기와 함께 비교한다.](image/03_grpc_performance_measurement_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "gRPC 성능과 OpenTelemetry 지표 예시 · 1. 성능 측정과 최적화",
     "source": {
-      "url": "https://grpc.io/docs/guides/retry/",
-      "locator": "Retry design · a retried call can replay the call history"
+      "url": "https://grpc.io/docs/guides/compression/",
+      "locator": "압축"
     }
   },
   {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![Python Chat에서 입장 확인이 송신 태스크를 깨우고, 두 메시지를 보낸 뒤 done_writing으로 송신을 닫아도 두 접수 이벤트와 최종 OK 상태를 확인하는 순서](image/04_grpc_async_chat_join_ack_and_shutdown.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
+    "page": "grpc/03_grpc_performance_and_operational_best_practices.md",
+    "claim": "![첫 호출에서 이름 해석과 연결 설정을 따로 확인한다. 전체 호출 시간과 개별 시도 시간, 서버 쪽 호출 시간은 포함 범위가 서로 다르므로 압축된 메시지 크기와 함께 비교한다.](image/03_grpc_performance_measurement_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "gRPC 성능과 OpenTelemetry 지표 예시 · 1. 성능 측정과 최적화",
     "source": {
-      "url": "https://grpc.github.io/grpc/python/grpc_asyncio.html",
-      "locator": "StreamStreamCall · write, done_writing, async iteration and code"
+      "url": "https://grpc.io/docs/guides/opentelemetry-metrics/",
+      "locator": "OpenTelemetry 지표"
     }
   },
   {
     "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![Python Chat에서 입장 확인이 송신 태스크를 깨우고, 두 메시지를 보낸 뒤 done_writing으로 송신을 닫아도 두 접수 이벤트와 최종 OK 상태를 확인하는 순서](image/04_grpc_async_chat_join_ack_and_shutdown.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
+    "claim": "![CreateOrder는 request_id, sku, quantity를 받아 order_id와 remaining_stock을 반환한다. Chat에서 join과 joined는 room_id, send와 accepted는 client_message_id로 연결할 수 있다.](image/04_grpc_order_and_chat_oneof_contract.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "commerce.v1 Proto3 계약·gRPC Python 1.80.1 실습 · 1. 서비스와 메시지 계약 설계",
     "source": {
-      "url": "https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py",
-      "locator": "StreamRequestMixin done_writing and StreamResponseMixin async iteration"
+      "url": "https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition",
+      "locator": "gRPC 서비스 정의 (#service-definition)"
     }
   },
   {
     "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "![Python Chat에서 입장 확인이 송신 태스크를 깨우고, 두 메시지를 보낸 뒤 done_writing으로 송신을 닫아도 두 접수 이벤트와 최종 OK 상태를 확인하는 순서](image/04_grpc_async_chat_join_ack_and_shutdown.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
-    "source": {
-      "url": "https://protobuf.dev/programming-guides/proto3/#oneof",
-      "locator": "Oneof · choose one message member at a time"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python AsyncIO 호출 API](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC Python 1.80.1 구현](https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py) · [Proto3 oneof](https://protobuf.dev/programming-guides/proto3/#oneof)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
-    "source": {
-      "url": "https://grpc.github.io/grpc/python/grpc_asyncio.html",
-      "locator": "StreamStreamCall · write, done_writing, async iteration and code"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python AsyncIO 호출 API](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC Python 1.80.1 구현](https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py) · [Proto3 oneof](https://protobuf.dev/programming-guides/proto3/#oneof)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
-    "source": {
-      "url": "https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py",
-      "locator": "StreamRequestMixin done_writing and StreamResponseMixin async iteration"
-    }
-  },
-  {
-    "page": "grpc/04_grpc_order_and_bidirectional_messaging_lab.md",
-    "claim": "그림의 근거 · [gRPC Python AsyncIO 호출 API](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC Python 1.80.1 구현](https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py) · [Proto3 oneof](https://protobuf.dev/programming-guides/proto3/#oneof)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Python AsyncIO 예시에서 가능한 메시지 교차 순서. 쓰기 종료 API는 grpcio 1.80.1 구현에서 확인",
+    "claim": "![CreateOrder는 request_id, sku, quantity를 받아 order_id와 remaining_stock을 반환한다. Chat에서 join과 joined는 room_id, send와 accepted는 client_message_id로 연결할 수 있다.](image/04_grpc_order_and_chat_oneof_contract.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "commerce.v1 Proto3 계약·gRPC Python 1.80.1 실습 · 1. 서비스와 메시지 계약 설계",
     "source": {
       "url": "https://protobuf.dev/programming-guides/proto3/#oneof",
-      "locator": "Oneof · choose one message member at a time"
+      "locator": "Proto3 oneof (#oneof)"
     }
   },
   {
