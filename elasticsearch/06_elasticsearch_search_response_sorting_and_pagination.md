@@ -21,7 +21,11 @@ Console에서 출력 형식을 보기 어렵다면 터미널에서 확인한다.
 curl -fsS "$ES_URL/es-catalog/_search?format=yaml&size=1&_source=title,price"
 ```
 
-원본이 필요 없으면 `_source:false`로 응답에서 생략할 수 있다. 매핑에 따른 형식이나 선택한 doc values가 필요하면 `fields` 또는 `docvalue_fields`를 검토한다. 응답에서 제외하는 설정은 필드 단위 권한 관리에 쓰지 않는다. [일반 REST 옵션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options) · [선택한 필드 조회](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields)
+원본이 필요 없으면 `_source:false`로 응답에서 생략할 수 있다. 매핑에 따른 형식이나 선택한 doc values가 필요하면 `fields` 또는 `docvalue_fields`를 검토한다. 응답에서 제외하는 설정은 필드 단위 권한 관리에 쓰지 않는다.
+
+![_source 필터가 히트 안의 productId, title, price를 남긴다. filter_path가 응답 트리에서 hits.hits의 _id와 _source만 남기고, format=yaml이 남은 응답을 YAML로 표현한다.](image/06_elasticsearch_source_filter_path_and_yaml.png)
+
+**공식 문서** [일반 REST 옵션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options) · [선택한 필드 조회](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields)
 
 ## 2. 정렬과 페이지 이동
 
@@ -47,8 +51,8 @@ GET /es-catalog/_search
 
 두 번째 요청은 다음 결과 `p3`를 반환한다. `search_after`에는 이전 페이지 마지막 히트의 `sort` 배열을 그대로 넣고 쿼리와 정렬 조건을 유지한다. 문자열 정렬에는 `title.raw` 같은 `keyword` 필드를 쓴다.
 
-깊은 페이지에서는 각 샤드가 앞 페이지의 히트까지 준비해야 하므로 `from + size`의 기본 결과 윈도는 10,000이다. 페이지 사이에 문서가 바뀔 수 있다면 PIT를 열고 `POST /_search`에 `pit`과 `search_after`를 전달한다. 응답의 최신 PIT ID와 마지막 히트의 전체 정렬 값을 다음 요청에 넘기고, 순회가 끝나면 PIT를 닫는다. [검색 결과 정렬](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/sort-search-results) · [검색 결과 페이지네이션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results)
+깊은 페이지에서는 각 샤드가 앞 페이지의 히트까지 준비해야 하므로 `from + size`의 기본 결과 윈도는 10,000이다. 페이지 사이에 문서가 바뀔 수 있다면 PIT를 열고 `POST /_search`에 `pit`과 `search_after`를 전달한다. 응답의 최신 PIT ID와 마지막 히트의 전체 정렬 값을 다음 요청에 넘기고, 순회가 끝나면 PIT를 닫는다.
 
 ![PIT의 최신 ID와 마지막 sort 배열 전체로 다음 페이지를 가져오는 흐름](image/06_elasticsearch_pit_and_search_after_cursor.png)
 
-그림의 근거 · [PIT와 search_after](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results)
+**공식 문서** [검색 결과 정렬](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/sort-search-results) · [검색 결과 페이지네이션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results)
