@@ -18,13 +18,15 @@
 | TLS Secret | 서버 인증서와 개인 키를 보관한다. | Ingress의 `spec.tls[].secretName`으로 참조한다. |
 
 - Controller용 Service와 앱 Service는 역할이 다르다. 외부에 Controller를 노출했다고 모든 앱 Service도 외부용 `LoadBalancer`로 만들 필요는 없다.
-- 이 문서의 `nginx.ingress.kubernetes.io/*` 설정은 커뮤니티 **ingress-nginx**의 기능이다. 해당 프로젝트는 2026년 3월 유지보수 종료 대상으로 공지되었으며 이후 버그·보안 수정이 제공되지 않는다. 신규 구성에서는 유지보수되는 Controller나 Gateway API 구현을 검토한다. Ingress API와 다른 Nginx 기반 제품의 지원 수명은 별개이다. [공식 종료 안내](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
+- 이 문서의 `nginx.ingress.kubernetes.io/*` 설정은 커뮤니티 **ingress-nginx**의 기능이다. 해당 프로젝트는 2026년 3월 유지보수 종료 대상으로 공지되었으며 이후 버그·보안 수정이 제공되지 않는다. 신규 구성에서는 유지보수되는 Controller나 Gateway API 구현을 검토한다. Ingress API와 다른 Nginx 기반 제품의 지원 수명은 별개이다.
+
+![Ingress는 요청 규칙을 선언하고 Controller가 실제로 처리한다 · 호스트·경로 규칙을 읽어 데이터 경로 구성. 수신 요청을 규칙에 맞는 Service로 전달.](image/11_ingress_rules_to_controller.png)
+
+**공식 문서** [공식 종료 안내](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) · [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Kubernetes · Ingress Controllers](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/)
 
 ## 2. 설정을 읽는 경로와 사용자 요청 경로를 구분한다
 
 ![Ingress와 관련 리소스를 Kubernetes API로 조회해 Nginx 설정을 갱신하는 경로와, 외부 요청이 로드밸런서와 Controller용 Service를 지나 Nginx에서 백엔드 Pod IP로 전달되는 경로](image/kubernetes_ingress_control_and_request_paths.png)
-
-그림의 근거 · [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [ingress-nginx 업스트림](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#service-upstream) · [Service 노출 방식](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 1. Controller가 Kubernetes API를 통해 자신이 담당하는 Ingress와 관련 리소스를 조회한다.
 2. Ingress의 호스트·경로, Service의 포트와 엔드포인트 정보를 프록시 설정에 반영한다.
@@ -36,6 +38,8 @@
 - 따라서 `Service → Pod`는 선언 관계를 설명할 때와 실제 패킷 경로를 설명할 때 의미가 다를 수 있다. API 서버도 사용자 요청마다 통과하는 HTTP 프록시가 아니다.
 - ingress-nginx의 `service-upstream` 등으로 Service의 ClusterIP를 사용하는 구성도 가능하다. Service의 트래픽 정책이나 세션 어피니티 효과를 판단할 때 실제 전달 방식을 먼저 확인한다.
 
+**공식 문서** [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [ingress-nginx 업스트림](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#service-upstream) · [Service 노출 방식](https://kubernetes.io/docs/concepts/services-networking/service/)
+
 ## 3. IngressClass와 RBAC로 Controller의 담당 범위를 정한다
 
 - `IngressClass`는 클러스터 범위 리소스이고 Ingress는 Namespace 범위 리소스이다. 클래스의 이름과 `spec.controller`가 가리키는 Controller 식별자를 구분한다.
@@ -44,6 +48,10 @@
 - 기본 클래스로 지정한 IngressClass는 클래스가 생략된 새 Ingress에 적용될 수 있다. 기본 클래스 지정과 클래스 없는 Ingress를 처리하는 Controller 옵션은 구분하며, 앱 YAML에는 클래스를 명시하는 편이 추적하기 쉽다.
 - Controller가 여러 Namespace의 리소스를 읽으려면 그 범위에 맞는 RBAC 권한이 필요하다. ClusterRole의 규칙과 ClusterRoleBinding의 ServiceAccount 연결을 확인한다.
 - Controller의 조회 범위와 백엔드 참조 범위는 별개이다. 일반적인 Ingress의 Service 백엔드와 TLS Secret은 **Ingress와 같은 Namespace**에 둔다.
+
+![IngressClass와 RBAC로 Controller의 담당 범위를 정한다 · ingressClassName으로 처리 범위 지정. 해당 규칙과 백엔드의 변경 수신.](image/11_ingress_class_and_controller_access.png)
+
+**공식 문서** [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 
 ## 4. 호스트와 경로를 Service의 포트에 연결한다
 
@@ -83,6 +91,10 @@ spec:
 - 내부 서버도 해당 진입점에 접근할 수 있으면 같은 라우팅을 이용할 수 있다. Controller용 Service의 DNS 이름으로 호출할 때도 요청의 `Host`가 Ingress 규칙과 맞아야 한다.
 - 예를 들어 Service DNS 이름으로 연결해도 `Host: portal.example.com`을 보내면 해당 호스트 규칙을 시험할 수 있다. HTTPS에서는 인증서 검증과 SNI도 함께 맞춰야 한다.
 
+![호스트와 경로를 Service의 포트에 연결한다 · Host와 URL 경로가 있는 요청 전달. Pod의 대상 포트는 Service 매핑으로 확인.](image/11_ingress_host_path_to_service_port.png)
+
+**공식 문서** [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
+
 ## 5. 경로 분기와 Rewrite를 별도로 설정한다
 
 - `/core/hostname`을 `core` 앱으로 보내더라도 앱이 `/hostname`만 제공한다면 접두사 `/core`를 제거해야 한다. Ingress의 경로 분기만으로 접두사가 자동 삭제되지는 않는다.
@@ -120,7 +132,11 @@ spec:
 
 - Rewrite는 프록시가 백엔드에 보낼 경로를 바꾸는 기능이고, Redirect는 클라이언트에 새 URL로 요청하라고 응답하는 기능이다. 브라우저 주소가 바뀌는지와 백엔드 수신 경로를 각각 확인한다.
 - `cust` 앱에도 같은 방식으로 `/cust(/|$)(.*)`를 사용할 수 있다. annotation은 해당 Ingress에 적용되므로 Rewrite가 필요한 경로와 필요 없는 경로의 리소스 구성을 구분한다.
-- ingress-nginx에서는 같은 호스트의 한 Ingress에서 `use-regex`나 `rewrite-target`을 사용하면 다른 경로의 정규식 처리에도 영향을 줄 수 있다. 같은 호스트의 전체 규칙을 함께 검토한다. [공식 annotation 설명](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#use-regex)
+- ingress-nginx에서는 같은 호스트의 한 Ingress에서 `use-regex`나 `rewrite-target`을 사용하면 다른 경로의 정규식 처리에도 영향을 줄 수 있다. 같은 호스트의 전체 규칙을 함께 검토한다.
+
+![경로 분기와 Rewrite를 별도로 설정한다 · 원래 경로로 요청. 변환된 경로를 백엔드로 보냄.](image/11_ingress_path_match_and_rewrite.png)
+
+**공식 문서** [공식 annotation 설명](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#use-regex) · [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)
 
 ## 6. TLS 종료 위치와 인증서 참조를 맞춘다
 
@@ -163,7 +179,7 @@ tls:
 
 ![브라우저의 HTTPS 요청을 받은 Nginx 컨트롤러가 TLS를 종료하고 더 길게 일치하는 Prefix를 선택한다. 경로 매칭 이후 URI 재작성과 백엔드 HTTPS는 별도로 구성한다.](image/11_ingress_tls_and_longest_prefix.png)
 
-그림의 근거 · [Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [ingress-nginx Rewrite 문서](https://kubernetes.github.io/ingress-nginx/examples/rewrite/)
+**공식 문서** [Kubernetes Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [ingress-nginx Rewrite 문서](https://kubernetes.github.io/ingress-nginx/examples/rewrite/)
 
 ## 7. Ingress별 설정과 Controller 공통 설정을 구분한다
 
@@ -182,10 +198,14 @@ data:
   load-balance: "ewma"
 ```
 
-- **순환 분산의 설정값은 `round_robin`이다.** 알고리즘 이름을 설명할 때 쓰는 `round-robin` 표기와 실제 ConfigMap 값을 구분한다. [공식 load-balance 설정](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/#load-balance)
+- **순환 분산의 설정값은 `round_robin`이다.** 알고리즘 이름을 설명할 때 쓰는 `round-robin` 표기와 실제 ConfigMap 값을 구분한다.
 - EWMA가 느린 엔드포인트의 선택을 줄이는 데 도움이 될 수 있지만, Pod의 CPU 사용량을 직접 읽어 항상 균등하게 만드는 기능은 아니다. 요청 특성, 장애와 재시도 동작도 함께 본다.
 - 설정 종류에 따라 동적 갱신이나 Nginx reload가 일어날 수 있다. ConfigMap 저장 성공만으로 반영을 단정하지 않고 Controller 로그와 실제 요청 결과를 확인한다.
 - 시간대 환경 변수 변경도 이미지의 지원 여부와 로그 형식에 따라 결과가 달라진다. UTC 사용 등 조직의 로그 시각 기준을 맞추고 실제 타임스탬프를 확인한다.
+
+![Ingress별 설정과 Controller 공통 설정을 구분한다 · 공통 ConfigMap 설정 읽기. 기본값과 재정의 범위를 Controller 문서에서 확인.](image/11_controller_defaults_and_ingress_overrides.png)
+
+**공식 문서** [공식 load-balance 설정](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/configmap/#load-balance) · [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/)
 
 ## 8. 세션 유지와 세션 데이터 저장을 구분한다
 
@@ -213,11 +233,13 @@ sessionAffinityConfig:
 - ingress-nginx가 Pod IP로 직접 분산하면 앱 Service의 `ClientIP` 설정이 그 분산을 제어하지 않는다. Nginx 계층에서 쿠키 기반 affinity를 설정하는 것과 구분한다.
 - **스티키 세션은 요청 대상 선택이고, 공통 세션 저장소는 상태의 보관 방식이다.** 스티키 세션만으로 Pod 장애 시 로그인 상태가 복구되는 것은 아니다.
 
+![세션 유지와 세션 데이터 저장을 구분한다 · 고정 쿠키를 포함해 후속 요청 전달. 로그인 상태 유지 여부는 앱의 세션 저장 방식에 따름.](image/11_sticky_routing_and_session_data.png)
+
+**공식 문서** [ingress-nginx · Cookie Affinity](https://kubernetes.github.io/ingress-nginx/examples/affinity/cookie/)
+
 ## 9. 트래픽 정책과 Client IP는 실제 네트워크 경로에 따라 판단한다
 
 ![Cluster 정책에서는 진입 노드에서 다른 노드의 준비된 Controller Pod로 전달할 수 있고, Local 정책에서는 진입 노드의 Controller Pod만 사용하므로 로컬 엔드포인트가 없는 노드로 보낸 트래픽은 전달되지 않는 비교](image/kubernetes_ingress_local_traffic_policy.png)
-
-그림의 근거 · [외부 트래픽 정책](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies)
 
 | Service 필드·값 | 전달 범위 | 확인할 점 |
 | :--- | :--- | :--- |
@@ -231,8 +253,10 @@ sessionAffinityConfig:
 - `internalTrafficPolicy: Local`은 통신할 두 앱을 같은 노드에 스케줄링하는 기능이 아니다. Pod affinity 등으로 배치를 맞춰야 하며, 그 결과 자원 분산과 스케줄링 제약이 생길 수 있다.
 - `externalTrafficPolicy: Local`인데 외부 LB가 Controller Pod가 없는 노드에도 계속 트래픽을 보내면 그 요청은 전달되지 않는다. LB가 준비된 로컬 엔드포인트가 있는 노드를 선택하도록 헬스 체크와 대상 구성을 맞춘다.
 - Deployment는 선택한 노드들에 복제본을 배치하고, DaemonSet은 실행 조건을 만족하는 각 대상 노드에 Pod를 배치한다. DaemonSet을 사용해도 taint·toleration·노드 선택 조건과 준비 상태는 확인해야 한다.
-- 위 정책은 Service를 통한 전달에 적용된다. Nginx가 백엔드 Pod IP에 직접 연결하는 구간까지 앱 Service의 정책이 강제되는 것은 아니다. [공식 트래픽 정책 설명](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies)
+- 위 정책은 Service를 통한 전달에 적용된다. Nginx가 백엔드 Pod IP에 직접 연결하는 구간까지 앱 Service의 정책이 강제되는 것은 아니다.
 - 앱의 TCP 연결 상대는 사용자 대신 Nginx일 수 있다. 앱에서 사용자 IP를 사용할 때는 신뢰하는 프록시가 전달한 `X-Forwarded-For`·`X-Real-IP` 등의 헤더와 신뢰 범위를 함께 설정한다. 클라이언트가 보낸 헤더를 무조건 신뢰하지 않는다.
+
+**공식 문서** [외부 트래픽 정책](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies)
 
 ## 10. 장애가 나면 진입점부터 엔드포인트까지 순서대로 확인한다
 
@@ -260,3 +284,7 @@ kubectl get endpointslices -n web \
 - Controller의 Namespace·Deployment 이름은 실제 설치 이름으로 바꾼다. 명령 예시의 `ingress-nginx`라는 이름이 필수값은 아니다.
 - HTTP 경로는 `curl -i -H 'Host: portal.example.com' http://<진입점주소>:<HTTP포트>/core/hostname`처럼 호스트를 맞춰 시험할 수 있다. 리다이렉트를 따라가기 전에 응답 코드와 `Location`을 확인한다.
 - Controller 접근 로그, 백엔드 앱 로그와 엔드포인트 상태를 같은 시간대에 비교한다. 라우팅 성공뿐 아니라 Rewrite 후 경로, 인증서, 세션 유지와 장애 시 동작도 검증한다.
+
+![장애가 나면 진입점부터 엔드포인트까지 순서대로 확인한다 · DNS·진입점·TLS 인증서 확인. EndpointSlice와 백엔드 응답으로 실패 위치 좁히기.](image/11_ingress_entrypoint_to_endpoint_diagnostics.png)
+
+**공식 문서** [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
