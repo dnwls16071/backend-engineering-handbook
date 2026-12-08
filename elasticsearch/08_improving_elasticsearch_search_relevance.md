@@ -14,7 +14,11 @@ GET /es-catalog/_search
 {"query":{"match":{"title":{"query":"keybord","fuzziness":"AUTO","prefix_length":2}}}}
 ```
 
-위 요청은 둘 다 `p1`에 일치한다. 퍼지 검색은 가까운 색인 용어를 찾아준다. 교정된 문자열을 별도 제안으로 반환하려면 suggester를 검토한다. 짧은 키워드에 오타를 넓게 허용하면 관련 없는 결과가 늘 수 있다. [Match phrase query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase) · [Match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query)
+위 요청은 둘 다 `p1`에 일치한다. 퍼지 검색은 가까운 색인 용어를 찾아준다. 교정된 문자열을 별도 제안으로 반환하려면 suggester를 검토한다. 짧은 키워드에 오타를 넓게 허용하면 관련 없는 결과가 늘 수 있다.
+
+![토큰 위치 0의 compact와 2의 keyboard 사이에는 mechanical이 한 개 있어 slop 0은 실패하고 slop 1은 일치한다. keybord는 a 한 글자를 추가하면 keyboard가 되어 퍼지 검색에서 p1에 일치할 수 있다.](image/08_elasticsearch_phrase_positions_and_fuzzy_edits.png)
+
+**공식 문서** [Match phrase query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase) · [Match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query)
 
 ## 2. 검색 시점 동의어
 
@@ -57,11 +61,11 @@ GET /es-synonym-lab/_search
 {"query":{"match_phrase":{"title":"cordless mouse"}}}
 ```
 
-`_analyze`에서 `wireless`와 `mouse` 토큰을 확인할 수 있다. 운영에서 동의어를 관리할 때는 동의어 세트를 먼저 생성한 뒤 검색 분석기에서 참조하고, 변경 전후에 검색 결과를 비교한다. [Synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) · [동의어 검색](https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms)
+`_analyze`에서 `wireless`와 `mouse` 토큰을 확인할 수 있다. 운영에서 동의어를 관리할 때는 동의어 세트를 먼저 생성한 뒤 검색 분석기에서 참조하고, 변경 전후에 검색 결과를 비교한다.
 
 ![기존 역색인에서 검색 시점의 다중 단어 동의어가 일치하는 흐름](image/08_elasticsearch_search_time_synonym_expansion.png)
 
-그림의 근거 · [Synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) · [검색 시점 동의어](https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms)
+**공식 문서** [Synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) · [동의어 검색](https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms)
 
 ## 3. 결과 하이라이트
 
@@ -80,4 +84,8 @@ GET /es-catalog/_search
 }
 ```
 
-`highlight.title`에서 `Compact mechanical <mark>keyboard</mark>`를 확인한다. 하이라이트는 표시용이며, 검색 결과의 관련도와 정렬 규칙은 쿼리에서 정한다. [Highlighting](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/highlighting)
+`highlight.title`에서 `Compact mechanical <mark>keyboard</mark>`를 확인한다. 하이라이트는 표시용이며, 검색 결과의 관련도와 정렬 규칙은 쿼리에서 정한다.
+
+![검색이 p1을 찾으면 하이라이터가 title의 일치 구간에 mark 태그를 적용한다. number_of_fragments 0으로 전체 상품명이 highlight.title에 반환되고 _source.title은 원문 그대로다.](image/08_elasticsearch_highlight_response_fragment.png)
+
+**공식 문서** [Highlighting](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/highlighting)
