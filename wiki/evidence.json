@@ -88187,7 +88187,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "로컬 LLM은 모델을 내려받아 사용자 장비에서 추론하는 방식이다. 다운로드를 마친 모델로 오프라인 채팅을 실습할 수 있다. 같은 실행 도구에서 클라우드 모델을 선택할 수도 있으므로, 입력이 어디에서 처리되는지는 모델과 실행 모드를 기준으로 확인한다. [LM Studio · Offline Operation](https://lmstudio.ai/docs/app/offline) · [Ollama · Cloud](https://docs.ollama.com/cloud)",
+    "claim": "로컬 LLM은 모델을 내려받아 사용자 장비에서 추론하는 방식이다. 다운로드를 마친 모델로 오프라인 채팅을 실습할 수 있다. 같은 실행 도구에서 클라우드 모델을 선택할 수도 있으므로, 입력이 어디에서 처리되는지는 모델과 실행 모드를 기준으로 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 오프라인 실행과 사전 모델 다운로드",
     "source": {
@@ -88197,7 +88197,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "로컬 LLM은 모델을 내려받아 사용자 장비에서 추론하는 방식이다. 다운로드를 마친 모델로 오프라인 채팅을 실습할 수 있다. 같은 실행 도구에서 클라우드 모델을 선택할 수도 있으므로, 입력이 어디에서 처리되는지는 모델과 실행 모드를 기준으로 확인한다. [LM Studio · Offline Operation](https://lmstudio.ai/docs/app/offline) · [Ollama · Cloud](https://docs.ollama.com/cloud)",
+    "claim": "로컬 LLM은 모델을 내려받아 사용자 장비에서 추론하는 방식이다. 다운로드를 마친 모델로 오프라인 채팅을 실습할 수 있다. 같은 실행 도구에서 클라우드 모델을 선택할 수도 있으므로, 입력이 어디에서 처리되는지는 모델과 실행 모드를 기준으로 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama Cloud, 계정과 로컬 API 경유 또는 클라우드 직접 접속",
     "source": {
@@ -88207,7 +88207,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "공개 가중치를 받아 직접 실행하려면 모델 아키텍처와 파일 형식을 지원하는 런타임이 필요하다. 모델의 공개 가중치, 사용 권한, 학습에 관한 정보는 각각 확인한다. OSI의 Open Source AI Definition은 수정에 필요한 형태에 파라미터 외에도 코드와 데이터 정보를 포함한다. [Hugging Face · GGUF](https://huggingface.co/docs/hub/gguf) · [OSI · Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition)",
+    "claim": "공개 가중치를 받아 직접 실행하려면 모델 아키텍처와 파일 형식을 지원하는 런타임이 필요하다. 모델의 공개 가중치, 사용 권한, 학습에 관한 정보는 각각 확인한다. OSI의 Open Source AI Definition은 수정에 필요한 형태에 파라미터 외에도 코드와 데이터 정보를 포함한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Hugging Face Hub의 GGUF 모델 파일과 가중치 양자화 형식",
     "source": {
@@ -88217,7 +88217,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "공개 가중치를 받아 직접 실행하려면 모델 아키텍처와 파일 형식을 지원하는 런타임이 필요하다. 모델의 공개 가중치, 사용 권한, 학습에 관한 정보는 각각 확인한다. OSI의 Open Source AI Definition은 수정에 필요한 형태에 파라미터 외에도 코드와 데이터 정보를 포함한다. [Hugging Face · GGUF](https://huggingface.co/docs/hub/gguf) · [OSI · Open Source AI Definition](https://opensource.org/ai/open-source-ai-definition)",
+    "claim": "공개 가중치를 받아 직접 실행하려면 모델 아키텍처와 파일 형식을 지원하는 런타임이 필요하다. 모델의 공개 가중치, 사용 권한, 학습에 관한 정보는 각각 확인한다. OSI의 Open Source AI Definition은 수정에 필요한 형태에 파라미터 외에도 코드와 데이터 정보를 포함한다.",
     "checked_on": "2026-11-23",
     "applies_to": "OSI Open Source AI Definition 1.0",
     "source": {
@@ -88227,7 +88227,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "모델 카드에서 지원 태스크·언어, 사용법·한계, 기반 모델과 라이선스를 읽고 `Files`에서 실제 파일을 확인한다. 커뮤니티 양자화본을 쓸 때는 게시자와 원본 모델을 함께 기록한다. 재현 기록에는 저장소 ID, 리비전과 파일명을 남긴다. [Hugging Face · Model Cards](https://huggingface.co/docs/hub/model-cards) · [Hugging Face · GGUF](https://huggingface.co/docs/hub/gguf)",
+    "claim": "모델 카드에서 지원 태스크·언어, 사용법·한계, 기반 모델과 라이선스를 읽고 `Files`에서 실제 파일을 확인한다. 커뮤니티 양자화본을 쓸 때는 게시자와 원본 모델을 함께 기록한다. 재현 기록에는 저장소 ID, 리비전과 파일명을 남긴다.",
     "checked_on": "2026-11-23",
     "applies_to": "Hugging Face Hub 모델 카드",
     "source": {
@@ -88237,7 +88237,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "모델 카드에서 지원 태스크·언어, 사용법·한계, 기반 모델과 라이선스를 읽고 `Files`에서 실제 파일을 확인한다. 커뮤니티 양자화본을 쓸 때는 게시자와 원본 모델을 함께 기록한다. 재현 기록에는 저장소 ID, 리비전과 파일명을 남긴다. [Hugging Face · Model Cards](https://huggingface.co/docs/hub/model-cards) · [Hugging Face · GGUF](https://huggingface.co/docs/hub/gguf)",
+    "claim": "모델 카드에서 지원 태스크·언어, 사용법·한계, 기반 모델과 라이선스를 읽고 `Files`에서 실제 파일을 확인한다. 커뮤니티 양자화본을 쓸 때는 게시자와 원본 모델을 함께 기록한다. 재현 기록에는 저장소 ID, 리비전과 파일명을 남긴다.",
     "checked_on": "2026-11-23",
     "applies_to": "Hugging Face Hub의 GGUF 모델 파일과 가중치 양자화 형식",
     "source": {
@@ -88247,7 +88247,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "게이트가 있는 모델은 계정으로 접근을 요청해야 하며 게시자가 자동 또는 수동 승인을 선택할 수 있다. 다운로드 조건과 사용 조건은 모델 카드와 라이선스 원문에서 각각 확인한다. [Hugging Face · Gated Models](https://huggingface.co/docs/hub/models-gated)",
+    "claim": "게이트가 있는 모델은 계정으로 접근을 요청해야 하며 게시자가 자동 또는 수동 승인을 선택할 수 있다. 다운로드 조건과 사용 조건은 모델 카드와 라이선스 원문에서 각각 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Hugging Face Hub의 접근 제한 모델",
     "source": {
@@ -88257,7 +88257,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "가중치 양자화는 더 적은 비트로 가중치를 표현해 파일 크기와 메모리 부담을 줄인다. GGUF는 모델을 담는 파일 형식이고 그 안에 여러 정밀도의 텐서를 담을 수 있다. 같은 모델의 양자화 단계별로 한국어 응답 품질, 첫 응답 지연과 생성 속도를 비교한다. [Hugging Face · GGUF와 Quantization Types](https://huggingface.co/docs/hub/gguf)",
+    "claim": "가중치 양자화는 더 적은 비트로 가중치를 표현해 파일 크기와 메모리 부담을 줄인다. GGUF는 모델을 담는 파일 형식이고 그 안에 여러 정밀도의 텐서를 담을 수 있다. 같은 모델의 양자화 단계별로 한국어 응답 품질, 첫 응답 지연과 생성 속도를 비교한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Hugging Face Hub의 GGUF 모델 파일과 가중치 양자화 형식",
     "source": {
@@ -88267,7 +88267,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "모델 파일 크기는 메모리 계획의 출발점이다. 컨텍스트를 늘리면 추론 메모리도 늘어나므로, 실제 사용할 길이로 모델을 로드해 여유 메모리를 확인한다. LM Studio는 `lms load --estimate-only`로 컨텍스트와 GPU 오프로딩 설정을 반영한 추정치를 제공한다. [Ollama · Context Length](https://docs.ollama.com/context-length) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "모델 파일 크기는 메모리 계획의 출발점이다. 컨텍스트를 늘리면 추론 메모리도 늘어나므로, 실제 사용할 길이로 모델을 로드해 여유 메모리를 확인한다. LM Studio는 `lms load --estimate-only`로 컨텍스트와 GPU 오프로딩 설정을 반영한 추정치를 제공한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 로컬 추론의 컨텍스트 설정",
     "source": {
@@ -88277,7 +88277,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "모델 파일 크기는 메모리 계획의 출발점이다. 컨텍스트를 늘리면 추론 메모리도 늘어나므로, 실제 사용할 길이로 모델을 로드해 여유 메모리를 확인한다. LM Studio는 `lms load --estimate-only`로 컨텍스트와 GPU 오프로딩 설정을 반영한 추정치를 제공한다. [Ollama · Context Length](https://docs.ollama.com/context-length) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "모델 파일 크기는 메모리 계획의 출발점이다. 컨텍스트를 늘리면 추론 메모리도 늘어나므로, 실제 사용할 길이로 모델을 로드해 여유 메모리를 확인한다. LM Studio는 `lms load --estimate-only`로 컨텍스트와 GPU 오프로딩 설정을 반영한 추정치를 제공한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio CLI 모델 로드 및 메모리 추정",
     "source": {
@@ -88287,7 +88287,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "- **MIT 사례인 Microsoft Phi-4.** 모델 저장소의 MIT 라이선스는 사용·수정·배포를 허용하며 복사본 또는 상당 부분에 저작권과 허가 문구를 포함하도록 요구한다. [Microsoft Phi-4 · LICENSE](https://huggingface.co/microsoft/phi-4/blob/main/LICENSE)",
+    "claim": "- **MIT 사례인 Microsoft Phi-4.** 모델 저장소의 MIT 라이선스는 사용·수정·배포를 허용하며 복사본 또는 상당 부분에 저작권과 허가 문구를 포함하도록 요구한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Microsoft Phi-4의 LICENSE 파일",
     "source": {
@@ -88297,7 +88297,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "- **Meta Llama 4.** Llama 4 Community License의 재배포 조건과 표시 의무, 사용 정책을 확인한다. Llama 계열의 다른 버전은 해당 버전의 라이선스를 읽는다. [Meta · Llama 4 Community License](https://dev.meta.ai/llama/llama4/license)",
+    "claim": "- **Meta Llama 4.** Llama 4 Community License의 재배포 조건과 표시 의무, 사용 정책을 확인한다. Llama 계열의 다른 버전은 해당 버전의 라이선스를 읽는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Meta Llama 4 Community License Agreement",
     "source": {
@@ -88307,7 +88307,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "- **Google Gemma.** 배포 시 적용되는 고지와 사용 제한을 Gemma Terms of Use의 Distribution and Restrictions에서 확인한다. [Google · Gemma Terms of Use](https://gemma.ai/resources/terms/)",
+    "claim": "- **Google Gemma.** 배포 시 적용되는 고지와 사용 제한을 Gemma Terms of Use의 Distribution and Restrictions에서 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Google Gemma Terms of Use",
     "source": {
@@ -88317,7 +88317,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "LM Studio의 macOS 요구 사항은 Apple Silicon이며 RAM은 16GB 이상을 권장한다. 이 수치는 앱의 권장 사양이다. 첫 실습은 작은 인스트럭션 모델과 짧은 컨텍스트로 시작하고, 같은 입력으로 지연과 품질을 기록한 뒤 모델 크기나 컨텍스트 중 하나를 바꾼다. [LM Studio · System Requirements](https://lmstudio.ai/docs/app/system-requirements) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "LM Studio의 macOS 요구 사항은 Apple Silicon이며 RAM은 16GB 이상을 권장한다. 이 수치는 앱의 권장 사양이다. 첫 실습은 작은 인스트럭션 모델과 짧은 컨텍스트로 시작하고, 같은 입력으로 지연과 품질을 기록한 뒤 모델 크기나 컨텍스트 중 하나를 바꾼다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio의 macOS 설치 조건",
     "source": {
@@ -88327,7 +88327,7 @@
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "LM Studio의 macOS 요구 사항은 Apple Silicon이며 RAM은 16GB 이상을 권장한다. 이 수치는 앱의 권장 사양이다. 첫 실습은 작은 인스트럭션 모델과 짧은 컨텍스트로 시작하고, 같은 입력으로 지연과 품질을 기록한 뒤 모델 크기나 컨텍스트 중 하나를 바꾼다. [LM Studio · System Requirements](https://lmstudio.ai/docs/app/system-requirements) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "LM Studio의 macOS 요구 사항은 Apple Silicon이며 RAM은 16GB 이상을 권장한다. 이 수치는 앱의 권장 사양이다. 첫 실습은 작은 인스트럭션 모델과 짧은 컨텍스트로 시작하고, 같은 입력으로 지연과 품질을 기록한 뒤 모델 크기나 컨텍스트 중 하나를 바꾼다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio CLI 모델 로드 및 메모리 추정",
     "source": {
@@ -88337,7 +88337,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "LM Studio를 설치한 뒤 Discover에서 모델과 파일을 고르고 Chat 화면에서 모델을 로드한다. 짧은 한국어 질문으로 첫 응답을 확인한다. 다운로드를 끝낸 모델은 오프라인 채팅에서도 사용할 수 있다. [LM Studio · Get Started](https://lmstudio.ai/docs/app/basics) · [LM Studio · Offline Operation](https://lmstudio.ai/docs/app/offline)",
+    "claim": "LM Studio를 설치한 뒤 Discover에서 모델과 파일을 고르고 Chat 화면에서 모델을 로드한다. 짧은 한국어 질문으로 첫 응답을 확인한다. 다운로드를 끝낸 모델은 오프라인 채팅에서도 사용할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 데스크톱 Discover 및 Chat 화면",
     "source": {
@@ -88347,7 +88347,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "LM Studio를 설치한 뒤 Discover에서 모델과 파일을 고르고 Chat 화면에서 모델을 로드한다. 짧은 한국어 질문으로 첫 응답을 확인한다. 다운로드를 끝낸 모델은 오프라인 채팅에서도 사용할 수 있다. [LM Studio · Get Started](https://lmstudio.ai/docs/app/basics) · [LM Studio · Offline Operation](https://lmstudio.ai/docs/app/offline)",
+    "claim": "LM Studio를 설치한 뒤 Discover에서 모델과 파일을 고르고 Chat 화면에서 모델을 로드한다. 짧은 한국어 질문으로 첫 응답을 확인한다. 다운로드를 끝낸 모델은 오프라인 채팅에서도 사용할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 오프라인 실행과 사전 모델 다운로드",
     "source": {
@@ -88357,7 +88357,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "시스템 프롬프트에는 응답의 역할과 형식을 적고, 사용자 프롬프트에는 실제 과제를 담는다. Preset은 시스템 프롬프트와 생성 설정을 함께 저장할 수 있으므로 모델과 입력을 고정한 채 서로 다른 설정을 비교하기 좋다. [LM Studio · Config Presets](https://lmstudio.ai/docs/app/presets)",
+    "claim": "시스템 프롬프트에는 응답의 역할과 형식을 적고, 사용자 프롬프트에는 실제 과제를 담는다. Preset은 시스템 프롬프트와 생성 설정을 함께 저장할 수 있으므로 모델과 입력을 고정한 채 서로 다른 설정을 비교하기 좋다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 앱의 Config Presets",
     "source": {
@@ -88367,7 +88367,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "생성 설정에서 `temperature`는 토큰 선택의 무작위성에 영향을 주고, `top_k`는 후보 개수, `top_p`는 후보 확률의 누적합을 기준으로 범위를 제한한다. `min_p`는 확률이 낮은 후보를 걸러낸다. 한 번에 한 설정만 바꿔 같은 프롬프트로 응답 차이를 확인한다. [LM Studio · Chat Request Parameters](https://lmstudio.ai/docs/developer/rest/chat)",
+    "claim": "생성 설정에서 `temperature`는 토큰 선택의 무작위성에 영향을 주고, `top_k`는 후보 개수, `top_p`는 후보 확률의 누적합을 기준으로 범위를 제한한다. `min_p`는 확률이 낮은 후보를 걸러낸다. 한 번에 한 설정만 바꿔 같은 프롬프트로 응답 차이를 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 네이티브 REST v1의 POST /api/v1/chat",
     "source": {
@@ -88377,7 +88377,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "OpenAI 호환 `POST /v1/chat/completions`에서 `response_format.type=json_schema`를 사용하고, 스키마를 `response_format.json_schema`에 전달한다. `choices[0].message.content`는 JSON 문자열이므로 파싱한 뒤 필드와 값의 의미를 검증한다. 공식 문서가 안내하는 모델별 지원 여부를 확인한다. [LM Studio · Structured Output](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
+    "claim": "OpenAI 호환 `POST /v1/chat/completions`에서 `response_format.type=json_schema`를 사용하고, 스키마를 `response_format.json_schema`에 전달한다. `choices[0].message.content`는 JSON 문자열이므로 파싱한 뒤 필드와 값의 의미를 검증한다. 공식 문서가 안내하는 모델별 지원 여부를 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio OpenAI 호환 POST /v1/chat/completions",
     "source": {
@@ -88387,7 +88387,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "LM Studio에서 모델 리포지터리가 제공하는 GGUF 또는 MLX 변형과 사용 가능한 런타임을 확인한다. Apple Silicon에서는 모델·양자화·컨텍스트를 기록한 상태로 비교한다. `lms load`의 `--context-length`, `--gpu`, `--estimate-only`로 로드 조건을 점검할 수 있다. [LM Studio · model.yaml](https://lmstudio.ai/docs/app/modelyaml) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "LM Studio에서 모델 리포지터리가 제공하는 GGUF 또는 MLX 변형과 사용 가능한 런타임을 확인한다. Apple Silicon에서는 모델·양자화·컨텍스트를 기록한 상태로 비교한다. `lms load`의 `--context-length`, `--gpu`, `--estimate-only`로 로드 조건을 점검할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio의 model.yaml 모델 정의",
     "source": {
@@ -88397,7 +88397,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "LM Studio에서 모델 리포지터리가 제공하는 GGUF 또는 MLX 변형과 사용 가능한 런타임을 확인한다. Apple Silicon에서는 모델·양자화·컨텍스트를 기록한 상태로 비교한다. `lms load`의 `--context-length`, `--gpu`, `--estimate-only`로 로드 조건을 점검할 수 있다. [LM Studio · model.yaml](https://lmstudio.ai/docs/app/modelyaml) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "LM Studio에서 모델 리포지터리가 제공하는 GGUF 또는 MLX 변형과 사용 가능한 런타임을 확인한다. Apple Silicon에서는 모델·양자화·컨텍스트를 기록한 상태로 비교한다. `lms load`의 `--context-length`, `--gpu`, `--estimate-only`로 로드 조건을 점검할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio CLI 모델 로드 및 메모리 추정",
     "source": {
@@ -88407,7 +88407,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "추측 디코딩은 초안 모델이 다음 토큰을 제안하고 대상 모델이 이를 검증하는 방식이다. 실제 속도 이득은 모델 조합과 초안의 채택률에 따라 달라진다. 같은 프롬프트로 사용 전후의 생성 속도를 재고, 가능하면 채택된 초안 토큰 수도 기록한다. [LM Studio · Speculative Decoding](https://lmstudio.ai/docs/app/advanced/speculative-decoding) · [LM Studio · SDK Speculative Decoding](https://lmstudio.ai/docs/typescript/llm-prediction/speculative-decoding)",
+    "claim": "추측 디코딩은 초안 모델이 다음 토큰을 제안하고 대상 모델이 이를 검증하는 방식이다. 실제 속도 이득은 모델 조합과 초안의 채택률에 따라 달라진다. 같은 프롬프트로 사용 전후의 생성 속도를 재고, 가능하면 채택된 초안 토큰 수도 기록한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 앱의 추측 디코딩",
     "source": {
@@ -88417,7 +88417,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "추측 디코딩은 초안 모델이 다음 토큰을 제안하고 대상 모델이 이를 검증하는 방식이다. 실제 속도 이득은 모델 조합과 초안의 채택률에 따라 달라진다. 같은 프롬프트로 사용 전후의 생성 속도를 재고, 가능하면 채택된 초안 토큰 수도 기록한다. [LM Studio · Speculative Decoding](https://lmstudio.ai/docs/app/advanced/speculative-decoding) · [LM Studio · SDK Speculative Decoding](https://lmstudio.ai/docs/typescript/llm-prediction/speculative-decoding)",
+    "claim": "추측 디코딩은 초안 모델이 다음 토큰을 제안하고 대상 모델이 이를 검증하는 방식이다. 실제 속도 이득은 모델 조합과 초안의 채택률에 따라 달라진다. 같은 프롬프트로 사용 전후의 생성 속도를 재고, 가능하면 채택된 초안 토큰 수도 기록한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio TypeScript SDK의 추측 디코딩",
     "source": {
@@ -88427,7 +88427,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "컨텍스트 길이와 최대 출력 토큰을 따로 설정한다. 긴 문서로 실험할 때는 입력 길이와 출력 설정을 함께 기록하고, 대화 이력이 긴 경우와 짧은 경우를 비교한다. [LM Studio · Chat Request Parameters](https://lmstudio.ai/docs/developer/rest/chat) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "컨텍스트 길이와 최대 출력 토큰을 따로 설정한다. 긴 문서로 실험할 때는 입력 길이와 출력 설정을 함께 기록하고, 대화 이력이 긴 경우와 짧은 경우를 비교한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 네이티브 REST v1의 POST /api/v1/chat",
     "source": {
@@ -88437,7 +88437,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "컨텍스트 길이와 최대 출력 토큰을 따로 설정한다. 긴 문서로 실험할 때는 입력 길이와 출력 설정을 함께 기록하고, 대화 이력이 긴 경우와 짧은 경우를 비교한다. [LM Studio · Chat Request Parameters](https://lmstudio.ai/docs/developer/rest/chat) · [LM Studio · lms load](https://lmstudio.ai/docs/cli/local-models/load)",
+    "claim": "컨텍스트 길이와 최대 출력 토큰을 따로 설정한다. 긴 문서로 실험할 때는 입력 길이와 출력 설정을 함께 기록하고, 대화 이력이 긴 경우와 짧은 경우를 비교한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio CLI 모델 로드 및 메모리 추정",
     "source": {
@@ -88447,7 +88447,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "Developer 탭에서 서버를 켜고 화면에 표시된 주소를 확인한다. 기본 예시는 포트 `1234`를 사용한다. 네이티브 REST v1에서는 `GET /api/v1/models`로 모델을 확인하고 `POST /api/v1/chat`으로 대화한다. OpenAI 호환 클라이언트는 `/v1`을 베이스 URL로 사용한다. [LM Studio · Local Server](https://lmstudio.ai/docs/developer/core/server) · [LM Studio · REST API v1](https://lmstudio.ai/docs/developer/rest) · [LM Studio · OpenAI-compatible Structured Output](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
+    "claim": "Developer 탭에서 서버를 켜고 화면에 표시된 주소를 확인한다. 기본 예시는 포트 `1234`를 사용한다. 네이티브 REST v1에서는 `GET /api/v1/models`로 모델을 확인하고 `POST /api/v1/chat`으로 대화한다. OpenAI 호환 클라이언트는 `/v1`을 베이스 URL로 사용한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio Developer 탭의 로컬 서버",
     "source": {
@@ -88457,7 +88457,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "Developer 탭에서 서버를 켜고 화면에 표시된 주소를 확인한다. 기본 예시는 포트 `1234`를 사용한다. 네이티브 REST v1에서는 `GET /api/v1/models`로 모델을 확인하고 `POST /api/v1/chat`으로 대화한다. OpenAI 호환 클라이언트는 `/v1`을 베이스 URL로 사용한다. [LM Studio · Local Server](https://lmstudio.ai/docs/developer/core/server) · [LM Studio · REST API v1](https://lmstudio.ai/docs/developer/rest) · [LM Studio · OpenAI-compatible Structured Output](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
+    "claim": "Developer 탭에서 서버를 켜고 화면에 표시된 주소를 확인한다. 기본 예시는 포트 `1234`를 사용한다. 네이티브 REST v1에서는 `GET /api/v1/models`로 모델을 확인하고 `POST /api/v1/chat`으로 대화한다. OpenAI 호환 클라이언트는 `/v1`을 베이스 URL로 사용한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio 네이티브 REST API v1",
     "source": {
@@ -88467,7 +88467,7 @@
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "Developer 탭에서 서버를 켜고 화면에 표시된 주소를 확인한다. 기본 예시는 포트 `1234`를 사용한다. 네이티브 REST v1에서는 `GET /api/v1/models`로 모델을 확인하고 `POST /api/v1/chat`으로 대화한다. OpenAI 호환 클라이언트는 `/v1`을 베이스 URL로 사용한다. [LM Studio · Local Server](https://lmstudio.ai/docs/developer/core/server) · [LM Studio · REST API v1](https://lmstudio.ai/docs/developer/rest) · [LM Studio · OpenAI-compatible Structured Output](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
+    "claim": "Developer 탭에서 서버를 켜고 화면에 표시된 주소를 확인한다. 기본 예시는 포트 `1234`를 사용한다. 네이티브 REST v1에서는 `GET /api/v1/models`로 모델을 확인하고 `POST /api/v1/chat`으로 대화한다. OpenAI 호환 클라이언트는 `/v1`을 베이스 URL로 사용한다.",
     "checked_on": "2026-11-23",
     "applies_to": "LM Studio OpenAI 호환 POST /v1/chat/completions",
     "source": {
@@ -88477,7 +88477,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다. [Ollama · CLI](https://docs.ollama.com/cli) · [Ollama · Local FAQ](https://docs.ollama.com/faq) · [Ollama · Context Length](https://docs.ollama.com/context-length) · [Ollama · Llama 3.2](https://ollama.com/library/llama3.2)",
+    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama CLI와 로컬 서버 실행",
     "source": {
@@ -88487,7 +88487,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다. [Ollama · CLI](https://docs.ollama.com/cli) · [Ollama · Local FAQ](https://docs.ollama.com/faq) · [Ollama · Context Length](https://docs.ollama.com/context-length) · [Ollama · Llama 3.2](https://ollama.com/library/llama3.2)",
+    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 로컬 실행과 서버 설정",
     "source": {
@@ -88497,7 +88497,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다. [Ollama · CLI](https://docs.ollama.com/cli) · [Ollama · Local FAQ](https://docs.ollama.com/faq) · [Ollama · Context Length](https://docs.ollama.com/context-length) · [Ollama · Llama 3.2](https://ollama.com/library/llama3.2)",
+    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 로컬 추론의 컨텍스트 설정",
     "source": {
@@ -88507,7 +88507,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다. [Ollama · CLI](https://docs.ollama.com/cli) · [Ollama · Local FAQ](https://docs.ollama.com/faq) · [Ollama · Context Length](https://docs.ollama.com/context-length) · [Ollama · Llama 3.2](https://ollama.com/library/llama3.2)",
+    "claim": "앱에서 서버가 이미 실행 중인지 확인하고, 필요한 경우 별도 터미널에서 `ollama serve`로 시작한다. `ollama pull`로 태그를 내려받고 `ollama run`으로 실행한다. `ollama list`는 설치한 모델을, `ollama ps`는 실행 중인 모델을 확인할 때 쓴다. 모델을 고를 때는 태스크와 입력 모달리티, 정확한 태그, 라이선스, 파일 크기와 컨텍스트 요구량을 함께 본다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 카탈로그의 llama3.2:1b",
     "source": {
@@ -88517,7 +88517,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "`/api/chat`에 `messages` 배열로 시스템 메시지와 대화 이력을 전달하고 `options`에 요청별 생성 설정을 넣는다. 대화형 CLI의 `/save <이름>`과 `/load <이름>`은 저장한 대화를 이어가는 데 쓸 수 있다. 설치한 버전에서 대화형 `/help`로 지원 명령을 확인한다. [Ollama · Chat API](https://docs.ollama.com/api/chat) · [Ollama · Interactive CLI Source](https://github.com/ollama/ollama/blob/main/cmd/interactive.go)",
+    "claim": "`/api/chat`에 `messages` 배열로 시스템 메시지와 대화 이력을 전달하고 `options`에 요청별 생성 설정을 넣는다. 대화형 CLI의 `/save <이름>`과 `/load <이름>`은 저장한 대화를 이어가는 데 쓸 수 있다. 설치한 버전에서 대화형 `/help`로 지원 명령을 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 네이티브 POST /api/chat",
     "source": {
@@ -88527,7 +88527,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "`/api/chat`에 `messages` 배열로 시스템 메시지와 대화 이력을 전달하고 `options`에 요청별 생성 설정을 넣는다. 대화형 CLI의 `/save <이름>`과 `/load <이름>`은 저장한 대화를 이어가는 데 쓸 수 있다. 설치한 버전에서 대화형 `/help`로 지원 명령을 확인한다. [Ollama · Chat API](https://docs.ollama.com/api/chat) · [Ollama · Interactive CLI Source](https://github.com/ollama/ollama/blob/main/cmd/interactive.go)",
+    "claim": "`/api/chat`에 `messages` 배열로 시스템 메시지와 대화 이력을 전달하고 `options`에 요청별 생성 설정을 넣는다. 대화형 CLI의 `/save <이름>`과 `/load <이름>`은 저장한 대화를 이어가는 데 쓸 수 있다. 설치한 버전에서 대화형 `/help`로 지원 명령을 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 공개 main 소스의 대화형 CLI",
     "source": {
@@ -88537,7 +88537,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "Modelfile의 `FROM`은 기반 모델이나 지원되는 GGUF 파일, `SYSTEM`은 기본 시스템 메시지, `PARAMETER`는 생성 설정, `TEMPLATE`는 모델 입력에 쓰이는 프롬프트 형식을 지정한다. `ollama show --modelfile <태그>`로 기존 구성을 확인하고, GGUF를 가져올 때는 `FROM ./model.gguf`와 `ollama create <이름> -f Modelfile`을 사용한다. [Ollama · Modelfile Reference](https://docs.ollama.com/modelfile) · [Ollama · Importing a Model](https://docs.ollama.com/import)",
+    "claim": "Modelfile의 `FROM`은 기반 모델이나 지원되는 GGUF 파일, `SYSTEM`은 기본 시스템 메시지, `PARAMETER`는 생성 설정, `TEMPLATE`는 모델 입력에 쓰이는 프롬프트 형식을 지정한다. `ollama show --modelfile <태그>`로 기존 구성을 확인하고, GGUF를 가져올 때는 `FROM ./model.gguf`와 `ollama create <이름> -f Modelfile`을 사용한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama Modelfile의 선언과 모델 설정",
     "source": {
@@ -88547,7 +88547,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "Modelfile의 `FROM`은 기반 모델이나 지원되는 GGUF 파일, `SYSTEM`은 기본 시스템 메시지, `PARAMETER`는 생성 설정, `TEMPLATE`는 모델 입력에 쓰이는 프롬프트 형식을 지정한다. `ollama show --modelfile <태그>`로 기존 구성을 확인하고, GGUF를 가져올 때는 `FROM ./model.gguf`와 `ollama create <이름> -f Modelfile`을 사용한다. [Ollama · Modelfile Reference](https://docs.ollama.com/modelfile) · [Ollama · Importing a Model](https://docs.ollama.com/import)",
+    "claim": "Modelfile의 `FROM`은 기반 모델이나 지원되는 GGUF 파일, `SYSTEM`은 기본 시스템 메시지, `PARAMETER`는 생성 설정, `TEMPLATE`는 모델 입력에 쓰이는 프롬프트 형식을 지정한다. `ollama show --modelfile <태그>`로 기존 구성을 확인하고, GGUF를 가져올 때는 `FROM ./model.gguf`와 `ollama create <이름> -f Modelfile`을 사용한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama에서 GGUF를 가져오는 절차",
     "source": {
@@ -88557,7 +88557,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "로컬 API의 기본 주소는 `http://localhost:11434/api`다. `POST /api/chat`은 메시지에 답하고, `POST /api/embed`는 입력의 임베딩을 반환한다. 채팅 API는 기본적으로 스트리밍하므로 단일 JSON을 받는 예제는 `stream: false`를 지정한다. 문서 검색은 임베딩 모델로 문서와 질의를 변환하는 흐름부터 실습할 수 있다. [Ollama · API Introduction](https://docs.ollama.com/api/introduction) · [Ollama · Chat API](https://docs.ollama.com/api/chat) · [Ollama · Embed API](https://docs.ollama.com/api/embed)",
+    "claim": "로컬 API의 기본 주소는 `http://localhost:11434/api`다. `POST /api/chat`은 메시지에 답하고, `POST /api/embed`는 입력의 임베딩을 반환한다. 채팅 API는 기본적으로 스트리밍하므로 단일 JSON을 받는 예제는 `stream: false`를 지정한다. 문서 검색은 임베딩 모델로 문서와 질의를 변환하는 흐름부터 실습할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama API의 로컬·클라우드 기본 주소",
     "source": {
@@ -88567,7 +88567,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "로컬 API의 기본 주소는 `http://localhost:11434/api`다. `POST /api/chat`은 메시지에 답하고, `POST /api/embed`는 입력의 임베딩을 반환한다. 채팅 API는 기본적으로 스트리밍하므로 단일 JSON을 받는 예제는 `stream: false`를 지정한다. 문서 검색은 임베딩 모델로 문서와 질의를 변환하는 흐름부터 실습할 수 있다. [Ollama · API Introduction](https://docs.ollama.com/api/introduction) · [Ollama · Chat API](https://docs.ollama.com/api/chat) · [Ollama · Embed API](https://docs.ollama.com/api/embed)",
+    "claim": "로컬 API의 기본 주소는 `http://localhost:11434/api`다. `POST /api/chat`은 메시지에 답하고, `POST /api/embed`는 입력의 임베딩을 반환한다. 채팅 API는 기본적으로 스트리밍하므로 단일 JSON을 받는 예제는 `stream: false`를 지정한다. 문서 검색은 임베딩 모델로 문서와 질의를 변환하는 흐름부터 실습할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 네이티브 POST /api/chat",
     "source": {
@@ -88577,7 +88577,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "로컬 API의 기본 주소는 `http://localhost:11434/api`다. `POST /api/chat`은 메시지에 답하고, `POST /api/embed`는 입력의 임베딩을 반환한다. 채팅 API는 기본적으로 스트리밍하므로 단일 JSON을 받는 예제는 `stream: false`를 지정한다. 문서 검색은 임베딩 모델로 문서와 질의를 변환하는 흐름부터 실습할 수 있다. [Ollama · API Introduction](https://docs.ollama.com/api/introduction) · [Ollama · Chat API](https://docs.ollama.com/api/chat) · [Ollama · Embed API](https://docs.ollama.com/api/embed)",
+    "claim": "로컬 API의 기본 주소는 `http://localhost:11434/api`다. `POST /api/chat`은 메시지에 답하고, `POST /api/embed`는 입력의 임베딩을 반환한다. 채팅 API는 기본적으로 스트리밍하므로 단일 JSON을 받는 예제는 `stream: false`를 지정한다. 문서 검색은 임베딩 모델로 문서와 질의를 변환하는 흐름부터 실습할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 네이티브 POST /api/embed",
     "source": {
@@ -88587,7 +88587,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "문서 검색 실습에서는 `ollama pull embeddinggemma`로 모델을 준비하고 `/api/embed`에 `model`과 `input`을 보낸다. 문서와 질문은 같은 모델로 변환한다. [Ollama · EmbeddingGemma](https://ollama.com/library/embeddinggemma) · [Ollama · Embed API](https://docs.ollama.com/api/embed)",
+    "claim": "문서 검색 실습에서는 `ollama pull embeddinggemma`로 모델을 준비하고 `/api/embed`에 `model`과 `input`을 보낸다. 문서와 질문은 같은 모델로 변환한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 카탈로그의 EmbeddingGemma",
     "source": {
@@ -88597,7 +88597,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "문서 검색 실습에서는 `ollama pull embeddinggemma`로 모델을 준비하고 `/api/embed`에 `model`과 `input`을 보낸다. 문서와 질문은 같은 모델로 변환한다. [Ollama · EmbeddingGemma](https://ollama.com/library/embeddinggemma) · [Ollama · Embed API](https://docs.ollama.com/api/embed)",
+    "claim": "문서 검색 실습에서는 `ollama pull embeddinggemma`로 모델을 준비하고 `/api/embed`에 `model`과 `input`을 보낸다. 문서와 질문은 같은 모델로 변환한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 네이티브 POST /api/embed",
     "source": {
@@ -88607,7 +88607,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "구조화 출력은 로컬 `/api/chat`의 `format`에 `json` 또는 JSON Schema를 지정한다. 결과의 `message.content`를 파싱하고 필수 필드와 값의 유효성을 확인한다. 공식 문서 확인일 기준으로 Ollama Cloud는 구조화 출력을 지원하지 않는다. [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [Ollama · Cloud](https://docs.ollama.com/cloud)",
+    "claim": "구조화 출력은 로컬 `/api/chat`의 `format`에 `json` 또는 JSON Schema를 지정한다. 결과의 `message.content`를 파싱하고 필수 필드와 값의 유효성을 확인한다. 공식 문서 확인일 기준으로 Ollama Cloud는 구조화 출력을 지원하지 않는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 로컬 구조화 출력",
     "source": {
@@ -88617,7 +88617,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "구조화 출력은 로컬 `/api/chat`의 `format`에 `json` 또는 JSON Schema를 지정한다. 결과의 `message.content`를 파싱하고 필수 필드와 값의 유효성을 확인한다. 공식 문서 확인일 기준으로 Ollama Cloud는 구조화 출력을 지원하지 않는다. [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [Ollama · Cloud](https://docs.ollama.com/cloud)",
+    "claim": "구조화 출력은 로컬 `/api/chat`의 `format`에 `json` 또는 JSON Schema를 지정한다. 결과의 `message.content`를 파싱하고 필수 필드와 값의 유효성을 확인한다. 공식 문서 확인일 기준으로 Ollama Cloud는 구조화 출력을 지원하지 않는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama Cloud, 계정과 로컬 API 경유 또는 클라우드 직접 접속",
     "source": {
@@ -88627,7 +88627,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "OpenAI 호환 기능은 로컬 `/v1`에서 제공된다. 예를 들어 채팅은 `POST /v1/chat/completions`로 호출하며, 클라이언트가 요구하는 키 값은 로컬 Ollama 서버가 무시한다. 사용할 엔드포인트와 파라미터는 호환 목록에서 확인한다. [Ollama · OpenAI Compatibility](https://docs.ollama.com/api/openai-compatibility)",
+    "claim": "OpenAI 호환 기능은 로컬 `/v1`에서 제공된다. 예를 들어 채팅은 `POST /v1/chat/completions`로 호출하며, 클라이언트가 요구하는 키 값은 로컬 Ollama 서버가 무시한다. 사용할 엔드포인트와 파라미터는 호환 목록에서 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama의 로컬 OpenAI 호환 API",
     "source": {
@@ -88637,7 +88637,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "Claude Code는 설치 후 `ollama launch claude --model <태그>`로 연결할 수 있다. Claude Code 연동의 프로토콜과 모델의 컨텍스트 요구량을 통합 가이드에서 확인한다. [Ollama · Claude Code Integration](https://docs.ollama.com/integrations/claude-code)",
+    "claim": "Claude Code는 설치 후 `ollama launch claude --model <태그>`로 연결할 수 있다. Claude Code 연동의 프로토콜과 모델의 컨텍스트 요구량을 통합 가이드에서 확인한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama와 Claude Code 연동",
     "source": {
@@ -88647,7 +88647,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "`ollama signin` 후 클라우드 태그를 실행하면 CLI나 로컬 API를 진입점으로 사용할 수 있고 추론은 Ollama Cloud에서 실행된다. `https://ollama.com/api`에 직접 접속하는 방식은 API 키를 사용한다. 로컬 전용이 필요하면 서버 설정에서 클라우드 기능을 끈다. [Ollama · Cloud](https://docs.ollama.com/cloud) · [Ollama · Local FAQ](https://docs.ollama.com/faq)",
+    "claim": "`ollama signin` 후 클라우드 태그를 실행하면 CLI나 로컬 API를 진입점으로 사용할 수 있고 추론은 Ollama Cloud에서 실행된다. `https://ollama.com/api`에 직접 접속하는 방식은 API 키를 사용한다. 로컬 전용이 필요하면 서버 설정에서 클라우드 기능을 끈다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama Cloud, 계정과 로컬 API 경유 또는 클라우드 직접 접속",
     "source": {
@@ -88657,7 +88657,7 @@
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "`ollama signin` 후 클라우드 태그를 실행하면 CLI나 로컬 API를 진입점으로 사용할 수 있고 추론은 Ollama Cloud에서 실행된다. `https://ollama.com/api`에 직접 접속하는 방식은 API 키를 사용한다. 로컬 전용이 필요하면 서버 설정에서 클라우드 기능을 끈다. [Ollama · Cloud](https://docs.ollama.com/cloud) · [Ollama · Local FAQ](https://docs.ollama.com/faq)",
+    "claim": "`ollama signin` 후 클라우드 태그를 실행하면 CLI나 로컬 API를 진입점으로 사용할 수 있고 추론은 Ollama Cloud에서 실행된다. `https://ollama.com/api`에 직접 접속하는 방식은 API 키를 사용한다. 로컬 전용이 필요하면 서버 설정에서 클라우드 기능을 끈다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 로컬 실행과 서버 설정",
     "source": {
@@ -88667,7 +88667,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "- **Kimi K3.** Ollama 카탈로그의 태그는 `kimi-k3:cloud`이며 Text·Image 입력을 표시한다. `ollama run kimi-k3:cloud`로 실행하고 문서 요약이나 이미지가 포함된 분석 과제를 실습한다. [Ollama · Kimi K3](https://ollama.com/library/kimi-k3)",
+    "claim": "- **Kimi K3.** Ollama 카탈로그의 태그는 `kimi-k3:cloud`이며 Text·Image 입력을 표시한다. `ollama run kimi-k3:cloud`로 실행하고 문서 요약이나 이미지가 포함된 분석 과제를 실습한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 카탈로그의 kimi-k3:cloud",
     "source": {
@@ -88677,7 +88677,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "- **GLM-5.2.** `ollama run glm-5.2:cloud`로 실행한다. 카탈로그에서 해당 태그는 Text 입력으로 표시되므로 텍스트 요약이나 코드 설명처럼 Kimi K3에도 그대로 줄 수 있는 과제로 비교한다. [Ollama · GLM-5.2](https://ollama.com/library/glm-5.2)",
+    "claim": "- **GLM-5.2.** `ollama run glm-5.2:cloud`로 실행한다. 카탈로그에서 해당 태그는 Text 입력으로 표시되므로 텍스트 요약이나 코드 설명처럼 Kimi K3에도 그대로 줄 수 있는 과제로 비교한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 카탈로그의 glm-5.2:cloud",
     "source": {
@@ -88687,7 +88687,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "`ollama signin`으로 연결하고 프롬프트는 테스트용 데이터로 고정한다. 결과에 실행 태그, 모달리티, 지연, 평가 기준을 남긴다. 로컬 CLI에서 실행한 경우에도 `:cloud` 태그의 추론 위치는 Ollama Cloud다. [Ollama · Cloud](https://docs.ollama.com/cloud)",
+    "claim": "`ollama signin`으로 연결하고 프롬프트는 테스트용 데이터로 고정한다. 결과에 실행 태그, 모달리티, 지연, 평가 기준을 남긴다. 로컬 CLI에서 실행한 경우에도 `:cloud` 태그의 추론 위치는 Ollama Cloud다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama Cloud, 계정과 로컬 API 경유 또는 클라우드 직접 접속",
     "source": {
@@ -88697,7 +88697,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "Muse Glimmer는 Ollama 카탈로그에 30B 로컬 모델로 올라와 있다. `ollama run muse-glimmer`를 사용하며 Apple Silicon용 태그는 `muse-glimmer:30b-mlx`다. 코드 생성 실습은 직접 정한 규칙의 작은 브라우저 게임을 대상으로 잡고, 실행 여부와 규칙 충족 여부를 검증한다. [Ollama · Muse Glimmer](https://ollama.com/library/muse-glimmer)",
+    "claim": "Muse Glimmer는 Ollama 카탈로그에 30B 로컬 모델로 올라와 있다. `ollama run muse-glimmer`를 사용하며 Apple Silicon용 태그는 `muse-glimmer:30b-mlx`다. 코드 생성 실습은 직접 정한 규칙의 작은 브라우저 게임을 대상으로 잡고, 실행 여부와 규칙 충족 여부를 검증한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 카탈로그의 muse-glimmer 및 muse-glimmer:30b-mlx",
     "source": {
@@ -88707,7 +88707,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "**Ollama v0.40.17의 공개 CLI와 채팅 API는 `qwen3.8:27b` 또는 `qwen3.8:27b-mlx`에 `.mp4`나 `.mov` 파일을 직접 입력하는 기능을 지원하지 않는다.** Ollama 카탈로그는 두 태그의 입력을 Text·Image로 표시한다. 영상 입력을 추가하는 Ollama PR #12962는 2026-11-23 확인 당시 열려 있었다. [Ollama · v0.40.17](https://github.com/ollama/ollama/releases/tag/v0.40.17) · [Ollama · Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama · 영상 입력 PR #12962](https://github.com/ollama/ollama/pull/12962)",
+    "claim": "**Ollama v0.40.17의 공개 CLI와 채팅 API는 `qwen3.8:27b` 또는 `qwen3.8:27b-mlx`에 `.mp4`나 `.mov` 파일을 직접 입력하는 기능을 지원하지 않는다.** Ollama 카탈로그는 두 태그의 입력을 Text·Image로 표시한다. 영상 입력을 추가하는 Ollama PR #12962는 2026-11-23 확인 당시 열려 있었다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama v0.40.17 공식 릴리스",
     "source": {
@@ -88717,7 +88717,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "**Ollama v0.40.17의 공개 CLI와 채팅 API는 `qwen3.8:27b` 또는 `qwen3.8:27b-mlx`에 `.mp4`나 `.mov` 파일을 직접 입력하는 기능을 지원하지 않는다.** Ollama 카탈로그는 두 태그의 입력을 Text·Image로 표시한다. 영상 입력을 추가하는 Ollama PR #12962는 2026-11-23 확인 당시 열려 있었다. [Ollama · v0.40.17](https://github.com/ollama/ollama/releases/tag/v0.40.17) · [Ollama · Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama · 영상 입력 PR #12962](https://github.com/ollama/ollama/pull/12962)",
+    "claim": "**Ollama v0.40.17의 공개 CLI와 채팅 API는 `qwen3.8:27b` 또는 `qwen3.8:27b-mlx`에 `.mp4`나 `.mov` 파일을 직접 입력하는 기능을 지원하지 않는다.** Ollama 카탈로그는 두 태그의 입력을 Text·Image로 표시한다. 영상 입력을 추가하는 Ollama PR #12962는 2026-11-23 확인 당시 열려 있었다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama의 Qwen3.8 27B 태그 및 MLX 태그",
     "source": {
@@ -88727,7 +88727,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "**Ollama v0.40.17의 공개 CLI와 채팅 API는 `qwen3.8:27b` 또는 `qwen3.8:27b-mlx`에 `.mp4`나 `.mov` 파일을 직접 입력하는 기능을 지원하지 않는다.** Ollama 카탈로그는 두 태그의 입력을 Text·Image로 표시한다. 영상 입력을 추가하는 Ollama PR #12962는 2026-11-23 확인 당시 열려 있었다. [Ollama · v0.40.17](https://github.com/ollama/ollama/releases/tag/v0.40.17) · [Ollama · Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama · 영상 입력 PR #12962](https://github.com/ollama/ollama/pull/12962)",
+    "claim": "**Ollama v0.40.17의 공개 CLI와 채팅 API는 `qwen3.8:27b` 또는 `qwen3.8:27b-mlx`에 `.mp4`나 `.mov` 파일을 직접 입력하는 기능을 지원하지 않는다.** Ollama 카탈로그는 두 태그의 입력을 Text·Image로 표시한다. 영상 입력을 추가하는 Ollama PR #12962는 2026-11-23 확인 당시 열려 있었다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama의 공개 영상 입력 개발 PR",
     "source": {
@@ -88737,7 +88737,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "Qwen3.8-27B 모델 자체는 영상을 이해할 수 있다. Qwen 공식 모델 카드의 `video_url` 예제는 영상 입력을 구현한 서빙 환경을 전제로 하며, 문서는 vLLM에서 프레임 샘플링을 설정하는 방법도 설명한다. [Qwen · Qwen3.8-27B 모델 카드](https://huggingface.co/Qwen/Qwen3.8-27B)",
+    "claim": "Qwen3.8-27B 모델 자체는 영상을 이해할 수 있다. Qwen 공식 모델 카드의 `video_url` 예제는 영상 입력을 구현한 서빙 환경을 전제로 하며, 문서는 vLLM에서 프레임 샘플링을 설정하는 방법도 설명한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Qwen3.8-27B 공식 모델 카드의 영상 예제",
     "source": {
@@ -88747,7 +88747,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "- **CLI `ollama run`.** v0.40.17의 첨부 경로 파서는 JPG·JPEG·PNG·WebP·WAV 확장자를 인식한다. MP4와 MOV 경로는 첨부 파일로 처리되지 않는다. [Ollama v0.40.17 · CLI 첨부 경로 파서](https://github.com/ollama/ollama/blob/v0.40.17/cmd/interactive.go)",
+    "claim": "- **CLI `ollama run`.** v0.40.17의 첨부 경로 파서는 JPG·JPEG·PNG·WebP·WAV 확장자를 인식한다. MP4와 MOV 경로는 첨부 파일로 처리되지 않는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama v0.40.17 대화형 CLI",
     "source": {
@@ -88757,7 +88757,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "- **네이티브 `POST /api/chat`.** 메시지의 `images` 배열에 Base64로 인코딩한 이미지 데이터를 전달한다. 채팅 요청의 메시지 타입에 `videos` 필드가 없다. [Ollama · Vision API](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 · 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
+    "claim": "- **네이티브 `POST /api/chat`.** 메시지의 `images` 배열에 Base64로 인코딩한 이미지 데이터를 전달한다. 채팅 요청의 메시지 타입에 `videos` 필드가 없다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 공개 Vision API",
     "source": {
@@ -88767,7 +88767,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "- **네이티브 `POST /api/chat`.** 메시지의 `images` 배열에 Base64로 인코딩한 이미지 데이터를 전달한다. 채팅 요청의 메시지 타입에 `videos` 필드가 없다. [Ollama · Vision API](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 · 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
+    "claim": "- **네이티브 `POST /api/chat`.** 메시지의 `images` 배열에 Base64로 인코딩한 이미지 데이터를 전달한다. 채팅 요청의 메시지 타입에 `videos` 필드가 없다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama v0.40.17 네이티브 Chat API",
     "source": {
@@ -88777,7 +88777,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "- **OpenAI 호환 `POST /v1/chat/completions`.** Ollama는 `image_url` 콘텐츠를 이미지로 변환한다. 이 릴리스의 요청 변환기는 `video_url` 콘텐츠를 지원하지 않는다. [Ollama · OpenAI Compatibility](https://docs.ollama.com/api/openai-compatibility) · [Ollama v0.40.17 · 호환 API 메시지 변환기](https://github.com/ollama/ollama/blob/v0.40.17/openai/openai.go)",
+    "claim": "- **OpenAI 호환 `POST /v1/chat/completions`.** Ollama는 `image_url` 콘텐츠를 이미지로 변환한다. 이 릴리스의 요청 변환기는 `video_url` 콘텐츠를 지원하지 않는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama OpenAI 호환 Chat Completions API",
     "source": {
@@ -88787,7 +88787,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "- **OpenAI 호환 `POST /v1/chat/completions`.** Ollama는 `image_url` 콘텐츠를 이미지로 변환한다. 이 릴리스의 요청 변환기는 `video_url` 콘텐츠를 지원하지 않는다. [Ollama · OpenAI Compatibility](https://docs.ollama.com/api/openai-compatibility) · [Ollama v0.40.17 · 호환 API 메시지 변환기](https://github.com/ollama/ollama/blob/v0.40.17/openai/openai.go)",
+    "claim": "- **OpenAI 호환 `POST /v1/chat/completions`.** Ollama는 `image_url` 콘텐츠를 이미지로 변환한다. 이 릴리스의 요청 변환기는 `video_url` 콘텐츠를 지원하지 않는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama v0.40.17 OpenAI 호환 채팅 API",
     "source": {
@@ -88797,7 +88797,7 @@
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "Ollama로 영상 내용을 살펴보려면 앱에서 원본 영상의 프레임을 추출하고, 시간순으로 `images`에 넣는다. 질문에는 이미지 순번과 원본 타임스탬프를 함께 적는다. 결과를 검증할 때 원본 영상에서 해당 시점을 열어 관찰 내용과 대조한다. [Ollama · Vision API](https://docs.ollama.com/capabilities/vision)",
+    "claim": "Ollama로 영상 내용을 살펴보려면 앱에서 원본 영상의 프레임을 추출하고, 시간순으로 `images`에 넣는다. 질문에는 이미지 순번과 원본 타임스탬프를 함께 적는다. 결과를 검증할 때 원본 영상에서 해당 시점을 열어 관찰 내용과 대조한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollama 공개 Vision API",
     "source": {
@@ -88807,7 +88807,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "공식 Quickstart의 운영체제별 설치 절차를 따른다. `ollaya run`은 첫 실행에 모델을 내려받고 필요하면 서버를 자동으로 시작한다. 공식 문서는 CPU에서 시작할 모델로 `laya`를 소개한다. [Ollaya · Quickstart](https://ollaya.dev/docs/quickstart)",
+    "claim": "공식 Quickstart의 운영체제별 설치 절차를 따른다. `ollaya run`은 첫 실행에 모델을 내려받고 필요하면 서버를 자동으로 시작한다. 공식 문서는 CPU에서 시작할 모델로 `laya`를 소개한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya 공식 Quickstart의 로컬 실행",
     "source": {
@@ -88817,7 +88817,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "결정 모델에는 티켓 본문 같은 `state`와 타입이 정해진 `questions`를 준다. Ollaya는 질문별로 선택, 점수 또는 확률을 반환하며, 로컬 기본 주소에서 `POST /api/decide`로 요청할 수 있다. [Ollaya · API Reference](https://ollaya.dev/docs/api)",
+    "claim": "결정 모델에는 티켓 본문 같은 `state`와 타입이 정해진 `questions`를 준다. Ollaya는 질문별로 선택, 점수 또는 확률을 반환하며, 로컬 기본 주소에서 `POST /api/decide`로 요청할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88827,7 +88827,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "- `choice`는 사전에 정의한 선택지 중 가장 확률이 높은 항목을 반환한다. 티켓 담당팀 분류처럼 후보 집합이 정해진 결정에 쓴다. [Ollaya · Questions and Answers](https://ollaya.dev/docs/api)",
+    "claim": "- `choice`는 사전에 정의한 선택지 중 가장 확률이 높은 항목을 반환한다. 티켓 담당팀 분류처럼 후보 집합이 정해진 결정에 쓴다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88837,7 +88837,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "- `score`는 낮은 수준부터 순서대로 정의한 척도의 기댓값을 반환한다. 긴급도를 세 단계로 정의하면 결과가 단계 사이의 소수일 수 있다. [Ollaya · Questions and Answers](https://ollaya.dev/docs/api)",
+    "claim": "- `score`는 낮은 수준부터 순서대로 정의한 척도의 기댓값을 반환한다. 긴급도를 세 단계로 정의하면 결과가 단계 사이의 소수일 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88847,7 +88847,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "- `noul`은 주어진 명제가 참일 확률을 반환한다. 환불 요청 유무처럼 예·아니오로 판단할 질문에 쓴다. [Ollaya · Questions and Answers](https://ollaya.dev/docs/api)",
+    "claim": "- `noul`은 주어진 명제가 참일 확률을 반환한다. 환불 요청 유무처럼 예·아니오로 판단할 질문에 쓴다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88857,7 +88857,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "`state`는 문자열, 객체 또는 배열로 전달한다. “환불을 요청했고 오늘 처리가 필요한가?”는 환불 요청 여부와 긴급도를 별도 질문으로 나눠 같은 `state`에 적용한다. `choice`의 각 선택지나 `score`의 각 단계에 무엇이 해당하는지 적고, 요청 본문에 판단에 필요한 근거를 넣는다. [Ollaya · Quickstart의 Custom Questions](https://ollaya.dev/docs/quickstart) · [Ollaya · API Reference](https://ollaya.dev/docs/api)",
+    "claim": "`state`는 문자열, 객체 또는 배열로 전달한다. “환불을 요청했고 오늘 처리가 필요한가?”는 환불 요청 여부와 긴급도를 별도 질문으로 나눠 같은 `state`에 적용한다. `choice`의 각 선택지나 `score`의 각 단계에 무엇이 해당하는지 적고, 요청 본문에 판단에 필요한 근거를 넣는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya 공식 Quickstart의 로컬 실행",
     "source": {
@@ -88867,7 +88867,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "`state`는 문자열, 객체 또는 배열로 전달한다. “환불을 요청했고 오늘 처리가 필요한가?”는 환불 요청 여부와 긴급도를 별도 질문으로 나눠 같은 `state`에 적용한다. `choice`의 각 선택지나 `score`의 각 단계에 무엇이 해당하는지 적고, 요청 본문에 판단에 필요한 근거를 넣는다. [Ollaya · Quickstart의 Custom Questions](https://ollaya.dev/docs/quickstart) · [Ollaya · API Reference](https://ollaya.dev/docs/api)",
+    "claim": "`state`는 문자열, 객체 또는 배열로 전달한다. “환불을 요청했고 오늘 처리가 필요한가?”는 환불 요청 여부와 긴급도를 별도 질문으로 나눠 같은 `state`에 적용한다. `choice`의 각 선택지나 `score`의 각 단계에 무엇이 해당하는지 적고, 요청 본문에 판단에 필요한 근거를 넣는다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88877,7 +88877,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "긴 입력은 응답의 `state_truncated`를 확인한다. 네이티브 `/api/decide`는 잘림을 응답 필드로 알릴 수 있으며, TypeSafe 호환 엔드포인트는 같은 조건에서 `422 STATE_TRUNCATED`를 반환한다고 공식 문서가 설명한다. [Ollaya · API Reference](https://ollaya.dev/docs/api)",
+    "claim": "긴 입력은 응답의 `state_truncated`를 확인한다. 네이티브 `/api/decide`는 잘림을 응답 필드로 알릴 수 있으며, TypeSafe 호환 엔드포인트는 같은 조건에서 `422 STATE_TRUNCATED`를 반환한다고 공식 문서가 설명한다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88887,7 +88887,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "기본 `choice`·`score` 응답의 `confidence`는 선택지 수를 반영해 정규화한 최상위 확률이다. `noul`의 기본 응답에서는 `noul` 값을 읽는다. `extras: [\"laya\"]`를 요청하면 추가로 오는 `laya.confidence`는 엔트로피 기반의 별도 값이다. [Ollaya · API Reference](https://ollaya.dev/docs/api)",
+    "claim": "기본 `choice`·`score` 응답의 `confidence`는 선택지 수를 반영해 정규화한 최상위 확률이다. `noul`의 기본 응답에서는 `noul` 값을 읽는다. `extras: [\"laya\"]`를 요청하면 추가로 오는 `laya.confidence`는 엔트로피 기반의 별도 값이다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88897,7 +88897,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "업무에서 자동 처리와 검토를 가르는 임계값은 모델과 질문 유형별로 정답이 있는 예제를 돌려 정한다. 확신이 낮거나 근거가 잘린 입력은 검토 대상으로 보내고, 정상 사례와 경계 사례에서 자동 처리율과 오판 수를 함께 기록한다. 다음 실습은 티켓 분류 결과를 생성 모델의 답변 단계에 전달하는 흐름으로 연결할 수 있다. [Ollaya · API Reference](https://ollaya.dev/docs/api) · [Ollaya · Routing](https://ollaya.dev/docs/routing)",
+    "claim": "업무에서 자동 처리와 검토를 가르는 임계값은 모델과 질문 유형별로 정답이 있는 예제를 돌려 정한다. 확신이 낮거나 근거가 잘린 입력은 검토 대상으로 보내고, 정상 사례와 경계 사례에서 자동 처리율과 오판 수를 함께 기록한다. 다음 실습은 티켓 분류 결과를 생성 모델의 답변 단계에 전달하는 흐름으로 연결할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya /api/decide 및 TypeSafe 호환 API",
     "source": {
@@ -88907,7 +88907,7 @@
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "업무에서 자동 처리와 검토를 가르는 임계값은 모델과 질문 유형별로 정답이 있는 예제를 돌려 정한다. 확신이 낮거나 근거가 잘린 입력은 검토 대상으로 보내고, 정상 사례와 경계 사례에서 자동 처리율과 오판 수를 함께 기록한다. 다음 실습은 티켓 분류 결과를 생성 모델의 답변 단계에 전달하는 흐름으로 연결할 수 있다. [Ollaya · API Reference](https://ollaya.dev/docs/api) · [Ollaya · Routing](https://ollaya.dev/docs/routing)",
+    "claim": "업무에서 자동 처리와 검토를 가르는 임계값은 모델과 질문 유형별로 정답이 있는 예제를 돌려 정한다. 확신이 낮거나 근거가 잘린 입력은 검토 대상으로 보내고, 정상 사례와 경계 사례에서 자동 처리율과 오판 수를 함께 기록한다. 다음 실습은 티켓 분류 결과를 생성 모델의 답변 단계에 전달하는 흐름으로 연결할 수 있다.",
     "checked_on": "2026-11-23",
     "applies_to": "Ollaya 분류·점수 기반 라우팅",
     "source": {
@@ -88946,353 +88946,663 @@
     }
   },
   {
-    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "그림 근거 · [Hugging Face 모델 카드](https://huggingface.co/docs/hub/model-cards) · [Hugging Face GGUF](https://huggingface.co/docs/hub/gguf) · [LM Studio 메모리 추정](https://lmstudio.ai/docs/cli/local-models/load)",
+    "page": "local-llm/02_running_local_models_with_lm_studio.md",
+    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
     "checked_on": "2026-11-23",
-    "applies_to": "Hugging Face Hub의 모델 검색과 메타데이터",
+    "applies_to": "LM Studio 데스크톱의 GUI 실행",
     "source": {
-      "url": "https://huggingface.co/docs/hub/model-cards",
-      "locator": "Model Cards와 Model card metadata의 태스크, 언어, 라이선스"
+      "url": "https://lmstudio.ai/docs/app/basics",
+      "locator": "Discover의 모델 다운로드와 Start a new chat의 모델 로드"
+    }
+  },
+  {
+    "page": "local-llm/02_running_local_models_with_lm_studio.md",
+    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "LM Studio 프리셋",
+    "source": {
+      "url": "https://lmstudio.ai/docs/app/presets",
+      "locator": "Config Presets의 시스템 프롬프트와 생성 파라미터 저장"
+    }
+  },
+  {
+    "page": "local-llm/02_running_local_models_with_lm_studio.md",
+    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "LM Studio 로컬 서버",
+    "source": {
+      "url": "https://lmstudio.ai/docs/developer/core/server",
+      "locator": "Developer 탭의 서버 실행과 로컬 모델 API 제공"
+    }
+  },
+  {
+    "page": "local-llm/02_running_local_models_with_lm_studio.md",
+    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "LM Studio 네이티브 REST API v1",
+    "source": {
+      "url": "https://lmstudio.ai/docs/developer/rest",
+      "locator": "Endpoints 표와 /api/v1/chat, /v1/chat/completions 비교"
+    }
+  },
+  {
+    "page": "local-llm/02_running_local_models_with_lm_studio.md",
+    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "LM Studio OpenAI 호환 채팅 API",
+    "source": {
+      "url": "https://lmstudio.ai/docs/developer/openai-compat/structured-output",
+      "locator": "Structured Output의 JSON Schema와 응답 파싱 예제"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![같은 컴퓨터의 CLI와 백엔드가 Ollama 로컬 서버를 호출한다. 로컬 태그는 내 컴퓨터에서 실행하고, 클라우드 태그는 Ollama Cloud에서 추론한다.](image/03_ollama_local_and_cloud_runtime.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama의 CLI와 로컬 서버",
+    "source": {
+      "url": "https://docs.ollama.com/cli",
+      "locator": "Run a model 및 Serve 명령"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![같은 컴퓨터의 CLI와 백엔드가 Ollama 로컬 서버를 호출한다. 로컬 태그는 내 컴퓨터에서 실행하고, 클라우드 태그는 Ollama Cloud에서 추론한다.](image/03_ollama_local_and_cloud_runtime.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama의 로컬 및 클라우드 API",
+    "source": {
+      "url": "https://docs.ollama.com/api/introduction",
+      "locator": "Base URLs의 localhost:11434, /api 및 /v1"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![같은 컴퓨터의 CLI와 백엔드가 Ollama 로컬 서버를 호출한다. 로컬 태그는 내 컴퓨터에서 실행하고, 클라우드 태그는 Ollama Cloud에서 추론한다.](image/03_ollama_local_and_cloud_runtime.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama Cloud의 계정 연결 및 원격 추론",
+    "source": {
+      "url": "https://docs.ollama.com/cloud",
+      "locator": "Cloud 소개의 추론 위치 및 Ways to connect"
+    }
+  },
+  {
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama kimi-k3:cloud",
+    "source": {
+      "url": "https://ollama.com/library/kimi-k3",
+      "locator": "Cloud 태그 및 ollama run 예제"
+    }
+  },
+  {
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama glm-5.2:cloud",
+    "source": {
+      "url": "https://ollama.com/library/glm-5.2",
+      "locator": "Cloud 태그 및 ollama run 예제"
+    }
+  },
+  {
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama 로컬 Muse Glimmer",
+    "source": {
+      "url": "https://ollama.com/library/muse-glimmer",
+      "locator": "Get started의 Ollama 실행 예제와 Model information의 코드·에이전트 과제"
+    }
+  },
+  {
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama의 qwen3.8:27b 및 qwen3.8:27b-mlx",
+    "source": {
+      "url": "https://ollama.com/library/qwen3.8",
+      "locator": "카탈로그 태그의 Text·Image 입력과 Vision-Language Understanding"
+    }
+  },
+  {
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama Vision API",
+    "source": {
+      "url": "https://docs.ollama.com/capabilities/vision",
+      "locator": "Usage with Ollama’s API의 images 배열과 이미지 인코딩 예제"
+    }
+  },
+  {
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollama v0.40.17 네이티브 채팅 요청",
+    "source": {
+      "url": "https://github.com/ollama/ollama/blob/v0.40.17/api/types.go",
+      "locator": "ChatRequest.Messages와 Message의 images 배열"
+    }
+  },
+  {
+    "page": "local-llm/05_running_decision_models_with_ollaya.md",
+    "claim": "![Ollaya는 state와 questions를 받아 타입별 답변을 반환한다. 예시 애플리케이션은 임계값과 입력 잘림 여부를 확인해 자동 분류 또는 수동 검토로 보낸다.](image/05_ollaya_decision_and_review.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollaya /api/decide 기반 분류 실습",
+    "source": {
+      "url": "https://ollaya.dev/docs/api",
+      "locator": "Questions and answers의 state, questions, 답변 타입, confidence 및 state_truncated"
+    }
+  },
+  {
+    "page": "local-llm/05_running_decision_models_with_ollaya.md",
+    "claim": "![Ollaya는 state와 questions를 받아 타입별 답변을 반환한다. 예시 애플리케이션은 임계값과 입력 잘림 여부를 확인해 자동 분류 또는 수동 검토로 보낸다.](image/05_ollaya_decision_and_review.png)",
+    "checked_on": "2026-11-23",
+    "applies_to": "Ollaya 결과를 읽는 애플리케이션 예시",
+    "source": {
+      "url": "https://ollaya.dev/docs/routing",
+      "locator": "Route from code와 Your own routes의 결정 결과 기반 분기와 불확실한 입력 처리"
     }
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "그림 근거 · [Hugging Face 모델 카드](https://huggingface.co/docs/hub/model-cards) · [Hugging Face GGUF](https://huggingface.co/docs/hub/gguf) · [LM Studio 메모리 추정](https://lmstudio.ai/docs/cli/local-models/load)",
-    "checked_on": "2026-11-23",
-    "applies_to": "로컬 모델을 고르는 GGUF 실습",
+    "claim": "![모델 파일 정보와 런타임 호환성을 확인하고 사용 조건을 따로 검토하는 흐름](image/01_match_published_weights_to_runtime_and_license.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. 공개 모델과 런타임을 구분한다",
     "source": {
       "url": "https://huggingface.co/docs/hub/gguf",
-      "locator": "Finding GGUF files, Usage with open-source tools와 Quantization Types"
+      "locator": "GGUF 파일 형식과 텐서 정보"
     }
   },
   {
     "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
-    "claim": "그림 근거 · [Hugging Face 모델 카드](https://huggingface.co/docs/hub/model-cards) · [Hugging Face GGUF](https://huggingface.co/docs/hub/gguf) · [LM Studio 메모리 추정](https://lmstudio.ai/docs/cli/local-models/load)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio CLI의 로컬 로드와 메모리 추정",
+    "claim": "![모델 파일 정보와 런타임 호환성을 확인하고 사용 조건을 따로 검토하는 흐름](image/01_match_published_weights_to_runtime_and_license.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. 공개 모델과 런타임을 구분한다",
+    "source": {
+      "url": "https://opensource.org/ai/open-source-ai-definition",
+      "locator": "수정에 필요한 코드·데이터 정보·파라미터"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![모델 카드와 다운로드 파일을 확인하고 필요할 경우 접근 승인을 받은 뒤 버전을 기록하는 흐름](image/01_select_repository_revision_and_model_file.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. Hugging Face에서 모델과 파일을 고른다",
+    "source": {
+      "url": "https://huggingface.co/docs/hub/model-cards",
+      "locator": "모델 사용법, 한계 및 라이선스"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![모델 카드와 다운로드 파일을 확인하고 필요할 경우 접근 승인을 받은 뒤 버전을 기록하는 흐름](image/01_select_repository_revision_and_model_file.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. Hugging Face에서 모델과 파일을 고른다",
+    "source": {
+      "url": "https://huggingface.co/docs/hub/gguf",
+      "locator": "GGUF 파일 선택"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![모델 카드와 다운로드 파일을 확인하고 필요할 경우 접근 승인을 받은 뒤 버전을 기록하는 흐름](image/01_select_repository_revision_and_model_file.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. Hugging Face에서 모델과 파일을 고른다",
+    "source": {
+      "url": "https://huggingface.co/docs/hub/models-gated",
+      "locator": "접근 요청 및 승인"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![같은 모델의 서로 다른 양자화 파일을 고르고 실제 컨텍스트에 맞춰 메모리와 응답을 비교하는 흐름](image/01_estimate_memory_then_compare_quantization_variants.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. 양자화와 메모리의 관계를 확인한다",
+    "source": {
+      "url": "https://huggingface.co/docs/hub/gguf",
+      "locator": "GGUF 및 양자화 유형"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![같은 모델의 서로 다른 양자화 파일을 고르고 실제 컨텍스트에 맞춰 메모리와 응답을 비교하는 흐름](image/01_estimate_memory_then_compare_quantization_variants.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. 양자화와 메모리의 관계를 확인한다",
     "source": {
       "url": "https://lmstudio.ai/docs/cli/local-models/load",
-      "locator": "lms load의 --context-length, --gpu, --estimate-only"
+      "locator": "컨텍스트 및 GPU 설정을 반영하는 estimate-only"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![같은 모델의 서로 다른 양자화 파일을 고르고 실제 컨텍스트에 맞춰 메모리와 응답을 비교하는 흐름](image/01_estimate_memory_then_compare_quantization_variants.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. 양자화와 메모리의 관계를 확인한다",
+    "source": {
+      "url": "https://docs.ollama.com/context-length",
+      "locator": "컨텍스트와 메모리 요구량"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![Phi-4, Llama 4, Gemma의 라이선스 원문을 각각 열어 계획한 사용과 배포 조건을 확인하는 절차](image/01_review_model_family_license_for_intended_use.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. 모델별 라이선스 원문을 비교한다",
+    "source": {
+      "url": "https://huggingface.co/microsoft/phi-4/blob/main/LICENSE",
+      "locator": "MIT License 고지 조건"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![Phi-4, Llama 4, Gemma의 라이선스 원문을 각각 열어 계획한 사용과 배포 조건을 확인하는 절차](image/01_review_model_family_license_for_intended_use.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. 모델별 라이선스 원문을 비교한다",
+    "source": {
+      "url": "https://dev.meta.ai/llama/llama4/license",
+      "locator": "재배포 계약 및 고지"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![Phi-4, Llama 4, Gemma의 라이선스 원문을 각각 열어 계획한 사용과 배포 조건을 확인하는 절차](image/01_review_model_family_license_for_intended_use.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. 모델별 라이선스 원문을 비교한다",
+    "source": {
+      "url": "https://gemma.ai/resources/terms/",
+      "locator": "Distribution and Restrictions"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![Apple Silicon 맥에서 지원 환경과 메모리를 확인한 뒤 작은 모델로 기준을 만들고 한 조건씩 바꾸는 흐름](image/01_benchmark_first_local_model_on_mac.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 5. 맥에서 첫 후보를 좁힌다",
+    "source": {
+      "url": "https://lmstudio.ai/docs/app/system-requirements",
+      "locator": "macOS와 Apple Silicon 지원 및 RAM 권장"
+    }
+  },
+  {
+    "page": "local-llm/01_understanding_local_llms_and_model_selection.md",
+    "claim": "![Apple Silicon 맥에서 지원 환경과 메모리를 확인한 뒤 작은 모델로 기준을 만들고 한 조건씩 바꾸는 흐름](image/01_benchmark_first_local_model_on_mac.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 5. 맥에서 첫 후보를 좁힌다",
+    "source": {
+      "url": "https://lmstudio.ai/docs/cli/local-models/load",
+      "locator": "로드 설정 및 메모리 추정"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 데스크톱의 GUI 실행",
+    "claim": "![LM Studio의 Discover에서 모델 파일을 내려받고 Chat에서 로드해 짧은 한국어 응답을 확인하는 흐름](image/02_download_and_load_model_from_lm_studio_gui.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. 모델을 내려받고 GUI에서 실행한다",
     "source": {
       "url": "https://lmstudio.ai/docs/app/basics",
-      "locator": "Discover의 모델 다운로드와 Start a new chat의 모델 로드"
+      "locator": "모델 검색, 다운로드 및 채팅"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 프리셋",
+    "claim": "![LM Studio의 Discover에서 모델 파일을 내려받고 Chat에서 로드해 짧은 한국어 응답을 확인하는 흐름](image/02_download_and_load_model_from_lm_studio_gui.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. 모델을 내려받고 GUI에서 실행한다",
+    "source": {
+      "url": "https://lmstudio.ai/docs/app/offline",
+      "locator": "다운로드 뒤 오프라인 실행"
+    }
+  },
+  {
+    "page": "local-llm/02_running_local_models_with_lm_studio.md",
+    "claim": "![역할과 생성 설정을 Preset으로 기록하고 같은 모델과 입력으로 설정 하나를 바꿔 응답 차이를 보는 흐름](image/02_reuse_system_prompt_and_compare_one_preset_setting.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. 시스템 프롬프트와 Preset으로 설정을 재현한다",
     "source": {
       "url": "https://lmstudio.ai/docs/app/presets",
-      "locator": "Config Presets의 시스템 프롬프트와 생성 파라미터 저장"
+      "locator": "시스템 프롬프트와 생성 설정 저장"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 로컬 서버",
+    "claim": "![역할과 생성 설정을 Preset으로 기록하고 같은 모델과 입력으로 설정 하나를 바꿔 응답 차이를 보는 흐름](image/02_reuse_system_prompt_and_compare_one_preset_setting.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. 시스템 프롬프트와 Preset으로 설정을 재현한다",
     "source": {
-      "url": "https://lmstudio.ai/docs/developer/core/server",
-      "locator": "Developer 탭의 서버 실행과 로컬 모델 API 제공"
+      "url": "https://lmstudio.ai/docs/developer/rest/chat",
+      "locator": "temperature, top_k, top_p 및 min_p"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 네이티브 REST API v1",
-    "source": {
-      "url": "https://lmstudio.ai/docs/developer/rest",
-      "locator": "Endpoints 표와 /api/v1/chat, /v1/chat/completions 비교"
-    }
-  },
-  {
-    "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio OpenAI 호환 채팅 API",
+    "claim": "![OpenAI 호환 요청에 스키마를 전달하고 응답의 JSON 문자열을 파싱해 의미를 검증하는 흐름](image/02_parse_and_validate_lm_studio_json_schema_response.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. JSON 스키마로 응답 구조를 지정한다",
     "source": {
       "url": "https://lmstudio.ai/docs/developer/openai-compat/structured-output",
-      "locator": "Structured Output의 JSON Schema와 응답 파싱 예제"
+      "locator": "response_format과 응답 JSON 문자열"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "그림 근거 · [LM Studio 시작하기](https://lmstudio.ai/docs/app/basics) · [LM Studio 프리셋](https://lmstudio.ai/docs/app/presets) · [LM Studio API 서버](https://lmstudio.ai/docs/developer/core/server) · [REST API v1](https://lmstudio.ai/docs/developer/rest) · [구조화 응답](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 데스크톱의 GUI 실행",
+    "claim": "![파일 형식과 로드 조건을 기록한 뒤 초안 모델 도입 전후의 속도와 채택량을 확인하는 흐름](image/02_compare_load_settings_and_speculative_decoding.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. GGUF·MLX, 컨텍스트, 추측 디코딩을 따로 비교한다",
     "source": {
-      "url": "https://lmstudio.ai/docs/app/basics",
-      "locator": "Discover의 모델 다운로드와 Start a new chat의 모델 로드"
+      "url": "https://lmstudio.ai/docs/cli/local-models/load",
+      "locator": "컨텍스트 길이, 오프로딩 및 추정"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "그림 근거 · [LM Studio 시작하기](https://lmstudio.ai/docs/app/basics) · [LM Studio 프리셋](https://lmstudio.ai/docs/app/presets) · [LM Studio API 서버](https://lmstudio.ai/docs/developer/core/server) · [REST API v1](https://lmstudio.ai/docs/developer/rest) · [구조화 응답](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 프리셋",
+    "claim": "![파일 형식과 로드 조건을 기록한 뒤 초안 모델 도입 전후의 속도와 채택량을 확인하는 흐름](image/02_compare_load_settings_and_speculative_decoding.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. GGUF·MLX, 컨텍스트, 추측 디코딩을 따로 비교한다",
     "source": {
-      "url": "https://lmstudio.ai/docs/app/presets",
-      "locator": "Config Presets의 시스템 프롬프트와 생성 파라미터 저장"
+      "url": "https://lmstudio.ai/docs/app/advanced/speculative-decoding",
+      "locator": "초안 및 대상 모델"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "그림 근거 · [LM Studio 시작하기](https://lmstudio.ai/docs/app/basics) · [LM Studio 프리셋](https://lmstudio.ai/docs/app/presets) · [LM Studio API 서버](https://lmstudio.ai/docs/developer/core/server) · [REST API v1](https://lmstudio.ai/docs/developer/rest) · [구조화 응답](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 로컬 서버",
+    "claim": "![파일 형식과 로드 조건을 기록한 뒤 초안 모델 도입 전후의 속도와 채택량을 확인하는 흐름](image/02_compare_load_settings_and_speculative_decoding.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. GGUF·MLX, 컨텍스트, 추측 디코딩을 따로 비교한다",
+    "source": {
+      "url": "https://lmstudio.ai/docs/typescript/llm-prediction/speculative-decoding",
+      "locator": "채택 토큰 및 통계"
+    }
+  },
+  {
+    "page": "local-llm/02_running_local_models_with_lm_studio.md",
+    "claim": "![Developer 탭에서 연 LM Studio 서버로 모델 목록을 조회하고 네이티브 REST 채팅 요청을 보내는 흐름](image/02_query_lm_studio_native_rest_then_chat.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 5. Developer 탭에서 REST API를 연다",
     "source": {
       "url": "https://lmstudio.ai/docs/developer/core/server",
-      "locator": "Developer 탭의 서버 실행과 로컬 모델 API 제공"
+      "locator": "Developer 로컬 서버"
     }
   },
   {
     "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "그림 근거 · [LM Studio 시작하기](https://lmstudio.ai/docs/app/basics) · [LM Studio 프리셋](https://lmstudio.ai/docs/app/presets) · [LM Studio API 서버](https://lmstudio.ai/docs/developer/core/server) · [REST API v1](https://lmstudio.ai/docs/developer/rest) · [구조화 응답](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio 네이티브 REST API v1",
+    "claim": "![Developer 탭에서 연 LM Studio 서버로 모델 목록을 조회하고 네이티브 REST 채팅 요청을 보내는 흐름](image/02_query_lm_studio_native_rest_then_chat.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 5. Developer 탭에서 REST API를 연다",
     "source": {
       "url": "https://lmstudio.ai/docs/developer/rest",
-      "locator": "Endpoints 표와 /api/v1/chat, /v1/chat/completions 비교"
-    }
-  },
-  {
-    "page": "local-llm/02_running_local_models_with_lm_studio.md",
-    "claim": "그림 근거 · [LM Studio 시작하기](https://lmstudio.ai/docs/app/basics) · [LM Studio 프리셋](https://lmstudio.ai/docs/app/presets) · [LM Studio API 서버](https://lmstudio.ai/docs/developer/core/server) · [REST API v1](https://lmstudio.ai/docs/developer/rest) · [구조화 응답](https://lmstudio.ai/docs/developer/openai-compat/structured-output)",
-    "checked_on": "2026-11-23",
-    "applies_to": "LM Studio OpenAI 호환 채팅 API",
-    "source": {
-      "url": "https://lmstudio.ai/docs/developer/openai-compat/structured-output",
-      "locator": "Structured Output의 JSON Schema와 응답 파싱 예제"
+      "locator": "모델 목록 및 채팅 네이티브 API"
     }
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "![같은 컴퓨터의 CLI와 백엔드가 Ollama 로컬 서버를 호출한다. 로컬 태그는 내 컴퓨터에서 실행하고, 클라우드 태그는 Ollama Cloud에서 추론한다.](image/03_ollama_local_and_cloud_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama의 CLI와 로컬 서버",
+    "claim": "![Ollama 서버를 확인한 뒤 예시 태그를 내려받고 실행하며 설치 목록과 실행 상태를 구분하는 흐름](image/03_pull_tag_run_and_inspect_installed_models.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. CLI로 모델을 준비하고 실행한다",
     "source": {
       "url": "https://docs.ollama.com/cli",
-      "locator": "Run a model 및 Serve 명령"
+      "locator": "serve, pull, run, list 및 ps"
     }
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "![같은 컴퓨터의 CLI와 백엔드가 Ollama 로컬 서버를 호출한다. 로컬 태그는 내 컴퓨터에서 실행하고, 클라우드 태그는 Ollama Cloud에서 추론한다.](image/03_ollama_local_and_cloud_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama의 로컬 및 클라우드 API",
+    "claim": "![Ollama 서버를 확인한 뒤 예시 태그를 내려받고 실행하며 설치 목록과 실행 상태를 구분하는 흐름](image/03_pull_tag_run_and_inspect_installed_models.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. CLI로 모델을 준비하고 실행한다",
     "source": {
-      "url": "https://docs.ollama.com/api/introduction",
-      "locator": "Base URLs의 localhost:11434, /api 및 /v1"
+      "url": "https://ollama.com/library/llama3.2",
+      "locator": "llama3.2:1b 모델 태그"
     }
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "![같은 컴퓨터의 CLI와 백엔드가 Ollama 로컬 서버를 호출한다. 로컬 태그는 내 컴퓨터에서 실행하고, 클라우드 태그는 Ollama Cloud에서 추론한다.](image/03_ollama_local_and_cloud_runtime.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama Cloud의 계정 연결 및 원격 추론",
+    "claim": "![Modelfile에서 기반 모델과 기본 설정을 정의하고 Chat API 요청에 실제 대화 이력을 포함하는 흐름](image/03_create_model_defaults_then_send_chat_history.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. 대화 상태, 시스템 메시지와 Modelfile을 관리한다",
+    "source": {
+      "url": "https://docs.ollama.com/modelfile",
+      "locator": "FROM, SYSTEM, PARAMETER 및 TEMPLATE"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![Modelfile에서 기반 모델과 기본 설정을 정의하고 Chat API 요청에 실제 대화 이력을 포함하는 흐름](image/03_create_model_defaults_then_send_chat_history.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. 대화 상태, 시스템 메시지와 Modelfile을 관리한다",
+    "source": {
+      "url": "https://docs.ollama.com/api/chat",
+      "locator": "messages 및 options"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![Modelfile에서 기반 모델과 기본 설정을 정의하고 Chat API 요청에 실제 대화 이력을 포함하는 흐름](image/03_create_model_defaults_then_send_chat_history.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. 대화 상태, 시스템 메시지와 Modelfile을 관리한다",
+    "source": {
+      "url": "https://docs.ollama.com/import",
+      "locator": "GGUF import 및 create"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![로컬 Chat API에서는 메시지에 답을 얻고 Embed API에서는 동일한 모델로 문서와 질문을 벡터화하는 흐름](image/03_route_chat_and_embedding_requests_to_matching_models.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. 백엔드에서 Chat과 Embedding을 호출한다",
+    "source": {
+      "url": "https://docs.ollama.com/api/chat",
+      "locator": "messages, stream 및 응답"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![로컬 Chat API에서는 메시지에 답을 얻고 Embed API에서는 동일한 모델로 문서와 질문을 벡터화하는 흐름](image/03_route_chat_and_embedding_requests_to_matching_models.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. 백엔드에서 Chat과 Embedding을 호출한다",
+    "source": {
+      "url": "https://docs.ollama.com/api/embed",
+      "locator": "input 및 embeddings"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![로컬 Chat API에서는 메시지에 답을 얻고 Embed API에서는 동일한 모델로 문서와 질문을 벡터화하는 흐름](image/03_route_chat_and_embedding_requests_to_matching_models.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. 백엔드에서 Chat과 Embedding을 호출한다",
+    "source": {
+      "url": "https://docs.ollama.com/capabilities/structured-outputs",
+      "locator": "format과 JSON Schema"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![로컬 Ollama의 호환 채팅 API와 Claude Code 통합 경로를 따로 확인하는 흐름](image/03_check_openai_compatibility_and_claude_code_paths.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. OpenAI 호환 API와 Claude Code 연동을 확인한다",
+    "source": {
+      "url": "https://docs.ollama.com/api/openai-compatibility",
+      "locator": "로컬 호환 엔드포인트 및 지원 기능"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![로컬 Ollama의 호환 채팅 API와 Claude Code 통합 경로를 따로 확인하는 흐름](image/03_check_openai_compatibility_and_claude_code_paths.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. OpenAI 호환 API와 Claude Code 연동을 확인한다",
+    "source": {
+      "url": "https://docs.ollama.com/integrations/claude-code",
+      "locator": "launch claude 통합"
+    }
+  },
+  {
+    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
+    "claim": "![클라우드 태그로 보낸 CLI 또는 로컬 API 요청이 Ollama Cloud에서 처리되는 흐름](image/03_route_local_client_request_to_ollama_cloud.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 5. 로컬 서버를 통해 클라우드 모델을 호출한다",
     "source": {
       "url": "https://docs.ollama.com/cloud",
-      "locator": "Cloud 소개의 추론 위치 및 Ways to connect"
+      "locator": "로그인, 클라우드 태그와 직접 API 인증"
     }
   },
   {
     "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "그림 근거 · [Ollama CLI](https://docs.ollama.com/cli) · [Ollama API 주소](https://docs.ollama.com/api/introduction) · [Ollama Cloud 연결 방식](https://docs.ollama.com/cloud)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama의 CLI와 로컬 서버",
+    "claim": "![클라우드 태그로 보낸 CLI 또는 로컬 API 요청이 Ollama Cloud에서 처리되는 흐름](image/03_route_local_client_request_to_ollama_cloud.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 5. 로컬 서버를 통해 클라우드 모델을 호출한다",
     "source": {
-      "url": "https://docs.ollama.com/cli",
-      "locator": "Run a model 및 Serve 명령"
+      "url": "https://docs.ollama.com/faq",
+      "locator": "클라우드 기능을 끄는 설정"
     }
   },
   {
-    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "그림 근거 · [Ollama CLI](https://docs.ollama.com/cli) · [Ollama API 주소](https://docs.ollama.com/api/introduction) · [Ollama Cloud 연결 방식](https://docs.ollama.com/cloud)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama의 로컬 및 클라우드 API",
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2의 공통 텍스트 입력으로 응답을 비교하고 태그와 평가 기준을 남기는 예](image/04_compare_kimi_and_glm_cloud_on_same_text_task.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. Kimi K3와 GLM-5.2를 클라우드에서 실행한다",
     "source": {
-      "url": "https://docs.ollama.com/api/introduction",
-      "locator": "Base URLs의 localhost:11434, /api 및 /v1"
+      "url": "https://ollama.com/library/kimi-k3",
+      "locator": "태그와 입력 종류"
     }
   },
   {
-    "page": "local-llm/03_running_local_models_and_apis_with_ollama.md",
-    "claim": "그림 근거 · [Ollama CLI](https://docs.ollama.com/cli) · [Ollama API 주소](https://docs.ollama.com/api/introduction) · [Ollama Cloud 연결 방식](https://docs.ollama.com/cloud)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama Cloud의 계정 연결 및 원격 추론",
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2의 공통 텍스트 입력으로 응답을 비교하고 태그와 평가 기준을 남기는 예](image/04_compare_kimi_and_glm_cloud_on_same_text_task.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. Kimi K3와 GLM-5.2를 클라우드에서 실행한다",
+    "source": {
+      "url": "https://ollama.com/library/glm-5.2",
+      "locator": "태그와 입력 종류"
+    }
+  },
+  {
+    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
+    "claim": "![Kimi K3와 GLM-5.2의 공통 텍스트 입력으로 응답을 비교하고 태그와 평가 기준을 남기는 예](image/04_compare_kimi_and_glm_cloud_on_same_text_task.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. Kimi K3와 GLM-5.2를 클라우드에서 실행한다",
     "source": {
       "url": "https://docs.ollama.com/cloud",
-      "locator": "Cloud 소개의 추론 위치 및 Ways to connect"
+      "locator": "클라우드 추론 위치"
     }
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama kimi-k3:cloud",
-    "source": {
-      "url": "https://ollama.com/library/kimi-k3",
-      "locator": "Cloud 태그 및 ollama run 예제"
-    }
-  },
-  {
-    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama glm-5.2:cloud",
-    "source": {
-      "url": "https://ollama.com/library/glm-5.2",
-      "locator": "Cloud 태그 및 ollama run 예제"
-    }
-  },
-  {
-    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama 로컬 Muse Glimmer",
+    "claim": "![Muse Glimmer에 직접 만든 브라우저 게임 규칙을 보내고 생성 결과의 실행 여부와 규칙 충족을 확인하는 예](image/04_generate_and_verify_local_game_example.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. Muse Glimmer로 로컬 코드 생성을 실습한다",
     "source": {
       "url": "https://ollama.com/library/muse-glimmer",
-      "locator": "Get started의 Ollama 실행 예제와 Model information의 코드·에이전트 과제"
+      "locator": "로컬 및 MLX 모델 태그"
     }
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama의 qwen3.8:27b 및 qwen3.8:27b-mlx",
+    "claim": "![Ollama v0.40.17에서 앱이 영상 프레임을 이미지 배열로 보내고 응답을 원본 시점과 대조하는 흐름](image/04_extract_video_frames_for_qwen_ollama_image_request.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. Qwen3.8의 영상 입력 범위를 확인한다 · Ollama v0.40.17",
     "source": {
-      "url": "https://ollama.com/library/qwen3.8",
-      "locator": "카탈로그 태그의 Text·Image 입력과 Vision-Language Understanding"
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.17",
+      "locator": "적용한 공개 릴리스"
     }
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama Vision API",
-    "source": {
-      "url": "https://docs.ollama.com/capabilities/vision",
-      "locator": "Usage with Ollama’s API의 images 배열과 이미지 인코딩 예제"
-    }
-  },
-  {
-    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama v0.40.17 네이티브 채팅 요청",
+    "claim": "![Ollama v0.40.17에서 앱이 영상 프레임을 이미지 배열로 보내고 응답을 원본 시점과 대조하는 흐름](image/04_extract_video_frames_for_qwen_ollama_image_request.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. Qwen3.8의 영상 입력 범위를 확인한다 · Ollama v0.40.17",
     "source": {
       "url": "https://github.com/ollama/ollama/blob/v0.40.17/api/types.go",
-      "locator": "ChatRequest.Messages와 Message의 images 배열"
+      "locator": "Message.Images"
     }
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "그림 근거 · [Kimi K3](https://ollama.com/library/kimi-k3) · [GLM-5.2](https://ollama.com/library/glm-5.2) · [Muse Glimmer](https://ollama.com/library/muse-glimmer) · [Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama 이미지 입력](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama kimi-k3:cloud",
-    "source": {
-      "url": "https://ollama.com/library/kimi-k3",
-      "locator": "Cloud 태그 및 ollama run 예제"
-    }
-  },
-  {
-    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "그림 근거 · [Kimi K3](https://ollama.com/library/kimi-k3) · [GLM-5.2](https://ollama.com/library/glm-5.2) · [Muse Glimmer](https://ollama.com/library/muse-glimmer) · [Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama 이미지 입력](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama glm-5.2:cloud",
-    "source": {
-      "url": "https://ollama.com/library/glm-5.2",
-      "locator": "Cloud 태그 및 ollama run 예제"
-    }
-  },
-  {
-    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "그림 근거 · [Kimi K3](https://ollama.com/library/kimi-k3) · [GLM-5.2](https://ollama.com/library/glm-5.2) · [Muse Glimmer](https://ollama.com/library/muse-glimmer) · [Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama 이미지 입력](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama 로컬 Muse Glimmer",
-    "source": {
-      "url": "https://ollama.com/library/muse-glimmer",
-      "locator": "Get started의 Ollama 실행 예제와 Model information의 코드·에이전트 과제"
-    }
-  },
-  {
-    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "그림 근거 · [Kimi K3](https://ollama.com/library/kimi-k3) · [GLM-5.2](https://ollama.com/library/glm-5.2) · [Muse Glimmer](https://ollama.com/library/muse-glimmer) · [Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama 이미지 입력](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama의 qwen3.8:27b 및 qwen3.8:27b-mlx",
-    "source": {
-      "url": "https://ollama.com/library/qwen3.8",
-      "locator": "카탈로그 태그의 Text·Image 입력과 Vision-Language Understanding"
-    }
-  },
-  {
-    "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "그림 근거 · [Kimi K3](https://ollama.com/library/kimi-k3) · [GLM-5.2](https://ollama.com/library/glm-5.2) · [Muse Glimmer](https://ollama.com/library/muse-glimmer) · [Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama 이미지 입력](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama Vision API",
+    "claim": "![Ollama v0.40.17에서 앱이 영상 프레임을 이미지 배열로 보내고 응답을 원본 시점과 대조하는 흐름](image/04_extract_video_frames_for_qwen_ollama_image_request.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. Qwen3.8의 영상 입력 범위를 확인한다 · Ollama v0.40.17",
     "source": {
       "url": "https://docs.ollama.com/capabilities/vision",
-      "locator": "Usage with Ollama’s API의 images 배열과 이미지 인코딩 예제"
+      "locator": "이미지 입력 배열"
     }
   },
   {
     "page": "local-llm/04_evaluating_open_weight_models_with_ollama.md",
-    "claim": "그림 근거 · [Kimi K3](https://ollama.com/library/kimi-k3) · [GLM-5.2](https://ollama.com/library/glm-5.2) · [Muse Glimmer](https://ollama.com/library/muse-glimmer) · [Qwen3.8](https://ollama.com/library/qwen3.8) · [Ollama 이미지 입력](https://docs.ollama.com/capabilities/vision) · [Ollama v0.40.17 채팅 메시지 타입](https://github.com/ollama/ollama/blob/v0.40.17/api/types.go)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollama v0.40.17 네이티브 채팅 요청",
+    "claim": "![Ollama v0.40.17에서 앱이 영상 프레임을 이미지 배열로 보내고 응답을 원본 시점과 대조하는 흐름](image/04_extract_video_frames_for_qwen_ollama_image_request.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. Qwen3.8의 영상 입력 범위를 확인한다 · Ollama v0.40.17",
     "source": {
-      "url": "https://github.com/ollama/ollama/blob/v0.40.17/api/types.go",
-      "locator": "ChatRequest.Messages와 Message의 images 배열"
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "locator": "모델이 지원하는 모달리티와 서빙 예시"
     }
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "![Ollaya는 state와 questions를 받아 타입별 답변을 반환한다. 예시 애플리케이션은 임계값과 입력 잘림 여부를 확인해 자동 분류 또는 수동 검토로 보낸다.](image/05_ollaya_decision_and_review.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollaya /api/decide 기반 분류 실습",
+    "claim": "![Ollaya의 첫 실행에서 모델을 준비하고 티켓 상태와 타입을 정한 질문으로 답변을 받는 흐름](image/05_start_ollaya_and_send_first_typed_question.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. Ollaya를 설치하고 결정 모델을 실행한다",
+    "source": {
+      "url": "https://ollaya.dev/docs/quickstart",
+      "locator": "run과 모델 다운로드"
+    }
+  },
+  {
+    "page": "local-llm/05_running_decision_models_with_ollaya.md",
+    "claim": "![Ollaya의 첫 실행에서 모델을 준비하고 티켓 상태와 타입을 정한 질문으로 답변을 받는 흐름](image/05_start_ollaya_and_send_first_typed_question.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 1. Ollaya를 설치하고 결정 모델을 실행한다",
     "source": {
       "url": "https://ollaya.dev/docs/api",
-      "locator": "Questions and answers의 state, questions, 답변 타입, confidence 및 state_truncated"
+      "locator": "POST /api/decide 및 타입별 답변"
     }
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "![Ollaya는 state와 questions를 받아 타입별 답변을 반환한다. 예시 애플리케이션은 임계값과 입력 잘림 여부를 확인해 자동 분류 또는 수동 검토로 보낸다.](image/05_ollaya_decision_and_review.png)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollaya 결과를 읽는 애플리케이션 예시",
-    "source": {
-      "url": "https://ollaya.dev/docs/routing",
-      "locator": "Route from code와 Your own routes의 결정 결과 기반 분기와 불확실한 입력 처리"
-    }
-  },
-  {
-    "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "그림 근거 · [Ollaya API의 요청과 답변 타입](https://ollaya.dev/docs/api) · [Ollaya 결정 결과를 이용한 라우팅](https://ollaya.dev/docs/routing)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollaya /api/decide 기반 분류 실습",
+    "claim": "![같은 티켓을 입력으로 팀 분류, 긴급도 척도, 환불 여부를 각각 타입화해 판단하는 예](image/05_map_choice_score_and_noul_to_application_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 2. Choice, Score, Noul을 목적에 맞게 쓴다",
     "source": {
       "url": "https://ollaya.dev/docs/api",
-      "locator": "Questions and answers의 state, questions, 답변 타입, confidence 및 state_truncated"
+      "locator": "choice, score, noul의 타입별 결과"
     }
   },
   {
     "page": "local-llm/05_running_decision_models_with_ollaya.md",
-    "claim": "그림 근거 · [Ollaya API의 요청과 답변 타입](https://ollaya.dev/docs/api) · [Ollaya 결정 결과를 이용한 라우팅](https://ollaya.dev/docs/routing)",
-    "checked_on": "2026-11-23",
-    "applies_to": "Ollaya 결과를 읽는 애플리케이션 예시",
+    "claim": "![티켓 본문을 공통 상태로 제공하고 환불과 긴급도 질문을 나눈 뒤 잘림 여부를 확인하는 흐름](image/05_split_ticket_questions_and_check_state_truncation.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. State에 판단 근거를 넣고 질문을 하나씩 쪼갠다",
+    "source": {
+      "url": "https://ollaya.dev/docs/quickstart",
+      "locator": "같은 상태에서 사용자 정의 질문"
+    }
+  },
+  {
+    "page": "local-llm/05_running_decision_models_with_ollaya.md",
+    "claim": "![티켓 본문을 공통 상태로 제공하고 환불과 긴급도 질문을 나눈 뒤 잘림 여부를 확인하는 흐름](image/05_split_ticket_questions_and_check_state_truncation.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 3. State에 판단 근거를 넣고 질문을 하나씩 쪼갠다",
+    "source": {
+      "url": "https://ollaya.dev/docs/api",
+      "locator": "state, questions 및 state_truncated"
+    }
+  },
+  {
+    "page": "local-llm/05_running_decision_models_with_ollaya.md",
+    "claim": "![질문별 결과와 입력 잘림을 살펴 자동 처리와 수동 검토를 가르는 기준을 평가하는 흐름](image/05_validate_confidence_thresholds_on_labeled_tickets.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. Confidence를 업무 데이터로 검증한다",
+    "source": {
+      "url": "https://ollaya.dev/docs/api",
+      "locator": "confidence, noul, 추가 laya 값"
+    }
+  },
+  {
+    "page": "local-llm/05_running_decision_models_with_ollaya.md",
+    "claim": "![질문별 결과와 입력 잘림을 살펴 자동 처리와 수동 검토를 가르는 기준을 평가하는 흐름](image/05_validate_confidence_thresholds_on_labeled_tickets.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Local LLM 문서 예시 · 4. Confidence를 업무 데이터로 검증한다",
     "source": {
       "url": "https://ollaya.dev/docs/routing",
-      "locator": "Route from code와 Your own routes의 결정 결과 기반 분기와 불확실한 입력 처리"
+      "locator": "결과와 임계값에 따라 달라지는 경로"
     }
   },
   {
