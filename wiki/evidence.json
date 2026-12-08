@@ -18198,36 +18198,6 @@
     }
   },
   {
-    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
-    "claim": "그림의 근거 · [Jenkins 노드와 실행 슬롯](https://www.jenkins.io/doc/book/managing/nodes/) · [Declarative Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 단일 Jenkins Docker 컨테이너와 내장 노드를 쓰는 first-ci Declarative Pipeline",
-    "source": {
-      "url": "https://www.jenkins.io/doc/book/managing/nodes/",
-      "locator": "Managing Nodes · built-in node and agents"
-    }
-  },
-  {
-    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
-    "claim": "그림의 근거 · [Jenkins 노드와 실행 슬롯](https://www.jenkins.io/doc/book/managing/nodes/) · [Declarative Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 단일 Jenkins Docker 컨테이너와 내장 노드를 쓰는 first-ci Declarative Pipeline",
-    "source": {
-      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
-      "locator": "agent, stages, steps and post success"
-    }
-  },
-  {
-    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
-    "claim": "그림의 근거 · [Jenkins 노드와 실행 슬롯](https://www.jenkins.io/doc/book/managing/nodes/) · [Declarative Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 단일 Jenkins Docker 컨테이너와 내장 노드를 쓰는 first-ci Declarative Pipeline",
-    "source": {
-      "url": "https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts",
-      "locator": "archiveArtifacts · artifacts archived from the workspace"
-    }
-  },
-  {
     "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
     "claim": "![Git에서 체크아웃해 Maven이 만든 sample.war를 보관하고, 공유 볼륨으로 Tomcat에 배포한 다음 같은 파일로 Docker 이미지를 만들어 컨테이너를 교체하고 두 주소를 확인하는 흐름](image/02_jenkins_one_war_two_deployments.png)",
     "checked_on": "2026-11-22",
@@ -18260,46 +18230,6 @@
   {
     "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
     "claim": "![Git에서 체크아웃해 Maven이 만든 sample.war를 보관하고, 공유 볼륨으로 Tomcat에 배포한 다음 같은 파일로 Docker 이미지를 만들어 컨테이너를 교체하고 두 주소를 확인하는 흐름](image/02_jenkins_one_war_two_deployments.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Docker Compose 실습, Tomcat 10.1 자동 배포, sample-war-ci의 순차 스테이지",
-    "source": {
-      "url": "https://docs.docker.com/reference/cli/docker/container/run/",
-      "locator": "docker container run · start a new container from an image"
-    }
-  },
-  {
-    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
-    "claim": "그림의 근거 · [Pipeline 실행과 Poll SCM](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Maven WAR 패키징](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Tomcat WAR 자동 배포](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html#Automatic_Application_Deployment) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Docker Compose 실습, Tomcat 10.1 자동 배포, sample-war-ci의 순차 스테이지",
-    "source": {
-      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/#triggers",
-      "locator": "triggers · pollSCM checks changes and starts a build"
-    }
-  },
-  {
-    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
-    "claim": "그림의 근거 · [Pipeline 실행과 Poll SCM](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Maven WAR 패키징](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Tomcat WAR 자동 배포](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html#Automatic_Application_Deployment) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Docker Compose 실습, Tomcat 10.1 자동 배포, sample-war-ci의 순차 스테이지",
-    "source": {
-      "url": "https://maven.apache.org/plugins/maven-war-plugin/usage.html",
-      "locator": "Usage · building a WAR project"
-    }
-  },
-  {
-    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
-    "claim": "그림의 근거 · [Pipeline 실행과 Poll SCM](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Maven WAR 패키징](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Tomcat WAR 자동 배포](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html#Automatic_Application_Deployment) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Docker Compose 실습, Tomcat 10.1 자동 배포, sample-war-ci의 순차 스테이지",
-    "source": {
-      "url": "https://tomcat.apache.org/tomcat-10.1-doc/config/host.html#Automatic_Application_Deployment",
-      "locator": "Automatic Application Deployment · deploy WARs under appBase"
-    }
-  },
-  {
-    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
-    "claim": "그림의 근거 · [Pipeline 실행과 Poll SCM](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Maven WAR 패키징](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Tomcat WAR 자동 배포](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html#Automatic_Application_Deployment) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)",
     "checked_on": "2026-11-22",
     "applies_to": "문서의 Docker Compose 실습, Tomcat 10.1 자동 배포, sample-war-ci의 순차 스테이지",
     "source": {
@@ -18358,473 +18288,973 @@
     }
   },
   {
-    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible 로컬 연결](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html) · [Docker API TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible 이미지 가져오기](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Ansible 컨테이너 상태](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible HTTP 확인](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html)",
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
     "checked_on": "2026-11-22",
-    "applies_to": "문서의 Ansible Core 2.19 및 community.docker 4.8.1 실습. Jenkins와 배포 엔진은 같은 Compose 네트워크의 별도 서비스",
+    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
     "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html",
-      "locator": "ansible.builtin.local connection · execute on the controller"
+      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster",
+      "locator": "Loading an Image Into Your Cluster"
     }
   },
   {
-    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible 로컬 연결](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html) · [Docker API TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible 이미지 가져오기](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Ansible 컨테이너 상태](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible HTTP 확인](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html)",
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
     "checked_on": "2026-11-22",
-    "applies_to": "문서의 Ansible Core 2.19 및 community.docker 4.8.1 실습. Jenkins와 배포 엔진은 같은 Compose 네트워크의 별도 서비스",
+    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy",
+      "locator": "Image pull policy · Never"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
+    "source": {
+      "url": "https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html",
+      "locator": "k8s module · definition, kubeconfig, state and wait"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "locator": "Updating a Deployment · Pod-template change and rollout"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Ansible의 구성 요청은 docker:6443의 Kubernetes API에 전달되고, 서비스 확인 요청은 docker:8080에서 kind 노드의 NodePort 30080을 지나 포트 80의 Nginx Pod에 도달하는 구조](image/04_jenkins_kind_control_and_http_paths.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
+    "source": {
+      "url": "https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html",
+      "locator": "k8s module · host and kubeconfig"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Ansible의 구성 요청은 docker:6443의 Kubernetes API에 전달되고, 서비스 확인 요청은 docker:8080에서 kind 노드의 NodePort 30080을 지나 포트 80의 Nginx Pod에 도달하는 구조](image/04_jenkins_kind_control_and_http_paths.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
+    "source": {
+      "url": "https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings",
+      "locator": "NodePort with Port Mappings · node containerPort and Service nodePort"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Ansible의 구성 요청은 docker:6443의 Kubernetes API에 전달되고, 서비스 확인 요청은 docker:8080에서 kind 노드의 NodePort 30080을 지나 포트 80의 Nginx Pod에 도달하는 구조](image/04_jenkins_kind_control_and_http_paths.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport",
+      "locator": "type NodePort · forwarding to ready endpoints and targetPort"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![공통 체크아웃, Maven 검증, WAR 보관 후 DEPLOY_TARGET 조건에 따라 build-only, Tomcat, Docker 분기로 갈라지고 선택한 배포만 HTTP 응답을 확인하는 흐름](image/05_jenkins_parameterized_deploy_targets.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
+      "locator": "parameters, when expression, options and disableConcurrentBuilds"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![공통 체크아웃, Maven 검증, WAR 보관 후 DEPLOY_TARGET 조건에 따라 build-only, Tomcat, Docker 분기로 갈라지고 선택한 배포만 HTTP 응답을 확인하는 흐름](image/05_jenkins_parameterized_deploy_targets.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
+    "source": {
+      "url": "https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/",
+      "locator": "waitUntil · retry until success; timeout · cancel after limit"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![공통 체크아웃, Maven 검증, WAR 보관 후 DEPLOY_TARGET 조건에 따라 build-only, Tomcat, Docker 분기로 갈라지고 선택한 배포만 HTTP 응답을 확인하는 흐름](image/05_jenkins_parameterized_deploy_targets.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
+    "source": {
+      "url": "https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts",
+      "locator": "archiveArtifacts · retain WAR with the build"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Maven 검증 뒤 Scanner가 보고서를 SonarQube에 제출하고 Quality Gate를 기다리며, 판정 실패나 300초 대기 초과에서는 배포 단계에 도달하지 않는 순서](image/06_jenkins_sonarqube_quality_gate_sequence.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
+    "source": {
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven",
+      "locator": "SonarScanner for Maven · analyzing a Maven project"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Maven 검증 뒤 Scanner가 보고서를 SonarQube에 제출하고 Quality Gate를 기다리며, 판정 실패나 300초 대기 초과에서는 배포 단계에 도달하지 않는 순서](image/06_jenkins_sonarqube_quality_gate_sequence.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
+    "source": {
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui",
+      "locator": "Quality Gate · sonar.qualitygate.wait and sonar.qualitygate.timeout"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Maven 검증 뒤 Scanner가 보고서를 SonarQube에 제출하고 Quality Gate를 기다리며, 판정 실패나 300초 대기 초과에서는 배포 단계에 도달하지 않는 순서](image/06_jenkins_sonarqube_quality_gate_sequence.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
+    "source": {
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container",
+      "locator": "Docker Compose · PostgreSQL and SonarQube"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![품질 기준을 통과한 실행에서 build-only는 WAR와 분석 결과를 보관하고, Tomcat은 WAR를 받으며, Docker CLI와 Ansible은 같은 방식으로 빌드한 이미지를 같은 엔진에 배포하는 분기](image/06_jenkins_deploy_paths_after_quality_gate.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
+      "locator": "parameters and when expression"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![품질 기준을 통과한 실행에서 build-only는 WAR와 분석 결과를 보관하고, Tomcat은 WAR를 받으며, Docker CLI와 Ansible은 같은 방식으로 빌드한 이미지를 같은 엔진에 배포하는 분기](image/06_jenkins_deploy_paths_after_quality_gate.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "source": {
+      "url": "https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html",
+      "locator": "docker_container module · image, pull, state and published_ports"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![품질 기준을 통과한 실행에서 build-only는 WAR와 분석 결과를 보관하고, Tomcat은 WAR를 받으며, Docker CLI와 Ansible은 같은 방식으로 빌드한 이미지를 같은 엔진에 배포하는 분기](image/06_jenkins_deploy_paths_after_quality_gate.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "locator": "docker container run · image reference and port publishing"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "source": {
+      "url": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+      "locator": "Validating webhook deliveries · HMAC SHA-256 and X-Hub-Signature-256"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "source": {
+      "url": "https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/",
+      "locator": "Quick Tunnels · public trycloudflare hostname and local origin"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "source": {
+      "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass",
+      "locator": "proxy_pass · proxied server and URI"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "source": {
+      "url": "https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/",
+      "locator": "pipelineTriggers · githubPush and one-time Git SCM polling"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
+    "checked_on": "2026-11-22",
+    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "source": {
+      "url": "https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy",
+      "locator": "GitHub Plugin 1.47.0 · advanced shared secrets configuration"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![단계형 흐름은 요구·설계·구현·검증을 순서대로 진행하고 검토 결과를 반영한다. 짧은 반복은 작은 변경의 검증 결과를 다음 반복에 사용한다.](image/01_jenkins_feedback_cycle_comparison.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 1. Waterfall과 Agile의 피드백 주기",
+    "source": {
+      "url": "https://doi.org/10.7551/mitpress/12274.003.0035",
+      "locator": "Managing the Development of Large Software Systems"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![단계형 흐름은 요구·설계·구현·검증을 순서대로 진행하고 검토 결과를 반영한다. 짧은 반복은 작은 변경의 검증 결과를 다음 반복에 사용한다.](image/01_jenkins_feedback_cycle_comparison.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 1. Waterfall과 Agile의 피드백 주기",
+    "source": {
+      "url": "https://agilemanifesto.org/principles.html",
+      "locator": "Principles behind the Agile Manifesto"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![CI에서 만든 버전 있는 이미지를 실행 환경의 배포 선언에 연결한다. 서비스 계약에 맞춰 요청을 처리하고 로그·메트릭·트레이스를 배포 전후 비교한다.](image/01_jenkins_cloud_native_deploy_and_observe.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 2. 클라우드 네이티브 애플리케이션의 구성",
+    "source": {
+      "url": "https://github.com/cncf/toc/blob/main/DEFINITION.md",
+      "locator": "CNCF Cloud Native Definition"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![CI에서 만든 버전 있는 이미지를 실행 환경의 배포 선언에 연결한다. 서비스 계약에 맞춰 요청을 처리하고 로그·메트릭·트레이스를 배포 전후 비교한다.](image/01_jenkins_cloud_native_deploy_and_observe.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 2. 클라우드 네이티브 애플리케이션의 구성",
+    "source": {
+      "url": "https://glossary.cncf.io/observability/",
+      "locator": "CNCF Observability Glossary"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![코드 변경을 빌드·테스트하고 성공한 버전의 아티팩트를 보관한다. Continuous Delivery에서는 운영 전 승인 단계를 둘 수 있으며 Continuous Deployment에서는 정책을 통과한 변경이 자동 배포된다.](image/01_jenkins_ci_cd_promotion_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 3. CI/CD 자동화 도구와 워크플로",
+    "source": {
+      "url": "https://dora.dev/capabilities/continuous-integration/",
+      "locator": "DORA Continuous Integration"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![코드 변경을 빌드·테스트하고 성공한 버전의 아티팩트를 보관한다. Continuous Delivery에서는 운영 전 승인 단계를 둘 수 있으며 Continuous Deployment에서는 정책을 통과한 변경이 자동 배포된다.](image/01_jenkins_ci_cd_promotion_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 3. CI/CD 자동화 도구와 워크플로",
+    "source": {
+      "url": "https://dora.dev/capabilities/continuous-delivery/",
+      "locator": "DORA Continuous Delivery"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![코드 변경을 빌드·테스트하고 성공한 버전의 아티팩트를 보관한다. Continuous Delivery에서는 운영 전 승인 단계를 둘 수 있으며 Continuous Deployment에서는 정책을 통과한 변경이 자동 배포된다.](image/01_jenkins_ci_cd_promotion_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 3. CI/CD 자동화 도구와 워크플로",
+    "source": {
+      "url": "https://dora.dev/capabilities/deployment-automation/",
+      "locator": "DORA Deployment Automation"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![코드 변경을 빌드·테스트하고 성공한 버전의 아티팩트를 보관한다. Continuous Delivery에서는 운영 전 승인 단계를 둘 수 있으며 Continuous Deployment에서는 정책을 통과한 변경이 자동 배포된다.](image/01_jenkins_ci_cd_promotion_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 3. CI/CD 자동화 도구와 워크플로",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/",
+      "locator": "Jenkins Pipeline"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![first-ci Item의 Pipeline 정의로 한 실행을 만든다. Build가 작업 공간의 build/message.txt를 작성하면 Test가 확인하고, 성공한 실행에 파일이 아카이브된다.](image/01_jenkins_item_run_workspace_artifact.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 5. 첫 번째 Item과 Pipeline",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/getting-started/",
+      "locator": "Getting Started with Jenkins Pipeline"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![first-ci Item의 Pipeline 정의로 한 실행을 만든다. Build가 작업 공간의 build/message.txt를 작성하면 Test가 확인하고, 성공한 실행에 파일이 아카이브된다.](image/01_jenkins_item_run_workspace_artifact.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 5. 첫 번째 Item과 Pipeline",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
+      "locator": "Declarative Pipeline Syntax"
+    }
+  },
+  {
+    "page": "jenkins/01_devops_ci_cd_and_jenkins_fundamentals.md",
+    "claim": "![first-ci Item의 Pipeline 정의로 한 실행을 만든다. Build가 작업 공간의 build/message.txt를 작성하면 Test가 확인하고, 성공한 실행에 파일이 아카이브된다.](image/01_jenkins_item_run_workspace_artifact.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Docker Compose 입문 예제 · 5. 첫 번째 Item과 Pipeline",
+    "source": {
+      "url": "https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts",
+      "locator": "Jenkins Pipeline Build Artifacts (#archiveartifacts-archive-the-artifacts)"
+    }
+  },
+  {
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![Jenkins는 git-http에서 체크아웃하고 WAR를 공유 볼륨으로 Tomcat에 전달한다. Docker CLI는 인증된 TLS 연결로 전용 엔진을 제어하며 두 HTTP 응답은 서로 다른 호스트 포트에 노출된다.](image/02_jenkins_compose_services_and_data_paths.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 1. Docker 실습 구성",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/installing/docker/",
+      "locator": "Jenkins Docker Installation"
+    }
+  },
+  {
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![Jenkins는 git-http에서 체크아웃하고 WAR를 공유 볼륨으로 Tomcat에 전달한다. Docker CLI는 인증된 TLS 연결로 전용 엔진을 제어하며 두 HTTP 응답은 서로 다른 호스트 포트에 노출된다.](image/02_jenkins_compose_services_and_data_paths.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 1. Docker 실습 구성",
+    "source": {
+      "url": "https://github.com/jenkinsci/plugin-installation-manager-tool#mirror-setup",
+      "locator": "Plugin Manager Mirror Configuration (#mirror-setup)"
+    }
+  },
+  {
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![Jenkins는 git-http에서 체크아웃하고 WAR를 공유 볼륨으로 Tomcat에 전달한다. Docker CLI는 인증된 TLS 연결로 전용 엔진을 제어하며 두 HTTP 응답은 서로 다른 호스트 포트에 노출된다.](image/02_jenkins_compose_services_and_data_paths.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 1. Docker 실습 구성",
+    "source": {
+      "url": "https://hub.docker.com/_/maven",
+      "locator": "Maven Docker Image"
+    }
+  },
+  {
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![Jenkins는 git-http에서 체크아웃하고 WAR를 공유 볼륨으로 Tomcat에 전달한다. Docker CLI는 인증된 TLS 연결로 전용 엔진을 제어하며 두 HTTP 응답은 서로 다른 호스트 포트에 노출된다.](image/02_jenkins_compose_services_and_data_paths.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 1. Docker 실습 구성",
     "source": {
       "url": "https://docs.docker.com/engine/security/protect-access/",
-      "locator": "Protect the Docker daemon socket · Use TLS"
+      "locator": "Protect Docker Daemon Access"
     }
   },
   {
-    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible 로컬 연결](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html) · [Docker API TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible 이미지 가져오기](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Ansible 컨테이너 상태](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible HTTP 확인](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Ansible Core 2.19 및 community.docker 4.8.1 실습. Jenkins와 배포 엔진은 같은 Compose 네트워크의 별도 서비스",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![pom.xml의 war 설정과 src/main/webapp/index.html을 사용해 Maven이 target/sample.war를 만든다. 나중 배포용 Dockerfile은 같은 WAR를 입력으로 사용한다.](image/02_jenkins_maven_war_contents_and_build.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 2. Maven WAR 프로젝트 만들기",
     "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html",
-      "locator": "docker_image_pull module · Pull Docker images"
+      "url": "https://maven.apache.org/plugins/maven-war-plugin/usage.html",
+      "locator": "Maven WAR Plugin Usage"
     }
   },
   {
-    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible 로컬 연결](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html) · [Docker API TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible 이미지 가져오기](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Ansible 컨테이너 상태](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible HTTP 확인](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Ansible Core 2.19 및 community.docker 4.8.1 실습. Jenkins와 배포 엔진은 같은 Compose 네트워크의 별도 서비스",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![작성용 저장소를 커밋하고 bare 저장소로 푸시한다. update-server-info로 읽기용 정보를 갱신하면 Jenkins의 Pipeline from SCM이 HTTP 주소와 main, Jenkinsfile을 읽는다.](image/02_jenkins_scm_item_and_static_git_metadata.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 4. Git 저장소와 Jenkins Item 설정",
     "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html",
-      "locator": "docker_container module · docker_host, TLS settings and state started"
+      "url": "https://git-scm.com/docs/git-update-server-info",
+      "locator": "Git update-server-info"
     }
   },
   {
-    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible 로컬 연결](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html) · [Docker API TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible 이미지 가져오기](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Ansible 컨테이너 상태](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible HTTP 확인](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Ansible Core 2.19 및 community.docker 4.8.1 실습. Jenkins와 배포 엔진은 같은 Compose 네트워크의 별도 서비스",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![작성용 저장소를 커밋하고 bare 저장소로 푸시한다. update-server-info로 읽기용 정보를 갱신하면 Jenkins의 Pipeline from SCM이 HTTP 주소와 main, Jenkinsfile을 읽는다.](image/02_jenkins_scm_item_and_static_git_metadata.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 4. Git 저장소와 Jenkins Item 설정",
     "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html",
-      "locator": "uri module · url and status_code"
+      "url": "https://www.jenkins.io/doc/book/pipeline/getting-started/",
+      "locator": "Jenkins Pipeline from SCM"
     }
   },
   {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![작성용 저장소를 커밋하고 bare 저장소로 푸시한다. update-server-info로 읽기용 정보를 갱신하면 Jenkins의 Pipeline from SCM이 HTTP 주소와 main, Jenkinsfile을 읽는다.](image/02_jenkins_scm_item_and_static_git_metadata.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 4. Git 저장소와 Jenkins Item 설정",
     "source": {
-      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster",
-      "locator": "Loading an Image Into Your Cluster"
+      "url": "https://plugins.jenkins.io/git/",
+      "locator": "Jenkins Git Plugin"
     }
   },
   {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![예약된 폴링이 같은 커밋을 볼 때는 빌드가 없고, 새 커밋을 감지하면 빌드를 예약한다. 이후 WAR와 이미지의 빌드 번호로 두 배포 응답을 확인한다.](image/02_jenkins_poll_scm_revision_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 5. Poll SCM으로 변경 배포 확인",
     "source": {
-      "url": "https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy",
-      "locator": "Image pull policy · Never"
+      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/#triggers",
+      "locator": "Jenkins Pipeline Triggers (#triggers)"
     }
   },
   {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![예약된 폴링이 같은 커밋을 볼 때는 빌드가 없고, 새 커밋을 감지하면 빌드를 예약한다. 이후 WAR와 이미지의 빌드 번호로 두 배포 응답을 확인한다.](image/02_jenkins_poll_scm_revision_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 5. Poll SCM으로 변경 배포 확인",
     "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html",
-      "locator": "k8s module · definition, kubeconfig, state and wait"
+      "url": "https://plugins.jenkins.io/git/",
+      "locator": "Git Plugin Polling"
     }
   },
   {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
-    "source": {
-      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
-      "locator": "Updating a Deployment · Pod-template change and rollout"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [kind 로컬 이미지 로드](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes 로컬 이미지 정책](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) · [Ansible Kubernetes 리소스 적용](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes 롤아웃](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
-    "source": {
-      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster",
-      "locator": "Loading an Image Into Your Cluster"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [kind 로컬 이미지 로드](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes 로컬 이미지 정책](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) · [Ansible Kubernetes 리소스 적용](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes 롤아웃](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
-    "source": {
-      "url": "https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy",
-      "locator": "Image pull policy · Never"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [kind 로컬 이미지 로드](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes 로컬 이미지 정책](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) · [Ansible Kubernetes 리소스 적용](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes 롤아웃](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
-    "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html",
-      "locator": "k8s module · definition, kubeconfig, state and wait"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [kind 로컬 이미지 로드](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes 로컬 이미지 정책](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) · [Ansible Kubernetes 리소스 적용](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes 롤아웃](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 단일 노드와 Ansible kubernetes.core 5.1.0, imagePullPolicy Never를 명시한 실습",
-    "source": {
-      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
-      "locator": "Updating a Deployment · Pod-template change and rollout"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "![Ansible의 구성 요청은 docker:6443의 Kubernetes API에 전달되고, 서비스 확인 요청은 docker:8080에서 kind 노드의 NodePort 30080을 지나 포트 80의 Nginx Pod에 도달하는 구조](image/04_jenkins_kind_control_and_http_paths.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
-    "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html",
-      "locator": "k8s module · host and kubeconfig"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "![Ansible의 구성 요청은 docker:6443의 Kubernetes API에 전달되고, 서비스 확인 요청은 docker:8080에서 kind 노드의 NodePort 30080을 지나 포트 80의 Nginx Pod에 도달하는 구조](image/04_jenkins_kind_control_and_http_paths.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
-    "source": {
-      "url": "https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings",
-      "locator": "NodePort with Port Mappings · node containerPort and Service nodePort"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "![Ansible의 구성 요청은 docker:6443의 Kubernetes API에 전달되고, 서비스 확인 요청은 docker:8080에서 kind 노드의 NodePort 30080을 지나 포트 80의 Nginx Pod에 도달하는 구조](image/04_jenkins_kind_control_and_http_paths.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
-    "source": {
-      "url": "https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport",
-      "locator": "type NodePort · forwarding to ready endpoints and targetPort"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible API 접근](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [kind NodePort 포트 매핑](https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings) · [Kubernetes NodePort](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
-    "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html",
-      "locator": "k8s module · host and kubeconfig"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible API 접근](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [kind NodePort 포트 매핑](https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings) · [Kubernetes NodePort](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
-    "source": {
-      "url": "https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings",
-      "locator": "NodePort with Port Mappings · node containerPort and Service nodePort"
-    }
-  },
-  {
-    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
-    "claim": "그림의 근거 · [Ansible API 접근](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [kind NodePort 포트 매핑](https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings) · [Kubernetes NodePort](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 kind v0.30.0 Docker Compose 네트워크, extraPortMappings와 NodePort를 사용한 포트 18088 실습",
-    "source": {
-      "url": "https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport",
-      "locator": "type NodePort · forwarding to ready endpoints and targetPort"
-    }
-  },
-  {
-    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
-    "claim": "![공통 체크아웃, Maven 검증, WAR 보관 후 DEPLOY_TARGET 조건에 따라 build-only, Tomcat, Docker 분기로 갈라지고 선택한 배포만 HTTP 응답을 확인하는 흐름](image/05_jenkins_parameterized_deploy_targets.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
-    "source": {
-      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
-      "locator": "parameters, when expression, options and disableConcurrentBuilds"
-    }
-  },
-  {
-    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
-    "claim": "![공통 체크아웃, Maven 검증, WAR 보관 후 DEPLOY_TARGET 조건에 따라 build-only, Tomcat, Docker 분기로 갈라지고 선택한 배포만 HTTP 응답을 확인하는 흐름](image/05_jenkins_parameterized_deploy_targets.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
-    "source": {
-      "url": "https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/",
-      "locator": "waitUntil · retry until success; timeout · cancel after limit"
-    }
-  },
-  {
-    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
-    "claim": "![공통 체크아웃, Maven 검증, WAR 보관 후 DEPLOY_TARGET 조건에 따라 build-only, Tomcat, Docker 분기로 갈라지고 선택한 배포만 HTTP 응답을 확인하는 흐름](image/05_jenkins_parameterized_deploy_targets.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![예약된 폴링이 같은 커밋을 볼 때는 빌드가 없고, 새 커밋을 감지하면 빌드를 예약한다. 이후 WAR와 이미지의 빌드 번호로 두 배포 응답을 확인한다.](image/02_jenkins_poll_scm_revision_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 5. Poll SCM으로 변경 배포 확인",
     "source": {
       "url": "https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts",
-      "locator": "archiveArtifacts · retain WAR with the build"
+      "locator": "Jenkins Pipeline Artifacts (#archiveartifacts-archive-the-artifacts)"
     }
   },
   {
-    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
-    "claim": "그림의 근거 · [Jenkins 파라미터와 실행 조건](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 검증 대기](https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
+    "page": "jenkins/02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md",
+    "claim": "![예약된 폴링이 같은 커밋을 볼 때는 빌드가 없고, 새 커밋을 감지하면 빌드를 예약한다. 이후 WAR와 이미지의 빌드 번호로 두 배포 응답을 확인한다.](image/02_jenkins_poll_scm_revision_decisions.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Maven 3.9.11·Tomcat 10.1 Compose 실습 · 5. Poll SCM으로 변경 배포 확인",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/compose/down/",
+      "locator": "Docker Compose Down"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![인벤토리 deploy 그룹의 localhost를 고르면 Jenkins 안에서 모듈이 로컬로 실행된다. 모듈이 별도 Docker 엔진으로 API를 호출해 이미지와 컨테이너 상태를 맞춘다.](image/03_jenkins_ansible_inventory_to_module_boundary.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 1. 인벤토리에서 실제 실행까지",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html",
+      "locator": "Ansible Inventory Guide"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![인벤토리 deploy 그룹의 localhost를 고르면 Jenkins 안에서 모듈이 로컬로 실행된다. 모듈이 별도 Docker 엔진으로 API를 호출해 이미지와 컨테이너 상태를 맞춘다.](image/03_jenkins_ansible_inventory_to_module_boundary.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 1. 인벤토리에서 실제 실행까지",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html",
+      "locator": "Ansible Playbooks"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![Docker 엔진이 인증서를 공유 볼륨에 생성하고 Jenkins가 클라이언트 인증서를 읽기 전용으로 마운트한다. jenkins_home, docker_data와 lab 읽기 전용 마운트의 보관 범위를 보여준다.](image/03_jenkins_ansible_compose_mount_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 2. Docker에서 Jenkins와 Ansible 실행",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/installing/docker/",
+      "locator": "Jenkins Docker Installation"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![Docker 엔진이 인증서를 공유 볼륨에 생성하고 Jenkins가 클라이언트 인증서를 읽기 전용으로 마운트한다. jenkins_home, docker_data와 lab 읽기 전용 마운트의 보관 범위를 보여준다.](image/03_jenkins_ansible_compose_mount_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 2. Docker에서 Jenkins와 Ansible 실행",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html",
+      "locator": "Installing Collections"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![Docker 엔진이 인증서를 공유 볼륨에 생성하고 Jenkins가 클라이언트 인증서를 읽기 전용으로 마운트한다. jenkins_home, docker_data와 lab 읽기 전용 마운트의 보관 범위를 보여준다.](image/03_jenkins_ansible_compose_mount_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 2. Docker에서 Jenkins와 Ansible 실행",
+    "source": {
+      "url": "https://docs.docker.com/engine/security/protect-access/",
+      "locator": "Docker Daemon TLS"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![/lab의 ansible.cfg가 inventory.ini를 가리키고 deploy의 localhost는 로컬 연결과 가상 환경 Python을 선택한다. builtin ping의 pong은 모듈이 해당 환경에서 실행됐음을 확인한다.](image/03_jenkins_ansible_config_interpreter_and_ping.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 3. Ansible 설정과 기본 명령",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/reference_appendices/config.html",
+      "locator": "Ansible Configuration Settings"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![/lab의 ansible.cfg가 inventory.ini를 가리키고 deploy의 localhost는 로컬 연결과 가상 환경 Python을 선택한다. builtin ping의 pong은 모듈이 해당 환경에서 실행됐음을 확인한다.](image/03_jenkins_ansible_config_interpreter_and_ping.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 3. Ansible 설정과 기본 명령",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/inventory_guide/connection_details.html",
+      "locator": "Ansible Connection Details"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![/lab의 ansible.cfg가 inventory.ini를 가리키고 deploy의 localhost는 로컬 연결과 가상 환경 Python을 선택한다. builtin ping의 pong은 모듈이 해당 환경에서 실행됐음을 확인한다.](image/03_jenkins_ansible_config_interpreter_and_ping.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 3. Ansible 설정과 기본 명령",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html",
+      "locator": "Ansible Ad Hoc Commands"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![/lab의 ansible.cfg가 inventory.ini를 가리키고 deploy의 localhost는 로컬 연결과 가상 환경 Python을 선택한다. builtin ping의 pong은 모듈이 해당 환경에서 실행됐음을 확인한다.](image/03_jenkins_ansible_config_interpreter_and_ping.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 3. Ansible 설정과 기본 명령",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/collections/ansible/builtin/ping_module.html",
+      "locator": "Ansible Ping Module"
+    }
+  },
+  {
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![Prepare에서 읽기 전용 /lab을 작업 공간으로 복사한다. deploy.yml 문법 검사에 성공하면 플레이북을 실행하고, 검사에 실패하면 배포 단계로 진행하지 않는다.](image/03_jenkins_playbook_syntax_failure_gate.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 5. Jenkins에서 플레이북 실행",
     "source": {
       "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
-      "locator": "parameters, when expression, options and disableConcurrentBuilds"
+      "locator": "Jenkins Declarative Pipeline"
     }
   },
   {
-    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
-    "claim": "그림의 근거 · [Jenkins 파라미터와 실행 조건](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 검증 대기](https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
+    "page": "jenkins/03_infrastructure_as_code_with_jenkins_and_ansible.md",
+    "claim": "![Prepare에서 읽기 전용 /lab을 작업 공간으로 복사한다. deploy.yml 문법 검사에 성공하면 플레이북을 실행하고, 검사에 실패하면 배포 단계로 진행하지 않는다.](image/03_jenkins_playbook_syntax_failure_gate.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS와 Ansible 로컬 실행·Docker 28 Compose 실습 · 5. Jenkins에서 플레이북 실행",
     "source": {
-      "url": "https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/",
-      "locator": "waitUntil · retry until success; timeout · cancel after limit"
+      "url": "https://docs.ansible.com/ansible/latest/cli/ansible-playbook.html",
+      "locator": "Ansible · ansible-playbook --syntax-check"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Ansible이 Kubernetes API에 Deployment와 Service를 적용한다. Deployment는 Pod 두 개를 유지하고 Service는 app 레이블이 맞는 Pod를 선택해 요청을 전달한다.](image/04_jenkins_kubernetes_control_and_service_selection.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 1. Kubernetes 객체와 배포 흐름",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "locator": "Kubernetes Deployments"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![Ansible이 Kubernetes API에 Deployment와 Service를 적용한다. Deployment는 Pod 두 개를 유지하고 Service는 app 레이블이 맞는 Pod를 선택해 요청을 전달한다.](image/04_jenkins_kubernetes_control_and_service_selection.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 1. Kubernetes 객체와 배포 흐름",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+      "locator": "Kubernetes Service"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![kind가 클러스터 설정을 내보내면 Jenkins는 Compose 내부 API 주소를 가진 kubeconfig로 사용한다. 실습의 진단 명령은 노드 내부 kubectl로 노드, 롤아웃, 이벤트와 로그를 조회한다.](image/04_jenkins_kind_kubeconfig_and_diagnostics.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 3. 클러스터 생성과 kubectl 기본 명령",
+    "source": {
+      "url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/",
+      "locator": "kubectl Quick Reference"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![kind가 클러스터 설정을 내보내면 Jenkins는 Compose 내부 API 주소를 가진 kubeconfig로 사용한다. 실습의 진단 명령은 노드 내부 kubectl로 노드, 롤아웃, 이벤트와 로그를 조회한다.](image/04_jenkins_kind_kubeconfig_and_diagnostics.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 3. 클러스터 생성과 kubectl 기본 명령",
+    "source": {
+      "url": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/",
+      "locator": "kubectl rollout status"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![kind가 클러스터 설정을 내보내면 Jenkins는 Compose 내부 API 주소를 가진 kubeconfig로 사용한다. 실습의 진단 명령은 노드 내부 kubectl로 노드, 롤아웃, 이벤트와 로그를 조회한다.](image/04_jenkins_kind_kubeconfig_and_diagnostics.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 3. 클러스터 생성과 kubectl 기본 명령",
+    "source": {
+      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/",
+      "locator": "kind · Quick Start"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![kind가 클러스터 설정을 내보내면 Jenkins는 Compose 내부 API 주소를 가진 kubeconfig로 사용한다. 실습의 진단 명령은 노드 내부 kubectl로 노드, 롤아웃, 이벤트와 로그를 조회한다.](image/04_jenkins_kind_kubeconfig_and_diagnostics.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 3. 클러스터 생성과 kubectl 기본 명령",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/",
+      "locator": "Kubernetes · Configuring cluster access"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![빌드 번호가 응답 본문에 들어가고 image_ref는 Jinja 매니페스트의 컨테이너 이미지에 바인딩된다. 노드에 이미지를 로드한 뒤 Deployment·Service를 적용하고 HTTP 본문으로 빌드를 확인한다.](image/04_jenkins_jenkinsfile_manifest_binding_and_service_check.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 4. 매니페스트와 Ansible 플레이북",
+    "source": {
+      "url": "https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster",
+      "locator": "Loading an Image Into Your Cluster (#loading-an-image-into-your-cluster)"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![빌드 번호가 응답 본문에 들어가고 image_ref는 Jinja 매니페스트의 컨테이너 이미지에 바인딩된다. 노드에 이미지를 로드한 뒤 Deployment·Service를 적용하고 HTTP 본문으로 빌드를 확인한다.](image/04_jenkins_jenkinsfile_manifest_binding_and_service_check.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 4. 매니페스트와 Ansible 플레이북",
+    "source": {
+      "url": "https://kubernetes.io/docs/concepts/containers/images/",
+      "locator": "Kubernetes Images"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![빌드 번호가 응답 본문에 들어가고 image_ref는 Jinja 매니페스트의 컨테이너 이미지에 바인딩된다. 노드에 이미지를 로드한 뒤 Deployment·Service를 적용하고 HTTP 본문으로 빌드를 확인한다.](image/04_jenkins_jenkinsfile_manifest_binding_and_service_check.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 4. 매니페스트와 Ansible 플레이북",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/collections/kubernetes/core/k8s_module.html",
+      "locator": "Ansible Kubernetes Module"
+    }
+  },
+  {
+    "page": "jenkins/04_kubernetes_ci_cd_with_jenkins_and_ansible.md",
+    "claim": "![빌드 번호가 응답 본문에 들어가고 image_ref는 Jinja 매니페스트의 컨테이너 이미지에 바인딩된다. 노드에 이미지를 로드한 뒤 Deployment·Service를 적용하고 HTTP 본문으로 빌드를 확인한다.](image/04_jenkins_jenkinsfile_manifest_binding_and_service_check.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins LTS·Ansible·kind v0.30.0 실습 · 4. 매니페스트와 Ansible 플레이북",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/collections/ansible/builtin/uri_module.html",
+      "locator": "Ansible URI Module"
     }
   },
   {
     "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
-    "claim": "그림의 근거 · [Jenkins 파라미터와 실행 조건](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 검증 대기](https://www.jenkins.io/doc/pipeline/steps/workflow-basic-steps/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 sample-war-ci Declarative Pipeline, build-only 기본값, when 조건이 붙은 공유 대상 실습",
+    "claim": "![sample-war-ci의 세 실행에서 빌드 성공과 선택된 배포 단계의 결과를 비교한다. 실패 단계의 자세한 로그는 해당 실행의 Console Output으로 확인한다.](image/05_jenkins_delivery_view_run_stage_matrix.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 1. Delivery Pipeline View에서 배포 흐름 읽기",
+    "source": {
+      "url": "https://plugins.jenkins.io/delivery-pipeline-plugin/",
+      "locator": "Delivery Pipeline Plugin"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![sample-war-ci의 세 실행에서 빌드 성공과 선택된 배포 단계의 결과를 비교한다. 실패 단계의 자세한 로그는 해당 실행의 Console Output으로 확인한다.](image/05_jenkins_delivery_view_run_stage_matrix.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 1. Delivery Pipeline View에서 배포 흐름 읽기",
+    "source": {
+      "url": "https://plugins.jenkins.io/delivery-pipeline-plugin/#requirements",
+      "locator": "Delivery Pipeline Plugin Requirements (#requirements)"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![sample-war-ci의 세 실행에서 빌드 성공과 선택된 배포 단계의 결과를 비교한다. 실패 단계의 자세한 로그는 해당 실행의 Console Output으로 확인한다.](image/05_jenkins_delivery_view_run_stage_matrix.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 1. Delivery Pipeline View에서 배포 흐름 읽기",
+    "source": {
+      "url": "https://plugins.jenkins.io/delivery-pipeline-plugin/#configuring-a-view",
+      "locator": "Configuring a Delivery Pipeline View (#configuring-a-view)"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![Pipeline 정의는 Jenkins Item에 직접 두거나 SCM에서 읽는다. 설치된 플러그인의 Step은 Snippet Generator로, Declarative 지시어는 Directive Generator로 생성해 Jenkinsfile에 붙인다.](image/05_jenkins_pipeline_syntax_inputs_and_output.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 2. Pipeline 스크립트와 Pipeline Syntax",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/getting-started/",
+      "locator": "Getting Started with Jenkins Pipeline"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![Pipeline 정의는 Jenkins Item에 직접 두거나 SCM에서 읽는다. 설치된 플러그인의 Step은 Snippet Generator로, Declarative 지시어는 Directive Generator로 생성해 Jenkinsfile에 붙인다.](image/05_jenkins_pipeline_syntax_inputs_and_output.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 2. Pipeline 스크립트와 Pipeline Syntax",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/getting-started/#built-in-documentation",
+      "locator": "Pipeline Syntax Tools (#built-in-documentation)"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![Pipeline 정의는 Jenkins Item에 직접 두거나 SCM에서 읽는다. 설치된 플러그인의 Step은 Snippet Generator로, Declarative 지시어는 Directive Generator로 생성해 Jenkinsfile에 붙인다.](image/05_jenkins_pipeline_syntax_inputs_and_output.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 2. Pipeline 스크립트와 Pipeline Syntax",
     "source": {
       "url": "https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts",
-      "locator": "archiveArtifacts · retain WAR with the build"
+      "locator": "archiveArtifacts (#archiveartifacts-archive-the-artifacts)"
     }
   },
   {
-    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "![Maven 검증 뒤 Scanner가 보고서를 SonarQube에 제출하고 Quality Gate를 기다리며, 판정 실패나 300초 대기 초과에서는 배포 단계에 도달하지 않는 순서](image/06_jenkins_sonarqube_quality_gate_sequence.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
-    "source": {
-      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven",
-      "locator": "SonarScanner for Maven · analyzing a Maven project"
-    }
-  },
-  {
-    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "![Maven 검증 뒤 Scanner가 보고서를 SonarQube에 제출하고 Quality Gate를 기다리며, 판정 실패나 300초 대기 초과에서는 배포 단계에 도달하지 않는 순서](image/06_jenkins_sonarqube_quality_gate_sequence.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
-    "source": {
-      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui",
-      "locator": "Quality Gate · sonar.qualitygate.wait and sonar.qualitygate.timeout"
-    }
-  },
-  {
-    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "![Maven 검증 뒤 Scanner가 보고서를 SonarQube에 제출하고 Quality Gate를 기다리며, 판정 실패나 300초 대기 초과에서는 배포 단계에 도달하지 않는 순서](image/06_jenkins_sonarqube_quality_gate_sequence.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
-    "source": {
-      "url": "https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container",
-      "locator": "Docker Compose · PostgreSQL and SonarQube"
-    }
-  },
-  {
-    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "그림의 근거 · [SonarScanner for Maven](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven) · [Quality Gate 대기 옵션](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui) · [SonarQube Docker와 데이터베이스](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
-    "source": {
-      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven",
-      "locator": "SonarScanner for Maven · analyzing a Maven project"
-    }
-  },
-  {
-    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "그림의 근거 · [SonarScanner for Maven](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven) · [Quality Gate 대기 옵션](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui) · [SonarQube Docker와 데이터베이스](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
-    "source": {
-      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui",
-      "locator": "Quality Gate · sonar.qualitygate.wait and sonar.qualitygate.timeout"
-    }
-  },
-  {
-    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "그림의 근거 · [SonarScanner for Maven](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven) · [Quality Gate 대기 옵션](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui) · [SonarQube Docker와 데이터베이스](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 SonarQube Community Build와 Maven Scanner 5.2.0.4988, sonar.qualitygate.wait=true 및 300초 제한",
-    "source": {
-      "url": "https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container",
-      "locator": "Docker Compose · PostgreSQL and SonarQube"
-    }
-  },
-  {
-    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "![품질 기준을 통과한 실행에서 build-only는 WAR와 분석 결과를 보관하고, Tomcat은 WAR를 받으며, Docker CLI와 Ansible은 같은 방식으로 빌드한 이미지를 같은 엔진에 배포하는 분기](image/06_jenkins_deploy_paths_after_quality_gate.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![#101이 Tomcat에 WAR를 배포하고 #102가 build-only로 실행되면 #102에도 WAR가 보관되지만 Tomcat은 #101의 페이지를 계속 반환할 수 있다.](image/05_jenkins_build_selection_vs_live_target.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 4. 실행별 결과 확인",
     "source": {
       "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
-      "locator": "parameters and when expression"
+      "locator": "Jenkins · Declarative Pipeline parameters and when"
+    }
+  },
+  {
+    "page": "jenkins/05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md",
+    "claim": "![#101이 Tomcat에 WAR를 배포하고 #102가 build-only로 실행되면 #102에도 WAR가 보관되지만 Tomcat은 #101의 페이지를 계속 반환할 수 있다.](image/05_jenkins_build_selection_vs_live_target.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins Pipeline·Delivery Pipeline View 실습 · 4. 실행별 결과 확인",
+    "source": {
+      "url": "https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts",
+      "locator": "Jenkins · archiveArtifacts (#archiveartifacts-archive-the-artifacts)"
     }
   },
   {
     "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "![품질 기준을 통과한 실행에서 build-only는 WAR와 분석 결과를 보관하고, Tomcat은 WAR를 받으며, Docker CLI와 Ansible은 같은 방식으로 빌드한 이미지를 같은 엔진에 배포하는 분기](image/06_jenkins_deploy_paths_after_quality_gate.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "claim": "![AMI가 EC2의 운영체제와 초기 환경을 구성하고 VPC·서브넷·보안 그룹이 접속 경계를 정한다. 배포 시 WAR 또는 앱 이미지를 호스트에 전달한다.](image/06_jenkins_ec2_role_and_local_deployment_equivalents.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 1. AWS 배포 구성과 Docker 실습 환경",
     "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html",
-      "locator": "docker_container module · image, pull, state and published_ports"
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html",
+      "locator": "Amazon EC2 AMIs"
     }
   },
   {
     "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "![품질 기준을 통과한 실행에서 build-only는 WAR와 분석 결과를 보관하고, Tomcat은 WAR를 받으며, Docker CLI와 Ansible은 같은 방식으로 빌드한 이미지를 같은 엔진에 배포하는 분기](image/06_jenkins_deploy_paths_after_quality_gate.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "claim": "![AMI가 EC2의 운영체제와 초기 환경을 구성하고 VPC·서브넷·보안 그룹이 접속 경계를 정한다. 배포 시 WAR 또는 앱 이미지를 호스트에 전달한다.](image/06_jenkins_ec2_role_and_local_deployment_equivalents.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 1. AWS 배포 구성과 Docker 실습 환경",
     "source": {
-      "url": "https://docs.docker.com/reference/cli/docker/container/run/",
-      "locator": "docker container run · image reference and port publishing"
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launching-instance.html",
+      "locator": "Launch an EC2 Instance"
     }
   },
   {
     "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "그림의 근거 · [Jenkins 조건부 스테이지](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Ansible 컨테이너 배포](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
     "source": {
-      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/",
-      "locator": "parameters and when expression"
+      "url": "https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/",
+      "locator": "Compose Merge"
     }
   },
   {
     "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "그림의 근거 · [Jenkins 조건부 스테이지](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Ansible 컨테이너 배포](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
     "source": {
-      "url": "https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html",
-      "locator": "docker_container module · image, pull, state and published_ports"
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container",
+      "locator": "SonarQube Docker Setup"
     }
   },
   {
     "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
-    "claim": "그림의 근거 · [Jenkins 조건부 스테이지](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Ansible 컨테이너 배포](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 로컬 Compose 실습, DEPLOY_TARGET의 네 가지 값, docker와 ansible이 한 번의 실행에서 서로 대체 가능한 분기",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
     "source": {
-      "url": "https://docs.docker.com/reference/cli/docker/container/run/",
-      "locator": "docker container run · image reference and port publishing"
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/languages/javascript-typescript-css#nodejs",
+      "locator": "SonarQube Node.js Requirements (#nodejs)"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
+    "source": {
+      "url": "https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html",
+      "locator": "Installing Ansible Collections"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
+      "locator": "Compose Variable Interpolation"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
+    "source": {
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/server-installation/pre-installation/linux",
+      "locator": "SonarQube Host Requirements"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
+    "source": {
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/user-guide/managing-tokens",
+      "locator": "SonarQube Analysis Tokens"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 2. Docker Compose에 SonarQube 추가",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/using/using-credentials/",
+      "locator": "Jenkins Credentials"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Quality Gate를 통과한 뒤 선택한 경로의 콘솔과 HTTP를 확인한다. docker와 ansible은 같은 컨테이너와 포트를 사용해 마지막 배포가 현재 응답에 나타난다.](image/06_jenkins_quality_gate_results_and_shared_ports.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 5. 배포 결과 확인",
+    "source": {
+      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/#when",
+      "locator": "Jenkins · Pipeline Syntax when (#when)"
+    }
+  },
+  {
+    "page": "jenkins/06_cloud_deployment_workflows_with_jenkins_and_sonarqube.md",
+    "claim": "![Quality Gate를 통과한 뒤 선택한 경로의 콘솔과 HTTP를 확인한다. docker와 ansible은 같은 컨테이너와 포트를 사용해 마지막 배포가 현재 응답에 나타난다.](image/06_jenkins_quality_gate_results_and_shared_ports.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·SonarQube Compose 배포 실습 · 5. 배포 결과 확인",
+    "source": {
+      "url": "https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven",
+      "locator": "SonarQube · SonarScanner for Maven"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![로컬 UI 포트는 Jenkins로 직접 연결된다. GitHub 프로필에서만 시작하는 터널은 NGINX 프록시로 연결되고 허용된 POST 경로만 Jenkins 플러그인에 전달된다.](image/07_jenkins_webhook_compose_network_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 1. Docker에서 Jenkins 실행",
     "source": {
-      "url": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
-      "locator": "Validating webhook deliveries · HMAC SHA-256 and X-Hub-Signature-256"
+      "url": "https://www.jenkins.io/doc/book/installing/docker/",
+      "locator": "Jenkins Docker Installation"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![로컬 UI 포트는 Jenkins로 직접 연결된다. GitHub 프로필에서만 시작하는 터널은 NGINX 프록시로 연결되고 허용된 POST 경로만 Jenkins 플러그인에 전달된다.](image/07_jenkins_webhook_compose_network_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 1. Docker에서 Jenkins 실행",
+    "source": {
+      "url": "https://plugins.jenkins.io/github/#plugin-releases",
+      "locator": "GitHub Plugin Releases (#plugin-releases)"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![로컬 UI 포트는 Jenkins로 직접 연결된다. GitHub 프로필에서만 시작하는 터널은 NGINX 프록시로 연결되고 허용된 POST 경로만 Jenkins 플러그인에 전달된다.](image/07_jenkins_webhook_compose_network_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 1. Docker에서 Jenkins 실행",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/profiles/",
+      "locator": "Compose Profiles"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![로컬 UI 포트는 Jenkins로 직접 연결된다. GitHub 프로필에서만 시작하는 터널은 NGINX 프록시로 연결되고 허용된 POST 경로만 Jenkins 플러그인에 전달된다.](image/07_jenkins_webhook_compose_network_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 1. Docker에서 Jenkins 실행",
     "source": {
       "url": "https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/",
-      "locator": "Quick Tunnels · public trycloudflare hostname and local origin"
+      "locator": "Cloudflare Quick Tunnels"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![로컬 UI 포트는 Jenkins로 직접 연결된다. GitHub 프로필에서만 시작하는 터널은 NGINX 프록시로 연결되고 허용된 POST 경로만 Jenkins 플러그인에 전달된다.](image/07_jenkins_webhook_compose_network_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 1. Docker에서 Jenkins 실행",
     "source": {
       "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass",
-      "locator": "proxy_pass · proxied server and URI"
+      "locator": "NGINX proxy_pass (#proxy_pass)"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
-    "source": {
-      "url": "https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/",
-      "locator": "pipelineTriggers · githubPush and one-time Git SCM polling"
-    }
-  },
-  {
-    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
-    "source": {
-      "url": "https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy",
-      "locator": "GitHub Plugin 1.47.0 · advanced shared secrets configuration"
-    }
-  },
-  {
-    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "그림의 근거 · [GitHub Webhook 서명](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [NGINX 요청 전달](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [Jenkins GitHub 트리거](https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/) · [GitHub 플러그인 서명 설정](https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![로컬 UI 포트는 Jenkins로 직접 연결된다. GitHub 프로필에서만 시작하는 터널은 NGINX 프록시로 연결되고 허용된 POST 경로만 Jenkins 플러그인에 전달된다.](image/07_jenkins_webhook_compose_network_boundaries.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 1. Docker에서 Jenkins 실행",
     "source": {
       "url": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
-      "locator": "Validating webhook deliveries · HMAC SHA-256 and X-Hub-Signature-256"
+      "locator": "GitHub Webhook Delivery Validation"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "그림의 근거 · [GitHub Webhook 서명](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [NGINX 요청 전달](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [Jenkins GitHub 트리거](https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/) · [GitHub 플러그인 서명 설정](https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![sample-war-webhook Item은 Git 저장소의 main과 Jenkinsfile을 따른다. 첫 수동 실행에서 githubPush 트리거와 기준 Git 리비전이 기록되어 다음 이벤트의 폴링 결과와 비교된다.](image/07_jenkins_webhook_job_registration_and_revision.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 2. GitHub 저장소와 Pipeline 연결",
     "source": {
-      "url": "https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/",
-      "locator": "Quick Tunnels · public trycloudflare hostname and local origin"
+      "url": "https://www.jenkins.io/doc/book/pipeline/syntax/#triggers",
+      "locator": "Jenkins Pipeline Syntax (#triggers)"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "그림의 근거 · [GitHub Webhook 서명](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [NGINX 요청 전달](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [Jenkins GitHub 트리거](https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/) · [GitHub 플러그인 서명 설정](https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![sample-war-webhook Item은 Git 저장소의 main과 Jenkinsfile을 따른다. 첫 수동 실행에서 githubPush 트리거와 기준 Git 리비전이 기록되어 다음 이벤트의 폴링 결과와 비교된다.](image/07_jenkins_webhook_job_registration_and_revision.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 2. GitHub 저장소와 Pipeline 연결",
     "source": {
-      "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass",
-      "locator": "proxy_pass · proxied server and URI"
+      "url": "https://plugins.jenkins.io/github/",
+      "locator": "Jenkins GitHub Plugin"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "그림의 근거 · [GitHub Webhook 서명](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [NGINX 요청 전달](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [Jenkins GitHub 트리거](https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/) · [GitHub 플러그인 서명 설정](https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![sample-war-webhook Item은 Git 저장소의 main과 Jenkinsfile을 따른다. 첫 수동 실행에서 githubPush 트리거와 기준 Git 리비전이 기록되어 다음 이벤트의 폴링 결과와 비교된다.](image/07_jenkins_webhook_job_registration_and_revision.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 2. GitHub 저장소와 Pipeline 연결",
     "source": {
-      "url": "https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/",
-      "locator": "pipelineTriggers · githubPush and one-time Git SCM polling"
+      "url": "https://www.jenkins.io/doc/book/pipeline/getting-started/",
+      "locator": "Jenkins Pipeline from SCM"
     }
   },
   {
     "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
-    "claim": "그림의 근거 · [GitHub Webhook 서명](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [NGINX 요청 전달](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [Jenkins GitHub 트리거](https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/) · [GitHub 플러그인 서명 설정](https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Jenkins GitHub 플러그인 1.47.0, 활성화한 githubPush와 SHA-256 공유 비밀, Quick Tunnel 실습",
+    "claim": "![sample-war-webhook Item은 Git 저장소의 main과 Jenkinsfile을 따른다. 첫 수동 실행에서 githubPush 트리거와 기준 Git 리비전이 기록되어 다음 이벤트의 폴링 결과와 비교된다.](image/07_jenkins_webhook_job_registration_and_revision.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 2. GitHub 저장소와 Pipeline 연결",
     "source": {
-      "url": "https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy",
-      "locator": "GitHub Plugin 1.47.0 · advanced shared secrets configuration"
+      "url": "https://plugins.jenkins.io/git/#plugin-content-credentials",
+      "locator": "Jenkins Git Plugin Credentials (#plugin-content-credentials)"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![GitHub의 Recent Deliveries에서 2xx를 확인해도 새 리비전이 없으면 빌드가 생기지 않을 수 있다. 빌드가 생성되면 콘솔의 체크아웃 SHA와 WAR 아티팩트를 푸시와 비교한다.](image/07_jenkins_webhook_delivery_vs_build_checkpoints.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 4. 푸시부터 빌드까지 확인",
+    "source": {
+      "url": "https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/troubleshooting-webhooks",
+      "locator": "Troubleshooting GitHub Webhooks"
+    }
+  },
+  {
+    "page": "jenkins/07_triggering_jenkins_builds_with_github_webhooks.md",
+    "claim": "![GitHub의 Recent Deliveries에서 2xx를 확인해도 새 리비전이 없으면 빌드가 생기지 않을 수 있다. 빌드가 생성되면 콘솔의 체크아웃 SHA와 WAR 아티팩트를 푸시와 비교한다.](image/07_jenkins_webhook_delivery_vs_build_checkpoints.png)",
+    "checked_on": "2026-12-08",
+    "applies_to": "Jenkins·GitHub 플러그인·NGINX Webhook 실습 · 4. 푸시부터 빌드까지 확인",
+    "source": {
+      "url": "https://plugins.jenkins.io/github/",
+      "locator": "Jenkins GitHub Plugin"
     }
   },
   {
