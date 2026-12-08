@@ -13,6 +13,10 @@
 | 여러 앱 복제본이 같은 파일을 읽고 쓴다. | File Storage이다. | 여러 노드에서 접근할 수 있고 동시 쓰기를 처리할 수 있는가? |
 | 이미지·영상·첨부 파일 등을 대용량으로 보관한다. | Object Storage이다. | 앱이 객체 API를 사용하고 용량·비용·접근 권한을 관리할 수 있는가? |
 
+![저장소의 사용 목적을 먼저 정한다 · 교체 후 보존과 다른 Pod 공유 필요 여부 판단. 임시 작업은 emptyDir, 보존 데이터는 PVC로 연결.](image/12_choose_storage_by_data_lifecycle.png)
+
+**공식 문서** [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+
 ## 2. Block·File·Object는 데이터를 사용하는 인터페이스가 다르다
 
 | 구분 | Block Storage | File Storage | Object Storage |
@@ -29,11 +33,13 @@
 - 블록 스토리지를 PV로 제공하더라도 앱은 보통 마운트된 디렉터리를 사용한다. PV·PVC의 `volumeMode: Block`은 파일시스템 없이 원시 블록 장치를 제공하는 별도 설정이다.
 - Object Storage는 일반적으로 PVC로 마운트하지 않고 앱에서 API로 사용한다. 파일의 일부 수정, 디렉터리 조작과 잠금이 로컬 파일시스템처럼 동작한다고 가정하지 않는다.
 
+![Block·File·Object는 데이터를 사용하는 인터페이스가 다르다 · 데이터 사용 방식에 맞는 I/O 선택. 선택한 인터페이스로 데이터를 읽고 씀.](image/12_block_file_and_object_paths.png)
+
+**공식 문서** [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Amazon S3 · What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
+
 ## 3. Pod는 PVC를 참조하고 PV가 실제 저장소를 표현한다
 
 ![Pod가 claimName으로 같은 Namespace의 PVC를 참조하고 PVC가 클러스터 범위 PV에 바인딩되며, local PV의 nodeAffinity에 따라 저장 장치가 있는 노드에서 실행되는 구조](image/kubernetes_pvc_pv_local_storage.png)
-
-그림의 근거 · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [local 볼륨](https://kubernetes.io/docs/concepts/storage/volumes/#local)
 
 | 구성요소·필드 | 역할 | 연결 기준 |
 | :--- | :--- | :--- |
@@ -55,6 +61,8 @@
 - 서로 다른 노드에 `/data/files`라는 같은 경로가 있어도 같은 데이터가 아니다. Pod의 `nodeSelector`로 노드를 고정해도 데이터가 다른 노드로 복제되지는 않는다.
 - 단순한 노드 디렉터리를 장기 저장소로 쓰는 학습 구성과 복제·백업을 갖춘 운영용 로컬 스토리지 구성을 구분한다.
 
+**공식 문서** [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [local 볼륨](https://kubernetes.io/docs/concepts/storage/volumes/#local)
+
 ## 4. 용량과 접근 모드는 바인딩 조건과 실제 지원 범위를 함께 본다
 
 | PVC의 요청 | PV에서 확인하는 조건 | 주의할 점 |
@@ -74,7 +82,11 @@
 
 - **용량·접근 모드는 단순한 설명문이 아니라 PV·PVC를 연결하는 조건이다. 다만 선언한 값과 실제 저장소의 제한·권한은 구분한다.**
 - 예를 들어 NFS PV에 `capacity.storage: 2Gi`를 지정했다고 서버의 공유 디렉터리에 2Gi 쿼터가 자동 생성되지는 않는다. 실제 용량 제한은 서버·프로비저너의 구현을 확인한다.
-- 읽기 전용 접근이 필요하면 마운트의 `readOnly`와 서버의 권한도 함께 구성한다. 접근 모드의 의미와 제약은 [Kubernetes Persistent Volumes 문서](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)를 참고한다.
+- 읽기 전용 접근이 필요하면 마운트의 `readOnly`와 서버의 권한도 함께 구성한다. 접근 모드의 의미와 제약은 Kubernetes Persistent Volumes 문서를 참고한다.
+
+![용량과 접근 모드는 바인딩 조건과 실제 지원 범위를 함께 본다 · 요청 용량·클래스·접근 모드 전달. 동시 접근 범위는 실제 드라이버 지원도 확인.](image/12_volume_capacity_and_access_mode.png)
+
+**공식 문서** [Kubernetes Persistent Volumes 문서](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)
 
 ## 5. 정적 PV 생성과 StorageClass를 통한 동적 생성을 구분한다
 
@@ -97,11 +109,11 @@
 
 - `Immediate`는 PVC 생성 후 바인딩·프로비저닝을 진행한다. `WaitForFirstConsumer`는 PVC를 사용하는 Pod의 배치 조건을 고려할 수 있도록 처리를 늦춘다.
 - `WaitForFirstConsumer`라면 사용하는 Pod가 생기기 전 PVC가 `Pending`인 것이 정상일 수 있다.
-- `storageClassName`을 생략하면 기본 StorageClass가 적용될 수 있다. `storageClassName: ""`는 클래스 없는 PV를 요청하며 해당 PVC의 동적 생성을 사용하지 않는다. 자세한 필드는 [Kubernetes Storage Classes 문서](https://kubernetes.io/docs/concepts/storage/storage-classes/)를 참고한다.
+- `storageClassName`을 생략하면 기본 StorageClass가 적용될 수 있다. `storageClassName: ""`는 클래스 없는 PV를 요청하며 해당 PVC의 동적 생성을 사용하지 않는다. 자세한 필드는 Kubernetes Storage Classes 문서를 참고한다.
 
 ![WaitForFirstConsumer를 쓰면 첫 소비 Pod가 생길 때까지 PVC 바인딩과 프로비저닝을 미룬다. 스케줄러가 배치 제약과 토폴로지를 고려하고 CSI 프로비저너가 지원하는 방식으로 PV를 준비하면 PVC와 바인딩해 Pod에서 마운트한다.](image/12_pvc_wait_for_first_consumer.png)
 
-그림의 근거 · [Kubernetes StorageClass](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes PV·PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+**공식 문서** [Kubernetes Storage Classes 문서](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes PV·PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
 
 ## 6. 구축 위치와 앱의 사용 패턴을 나눠 선택한다
 
@@ -116,7 +128,7 @@
 
 - StatefulSet의 `volumeClaimTemplates`로 Pod별 PVC를 만들고 각 PVC에 별도 PV를 연결할 수 있다. 예를 들어 `db-0`과 `db-1`이 각자의 `/data`를 사용한다.
 - Pod가 교체되어도 해당 인스턴스의 저장소를 재사용한다. 서로 다른 DB Pod의 데이터를 같게 유지하는 일은 DB의 복제 기능이 담당한다.
-- Headless Service는 Pod별 네트워크 식별·발견을 돕는다. 쓰기 요청을 Primary 한 곳으로 보내는 정책은 DB 구성, 클라이언트나 별도 Service에서 처리한다. [Kubernetes StatefulSets 문서](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)의 저장소·네트워크 식별 구조를 참고한다.
+- Headless Service는 Pod별 네트워크 식별·발견을 돕는다. 쓰기 요청을 Primary 한 곳으로 보내는 정책은 DB 구성, 클라이언트나 별도 Service에서 처리한다. Kubernetes StatefulSets 문서의 저장소·네트워크 식별 구조를 참고한다.
 
 ### 여러 앱이 같은 파일을 사용한다면 공유 파일시스템을 연결한다
 
@@ -136,6 +148,10 @@
 - StatefulSet이 Pod별 PVC를 만들면 Longhorn StorageClass와 프로비저너가 각 볼륨·PV를 준비하고 노드에서 사용할 수 있게 연결한다.
 - `longhorn-ui`, `longhorn-manager`, 드라이버와 엔진은 관리·데이터 처리에, CSI 관련 구성요소는 Kubernetes의 저장 요청 연동에 관여한다.
 - `csi-provisioner`, `csi-attacher`, `csi-resizer`, `csi-snapshotter`는 각각 생성, 연결, 확장과 스냅샷 요청을 연동하는 구성요소이다. 이름이 보인다고 관련 기능이 모두 구성된 것은 아니다.
+
+![구축 위치와 앱의 사용 패턴을 나눠 선택한다 · DB·공유 파일·대용량 객체 요구 구분. 접근 빈도와 이동·복구 요구도 확인.](image/12_map_workload_to_storage.png)
+
+**공식 문서** [Kubernetes StatefulSets 문서](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Amazon S3 · What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
 ## 7. NFS 예시에서 실제 경로와 컨테이너 경로를 연결한다
 
@@ -202,6 +218,10 @@ spec:
 - 서버의 `/nfs-server/data.txt`는 컨테이너의 `/mnt/shared/data.txt`로 보인다. 서버 경로와 컨테이너 경로가 같을 필요는 없다.
 - 이 PVC를 다른 Pod에서도 참조하면 같은 공유 경로를 사용할 수 있다. 예시의 `2Gi`는 NFS 서버에 쿼터를 설정하는 명령이 아니다.
 
+![NFS 예시에서 실제 경로와 컨테이너 경로를 연결한다 · 서버 주소와 export 경로를 PV에 지정. 앱이 읽는 컨테이너 경로와 NFS 원본 경로를 대조.](image/12_nfs_export_to_mount_path.png)
+
+**공식 문서** [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+
 ## 8. 바인딩·마운트·앱 동작과 삭제 정책을 순서대로 확인한다
 
 | 단계·증상 | 확인할 내용 |
@@ -230,3 +250,7 @@ kubectl exec files-reader -n shop-dev -- ls -l /mnt/shared
 - 일반적인 Pod 교체만으로 별도 PVC가 함께 삭제되지는 않는다. StatefulSet의 PVC 보존 정책 등 상위 리소스의 삭제 설정도 확인한다.
 - `Retain`으로 남은 PV가 새 PVC에 곧바로 자동 재바인딩되는 것은 아니다. 기존 바인딩 정보를 포함한 재사용 절차가 필요하다.
 - PV·PVC를 사용한다는 것과 고가용성·백업이 준비되었다는 것은 별개이다. Pod 교체, 노드 장애, 스토리지 서버 장애와 실수로 인한 삭제를 나누어 복구 방법을 정한다.
+
+![바인딩·마운트·앱 동작과 삭제 정책을 순서대로 확인한다 · PVC·PV 상태와 바인딩 조건 확인. 파일 읽기·쓰기와 삭제 시 반환 정책 검증.](image/12_persistent_volume_diagnostics.png)
+
+**공식 문서** [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes Storage Classes 문서](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
