@@ -1,6 +1,6 @@
 # Elasticsearch Query DSL and Relevance
 
-검색 응답의 `hits.hits`에는 일치한 문서가 들어간다. 점수순 검색의 `_score`는 해당 쿼리에 대한 상대적인 관련도다. 아래 예제는 [카탈로그 매핑과 샘플 데이터](03_elasticsearch_text_analysis_and_field_mapping.md)를 사용한다. [Query DSL](https://www.elastic.co/docs/reference/query-languages/query-dsl)
+검색 응답의 `hits.hits`에는 일치한 문서가 들어간다. 점수순 검색의 `_score`는 해당 쿼리에 대한 상대적인 관련도다. 아래 예제는 [카탈로그 매핑과 샘플 데이터](03_elasticsearch_text_analysis_and_field_mapping.md)를 사용한다.
 
 ## 1. 정확한 조건과 전문 검색
 
@@ -20,7 +20,11 @@ GET /es-catalog/_search
 {"query":{"match":{"title":{"query":"mechanical keyboard","operator":"and"}}}}
 ```
 
-`exists`는 색인된 값이 있는지 검사한다. 값이 `null`이거나 빈 배열이면 일반적으로 일치하지 않는다. 매핑의 `null_value`나 색인 조건에 따라 결과가 달라질 수 있다. [Term-level queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries) · [Full-text queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries)
+`exists`는 색인된 값이 있는지 검사한다. 값이 `null`이거나 빈 배열이면 일반적으로 일치하지 않는다. 매핑의 `null_value`나 색인 조건에 따라 결과가 달라질 수 있다.
+
+![term은 category의 accessories 용어로 p1과 p2를 찾는다. match는 상품명 쿼리를 mechanical과 keyboard로 분석하고 operator and로 두 목록의 교집합 p1을 찾는다.](image/04_elasticsearch_term_and_match_postings.png)
+
+**공식 문서** [Query DSL](https://www.elastic.co/docs/reference/query-languages/query-dsl) · [Term-level queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/term-level-queries) · [Full-text queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/full-text-queries)
 
 ## 2. 접두어, 와일드카드, 정규식
 
@@ -37,7 +41,11 @@ GET /es-catalog/_search
 {"query":{"regexp":{"sku":{"value":"key-[0-9]+"}}}}
 ```
 
-앞쪽 와일드카드와 넓은 정규식은 탐색 범위를 크게 늘릴 수 있다. 자주 실행하는 접두어 검색은 매핑과 입력 제약을 함께 검토한다. [Wildcard query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-wildcard-query) · [Regexp query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-regexp-query)
+앞쪽 와일드카드와 넓은 정규식은 탐색 범위를 크게 늘릴 수 있다. 자주 실행하는 접두어 검색은 매핑과 입력 제약을 함께 검토한다.
+
+![keyword SKU에서 key- 접두어는 key-100과 가상 값 key-pro를 찾고, mouse-* 와일드카드는 mouse-200을 찾는다. key-[0-9]+ 정규식은 key-100에 해당한다.](image/04_elasticsearch_sku_term_pattern_matrix.png)
+
+**공식 문서** [Wildcard query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-wildcard-query) · [Regexp query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-regexp-query) · [Prefix query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-prefix-query)
 
 ## 3. 여러 필드와 관련도 조정
 
@@ -77,11 +85,11 @@ GET /es-catalog/_search
 }
 ```
 
-`title^3`는 제목 일치의 기여도를 높인다. `boosting`의 `negative` 조건은 일치한 문서를 빼는 대신 점수에 `negative_boost`를 곱한다. `dis_max`는 점수가 가장 높은 하위 쿼리를 중심으로 점수를 계산하고, 추가로 일치한 점수에는 `tie_breaker`를 적용한다. [Compound queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/compound-queries) · [Multi-match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-multi-match-query)
+`title^3`는 제목 일치의 기여도를 높인다. `boosting`의 `negative` 조건은 일치한 문서를 빼는 대신 점수에 `negative_boost`를 곱한다. `dis_max`는 점수가 가장 높은 하위 쿼리를 중심으로 점수를 계산하고, 추가로 일치한 점수에는 `tie_breaker`를 적용한다.
 
 ![bool 쿼리에서 필수 일치, 제외, 선택적 점수 기여를 구분한 카탈로그 예시](image/04_elasticsearch_bool_filter_and_scoring.png)
 
-그림의 근거 · [Boolean query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query) · [Term query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query) · [Multi-match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-multi-match-query)
+**공식 문서** [Compound queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/compound-queries) · [Multi-match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-multi-match-query) · [Boolean query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query) · [Term query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query)
 
 ## 4. Nested query와 inner hits
 
@@ -107,8 +115,6 @@ GET /es-catalog/_search
 }
 ```
 
-[중첩 쿼리](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-nested-query) · [Inner hits](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-inner-hits)
-
 ![판매 제안 하나에서 판매처와 가격 조건을 함께 검사하는 nested 쿼리](image/04_elasticsearch_nested_same_offer_matching.png)
 
-그림의 근거 · [Nested query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-nested-query) · [Inner hits](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-inner-hits)
+**공식 문서** [중첩 쿼리](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-nested-query) · [Inner hits](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-inner-hits)
