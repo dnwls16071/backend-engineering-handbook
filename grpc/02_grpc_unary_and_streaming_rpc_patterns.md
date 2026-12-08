@@ -15,7 +15,9 @@ Unary는 요청 메시지 하나에 응답 메시지 하나를 돌려주는 호�
 
 동시 요청이 많으면 HTTP/2 연결의 동시 스트림 한도에 도달해 새 RPC가 클라이언트에서 대기할 수 있다. 먼저 부하를 걸어 처리량, p95 지연, deadline 초과율을 비교하고 대기 원인을 확인한다. 여러 메시지를 지속적으로 주고받는 요구가 있을 때 스트리밍을 고려한다.
 
-**공식 문서** [gRPC 성능 가이드](https://grpc.io/docs/guides/performance/) · [Deadline](https://grpc.io/docs/guides/deadlines/) · [Retry](https://grpc.io/docs/guides/retry/)
+![채널과 스텁을 재사용해도 연결의 동시 스트림 한도가 차면 세 번째 Unary 호출은 클라이언트에서 대기한다. 이전 호출이 끝나 슬롯이 비면 새 스트림을 열 수 있다.](image/02_grpc_unary_stream_slots_and_queued_call.png)
+
+**공식 문서** [gRPC 성능 가이드](https://grpc.io/docs/guides/performance/) · [Deadline](https://grpc.io/docs/guides/deadlines/) · [Retry](https://grpc.io/docs/guides/retry/) · [RFC 9113 §5.1.2 · 동시 스트림 수 제한](https://www.rfc-editor.org/rfc/rfc9113.html#section-5.1.2)
 
 ## 2. 스트리밍 RPC 세 가지
 
@@ -64,11 +66,9 @@ message CountAck {
 }
 ```
 
-**공식 문서** [gRPC 서비스 정의와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/) · [Protocol Buffers 서비스 정의](https://protobuf.dev/programming-guides/proto3/#services)
-
 ![재고 예제의 GetStock, WatchStock, UploadCounts, SyncStock을 사용해 Unary와 세 스트리밍 RPC의 요청·응답 방향 및 메시지 개수를 비교한 그림](image/02_grpc_four_rpc_message_patterns.png)
 
-그림의 근거 · [gRPC 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition) · [Proto3 서비스 선언](https://protobuf.dev/programming-guides/proto3/#services)
+**공식 문서** [gRPC 서비스 정의와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/) · [Protocol Buffers 서비스 정의](https://protobuf.dev/programming-guides/proto3/#services) · [gRPC 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition)
 
 ## 3. 양방향 스트리밍의 동시성과 종료
 
@@ -83,8 +83,6 @@ message CountAck {
 
 정상 종료 흐름에서는 클라이언트가 두 보고를 보낸 뒤 송신 방향을 닫고, 남은 확인 메시지와 최종 상태를 읽는다. 느린 수신자와 중간 취소도 테스트하면 큐가 한도를 지키고 송수신 작업이 종료되는지 확인할 수 있다.
 
-**공식 문서** [gRPC 양방향 호출 수명](https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc) · [흐름 제어](https://grpc.io/docs/guides/flow-control/) · [취소](https://grpc.io/docs/guides/cancellation/) · [gRPC Go의 스트림 동시성 예시](https://grpc.io/docs/languages/go/generated-code/)
-
 ![SyncStock에서 두 번째 재고 보고를 첫 번째 확인보다 먼저 보내고, 클라이언트 송신을 닫은 뒤에도 남은 CountAck와 최종 OK 상태를 수신하는 흐름](image/02_grpc_bidi_half_close_and_ack_sequence.png)
 
-그림의 근거 · [gRPC 양방향 호출 수명](https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc) · [gRPC HTTP/2 스트림 종료](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) · [gRPC 취소](https://grpc.io/docs/guides/cancellation/)
+**공식 문서** [gRPC 양방향 호출 수명](https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc) · [흐름 제어](https://grpc.io/docs/guides/flow-control/) · [취소](https://grpc.io/docs/guides/cancellation/) · [gRPC Go의 스트림 동시성 예시](https://grpc.io/docs/languages/go/generated-code/) · [gRPC HTTP/2 스트림 종료](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)
