@@ -14,7 +14,7 @@
 
 ![HPA는 Deployment의 목표 복제 수를 갱신하고 Service는 준비된 Pod로 요청을 전달한다. 같은 Pod는 claimName으로 PVC를 찾아 PV가 나타내는 저장소를 마운트한다.](image/06_workload_scaling_network_and_storage.png)
 
-그림의 근거 · [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+**공식 문서** [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
 
 ## 2. PV·PVC는 Pod의 수명과 저장 데이터의 수명을 분리한다
 
@@ -46,14 +46,16 @@
 - 여러 복제본이 같은 파일에 접근할 수 있어도 동시 쓰기의 정합성까지 자동 보장되지는 않는다. 앱의 파일 처리 방식과 저장소의 잠금·일관성 특성을 확인한다.
 - 롤링 업데이트 중 기존·신규 Pod가 다른 노드에서 같은 `ReadWriteOnce` 볼륨을 사용하려 하면 볼륨 연결 때문에 새 Pod가 대기할 수 있다.
 
+![PV·PVC는 Pod의 수명과 저장 데이터의 수명을 분리한다 · PVC를 통해 볼륨에 파일 작성. 마운트 후 기존 파일 확인.](image/06_persistent_storage_after_pod_replacement.png)
+
+**공식 문서** [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/)
+
 ## 3. Deployment는 배포 중 가용성과 추가 자원량을 조절한다
 
 - 이미지 등 Pod 템플릿을 바꾸면 Deployment가 새 ReplicaSet을 만들고 기존·신규 ReplicaSet의 복제 수를 조정한다.
 - `replicas`만 바꾸는 것은 복제 수 조정이다. Pod 템플릿 변경에 따른 새 버전 배포와 구분한다.
 
 ![Recreate는 기존 Pod를 모두 종료한 뒤 새 버전을 기동해 요청 처리 공백이 생길 수 있고, RollingUpdate는 기존 버전을 유지하며 신규 Pod를 준비한 뒤 순차 교체하는 비교](image/kubernetes_deployment_rollout_strategies.png)
-
-그림의 근거 · [Deployment 전략](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 
 | 전략 | 교체 방식 | 운영상 특징 |
 | :--- | :--- | :--- |
@@ -75,6 +77,8 @@
 - **RollingUpdate가 무중단을 자동 보장하지는 않는다.** readinessProbe, 충분한 여유 자원, 앱의 정상 기동과 종료 중 요청 처리가 함께 맞아야 한다.
 - 기존·신규 앱이 동시에 동작해도 API, DB 스키마와 공유 데이터 형식이 호환되어야 한다. 종료 시에는 진행 중인 요청을 마칠 수 있도록 graceful shutdown과 종료 유예 시간을 맞춘다.
 
+**공식 문서** [Deployment 전략](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+
 ## 4. Service는 바뀌는 Pod 대신 안정적인 접속 지점을 제공한다
 
 - Pod를 교체하면 IP가 바뀔 수 있다. 호출하는 앱은 개별 Pod IP 대신 Service의 DNS 이름과 포트를 사용한다.
@@ -92,8 +96,6 @@
 ### port, targetPort와 nodePort를 구분한다
 
 ![클러스터 내부 요청은 orders Service의 port 80을 사용하고 외부 요청은 Node IP의 nodePort 31231로 들어오며, targetPort http는 Pod에 선언된 이름 http의 8080 포트로 연결되는 구조](image/kubernetes_service_port_mapping.png)
-
-그림의 근거 · [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 | 필드 | 위치와 역할 | 예시 |
 | :--- | :--- | :--- |
@@ -126,6 +128,8 @@ spec:
 - 같은 Namespace의 대상 Pod에는 `app: orders` 라벨과 이름이 `http`인 컨테이너 포트가 있어야 한다. 예시는 포트 연결을 위한 설정이며 실제 외부 접근에는 노드의 네트워크·방화벽 설정도 필요하다.
 - Service의 기본 유형인 `ClusterIP`는 클러스터 내부 접속 지점을 제공한다. `NodePort`는 노드 포트로도 노출하고, `LoadBalancer`는 지원되는 인프라에서 외부 로드밸런서와 연결한다.
 
+**공식 문서** [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/)
+
 ## 5. HPA의 CPU 사용률은 requests를 기준으로 계산한다
 
 - **HPA는 관측한 메트릭을 기준으로 Deployment 등의 원하는 복제 수를 조정한다.** Pod 하나에 할당하는 CPU·메모리의 크기를 바꾸는 기능은 아니다.
@@ -155,11 +159,13 @@ Pod 2개, 각 CPU 요청량 100m
 - 실제 결정에는 최소·최대 복제 수, 허용 오차, 누락된 메트릭, 준비되지 않은 Pod와 확장·축소 정책도 반영된다. 계산 결과가 즉시 준비된 Pod 수가 되는 것은 아니다.
 - 요청량을 지나치게 작게 잡으면 같은 실제 부하에서도 사용률이 높아지고, 크게 잡으면 낮아진다. 부하 테스트와 실제 사용량을 바탕으로 요청량과 HPA 목표를 함께 정한다.
 
+![HPA의 CPU 사용률은 requests를 기준으로 계산한다 · Pod의 CPU 사용량 제공. 계산한 복제본 수를 대상에 반영.](image/06_cpu_request_and_autoscaling.png)
+
+**공식 문서** [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Kubernetes 리소스 관리 문서](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+
 ## 6. HPA는 확장 지연과 잦은 증감을 함께 고려해야 한다
 
 ![현재 Pod의 CPU 메트릭을 수집한 뒤 HPA가 복제 수를 계산하고 Deployment와 ReplicaSet이 Pod를 늘리며, 노드 배치와 앱 기동 및 Ready 이후에야 실제 요청 처리 용량이 증가하는 흐름](image/kubernetes_hpa_scaling_feedback.png)
-
-그림의 근거 · [CPU 기반 HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 - 트래픽 증가부터 메트릭 수집, HPA 판단, 노드 배치, 이미지 다운로드와 앱 기동까지 시간이 걸린다. JVM 초기화나 캐시 준비가 길면 확장 효과가 더 늦게 나타난다.
 - HPA가 복제 수를 늘려도 배치할 노드 자원이 부족하면 Pod는 `Pending`에 머물 수 있다. 노드 수 확장은 별도의 기능과 용량 계획이 필요하다.
@@ -206,6 +212,8 @@ spec:
 - HPA가 복제 수를 관리할 때 CI/CD가 고정된 `spec.replicas`를 반복 적용하면 서로 덮어쓸 수 있다. 복제 수를 누가 관리할지 배포 방식에 맞춰 정한다.
 - DB 연결 대기처럼 CPU가 낮아도 응답이 느려지는 병목에는 CPU만으로 확장 판단이 충분하지 않을 수 있다. Pod 증가로 DB 연결 수가 과도하게 늘지 않는지도 확인한다.
 
+**공식 문서** [CPU 기반 HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+
 ## 7. 선언한 개수보다 실제 가용 용량과 연결 상태를 확인한다
 
 | 증상 | 확인 순서 |
@@ -230,3 +238,7 @@ kubectl describe pod <pod> -n <namespace>
 
 - `kubectl top`에도 리소스 메트릭 API가 필요하다. 원하는 복제 수, 실행 중인 수, Ready 수와 실제 요청 지연·오류율을 함께 확인한다.
 - 부하 테스트에서는 확장 직후의 기동 지연, 배포 중 버전 공존, 축소 시 진행 중인 요청과 저장 데이터 유지까지 확인한다.
+
+![선언한 개수보다 실제 가용 용량과 연결 상태를 확인한다 · Deployment 가용 복제본과 Pod 이벤트 확인. 선언 상태와 실제 요청 처리 가능 용량을 대조.](image/06_check_available_capacity_and_endpoints.png)
+
+**공식 문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
