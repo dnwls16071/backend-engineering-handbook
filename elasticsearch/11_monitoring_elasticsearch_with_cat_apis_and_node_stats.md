@@ -4,7 +4,7 @@ CAT API로 현재 클러스터 상태를 빠르게 훑고, Node Stats와 Index S
 
 ## 1. CAT API로 상태 확인
 
-`v=true`는 열 이름을 표시하고, `h`는 열을 선택하며, `s`는 정렬을 지정한다. CAT의 출력은 콘솔에서 사람이 읽는 데 사용한다. 지속 수집과 알림에는 구조화된 Stats API를 사용한다. [CAT APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat)
+`v=true`는 열 이름을 표시하고, `h`는 열을 선택하며, `s`는 정렬을 지정한다. CAT의 출력은 콘솔에서 사람이 읽는 데 사용한다. 지속 수집과 알림에는 구조화된 Stats API를 사용한다.
 
 ```http
 GET /_cat/nodes?v=true&h=name,node.role,master,heap.percent,ram.percent,cpu
@@ -18,7 +18,11 @@ GET /_cat/allocation?v=true&h=node,shards,disk.percent,disk.avail&s=disk.percent
 GET /_cat/thread_pool/search,write,write_coordination?v=true&h=node_name,name,active,queue,rejected,completed
 ```
 
-`docs.count`는 Lucene 문서 수다. `nested` 배열 요소의 내부 문서까지 포함할 수 있으므로, 상품 개수는 `GET /es-catalog/_count`로 확인한다. [CAT indices API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cat-indices) · [Count API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-count)
+`docs.count`는 Lucene 문서 수다. `nested` 배열 요소의 내부 문서까지 포함할 수 있으므로, 상품 개수는 `GET /es-catalog/_count`로 확인한다.
+
+![p1과 p2의 nested offers 세 건은 내부 Lucene 문서로 색인된다. 갱신·삭제가 없는 예제에서 CAT indices의 docs.count는 6, Count API가 반환하는 상품 수는 3이다.](image/11_elasticsearch_cat_indices_nested_document_counts.png)
+
+**공식 문서** [CAT APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat) · [CAT indices API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cat-indices) · [Count API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-count) · [Nested 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/nested)
 
 ## 2. 구조화된 지표와 해석
 
@@ -39,8 +43,8 @@ GET /es-catalog/_stats/indexing,search,refresh,merge?level=shards
 | 대기열과 거절 | `active`와 `queue`는 현재 값이다. `rejected`, `completed`와 breaker의 `tripped`는 관측 구간의 증가량을 본다. |
 | 리프레시와 병합 | Refresh·merge 시간 및 처리량이 쓰기 지연이 증가한 시점과 겹치는지 확인한다. |
 
-동일한 노드·샤드의 두 표본을 비교한다. 노드가 재시작하거나 샤드가 이동하면 카운터 기준이 바뀔 수 있다. 운영에서는 요청량, 오류율, p95 지연을 앱에서도 기록해 Elasticsearch 지표와 같은 시간축에서 비교한다. [Nodes Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-stats) · [Index Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-stats)
+동일한 노드·샤드의 두 표본을 비교한다. 노드가 재시작하거나 샤드가 이동하면 카운터 기준이 바뀔 수 있다. 운영에서는 요청량, 오류율, p95 지연을 앱에서도 기록해 Elasticsearch 지표와 같은 시간축에서 비교한다.
 
 ![CAT 상태 스냅샷과 두 Stats 표본에서 운영 지표의 구간 증가량을 얻는 흐름](image/11_elasticsearch_cat_vs_stats_and_deltas.png)
 
-그림의 근거 · [CAT API](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat) · [Nodes stats](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-stats)
+**공식 문서** [Nodes Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-stats) · [Index Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-stats) · [CAT API](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat)
