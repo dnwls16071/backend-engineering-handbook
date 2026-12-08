@@ -4,7 +4,7 @@
 
 ## 1. 엔티티와 필드 접근
 
-엔티티에는 기본 키와 `public` 또는 `protected` 기본 생성자가 필요하다. 매핑 어노테이션을 필드에 두면 필드 접근을, getter에 두면 프로퍼티 접근을 사용한다. 상속 계층에서 접근 방식을 명시해야 하는 경우 `@Access`를 사용한다. [Jakarta Persistence 3.1 · 필드와 프로퍼티 접근](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a113) · [Jakarta Persistence 3.1 · 기본 키와 엔티티 식별](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a132)
+엔티티에는 기본 키와 `public` 또는 `protected` 기본 생성자가 필요하다. 매핑 어노테이션을 필드에 두면 필드 접근을, getter에 두면 프로퍼티 접근을 사용한다. 상속 계층에서 접근 방식을 명시해야 하는 경우 `@Access`를 사용한다.
 
 ```java
 @Entity
@@ -48,6 +48,10 @@ public class WorkItem {
 | `@Lob` | 긴 문자 데이터나 바이트 데이터를 DB의 LOB 타입으로 매핑한다. |
 | `@Transient` | 계산 결과나 표시용 상태 등 영속화 대상에서 제외할 속성을 지정한다. |
 
+![필드에 둔 @Id로 필드 접근을 쓰는 WorkItem에서 id, title, status가 컬럼으로 매핑되고 displayHint는 저장 대상에서 제외된다.](image/03_jpa_field_access_and_column_bindings.png)
+
+**공식 문서** [Jakarta Persistence 3.1 · 필드와 프로퍼티 접근](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a113) · [Jakarta Persistence 3.1 · 기본 키와 엔티티 식별](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a132) · [Hibernate 6.6 · enum 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#basic-enums)
+
 ## 2. 기본 키 생성 전략
 
 | 전략 | ID 생성 위치 | 확인할 부분 |
@@ -59,12 +63,16 @@ public class WorkItem {
 | `UUID` | 구현체가 생성한 UUID | JPA 3.1 이상과 컬럼 타입 |
 | `AUTO` | 키 타입, DB, 구현체에 맞춰 결정 | 실제 사용되는 전략과 스키마 요구사항 |
 
-시퀀스 ID를 할당 단위로 확보하면 DB에 값을 요청하는 횟수를 줄일 수 있다. ID는 객체를 안정적으로 참조하는 데 사용하고, 업무적으로 고유한 값은 별도의 제약으로 관리할 수 있다. [Jakarta Persistence 3.1 · GeneratedValue](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a14790) · [Hibernate 6.6 · 식별자 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers)
+시퀀스 ID를 할당 단위로 확보하면 DB에 값을 요청하는 횟수를 줄일 수 있다. ID는 객체를 안정적으로 참조하는 데 사용하고, 업무적으로 고유한 값은 별도의 제약으로 관리할 수 있다.
 
 ![IDENTITY는 INSERT에서 생성된 키를 읽고 SEQUENCE는 INSERT 전에 ID를 확보하며 Hibernate 옵티마이저가 할당 범위를 재사용할 수 있는 비교](image/03_jpa_identity_and_sequence_timing.png)
 
-그림의 근거 · [JPA 식별자 생성](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a14790) · [Hibernate 식별자 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers)
+**공식 문서** [Jakarta Persistence 3.1 · GeneratedValue](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a14790) · [Hibernate 6.6 · 식별자 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers)
 
 ## 3. 스키마 생성 범위
 
-폐기 가능한 테스트 DB에서는 스키마 자동 생성을 사용할 수 있다. 변경 이력이 필요한 환경에서는 마이그레이션으로 스키마를 적용하고, 애플리케이션 설정은 대상 환경과 매핑의 불일치를 확인하는 데 활용한다. Hibernate의 `hibernate.hbm2ddl.auto=validate`는 기존 스키마를 검사하는 설정이다. [Hibernate 6.6 · 스키마 관리 설정](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/cfg/SchemaToolingSettings.html#HBM2DDL_AUTO)
+폐기 가능한 테스트 DB에서는 스키마 자동 생성을 사용할 수 있다. 변경 이력이 필요한 환경에서는 마이그레이션으로 스키마를 적용하고, 애플리케이션 설정은 대상 환경과 매핑의 불일치를 확인하는 데 활용한다. Hibernate의 `hibernate.hbm2ddl.auto=validate`는 기존 스키마를 검사하는 설정이다.
+
+![테스트 경로는 매핑으로 DDL을 생성해 빈 DB를 준비한다. 운영 경로는 마이그레이션으로 DB를 준비하고 Hibernate의 validate로 매핑과 실제 스키마의 불일치를 찾는다.](image/03_jpa_schema_generation_vs_validation.png)
+
+**공식 문서** [Hibernate 6.6 · 스키마 관리 설정](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/cfg/SchemaToolingSettings.html#HBM2DDL_AUTO)
