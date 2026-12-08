@@ -15,10 +15,10 @@
 
 ![VM은 각자 게스트 OS와 커널을 갖고, Linux 컨테이너는 애플리케이션과 파일 환경을 나누면서 노드의 커널과 하드웨어 자원을 공유하는 구조](image/container_vm_kernel_comparison.png)
 
-그림의 근거 · [Docker 컨테이너 개념](https://docs.docker.com/learn/content/what-is-a-container/)
-
 - 컨테이너는 VM 안에서도 실행할 수 있다. 클라우드 VM을 쿠버네티스 노드로 사용하는 구성이 가능하다.
 - macOS에서 Linux 컨테이너를 실행하는 경우에는 일반적으로 Linux VM을 통해 필요한 커널 환경을 제공한다.
+
+**공식 문서** [Docker 컨테이너 개념](https://docs.docker.com/learn/content/what-is-a-container/)
 
 ## 2. 격리와 자원 제어는 Linux 커널 기능을 이용한다
 
@@ -31,6 +31,10 @@
 - `chroot`는 프로세스가 보는 루트 디렉터리를 바꾸는 기능이다. 이것만으로 프로세스, 네트워크와 자원이 모두 격리되는 것은 아니다.
 - 같은 노드의 컨테이너는 커널과 물리 자원을 공유한다. 격리되어 있어도 자원 경합은 발생할 수 있다.
 - Kubernetes의 `Namespace`는 API 리소스를 논리적으로 구분하는 단위이며, Linux namespace와 다른 개념이다.
+
+![격리와 자원 제어는 Linux 커널 기능을 이용한다 · namespace와 cgroup에 실행 프로세스 연결. namespace는 보이는 범위, cgroup은 자원 사용을 관리.](image/01_kernel_isolation_and_limits.png)
+
+**공식 문서** [Linux man-pages · namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) · [Linux 커널 · Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
 ## 3. 이미지, 컨테이너와 레지스트리를 구분한다
 
@@ -51,6 +55,10 @@
 - 로컬이 `arm64`이고 운영 노드가 `amd64`이면 대상에 맞는 이미지를 빌드하거나 멀티 아키텍처 이미지를 사용한다.
 - 환경변수, 외부 서비스와 자원 제한도 동작에 영향을 준다. 같은 이미지라는 사실만으로 모든 환경에서 같은 결과가 보장되지는 않는다.
 
+![이미지, 컨테이너와 레지스트리를 구분한다 · 태그 또는 다이제스트로 이미지 게시. 런타임이 이미지에서 실행 가능한 컨테이너를 시작.](image/01_image_registry_and_container.png)
+
+**공식 문서** [Kubernetes 이미지](https://kubernetes.io/docs/concepts/containers/images/) · [OCI Distribution Specification · Pull](https://github.com/opencontainers/distribution-spec/blob/main/spec.md#pull)
+
 ## 4. Docker와 컨테이너 런타임, 쿠버네티스는 역할이 다르다
 
 | 구성요소 | 역할 |
@@ -67,12 +75,12 @@
 
 ![Docker CLI가 dockerd와 containerd를 거치는 실행 경로와 kubelet이 CRI로 containerd 또는 CRI-O를 호출하는 경로가 OCI 런타임과 Linux 커널로 이어지는 구조](image/container_runtime_execution_paths.png)
 
-그림의 근거 · [Docker 런타임](https://docs.docker.com/engine/daemon/alternative-runtimes/) · [Kubernetes CRI](https://kubernetes.io/docs/concepts/containers/cri/)
-
 - 이 흐름은 일반적인 Linux 실행 경로를 단순화한 것이다. 컨테이너 감시용 shim 등 세부 구성은 생략한다.
 - Kubernetes 1.24에서 제거된 dockershim은 kubelet과 Docker Engine을 연결하던 내장 연동 계층이다.
 - Docker로 빌드한 표준 이미지는 containerd나 CRI-O에서도 실행할 수 있다. 이미지 빌드 도구와 노드의 실행 런타임을 구분한다.
 - 노드가 containerd를 사용한다면 `docker ps`만으로 쿠버네티스 컨테이너를 확인하려 하지 않는다. 애플리케이션 상태는 우선 `kubectl`로 확인한다.
+
+**공식 문서** [Docker 런타임](https://docs.docker.com/engine/daemon/alternative-runtimes/) · [Kubernetes CRI](https://kubernetes.io/docs/concepts/containers/cri/)
 
 ## 5. 쿠버네티스는 컨테이너를 Pod 단위로 실행한다
 
@@ -87,8 +95,6 @@
 
 ![같은 Pod의 API와 보조 컨테이너는 IP와 포트 공간을 공유하며 localhost로 통신하고, 다른 Pod의 DB에는 db Service 이름으로 접근하는 예시](image/pod_localhost_and_service.png)
 
-그림의 근거 · [Pod 네트워크](https://kubernetes.io/docs/concepts/workloads/pods/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
-
 ### 배포 요청이 실제 프로세스 실행으로 이어지는 순서
 
 1. 개발자가 `kubectl`이나 배포 도구로 Deployment 같은 명세를 kube-apiserver에 제출한다.
@@ -102,7 +108,7 @@
 
 ![Deployment 선언에 맞춰 컨트롤러가 Pod를 만들고 스케줄러가 노드를 배정한다. 배정된 노드의 kubelet은 CRI로 런타임에 이미지 준비와 컨테이너 시작을 요청한다.](image/01_deployment_to_container_process.png)
 
-그림의 근거 · [Kubernetes 클러스터 구성요소](https://kubernetes.io/docs/concepts/architecture/) · [Kubernetes CRI](https://kubernetes.io/docs/concepts/containers/cri/) · [Kubernetes 이미지](https://kubernetes.io/docs/concepts/containers/images/)
+**공식 문서** [Pod 네트워크](https://kubernetes.io/docs/concepts/workloads/pods/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes 클러스터 구성요소](https://kubernetes.io/docs/concepts/architecture/) · [Kubernetes CRI](https://kubernetes.io/docs/concepts/containers/cri/) · [Kubernetes 이미지](https://kubernetes.io/docs/concepts/containers/images/)
 
 ## 6. 쿠버네티스는 원하는 상태를 유지하도록 운영 작업을 자동화한다
 
@@ -122,6 +128,10 @@
 - **쿠버네티스가 실행과 교체를 자동화해도 무중단 배포를 위해서는 준비 상태 검사와 정상 종료, 버전 간 호환성을 애플리케이션에서 지원해야 한다.**
 - 노드 장애 시 컨트롤러가 대체 Pod를 생성하는 일과, 같은 Pod 안에서 kubelet이 컨테이너를 재시작하는 일은 구분한다. 컨트롤러 없이 단독으로 만든 Pod는 자동 대체 생성이 보장되지 않는다.
 
+![쿠버네티스는 원하는 상태를 유지하도록 운영 작업을 자동화한다 · Deployment로 원하는 상태 선언. 변경된 실행 상태 관찰.](image/01_desired_state_reconciliation.png)
+
+**공식 문서** [Kubernetes · Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/) · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/)
+
 ## 7. 백엔드 애플리케이션이 제공해야 할 실행 조건을 정한다
 
 | 항목 | 설정·구현할 내용 | 이유 |
@@ -140,6 +150,10 @@
 - CPU limit에 걸리면 CPU 사용이 제한되는 throttling으로 응답 시간이 늘어날 수 있고, 메모리 한도를 넘으면 OOM으로 프로세스가 종료될 수 있다.
 - JVM의 `-Xmx`는 컨테이너 전체 메모리 사용량이 아니다. 힙 외에 메타스페이스, 스레드 스택과 네이티브 메모리의 여유도 남긴다.
 - 컨테이너의 쓰기 가능 계층에 저장한 데이터는 컨테이너가 재생성되면 유지되지 않는다. 파일이 지속되어야 한다면 저장 위치와 볼륨의 생명주기를 정한다.
+
+![백엔드 애플리케이션이 제공해야 할 실행 조건을 정한다 · 설정과 자원을 주입해 기동. 앱이 새 요청과 진행 중인 작업을 정리.](image/01_application_runtime_contract.png)
+
+**공식 문서** [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
 
 ## 8. 문제가 생기면 배치, 이미지, 프로세스와 요청 경로를 나눠 확인한다
 
@@ -163,3 +177,7 @@ kubectl rollout status deployment/<deployment> -n <namespace>
 - `<namespace>`, `<pod>`, `<container>`와 `<deployment>`는 실제 대상 이름으로 바꾼다.
 - `CrashLoopBackOff`는 재시도 간격을 늘리며 반복 재시작 중이라는 표시이다. 그 자체가 근본 원인은 아니다.
 - 재시작으로 증상이 잠시 사라졌더라도 이미지, 설정, 자원이나 애플리케이션 오류 중 무엇이 원인이었는지 확인한다.
+
+![문제가 생기면 배치, 이미지, 프로세스와 요청 경로를 나눠 확인한다 · 배치, 이벤트와 이미지 확인. Pod 내부부터 Service와 외부 진입 순서로 요청 경로를 확인.](image/01_runtime_and_request_diagnostics.png)
+
+**공식 문서** [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
