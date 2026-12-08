@@ -16,6 +16,10 @@
 - Namespace는 리소스를 논리적으로 묶는 단위이다. 네트워크 통신이나 접근 권한까지 자동으로 차단하는 경계는 아니다.
 - Namespace를 삭제하면 그 안의 리소스도 삭제된다. PVC 삭제 이후의 저장 데이터 처리는 PV의 반환 정책과 스토리지 구성에 따라 달라진다.
 
+![오브젝트의 범위와 식별 기준을 먼저 확인한다 · YAML에서 apiVersion, kind와 metadata 확인. API가 오브젝트별 UID로 개별 인스턴스를 식별.](image/03_object_identity_and_scope.png)
+
+**공식 문서** [Kubernetes · Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/) · [라벨과 선택자](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/)
+
 ## 2. 생성·관리 경로와 실제 요청 경로를 구분한다
 
 | 오브젝트 | 역할 | 주요 필드 |
@@ -28,13 +32,13 @@
 
 ![HPA가 Deployment의 복제 수를 조정하고 Deployment와 ReplicaSet이 Pod를 관리하는 흐름과, 앱이 Service를 통해 Pod에 접근하는 요청 흐름을 구분한 구조](image/kubernetes_object_control_and_traffic.png)
 
-그림의 근거 · [HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
-
 - Deployment의 `replicas`는 원하는 Pod 수이고, `strategy`는 버전 교체 방식이다. 실제 Pod 생성과 수 유지는 ReplicaSet이 담당한다.
 - `template`은 새 Pod를 만들 때 사용하는 명세이다. 이미지나 Pod 템플릿을 변경하면 Deployment가 새 ReplicaSet을 만들어 배포를 진행한다.
 - HPA의 `scaleTargetRef`는 대상의 종류와 이름 등을 참조한다. HPA가 Pod를 직접 생성하거나 Service의 요청을 분산하는 것은 아니다.
 - `metrics`는 확장 판단 지표를, `behavior`는 확장·축소 속도와 안정화 동작을 정한다. 최소·최대 복제 수만으로 확장 기준이 완성되지는 않는다.
 - **Deployment와 ReplicaSet은 Pod를 관리하는 제어 경로에 있다. 사용자 요청은 Service의 연결 대상인 Pod로 전달된다.**
+
+**공식 문서** [HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 ## 3. 이름, 라벨과 선택자는 서로 다른 역할을 한다
 
@@ -46,8 +50,6 @@
 | 이름을 참조하는 필드 | 특정 종류와 이름의 리소스를 연결한다. | `scaleTargetRef`, `claimName`, `configMapRef` 등이다. |
 
 ![orders-http Service가 이름 대신 instance=orders-prod 라벨로 orders-a와 orders-b Pod를 선택하고 다른 instance 라벨의 billing-a Pod는 제외하는 예시](image/kubernetes_labels_and_selectors.png)
-
-그림의 근거 · [라벨과 선택자](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 - 라벨은 여러 오브젝트에 같은 값으로 붙일 수 있다. 라벨 자체가 리소스 이름처럼 유일성을 보장하지는 않는다.
 - 분류용 라벨도 선택자에서 사용하면 실제 동작에 영향을 준다. 정보성·기능성 라벨이 별도의 API 유형으로 나뉘는 것은 아니다.
@@ -69,6 +71,8 @@
 - Service도 버전 라벨을 선택 조건에 넣지 않으면 롤링 업데이트 중 기존 버전과 새 버전의 준비된 Pod를 함께 연결할 수 있다.
 - 생성된 리소스의 소유·삭제 관계는 `ownerReferences`로도 관리된다. 라벨 일치만으로 모든 소유 관계가 정해지는 것은 아니다.
 
+**공식 문서** [라벨과 선택자](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/)
+
 ## 4. 라벨과 이름에 일관된 규칙을 사용한다
 
 | 권장 라벨 키 | 의미 | 값의 예 |
@@ -85,6 +89,10 @@
 - 짧은 `instance`, `version` 같은 사용자 정의 키도 사용할 수 있지만, 팀에서 키와 값의 의미를 일관되게 정한다.
 - ConfigMap은 `orders-config`, Secret은 `orders-db`, PVC는 `orders-files`처럼 사용 목적을 이름에 드러낼 수 있다.
 - ReplicaSet과 Pod에는 컨트롤러가 접미사를 붙여 이름을 생성한다. 변경될 Pod 이름을 고정된 연결 기준으로 사용하지 않는다.
+
+![라벨과 이름에 일관된 규칙을 사용한다 · 일관된 이름과 라벨 적용. 실제 선택된 Pod 확인.](image/03_consistent_object_labels.png)
+
+**공식 문서** [라벨과 선택자](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 
 ## 5. Pod 템플릿에서 실행 조건과 주입 대상을 확인한다
 
@@ -103,6 +111,10 @@
 - 자원 제한을 생략한다고 노드의 전체 자원을 전용으로 할당받는 것은 아니다. 다른 Pod와 자원을 공유하며 기본 정책이나 노드의 자원 압박에 영향을 받는다.
 - `nodeSelector`는 노드의 이름 문자열을 직접 참조하는 필드가 아니라 노드 라벨과 비교하는 조건이다.
 
+![Pod 템플릿에서 실행 조건과 주입 대상을 확인한다 · 이미지·환경 변수·볼륨·자원 선언. 생성된 Pod의 실제 설정·상태 확인.](image/03_pod_template_to_runtime.png)
+
+**공식 문서** [Pod 네트워크](https://kubernetes.io/docs/concepts/workloads/pods/) · [Kubernetes 리소스 관리 문서](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
+
 ## 6. ConfigMap과 Secret은 이름을 참조해 설정을 제공한다
 
 | 오브젝트 | 저장할 내용 | Pod에 제공하는 방식 |
@@ -116,6 +128,10 @@
 - 환경변수로 주입한 값은 ConfigMap이나 Secret을 변경해도 이미 실행 중인 프로세스에 자동 반영되지 않는다. 컨테이너 재시작이나 Pod 교체 등 반영 방법을 정한다.
 - 파일로 제공한 설정도 애플리케이션이 다시 읽어 적용할 수 있어야 실제 동작이 바뀐다.
 
+![ConfigMap과 Secret은 이름을 참조해 설정을 제공한다 · 같은 Namespace의 리소스를 이름으로 참조. 앱이 실제 읽은 값과 경로 확인.](image/03_configmap_secret_name_references.png)
+
+**공식 문서** [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Secret](https://kubernetes.io/docs/concepts/configuration/secret/)
+
 ## 7. PVC는 저장 공간을 요청하고 PV는 실제 저장 자원을 표현한다
 
 | 구성요소 | 역할 | 주요 설정 |
@@ -125,8 +141,6 @@
 | Pod의 볼륨 설정 | 사용할 PVC를 참조하고 컨테이너 경로로 연결한다. | `persistentVolumeClaim.claimName`과 `volumeMounts`이다. |
 
 ![같은 Namespace의 Pod가 claimName으로 PVC를 참조하고 PVC는 클러스터 범위 PV와 바인딩되며, local PV는 nodeAffinity로 지정한 node-a의 디스크를 연결하는 구조](image/kubernetes_pvc_pv_local_storage.png)
-
-그림의 근거 · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [local 볼륨](https://kubernetes.io/docs/concepts/storage/volumes/#local)
 
 - **일반적인 사용 관계는 Pod → PVC → PV → 실제 스토리지이다.** PVC와 PV의 이름이 같아야 연결되는 것은 아니다.
 - 바인딩에는 용량, 접근 모드, 볼륨 모드와 StorageClass 등의 조건이 사용된다. PVC의 선택자를 지정하면 PV 라벨 조건도 함께 만족해야 한다.
@@ -143,7 +157,7 @@
 
 ![ReplicaSet이 Pod를 소유하고 Service는 라벨로 Pod를 선택한다. 같은 네임스페이스의 Pod는 ConfigMap과 PVC를 이름으로 참조한다.](image/03_ownership_selection_and_reference.png)
 
-그림의 근거 · [Kubernetes 소유자와 종속 객체](https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
+**공식 문서** [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [local 볼륨](https://kubernetes.io/docs/concepts/storage/volumes/#local) · [Kubernetes 소유자와 종속 객체](https://kubernetes.io/docs/concepts/overview/working-with-objects/owners-dependents/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)
 
 ## 8. 오브젝트가 연결되지 않으면 이름보다 연결 필드를 따라 확인한다
 
@@ -157,3 +171,7 @@
 
 - 생성·소유 관계, 라벨로 선택하는 관계와 이름을 참조하는 관계를 구분해 그린다.
 - 트래픽 문제는 Service에서 Pod로, 설정 문제는 Pod에서 ConfigMap·Secret으로, 저장 문제는 Pod에서 PVC·PV로 연결을 따라 확인한다.
+
+![오브젝트가 연결되지 않으면 이름보다 연결 필드를 따라 확인한다 · 리소스가 참조하는 selector·name·claimName 확인. EndpointSlice와 이벤트로 불일치 지점 확인.](image/03_follow_resource_references.png)
+
+**공식 문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
