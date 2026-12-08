@@ -6,19 +6,27 @@ site_dir: .pages-site
 theme:
   name: material
   language: ko
+  icon:
+    logo: material/book-open-page-variant-outline
   palette:
     - media: '(prefers-color-scheme: light)'
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: '(prefers-color-scheme: dark)'
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
     - navigation.sections
+extra_css:
+  - stylesheets/handbook.css
 plugins:
   - search:
       lang:
@@ -26,6 +34,7 @@ plugins:
         - ko
 markdown_extensions:
   - admonition
+  - md_in_html
   - tables
   - pymdownx.details
   - pymdownx.superfences:

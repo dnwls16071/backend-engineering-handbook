@@ -1,8 +1,35 @@
+<div class="handbook-hero" markdown="1">
+
 # Backend Engineering Handbook
 
-💻 백엔드 시스템의 설계·구현·운영을 정리한 학습·실무 위키입니다.
+백엔드 시스템의 설계·구현·운영을 정리한 학습·실무 위키입니다.
 
-Java·Spring, 데이터베이스, 분산 시스템, 클라우드 운영, LLM 애플리케이션을 다룹니다. 업무 중에 생긴 질문과 가까운 문서부터 시작하세요.
+Java·Spring부터 데이터베이스, 분산 시스템, 클라우드 운영, LLM 애플리케이션까지 다룹니다.
+
+<div class="handbook-hero__actions" markdown="1">
+
+[주제별로 시작하기](#handbook-topics) [문제별로 찾아보기](#handbook-problems)
+
+</div>
+
+<div class="handbook-hero__art" aria-hidden="true"><span></span><span></span><span></span></div>
+
+</div>
+
+<div class="handbook-topics" id="handbook-topics" markdown="1">
+
+<h2 id="handbook-topics-title">주제별로 시작하기</h2>
+
+- [시스템 설계](system-design⭐/03_applying_a_system_design_framework.md) 요구사항, 설계 선택과 실패 시나리오
+- [Java·Spring](spring-core/01_object_oriented_design_and_spring.md) 객체지향 설계와 스프링의 역할
+- [데이터베이스](database-performance/01_database_performance_and_query_execution_architecture.md) 쿼리 실행 구조와 병목 분석
+- [메시징·분산 처리](kafka/01_apache_kafka_cluster_and_log_fundamentals.md) Kafka의 로그, 복제, 컨슈머
+- [배포·운영](kubernetes/02_why_kubernetes_makes_production_easier.md) Kubernetes로 애플리케이션 운영하기
+- [LLM 애플리케이션](llm-rag/01_understanding_semantic_search_and_embeddings.md) 의미 기반 검색과 임베딩
+
+</div>
+
+<div id="handbook-problems"></div>
 
 ## 문제별로 찾아보기
 
