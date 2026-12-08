@@ -1,6 +1,6 @@
 # Elasticsearch Text Analysis and Field Mapping
 
-텍스트 분석기는 문자 필터, 토크나이저 한 개, 토큰 필터 순서로 텍스트를 처리한다. 역색인은 분석 후 각 용어가 포함된 문서를 찾을 수 있게 한다. 쿼리 분석기가 검색어를 만드는 방식과 인덱스에 저장된 용어를 함께 확인해야 한다. [텍스트 분석](https://www.elastic.co/docs/manage-data/data-store/text-analysis)
+텍스트 분석기는 문자 필터, 토크나이저 한 개, 토큰 필터 순서로 텍스트를 처리한다. 역색인은 분석 후 각 용어가 포함된 문서를 찾을 수 있게 한다. 쿼리 분석기가 검색어를 만드는 방식과 인덱스에 저장된 용어를 함께 확인해야 한다.
 
 ## 1. 분석기와 역색인
 
@@ -22,7 +22,11 @@ POST /_analyze
 }
 ```
 
-역색인에서 `keyboard`는 이 용어가 들어간 문서 목록으로 연결된다. 전문 검색은 이 목록을 이용한다. 원본 JSON은 `_source`에서 조회하고, 정렬·집계에는 보통 `keyword`나 숫자·날짜의 doc values를 사용한다. [Analyze API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-analyze) · [언어별 분석기](https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer)
+역색인에서 `keyboard`는 이 용어가 들어간 문서 목록으로 연결된다. 전문 검색은 이 목록을 이용한다. 원본 JSON은 `_source`에서 조회하고, 정렬·집계에는 보통 `keyword`나 숫자·날짜의 doc values를 사용한다.
+
+![html_strip이 태그를 제거한 뒤 standard tokenizer가 단어를 분리하고 lowercase가 토큰을 소문자로 바꾼다. 위치를 저장하는 text 필드의 역색인은 용어를 문서 ID와 위치에 연결한다.](image/03_elasticsearch_analyzer_stages_and_postings.png)
+
+**공식 문서** [텍스트 분석](https://www.elastic.co/docs/manage-data/data-store/text-analysis) · [Analyze API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-analyze) · [언어별 분석기](https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer) · [사용자 지정 분석기](https://www.elastic.co/docs/reference/text-analysis/analysis-custom-analyzer) · [HTML strip character filter](https://www.elastic.co/docs/reference/text-analysis/analysis-htmlstrip-charfilter) · [Index options](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/index-options)
 
 ## 2. 매핑, 필드 타입, 템플릿
 
@@ -71,11 +75,11 @@ GET /es-catalog/_search
 {"query":{"range":{"releasedAt":{"gte":"2026-02-01","lt":"2026-03-01"}}}}
 ```
 
-`title`은 전문 검색을, `title.raw`는 같은 값을 변환하지 않고 정렬·집계하는 멀티 필드다. `ignore_above`를 초과한 값은 `_source`에 있어도 해당 `keyword` 필드에 색인되지 않는다. `index:false`는 역색인을 비활성화한다. 필드 타입이 doc values를 지원하고 활성화한 경우 검색 가능 여부와 비용은 타입에 따라 달라진다. 날짜는 지정한 형식으로 파싱해 UTC 기준 타임스탬프로 검색·정렬한다. 인덱스 템플릿은 앞으로 생성하는 인덱스에 적용된다. [매핑](https://www.elastic.co/docs/manage-data/data-store/mapping) · [Multi-fields](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/multi-fields) · [인덱스 템플릿](https://www.elastic.co/docs/manage-data/data-store/templates)
+`title`은 전문 검색을, `title.raw`는 같은 값을 변환하지 않고 정렬·집계하는 멀티 필드다. `ignore_above`를 초과한 값은 `_source`에 있어도 해당 `keyword` 필드에 색인되지 않는다. `index:false`는 역색인을 비활성화한다. 필드 타입이 doc values를 지원하고 활성화한 경우 검색 가능 여부와 비용은 타입에 따라 달라진다. 날짜는 지정한 형식으로 파싱해 UTC 기준 타임스탬프로 검색·정렬한다. 인덱스 템플릿은 앞으로 생성하는 인덱스에 적용된다.
 
 ![카탈로그 텍스트 분석과 역색인, doc values, _source의 차이](image/03_elasticsearch_analysis_postings_and_doc_values.png)
 
-그림의 근거 · [텍스트 분석](https://www.elastic.co/docs/manage-data/data-store/text-analysis) · [Doc values](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values) · [멀티 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/multi-fields) · [_source 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-source-field)
+**공식 문서** [매핑](https://www.elastic.co/docs/manage-data/data-store/mapping) · [Multi-fields](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/multi-fields) · [인덱스 템플릿](https://www.elastic.co/docs/manage-data/data-store/templates) · [텍스트 분석](https://www.elastic.co/docs/manage-data/data-store/text-analysis) · [Doc values](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values) · [_source 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-source-field)
 
 ## 3. 동적 매핑과 매핑 변경
 
@@ -122,8 +126,8 @@ POST /_aliases
 }
 ```
 
-운영 중 전환할 때는 재색인 시작 이후 들어온 변경도 새 인덱스에 반영할 방법을 마련한다. 별칭 전환은 하나의 요청으로 적용한다. [Dynamic mapping](https://www.elastic.co/docs/manage-data/data-store/mapping/dynamic-mapping) · [Reindex API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex) · [Aliases](https://www.elastic.co/docs/manage-data/data-store/aliases)
+운영 중 전환할 때는 재색인 시작 이후 들어온 변경도 새 인덱스에 반영할 방법을 마련한다. 별칭 전환은 하나의 요청으로 적용한다.
 
 ![새 매핑 적용부터 재색인 검증과 단일 요청 별칭 전환까지의 흐름](image/03_elasticsearch_reindex_and_alias_cutover.png)
 
-그림의 근거 · [Reindex API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex) · [별칭 갱신](https://www.elastic.co/docs/manage-data/data-store/aliases)
+**공식 문서** [Dynamic mapping](https://www.elastic.co/docs/manage-data/data-store/mapping/dynamic-mapping) · [Reindex API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex) · [Aliases](https://www.elastic.co/docs/manage-data/data-store/aliases)
