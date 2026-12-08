@@ -6,6 +6,10 @@
 - **Throughput은 얼마나 많은 요청을 처리하는지, Latency는 요청에 얼마나 빨리 응답하는지를 나타낸다.**
 - 두 지표를 함께 보면 시스템의 처리 능력과 사용자가 경험하는 응답 속도를 구분해 이해할 수 있다.
 
+![테스트 API의 요청 수와 각 응답 시간을 모아 동일한 구간의 처리량과 지연을 읽는 예](image/01_observe_throughput_latency_and_error_rate.png)
+
+**공식 문서** [Grafana k6 내장 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/) · [AWS Well-Architected 부하 테스트](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp02.html)
+
 ## 2. 처리량(Throughput)
 
 - 단위 시간에 시스템이 처리하는 요청이나 작업의 수이다.
@@ -19,6 +23,10 @@
 
 - 트랜잭션 하나가 요청 하나에 대응하면 TPS와 RPS를 같은 값으로 볼 수 있다.
 - 트랜잭션 하나에 여러 요청이 포함되면 두 수치가 달라질 수 있으므로 측정 단위를 확인한다.
+
+![한 업무를 여러 API 요청으로 수행할 때 HTTP 요청과 완료한 업무를 서로 다른 카운터로 집계하는 예](image/01_count_http_requests_and_business_transactions.png)
+
+**공식 문서** [Grafana k6 내장 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/) · [Grafana k6 사용자 지정 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/create-custom-metrics/)
 
 ## 3. 지연 시간(Latency)
 
@@ -37,6 +45,10 @@
 
 - **Throughput은 처리한 양을, Latency는 요청 한 건에 걸린 시간을 설명한다.**
 
+![HTTP 요청을 전송하고 첫 응답 바이트를 기다린 뒤 본문을 수신하는 시간을 합쳐 요청 지연을 측정하는 예](image/01_measure_http_duration_and_compare_percentiles.png)
+
+**공식 문서** [Grafana k6 내장 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/) · [Google SRE 핵심 관측 지표](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
+
 ## 4. 부하 테스트 도구 k6
 
 - k6는 시스템에 많은 요청을 보내 성능을 측정하는 부하 테스트 도구이다.
@@ -45,7 +57,7 @@
 
 ![Grafana k6가 Spring Boot 상품 API에 HTTP 요청을 보내는 예시. 요청률과 p95 응답 소요 시간, 오류율을 함께 읽고 업무 TPS는 별도로 집계한다. http_req_duration에는 요청 전송과 첫 바이트 대기, 응답 수신을 포함한다.](image/01_read_load_test_metrics.png)
 
-그림의 근거 · [Grafana k6 내장 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/) · [Grafana k6 사용자 지정 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/create-custom-metrics/) · [Grafana k6 임계값](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
+**공식 문서** [Grafana k6 내장 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/) · [Grafana k6 사용자 지정 지표](https://grafana.com/docs/k6/latest/using-k6/metrics/create-custom-metrics/) · [Grafana k6 임계값](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
 
 ## 5. 도구 사용보다 중요한 역량
 
@@ -53,3 +65,7 @@
 - 처음에는 도구 하나를 골라 요청을 발생시키고 결과를 해석하는 방법을 익힌다.
 - 여러 도구의 사용법을 나열하기보다, 어떤 부하를 주었고 어떤 결과를 관찰했으며 무엇을 개선했는지 설명할 수 있어야 한다.
 - 실제 테스트와 결과 해석, 성능 개선을 반복하며 경험을 쌓는다.
+
+![요청과 관측 조건을 기록한 뒤 병목 후보에 대한 변경을 적용하고 같은 부하로 검증하는 흐름](image/01_interpret_measurement_and_retest_one_change.png)
+
+**공식 문서** [AWS Well-Architected 부하 테스트](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp02.html) · [Grafana k6 임계값](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
