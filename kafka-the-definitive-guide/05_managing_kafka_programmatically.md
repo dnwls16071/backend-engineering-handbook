@@ -150,8 +150,7 @@ forEach(System.out::println);
 
 ## 4. 설정 관리
 
-`ConfigResource` 객체로 설정을 관리할 수 있다. 설정 가능한 자원에는 브로커, 브로커 로거, 토픽이
-있다. [Kafka · ConfigResource.Type](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/config/ConfigResource.Type.html)
+`ConfigResource` 객체로 설정을 관리할 수 있다. 설정 가능한 자원에는 브로커, 브로커 로거, 토픽이 있다.
 브로커 설정과 브로커 로깅 설정을 확인하거나 변경할 때는 보통 `kafka-configs.sh` 또는 다른 카프카 관리 도구를 사용한다. 애플리케이션에서 사용하는 토픽의 설정을 확인하거나 수정하는 일도 흔하다.
 
 예를 들어 많은 애플리케이션은 올바른 동작을 위해 압착이 설정된 토픽을 사용한다.
