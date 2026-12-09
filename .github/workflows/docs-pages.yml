@@ -44,6 +44,7 @@ jobs:
                   target = docs_dir / source
               elif (
                   len(source.parts) > 1
+                  and source.parts[0] != "wiki"
                   and not any(part.startswith(".") for part in source.parts)
                   and source.name.lower() not in {"agents.md", "claude.md"}
                   and source.suffix.lower() in image_suffixes | {".md"}

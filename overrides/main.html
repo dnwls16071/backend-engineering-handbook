@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if page and page.is_homepage %}
+{% set search = config.plugins.get("material/search") %}
+{% set search_button %}
+{% if search and search.config.enabled %}
+<button aria-keyshortcuts="/" class="handbook-home__search" data-handbook-search hidden type="button">
+          <span aria-hidden="true" class="handbook-home__icon">
+            {% include ".icons/material/magnify.svg" %}
+          </span>
+    <span>문서 검색</span>
+    <kbd aria-hidden="true">/</kbd>
+</button>
+{% endif %}
+{% endset %}
+<div class="handbook-home">
+    {{ super() | replace("<!-- handbook-home-search --> ", search_button) }}
+</div>
+{% else %}
+{% if page and page.parent and nav.homepage %}
+<nav aria-label="문서 경로" class="handbook-path">
+    <ol>
+        <li><a href="{{ nav.homepage.url | url }}">홈</a></li>
+        {% for section in page.ancestors | reverse %}
+        <li>{{ section.title }}</li>
+        {% endfor %}
+    </ol>
+</nav>
+{% endif %}
+{{ super() }}
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+{% if page and page.is_homepage %}
+<script>
+    {
+        const button = document.querySelector('[data-handbook-search]');
+        const headerSearch = document.querySelector('.md-header label[for="__search"]');
+        const toggle = document.getElementById('__search');
+
+        if (button && headerSearch && toggle) {
+            let openedFromHome = false;
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                openedFromHome = true;
+                headerSearch.click();
+            });
+            toggle.addEventListener('change', () => {
+                if (toggle.checked || !openedFromHome) return;
+                openedFromHome = false;
+                requestAnimationFrame(() => {
+                    if (!toggle.checked && document.activeElement === document.body) button.focus();
+                });
+            });
+        }
+    }
+</script>
+{% endif %}
+{% endblock %}

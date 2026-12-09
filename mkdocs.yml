@@ -5,6 +5,7 @@ docs_dir: .pages-docs
 site_dir: .pages-site
 theme:
   name: material
+  custom_dir: overrides
   language: ko
   icon:
     logo: material/book-open-page-variant-outline
@@ -24,7 +25,10 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
-    - navigation.sections
+    - content.code.copy
+    - toc.follow
+    - search.suggest
+    - search.highlight
 extra_css:
   - stylesheets/handbook.css
 plugins:
