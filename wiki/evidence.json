@@ -22279,36 +22279,6 @@
   },
   {
     "page": "docker/01_operating_docker_images_and_containers.md",
-    "claim": "그림의 근거 · [Alpine 3.23 태그](https://raw.githubusercontent.com/docker-library/official-images/master/library/alpine) · [멀티플랫폼 선택](https://docs.docker.com/build/building/multi-platform/) · [다이제스트로 이미지 지정](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Hub의 Alpine 3.23 멀티플랫폼 이미지 예시. amd64와 arm64는 지원 플랫폼 일부이며, digest 값 자체는 예시.",
-    "source": {
-      "url": "https://raw.githubusercontent.com/docker-library/official-images/master/library/alpine",
-      "locator": "Tags: 3.23 항목의 Architectures: amd64 및 arm64v8"
-    }
-  },
-  {
-    "page": "docker/01_operating_docker_images_and_containers.md",
-    "claim": "그림의 근거 · [Alpine 3.23 태그](https://raw.githubusercontent.com/docker-library/official-images/master/library/alpine) · [멀티플랫폼 선택](https://docs.docker.com/build/building/multi-platform/) · [다이제스트로 이미지 지정](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Hub의 Alpine 3.23 멀티플랫폼 이미지 예시. amd64와 arm64는 지원 플랫폼 일부이며, digest 값 자체는 예시.",
-    "source": {
-      "url": "https://docs.docker.com/build/building/multi-platform/",
-      "locator": "Difference between single-platform and multi-platform images"
-    }
-  },
-  {
-    "page": "docker/01_operating_docker_images_and_containers.md",
-    "claim": "그림의 근거 · [Alpine 3.23 태그](https://raw.githubusercontent.com/docker-library/official-images/master/library/alpine) · [멀티플랫폼 선택](https://docs.docker.com/build/building/multi-platform/) · [다이제스트로 이미지 지정](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Hub의 Alpine 3.23 멀티플랫폼 이미지 예시. amd64와 arm64는 지원 플랫폼 일부이며, digest 값 자체는 예시.",
-    "source": {
-      "url": "https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier",
-      "locator": "Pull an image by digest (immutable identifier)"
-    }
-  },
-  {
-    "page": "docker/01_operating_docker_images_and_containers.md",
     "claim": "![공유 이미지 레이어와 컨테이너별 쓰기 레이어, 생성·시작·종료·제거 상태 전이](image/01_docker_image_layers_and_container_lifecycle.png)",
     "checked_on": "2026-11-22",
     "applies_to": "Docker Engine의 일반 Linux 컨테이너. 마운트되지 않은 쓰기 레이어를 표시하며, 두 컨테이너가 같은 로컬 이미지에서 생성된 경우.",
@@ -22348,46 +22318,6 @@
     }
   },
   {
-    "page": "docker/01_operating_docker_images_and_containers.md",
-    "claim": "그림의 근거 · [이미지와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/) · [컨테이너 생성](https://docs.docker.com/reference/cli/docker/container/create/) · [실행 및 자동 제거](https://docs.docker.com/engine/containers/run/) · [컨테이너 재시작](https://docs.docker.com/reference/cli/docker/container/start/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Engine의 일반 Linux 컨테이너. 마운트되지 않은 쓰기 레이어를 표시하며, 두 컨테이너가 같은 로컬 이미지에서 생성된 경우.",
-    "source": {
-      "url": "https://docs.docker.com/engine/storage/drivers/",
-      "locator": "Container and layers"
-    }
-  },
-  {
-    "page": "docker/01_operating_docker_images_and_containers.md",
-    "claim": "그림의 근거 · [이미지와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/) · [컨테이너 생성](https://docs.docker.com/reference/cli/docker/container/create/) · [실행 및 자동 제거](https://docs.docker.com/engine/containers/run/) · [컨테이너 재시작](https://docs.docker.com/reference/cli/docker/container/start/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Engine의 일반 Linux 컨테이너. 마운트되지 않은 쓰기 레이어를 표시하며, 두 컨테이너가 같은 로컬 이미지에서 생성된 경우.",
-    "source": {
-      "url": "https://docs.docker.com/reference/cli/docker/container/create/",
-      "locator": "Created state and writable container layer"
-    }
-  },
-  {
-    "page": "docker/01_operating_docker_images_and_containers.md",
-    "claim": "그림의 근거 · [이미지와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/) · [컨테이너 생성](https://docs.docker.com/reference/cli/docker/container/create/) · [실행 및 자동 제거](https://docs.docker.com/engine/containers/run/) · [컨테이너 재시작](https://docs.docker.com/reference/cli/docker/container/start/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Engine의 일반 Linux 컨테이너. 마운트되지 않은 쓰기 레이어를 표시하며, 두 컨테이너가 같은 로컬 이미지에서 생성된 경우.",
-    "source": {
-      "url": "https://docs.docker.com/engine/containers/run/",
-      "locator": "Foreground and background 및 --rm"
-    }
-  },
-  {
-    "page": "docker/01_operating_docker_images_and_containers.md",
-    "claim": "그림의 근거 · [이미지와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/) · [컨테이너 생성](https://docs.docker.com/reference/cli/docker/container/create/) · [실행 및 자동 제거](https://docs.docker.com/engine/containers/run/) · [컨테이너 재시작](https://docs.docker.com/reference/cli/docker/container/start/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Engine의 일반 Linux 컨테이너. 마운트되지 않은 쓰기 레이어를 표시하며, 두 컨테이너가 같은 로컬 이미지에서 생성된 경우.",
-    "source": {
-      "url": "https://docs.docker.com/reference/cli/docker/container/start/",
-      "locator": "Start one or more stopped containers"
-    }
-  },
-  {
     "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
     "claim": "![Docker 호스트에 게시한 포트를 MySQL 3306으로 연결하고 첫 초기화에 환경 변수를 전달하는 방식](image/02_docker_published_ports_and_mysql_initialization.png)",
     "checked_on": "2026-11-22",
@@ -22410,36 +22340,6 @@
   {
     "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
     "claim": "![Docker 호스트에 게시한 포트를 MySQL 3306으로 연결하고 첫 초기화에 환경 변수를 전달하는 방식](image/02_docker_published_ports_and_mysql_initialization.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Engine의 TCP 포트 게시 예제, MySQL Docker Official Image 8.4. 컨테이너 내부에서는 별도의 루프백 주소 사용.",
-    "source": {
-      "url": "https://docs.docker.com/reference/cli/docker/container/run/#env",
-      "locator": "Set environment variables (-e, --env, --env-file)"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [호스트 주소와 포트 게시](https://docs.docker.com/engine/network/port-publishing/) · [MySQL 공식 이미지](https://hub.docker.com/_/mysql) · [실행 환경 변수](https://docs.docker.com/reference/cli/docker/container/run/#env)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Engine의 TCP 포트 게시 예제, MySQL Docker Official Image 8.4. 컨테이너 내부에서는 별도의 루프백 주소 사용.",
-    "source": {
-      "url": "https://docs.docker.com/engine/network/port-publishing/",
-      "locator": "Publishing ports 및 localhost bind address"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [호스트 주소와 포트 게시](https://docs.docker.com/engine/network/port-publishing/) · [MySQL 공식 이미지](https://hub.docker.com/_/mysql) · [실행 환경 변수](https://docs.docker.com/reference/cli/docker/container/run/#env)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Docker Engine의 TCP 포트 게시 예제, MySQL Docker Official Image 8.4. 컨테이너 내부에서는 별도의 루프백 주소 사용.",
-    "source": {
-      "url": "https://hub.docker.com/_/mysql",
-      "locator": "Environment Variables 및 Using an existing database directory"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [호스트 주소와 포트 게시](https://docs.docker.com/engine/network/port-publishing/) · [MySQL 공식 이미지](https://hub.docker.com/_/mysql) · [실행 환경 변수](https://docs.docker.com/reference/cli/docker/container/run/#env)",
     "checked_on": "2026-11-22",
     "applies_to": "Docker Engine의 TCP 포트 게시 예제, MySQL Docker Official Image 8.4. 컨테이너 내부에서는 별도의 루프백 주소 사용.",
     "source": {
@@ -22479,36 +22379,6 @@
   },
   {
     "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [쓰기 레이어의 수명](https://docs.docker.com/engine/storage/drivers/) · [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/) · [볼륨 수명](https://docs.docker.com/engine/storage/volumes/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Linux 컨테이너의 일반 스토리지 사용. 첫 행은 마운트하지 않은 경로, 마지막 행은 MySQL 8.4에 같은 이름 있는 볼륨을 재마운트.",
-    "source": {
-      "url": "https://docs.docker.com/engine/storage/drivers/",
-      "locator": "Container and layers"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [쓰기 레이어의 수명](https://docs.docker.com/engine/storage/drivers/) · [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/) · [볼륨 수명](https://docs.docker.com/engine/storage/volumes/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Linux 컨테이너의 일반 스토리지 사용. 첫 행은 마운트하지 않은 경로, 마지막 행은 MySQL 8.4에 같은 이름 있는 볼륨을 재마운트.",
-    "source": {
-      "url": "https://docs.docker.com/engine/storage/bind-mounts/",
-      "locator": "Host path, readonly 옵션"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [쓰기 레이어의 수명](https://docs.docker.com/engine/storage/drivers/) · [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/) · [볼륨 수명](https://docs.docker.com/engine/storage/volumes/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "Linux 컨테이너의 일반 스토리지 사용. 첫 행은 마운트하지 않은 경로, 마지막 행은 MySQL 8.4에 같은 이름 있는 볼륨을 재마운트.",
-    "source": {
-      "url": "https://docs.docker.com/engine/storage/volumes/",
-      "locator": "A volume’s lifecycle"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
     "claim": "![빌드 컨텍스트 선택부터 BuildKit 캐시 재사용과 멀티 스테이지의 HTML 복사까지](image/02_docker_build_context_cache_and_multistage.png)",
     "checked_on": "2026-11-22",
     "applies_to": "문서의 일반 COPY 명령을 쓴 빌드 예제. 동일한 빌더 캐시와 기반 이미지가 유지되며 title.txt 입력만 바뀐 두 번째 빌드.",
@@ -22530,36 +22400,6 @@
   {
     "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
     "claim": "![빌드 컨텍스트 선택부터 BuildKit 캐시 재사용과 멀티 스테이지의 HTML 복사까지](image/02_docker_build_context_cache_and_multistage.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 일반 COPY 명령을 쓴 빌드 예제. 동일한 빌더 캐시와 기반 이미지가 유지되며 title.txt 입력만 바뀐 두 번째 빌드.",
-    "source": {
-      "url": "https://docs.docker.com/build/building/multi-stage/",
-      "locator": "Use multi-stage builds 및 COPY --from"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [빌드 컨텍스트와 제외 규칙](https://docs.docker.com/build/concepts/context/) · [빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [멀티 스테이지](https://docs.docker.com/build/building/multi-stage/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 일반 COPY 명령을 쓴 빌드 예제. 동일한 빌더 캐시와 기반 이미지가 유지되며 title.txt 입력만 바뀐 두 번째 빌드.",
-    "source": {
-      "url": "https://docs.docker.com/build/concepts/context/",
-      "locator": "Filesystem build contexts 및 .dockerignore files"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [빌드 컨텍스트와 제외 규칙](https://docs.docker.com/build/concepts/context/) · [빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [멀티 스테이지](https://docs.docker.com/build/building/multi-stage/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 일반 COPY 명령을 쓴 빌드 예제. 동일한 빌더 캐시와 기반 이미지가 유지되며 title.txt 입력만 바뀐 두 번째 빌드.",
-    "source": {
-      "url": "https://docs.docker.com/build/cache/invalidation/",
-      "locator": "General rules 및 downstream steps"
-    }
-  },
-  {
-    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
-    "claim": "그림의 근거 · [빌드 컨텍스트와 제외 규칙](https://docs.docker.com/build/concepts/context/) · [빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [멀티 스테이지](https://docs.docker.com/build/building/multi-stage/)",
     "checked_on": "2026-11-22",
     "applies_to": "문서의 일반 COPY 명령을 쓴 빌드 예제. 동일한 빌더 캐시와 기반 이미지가 유지되며 title.txt 입력만 바뀐 두 번째 빌드.",
     "source": {
@@ -22609,46 +22449,6 @@
   },
   {
     "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
-    "claim": "그림의 근거 · [브리지의 이름 확인](https://docs.docker.com/engine/network/drivers/bridge/) · [호스트 네트워크](https://docs.docker.com/engine/network/drivers/host/) · [None 드라이버](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop 네트워크](https://docs.docker.com/desktop/features/networking/networking-how-tos/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "일반 Linux Docker Engine, 기본 bridge는 수동 링크 없이 사용. Docker Desktop의 브리지는 Linux 컨테이너를 실행하는 VM에 위치.",
-    "source": {
-      "url": "https://docs.docker.com/engine/network/drivers/bridge/",
-      "locator": "Differences between user-defined bridges and the default bridge"
-    }
-  },
-  {
-    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
-    "claim": "그림의 근거 · [브리지의 이름 확인](https://docs.docker.com/engine/network/drivers/bridge/) · [호스트 네트워크](https://docs.docker.com/engine/network/drivers/host/) · [None 드라이버](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop 네트워크](https://docs.docker.com/desktop/features/networking/networking-how-tos/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "일반 Linux Docker Engine, 기본 bridge는 수동 링크 없이 사용. Docker Desktop의 브리지는 Linux 컨테이너를 실행하는 VM에 위치.",
-    "source": {
-      "url": "https://docs.docker.com/engine/network/drivers/host/",
-      "locator": "Host network driver 및 published ports"
-    }
-  },
-  {
-    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
-    "claim": "그림의 근거 · [브리지의 이름 확인](https://docs.docker.com/engine/network/drivers/bridge/) · [호스트 네트워크](https://docs.docker.com/engine/network/drivers/host/) · [None 드라이버](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop 네트워크](https://docs.docker.com/desktop/features/networking/networking-how-tos/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "일반 Linux Docker Engine, 기본 bridge는 수동 링크 없이 사용. Docker Desktop의 브리지는 Linux 컨테이너를 실행하는 VM에 위치.",
-    "source": {
-      "url": "https://docs.docker.com/engine/network/drivers/none/",
-      "locator": "Loopback device"
-    }
-  },
-  {
-    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
-    "claim": "그림의 근거 · [브리지의 이름 확인](https://docs.docker.com/engine/network/drivers/bridge/) · [호스트 네트워크](https://docs.docker.com/engine/network/drivers/host/) · [None 드라이버](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop 네트워크](https://docs.docker.com/desktop/features/networking/networking-how-tos/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "일반 Linux Docker Engine, 기본 bridge는 수동 링크 없이 사용. Docker Desktop의 브리지는 Linux 컨테이너를 실행하는 VM에 위치.",
-    "source": {
-      "url": "https://docs.docker.com/desktop/features/networking/networking-how-tos/",
-      "locator": "There is no docker0 bridge on the host"
-    }
-  },
-  {
-    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
     "claim": "![web 헬스체크 이후의 Compose 시작 순서와 컨테이너 내부 서비스 DNS 및 호스트 포트 게시 경로](image/03_docker_compose_readiness_and_network_paths.png)",
     "checked_on": "2026-11-22",
     "applies_to": "문서의 Docker Compose 프로젝트 기본 브리지 실습. web에 service_healthy를 요구하며 호스트 경로는 ports를 추가했을 때만 표시.",
@@ -22670,36 +22470,6 @@
   {
     "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
     "claim": "![web 헬스체크 이후의 Compose 시작 순서와 컨테이너 내부 서비스 DNS 및 호스트 포트 게시 경로](image/03_docker_compose_readiness_and_network_paths.png)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Docker Compose 프로젝트 기본 브리지 실습. web에 service_healthy를 요구하며 호스트 경로는 ports를 추가했을 때만 표시.",
-    "source": {
-      "url": "https://docs.docker.com/engine/network/port-publishing/",
-      "locator": "Host address mapping"
-    }
-  },
-  {
-    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
-    "claim": "그림의 근거 · [Compose 시작 조건](https://docs.docker.com/compose/how-tos/startup-order/) · [Compose 서비스 DNS와 포트](https://docs.docker.com/compose/how-tos/networking/) · [포트 게시](https://docs.docker.com/engine/network/port-publishing/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Docker Compose 프로젝트 기본 브리지 실습. web에 service_healthy를 요구하며 호스트 경로는 ports를 추가했을 때만 표시.",
-    "source": {
-      "url": "https://docs.docker.com/compose/how-tos/startup-order/",
-      "locator": "Control startup 및 service_healthy"
-    }
-  },
-  {
-    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
-    "claim": "그림의 근거 · [Compose 시작 조건](https://docs.docker.com/compose/how-tos/startup-order/) · [Compose 서비스 DNS와 포트](https://docs.docker.com/compose/how-tos/networking/) · [포트 게시](https://docs.docker.com/engine/network/port-publishing/)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 Docker Compose 프로젝트 기본 브리지 실습. web에 service_healthy를 요구하며 호스트 경로는 ports를 추가했을 때만 표시.",
-    "source": {
-      "url": "https://docs.docker.com/compose/how-tos/networking/",
-      "locator": "By default Compose sets up a single network 및 HOST_PORT / CONTAINER_PORT"
-    }
-  },
-  {
-    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
-    "claim": "그림의 근거 · [Compose 시작 조건](https://docs.docker.com/compose/how-tos/startup-order/) · [Compose 서비스 DNS와 포트](https://docs.docker.com/compose/how-tos/networking/) · [포트 게시](https://docs.docker.com/engine/network/port-publishing/)",
     "checked_on": "2026-11-22",
     "applies_to": "문서의 Docker Compose 프로젝트 기본 브리지 실습. web에 service_healthy를 요구하며 호스트 경로는 ports를 추가했을 때만 표시.",
     "source": {
@@ -22758,53 +22528,453 @@
     }
   },
   {
-    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
-    "claim": "그림의 근거 · [GHCR 게시 권한](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Step 상태 조건](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions) · [게시 이미지 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Job 출력 전달](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [이미지 digest로 pull](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 GitHub Actions 단일 플랫폼 예제. 기본 Step 성공 조건과 GHCR에 게시할 권한이 있는 publish Job을 전제로 함.",
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![Docker Hub의 Overview에서 이미지 배포 정보와 사용법을 읽고 Tags에서 버전과 플랫폼을 확인한다. docker.io/library/alpine:3.23은 레지스트리, 네임스페이스, 저장소, 태그를 드러내며 alpine:3.23으로 줄여 쓸 수 있다.](image/01_docker_hub_image_reference_and_selection.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 1. Docker Hub에서 이미지 선택하기",
     "source": {
-      "url": "https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images",
-      "locator": "Publishing images to GitHub Packages, GITHUB_TOKEN 및 packages: write"
+      "url": "https://hub.docker.com/_/alpine",
+      "locator": "Alpine 공식 이미지"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![Docker Hub의 Overview에서 이미지 배포 정보와 사용법을 읽고 Tags에서 버전과 플랫폼을 확인한다. docker.io/library/alpine:3.23은 레지스트리, 네임스페이스, 저장소, 태그를 드러내며 alpine:3.23으로 줄여 쓸 수 있다.](image/01_docker_hub_image_reference_and_selection.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 1. Docker Hub에서 이미지 선택하기",
+    "source": {
+      "url": "https://hub.docker.com/_/alpine/tags",
+      "locator": "Alpine 태그"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![Docker Hub의 Overview에서 이미지 배포 정보와 사용법을 읽고 Tags에서 버전과 플랫폼을 확인한다. docker.io/library/alpine:3.23은 레지스트리, 네임스페이스, 저장소, 태그를 드러내며 alpine:3.23으로 줄여 쓸 수 있다.](image/01_docker_hub_image_reference_and_selection.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 1. Docker Hub에서 이미지 선택하기",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/image/tag/",
+      "locator": "이미지 참조와 태그"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![Docker Hub의 Overview에서 이미지 배포 정보와 사용법을 읽고 Tags에서 버전과 플랫폼을 확인한다. docker.io/library/alpine:3.23은 레지스트리, 네임스페이스, 저장소, 태그를 드러내며 alpine:3.23으로 줄여 쓸 수 있다.](image/01_docker_hub_image_reference_and_selection.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 1. Docker Hub에서 이미지 선택하기",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/image/pull/",
+      "locator": "이미지 내려받기"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![Docker Hub의 Overview에서 이미지 배포 정보와 사용법을 읽고 Tags에서 버전과 플랫폼을 확인한다. docker.io/library/alpine:3.23은 레지스트리, 네임스페이스, 저장소, 태그를 드러내며 alpine:3.23으로 줄여 쓸 수 있다.](image/01_docker_hub_image_reference_and_selection.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 1. Docker Hub에서 이미지 선택하기",
+    "source": {
+      "url": "https://docs.docker.com/docker-hub/image-library/trusted-content/",
+      "locator": "Docker Hub 신뢰 콘텐츠"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker image tag 전후 로컬 이미지 ID와 저장 레이어는 같다. 실습용 태그를 지우면 alpine:3.23 참조는 남는다. 레이어 재사용과 빌드 단계별 캐시의 관계도 구분한다.](image/01_docker_image_tag_references_and_layer_reuse.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 3. 이미지 레이어, 캐시, 태그 정리",
+    "source": {
+      "url": "https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/",
+      "locator": "이미지 레이어와 빌드 캐시"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker image tag 전후 로컬 이미지 ID와 저장 레이어는 같다. 실습용 태그를 지우면 alpine:3.23 참조는 남는다. 레이어 재사용과 빌드 단계별 캐시의 관계도 구분한다.](image/01_docker_image_tag_references_and_layer_reuse.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 3. 이미지 레이어, 캐시, 태그 정리",
+    "source": {
+      "url": "https://docs.docker.com/build/cache/invalidation/",
+      "locator": "캐시 무효화"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker image tag 전후 로컬 이미지 ID와 저장 레이어는 같다. 실습용 태그를 지우면 alpine:3.23 참조는 남는다. 레이어 재사용과 빌드 단계별 캐시의 관계도 구분한다.](image/01_docker_image_tag_references_and_layer_reuse.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 3. 이미지 레이어, 캐시, 태그 정리",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/image/rm/",
+      "locator": "이미지 삭제"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker image tag 전후 로컬 이미지 ID와 저장 레이어는 같다. 실습용 태그를 지우면 alpine:3.23 참조는 남는다. 레이어 재사용과 빌드 단계별 캐시의 관계도 구분한다.](image/01_docker_image_tag_references_and_layer_reuse.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 3. 이미지 레이어, 캐시, 태그 정리",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/image/ls/",
+      "locator": "이미지 목록 필터"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker image tag 전후 로컬 이미지 ID와 저장 레이어는 같다. 실습용 태그를 지우면 alpine:3.23 참조는 남는다. 레이어 재사용과 빌드 단계별 캐시의 관계도 구분한다.](image/01_docker_image_tag_references_and_layer_reuse.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 3. 이미지 레이어, 캐시, 태그 정리",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/image/prune/",
+      "locator": "이미지 정리 범위"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![포그라운드는 현재 터미널에서 표준 출력을 보고 --rm이 종료된 컨테이너를 지운다. -d는 터미널에 컨테이너 ID를 먼저 돌려주며, 종료한 컨테이너의 종료 코드는 wait로, 표준 출력은 logs로 확인한다.](image/01_docker_foreground_detach_and_exit_timing.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 4. 포그라운드와 백그라운드 실행",
+    "source": {
+      "url": "https://docs.docker.com/engine/containers/run/",
+      "locator": "컨테이너 실행 모드"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![포그라운드는 현재 터미널에서 표준 출력을 보고 --rm이 종료된 컨테이너를 지운다. -d는 터미널에 컨테이너 ID를 먼저 돌려주며, 종료한 컨테이너의 종료 코드는 wait로, 표준 출력은 logs로 확인한다.](image/01_docker_foreground_detach_and_exit_timing.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 4. 포그라운드와 백그라운드 실행",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/ls/",
+      "locator": "컨테이너 목록"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![포그라운드는 현재 터미널에서 표준 출력을 보고 --rm이 종료된 컨테이너를 지운다. -d는 터미널에 컨테이너 ID를 먼저 돌려주며, 종료한 컨테이너의 종료 코드는 wait로, 표준 출력은 logs로 확인한다.](image/01_docker_foreground_detach_and_exit_timing.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 4. 포그라운드와 백그라운드 실행",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/wait/",
+      "locator": "종료 대기"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![포그라운드는 현재 터미널에서 표준 출력을 보고 --rm이 종료된 컨테이너를 지운다. -d는 터미널에 컨테이너 ID를 먼저 돌려주며, 종료한 컨테이너의 종료 코드는 wait로, 표준 출력은 logs로 확인한다.](image/01_docker_foreground_detach_and_exit_timing.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 4. 포그라운드와 백그라운드 실행",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/logs/",
+      "locator": "컨테이너 로그"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker exec는 worker에 새 프로세스를 시작하고 docker cp는 그 컨테이너의 파일을 호스트에 복사한다. docker attach는 shell_box의 기존 주 프로세스 입출력에 연결하고 분리해도 그 셸은 계속 실행된다.](image/01_docker_exec_attach_and_cp_boundaries.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 6. 실행 중인 컨테이너 조사와 정리",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/exec/",
+      "locator": "컨테이너에서 명령 실행"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker exec는 worker에 새 프로세스를 시작하고 docker cp는 그 컨테이너의 파일을 호스트에 복사한다. docker attach는 shell_box의 기존 주 프로세스 입출력에 연결하고 분리해도 그 셸은 계속 실행된다.](image/01_docker_exec_attach_and_cp_boundaries.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 6. 실행 중인 컨테이너 조사와 정리",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/cp/",
+      "locator": "컨테이너 파일 복사"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker exec는 worker에 새 프로세스를 시작하고 docker cp는 그 컨테이너의 파일을 호스트에 복사한다. docker attach는 shell_box의 기존 주 프로세스 입출력에 연결하고 분리해도 그 셸은 계속 실행된다.](image/01_docker_exec_attach_and_cp_boundaries.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 6. 실행 중인 컨테이너 조사와 정리",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/attach/",
+      "locator": "컨테이너에 연결하고 분리하기"
+    }
+  },
+  {
+    "page": "docker/01_operating_docker_images_and_containers.md",
+    "claim": "![docker exec는 worker에 새 프로세스를 시작하고 docker cp는 그 컨테이너의 파일을 호스트에 복사한다. docker attach는 shell_box의 기존 주 프로세스 입출력에 연결하고 분리해도 그 셸은 계속 실행된다.](image/01_docker_exec_attach_and_cp_boundaries.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine · Alpine 3.23 실습 · 6. 실행 중인 컨테이너 조사와 정리",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/rm/",
+      "locator": "컨테이너 삭제"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![EXPOSE 80은 이미지 메타데이터다. docker run --publish 127.0.0.1::80은 호스트의 할당 포트를 컨테이너 80번에 연결한다. Nginx가 컨테이너에서 80번을 열고 요청을 처리한다.](image/02_docker_expose_publish_and_listen.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 1. 호스트 포트와 컨테이너 포트 매핑",
+    "source": {
+      "url": "https://docs.docker.com/engine/network/port-publishing/",
+      "locator": "포트 게시와 매핑"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![EXPOSE 80은 이미지 메타데이터다. docker run --publish 127.0.0.1::80은 호스트의 할당 포트를 컨테이너 80번에 연결한다. Nginx가 컨테이너에서 80번을 열고 요청을 처리한다.](image/02_docker_expose_publish_and_listen.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 1. 호스트 포트와 컨테이너 포트 매핑",
+    "source": {
+      "url": "https://docs.docker.com/reference/dockerfile/#expose",
+      "locator": "Dockerfile EXPOSE (#expose)"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![EXPOSE 80은 이미지 메타데이터다. docker run --publish 127.0.0.1::80은 호스트의 할당 포트를 컨테이너 80번에 연결한다. Nginx가 컨테이너에서 80번을 열고 요청을 처리한다.](image/02_docker_expose_publish_and_listen.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 1. 호스트 포트와 컨테이너 포트 매핑",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/container/port/",
+      "locator": "게시 포트 조회"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![원래 컨테이너의 쓰기 레이어에 /tmp/layer.txt를 만든 뒤 stop과 start를 하면 파일이 남는다. rm으로 컨테이너를 삭제한 뒤 같은 이름과 이미지로 새로 만들면 새로운 쓰기 레이어여서 파일이 없다.](image/02_docker_writable_layer_stop_remove_and_recreate.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 3. 컨테이너 쓰기 레이어의 수명",
+    "source": {
+      "url": "https://docs.docker.com/engine/storage/drivers/",
+      "locator": "이미지 레이어와 컨테이너 레이어"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![호스트의 shared/message.txt를 컨테이너의 /shared/message.txt로 읽기 전용 연결한다. 호스트가 파일을 version 1에서 version 2로 바꾸면 다음 컨테이너는 새 내용을 읽는다. 이름 있는 볼륨은 Docker가 관리하는 저장소를 이름으로 연결한다.](image/02_docker_bind_readonly_and_volume_mount_sources.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 4. 바인드 마운트와 볼륨 마운트",
+    "source": {
+      "url": "https://docs.docker.com/engine/storage/bind-mounts/",
+      "locator": "바인드 마운트"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![호스트의 shared/message.txt를 컨테이너의 /shared/message.txt로 읽기 전용 연결한다. 호스트가 파일을 version 1에서 version 2로 바꾸면 다음 컨테이너는 새 내용을 읽는다. 이름 있는 볼륨은 Docker가 관리하는 저장소를 이름으로 연결한다.](image/02_docker_bind_readonly_and_volume_mount_sources.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 4. 바인드 마운트와 볼륨 마운트",
+    "source": {
+      "url": "https://docs.docker.com/engine/storage/volumes/",
+      "locator": "볼륨"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![docker build의 마지막 인수는 컨텍스트다. .dockerignore가 .git, .env, 로그 파일을 제외하고 COPY가 컨텍스트의 index.html을 이미지의 /usr/share/nginx/html/index.html에 넣는다. EXPOSE와 CMD는 이미지의 실행 메타데이터에 남는다.](image/02_docker_context_ignore_copy_and_runtime_command.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 6. Dockerfile과 빌드 컨텍스트",
+    "source": {
+      "url": "https://docs.docker.com/reference/dockerfile/",
+      "locator": "Dockerfile 명령어"
+    }
+  },
+  {
+    "page": "docker/02_configuring_container_storage_and_optimizing_docker_builds.md",
+    "claim": "![docker build의 마지막 인수는 컨텍스트다. .dockerignore가 .git, .env, 로그 파일을 제외하고 COPY가 컨텍스트의 index.html을 이미지의 /usr/share/nginx/html/index.html에 넣는다. EXPOSE와 CMD는 이미지의 실행 메타데이터에 남는다.](image/02_docker_context_ignore_copy_and_runtime_command.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·BuildKit · Linux 컨테이너 실습 · 6. Dockerfile과 빌드 컨텍스트",
+    "source": {
+      "url": "https://docs.docker.com/build/concepts/context/",
+      "locator": "빌드 컨텍스트와 `.dockerignore`"
+    }
+  },
+  {
+    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
+    "claim": "![브리지는 컨테이너의 별도 네트워크 네임스페이스를 가상 브리지에 연결한다. host는 호스트의 네트워크 네임스페이스를 공유해 포트 게시를 사용하지 않는다. none은 별도 네임스페이스에 루프백만 남긴다.](image/03_docker_network_namespace_and_port_ownership.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·Compose · Linux 컨테이너 실습 · 1. 네트워크 드라이버 선택하기",
+    "source": {
+      "url": "https://docs.docker.com/engine/network/drivers/bridge/",
+      "locator": "Bridge network driver"
+    }
+  },
+  {
+    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
+    "claim": "![브리지는 컨테이너의 별도 네트워크 네임스페이스를 가상 브리지에 연결한다. host는 호스트의 네트워크 네임스페이스를 공유해 포트 게시를 사용하지 않는다. none은 별도 네임스페이스에 루프백만 남긴다.](image/03_docker_network_namespace_and_port_ownership.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·Compose · Linux 컨테이너 실습 · 1. 네트워크 드라이버 선택하기",
+    "source": {
+      "url": "https://docs.docker.com/engine/network/drivers/host/",
+      "locator": "Host network driver"
+    }
+  },
+  {
+    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
+    "claim": "![브리지는 컨테이너의 별도 네트워크 네임스페이스를 가상 브리지에 연결한다. host는 호스트의 네트워크 네임스페이스를 공유해 포트 게시를 사용하지 않는다. none은 별도 네임스페이스에 루프백만 남긴다.](image/03_docker_network_namespace_and_port_ownership.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·Compose · Linux 컨테이너 실습 · 1. 네트워크 드라이버 선택하기",
+    "source": {
+      "url": "https://docs.docker.com/engine/network/drivers/none/",
+      "locator": "None network driver"
+    }
+  },
+  {
+    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
+    "claim": "![브리지는 컨테이너의 별도 네트워크 네임스페이스를 가상 브리지에 연결한다. host는 호스트의 네트워크 네임스페이스를 공유해 포트 게시를 사용하지 않는다. none은 별도 네임스페이스에 루프백만 남긴다.](image/03_docker_network_namespace_and_port_ownership.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·Compose · Linux 컨테이너 실습 · 1. 네트워크 드라이버 선택하기",
+    "source": {
+      "url": "https://docs.docker.com/desktop/features/networking/networking-how-tos/",
+      "locator": "Docker Desktop networking how-tos"
+    }
+  },
+  {
+    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
+    "claim": "![Compose의 services에서 web과 client를 만들고 networks.default에서 브리지를 정의한다. docker-course-s5_default에 함께 연결되어 client가 Docker DNS로 web을 찾고 컨테이너 포트 80에서 HTTP 응답을 받는다.](image/03_docker_compose_service_names_and_network_membership.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·Compose · Linux 컨테이너 실습 · 3. Compose에서 서비스와 네트워크 선언하기",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/networking/",
+      "locator": "Networking in Compose"
+    }
+  },
+  {
+    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
+    "claim": "![Compose의 services에서 web과 client를 만들고 networks.default에서 브리지를 정의한다. docker-course-s5_default에 함께 연결되어 client가 Docker DNS로 web을 찾고 컨테이너 포트 80에서 HTTP 응답을 받는다.](image/03_docker_compose_service_names_and_network_membership.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·Compose · Linux 컨테이너 실습 · 3. Compose에서 서비스와 네트워크 선언하기",
+    "source": {
+      "url": "https://docs.docker.com/reference/compose-file/networks/",
+      "locator": "Compose networks"
+    }
+  },
+  {
+    "page": "docker/03_connecting_containers_with_docker_networks_and_compose.md",
+    "claim": "![Compose의 services에서 web과 client를 만들고 networks.default에서 브리지를 정의한다. docker-course-s5_default에 함께 연결되어 client가 Docker DNS로 web을 찾고 컨테이너 포트 80에서 HTTP 응답을 받는다.](image/03_docker_compose_service_names_and_network_membership.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker Engine·Compose · Linux 컨테이너 실습 · 3. Compose에서 서비스와 네트워크 선언하기",
+    "source": {
+      "url": "https://docs.docker.com/compose/how-tos/startup-order/",
+      "locator": "Control startup and shutdown order in Compose"
     }
   },
   {
     "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
-    "claim": "그림의 근거 · [GHCR 게시 권한](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Step 상태 조건](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions) · [게시 이미지 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Job 출력 전달](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [이미지 digest로 pull](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 GitHub Actions 단일 플랫폼 예제. 기본 Step 성공 조건과 GHCR에 게시할 권한이 있는 publish Job을 전제로 함.",
+    "claim": "![Dockerfile에서 로컬 이미지를 빌드하고 --pull=never로 그 이미지만 실행해 출력과 종료 상태를 확인한다. 태그는 이름을 붙이는 참조다. 게시한 레지스트리에서 조회한 digest로 매니페스트 또는 인덱스를 지정할 수 있다.](image/04_docker_local_smoke_test_tag_and_registry_digest.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 1. 빌드할 이미지와 배포 식별자 정하기",
     "source": {
-      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions",
-      "locator": "Status check functions 및 success"
+      "url": "https://docs.docker.com/reference/cli/docker/image/tag/",
+      "locator": "Docker · Image Tag"
     }
   },
   {
     "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
-    "claim": "그림의 근거 · [GHCR 게시 권한](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Step 상태 조건](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions) · [게시 이미지 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Job 출력 전달](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [이미지 digest로 pull](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 GitHub Actions 단일 플랫폼 예제. 기본 Step 성공 조건과 GHCR에 게시할 권한이 있는 publish Job을 전제로 함.",
+    "claim": "![Dockerfile에서 로컬 이미지를 빌드하고 --pull=never로 그 이미지만 실행해 출력과 종료 상태를 확인한다. 태그는 이름을 붙이는 참조다. 게시한 레지스트리에서 조회한 digest로 매니페스트 또는 인덱스를 지정할 수 있다.](image/04_docker_local_smoke_test_tag_and_registry_digest.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 1. 빌드할 이미지와 배포 식별자 정하기",
     "source": {
       "url": "https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/",
-      "locator": "Show details of an image in the registry"
+      "locator": "Docker · Imagetools Inspect"
     }
   },
   {
     "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
-    "claim": "그림의 근거 · [GHCR 게시 권한](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Step 상태 조건](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions) · [게시 이미지 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Job 출력 전달](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [이미지 digest로 pull](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 GitHub Actions 단일 플랫폼 예제. 기본 Step 성공 조건과 GHCR에 게시할 권한이 있는 publish Job을 전제로 함.",
+    "claim": "![Dockerfile에서 로컬 이미지를 빌드하고 --pull=never로 그 이미지만 실행해 출력과 종료 상태를 확인한다. 태그는 이름을 붙이는 참조다. 게시한 레지스트리에서 조회한 digest로 매니페스트 또는 인덱스를 지정할 수 있다.](image/04_docker_local_smoke_test_tag_and_registry_digest.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 1. 빌드할 이미지와 배포 식별자 정하기",
     "source": {
-      "url": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs",
-      "locator": "Defining and using job outputs"
+      "url": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "locator": "Set the pull policy (--pull)"
     }
   },
   {
     "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
-    "claim": "그림의 근거 · [GHCR 게시 권한](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Step 상태 조건](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions) · [게시 이미지 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Job 출력 전달](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [이미지 digest로 pull](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)",
-    "checked_on": "2026-11-22",
-    "applies_to": "문서의 GitHub Actions 단일 플랫폼 예제. 기본 Step 성공 조건과 GHCR에 게시할 권한이 있는 publish Job을 전제로 함.",
+    "claim": "![게시에는 쓰기 권한을 가진 Docker ID와 올바른 대상 네임스페이스가 필요하다. docker push 뒤 Tags에서 v1.0.0과 플랫폼을 확인하고, 로그인하지 않은 환경에서 pull해 Public 설정을 검증한다.](image/04_docker_hub_public_push_and_anonymous_pull.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 2. Docker Hub에 공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.docker.com/docker-hub/repos/create/",
+      "locator": "Docker Hub · Create a Repository"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![게시에는 쓰기 권한을 가진 Docker ID와 올바른 대상 네임스페이스가 필요하다. docker push 뒤 Tags에서 v1.0.0과 플랫폼을 확인하고, 로그인하지 않은 환경에서 pull해 Public 설정을 검증한다.](image/04_docker_hub_public_push_and_anonymous_pull.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 2. Docker Hub에 공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.docker.com/security/access-tokens/personal-access-tokens/",
+      "locator": "Docker · Personal Access Tokens"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![게시에는 쓰기 권한을 가진 Docker ID와 올바른 대상 네임스페이스가 필요하다. docker push 뒤 Tags에서 v1.0.0과 플랫폼을 확인하고, 로그인하지 않은 환경에서 pull해 Public 설정을 검증한다.](image/04_docker_hub_public_push_and_anonymous_pull.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 2. Docker Hub에 공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.docker.com/reference/cli/docker/login/",
+      "locator": "Docker · Login"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![게시에는 쓰기 권한을 가진 Docker ID와 올바른 대상 네임스페이스가 필요하다. docker push 뒤 Tags에서 v1.0.0과 플랫폼을 확인하고, 로그인하지 않은 환경에서 pull해 Public 설정을 검증한다.](image/04_docker_hub_public_push_and_anonymous_pull.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 2. Docker Hub에 공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.docker.com/docker-hub/repos/manage/hub-images/tags/",
+      "locator": "Docker Hub · Tags"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![게시에는 쓰기 권한을 가진 Docker ID와 올바른 대상 네임스페이스가 필요하다. docker push 뒤 Tags에서 v1.0.0과 플랫폼을 확인하고, 로그인하지 않은 환경에서 pull해 Public 설정을 검증한다.](image/04_docker_hub_public_push_and_anonymous_pull.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 2. Docker Hub에 공개 이미지 게시하기",
     "source": {
       "url": "https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier",
-      "locator": "Pull an image by digest (immutable identifier)"
+      "locator": "Docker · Pull by Digest (#pull-an-image-by-digest-immutable-identifier)"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![게시에는 쓰기 권한을 가진 Docker ID와 올바른 대상 네임스페이스가 필요하다. docker push 뒤 Tags에서 v1.0.0과 플랫폼을 확인하고, 로그인하지 않은 환경에서 pull해 Public 설정을 검증한다.](image/04_docker_hub_public_push_and_anonymous_pull.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 2. Docker Hub에 공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.docker.com/docker-hub/repos/manage/hub-images/push/",
+      "locator": "Docker Hub 이미지 게시"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![로컬 게시자는 토큰 발급 계정과 쓰기 권한으로 ghcr.io에 게시한다. 새 패키지는 기본 Private이다. 배포 계정은 read:packages 범위와 패키지 읽기 권한이 필요하고, 다른 저장소 Workflow의 접근은 패키지 설정에서 지정한다.](image/04_docker_ghcr_private_access_and_pull_scopes.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 3. GHCR에 비공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry",
+      "locator": "GitHub · Container Registry Authentication (#authenticating-to-the-container-registry)"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![로컬 게시자는 토큰 발급 계정과 쓰기 권한으로 ghcr.io에 게시한다. 새 패키지는 기본 Private이다. 배포 계정은 read:packages 범위와 패키지 읽기 권한이 필요하고, 다른 저장소 Workflow의 접근은 패키지 설정에서 지정한다.](image/04_docker_ghcr_private_access_and_pull_scopes.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 3. GHCR에 비공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#pushing-container-images",
+      "locator": "GitHub · Publishing Container Images (#pushing-container-images)"
+    }
+  },
+  {
+    "page": "docker/04_publishing_docker_images_to_registries_with_ci_cd.md",
+    "claim": "![로컬 게시자는 토큰 발급 계정과 쓰기 권한으로 ghcr.io에 게시한다. 새 패키지는 기본 Private이다. 배포 계정은 read:packages 범위와 패키지 읽기 권한이 필요하고, 다른 저장소 Workflow의 접근은 패키지 설정에서 지정한다.](image/04_docker_ghcr_private_access_and_pull_scopes.png)",
+    "checked_on": "2026-12-09",
+    "applies_to": "Docker CLI · Docker Hub와 GitHub Container Registry · 3. GHCR에 비공개 이미지 게시하기",
+    "source": {
+      "url": "https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility",
+      "locator": "GitHub · Package Access Control"
     }
   },
   {
