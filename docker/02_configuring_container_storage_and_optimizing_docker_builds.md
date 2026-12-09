@@ -23,7 +23,11 @@ docker stop "$web_container"
 
 `docker port`는 `127.0.0.1:<할당된 포트>`를 출력한다. `curl`로 요청하면 Nginx 기본 페이지가 반환된다. 마지막 `docker stop`에서 `--rm`으로 시작한 컨테이너도 함께 삭제된다.
 
-Dockerfile의 `EXPOSE 80`은 이미지가 사용하는 컨테이너 포트를 메타데이터에 기록한다. `docker image inspect --format '{{json .Config.ExposedPorts}}' nginx:1.27-alpine`으로 이 선언을 확인할 수 있다. 호스트 포트 게시는 `docker run -p`로 지정하며, `-P`는 `EXPOSE`나 `--expose`로 선언된 포트를 무작위 호스트 포트에 게시한다. 컨테이너에서 실제로 포트를 열고 요청을 받는 일은 애플리케이션이 담당한다. [포트 게시와 매핑](https://docs.docker.com/engine/network/port-publishing/) · [Dockerfile EXPOSE](https://docs.docker.com/reference/dockerfile/#expose)
+Dockerfile의 `EXPOSE 80`은 이미지가 사용하는 컨테이너 포트를 메타데이터에 기록한다. `docker image inspect --format '{{json .Config.ExposedPorts}}' nginx:1.27-alpine`으로 이 선언을 확인할 수 있다. 호스트 포트 게시는 `docker run -p`로 지정하며, `-P`는 `EXPOSE`나 `--expose`로 선언된 포트를 무작위 호스트 포트에 게시한다. 컨테이너에서 실제로 포트를 열고 요청을 받는 일은 애플리케이션이 담당한다.
+
+![EXPOSE 80은 이미지 메타데이터다. docker run --publish 127.0.0.1::80은 호스트의 할당 포트를 컨테이너 80번에 연결한다. Nginx가 컨테이너에서 80번을 열고 요청을 처리한다.](image/02_docker_expose_publish_and_listen.png)
+
+**공식 문서** [포트 게시와 매핑](https://docs.docker.com/engine/network/port-publishing/) · [Dockerfile EXPOSE](https://docs.docker.com/reference/dockerfile/#expose) · [게시 포트 조회](https://docs.docker.com/reference/cli/docker/container/port/)
 
 ## 2. 환경 변수를 전달하고 MySQL 접속하기
 
@@ -81,11 +85,9 @@ INSERT INTO notes VALUES (1, 'first run') ON DUPLICATE KEY UPDATE label = 'first
 SELECT id, label FROM notes;
 ```
 
-[Docker run 환경 변수 옵션](https://docs.docker.com/reference/cli/docker/container/run/#env) · [MySQL 공식 이미지 환경 변수와 초기화](https://hub.docker.com/_/mysql)
-
 ![Docker 호스트에 게시한 포트를 MySQL 3306으로 연결하고 첫 초기화에 환경 변수를 전달하는 방식](image/02_docker_published_ports_and_mysql_initialization.png)
 
-그림의 근거 · [호스트 주소와 포트 게시](https://docs.docker.com/engine/network/port-publishing/) · [MySQL 공식 이미지](https://hub.docker.com/_/mysql) · [실행 환경 변수](https://docs.docker.com/reference/cli/docker/container/run/#env)
+**공식 문서** [Docker run 환경 변수 옵션](https://docs.docker.com/reference/cli/docker/container/run/#env) · [MySQL 공식 이미지 환경 변수와 초기화](https://hub.docker.com/_/mysql) · [호스트 주소와 포트 게시](https://docs.docker.com/engine/network/port-publishing/)
 
 ## 3. 컨테이너 쓰기 레이어의 수명
 
@@ -106,7 +108,11 @@ docker run --rm --name "$layer_container" alpine:3.20 \
     sh -c 'test ! -e /tmp/layer.txt && echo missing-in-new-container'
 ```
 
-같은 컨테이너를 다시 시작하면 `first-container`가 출력된다. 컨테이너를 삭제한 뒤 같은 이미지와 같은 이름으로 새로 만들면 `missing-in-new-container`가 출력된다. [이미지 레이어와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/)
+같은 컨테이너를 다시 시작하면 `first-container`가 출력된다. 컨테이너를 삭제한 뒤 같은 이미지와 같은 이름으로 새로 만들면 `missing-in-new-container`가 출력된다.
+
+![원래 컨테이너의 쓰기 레이어에 /tmp/layer.txt를 만든 뒤 stop과 start를 하면 파일이 남는다. rm으로 컨테이너를 삭제한 뒤 같은 이름과 이미지로 새로 만들면 새로운 쓰기 레이어여서 파일이 없다.](image/02_docker_writable_layer_stop_remove_and_recreate.png)
+
+**공식 문서** [이미지 레이어와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/)
 
 ## 4. 바인드 마운트와 볼륨 마운트
 
@@ -132,7 +138,11 @@ docker run --rm --mount "type=bind,src=$bind_dir,dst=/shared,readonly" \
     alpine:3.20 cat /shared/message.txt
 ```
 
-바인드 마운트의 원본은 Docker 데몬이 접근할 수 있는 경로여야 한다. `--mount type=bind`는 기본적으로 원본 경로가 없으면 오류를 반환한다. 컨테이너에 이미 파일이 있는 경로에 마운트하면 마운트가 연결된 동안 원래 파일은 그 경로에서 가려진다. 빈 볼륨을 마운트할 때는 기본적으로 컨테이너 경로의 기존 파일을 볼륨에 복사하며, `volume-nocopy`를 지정하면 이 복사를 끌 수 있다. [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/) · [볼륨](https://docs.docker.com/engine/storage/volumes/)
+바인드 마운트의 원본은 Docker 데몬이 접근할 수 있는 경로여야 한다. `--mount type=bind`는 기본적으로 원본 경로가 없으면 오류를 반환한다. 컨테이너에 이미 파일이 있는 경로에 마운트하면 마운트가 연결된 동안 원래 파일은 그 경로에서 가려진다. 빈 볼륨을 마운트할 때는 기본적으로 컨테이너 경로의 기존 파일을 볼륨에 복사하며, `volume-nocopy`를 지정하면 이 복사를 끌 수 있다.
+
+![호스트의 shared/message.txt를 컨테이너의 /shared/message.txt로 읽기 전용 연결한다. 호스트가 파일을 version 1에서 version 2로 바꾸면 다음 컨테이너는 새 내용을 읽는다. 이름 있는 볼륨은 Docker가 관리하는 저장소를 이름으로 연결한다.](image/02_docker_bind_readonly_and_volume_mount_sources.png)
+
+**공식 문서** [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/) · [볼륨](https://docs.docker.com/engine/storage/volumes/)
 
 ## 5. 이름 있는 볼륨을 재사용하고 정리하기
 
@@ -176,11 +186,9 @@ rm "$mysql_env" "$bind_dir/message.txt"
 rmdir "$bind_dir"
 ```
 
-[볼륨 관리](https://docs.docker.com/engine/storage/volumes/) · [기존 데이터 디렉터리로 MySQL 실행](https://hub.docker.com/_/mysql)
-
 ![쓰기 레이어, 바인드 마운트, 이름 있는 볼륨에서 컨테이너 재생성 전후에 데이터가 남는 위치](image/02_docker_storage_boundaries_and_volume_reuse.png)
 
-그림의 근거 · [쓰기 레이어의 수명](https://docs.docker.com/engine/storage/drivers/) · [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/) · [볼륨 수명](https://docs.docker.com/engine/storage/volumes/)
+**공식 문서** [볼륨 관리](https://docs.docker.com/engine/storage/volumes/) · [기존 데이터 디렉터리로 MySQL 실행](https://hub.docker.com/_/mysql) · [쓰기 레이어의 수명](https://docs.docker.com/engine/storage/drivers/) · [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/)
 
 ## 6. Dockerfile과 빌드 컨텍스트
 
@@ -209,7 +217,11 @@ docker build --tag "$site_image" "$build_dir"
 docker run --rm --entrypoint cat "$site_image" /usr/share/nginx/html/index.html
 ```
 
-`FROM`은 기반 이미지를 선택하고 `COPY`는 파일을 이미지에 넣는다. `EXPOSE`는 서버가 사용하는 포트를 기록하고 `CMD`는 컨테이너를 시작할 때 실행할 기본 명령을 지정한다. Dockerfile에서 `RUN`으로 선언한 명령은 이미지를 빌드할 때 실행된다. 이 실습의 `--entrypoint cat`은 기본 시작 명령을 검사 명령으로 바꿔 이미지에 들어간 HTML을 확인한다. [Dockerfile 명령어](https://docs.docker.com/reference/dockerfile/) · [빌드 컨텍스트와 `.dockerignore`](https://docs.docker.com/build/concepts/context/)
+`FROM`은 기반 이미지를 선택하고 `COPY`는 파일을 이미지에 넣는다. `EXPOSE`는 서버가 사용하는 포트를 기록하고 `CMD`는 컨테이너를 시작할 때 실행할 기본 명령을 지정한다. Dockerfile에서 `RUN`으로 선언한 명령은 이미지를 빌드할 때 실행된다. 이 실습의 `--entrypoint cat`은 기본 시작 명령을 검사 명령으로 바꿔 이미지에 들어간 HTML을 확인한다.
+
+![docker build의 마지막 인수는 컨텍스트다. .dockerignore가 .git, .env, 로그 파일을 제외하고 COPY가 컨텍스트의 index.html을 이미지의 /usr/share/nginx/html/index.html에 넣는다. EXPOSE와 CMD는 이미지의 실행 메타데이터에 남는다.](image/02_docker_context_ignore_copy_and_runtime_command.png)
+
+**공식 문서** [Dockerfile 명령어](https://docs.docker.com/reference/dockerfile/) · [빌드 컨텍스트와 `.dockerignore`](https://docs.docker.com/build/concepts/context/)
 
 ## 7. 빌드 캐시와 멀티 스테이지 빌드
 
@@ -251,8 +263,6 @@ rm "$build_dir/Dockerfile" "$build_dir/.dockerignore" "$build_dir/index.html" \
 rmdir "$build_dir" "$lab_dir"
 ```
 
-[빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [캐시 사용 최적화](https://docs.docker.com/build/cache/optimize/) · [멀티 스테이지 빌드](https://docs.docker.com/build/building/multi-stage/)
-
 ![빌드 컨텍스트 선택부터 BuildKit 캐시 재사용과 멀티 스테이지의 HTML 복사까지](image/02_docker_build_context_cache_and_multistage.png)
 
-그림의 근거 · [빌드 컨텍스트와 제외 규칙](https://docs.docker.com/build/concepts/context/) · [빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [멀티 스테이지](https://docs.docker.com/build/building/multi-stage/)
+**공식 문서** [빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [캐시 사용 최적화](https://docs.docker.com/build/cache/optimize/) · [멀티 스테이지 빌드](https://docs.docker.com/build/building/multi-stage/) · [빌드 컨텍스트와 제외 규칙](https://docs.docker.com/build/concepts/context/)
