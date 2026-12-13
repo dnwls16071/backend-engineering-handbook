@@ -155,3 +155,436 @@ forEach(System.out::println);
 
 예를 들어 많은 애플리케이션은 올바른 동작을 위해 압착이 설정된 토픽을 사용한다.
 이 경우 애플리케이션에서 해당 토픽의 압착 설정을 주기적으로 확인하고, 설정이 빠져 있으면 바로잡는 것이 좋다.
+
+## 5. 컨슈머 그룹 관리
+
+### 컨슈머 그룹 살펴보기
+
+컨슈머 그룹을 살펴보거나 수정하려면 먼저 그룹 목록을 조회한다.
+
+```java
+admin.listConsumerGroups().
+
+valid().
+
+get().
+
+forEach(System.out::println);
+```
+
+`valid().get()`은 조회에 성공한 컨슈머 그룹 목록을 반환한다. 조회 중 발생한 오류는 `errors()`로 따로 확인할 수 있다.
+[Kafka · ListConsumerGroupsResult](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/ListConsumerGroupsResult.html)
+
+특정 그룹의 상세 정보는 다음과 같이 조회한다.
+
+```java
+ConsumerGroupDescription consumerGroupDescription = admin.describeConsumerGroups(CONSUMER_GROUP_LIST)
+	.describedGroups()
+	.get(CONSUMER_GROUP)
+	.get();
+```
+
+`consumerGroupDescription`에는 그룹 멤버의 식별자와 호스트명, 멤버별로 할당된 파티션, 파티션 할당 알고리즘, 그룹 코디네이터의 호스트명이 담겨 있다.
+이 정보는 컨슈머 그룹의 문제를 진단하는 데 유용하다. 파티션별 커밋 오프셋과 끝 오프셋까지의 거리인 랙(lag)은 별도로 조회한다.
+[Kafka · DescribeConsumerGroupsResult](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/DescribeConsumerGroupsResult.html#describedGroups())
+
+예전에는 카프카 내부 토픽에서 컨슈머 그룹의 오프셋 커밋 메시지를 읽어 파싱하는 방식으로 커밋 오프셋을 확인했다.
+이 방식은 카프카의 내부 메시지 형식에 의존하므로 권장하지 않는다.
+
+`listConsumerGroupOffsets`로 그룹의 커밋 오프셋을 조회하고, `listOffsets`에 `OffsetSpec.latest()`를 넘겨 같은 파티션의 끝 오프셋을 가져온다.
+아래 예제는 앞에서 사용한 `admin`과 `CONSUMER_GROUP`을 그대로 사용하며, 커밋 오프셋이 있는 파티션만 출력한다.
+[Kafka · Admin API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#listConsumerGroupOffsets(java.lang.String)),
+[Kafka · ListConsumerGroupOffsetsResult](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/ListConsumerGroupOffsetsResult.html#partitionsToOffsetAndMetadata()),
+[Kafka · OffsetSpec](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/OffsetSpec.html#latest())
+
+```java
+Map<TopicPartition, OffsetAndMetadata> committedOffsets = admin.listConsumerGroupOffsets(CONSUMER_GROUP)
+	.partitionsToOffsetAndMetadata()
+	.get(6, TimeUnit.SECONDS);
+
+Map<TopicPartition, OffsetSpec> latestOffsets = new HashMap<>();
+for(
+var entry :committedOffsets.
+
+entrySet()){
+	if(entry.
+
+getValue() !=null){
+	latestOffsets.
+
+put(entry.getKey(),OffsetSpec.
+
+latest());
+	}
+	}
+
+	if(latestOffsets.
+
+isEmpty()){
+	System.out.
+
+println("No committed offsets for group "+CONSUMER_GROUP);
+}else{
+var endOffsets = admin.listOffsets(latestOffsets).all().get(6, TimeUnit.SECONDS);
+    for(
+var entry :endOffsets.
+
+entrySet()){
+TopicPartition partition = entry.getKey();
+long committedOffset = committedOffsets.get(partition).offset();
+long endOffset = entry.getValue().offset();
+long lag = endOffset - committedOffset;
+
+        System.out.
+
+printf("%s committed=%d end=%d lag=%d%n",partition, committedOffset, endOffset, lag);
+    }
+		}
+```
+
+커밋 오프셋은 컨슈머가 다음에 읽을 위치다. 예를 들어 커밋 오프셋이 `2`이고 끝 오프셋이 `5`이면 랙은 `3`이다. 랙은 두 오프셋 사이의 거리로 해석한다.
+[Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html),
+[Kafka · Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/#checking-consumer-position)
+
+### 컨슈머 그룹 수정하기
+
+`AdminClient`는 컨슈머 그룹을 수정하는 메서드를 제공한다. SRE는 비상 상황에 대응하는 복구 도구를 만들 때 이 메서드를 자주 사용한다.
+
+이들 중에서도 오프셋 변경 기능이 가장 유용하다. 오프셋을 삭제하면 컨슈머가 다시 시작할 때 `auto.offset.reset` 설정에 따라 읽기 시작할 위치가 결정된다.
+
+변경된 오프셋은 컨슈머가 새로 시작하거나 새 파티션을 할당받아 저장된 오프셋을 읽을 때 반영된다. 카프카에서 그룹의 커밋 오프셋을 변경하려면 해당 그룹의 컨슈머를 모두 중지해야 한다.
+
+상태를 저장하는 컨슈머 애플리케이션에서 오프셋을 토픽의 시작점으로 되돌리면 기존 상태가 잘못될 수 있다.
+예를 들어 신발 판매량을 집계하는 스트림 애플리케이션에서 오전 8시에 입력 데이터의 문제를 발견해 오전 3시 이후의 판매량을 다시 계산해야 한다고 하자.
+기존 집계 결과를 그대로 둔 채 오프셋을 오전 3시로 되돌리면 이미 반영한 판매 건을 중복 집계하게 된다.
+이 경우 오프셋을 되돌릴 때 상태 저장소도 함께 조정해야 한다. 개발 환경에서는 상태 저장소를 삭제한 뒤 오프셋을 입력 토픽의 시작점으로 되돌릴 수 있다.
+
+아래 예제는 앞 절의 `admin`과 `CONSUMER_GROUP`을 사용해 테스트 토픽 `lag-demo`의 모든 파티션에서 그룹의 커밋 오프셋을 현재 남아 있는 데이터의 시작점으로 되돌린다.
+실행하기 전에 해당 그룹의 컨슈머를 모두 중지한다. 재시작한 컨슈머는 변경된 오프셋부터 데이터를 다시 읽는다.
+[Kafka · OffsetSpec](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/OffsetSpec.html#earliest()),
+[Kafka · Admin API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#alterConsumerGroupOffsets(java.lang.String,java.util.Map))
+
+```java
+String topic = "lag-demo";
+
+var topicDescription = admin.describeTopics(List.of(topic))
+	.topicNameValues()
+	.get(topic)
+	.get(6, TimeUnit.SECONDS);
+
+Map<TopicPartition, OffsetSpec> earliestOffsets = new HashMap<>();
+for(
+var partition :topicDescription.
+
+partitions()){
+	earliestOffsets.
+
+put(new TopicPartition(topic, partition.partition()),OffsetSpec.
+
+earliest());
+	}
+
+var startOffsets = admin.listOffsets(earliestOffsets).all().get(6, TimeUnit.SECONDS);
+Map<TopicPartition, OffsetAndMetadata> resetOffsets = new HashMap<>();
+for(
+var entry :startOffsets.
+
+entrySet()){
+	resetOffsets.
+
+put(entry.getKey(), new
+
+OffsetAndMetadata(entry.getValue().
+
+offset()));
+	}
+
+	admin.
+
+alterConsumerGroupOffsets(CONSUMER_GROUP, resetOffsets).
+
+all().
+
+get(6,TimeUnit.SECONDS);
+resetOffsets.
+
+forEach((partition, offset) ->
+	System.out.
+
+printf("%s committed=%d%n",partition, offset.offset()));
+```
+
+`alterConsumerGroupOffsets`는 파티션별로 성공 또는 실패할 수 있다. 오류가 발생하면 앞 절의 `listConsumerGroupOffsets`로 커밋 오프셋을 다시 조회해 실제 변경 결과를
+확인한다.
+[Kafka · Admin API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#alterConsumerGroupOffsets(java.lang.String,java.util.Map,org.apache.kafka.clients.admin.AlterConsumerGroupOffsetsOptions))
+
+## 6. 클러스터 메타데이터
+
+애플리케이션이 연결된 클러스터의 메타데이터를 직접 조회해야 하는 경우는 드물다.
+카프카 클라이언트가 브로커 수와 컨트롤러 같은 클러스터 정보를 추상화하므로, 애플리케이션은 토픽과 파티션 정보로 메시지를 읽거나 쓸 수 있다.
+
+아래 예제는 `bootstrap.servers`로 연결한 `admin`을 사용해 KRaft 클러스터의 ID, 브로커 수와 접속 주소, 활성 컨트롤러의 노드 ID를 조회한다.
+`bootstrap.servers`로 연결하면 `DescribeClusterResult.controller()`는 임의의 브로커를 가리킬 수 있으므로, 활성 컨트롤러는 메타데이터 쿼럼의 `leaderId()`로
+확인한다.
+[Kafka · DescribeClusterResult](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/DescribeClusterResult.html),
+[Kafka · Admin.describeMetadataQuorum](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#describeMetadataQuorum()),
+[Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/)
+
+```java
+var cluster = admin.describeCluster();
+String clusterId = cluster.clusterId().get(6, TimeUnit.SECONDS);
+var brokers = cluster.nodes().get(6, TimeUnit.SECONDS);
+
+System.out.
+
+printf("Cluster ID: %s%n",clusterId);
+System.out.
+
+printf("Broker count: %d%n",brokers.size());
+	for(
+var broker :brokers){
+	System.out.
+
+printf("Broker %d: host=%s port=%d%n",broker.id(),broker.
+
+host(),broker.
+
+port());
+	}
+
+var quorum = admin.describeMetadataQuorum().quorumInfo().get(6, TimeUnit.SECONDS);
+System.out.
+
+printf("Active controller ID: %d%n",quorum.leaderId());
+```
+
+## 7. 고급 어드민 작업
+
+자주 사용하지는 않지만 장애 대응에 유용한 고급 어드민 메서드가 있다.
+실행에 따른 영향이 클 수 있으므로 사용 방법을 미리 익혀 두는 것이 좋다.
+
+### 토픽에 파티션 추가하기
+
+토픽의 파티션 수는 보통 토픽을 생성할 때 결정한다.
+각 파티션은 많은 양의 데이터를 처리할 수 있으므로, 토픽의 처리량을 높이기 위해 파티션을 추가하는 경우는 드물다.
+애플리케이션은 같은 키를 가진 메시지가 같은 파티션에 들어가 한 컨슈머에서 순서대로 처리된다는 전제에 의존할 수 있다.
+따라서 파티션을 추가하기 전에 해당 토픽을 읽는 애플리케이션에 미치는 영향을 확인해야 한다.
+기존 파티션의 처리량이 한계에 이르면 `createPartitions`로 지정한 토픽에 파티션을 추가할 수 있다.
+여러 토픽을 한 번에 확장할 경우 일부 토픽은 성공하고 나머지는 실패할 수도 있다.
+
+### 토픽에서 레코드 삭제하기
+
+데이터를 정해진 기한 안에 삭제해야 한다면 토픽의 보존 정책이 실제로 언제 데이터를 삭제하는지 확인해야 한다.
+카프카는 로그 세그먼트 단위로 데이터를 정리한다. 예를 들어 보존 기간을 30일로 설정해도 다른 레코드와 같은 세그먼트에 들어 있는 레코드는 30일이 지난 뒤에도 남아 있을 수 있다.
+[Kafka · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/#segment.bytes)
+
+`deleteRecords`는 지정한 오프셋보다 작은 오프셋의 레코드를 컨슈머가 읽을 수 없게 한다. 삭제 결과의 `lowWatermark()`로 파티션에서 읽을 수 있는 오프셋의 하한을 확인할 수 있다. 디스크의
+세그먼트 파일은 별도로 삭제된다.
+[Kafka · Admin.deleteRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#deleteRecords(java.util.Map)),
+[Kafka · DeletedRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/DeletedRecords.html#lowWatermark()),
+[Kafka · 파일 삭제 지연](https://kafka.apache.org/43/configuration/topic-configs/#file.delete.delay.ms)
+
+시각을 기준으로 삭제 범위를 정하려면 `listOffsets`에 `OffsetSpec.forTimestamp()`를 전달해 지정 시각 이상인 레코드 중 가장 이른 오프셋을 조회한다. 이 값을
+`deleteRecords`의 경계로 사용하면 해당 오프셋 앞의 레코드가 삭제된다.
+[Kafka · OffsetSpec.forTimestamp](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/OffsetSpec.html#forTimestamp(long))
+
+### 리더 선출
+
+- 선호 리더 선출(preferred leader election)
+    - 각 파티션은 선호 리더라 불리는 레플리카를 하나씩 가진다.
+    - 여기에 '선호'라는 이름이 붙은 이유는 모든 파티션이 선호 리더 레플리카를 리더로 삼을 경우 각 브로커마다 할당되는 리더의 개수가 균형을 이루기 때문이다.
+    - 자동 리더 재균형이 활성화되어 있으면 카프카는 리더 분포를 주기적으로 확인하고, 불균형이 생겼을 때 선호 레플리카로 리더를 되돌릴 수 있다.
+    - 수동으로 선호 리더를 선출하려면 `electLeaders()`에 `ElectionType.PREFERRED`를 전달한다. 이때 선호 레플리카가 온라인 상태이며 ISR(동기화된 레플리카 집합)에 속해야
+      한다.
+- 언클린 리더 선출(unclean leader election)
+    - 만약 어느 파티션의 리더 레플리카가 사용 불능 상태가 되었는데 다른 레플리카들은 리더를 맡을 수 없는 상황이라면 해당 파티션은 리더가 없게 되고 따라서 사용 불능 상태가 된다.
+    - `electLeaders()`에 `ElectionType.UNCLEAN`을 전달하면 ISR 밖의 레플리카도 리더로 선출될 수 있다. 이 경우 새 리더에 복제되지 않은 데이터가 유실될 수 있다.
+
+`electLeaders()`가 성공해도 새 리더 정보가 브로커에 전파되기까지는 시간이 걸릴 수 있다. 이 동안 `describeTopics()`는 이전 리더를 반환할 수 있다. 여러 파티션을 요청하면 각 파티션의
+성공 여부가 다를 수 있다.
+[Kafka · 자동 리더 재균형](https://kafka.apache.org/43/configuration/broker-configs/#auto.leader.rebalance.enable),
+[Kafka · 언클린 리더 선출](https://kafka.apache.org/43/configuration/topic-configs/#unclean.leader.election.enable),
+[Kafka · Admin.electLeaders](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#electLeaders(org.apache.kafka.common.ElectionType,java.util.Set,org.apache.kafka.clients.admin.ElectLeadersOptions))
+
+아래 예제는 앞에서 사용한 `admin`으로 테스트 토픽 `lag-demo`의 0번과 1번 파티션에 선호 리더 선출을 요청한다. `partitions()`로 파티션별 결과를 받아 선출 성공, 이미 선호 레플리카가
+리더인 경우, 선출 실패를 각각 출력한다.
+[Kafka · ElectLeadersResult](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/ElectLeadersResult.html#partitions())
+
+```java
+Set<TopicPartition> partitions = Set.of(
+	new TopicPartition("lag-demo", 0),
+	new TopicPartition("lag-demo", 1)
+);
+
+var results = admin.electLeaders(ElectionType.PREFERRED, partitions)
+	.partitions()
+	.get(6, TimeUnit.SECONDS);
+
+for(
+var entry :results.
+
+entrySet()){
+TopicPartition partition = entry.getKey();
+Throwable error = entry.getValue().orElse(null);
+
+    if(error ==null){
+	System.out.
+
+printf("%s: preferred leader elected%n",partition);
+    }else if(error instanceof ElectionNotNeededException){
+	System.out.
+
+printf("%s: already on its preferred leader%n",partition);
+    }else{
+		System.err.
+
+printf("%s: election failed (%s)%n",partition, error.getMessage());
+	}
+	}
+```
+
+### 레플리카 재할당
+
+레플리카의 현재 위치가 마음에 안 들 때가 있다. 브로커에 너무 많은 레플리카가 올라가 있어서 몇 개를 다른 데도 옮기고 싶을 수도 있고, 레플리카를 추가하고 싶을 수도 있으며, 아니면 장비를 내리기 위해 모든
+레플리카를 다른 장비로 내보내야 할 수도 있다.
+몇몇 토픽에 대한 요청이 너무 많아서 따로 분리해 놓고 싶을 수도 있다. 이 모든 경우에 대해서 `alterPartitionReassignments`를 사용하면 파티션에 속한 각각의 레플리카 위치를 정밀하게 제어할
+수 있다.
+레플리카를 하나의 브로커에서 다른 브로커로 재할당하는 일은 브로커 간에 대량의 데이터 복제를 초래한다는 점을 명심해야 한다.
+사용 가능한 네트워크 대역폭에 주의하고 필요할 경우 쿼터를 설정해서 복제 작업을 스로틀링 해주는 게 좋다. 쿼터 역시 브로커 설정이기 때문에 `AdminClient`를 사용해서 조회하거나 수정할 수 있다.
+
+아래 예제는 테스트 토픽 `lag-demo`의 0번 파티션이 브로커 `[1, 2]`에 복제되어 있다고 가정한다. 목표 배치를 `[1, 3]`으로 지정해 브로커 1의 레플리카는 유지하고, 브로커 2의 레플리카를 브로커
+3으로 옮긴다. 목표 목록에는 재할당이 끝난 뒤 파티션을 맡을 모든 브로커 ID를 순서대로 넣는다.
+[Kafka · 파티션 재할당](https://kafka.apache.org/43/operations/basic-kafka-operations/#custom-partition-assignment-and-migration),
+[Kafka · TopicPartitionInfo.replicas](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/TopicPartitionInfo.html#replicas())
+
+`alterPartitionReassignments().all()`로 요청이 접수되었는지 확인한다. 그다음 `listPartitionReassignments()`로 진행 중인 작업을 조회하고, 작업 목록에서 파티션이
+사라지면 `describeTopics()`로 실제 배치를 확인한다. 예제가 확인을 중단한 뒤에도 브로커에서 재할당이 계속될 수 있다.
+[Kafka · Admin.alterPartitionReassignments](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#alterPartitionReassignments(java.util.Map,org.apache.kafka.clients.admin.AlterPartitionReassignmentsOptions)),
+[Kafka · Admin.listPartitionReassignments](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/admin/Admin.html#listPartitionReassignments(java.util.Set))
+
+```java
+var partition = new TopicPartition("lag-demo", 0);
+List<Integer> targetReplicas = List.of(1, 3);
+var reassignment = new NewPartitionReassignment(targetReplicas);
+
+admin.
+
+alterPartitionReassignments(Map.of(partition, Optional.of(reassignment)))
+	.
+
+all()
+    .
+
+get(6,TimeUnit.SECONDS);
+
+boolean completed = false;
+for(
+int attempt = 0;
+attempt< 30;attempt++){
+	if(attempt >0){
+	Thread.
+
+sleep(1_000);
+    }
+
+var active = admin.listPartitionReassignments(Set.of(partition))
+	.reassignments()
+	.get(6, TimeUnit.SECONDS);
+    if(active.
+
+containsKey(partition)){
+	continue;
+	}
+
+var topic = admin.describeTopics(List.of(partition.topic()))
+	.allTopicNames()
+	.get(6, TimeUnit.SECONDS)
+	.get(partition.topic());
+List<Integer> currentReplicas = topic.partitions().stream()
+	.filter(info -> info.partition() == partition.partition())
+	.findFirst()
+	.orElseThrow()
+	.replicas().stream()
+	.map(Node::id)
+	.toList();
+
+    if(targetReplicas.
+
+equals(currentReplicas)){
+	System.out.
+
+printf("%s: reassignment complete, replicas=%s%n",partition, currentReplicas);
+
+completed =true;
+	break;
+	}
+	}
+
+	if(!completed){
+	throw new
+
+TimeoutException("Reassignment not confirmed for "+partition);
+}
+```
+
+### 테스트하기
+
+아파치 카프카는 원하는 수만큼의 브로커를 설정해서 초기화할 수 있는 `MockAdminClient` 테스트 클래스를 제공한다.
+이 클래스를 사용하면 실제 카프카 클러스터를 돌려서 거기에 실제 어드민 작업을 수행할 필요 없이 애플리케이션이 제대로 작동하는지 확인할 수 있다.
+
+`MockAdminClient`는 카프카의 테스트용 클래스다. 버전에 따라 지원하는 동작이 달라질 수 있으므로 `test` 분류자의 JAR은 일반 `kafka-clients` 의존성과 같은 버전을 사용한다.
+[Maven Central · Kafka Clients 4.3.2 배포 파일](https://repo.maven.apache.org/maven2/org/apache/kafka/kafka-clients/4.3.2/)
+
+이 테스트 클래스에서 주목할 만한 점은 자주 사용되는 메서드가 매우 포괄적인 목업 기능을 제공한다는 점이다.
+`MockAdminClient`의 토픽 생성 메서드를 호출한 뒤 `listTopics()`을 호출하면 방금 전 생성한 토픽이 리턴된다.
+
+앞에서 설정한 `kafka-clients:4.3.2` 의존성에 테스트용 JAR과 JUnit Jupiter를 추가한다.
+[JUnit 5 · Gradle 설정](https://docs.junit.org/5.13.4/user-guide/#running-tests-build-gradle)
+
+```groovy
+dependencies {
+    testImplementation 'org.apache.kafka:kafka-clients:4.3.2:test'
+    testImplementation platform('org.junit:junit-bom:5.13.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+```
+
+`src/test/java/MockAdminClientTest.java`에 다음 테스트를 작성한다. 가상 브로커 두 개를 구성한 뒤, 토픽을 생성하기 전에는 목록이 비어 있고 생성한 뒤에는 `orders`가
+조회되는지 확인한다.
+
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+import org.apache.kafka.clients.admin.Admin;
+import org.apache.kafka.clients.admin.MockAdminClient;
+import org.apache.kafka.clients.admin.NewTopic;
+import org.junit.jupiter.api.Test;
+
+class MockAdminClientTest {
+
+	@Test
+	void listsCreatedTopic() throws Exception {
+		try (Admin admin = MockAdminClient.create().numBrokers(2).build()) {
+			assertTrue(admin.listTopics().names().get(5, TimeUnit.SECONDS).isEmpty());
+
+			var topic = new NewTopic("orders", 3, (short)2);
+			admin.createTopics(List.of(topic)).all().get(5, TimeUnit.SECONDS);
+
+			Set<String> names = admin.listTopics().names().get(5, TimeUnit.SECONDS);
+			assertEquals(Set.of("orders"), names);
+		}
+	}
+}
+```
+
+Gradle 래퍼가 있는 프로젝트에서는 `./gradlew test --tests MockAdminClientTest`로 실행한다.
