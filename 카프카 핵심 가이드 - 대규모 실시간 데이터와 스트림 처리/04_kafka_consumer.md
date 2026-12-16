@@ -376,7 +376,7 @@ try (var consumer = new KafkaConsumer<String, String>(props)) {
 
 ```java
 public class BatchCommitConsumer {
-	public static void main(String[] args) {
+	static void main(String[] args) {
 		Properties props = new Properties();
 		props.setProperty("bootstrap.servers", "localhost:9092");
 		props.setProperty("group.id", "batch-commit-example");
@@ -436,7 +436,7 @@ import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
 
 public class MixedCommitConsumer {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         var props = new Properties();
         props.setProperty("bootstrap.servers", "localhost:9092");
         props.setProperty("group.id", "mixed-commit-example");
@@ -574,7 +574,7 @@ import org.apache.kafka.common.serialization.StringDeserializer;
 
 // API 문서: https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html
 public class ReadAtOffset {
-    public static void main(String[] args) throws TimeoutException {
+    static void main(String[] args) throws TimeoutException {
         var props = new Properties();
         props.setProperty("bootstrap.servers", "localhost:9092");
         props.setProperty("enable.auto.commit", "false");
@@ -635,7 +635,7 @@ import org.apache.kafka.common.errors.WakeupException;
 import org.apache.kafka.common.serialization.StringDeserializer;
 
 public class PollLoopShutdown {
-    public static void main(String[] args) {
+    static void main(String[] args) {
         var props = new Properties();
         props.setProperty("bootstrap.servers", args.length == 0 ? "localhost:9092" : args[0]);
         props.setProperty("group.id", "poll-loop-shutdown-example");
@@ -840,7 +840,7 @@ import org.apache.kafka.common.TopicPartition;
 import org.apache.kafka.common.serialization.StringDeserializer;
 
 public class StandaloneConsumer {
-    public static void main(String[] args) throws TimeoutException {
+    static void main(String[] args) throws TimeoutException {
         var props = new Properties();
         props.setProperty("bootstrap.servers", "localhost:9092");
         props.setProperty("enable.auto.commit", "false"); // group.id 없이 조회한다.

@@ -70,7 +70,7 @@ import org.apache.kafka.clients.producer.*;
 import java.util.Properties;
 
 public class CustomerCountryProducer {
-	public static void main(String[] args) throws Exception {
+	static void main(String[] args) throws Exception {
 		Properties props = new Properties();
 		props.put("bootstrap.servers", "localhost:9092");
 		props.put("key.serializer", "org.apache.kafka.common.serialization.StringSerializer");
@@ -259,7 +259,7 @@ import org.apache.avro.generic.*;
 import org.apache.avro.io.*;
 
 public class AvroExample {
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         Schema schema = new Schema.Parser().parse("""
             {
               "type": "record",
