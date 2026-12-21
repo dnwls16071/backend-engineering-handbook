@@ -1,7 +1,7 @@
 # Scaling Services and Designing Distributed Caches
 
 확장할 대상을 찾으려면 먼저 사용량과 자원 병목을 측정한다. 애플리케이션 복제본을 늘려도 DB 쓰기나 한 키의 쓰기가 병목이면 개선은 제한적이다. 요청 지연과 큐, 캐시 적중률, DB 부하를 같은 시간축에서
-확인한다. [Scale Cube](https://microservices.io/articles/scalecube.html) · [병목 식별](../../운영/load-testing-guideline/02_bottleneck_identification.md)
+확인한다. [Scale Cube](https://microservices.io/articles/scalecube.html) · [병목 식별](../../운영/부하%20테스트/02_bottleneck_identification.md)
 
 ## 병목에 따라 확장 방법 고르기
 

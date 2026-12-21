@@ -2,7 +2,7 @@
 
 Ingress로 요청을 서비스에 연결하고, Helm으로 매니페스트를 패키징한다. Prometheus와 Grafana에서 상태를 확인한 뒤, Argo CD가 공개 Git 저장소의 원하는 상태를 클러스터에 적용하도록
 구성한다. 명령은 Argo CD가 설치된 **로컬 실습 클러스터**를 대상으로 한다. 실습 컨텍스트가 `kind-ops-lab`인 경우 아래처럼
-지정한다. [Argo CD 설치 실습](../../운영/observability/04_deploying_applications_with_argo_cd_and_gitops.md)
+지정한다. [Argo CD 설치 실습](../../운영/관측/04_deploying_applications_with_argo_cd_and_gitops.md)
 
 ```bash
 KUBE_CONTEXT=kind-ops-lab
@@ -14,7 +14,7 @@ kubectl --context "${KUBE_CONTEXT:?}" get nodes
 Ingress의 `host`와 `path`가 HTTP 요청과 맞으면 지정한 Service로 전달한다. Ingress 리소스는 규칙을 저장하고, Ingress Controller가 그 규칙을 읽어 데이터 경로를
 구성한다. `ingressClassName`은 그 리소스를 담당할 IngressClass를 지정한다. 한 호스트의 `/`와 `/api`에 서로 다른 Service를 연결하면, 같은 요청에 두 `Prefix` 규칙이
 일치할 때 더 긴 `/api`가 우선한다. Kubernetes의 Ingress API는 안정 상태로 유지되며 신규 기능은 Gateway API에서
-개발된다. [Gateway API 실습](../../운영/observability/02_deploying_spring_boot_on_kind_with_gateway_api.md)
+개발된다. [Gateway API 실습](../../운영/관측/02_deploying_spring_boot_on_kind_with_gateway_api.md)
 
 아래를 `guestbook-ingress.yaml`로 저장한다. 4절에서 `guestbook-web` Service를 만든 뒤 적용한다. 먼저
 `kubectl --context "${KUBE_CONTEXT:?}" get ingressclass`로 설치된 클래스 이름을 확인하고, 사용하는 클래스에 맞춰 `traefik`을 바꾼다.
@@ -166,7 +166,7 @@ curl -fsS http://127.0.0.1:18082/
 Application이 `Synced`와 `Healthy`에 도달하고 Nginx 페이지가 반환되는지 확인한다. 직접 운영하는 GitOps 저장소에서는 배포 브랜치 또는 승인한 버전을 `targetRevision`으로
 지정한다. CI가 이미지를 빌드·검증하고 digest를 GitOps 저장소에 기록하면 Argo CD가 새 상태를 적용한다. 자동 동기화와 self-heal이 켜진 환경에서 복구할 때는 Git의 이미지 참조를 검증된
 이전 digest로 되돌린다. Git에서 삭제한 리소스까지 자동 정리하려면 적용 범위를 검토한 뒤 `prune`을
-활성화한다. [CI에서 이미지 digest 기록하기](../../운영/observability/03_building_container_ci_with_github_actions.md)
+활성화한다. [CI에서 이미지 digest 기록하기](../../운영/관측/03_building_container_ci_with_github_actions.md)
 
 ![Argo CD가 고정한 Git 커밋의 Helm 차트를 렌더링하고 라이브 상태와 비교해 Kubernetes에 동기화한다. guestbook-web의 Synced와 Healthy, 실제 HTTP 응답을 각각 확인한다.](image/18_argocd_helm_sync_and_verify_guestbook.png)
 
