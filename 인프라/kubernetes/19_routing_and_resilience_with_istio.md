@@ -18,9 +18,6 @@ Kubernetes Gateway API의 `Gateway`는 `gateway.networking.k8s.io` 그룹의 별
 
 ![Istio에서 요청을 처리하는 위치 · Gateway로 요청 수신. 매칭한 규칙과 subset으로 전달.](image/19_istio_control_plane_and_request_path.png)
 
-**공식
-문서** [Istio 아키텍처](https://istio.io/latest/docs/ops/deployment/architecture/) · [Gateway](https://istio.io/latest/docs/reference/config/networking/gateway/) · [VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/)
-
 ## 2. 새 Pod에 Envoy sidecar를 주입한다
 
 빈 작업 디렉터리에서 운영 트래픽이 없는 로컬 kind 클러스터를 만든다. 예시는 Istio 1.32 계열의 sidecar 모드와 kind v0.31.0에서 제공하는 Kubernetes v1.35.0 노드 이미지를
@@ -203,9 +200,6 @@ Deployment의 Pod에 적용하려면 레이블을 먼저 붙이고 해당 Deploy
 
 ![새 Pod에 Envoy sidecar를 주입한다 · 새 Pod의 Namespace·라벨을 검사. 변경된 Pod를 생성하고 앱·프록시 기동.](image/19_sidecar_injection_at_pod_creation.png)
 
-**공식
-문서** [kind Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/) · [kind v0.31.0 릴리스](https://github.com/kubernetes-sigs/kind/releases/tag/v0.31.0) · [Istio 지원표](https://istio.io/latest/docs/releases/supported-releases/) · [Istio API로 시작하기](https://istio.io/latest/docs/setup/additional-setup/getting-started-istio-apis/) · [istioctl 설치](https://istio.io/latest/docs/setup/install/istioctl/) · [Ingress gateway 차트 값](https://github.com/istio/istio/blob/master/manifests/charts/gateways/istio-ingress/values.yaml) · [Nginx 공식 이미지의 템플릿](https://hub.docker.com/_/nginx/) · [Nginx limit_rate](https://nginx.org/en/docs/http/ngx_http_core_module.html#limit_rate) · [Sidecar 자동 주입](https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/)
-
 ## 3. ingress 호스트를 Service의 subset에 연결한다
 
 다음 내용을 `echo-routing.yaml`로 저장한다. `Gateway.spec.selector`는 demo 프로필의 `istio=ingressgateway` Pod에 매칭된다. 기본 설치의 Gateway
@@ -299,9 +293,6 @@ curl -si -H 'Host: echo.example.test' http://127.0.0.1:18080/
 
 ![ingress 호스트를 Service의 subset에 연결한다 · 호스트와 경로가 포함된 요청 수신. 일치하는 대상 버전으로 전달.](image/19_istio_gateway_host_to_subset.png)
 
-**공식
-문서** [Gateway의 선택자 범위](https://istio.io/latest/docs/reference/config/networking/gateway/#Gateway) · [Istio ingress 설정](https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-control/) · [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/) · [VirtualService의 gateways](https://istio.io/latest/docs/reference/config/networking/virtual-service/#VirtualService)
-
 ## 4. 카나리 비율과 헤더의 우선순위를 확인한다
 
 `VirtualService.http`는 위에서 아래로 평가하며 **처음 일치한 규칙**을 적용한다. `x-lab-canary: v2`는 첫 규칙에서 `v2`로 고정된다. 헤더가 없거나 값이 다르면 마지막 규칙에서
@@ -321,9 +312,6 @@ done
 `v1`으로 되돌리려면 `force-v2` 규칙도 제거한다.
 
 ![istiod가 Ingress Gateway의 Envoy에 프록시 구성을 배포한다. Envoy가 처음 일치한 VirtualService 규칙을 적용해 실습 헤더가 붙은 요청은 v2로, 그 밖의 요청은 v1과 v2에 90 대 10 가중치로 보낸다. Outlier Detection은 프록시가 반복 오류 엔드포인트를 임시 제외하는 설정이다.](image/19_istio_policy_and_envoy_canary_routing.png)
-
-**공식
-문서** [HTTP 규칙 순서](https://istio.io/latest/docs/reference/config/networking/virtual-service/#VirtualService) · [트래픽 가중치 전환](https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/) · [Istio 아키텍처](https://istio.io/latest/docs/ops/deployment/architecture/) · [Istio VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [Istio DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [Envoy Outlier Detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier)
 
 ## 5. 테스트 헤더가 있는 호출에만 장애를 주입한다
 
@@ -378,7 +366,7 @@ curl -si -H 'Host: echo.example.test' -H 'x-lab-canary: v2' http://127.0.0.1:180
 ```
 
 `abort` 응답에는 gateway가 생성한 503이 보이고, 백엔드에서 추가하는 `X-Lab-Pod` 헤더는 빠진다. `delay`는 약 2초가 추가된 200으로 관측되며 마지막 호출은 정상적으로 `v2`를
-반환한다. 다음 실습에 들어가기 전에 장애 규칙을 제거한 뒤 동일한 장애 헤더의 호출도 200으로 복구되는지 확인한다.
+반환한다. 검증이 끝나면 장애 규칙을 제거한 뒤 동일한 장애 헤더의 호출도 200으로 복구되는지 확인한다.
 
 ```bash
 lab_kubectl -n istio-lab patch virtualservice echo --type=json --patch-file /dev/stdin <<'YAML'
@@ -397,8 +385,6 @@ curl -si -H 'Host: echo.example.test' -H 'x-lab-fault: abort' http://127.0.0.1:1
 ```
 
 ![테스트 헤더가 있는 호출에만 장애를 주입한다 · 전용 테스트 헤더가 포함된 실습 요청. 조건을 충족하지 않는 호출은 일반 경로로 전달.](image/19_fault_injection_for_test_requests.png)
-
-**공식 문서** [Istio fault injection](https://istio.io/latest/docs/tasks/traffic-management/fault-injection/)
 
 ## 6. 연결 풀 제한으로 동시 호출을 제어한다
 
@@ -438,9 +424,6 @@ lab_kubectl -n istio-system logs deployment/istio-ingressgateway -c istio-proxy 
 업스트림 과부하를 나타낸다. 200만 보이면 `v2`로 고정하는 헤더, 요청 동시성, gateway의 설정 전파를 확인한 뒤 다시 측정한다. 병렬 실행이 끝나면 단일 호출을 다시 보내 200을 확인한다.
 
 ![연결 풀 제한으로 동시 호출을 제어한다 · 프록시에 동시 호출 전달. 한도를 넘은 요청의 거절과 로그 확인.](image/19_connection_pool_and_pending_requests.png)
-
-**공식
-문서** [Istio 연결 풀 설정](https://istio.io/latest/docs/reference/config/networking/destination-rule/#ConnectionPoolSettings) · [Envoy circuit breaking](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking) · [Istio circuit breaking 실습](https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/) · [Envoy 응답 플래그](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators)
 
 ## 7. 오류가 반복되는 엔드포인트를 일시적으로 제외한다
 
@@ -577,5 +560,5 @@ kind delete cluster --name istio-routing-lab --kubeconfig "$ISTIO_LAB_KUBECONFIG
 
 ![오류가 반복되는 엔드포인트를 일시적으로 제외한다 · 백엔드 호출에서 반복 오류 확인. 제외 기간에는 사용 가능한 대상으로 전달.](image/19_outlier_detection_and_recovery.png)
 
-**공식
-문서** [Istio outlier detection](https://istio.io/latest/docs/reference/config/networking/destination-rule/#OutlierDetection) · [Envoy outlier detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier) · [프록시의 엔드포인트 확인](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/) · [kind 클러스터 삭제](https://kind.sigs.k8s.io/docs/user/quick-start/#deleting-a-cluster)
+> **공식
+> 문서** [Istio 아키텍처](https://istio.io/latest/docs/ops/deployment/architecture/) · [Gateway](https://istio.io/latest/docs/reference/config/networking/gateway/) · [VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [kind Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/) · [kind v0.31.0 릴리스](https://github.com/kubernetes-sigs/kind/releases/tag/v0.31.0) · [Istio 지원표](https://istio.io/latest/docs/releases/supported-releases/) · [Istio API로 시작하기](https://istio.io/latest/docs/setup/additional-setup/getting-started-istio-apis/) · [istioctl 설치](https://istio.io/latest/docs/setup/install/istioctl/) · [Ingress gateway 차트 값](https://github.com/istio/istio/blob/master/manifests/charts/gateways/istio-ingress/values.yaml) · [Nginx 공식 이미지의 템플릿](https://hub.docker.com/_/nginx/) · [Nginx limit_rate](https://nginx.org/en/docs/http/ngx_http_core_module.html#limit_rate) · [Sidecar 자동 주입](https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/) · [Gateway의 선택자 범위](https://istio.io/latest/docs/reference/config/networking/gateway/#Gateway) · [Istio ingress 설정](https://istio.io/latest/docs/tasks/traffic-management/ingress/ingress-control/) · [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/) · [VirtualService의 gateways](https://istio.io/latest/docs/reference/config/networking/virtual-service/#VirtualService) · [HTTP 규칙 순서](https://istio.io/latest/docs/reference/config/networking/virtual-service/#VirtualService) · [트래픽 가중치 전환](https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/) · [Istio VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [Istio DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [Envoy Outlier Detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier) · [Istio fault injection](https://istio.io/latest/docs/tasks/traffic-management/fault-injection/) · [Istio 연결 풀 설정](https://istio.io/latest/docs/reference/config/networking/destination-rule/#ConnectionPoolSettings) · [Envoy circuit breaking](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking) · [Istio circuit breaking 실습](https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/) · [Envoy 응답 플래그](https://www.envoyproxy.io/docs/envoy/latest/configuration/observability/access_log/usage#command-operators) · [Istio outlier detection](https://istio.io/latest/docs/reference/config/networking/destination-rule/#OutlierDetection) · [Envoy outlier detection](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/outlier) · [프록시의 엔드포인트 확인](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/) · [kind 클러스터 삭제](https://kind.sigs.k8s.io/docs/user/quick-start/#deleting-a-cluster)

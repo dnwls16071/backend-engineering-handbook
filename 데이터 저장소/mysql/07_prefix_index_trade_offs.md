@@ -11,12 +11,40 @@ MySQL의 접두어 인덱스는 문자열 또는 바이너리 열의 앞부분�
 
 ![문자열 앞 11자가 같은 출고 행을 접두어 세컨더리 인덱스에서 찾고, 클러스터드 리프의 전체 값으로 일치 여부를 검사하는 과정](image/07_prefix_index_trade_offs.png)
 
-**공식
-문서** [Column Indexes](https://dev.mysql.com/doc/refman/8.4/en/column-indexes.html) · [CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [ORDER BY Optimization](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [PK로 원본 행 탐색](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
-
 ## 실습 · 길이별로 구별되는 값의 비율 비교
 
-실습 환경은 MySQL 8.4(InnoDB)다. [01번의 출고 테이블](01_composite_indexes_and_access_types.md)에서 `notes`를 예로 사용한다.
+실습 환경은 MySQL 8.4(InnoDB)다. `mysql_lab_dispatches` 출고 테이블에서 `notes`를 예로 사용한다.
+
+<details markdown="1">
+<summary>빈 실습 스키마에서 테이블과 예제 데이터 준비</summary>
+
+```sql
+CREATE TABLE mysql_lab_dispatches (
+    dispatch_id BIGINT PRIMARY KEY,
+    hub_id INT NOT NULL,
+    status VARCHAR(12) NOT NULL,
+    dispatched_at DATETIME NOT NULL,
+    notes VARCHAR(255) NOT NULL,
+    INDEX idx_hub_status_time (hub_id, status, dispatched_at)
+) ENGINE = InnoDB;
+
+INSERT INTO mysql_lab_dispatches (dispatch_id, hub_id, status, dispatched_at, notes)
+WITH RECURSIVE digit(n) AS (
+    SELECT 0 UNION ALL SELECT n + 1 FROM digit WHERE n < 9
+),
+ids AS (
+    SELECT 1 + a.n + 10 * b.n + 100 * c.n AS id
+    FROM digit a CROSS JOIN digit b CROSS JOIN digit c
+)
+SELECT id, 1 + MOD(id, 20),
+       IF(MOD(id DIV 20, 4) = 0, 'RETRY', 'SENT'),
+       TIMESTAMPADD(HOUR, id, '2025-01-01 00:00:00'), CONCAT('Dispatch ', id)
+FROM ids;
+
+ANALYZE TABLE mysql_lab_dispatches;
+```
+
+</details>
 
 ```sql
 SELECT COUNT(DISTINCT LEFT(notes, 9)) / NULLIF(COUNT(*), 0) AS prefix_9_ratio,
@@ -36,5 +64,5 @@ DROP INDEX idx_dispatch_notes_prefix ON mysql_lab_dispatches;
 
 ![실습 · 길이별로 구별되는 값의 비율 비교 · 전체 값과 서로 다른 길이의 LEFT 값에 대해 COUNT DISTINCT 실행. 전체 구별값 대비 접두어별 구별값 비율과 키 크기 비교.](image/07_compare_distinct_prefix_lengths.png)
 
-**공식
-문서** [Column Indexes](https://dev.mysql.com/doc/refman/8.4/en/column-indexes.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count)
+> **공식
+> 문서** [Column Indexes](https://dev.mysql.com/doc/refman/8.4/en/column-indexes.html) · [CREATE INDEX](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [ORDER BY Optimization](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [PK로 원본 행 탐색](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count)

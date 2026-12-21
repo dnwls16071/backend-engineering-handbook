@@ -15,9 +15,6 @@
 
 `@ResponseBody`가 적용된 반환값은 메시지 컨버터가 응답 본문에 기록한다. 요청 처리 중 발생한 예외는 `HandlerExceptionResolver` 체인이 HTTP 응답이나 오류 뷰로 처리할 수 있다.
 
-**공식
-문서** [Spring Framework 6.2 · 처리 순서](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/sequence.html) · [Spring Framework 6.2 · 특수 빈](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html) · [Spring Framework 6.2 · @ResponseBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responsebody.html)
-
 ## 2. 핸들러 매핑과 호출 방식
 
 애너테이션 기반 컨트롤러의 경우 `RequestMappingHandlerMapping`이 `@RequestMapping`, `@GetMapping` 등의 선언을 읽어 핸들러 메서드를 등록한다.
@@ -26,9 +23,6 @@ URL 형태의 빈 이름으로 핸들러를 찾을 수 있다. `Controller`는 `
 `HttpRequestHandlerAdapter`로 호출할 수 있다.
 
 ![Spring MVC에서 HandlerMapping이 요청을 처리할 핸들러를 정하고 HandlerAdapter가 인자를 준비해 호출하는 순서](image/05_handler_mapping_and_adapter_invocation.png)
-
-**공식
-문서** [Spring Framework 6.2 · 요청 매핑](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-requestmapping.html) · [Spring Framework 6.2 · HandlerMapping과 HandlerAdapter](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html)
 
 ## 3. 모델과 뷰 이름 반환하기
 
@@ -55,10 +49,9 @@ public class NotePageController {
 }
 ```
 
-메모 목록은 [JSP 뷰](03_servlets_jsp_and_mvc_pattern.md)로 렌더링한다. 화면 요청은 `/notes`에, JSON API는 [
-`/api/notes`](06_spring_mvc_request_binding_and_http_responses.md)에 두어 URL에서도 역할을 구분한다.
+메모 목록은 JSP 뷰로 렌더링한다. 화면 요청은 `/notes`에, JSON API는 `/api/notes`에 두어 URL에서도 역할을 구분한다.
 
 ![컨트롤러가 반환한 논리 뷰 이름 notes를 Spring MVC 뷰 리졸버가 JSP 경로로 해석하고 모델을 렌더링하는 흐름](image/05_logical_view_name_to_jsp.png)
 
-**공식
-문서** [Spring Framework 6.2 · 뷰 해석](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/viewresolver.html) · [Spring Framework 6.2 · 반환 타입](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/return-types.html)
+> **공식
+> 문서** [Spring Framework 6.2 · 처리 순서](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/sequence.html) · [Spring Framework 6.2 · 특수 빈](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html) · [Spring Framework 6.2 · @ResponseBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responsebody.html) · [Spring Framework 6.2 · 요청 매핑](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-requestmapping.html) · [Spring Framework 6.2 · HandlerMapping과 HandlerAdapter](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html) · [Spring Framework 6.2 · 뷰 해석](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/viewresolver.html) · [Spring Framework 6.2 · 반환 타입](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/return-types.html)

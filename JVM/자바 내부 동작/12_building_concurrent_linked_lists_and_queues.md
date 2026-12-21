@@ -18,9 +18,6 @@
 
 **참고 자료** [Michael–Scott 큐 초기화](https://www.cs.rochester.edu/research/synchronization/pseudocode/queues.html)
 
-**공식
-문서** [Java 21 Queue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) · [Java 21 LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html)
-
 ## 2. 동시 삽입으로 연결이 끊기는 과정
 
 현재 `tail`을 지역 변수에 저장하고, 그 노드의 `next`를 새 노드로 바꾼 뒤 `tail`을 갱신한다고 하자. 빈 큐에서 생산자 둘이 같은 `tail`을 먼저 읽으면, 아래처럼 각 읽기와 쓰기가 즉시 보이는
@@ -32,9 +29,6 @@
 
 두 `offer`가 모두 반환해도 `poll`은 리스트에서 A를 찾을 수 없다. T2의 쓰기가 A로 향하는 연결을 없앴고, 마지막 `tail` 쓰기가 리스트 바깥의 노드를 끝으로 지정했다. 이후 삽입도 A 뒤에
 붙으면 `head`에서 읽을 수 없다. 이처럼 연결과 끝 참조를 함께 갱신해야 하는 연산에서 갱신 유실과 구조 손상이 동시에 발생할 수 있다.
-
-**공식
-문서** [JLS 21 §17.4.3–17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.3) · [Java 21 Queue의 삽입·제거 규칙](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html)
 
 ## 3. 하나의 락으로 삽입과 제거 보호하기
 
@@ -95,9 +89,6 @@ final class LockedLinkedQueue<E> {
 
 **참고 자료** [Michael–Scott 큐의 더미 노드](https://www.cs.rochester.edu/research/synchronization/pseudocode/queues.html)
 
-**공식
-문서** [Java 21 Lock의 메모리 동기화](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html) · [Java 21 ReentrantLock 사용 패턴](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [Java 21 Queue의 null 규칙](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html)
-
 ## 4. CAS에 실패하면 최신 상태로 재시도하기
 
 CAS(compare-and-set)는 현재 값이 예상값과 같을 때만 새 값으로 원자적으로 바꾼다. `AtomicReference.compareAndSet`은 객체 참조를 `==`로 비교한다. T1과 T2가 모두
@@ -113,9 +104,6 @@ CAS(compare-and-set)는 현재 값이 예상값과 같을 때만 새 값으로 �
 
 **참고 자료** [Michael–Scott 큐
 `enqueue` E4–E17](https://www.cs.rochester.edu/research/synchronization/pseudocode/queues.html)
-
-**공식
-문서** [Java 21 AtomicReference.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html#compareAndSet(V,V)) · [Java 21 AtomicReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html) · [Java 21 VarHandle.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html#compareAndSet(java.lang.Object...)) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
 
 ## 5. CAS로 스핀락 구현하기
 
@@ -152,9 +140,6 @@ final class SpinLock {
 
 **참고
 자료** [Mellor-Crummey·Scott의 스핀락 논문](https://www.cs.rochester.edu/u/scott/papers/1991_TOCS_synch.pdf) · [Michael–Scott 큐 논문 §1](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf)
-
-**공식
-문서** [Java 21 AtomicBoolean](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [Java 21 Thread.onSpinWait](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#onSpinWait()) · [OpenJDK JMH 프로파일링 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_35_Profilers.java) · [Java 21 ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
 
 ## 6. Michael–Scott 방식으로 락 프리 큐 구현하기
 
@@ -259,5 +244,5 @@ final class MichaelScottQueue<E> {
 **참고 자료** [Michael–Scott 큐
 `enqueue` E4–E17](https://www.cs.rochester.edu/research/synchronization/pseudocode/queues.html) · [Michael–Scott 큐 논문 §2](https://www.cs.rochester.edu/u/scott/papers/1996_PODC_queues.pdf)
 
-**공식
-문서** [OpenJDK 21 ConcurrentLinkedQueue 소스](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/java.base/share/classes/java/util/concurrent/ConcurrentLinkedQueue.java) · [OpenJDK JMH 비대칭 그룹 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_15_Asymmetric.java) · [Java 21 참조 도달 가능성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html) · [Java 21 ConcurrentLinkedQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentLinkedQueue.html) · [Java 21 Queue의 FIFO 규칙](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) · [Java 21 Queue.poll](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html#poll()) · [OpenJDK JMH 포크 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_12_Forking.java) · [OpenJDK JMH 측정 모드](https://github.com/openjdk/jmh/blob/master/jmh-core/src/main/java/org/openjdk/jmh/annotations/Mode.java) · [OpenJDK JMH 프로파일링 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_35_Profilers.java)
+> **공식
+> 문서** [Java 21 Queue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) · [Java 21 LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html) · [JLS 21 §17.4.3–17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.3) · [Java 21 Queue의 삽입·제거 규칙](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) · [Java 21 Lock의 메모리 동기화](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html) · [Java 21 ReentrantLock 사용 패턴](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [Java 21 Queue의 null 규칙](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) · [Java 21 AtomicReference.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html#compareAndSet(V,V)) · [Java 21 AtomicReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html) · [Java 21 VarHandle.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/invoke/VarHandle.html#compareAndSet(java.lang.Object...)) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [Java 21 AtomicBoolean](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html) · [Java 21 Thread.onSpinWait](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#onSpinWait()) · [OpenJDK JMH 프로파일링 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_35_Profilers.java) · [Java 21 ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [OpenJDK 21 ConcurrentLinkedQueue 소스](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/java.base/share/classes/java/util/concurrent/ConcurrentLinkedQueue.java) · [OpenJDK JMH 비대칭 그룹 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_15_Asymmetric.java) · [Java 21 참조 도달 가능성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html) · [Java 21 ConcurrentLinkedQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentLinkedQueue.html) · [Java 21 Queue의 FIFO 규칙](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html) · [Java 21 Queue.poll](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Queue.html#poll()) · [OpenJDK JMH 포크 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_12_Forking.java) · [OpenJDK JMH 측정 모드](https://github.com/openjdk/jmh/blob/master/jmh-core/src/main/java/org/openjdk/jmh/annotations/Mode.java)

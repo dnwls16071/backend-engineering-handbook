@@ -22,7 +22,7 @@
 
 같은 개념에는 같은 용어를 쓰고, 의미가 다른 값은 이름에서 구분한다. 예를 들어 주문 합계와 실제 결제액은 할인이나 배송비 때문에 달라질 수 있다. 메서드는 동작을 표현하는 동사나 동사구로 쓰고, 조회와 상태
 변경은 호출부에서 구분할 수 있는 이름을
-붙인다. [Java 언어 명세의 이름 짓기 관례](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.1)
+붙인다.
 
 ## 3. 메서드 선언부에서 호출 계약 읽기
 
@@ -31,7 +31,7 @@
 
 Java의 **메서드 선언부**는 코드를 호출할 때 참고하는 정보를 담는다. **메서드 시그니처**는 언어 명세에서 이름, 형식 매개변수 타입, 제네릭 메서드의 타입 매개변수 등을 기준으로 판단하는 용어다. 위
 예제의 시그니처는 `calculateShippingFeeWon(int)`
-다. [Java 메서드 선언](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4) · [메서드 시그니처](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.2)
+다.
 
 ## 4. 추상화 수준을 맞추고 정책값에 이름 붙이기
 
@@ -69,7 +69,7 @@ final class ShippingPolicy {
 단위에서 의미가 바로 드러난다. 조건을 메서드로 추출할 때는 여러 줄을 줄이는 효과보다 호출부에 표현할 개념이 생기는지를 본다.
 
 문자열도 값의 역할에 따라 다룬다. 프로그램이 관리하는 유한한 주문 상태 집합은 `OrderStatus.PAID` 같은 열거형으로 표현할 수 있다. 외부 API나 저장소가 `"PAID"`라는 값을 계약으로 사용한다면
-입출력 경계에서 내부 상태로 변환하고, 모르는 값의 처리도 정한다. [Java 열거형](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.9)
+입출력 경계에서 내부 상태로 변환하고, 모르는 값의 처리도 정한다.
 
 ## 5. 핵심 키워드로 코드 검토하기
 
@@ -81,4 +81,7 @@ final class ShippingPolicy {
 | 동작 보존               | 구조를 바꾼 뒤에도 경계값의 동작이 같은가?                                                                |
 
 배송비 예제에서는 49,999원에 3,000원, 50,000원과 50,001원에 0원이 나와야
-한다. [테스트와 리팩터링](../../테스트/테스트%20주도%20개발/01_tdd_fundamentals_and_feedback_loops.md)
+한다.
+
+> **공식
+> 문서** [Java 언어 명세의 이름 짓기 관례](https://docs.oracle.com/javase/specs/jls/se21/html/jls-6.html#jls-6.1) · [Java 메서드 선언](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4) · [메서드 시그니처](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.2) · [Java 열거형](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.9)

@@ -42,7 +42,7 @@ WHERE customer_id = 42;
 
 두 쿼리 모두 고객 `42`의 결제 합계 `336`을 반환한다. 파생 테이블의 별칭 `totals`는 해당 `FROM` 항목을 가리킨다. CTE 이름은 같은 SQL 문에서 여러 번 참조할 수 있고, 비재귀
 `WITH`에서는 뒤에 정의된 CTE도 앞선 CTE를 참조할 수
-있다. [PostgreSQL 18 FROM 절의 서브쿼리](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-SUBQUERIES) · [PostgreSQL 18 WITH 절](https://www.postgresql.org/docs/18/queries-with.html)
+있다.
 
 ## 2. 실행 계획에서 인라인 확장과 구체화 비교하기
 
@@ -58,7 +58,7 @@ WHERE customer_id = 42;
 
 `NOT MATERIALIZED`는 재귀 CTE나 부작용이 있는 CTE에 지정하면 무시된다. 아래는 고객 `42`와 `43`의 결제 주문 수를 각각 조회하는 쿼리다. `EXPLAIN` 줄을 빼면 각 고객의 주문 수
 `8`이 반환된다. `AS NOT MATERIALIZED`를 `AS` 또는 `AS MATERIALIZED`로 바꿔 실행 계획을
-비교한다. [PostgreSQL 18 CTE 구체화](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION) · [PostgreSQL 18 SELECT의 WITH 절](https://www.postgresql.org/docs/18/sql-select.html#SQL-WITH)
+비교한다.
 
 ```sql
 EXPLAIN (ANALYZE, BUFFERS)
@@ -73,4 +73,7 @@ FROM paid WHERE customer_id = 43;
 ```
 
 구체화한 계획에서는 `CTE Scan`과 각 스캔에 적용된 `Filter`를 찾는다. 합쳐진 계획에서는 `report_orders` 스캔에 고객 조건이 적용되는지 확인한다. 스캔 방식은 데이터와 통계에 따라
-달라지므로 실제 행 수, 버퍼 사용량, 반복 횟수까지 비교한다. [PostgreSQL 18 EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)
+달라지므로 실제 행 수, 버퍼 사용량, 반복 횟수까지 비교한다.
+
+> **공식
+> 문서** [PostgreSQL 18 FROM 절의 서브쿼리](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-SUBQUERIES) · [PostgreSQL 18 WITH 절](https://www.postgresql.org/docs/18/queries-with.html) · [PostgreSQL 18 CTE 구체화](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-CTE-MATERIALIZATION) · [PostgreSQL 18 SELECT의 WITH 절](https://www.postgresql.org/docs/18/sql-select.html#SQL-WITH) · [PostgreSQL 18 EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html)

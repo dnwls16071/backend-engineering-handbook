@@ -76,4 +76,4 @@ public class BuilderExample {
 
 필수 값과 선택 값이 많아 생성 단계가 복잡하면 빌더에서 유효성을 검사하고, 완성된 객체만 반환하도록 설계한다. 메서드 체이닝은 빌더의 입력을 편하게 적는 API 형식이다. GoF 예제의 중심에는 같은 생성 과정에서
 여러 표현을 얻는 구조가 있으며, 한 제품의 선택적 인자를 모으는 Java 빌더에도 단계적 생성이라는 아이디어를 적용할 수
-있다. [Abstract Factory](12_abstract_factory_pattern.md)는 함께 쓰이는 제품군의 생성을 다룬다.
+있다. Abstract Factory는 함께 쓰이는 제품군의 생성을 다룬다.

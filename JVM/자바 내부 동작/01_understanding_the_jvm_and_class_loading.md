@@ -17,9 +17,6 @@ Java 소스를 컴파일해도 실행 중에 필요한 모든 타입이 미리 �
 
 ![JDK는 javac·javap·jlink와 실행 환경을 포함한다. javac가 소스를 공통 class 형식으로 컴파일하고 HotSpot은 런타임에서 바이트코드를 해석하거나 JIT 최적화한다.](image/01_java_jdk_runtime_boundary_and_bytecode.png)
 
-**공식
-문서** [JVM 명세 §5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html) · [JDK javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JVM 명세 §2.1](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.1) · [JDK jlink](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) · [HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html)
-
 ## 2. JVM의 런타임 데이터 영역
 
 JVM 명세는 각 영역의 역할과 공유 범위를 정의한다. 메모리의 물리적 배치와 GC 알고리즘, 실행 최적화 방식은 구현체가 정한다.
@@ -36,9 +33,6 @@ JVM 명세는 각 영역의 역할과 공유 범위를 정의한다. 메모리�
 관리된다.
 
 ![javac가 만든 클래스 파일을 JVM이 실행할 때 스레드별 프레임의 order 참조가 공유 힙의 Order 인스턴스를 가리키고, 클래스와 메서드 정보는 공유 영역에서 관리되는 구조](image/01_java_jvm_frame_heap_and_class_data.png)
-
-**공식
-문서** [JVM 명세 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JVM 명세 §2.13](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.13) · [JVM 명세 §2.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.4) · [JVM 명세 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html)
 
 ## 3. 로딩, 링크, 초기화
 
@@ -58,9 +52,6 @@ JVM 명세는 각 영역의 역할과 공유 범위를 정의한다. 메모리�
 
 ![클래스가 먼저 로드·검증·준비되고 처음 필요한 사용에서 초기화되며, 심볼릭 참조 해석은 검증 시점이나 참조를 사용할 때까지 미룰 수 있는 흐름](image/01_java_class_loading_linking_and_initialization.png)
 
-**공식
-문서** [JVM 명세 §5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3) · [JVM 명세 §5.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.4) · [JVM 명세 §5.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.5) · [Java 언어 명세 §12.4.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.1)
-
 ## 4. 클래스 로더의 위임과 타입의 동일성
 
 Java 런타임의 내장 로더에는 핵심 클래스를 맡는 부트스트랩 로더, Java 플랫폼의 클래스를 맡는 플랫폼 로더, 일반적인 실행에서 애플리케이션 클래스패스의 클래스를 찾는 애플리케이션 로더가 있다.
@@ -70,9 +61,6 @@ Java 런타임의 내장 로더에는 핵심 클래스를 맡는 부트스트랩
 타입은 **바이너리 이름과 정의 로더의 조합**으로 결정된다. 같은 `.class` 파일을 로더 두 개가 각각 정의하면 별개 타입이 된다. 두 로더가 부모에 위임해 같은 정의를 받으면 `Class` 객체도 같다.
 
 ![이미 로드한 클래스를 찾고 부모에 위임한 뒤 자체 검색하는 기본 흐름과, 두 자식 로더가 같은 Plugin 파일을 각각 정의해 형변환이 실패하는 실습 구조](image/01_java_class_loader_type_identity.png)
-
-**공식
-문서** [JDK ClassLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html) · [ClassLoader.loadClass](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html#loadClass(java.lang.String,boolean)) · [JVM 명세 §5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3) · [JDK 21 Class 타입 검사](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html)
 
 ## 5. JDK 21 이상에서 실행하기
 
@@ -147,12 +135,6 @@ second type accepts first instance = false
 
 ![LoadingDemo는 두 자식이 부모의 같은 Class를 받는다. Plugin은 같은 파일에서 별개 타입이 생성되고, 각 Class를 true로 처음 조회할 때 한 번씩 초기화된다.](image/01_java_class_loader_lab_initialization_instances.png)
 
-**공식
-문서** [JDK URLClassLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/URLClassLoader.html) · [Class.forName](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#forName(java.lang.String,boolean,java.lang.ClassLoader)) · [JVM 명세 §5.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.5) · [Class.isInstance](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#isInstance(java.lang.Object)) · [Class.cast](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#cast(java.lang.Object)) · [Class.forName]
-(https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#forName(java.lang.String,boolean,java.lang.ClassLoader) · [Class.isInstance]
-(https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#isInstance(java.lang.Object) · [Class.cast]
-(https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#cast(java.lang.Object)
-
 ## 6. 오류가 발생한 단계 찾기
 
 - `ClassNotFoundException`이 `Class.forName`에서 발생했다면 바이너리 이름과 해당 로더의 검색 경로를 확인한다. JVM이 바이트코드의 타입 참조를 해석하는 중에 클래스를 찾지 못하면
@@ -163,6 +145,5 @@ second type accepts first instance = false
 
 ![Class.forName의 검색 실패와 클래스 파일 버전 오류를 구분한다. 정적 초기화가 RuntimeException으로 처음 실패하면 ExceptionInInitializerError가 나오고, 같은 정의의 이후 사용은 NoClassDefFoundError가 된다.](image/01_java_loading_linking_init_failure_states.png)
 
-**공식
-문서** [Class.forName](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#forName(java.lang.String,boolean,java.lang.ClassLoader)) · [JVM 명세 §5.3.2](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3.2) · [JVM 명세 §5.3.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3.5) · [JVM 명세 §5.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.5) · [Class.forName]
-(https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#forName(java.lang.String,boolean,java.lang.ClassLoader)
+> **공식
+> 문서** [JVM 명세 §5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html) · [JDK javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JVM 명세 §2.1](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.1) · [JDK jlink](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) · [HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [JVM 명세 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JVM 명세 §2.13](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.13) · [JVM 명세 §2.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.4) · [JVM 명세 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JVM 명세 §5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3) · [JVM 명세 §5.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.4) · [JVM 명세 §5.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.5) · [Java 언어 명세 §12.4.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.1) · [JDK ClassLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html) · [ClassLoader.loadClass](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html#loadClass(java.lang.String,boolean)) · [JDK 21 Class 타입 검사](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html) · [JDK URLClassLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/URLClassLoader.html) · [Class.forName](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#forName(java.lang.String,boolean,java.lang.ClassLoader)) · [Class.isInstance](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#isInstance(java.lang.Object)) · [Class.cast](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Class.html#cast(java.lang.Object)) · [JVM 명세 §5.3.2](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3.2) · [JVM 명세 §5.3.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.3.5)

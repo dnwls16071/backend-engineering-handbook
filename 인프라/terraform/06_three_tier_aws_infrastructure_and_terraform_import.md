@@ -25,9 +25,6 @@ dev와 stage는 같은 모듈을 사용할 수 있다. 입력값·IAM과 상태 
 
 ![외부 HTTPS 요청이 퍼블릭 ALB에서 사설 API로 전달되고 API가 사설 DB를 조회한 뒤 응답을 돌려주는 흐름](image/06_three_tier_request_sequence.png)
 
-**공식
-문서** [ALB Security Groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html) · [Auto Scaling과 로드 밸런서](https://docs.aws.amazon.com/autoscaling/ec2/userguide/getting-started-elastic-load-balancing.html)
-
 ## 2. HTTPS ALB와 API용 Auto Scaling 그룹
 
 아래는 기존 VPC에 붙이는 별도 Terraform 구성이다. 퍼블릭 서브넷은 서로 다른 가용 영역에 두고, 프라이빗 서브넷도 해당 가용 영역에 맞춘다. AMI에는 부팅 시 8080 포트로 서비스를 시작하고
@@ -155,9 +152,6 @@ resource "aws_autoscaling_group" "api" {
 ASG에서 API 인스턴스를 대상 그룹의 `instance` 대상으로 등록한다. 시작 템플릿을 바꾸면 새로 시작하는 인스턴스가 새 버전을 쓰며, 기존 인스턴스를 교체할 시점과 속도는 Instance Refresh
 등으로 관리한다. Worker는 별도 시작 템플릿과 그룹을 두고, 큐 지연이나 작업 수 같은 지표가 확장 정책에 맞는지 검토한다.
 
-**공식
-문서** [EC2 Instance Refresh](https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-overview.html) · [ALB 대상 그룹 헬스 체크](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
-
 ## 3. Internal NLB, 트러블슈팅, import
 
 Internal NLB는 사설 경로에서 TCP·TLS·UDP 등 전송 계층 트래픽을 전달하는 구성에 쓸 수 있다. HTTP 경로·호스트 규칙이 필요한지, 사설 TCP 연결이나 PrivateLink 서비스의 진입점이
@@ -180,5 +174,5 @@ import {
 }
 ```
 
-**공식
-문서** [ALB Troubleshooting](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html) · [NLB Troubleshooting](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-troubleshooting.html) · [Terraform Import](https://developer.hashicorp.com/terraform/language/import) · [AWS Provider · aws_lb Import](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb#import)
+> **공식
+> 문서** [ALB Security Groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-update-security-groups.html) · [Auto Scaling과 로드 밸런서](https://docs.aws.amazon.com/autoscaling/ec2/userguide/getting-started-elastic-load-balancing.html) · [EC2 Instance Refresh](https://docs.aws.amazon.com/autoscaling/ec2/userguide/instance-refresh-overview.html) · [ALB 대상 그룹 헬스 체크](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html) · [ALB Troubleshooting](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html) · [NLB Troubleshooting](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-troubleshooting.html) · [Terraform Import](https://developer.hashicorp.com/terraform/language/import) · [AWS Provider · aws_lb Import](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb#import)

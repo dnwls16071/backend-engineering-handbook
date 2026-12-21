@@ -16,7 +16,7 @@
 - 클래스는 상태와 생성 과정, 대표 연산, 세부 구현을 관련된 단위로 묶는다. 공개 메서드에서 헬퍼로 내려가며 읽을 수 있게 배치하되, 팀의 기존 관례도 고려한다.
 - Java에서 필드 초기화 식이나 초기화 블록을 옮길 때는 실행 순서를 확인한다. 같은 정적 초기화 과정의 필드와 블록은 원문에 나타난 순서에 따라 초기화되는 경우가 있어, 선언 위치를 바꾸는 것만으로도 동작이
   달라질 수
-  있다. [Java 클래스 초기화 절차](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.4.2) · [인스턴스 생성과 초기화](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.5)
+  있다.
 
 ## 3. 함께 바뀌는 코드를 패키지로 묶기
 
@@ -25,7 +25,7 @@
 
 다른 패키지에서 호출할 계약을 먼저 정하고, 패키지 내부에서만 필요한 구현에는 그에 맞는 접근 범위를 사용한다. 여러 기능이 공용 코드를 필요로 한다면 어떤 규칙을 실제로 공유하는지 확인해 이름과 위치를 정한다.
 패키지를 옮길 때는 import뿐 아니라 접근 제어, 테스트, 클래스 이름을 문자열로 참조하는 설정까지
-확인한다. [Java 패키지](https://docs.oracle.com/javase/specs/jls/se17/html/jls-7.html) · [객체의 책임과 의존 방향](02_object_oriented_design_and_solid_principles.md)
+확인한다.
 
 ## 4. 실패 사례를 재현하고 수정하기
 
@@ -73,17 +73,17 @@ final class OrderProductCodes {
 
 `withMembershipCheck`는 고친 동작을 직접 표현한다. 코드가 대부분 서로 다르면 매 항목마다 누적된 목록을 검색하는 비용이 커진다. `firstSeenProductCodes`는
 `LinkedHashSet`으로 중복을 제거하고 최초 삽입 순서를 보존한 뒤, 새 `ArrayList`로 변환한다. 이렇게 하면 결과의 순서와 수정 가능성을 함께
-유지한다. [Java LinkedHashSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashSet.html)
+유지한다.
 
 버그를 고칠 때는 실패한 입력에서 결과가 요구사항에 맞게 바뀌는지 확인한다. 이어서 알고리즘을 교체할 때는 수정된 동작을 기준으로 빈 목록, 연속·비연속 중복, 최초 등장 순서, 반환 목록의 수정이 입력에 미치는
 영향을 모두 확인한다. 관찰 가능한 동작을 유지하면서 구조나 구현을 개선하는 작업이
-리팩터링이다. [Martin Fowler의 리팩터링 정의](https://martinfowler.com/bliki/DefinitionOfRefactoring.html) · [테스트 실패 진단과 안전한 설계 변경](../../테스트/테스트%20주도%20개발/04_test_failures_and_safe_design_changes.md)
+리팩터링이다. [Martin Fowler의 리팩터링 정의](https://martinfowler.com/bliki/DefinitionOfRefactoring.html)
 
 ## 6. IDE 기능으로 변경 범위 확인하기
 
 IntelliJ IDEA에서는 **Rename**으로 참조되는 이름을 함께 바꾸고, **Extract Method**로 연산을 추출하며, **Move**로 클래스의 위치를 옮길 수 있다. 적용 전에 사용처와 충돌을
 확인한다. 리플렉션, 설정 파일, 외부 연동의 문자열처럼 정적 참조로 찾기 어려운 사용처는 프로젝트 검색과 테스트로 확인한다. 변경 후에는 관련 테스트를 실행하고 diff에서 의도한 범위만 바뀌었는지
-살펴본다. [IntelliJ IDEA 리팩터링과 변경 미리 보기](https://www.jetbrains.com/help/idea/refactoring-source-code.html)
+살펴본다.
 
 ## 7. 핵심 키워드로 코드 검토하기
 
@@ -94,3 +94,6 @@ IntelliJ IDEA에서는 **Rename**으로 참조되는 이름을 함께 바꾸고,
 | 패키지                    | 같은 업무 규칙을 변경할 때 관련 코드를 한곳에서 찾을 수 있는가?       |
 | 버그 재현과 알고리즘 교체 | 수정 전 실패를 재현했고, 교체 후에는 수정된 계약을 그대로 만족하는가? |
 | IDE 리팩터링              | 사용처와 변경 내용을 검토하고 관련 테스트를 실행했는가?               |
+
+> **공식
+> 문서** [Java 클래스 초기화 절차](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.4.2) · [인스턴스 생성과 초기화](https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.5) · [Java 패키지](https://docs.oracle.com/javase/specs/jls/se17/html/jls-7.html) · [Java LinkedHashSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashSet.html) · [IntelliJ IDEA 리팩터링과 변경 미리 보기](https://www.jetbrains.com/help/idea/refactoring-source-code.html)

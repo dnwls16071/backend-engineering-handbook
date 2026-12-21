@@ -15,13 +15,13 @@
 | 앱 CPU는 여유롭고 DB 호출이 오래 걸린다.        | DB 자원과 질의 실행, I/O 및 연결 획득 대기              | DB 쪽 병목부터 진단          |
 
 사용률과 대기 지표를 같은 구간에서 비교하고, 트레이스로 지연이 늘어난 구간을 좁힌 뒤 변경 대상을
-고른다. [Brendan Gregg · USE Method](https://www.brendangregg.com/usemethod.html) · [OpenTelemetry · 트레이스](https://opentelemetry.io/docs/concepts/signals/traces/)
+고른다. [Brendan Gregg · USE Method](https://www.brendangregg.com/usemethod.html)
 
 ## 2. 인코딩 워커의 CPU와 동시 실행 수를 늘린다
 
 가상의 동영상 서비스는 업로드 API가 접수 응답을 보내고, 워커가 큐의 인코딩 작업을 끝낸다. 성능 목표는 피크 부하 시험에서 작업의 접수부터 인코딩 완료까지 p95 3분 이하다. 업로드의 HTTP 응답 시간은
 접수 응답까지 별도로
-잰다. [Microsoft · 비동기 요청과 응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)
+잰다.
 
 CPU 포화가 적체의 원인으로 확인되어 워커의 사양을 2 vCPU에서 4 vCPU로 수직 증설하고, 추가 코어를 활용하도록 동시 실행 수를 2개에서 4개로 조정한다. 같은 기능의 워커를 여러 인스턴스에 두고 작업을
 나누는 방식은 연산 사본 유지 전술에
@@ -36,10 +36,10 @@ CPU 포화가 적체의 원인으로 확인되어 워커의 사양을 2 vCPU에�
 
 별도 용량 시험에서 충분한 작업을 공급했을 때 최대 처리량이 시간당 60건에서 120건으로 늘었다고 가정한다. 적용 전에는 시간당 80건의 유입이 최대 처리량을 넘었고, 유실이나 거절이 없는 동안 대기열이 쌓였다.
 이 사례는 CPU와 실행 슬롯을 함께 늘린 결과다. 코어를 활용할 수 있는 작업 수와 DB·디스크 같은 다음 병목에 따라 실제 증설 효과는
-달라진다. [Microsoft · 큐를 이용한 부하 평준화](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)
+달라진다.
 
 대표 작업에서는 대기가 약 7분에서 40초로 줄고 인코딩 자체는 약 2분이라고 가정한다. 이 분해는 단일 작업의 예시다. 목표에 사용하는 p95는 각 작업의 접수부터 완료까지의 시간을 직접
-집계한다. [Google SRE · 지연 분포 집계](https://sre.google/sre-book/service-level-objectives/#aggregation)
+집계한다.
 
 ## 3. 독립적인 가격 조회의 대기를 겹친다
 
@@ -57,21 +57,21 @@ CPU 포화가 적체의 원인으로 확인되어 워커의 사양을 2 vCPU에�
 
 동시성은 여러 작업의 진행이 시간상 겹치도록 구성하는 방식이다. 한 코어에서도 외부 I/O를 기다리는 사이 다른 호출을 시작할 수 있다. 병렬성은 여러 실행 자원에서 작업이 같은 시각에 실제로 실행되는 특성이다.
 CPU 중심 작업을 병렬화해 경과 시간을 줄이려면 코어 여유와 작업을 병렬로 실행할 수 있는 구조가 함께
-필요하다. [Rob Pike · 동시성과 병렬성](https://go.dev/talks/2012/waza.slide)
+필요하다.
 
 ## 4. 부분 실패에 대한 응답과 동시 호출 상한을 정한다
 
 세 곳 중 하나가 타임아웃되면 성공한 가격만 보여 줄지, 기존 가격으로 대체할지, 오류로 처리할지 정한다. 이 예시는 성공한 곳의 가격만 반환한다. 전체 요청의 시간 예산에 맞춰 외부 호출별 타임아웃과 결과 취합에
 쓸 시간을
-정한다. [Google SRE · 과부하 시 응답 품질 조정](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation) · [Google SRE · 마감 시각](https://sre.google/sre-book/addressing-cascading-failures/#latency-and-deadlines)
+정한다.
 
 Java 21에서는 HttpClient.sendAsync로 각 호출을 시작하고 CompletableFuture.allOf로 완료 시점을 모을 수 있다. allOf는 모든 입력이 끝났을 때 완료하며, 입력 중 하나라도
 예외로 끝나면 반환된 Future도 예외로 완료한다. 부분 응답을 쓰려면 각 호출의 예외·타임아웃과 HTTP 상태를 개별적으로 판단한 뒤 성공 결과를
-모은다. [Java 21 · HttpClient](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html) · [Java 21 · CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
+모은다.
 
 재시도가 없으면 검색 한 건당 외부 호출은 두 방식 모두 3건이다. 이 사례에서 한 검색이 동시에 진행하는 외부 호출은 최대 1건에서 3건으로 늘어난다. 피크 구간에 외부 서비스로 호출이 몰릴 수 있으므로 서비스별로
 진행 중인 호출 수에 상한을 두고, 연결 사용량과 외부 오류·타임아웃을
-관측한다. [Google SRE · 포화와 과부하 대응](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation)
+관측한다.
 
 ## 5. 같은 부하에서 지연 목표와 추가 비용을 판정한다
 
@@ -81,4 +81,7 @@ Java 21에서는 HttpClient.sendAsync로 각 호출을 시작하고 CompletableF
 | 가격 조회 동시화 | 서버 측 p95 1초 이하. 적용 전 1.8초, 적용 후 0.8초 | 서버 측 p99, 서비스별 동시 호출 수, 오류·타임아웃과 부분 응답 비율 |
 
 입력량과 데이터 조건, 측정 시작점과 끝점을 맞춰 전후를 비교한다. 자원 증설은 추가 용량과 비용을, 동시성 도입은 줄어든 대기와 하위 서비스 부하를 함께
-확인한다. [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)
+확인한다.
+
+> **공식
+> 문서** [OpenTelemetry · 트레이스](https://opentelemetry.io/docs/concepts/signals/traces/) · [Microsoft · 비동기 요청과 응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [Microsoft · 큐를 이용한 부하 평준화](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Google Cloud · 부하 테스트와 용량 계획](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [Google SRE · 지연 분포 집계](https://sre.google/sre-book/service-level-objectives/#aggregation) · [Rob Pike · 동시성과 병렬성](https://go.dev/talks/2012/waza.slide) · [Google SRE · 과부하 시 응답 품질 조정](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation) · [Google SRE · 마감 시각](https://sre.google/sre-book/addressing-cascading-failures/#latency-and-deadlines) · [Java 21 · HttpClient](https://docs.oracle.com/en/java/javase/21/docs/api/java.net.http/java/net/http/HttpClient.html) · [Java 21 · CompletableFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html) · [Google SRE · 포화와 과부하 대응](https://sre.google/sre-book/addressing-cascading-failures/#load-shedding-and-graceful-degradation) · [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)

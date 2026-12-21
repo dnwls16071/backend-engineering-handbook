@@ -21,9 +21,6 @@
 
 ![인가 서버는 브라우저 인가, OAuth 클라이언트의 토큰 발급·폐기, 리소스 서버의 공개 키와 활성 상태 조회를 위한 엔드포인트를 제공한다. OAuth 서버 메타데이터는 별도로 게시하고, OIDC를 활성화하면 공급자 메타데이터와 UserInfo 등의 엔드포인트가 추가된다.](image/30_authorization_server_endpoint_map.png)
 
-**공식
-문서** [Spring Authorization Server · Configuration Model](https://docs.spring.io/spring-authorization-server/reference/configuration-model.html) · [Spring Authorization Server · Protocol Endpoints](https://docs.spring.io/spring-authorization-server/reference/protocol-endpoints.html) · [RFC 6749 · Authorization Code](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.1) · [RFC 9126 · PAR](https://www.rfc-editor.org/rfc/rfc9126.html) · [RFC 8628 · Device Authorization Grant](https://www.rfc-editor.org/rfc/rfc8628.html)
-
 ## 2. OIDC를 활성화한 경우
 
 | 기본 경로                           | 역할                                               |
@@ -37,15 +34,12 @@ OIDC는 기본 인가 서버 구성에서 추가로 활성화한다. 동적 클�
 
 ![OIDC를 활성화한 서버가 공급자 메타데이터로 UserInfo 주소를 알리고 검증된 액세스 토큰 요청에 사용자 정보를 응답하는 흐름](image/30_oidc_metadata_and_userinfo.png)
 
-**공식
-문서** [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) · [Spring Authorization Server · OpenID Connect Endpoints](https://docs.spring.io/spring-authorization-server/reference/protocol-endpoints.html)
-
 ## 3. 토큰을 폐기했을 때의 영향 확인하기
 
 토큰 폐기는 인가 서버의 토큰 상태를 바꾼다. 인트로스펙션으로 확인하는 API는 인가 서버 상태에 따라 결과가 달라진다. 서명과 클레임만 로컬에서 확인하는 API에서는 발급자 상태를 추가로 확인하도록 설계하지 않은
-경우 기존 JWT를 만료 때까지 허용할 수 있다. 어떤 방식에서 언제 무효화가 반영되는지 [리소스 서버 구성](27_oauth2_opaque_tokens_and_introspection.md)과 함께 확인한다.
+경우 기존 JWT를 만료 때까지 허용할 수 있다. 어떤 방식에서 언제 무효화가 반영되는지 리소스 서버 구성과 함께 확인한다.
 
 ![인가 서버가 폐기 상태를 반영하면 인트로스펙션을 사용하는 API가 다음 조회에서 이를 확인하는 흐름](image/30_revocation_and_resource_server_visibility.png)
 
-**공식
-문서** [RFC 7009 · Token Revocation](https://www.rfc-editor.org/rfc/rfc7009.html) · [RFC 7662 · Token Introspection](https://www.rfc-editor.org/rfc/rfc7662.html)
+> **공식
+> 문서** [Spring Authorization Server · Configuration Model](https://docs.spring.io/spring-authorization-server/reference/configuration-model.html) · [Spring Authorization Server · Protocol Endpoints](https://docs.spring.io/spring-authorization-server/reference/protocol-endpoints.html) · [RFC 6749 · Authorization Code](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.1) · [RFC 9126 · PAR](https://www.rfc-editor.org/rfc/rfc9126.html) · [RFC 8628 · Device Authorization Grant](https://www.rfc-editor.org/rfc/rfc8628.html) · [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) · [Spring Authorization Server · OpenID Connect Endpoints](https://docs.spring.io/spring-authorization-server/reference/protocol-endpoints.html) · [RFC 7009 · Token Revocation](https://www.rfc-editor.org/rfc/rfc7009.html) · [RFC 7662 · Token Introspection](https://www.rfc-editor.org/rfc/rfc7662.html)

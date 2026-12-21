@@ -7,7 +7,7 @@ Kotlin에서는 주 생성자에서 객체가 보관할 값을 선언하고, 상
 
 `class Order(val id: Long, quantity: Int)`에서 `id`는 읽기 전용 프로퍼티이고 `quantity`는 생성자 매개변수다. 프로퍼티 초기화와 `init` 블록은 클래스 본문에 등장하는
 순서대로 실행된다. 주 생성자가 있는 클래스의 보조 생성자는 `this(...)`로 주 생성자에 직접 또는 간접 위임한다. 프로퍼티의 `get()`을 정의하면 읽을 때 값을 계산할 수
-있다. [Kotlin · 클래스와 생성자](https://kotlinlang.org/docs/classes.html) · [Kotlin · 프로퍼티와 접근자](https://kotlinlang.org/docs/properties.html)
+있다.
 
 ```kotlin
 class Order(val id: Long, quantity: Int) {
@@ -34,11 +34,11 @@ fun main() {
 
 일반 클래스와 멤버는 기본적으로 `final`이다. 상속 또는 재정의를 허용하려면 `open`을 붙인다. `abstract` 클래스는 직접 인스턴스화할 수 없고, `abstract` 멤버는 구체 하위 클래스에서
 구현해야 한다. 재정의에는 `override`가 필요하다. 이미 재정의한 멤버의 추가 재정의를 막으려면 `final override`를
-쓴다. [Kotlin · 상속](https://kotlinlang.org/docs/inheritance.html)
+쓴다.
 
 인터페이스는 함수의 기본 구현을 제공할 수 있다. 상위 타입 여러 곳에서 동일한 시그니처의 구현을 상속하면 하위 클래스에서 재정의하고, 필요한 구현은 `super<상위타입>`으로 지정한다. 상위 클래스의 초기화
 블록에서 재정의 가능한 멤버를 호출하면 하위 클래스의 상태가 초기화되기 전에 접근할 수 있으므로, 초기화에는 생성자 인자나 재정의할 수 없는 멤버를
-사용한다. [Kotlin · 인터페이스 구현 충돌](https://kotlinlang.org/docs/interfaces.html#resolving-overriding-conflicts) · [Kotlin · 파생 클래스 초기화 순서](https://kotlinlang.org/docs/inheritance.html#derived-class-initialization-order)
+사용한다.
 
 ```kotlin
 abstract class DeliveryPolicy {
@@ -76,7 +76,7 @@ fun main() {
 
 Kotlin/JVM의 `internal`은 Kotlin 컴파일러가 모듈 경계를 기준으로 검사한다. Java의 패키지 전용 접근과 범위가 다르다. `private set`을 쓰면 외부에서 값을 읽을 수 있게 하면서,
 값을 바꾸는 경로는 클래스가 제공하는 메서드로 제한할 수
-있다. [Kotlin · 접근 지정자](https://kotlinlang.org/docs/visibility-modifiers.html) · [Kotlin · Java에서 보이는 접근 범위](https://kotlinlang.org/docs/java-to-kotlin-interop.html#visibility)
+있다.
 
 ```kotlin
 class Inventory(initialStock: Int) {
@@ -106,12 +106,12 @@ fun main() {
 ## 4. `object`의 세 가지 쓰임
 
 - **객체 선언**은 `object DefaultStock`처럼 이름 있는 싱글턴이 필요할 때 사용한다. 최초 접근 시
-  초기화된다. [Kotlin · 객체 선언](https://kotlinlang.org/docs/object-declarations.html#object-declarations)
+  초기화된다.
 - **동반 객체**(`companion object`)는 팩터리처럼 클래스와 함께 제공할 멤버를 묶는다. Kotlin에서는 `Inventory.empty()`로 호출한다. Java에도 같은 모양의 정적 메서드를
   노출하려면 함수에 `@JvmStatic`을
-  붙인다. [Kotlin · 동반 객체](https://kotlinlang.org/docs/object-declarations.html#companion-objects) · [Kotlin · JVM 정적 메서드](https://kotlinlang.org/docs/java-to-kotlin-interop.html#static-methods)
+  붙인다.
 - **객체 표현식**은 `object : Comparator<Int> { ... }`처럼 사용할 위치에서 익명 구현을 만든다. 표현식을 평가할 때마다 새 인스턴스를
-  생성한다. [Kotlin · 객체 표현식](https://kotlinlang.org/docs/object-declarations.html#object-expressions)
+  생성한다.
 
 ```kotlin
 object DefaultStock {
@@ -139,8 +139,7 @@ fun main() {
 
 기본 중첩 클래스는 바깥 클래스의 인스턴스 없이 생성할 수 있다. Java의 정적 중첩 클래스와 비슷하다. `inner`를 붙인 내부 클래스는 바깥 인스턴스에 대한 참조를 가지므로, 바깥 객체의 프로퍼티나 함수를
 사용할 수 있다. 수신 객체를 명시해야 할 때는 `this@Order`처럼
-쓴다. [Kotlin · 중첩 클래스와 내부 클래스](https://kotlinlang.org/docs/nested-classes.html) · [Kotlin · 한정된
-`this`](https://kotlinlang.org/docs/this-expressions.html#qualified-this)
+쓴다.
 
 ```kotlin
 class Order(private val id: Long) {
@@ -167,8 +166,6 @@ fun main() {
 | `data class`                        | 프로퍼티 값으로 비교하는 주문 항목, 요청 데이터  | 주 생성자 프로퍼티를 바탕으로 `equals`, `hashCode`, `toString`, `componentN`, `copy`를 제공한다. `copy`는 얕은 복사이므로 가변 프로퍼티의 참조가 공유될 수 있다. |
 | `enum class`                        | 배송 등급처럼 값의 목록이 정해져 있는 경우       | 각 항목은 미리 정해진 단일 인스턴스다. `Delivery.entries`로 전체 항목을 순회할 수 있다.                                                                          |
 | `sealed class` / `sealed interface` | 성공과 실패처럼 경우마다 담는 데이터가 다른 결과 | 직접 하위 타입의 선언을 같은 패키지와 모듈로 제한한다. `when`에서 가능한 경우를 모두 다루면 `else`를 생략할 수 있다.                                             |
-
-[Kotlin · 데이터 클래스](https://kotlinlang.org/docs/data-classes.html) · [Kotlin · 열거형](https://kotlinlang.org/docs/enum-classes.html) · [Kotlin · 봉인 클래스와 인터페이스](https://kotlinlang.org/docs/sealed-classes.html)
 
 ```kotlin
 enum class Delivery { STANDARD, EXPRESS }
@@ -200,3 +197,7 @@ fun main() {
 
 그림의
 근거 · [Kotlin · 봉인 클래스와 인터페이스](https://kotlinlang.org/docs/sealed-classes.html) · [Kotlin · 데이터 클래스](https://kotlinlang.org/docs/data-classes.html)
+
+> **공식
+> 문서** [Kotlin · 클래스와 생성자](https://kotlinlang.org/docs/classes.html) · [Kotlin · 프로퍼티와 접근자](https://kotlinlang.org/docs/properties.html) · [Kotlin · 상속](https://kotlinlang.org/docs/inheritance.html) · [Kotlin · 인터페이스 구현 충돌](https://kotlinlang.org/docs/interfaces.html#resolving-overriding-conflicts) · [Kotlin · 파생 클래스 초기화 순서](https://kotlinlang.org/docs/inheritance.html#derived-class-initialization-order) · [Kotlin · 접근 지정자](https://kotlinlang.org/docs/visibility-modifiers.html) · [Kotlin · Java에서 보이는 접근 범위](https://kotlinlang.org/docs/java-to-kotlin-interop.html#visibility) · [Kotlin · 객체 선언](https://kotlinlang.org/docs/object-declarations.html#object-declarations) · [Kotlin · 동반 객체](https://kotlinlang.org/docs/object-declarations.html#companion-objects) · [Kotlin · JVM 정적 메서드](https://kotlinlang.org/docs/java-to-kotlin-interop.html#static-methods) · [Kotlin · 객체 표현식](https://kotlinlang.org/docs/object-declarations.html#object-expressions) · [Kotlin · 중첩 클래스와 내부 클래스](https://kotlinlang.org/docs/nested-classes.html) · [Kotlin · 한정된
+> `this`](https://kotlinlang.org/docs/this-expressions.html#qualified-this) · [Kotlin · 데이터 클래스](https://kotlinlang.org/docs/data-classes.html) · [Kotlin · 열거형](https://kotlinlang.org/docs/enum-classes.html) · [Kotlin · 봉인 클래스와 인터페이스](https://kotlinlang.org/docs/sealed-classes.html)

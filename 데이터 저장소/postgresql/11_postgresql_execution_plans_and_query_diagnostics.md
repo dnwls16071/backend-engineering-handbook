@@ -9,8 +9,6 @@ PostgreSQL 18의 실행 계획에서 행 수 추정과 실제 처리량을 비�
 
 ![스캔 노드의 출력이 조인이나 정렬 노드로 올라가고 추정 cost와 행 수를 읽는 흐름](image/11_read_plan_from_leaves_to_root.png)
 
-**공식 문서** [PostgreSQL EXPLAIN 사용법](https://www.postgresql.org/docs/18/using-explain.html)
-
 ## 2. EXPLAIN ANALYZE와 BUFFERS로 실제 비용 보기
 
 `EXPLAIN (ANALYZE, BUFFERS)`는 문장을 실행해 실제 시간, 행 수, 반복 횟수와 버퍼 통계를 보여 준다. 반복 노드의 `actual rows`와 시간은 반복당 평균이므로 전체 반환량은 행 수에
@@ -19,9 +17,6 @@ PostgreSQL 18의 실행 계획에서 행 수 추정과 실제 처리량을 비�
 
 ![실제 실행에서 행 수에 loops를 곱해 노드의 반환량을 해석하고 공유 버퍼 hit·read를 확인하는 흐름](image/11_interpret_actual_rows_loops_and_buffers.png)
 
-**공식
-문서** [PostgreSQL EXPLAIN 옵션](https://www.postgresql.org/docs/18/sql-explain.html) · [PostgreSQL EXPLAIN의 추정값](https://www.postgresql.org/docs/18/using-explain.html)
-
 ## 3. 통계 갱신이 필요한지 판단하기
 
 갑자기 처리 행 수가 늘었다면 예상 행 수와 실제 행 수가 처음 크게 갈라지는 노드를 찾는다. 데이터 대량 적재나 분포 변경 이후에는 `pg_stat_user_tables`의 `last_analyze`,
@@ -29,9 +24,6 @@ PostgreSQL 18의 실행 계획에서 행 수 추정과 실제 처리량을 비�
 않을 수 있다.
 
 ![계획에서 예상과 실제가 처음 크게 달라지는 노드를 찾고 분석 시점과 변경량을 비교하는 순서](image/11_find_row_estimate_divergence_and_analyze.png)
-
-**공식
-문서** [PostgreSQL 플래너 통계](https://www.postgresql.org/docs/18/planner-stats.html) · [PostgreSQL 통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html)
 
 ## 4. 상관된 컬럼에 확장 통계 적용하기
 
@@ -61,9 +53,6 @@ EXPLAIN (ANALYZE, BUFFERS)
 SELECT id FROM pg_plan_demo WHERE region_id = 42 AND zone_id = 42;
 ```
 
-**공식
-문서** [PostgreSQL 다변량 통계](https://www.postgresql.org/docs/18/multivariate-statistics-examples.html) · [CREATE STATISTICS](https://www.postgresql.org/docs/18/sql-createstatistics.html) · [EXPLAIN의 예상 행 수와 실제 행 수](https://www.postgresql.org/docs/18/using-explain.html)
-
 ## 5. Nested Loop, Hash Join, Merge Join 비교하기
 
 | 방식        | 계획에서 확인할 부분                                                                                            |
@@ -76,8 +65,6 @@ SELECT id FROM pg_plan_demo WHERE region_id = 42 AND zone_id = 42;
 
 ![Nested Loop의 반복 내부 조회와 Hash의 빌드·탐색, Merge의 정렬된 두 입력을 비교](image/11_compare_nested_hash_and_merge_join.png)
 
-**공식 문서** [PostgreSQL EXPLAIN의 조인 예제](https://www.postgresql.org/docs/18/using-explain.html)
-
 ## 6. 힙 구조와 Index Only Scan
 
 PostgreSQL의 일반 테이블은 힙이고 인덱스는 별도로 저장된다. `CLUSTER`는 인덱스 순서로 테이블을 다시 쓰지만 이후 쓰기마다 그 순서를 유지하지 않는다. Index Only Scan이 가능하려면 필요한
@@ -85,19 +72,13 @@ PostgreSQL의 일반 테이블은 힙이고 인덱스는 별도로 저장된다.
 
 ![인덱스 항목에 필요한 열이 있으면 visibility map을 확인하고 필요할 때만 힙에서 가시성을 확인하는 흐름](image/11_check_visibility_before_index_only_heap_fetch.png)
 
-**공식
-문서** [PostgreSQL CLUSTER](https://www.postgresql.org/docs/18/sql-cluster.html) · [Index Only Scan](https://www.postgresql.org/docs/18/indexes-index-only-scans.html)
-
 ## 7. COUNT와 깊은 OFFSET의 비용
 
 조건 없는 정확한 `COUNT(*)`는 MVCC 스냅샷에서 보이는 행을 세므로 테이블 또는 적합한 인덱스 전체를 읽는 비용이 든다. 깊은 `OFFSET`은 건너뛸 행도 서버에서 계산하게 한다. 다음 페이지가
 목적이라면 고유한 정렬 키를 포함해 키셋 조건으로 범위를 좁힌다. 화면의 총 개수가 필요한지, 정확도와 새로고침 주기가 무엇인지 먼저
-확인한다. [PostgreSQL 페이지네이션 실습](<../../컴퓨터 공학/데이터베이스/고급 SQL/10_offset_and_keyset_pagination_in_postgresql.md>)
+확인한다.
 
 ![정확한 COUNT가 보이는 행을 세고 깊은 OFFSET이 생략 행도 처리하는 이유와 키셋의 좁은 범위를 비교](image/11_count_visibility_and_offset_work.png)
-
-**공식
-문서** [PostgreSQL 집계 함수](https://www.postgresql.org/docs/18/functions-aggregate.html) · [PostgreSQL LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html)
 
 ## 8. pg_stat_statements로 개선 대상 고르기
 
@@ -119,4 +100,5 @@ LIMIT 10;
 
 ![확장 통계에서 누적 실행 시간과 호출 빈도 및 평균을 함께 비교해 개선 대상을 선택하는 흐름](image/11_rank_queries_by_total_and_mean_time.png)
 
-**공식 문서** [PostgreSQL pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html)
+> **공식
+> 문서** [PostgreSQL EXPLAIN 사용법](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL EXPLAIN 옵션](https://www.postgresql.org/docs/18/sql-explain.html) · [PostgreSQL EXPLAIN의 추정값](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 플래너 통계](https://www.postgresql.org/docs/18/planner-stats.html) · [PostgreSQL 통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html) · [PostgreSQL 다변량 통계](https://www.postgresql.org/docs/18/multivariate-statistics-examples.html) · [CREATE STATISTICS](https://www.postgresql.org/docs/18/sql-createstatistics.html) · [EXPLAIN의 예상 행 수와 실제 행 수](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL EXPLAIN의 조인 예제](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL CLUSTER](https://www.postgresql.org/docs/18/sql-cluster.html) · [Index Only Scan](https://www.postgresql.org/docs/18/indexes-index-only-scans.html) · [PostgreSQL 집계 함수](https://www.postgresql.org/docs/18/functions-aggregate.html) · [PostgreSQL LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html) · [PostgreSQL pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html)

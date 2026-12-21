@@ -79,3 +79,6 @@
 
 - [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html): 이해관계자 관심사, 요구사항과 제약조건, 명시적인 가정과 품질 요구사항을 설명한다.
 - [ISO/IEC 25030:2019 — Quality requirements framework](https://www.iso.org/standard/72116.html): 품질 요구사항을 도출하고 정의·분석·관리하는 체계를 설명한다.
+
+> **공식
+> 문서** [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html) · [ISO/IEC 25030:2019 — Quality requirements framework](https://www.iso.org/standard/72116.html)

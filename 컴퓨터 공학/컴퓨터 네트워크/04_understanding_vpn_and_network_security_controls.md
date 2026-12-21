@@ -10,9 +10,6 @@ VPN(Virtual Private Network)은 인터넷 같은 기존 네트워크 위에 논�
 
 ![VPN 터널이 전송 구간을 보호하고 업무 서비스는 별도 권한에 따라 접근을 판단하는 흐름](image/04_enforce_vpn_path_and_service_access_separately.png)
 
-**공식
-문서** [RFC 1918 §3 · 사설 주소의 사용 범위](https://www.rfc-editor.org/rfc/rfc1918.html#section-3) · [NIST SP 800-41 Rev. 1 §2 · 방화벽의 역할](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf#page=12) · [NIST SP 800-77 Rev. 1 §2.3 · VPN 개요](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=25) · [RFC 4301 §4.4.1 · IPsec 보안 정책](https://www.rfc-editor.org/rfc/rfc4301.html#section-4.4.1) · [NIST SP 800-207 §2.1 · 리소스별 접근 정책](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=14)
-
 ## 2. IPsec VPN의 협상과 터널 모드 따라가기
 
 **IKEv2**는 IPsec 양 끝의 인증과 보안 연결(SA) 설정을 맡는다. 최초 `IKE_SA_INIT` 교환에서 양측은 IKE용 암호 알고리즘과 키 합의에 필요한 값을 교환한다. 이어지는 `IKE_AUTH`
@@ -29,9 +26,6 @@ ESP가 제공하는 보호는 SA 설정에 따라 달라진다. 암호화는 내
 
 IPsec 터널이 보호하는 내부 패킷과 라우터가 사용하는 외부 IP 헤더를 표시했다.
 
-**공식
-문서** [RFC 7296 §1.2 · 초기 교환](https://www.rfc-editor.org/rfc/rfc7296.html#section-1.2) · [RFC 4303 §3.1.2 · 터널 모드의 보호 범위](https://www.rfc-editor.org/rfc/rfc4303.html#section-3.1.2) · [RFC 4301 §5.2 · 수신 패킷 처리](https://www.rfc-editor.org/rfc/rfc4301.html#section-5.2) · [RFC 4303 §1 · ESP 보안 서비스](https://www.rfc-editor.org/rfc/rfc4303.html#section-1) · [RFC 4303 §3.3.2 · 분리형과 결합형 처리](https://www.rfc-editor.org/rfc/rfc4303.html#section-3.3.2) · [RFC 4106 §2 · ESP의 AES-GCM](https://www.rfc-editor.org/rfc/rfc4106.html#section-2)
-
 ## 3. 재택근무 VPN의 연결 범위와 접근 권한 정하기
 
 - **사이트 간 VPN**(Site-to-Site VPN)은 본사와 지사처럼 두 네트워크의 게이트웨이를 연결한다. 이 구성에서 터널이 보호하는 구간은 게이트웨이 사이이며, 양쪽 내부망에서 최종 호스트까지의 보호는
@@ -45,9 +39,6 @@ IPsec 터널이 보호하는 내부 패킷과 라우터가 사용하는 외부 I
 
 VPN의 접속 인증과 터널 내부의 자원별 접근 제어를 구분했다.
 
-**공식
-문서** [NIST SP 800-77 Rev. 1 §2.4.1 · 게이트웨이 간 VPN](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=28) · [NIST SP 800-77 Rev. 1 §2.4.2 · 원격 접속 VPN](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=30) · [NIST SP 800-46 Rev. 2 §3.3.2 · 단말 상태 확인](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-46r2.pdf#page=27) · [CISA · 원격 접속과 VPN의 한계](https://www.cisa.gov/sites/default/files/2024-06/joint-guide-modern-approaches-to-secure-network-access-security-508c.pdf#page=4) · [CISA TIC 3.0 §7.2.8 · 원격 접속 통제와 MFA](https://www.cisa.gov/sites/default/files/2025-07/CISA%20TIC%203.0%20Remote%20User%20Use%20Case.pdf) · [NIST SP 800-46 Rev. 2 §3.3.3 · 분할 터널과 네트워크 접근 제어](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-46r2.pdf#page=28)
-
 ## 4. VPN 악용 위험을 줄이고 이상 접속 탐지하기
 
 - **계정 도용**은 정상 원격 접속처럼 보일 수 있다. 피싱에 강한 MFA를 적용하고, 계정별 접속 권한을 제한한다. 반복 인증 실패나 평소와 다른 로그인은 조사 신호로 삼고, 침해가 확인되면 해당 세션을
@@ -58,9 +49,6 @@ VPN의 접속 인증과 터널 내부의 자원별 접근 제어를 구분했다
   시각, 서비스 로그를 함께 대조해 실제 접근을 판단한다.
 
 ![원격 접속 기록을 인증과 단말·서비스 로그와 대조하고 침해가 확인되면 세션과 권한을 회수하는 방어 흐름](image/04_correlate_remote_access_signals_and_revoke_session.png)
-
-**공식
-문서** [CISA · 인증과 로그 모니터링](https://www.cisa.gov/sites/default/files/publications/AA22-137A-Weak_Security_Controls_and_Practices_Routinely_Exploited_for_Initial_Access.pdf) · [NIST SP 800-207 §5.3 · 자격 증명 도용](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=38) · [CISA TIC 3.0 §7.2.8 · 원격 접속 권한 회수](https://www.cisa.gov/sites/default/files/2025-07/CISA%20TIC%203.0%20Remote%20User%20Use%20Case.pdf) · [NSA·CISA · 원격 접속 VPN 강화](https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2791320/nsa-cisa-release-guidance-on-selecting-and-hardening-remote-access-vpns/) · [RFC 4303 §3.1.2 · 외부 IP 헤더](https://www.rfc-editor.org/rfc/rfc4303.html#section-3.1.2) · [NIST SP 800-207 §2.1 · 신원·단말·환경 신호](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=14)
 
 ## 5. 네트워크 보안 솔루션별 적용 범위 이해하기
 
@@ -73,10 +61,9 @@ VPN의 접속 인증과 터널 내부의 자원별 접근 제어를 구분했다
 - **제로 트러스트 네트워크 접근**(ZTNA)은 사용자 신원, 단말 상태와 요청 맥락을 정책에 대조해 허용된 애플리케이션이나 리소스에 연결한다. 허용 범위는 적용한 리소스와 정책에 한정되며, 접근 판단에 필요한
   신원과 단말 상태 정보는 운영 과정에서 갱신해야 한다.
 
-게이트웨이에서 VPN 터널이 끝나도 클라이언트와 웹 서비스 사이의 HTTPS 연결은 TLS 종단까지 보호할 수 있다. 웹 서비스 이름과 인증서
-검증은 [웹 PKI와 TLS](<../암호학과 TLS/03_understanding_web_pki_and_tls.md>)에서 다룬다.
+게이트웨이에서 VPN 터널이 끝나도 클라이언트와 웹 서비스 사이의 HTTPS 연결은 TLS 종단까지 보호할 수 있다.
 
 ![방화벽이 연결을 거르고 관측 지점에서 IDS가 경보를 만들며 WAF와 서비스가 각각 HTTP 정책과 권한을 적용하는 예](image/04_separate_firewall_ids_waf_and_resource_controls.png)
 
-**공식
-문서** [NIST SP 800-41 Rev. 1 §2.1.1–2.1.2 · 패킷 필터와 상태 기반 검사](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf#page=12) · [NIST SP 800-207 §2.1 · 리소스별 접근 정책](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=14) · [NIST SP 800-94 §2.1 · IDS와 IPS의 역할](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf#page=15) · [NIST SP 800-94 §4.3.3.4 · 암호화된 트래픽 검사 한계](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf#page=45) · [CISA·ACSC·NSA · 웹 접근 제어와 WAF](https://www.cisa.gov/sites/default/files/2023-07/aa23-208a_joint_csa_preventing_web_application_access_control_abuse.pdf#page=7) · [RFC 9110 §4.2.2 · HTTPS URI와 보호 범위](https://www.rfc-editor.org/rfc/rfc9110.html#section-4.2.2) · [CISA · ZTNA의 역할](https://www.cisa.gov/sites/default/files/2024-06/joint-guide-modern-approaches-to-secure-network-access-security-508c.pdf#page=6) · [NIST SP 800-77 Rev. 1 §2.4.2 · 원격 접속 터널의 보호 구간](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=30)
+> **공식
+> 문서** [RFC 1918 §3 · 사설 주소의 사용 범위](https://www.rfc-editor.org/rfc/rfc1918.html#section-3) · [NIST SP 800-41 Rev. 1 §2 · 방화벽의 역할](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf#page=12) · [NIST SP 800-77 Rev. 1 §2.3 · VPN 개요](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=25) · [RFC 4301 §4.4.1 · IPsec 보안 정책](https://www.rfc-editor.org/rfc/rfc4301.html#section-4.4.1) · [NIST SP 800-207 §2.1 · 리소스별 접근 정책](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=14) · [RFC 7296 §1.2 · 초기 교환](https://www.rfc-editor.org/rfc/rfc7296.html#section-1.2) · [RFC 4303 §3.1.2 · 터널 모드의 보호 범위](https://www.rfc-editor.org/rfc/rfc4303.html#section-3.1.2) · [RFC 4301 §5.2 · 수신 패킷 처리](https://www.rfc-editor.org/rfc/rfc4301.html#section-5.2) · [RFC 4303 §1 · ESP 보안 서비스](https://www.rfc-editor.org/rfc/rfc4303.html#section-1) · [RFC 4303 §3.3.2 · 분리형과 결합형 처리](https://www.rfc-editor.org/rfc/rfc4303.html#section-3.3.2) · [RFC 4106 §2 · ESP의 AES-GCM](https://www.rfc-editor.org/rfc/rfc4106.html#section-2) · [NIST SP 800-77 Rev. 1 §2.4.1 · 게이트웨이 간 VPN](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=28) · [NIST SP 800-77 Rev. 1 §2.4.2 · 원격 접속 VPN](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=30) · [NIST SP 800-46 Rev. 2 §3.3.2 · 단말 상태 확인](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-46r2.pdf#page=27) · [CISA · 원격 접속과 VPN의 한계](https://www.cisa.gov/sites/default/files/2024-06/joint-guide-modern-approaches-to-secure-network-access-security-508c.pdf#page=4) · [CISA TIC 3.0 §7.2.8 · 원격 접속 통제와 MFA](https://www.cisa.gov/sites/default/files/2025-07/CISA%20TIC%203.0%20Remote%20User%20Use%20Case.pdf) · [NIST SP 800-46 Rev. 2 §3.3.3 · 분할 터널과 네트워크 접근 제어](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-46r2.pdf#page=28) · [CISA · 인증과 로그 모니터링](https://www.cisa.gov/sites/default/files/publications/AA22-137A-Weak_Security_Controls_and_Practices_Routinely_Exploited_for_Initial_Access.pdf) · [NIST SP 800-207 §5.3 · 자격 증명 도용](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=38) · [CISA TIC 3.0 §7.2.8 · 원격 접속 권한 회수](https://www.cisa.gov/sites/default/files/2025-07/CISA%20TIC%203.0%20Remote%20User%20Use%20Case.pdf) · [NSA·CISA · 원격 접속 VPN 강화](https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2791320/nsa-cisa-release-guidance-on-selecting-and-hardening-remote-access-vpns/) · [RFC 4303 §3.1.2 · 외부 IP 헤더](https://www.rfc-editor.org/rfc/rfc4303.html#section-3.1.2) · [NIST SP 800-207 §2.1 · 신원·단말·환경 신호](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf#page=14) · [NIST SP 800-41 Rev. 1 §2.1.1–2.1.2 · 패킷 필터와 상태 기반 검사](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf#page=12) · [NIST SP 800-94 §2.1 · IDS와 IPS의 역할](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf#page=15) · [NIST SP 800-94 §4.3.3.4 · 암호화된 트래픽 검사 한계](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf#page=45) · [CISA·ACSC·NSA · 웹 접근 제어와 WAF](https://www.cisa.gov/sites/default/files/2023-07/aa23-208a_joint_csa_preventing_web_application_access_control_abuse.pdf#page=7) · [RFC 9110 §4.2.2 · HTTPS URI와 보호 범위](https://www.rfc-editor.org/rfc/rfc9110.html#section-4.2.2) · [CISA · ZTNA의 역할](https://www.cisa.gov/sites/default/files/2024-06/joint-guide-modern-approaches-to-secure-network-access-security-508c.pdf#page=6) · [NIST SP 800-77 Rev. 1 §2.4.2 · 원격 접속 터널의 보호 구간](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-77r1.pdf#page=30)

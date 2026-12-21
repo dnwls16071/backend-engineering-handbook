@@ -1,19 +1,19 @@
 # Instrumenting Three Services with OpenTelemetry
 
 gateway, order, stock을 별도 프로세스로 실행한다. 동일한 코드에서 프로세스마다 역할을 선택하고 OpenTelemetry Resource의 `service.name`으로
-구별한다. [OpenTelemetry Python 계측](https://opentelemetry.io/docs/languages/python/instrumentation/) · [Python 3.12 HTTP 서버](https://docs.python.org/3.12/library/http.server.html)
+구별한다.
 
 ## 1. 어떤 Span이 생기는지 예측하기
 
 gateway와 order는 각각 SERVER Span과 다음 서비스에 대한 CLIENT Span을 만든다. stock은 SERVER Span 한 개를 만든다. 각 HTTP 호출 직전에 현재 CLIENT Span을
 헤더에 주입하고, 수신 서버는 헤더에서 부모 컨텍스트를
-꺼낸다. [OpenTelemetry Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry Python 전파](https://opentelemetry.io/docs/languages/python/propagation/) · [W3C Trace Context](https://www.w3.org/TR/trace-context/)
+꺼낸다.
 
 ## 2. app.py에서 계측 구현하기
 
 아래 파일은 로컬 실습에서만 사용한다. `?fail=1` 요청이면 stock에서 의도적으로 503을 반환한다. Span 상태를 ERROR로 기록하고 요청 응답과 로그에 Trace ID를 남겨 Grafana에서 같은
 요청을
-찾는다. [Python 3.12 HTTP 서버](https://docs.python.org/3.12/library/http.server.html) · [OpenTelemetry Python 계측](https://opentelemetry.io/docs/languages/python/instrumentation/) · [OpenTelemetry Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry 컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/)
+찾는다.
 
 ```python
 import json
@@ -113,9 +113,9 @@ finally:
 
 ## 3. 개별 서버 시작하기
 
-[16번 실습](16_running_the_tracing_stack_with_docker_compose.md)을 먼저 시작한다. Python 3.12 가상 환경에 실습과 같은 SDK와 OTLP/HTTP
+Docker Compose로 Tempo, Collector, Grafana를 먼저 시작한다. Python 3.12 가상 환경에 OpenTelemetry SDK와 OTLP/HTTP
 Exporter를 설치한다. 세 실행 명령은 같은 디렉터리의 별도 터미널에서 각각
-실행한다. [OpenTelemetry Python 계측](https://opentelemetry.io/docs/languages/python/instrumentation/) · [Python 3.12 HTTP 서버](https://docs.python.org/3.12/library/http.server.html) · [Collector 0.144 OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/receiver/otlpreceiver/README.md)
+실행한다.
 
 ```bash
 python3.12 -m venv .venv
@@ -127,3 +127,6 @@ python3.12 -m venv .venv
 .venv/bin/python app.py order
 .venv/bin/python app.py gateway
 ```
+
+> **공식
+> 문서** [OpenTelemetry Python 계측](https://opentelemetry.io/docs/languages/python/instrumentation/) · [Python 3.12 HTTP 서버](https://docs.python.org/3.12/library/http.server.html) · [OpenTelemetry Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry Python 전파](https://opentelemetry.io/docs/languages/python/propagation/) · [W3C Trace Context](https://www.w3.org/TR/trace-context/) · [OpenTelemetry 컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/) · [Collector 0.144 OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/receiver/otlpreceiver/README.md)

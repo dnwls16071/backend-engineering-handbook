@@ -7,9 +7,6 @@ Redis에서는 필요한 연산을 기준으로 자료구조를 고른다. 값 �
 
 ![Redis 키 공간에서 각 키의 값은 자료구조 하나를 가진다. String은 값과 카운터, List는 순서가 있는 큐, Set은 중복 없는 원소, Sorted Set은 점수순 조회, Hash는 필드 단위 변경에 사용한다.](image/01_keyspace_and_data_structure_choices.png)
 
-**공식
-문서** [Redis 자료구조 개요](https://redis.io/docs/latest/develop/data-types/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/)
-
 ## 1. String · 값 저장과 만료
 
 String은 텍스트, 직렬화한 JSON, 바이너리 데이터를 값 하나로 저장한다. 정수 문자열은 카운터 명령으로 증가시킬 수 있다. JSON을 String으로 저장하면 Redis는 그 내용을 값 전체로 다루므로,
@@ -25,9 +22,6 @@ TTL lab:message
 `-1`은 만료 시간이 없는 키, `-2`는 존재하지 않는 키를 뜻한다.
 
 ![SET EX로 값을 쓰고 TTL을 조회한 뒤 키가 만료되거나 일반 SET으로 교체되는 두 경우](image/01_string_value_and_expiration.png)
-
-**공식
-문서** [Redis Strings](https://redis.io/docs/latest/develop/data-types/strings/) · [SET](https://redis.io/docs/latest/commands/set/) · [TTL](https://redis.io/docs/latest/commands/ttl/)
 
 ## 2. String 활용 · 동시성 제어와 캐시
 
@@ -74,9 +68,6 @@ GET lab:cache:product:42
 
 ![Redis에서 INCR와 SET NX EX를 실행하고 상품 캐시 미스를 원본 DB에서 채우는 세 흐름](image/01_string_counter_claim_and_cache_aside.png)
 
-**공식
-문서** [INCR](https://redis.io/docs/latest/commands/incr/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [SET](https://redis.io/docs/latest/commands/set/)
-
 ## 3. List · 순서가 있는 작업 큐
 
 List에는 순서가 있고 같은 값을 여러 번 저장할 수 있다. `LPUSH`로 왼쪽에 넣고 `RPOP`으로 오른쪽에서 꺼내면 먼저 넣은 작업을 먼저 처리하는 FIFO가 된다.
@@ -92,9 +83,6 @@ LLEN lab:queue:emails
 고려한다면 `LMOVE`로 작업을 처리 중인 목록에 옮기고, 완료 확인과 재처리 정책을 둔다.
 
 ![LPUSH한 두 작업을 RPOP으로 FIFO 처리하는 예와 LMOVE를 이용한 확인형 큐 흐름](image/01_list_fifo_and_processing_queue.png)
-
-**공식
-문서** [Redis Lists](https://redis.io/docs/latest/develop/data-types/lists/) · [LMOVE](https://redis.io/docs/latest/commands/lmove/)
 
 ## 4. Set · 중복 제거와 집합 연산
 
@@ -112,9 +100,6 @@ SINTER lab:tags:42 lab:tags:43
 
 ![상품 42와 43의 태그를 Set에 등록하고 중복 제거 후 교집합을 조회하는 순서](image/01_sets_deduplication_and_intersection.png)
 
-**공식
-문서** [Redis Sets](https://redis.io/docs/latest/develop/data-types/sets/) · [SINTER](https://redis.io/docs/latest/commands/sinter/)
-
 ## 5. Sorted Set · 점수와 순위
 
 Sorted Set은 각 고유 멤버에 점수를 부여한다. 같은 멤버에 `ZADD`를 다시 실행하면 점수가 갱신되고, `ZINCRBY`로 기존 점수에 값을 더할 수 있다.
@@ -130,9 +115,6 @@ ZREVRANK lab:leaderboard alice
 바이트 기준 사전식 순서로 비교하며 `REV` 조회에서는 그 순서도 반대가 된다.
 
 ![alice의 점수를 110에서 135로 올려 alice와 bob을 상위 두 명으로 조회하는 순서](image/01_sorted_set_high_score_ranking.png)
-
-**공식
-문서** [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [ZREVRANK](https://redis.io/docs/latest/commands/zrevrank/)
 
 ## 6. Hash · 객체의 필드 단위 읽기와 변경
 
@@ -150,5 +132,5 @@ HINCRBY lab:product:42 views 1
 
 ![상품 Hash에서 이름과 가격을 읽고 조회 수만 증가시킨 뒤 키 만료와 필드 만료를 구분하는 흐름](image/01_hash_fields_read_update_and_expire.png)
 
-**공식
-문서** [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/) · [HMGET](https://redis.io/docs/latest/commands/hmget/) · [HEXPIRE](https://redis.io/docs/latest/commands/hexpire/)
+> **공식
+> 문서** [Redis 자료구조 개요](https://redis.io/docs/latest/develop/data-types/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [Redis Strings](https://redis.io/docs/latest/develop/data-types/strings/) · [SET](https://redis.io/docs/latest/commands/set/) · [TTL](https://redis.io/docs/latest/commands/ttl/) · [INCR](https://redis.io/docs/latest/commands/incr/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Redis Lists](https://redis.io/docs/latest/develop/data-types/lists/) · [LMOVE](https://redis.io/docs/latest/commands/lmove/) · [Redis Sets](https://redis.io/docs/latest/develop/data-types/sets/) · [SINTER](https://redis.io/docs/latest/commands/sinter/) · [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZREVRANK](https://redis.io/docs/latest/commands/zrevrank/) · [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/) · [HMGET](https://redis.io/docs/latest/commands/hmget/) · [HEXPIRE](https://redis.io/docs/latest/commands/hexpire/)

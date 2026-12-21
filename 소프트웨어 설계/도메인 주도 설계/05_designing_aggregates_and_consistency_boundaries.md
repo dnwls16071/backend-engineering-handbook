@@ -29,7 +29,7 @@
 
 같은 루트에 대한 두 쓰기가 충돌할 수 있다면 버전 검사를 둔다. JPA `@Version`은 버전이 관리되는 엔티티의 변경 충돌을 검출하는 데 사용한다. 자식만 수정했을 때 부모 버전이 모든 매핑에서 증가한다고
 가정하지 않는다. 불변식 보호에 부모 버전이 필요하면 모델과 매핑에 맞는 갱신이나 잠금 방식을 택하고, 실제로 동시 변경을
-검증한다. [Jakarta Persistence 3.2 · Optimistic Locking](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2)
+검증한다.
 
 ## 3. 경계 밖의 참조와 일관성
 
@@ -39,3 +39,6 @@
 지연이 허용된 상태 전달에 이벤트를 쓸 때는 커밋 이후에만 외부에 알린다. 저장 성공 후 발행이 빠져도 복구해야 한다면 상태 변경과 아웃박스 레코드를 같은 트랜잭션에 저장하고 재발행을 처리한다. 수신자는 중복 전달과
 버전 역전을
 고려한다. [Vaughn Vernon · Aggregate 협력](https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_2.pdf) · [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)
+
+> **공식
+> 문서** [Jakarta Persistence 3.2 · Optimistic Locking](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2)

@@ -12,9 +12,6 @@ ParadeDB의 `pg_search`로 문서를 검색하는 예제를 다룬다.
 
 ![PostgreSQL 서버 파일을 준비하고 필요한 데이터베이스에서 CREATE EXTENSION으로 객체를 등록하는 흐름](image/06_extension_files_to_database_objects.png)
 
-**공식
-문서** [PostgreSQL 확장 패키징](https://www.postgresql.org/docs/current/extend-extensions.html) · [CREATE EXTENSION](https://www.postgresql.org/docs/current/sql-createextension.html)
-
 ## 2. 실습 환경 준비하고 확장 상태 확인하기
 
 | 단계                    | 확인할 내용                                                                                                                                                                   |
@@ -42,9 +39,6 @@ ORDER BY extname;
 활성화한다.
 
 ![확장 패키지와 필요한 시작 설정을 준비하고 대상 DB의 제공 목록과 설치 목록을 대조하는 흐름](image/06_distinguish_available_and_installed_extensions.png)
-
-**공식
-문서** [pg_available_extensions](https://www.postgresql.org/docs/current/view-pg-available-extensions.html) · [pg_extension](https://www.postgresql.org/docs/current/catalog-pg-extension.html) · [PostGIS 설치와 활성화](https://postgis.net/documentation/getting_started/) · [ParadeDB 로컬 설치](https://www.paradedb.com/docs/start/install) · [기존 PostgreSQL에 pg_search 설치](https://www.paradedb.com/docs/operate/deploy/self-hosted/extension)
 
 ## 3. PostGIS 공간 타입과 기본 함수
 
@@ -79,9 +73,6 @@ VALUES
 
 ![이미 경위도인 좌표로 Point를 만들고 SRID 4326을 부여해 geography에 저장하는 흐름](image/06_postgis_point_srid_and_geography.png)
 
-**공식
-문서** [PostGIS 공간 타입과 좌표계](https://postgis.net/docs/using_postgis_dbmanagement.html) · [ST_MakePoint](https://postgis.net/docs/ST_MakePoint.html) · [ST_SetSRID와 좌표 변환의 차이](https://postgis.net/docs/ST_SetSRID.html)
-
 ## 4. 1km 이내 매장 조회와 GiST 인덱스
 
 기준점에서 1km 이내의 매장만 표시한다고 가정한다. `ST_DWithin`으로 검색 대상 행을 줄인 뒤 `ST_Distance`로 실제 거리를 계산하고 가까운 순서로 정렬한다.
@@ -105,9 +96,6 @@ LIMIT 10;
 있다. 매장이 세 건인 실습에서는 순차 스캔이 선택돼도 자연스럽다. 실제 매장 분포와 검색 반경으로 `EXPLAIN (ANALYZE, BUFFERS)`를 확인한다.
 
 ![PostGIS 지리 반경 쿼리에서 GiST를 쓰면 경계 상자로 후보를 좁힐 수 있고, 순차 스캔을 선택하면 테이블을 읽으며 조건을 평가한다. ST_DWithin을 통과한 Station Store와 Office Store를 ST_Distance의 미터 거리 순서로 반환한다.](image/06_postgis_gist_candidates_and_exact_distance.png)
-
-**공식
-문서** [PostGIS · ST_DWithin](https://postgis.net/docs/ST_DWithin.html) · [PostGIS 거리 반환값](https://postgis.net/docs/ST_Distance.html) · [PostgreSQL 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostGIS 공간 인덱스](https://postgis.net/docs/using_postgis_dbmanagement.html)
 
 ## 5. pg_search로 PostgreSQL 안에서 전문 검색하기
 
@@ -149,5 +137,5 @@ LIMIT 10;
 
 ![ParadeDB에서 글의 본문 인덱스를 만들고 모든 토큰이 맞는 문서를 BM25 점수와 ID로 정렬하는 흐름](image/06_paradedb_token_matches_and_bm25_score.png)
 
-**공식
-문서** [ParadeDB 인덱스 생성](https://www.paradedb.com/docs/reference/indexing/create-index) · [검색 토큰 매칭](https://www.paradedb.com/docs/reference/full-text/match) · [BM25 점수](https://www.paradedb.com/docs/reference/full-text/score) · [Lindera 토크나이저](https://www.paradedb.com/docs/reference/tokenizers/available-tokenizers/lindera)
+> **공식
+> 문서** [PostgreSQL 확장 패키징](https://www.postgresql.org/docs/current/extend-extensions.html) · [CREATE EXTENSION](https://www.postgresql.org/docs/current/sql-createextension.html) · [pg_available_extensions](https://www.postgresql.org/docs/current/view-pg-available-extensions.html) · [pg_extension](https://www.postgresql.org/docs/current/catalog-pg-extension.html) · [PostGIS 설치와 활성화](https://postgis.net/documentation/getting_started/) · [ParadeDB 로컬 설치](https://www.paradedb.com/docs/start/install) · [기존 PostgreSQL에 pg_search 설치](https://www.paradedb.com/docs/operate/deploy/self-hosted/extension) · [PostGIS 공간 타입과 좌표계](https://postgis.net/docs/using_postgis_dbmanagement.html) · [ST_MakePoint](https://postgis.net/docs/ST_MakePoint.html) · [ST_SetSRID와 좌표 변환의 차이](https://postgis.net/docs/ST_SetSRID.html) · [PostGIS · ST_DWithin](https://postgis.net/docs/ST_DWithin.html) · [PostGIS 거리 반환값](https://postgis.net/docs/ST_Distance.html) · [PostgreSQL 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostGIS 공간 인덱스](https://postgis.net/docs/using_postgis_dbmanagement.html) · [ParadeDB 인덱스 생성](https://www.paradedb.com/docs/reference/indexing/create-index) · [검색 토큰 매칭](https://www.paradedb.com/docs/reference/full-text/match) · [BM25 점수](https://www.paradedb.com/docs/reference/full-text/score) · [Lindera 토크나이저](https://www.paradedb.com/docs/reference/tokenizers/available-tokenizers/lindera)

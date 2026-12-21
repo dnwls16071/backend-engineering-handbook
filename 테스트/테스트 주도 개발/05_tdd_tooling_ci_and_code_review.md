@@ -25,9 +25,6 @@ IDE의 Keymap에서 `Run Context Configuration`, `Rename`, `Extract Method`, `Ch
 
 Copilot은 반복되는 테스트 틀이나 경계값 후보를 제시하는 데 활용한다. 제안된 단언이 현재 구현의 출력을 그대로 베끼지 않았는지 요구사항과 대조하고, 실행해 예상한 결과가 나오는지 확인한다.
 
-**공식
-문서** [IntelliJ IDEA 테스트 실행](https://www.jetbrains.com/help/idea/performing-tests.html) · [리팩터링 동작](https://www.jetbrains.com/help/idea/refactoring-source-code.html) · [매크로](https://www.jetbrains.com/help/idea/using-macros-in-the-editor.html) · [Gradle 테스트 필터링](https://docs.gradle.org/current/userguide/java_testing.html#test_filtering) · [GitHub Copilot IDE 활용](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide)
-
 ## 2. Spring 테스트 범위에 예산 배분하기
 
 | 목적                                               | 실행 범위                                                                                  |
@@ -40,9 +37,6 @@ Copilot은 반복되는 테스트 틀이나 경계값 후보를 제시하는 데
 같은 설정을 반복해서 선언하면 테스트용 합성 애노테이션으로 묶을 수 있다. 테스트 클래스마다 프로필이나 빈 재정의가 달라지면 Spring 컨텍스트 캐시의 재사용률도 달라진다. 실행 시간은 컨텍스트 초기화, 외부
 자원, 데이터 준비, 테스트 본문으로 나눠 측정한다. 테스트 대상이 아닌 고비용 작업에 가벼운 테스트 설정을 쓸 때는 그 작업 자체를 검증하는 범위와 운영 설정을 유지한다.
 
-**공식
-문서** [Spring Boot 테스트와 슬라이스](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html) · [MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html) · [Spring 컨텍스트 캐시](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html)
-
 ## 3. 테스트에서 시작하는 코드 리뷰와 CI
 
 1. 변경한 테스트 이름을 훑어 어떤 요구사항이 추가되거나 달라졌는지 확인한다.
@@ -53,5 +47,5 @@ Copilot은 반복되는 테스트 틀이나 경계값 후보를 제시하는 데
 CI에서는 버전 관리된 Wrapper로 빌드와 테스트를 실행한다. 기본 브랜치에 Pull Request를 합치기 전 필요한 검사가 성공하도록 설정하고, 실패 보고서에 테스트 이름과 로그를 남긴다. 자주 실행하는
 테스트가 느려지면 실행 수를 줄이기 전에 반복 준비 비용과 컨텍스트 재사용 여부를 측정한다.
 
-**공식
-문서** [GitHub Actions에서 Gradle 빌드와 테스트](https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-gradle) · [GitHub 필수 상태 검사](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging)
+> **공식
+> 문서** [IntelliJ IDEA 테스트 실행](https://www.jetbrains.com/help/idea/performing-tests.html) · [리팩터링 동작](https://www.jetbrains.com/help/idea/refactoring-source-code.html) · [매크로](https://www.jetbrains.com/help/idea/using-macros-in-the-editor.html) · [Gradle 테스트 필터링](https://docs.gradle.org/current/userguide/java_testing.html#test_filtering) · [GitHub Copilot IDE 활용](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/chat-in-ide) · [Spring Boot 테스트와 슬라이스](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html) · [MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html) · [Spring 컨텍스트 캐시](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/ctx-management/caching.html) · [GitHub Actions에서 Gradle 빌드와 테스트](https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-gradle) · [GitHub 필수 상태 검사](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging)

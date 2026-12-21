@@ -13,9 +13,6 @@
 
 스레드 A와 B는 각각 자신의 스택과 레지스터를 쓰고, 각 스택의 프레임은 같은 힙 객체를 참조할 수 있다.
 
-**공식
-문서** [JDK 21 Thread](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [Linux pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) · [JVMS 21 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JLS 21 §17.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4)
-
 ## 2. CPU 코어와 OS 스케줄링
 
 실행 가능한 플랫폼 스레드는 OS 스케줄러가 논리 CPU에 배치한다. 논리 CPU 하나에서도 여러 스레드가 번갈아 진행할 수 있고, 서로 다른 논리 CPU에서는 실제로 동시에 실행될 수 있다. 전자는 동시성, 후자는
@@ -26,9 +23,6 @@
 같은 논리 CPU에서는 스레드가 번갈아 진행하고, 서로 다른 논리 CPU에서는 같은 시간에 실행할 수 있다.
 
 스케줄러가 실행할 스레드를 바꾸면 다른 실행 문맥을 사용한다. 같은 공유 변수에 두 작업이 접근하는 순서는 CPU 수와 무관하게 달라질 수 있으므로 스케줄링 순서를 동기화 조건으로 삼지 않는다.
-
-**공식
-문서** [Linux sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html) · [JDK 21 가상 스레드 · 동시성과 처리량](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JLS 21 §17.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4)
 
 ## 3. 스레드 생성과 시작
 
@@ -59,9 +53,6 @@ javac --release 21 StartDemo.java
 java StartDemo
 ```
 
-**공식
-문서** [JDK 21 Thread.start와 run](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#start()) · [JDK 21 ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [JDK 21 Thread.currentThread와 join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html)
-
 ## 4. 스레드의 이름·ID·상태·우선순위
 
 의미 있는 이름은 스레드 덤프에서 작업 역할을 찾는 데 도움이 된다. `threadId()`는 JVM이 제공하는 Java 스레드 ID를 반환한다. `getState()`가 반환하는 값은 Java의 관측 상태이며,
@@ -76,9 +67,6 @@ getState()는 관측 순간의 Java 스레드 상태를 보여준다. 종료를 
 
 플랫폼 스레드에는 우선순위가 있지만 실행 선후나 종료 순서를 보장하는 계약은 없다. 작업 순서에는 큐, 락, 완료 대기처럼 프로그램에서 의미를 정의하는 수단을 사용한다. 가상 스레드의 우선순위는 고정된다.
 
-**공식
-문서** [JDK 21 Thread.threadId와 getState](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#threadId()) · [JDK 21 Thread.State](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html) · [JDK 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [JDK 21 Thread.setPriority](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#setPriority(int)) · [JDK 21 BlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html)
-
 ## 5. 멀티스레드 구조를 쓰는 이유
 
 독립적인 요청이 각자 네트워크 응답을 기다린다면 한 요청이 대기하는 동안 다른 요청을 진행할 수 있다. CPU 연산은 분리 가능한 작업이 충분하고 사용 가능한 코어가 있을 때 병렬화가 효과를 낸다. 공용 락, DB
@@ -90,9 +78,6 @@ getState()는 관측 순간의 Java 스레드 상태를 보여준다. 종료를 
 
 직접 만든 스레드 하나는 생명주기 학습에 적합하다. 서버에서 반복적으로 작업을 받는다면 `ExecutorService`로 제출과 실행 정책을 분리하고, 플랫폼 스레드 풀에서는 스레드 수와 큐 용량, 포화 시 제출
 처리 정책을 함께 정한다.
-
-**공식
-문서** [JDK 21 가상 스레드 · 처리량과 자원 제한](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 21 ThreadPoolExecutor · 큐와 풀 크기](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [JDK 21 ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## 6. 데몬 스레드와 JVM 종료
 
@@ -106,5 +91,5 @@ getState()는 관측 순간의 Java 스레드 상태를 보여준다. 종료를 
 파일 쓰기나 배치 결과 반영을 끝까지 기다려야 한다면 작업 완료를 기다리는 경로를 둔다. 직접 만든 스레드는 `join()`을, 실행기에 제출한 작업은 필요한 경우 `Future.get()`이나 실행기 종료 대기를
 사용한다. 데몬 여부는 JVM 생명주기에 대한 설정이다.
 
-**공식
-문서** [JDK 21 Thread · Daemon과 setDaemon](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#setDaemon(boolean)) · [JDK 21 Runtime · Shutdown Sequence](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runtime.html#shutdown) · [JDK 21 Thread.join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#join()) · [JDK 21 ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+> **공식
+> 문서** [JDK 21 Thread](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [Linux pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) · [JVMS 21 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JLS 21 §17.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4) · [Linux sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html) · [JDK 21 가상 스레드 · 동시성과 처리량](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 21 Thread.start와 run](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#start()) · [JDK 21 ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [JDK 21 Thread.currentThread와 join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [JDK 21 Thread.threadId와 getState](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#threadId()) · [JDK 21 Thread.State](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html) · [JDK 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [JDK 21 Thread.setPriority](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#setPriority(int)) · [JDK 21 BlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html) · [JDK 21 가상 스레드 · 처리량과 자원 제한](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 21 ThreadPoolExecutor · 큐와 풀 크기](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [JDK 21 Thread · Daemon과 setDaemon](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#setDaemon(boolean)) · [JDK 21 Runtime · Shutdown Sequence](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runtime.html#shutdown) · [JDK 21 Thread.join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#join())

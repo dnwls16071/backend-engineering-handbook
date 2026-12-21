@@ -14,9 +14,6 @@ RabbitMQ나 Kafka는 갱신 신호를 운반한다. 설정 값의 출처는 Conf
 Bus는 Spring Cloud Stream의 binder를 통해 메시지를 브로드캐스트한다. RabbitMQ를 쓰는 환경은 AMQP binder, Kafka를 쓰는 환경은 Kafka binder를 사용한다. 두 경우
 모두 `spring.cloud.bus.destination`은 브로커 쪽 Bus 목적지를 지정한다.
 
-**공식
-문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Bus Refresh Endpoint](https://docs.spring.io/spring-cloud-stream/reference/bus/bus-endpoints.html#bus-refresh-endpoint) · [Stream Bus 설정](https://docs.spring.io/spring-cloud-stream/reference/5.1/bus/configuration.html#customizing-the-message-broker) · [Config Data Import](https://docs.spring.io/spring-cloud-config/reference/client.html#spring-boot-config-data-import)
-
 ## 2. 운영 환경과 인스턴스 대상을 좁힌다
 
 관리 요청의 대상은 Bus 서비스 ID로 지정할 수 있다. 예를 들어 실제 ID가 `orders:canary:1`이면 `/actuator/busrefresh/orders:canary:1`로 해당 인스턴스를 고르고,
@@ -26,9 +23,6 @@ Bus는 Spring Cloud Stream의 binder를 통해 메시지를 브로드캐스트�
 Actuator 엔드포인트는 인증된 관리 경로에 노출한다.
 
 ![인증된 관리 요청의 Bus destination으로 대상을 선택하고 환경별 브로커 목적지로 운영과 다른 환경을 격리하는 예시](image/10_bus_environment_and_instance_destination.png)
-
-**공식
-문서** [Bus 인스턴스 지정](https://docs.spring.io/spring-cloud-stream/reference/bus/addressing.html) · [Stream Bus 설정](https://docs.spring.io/spring-cloud-stream/reference/5.1/bus/configuration.html#customizing-the-message-broker) · [Actuator Endpoint Security](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.security)
 
 ## 3. 신호 수신과 실제 설정 적용을 각각 확인한다
 
@@ -40,9 +34,6 @@ Orders 카나리 한 대에 변경을 보내 적용된 설정 버전과 기능 �
 
 ![Orders에 Bus 갱신이 도착한 뒤 속성을 재바인딩하고 RefreshScope가 다음 사용에서 갱신된 빈을 준비하는 흐름](image/10_bus_event_receipt_and_refresh_scope.png)
 
-**공식
-문서** [Bus Refresh Endpoint](https://docs.spring.io/spring-cloud-stream/reference/bus/bus-endpoints.html#bus-refresh-endpoint) · [Commons Refresh Scope](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/application-context-services.html#refresh-scope) · [Bus 인스턴스 지정](https://docs.spring.io/spring-cloud-stream/reference/bus/addressing.html) · [Bus 이벤트 추적](https://docs.spring.io/spring-cloud-stream/reference/5.1/bus/configuration.html#tracing-bus-events)
-
 ## 4. 일부 인스턴스가 갱신되지 않은 상태를 복구한다
 
 발행 기록이 없으면 관리 요청의 노출·권한과 브로커 연결을 확인한다. 일부 인스턴스의 수신 기록이 빠졌으면 브로커 목적지, 서비스 ID, 대상 패턴부터 확인한다. 수신 이후 동작이 다르면 Config Server의
@@ -52,5 +43,5 @@ Orders 카나리 한 대에 변경을 보내 적용된 설정 버전과 기능 �
 
 ![발행과 수신과 실제 적용 상태를 차례로 확인하고 카나리가 실패하면 추가 전파를 보류하는 운영 흐름](image/10_bus_partial_refresh_recovery.png)
 
-**공식
-문서** [Actuator Endpoint Security](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.security) · [Bus 이벤트 추적](https://docs.spring.io/spring-cloud-stream/reference/5.1/bus/configuration.html#tracing-bus-events) · [Bus 인스턴스 지정](https://docs.spring.io/spring-cloud-stream/reference/bus/addressing.html) · [Commons Refresh Scope](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/application-context-services.html#refresh-scope) · [Config Data Import](https://docs.spring.io/spring-cloud-config/reference/client.html#spring-boot-config-data-import)
+> **공식
+> 문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Bus Refresh Endpoint](https://docs.spring.io/spring-cloud-stream/reference/bus/bus-endpoints.html#bus-refresh-endpoint) · [Stream Bus 설정](https://docs.spring.io/spring-cloud-stream/reference/5.1/bus/configuration.html#customizing-the-message-broker) · [Config Data Import](https://docs.spring.io/spring-cloud-config/reference/client.html#spring-boot-config-data-import) · [Bus 인스턴스 지정](https://docs.spring.io/spring-cloud-stream/reference/bus/addressing.html) · [Actuator Endpoint Security](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.security) · [Commons Refresh Scope](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/application-context-services.html#refresh-scope) · [Bus 이벤트 추적](https://docs.spring.io/spring-cloud-stream/reference/5.1/bus/configuration.html#tracing-bus-events)

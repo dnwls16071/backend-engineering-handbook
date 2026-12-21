@@ -35,9 +35,6 @@ List<WorkItem> items = em.createQuery("""
 
 ![JPQL과 바인딩 값이 SQL 조회로 이어지고 결과 행을 관리 엔티티, 스칼라 또는 DTO로 조립하며, 컬렉션 페치 조인에서는 부모가 SQL에서 반복되어도 Hibernate가 루트 엔티티를 하나로 반환하는 흐름](image/09_jpa_jpql_sql_and_result_assembly.png)
 
-**공식
-문서** [JPQL 쿼리 대상](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#abstract-schema-types-and-query-domains) · [JPQL 결과 유형](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5438) · [페치 조인과 중복 제거](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#distinct)
-
 ## 2. 조인, 서브쿼리와 경로식
 
 ```jpql
@@ -58,9 +55,6 @@ JPA 3.1의 이식 가능한 JPQL 서브쿼리는 `WHERE` 또는 `HAVING`에 둔�
 
 ![WorkItem 31, 32, 33에서 ON에 Platform 조건을 두면 불일치한 32와 미연결 33이 null과 함께 남는다. WHERE로 옮기면 두 행이 걸러진다.](image/09_jpa_left_join_on_vs_where_rows.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · JPQL 서브쿼리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196) · [Hibernate 6.6 · HQL 쿼리 언어](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/) · [Jakarta Persistence 3.1 · §4.4.5.2 Left Outer Joins](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1)
-
 ## 3. 페치 조인으로 조회 범위 지정
 
 ```jpql
@@ -77,9 +71,6 @@ Hibernate 6은 엔티티 결과의 페치 조인에서 이러한 루트 중복�
 별도 쿼리로 불러오는 방식을 사용할 수 있다. 두 번째 조회 결과는 첫 페이지의 ID 순서로 조립한다.
 
 ![SQL에서 Workspace 7이 두 작업 때문에 두 행에 반복된다. Hibernate 6은 엔티티 결과로 조립할 때 7을 하나로 반환한다. 페이지는 부모 ID 7과 8을 먼저 선택하고 나중에 컬렉션을 조회한다.](image/09_jpa_collection_fetch_join_rows_and_page.png)
-
-**공식
-문서** [Hibernate 6.6 · 페치 조인 결과의 중복 제거](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#distinct) · [Jakarta Persistence 3.1 · 페치 조인](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a4931) · [Hibernate 6.6 · 페치 조인과 페이징](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#explicit-fetch-join)
 
 ## 4. 다형성, NamedQuery, 벌크 변경
 
@@ -105,5 +96,5 @@ em.clear();
 
 ![벌크 UPDATE 뒤 같은 트랜잭션의 DB 행은 ARCHIVED로 바뀌고 관리 객체에는 CLOSED가 남으며, clear 후 다시 조회하면 변경된 상태를 읽는 흐름](image/09_jpa_bulk_update_and_stale_context.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · 벌크 갱신과 삭제](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5636) · [플러시와 분리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1066)
+> **공식
+> 문서** [JPQL 쿼리 대상](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#abstract-schema-types-and-query-domains) · [JPQL 결과 유형](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5438) · [페치 조인과 중복 제거](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#distinct) · [Jakarta Persistence 3.1 · JPQL 서브쿼리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196) · [Hibernate 6.6 · HQL 쿼리 언어](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/) · [Jakarta Persistence 3.1 · §4.4.5.2 Left Outer Joins](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Hibernate 6.6 · 페치 조인 결과의 중복 제거](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#distinct) · [Jakarta Persistence 3.1 · 페치 조인](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a4931) · [Hibernate 6.6 · 페치 조인과 페이징](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#explicit-fetch-join) · [Jakarta Persistence 3.1 · 벌크 갱신과 삭제](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5636) · [플러시와 분리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1066)

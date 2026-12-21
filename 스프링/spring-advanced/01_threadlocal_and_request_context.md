@@ -40,9 +40,6 @@ public final class TraceContext {
 
 호출 깊이와 경과 시간을 기록하려면 요청 ID는 같은 요청에서 공유하되, 시작 시각은 각 호출의 지역 변수에 둔다. 호출의 시작과 종료를 짝지어 성공과 예외 경로에서 같은 추적 정보를 쓴다.
 
-**공식
-문서** [Java 17 · ThreadLocal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ThreadLocal.html) · [Java 17 · ThreadLocal remove](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ThreadLocal.html#remove()) · [Java 17 · 풀 스레드 재사용](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html#newFixedThreadPool(int)) · [Java 17 언어 명세 · finally 실행](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.2)
-
 ## 2. 스레드 전환과 검증
 
 풀 작업이 다른 스레드에서 실행되면 일반 `ThreadLocal` 값은 자동으로 따라가지 않는다. 추적이 이어져야 할 비동기 경계에서는 필요한 ID를 명시적으로 전달하고, 대상 스레드에서도 작업 범위 안에서
@@ -52,5 +49,5 @@ public final class TraceContext {
 
 ![제출자가 필요한 추적 ID를 작업 인자로 넘기고 기존 풀 워커가 자기 ThreadLocal에 설정한 뒤 정리하는 흐름](image/01_explicit_trace_context_across_workers.png)
 
-**공식
-문서** [Java 17 · InheritableThreadLocal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/InheritableThreadLocal.html) · [Java 17 · ThreadLocal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ThreadLocal.html)
+> **공식
+> 문서** [Java 17 · ThreadLocal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ThreadLocal.html) · [Java 17 · ThreadLocal remove](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/ThreadLocal.html#remove()) · [Java 17 · 풀 스레드 재사용](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html#newFixedThreadPool(int)) · [Java 17 언어 명세 · finally 실행](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.2) · [Java 17 · InheritableThreadLocal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/InheritableThreadLocal.html)

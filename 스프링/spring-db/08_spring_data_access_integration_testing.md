@@ -10,13 +10,10 @@
 
 ![저장소 통합 테스트에서 운영과 분리한 테스트 DataSource를 구성하고 스키마와 검증 데이터를 준비한 후 쿼리를 실행하는 흐름](image/08_isolated_repository_test_database.png)
 
-**공식
-문서** [Spring Boot 3.5 · 데이터베이스 초기화](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html) · [Spring Boot 3.5 · 데이터 접근 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring Framework 6.2 · @Sql](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/executing-sql.html) · [Spring Boot 3.5 · JDBC 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.autoconfigured-jdbc-tests)
-
 ## 2. 저장과 조회를 하나의 테스트에서 확인하기
 
-[상품 테이블의 DDL](06_data_access_architecture_and_repository_design.md)을 테스트 리소스의 `schema.sql`에
-두고 [JDBC 검색 구현](07_jdbc_template_named_parameters_and_dynamic_sql.md)을 가져온다. 테스트는 자신에게 필요한 행을 만든 뒤 결과를 확인한다.
+상품 테이블의 DDL을 테스트 리소스의 `schema.sql`에
+두고 JDBC 검색 구현을 가져온다. 테스트는 자신에게 필요한 행을 만든 뒤 결과를 확인한다.
 
 ```java
 import java.util.List;
@@ -53,9 +50,6 @@ class JdbcCatalogSearchTest {
 
 ![JdbcTest의 예제에서 램프 테스트 행을 삽입하고 서로 다른 가격 상한으로 조회해 포함과 제외 결과를 확인하는 순서](image/08_jdbc_test_insert_and_query.png)
 
-**공식
-문서** [Spring Boot 3.5 · JDBC 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.autoconfigured-jdbc-tests)
-
 ## 3. 롤백이 미치는 범위 확인하기
 
 테스트가 시작한 트랜잭션과 같은 스레드, 같은 매니저에 참여한 작업은 함께 롤백된다. 실제 HTTP 서버로 요청을 보내거나 애플리케이션이 `REQUIRES_NEW`에서 작업을 커밋하면 테스트 트랜잭션의 롤백 범위를
@@ -66,5 +60,5 @@ class JdbcCatalogSearchTest {
 실제 커밋 결과를 확인하려면 `TestTransaction.flagForCommit()`과 `TestTransaction.end()`로 테스트 중 커밋을 끝낸 뒤 새 트랜잭션에서 조회할 수 있다. JPA의 제약
 조건이나 SQL 실행을 테스트할 때는 `flush()`로 데이터베이스에 변경을 보내고 검증한다.
 
-**공식
-문서** [Spring Framework 6.2 · 테스트 관리 트랜잭션](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html) · [Spring Boot 3.5 · 웹 환경 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring Framework 6.2 · TestTransaction과 수동 플러시](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
+> **공식
+> 문서** [Spring Boot 3.5 · 데이터베이스 초기화](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html) · [Spring Boot 3.5 · 데이터 접근 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring Framework 6.2 · @Sql](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/executing-sql.html) · [Spring Boot 3.5 · JDBC 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.autoconfigured-jdbc-tests) · [Spring Framework 6.2 · 테스트 관리 트랜잭션](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html) · [Spring Boot 3.5 · 웹 환경 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring Framework 6.2 · TestTransaction과 수동 플러시](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)

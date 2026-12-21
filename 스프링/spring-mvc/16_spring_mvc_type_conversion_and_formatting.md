@@ -25,12 +25,9 @@ public class NoteIdConverter implements Converter<String, NoteIdConverter.NoteId
 
 `WebMvcConfigurer#addFormatters`에서 `registry.addConverter(new NoteIdConverter())`로 등록하면 `@PathVariable("id") NoteId id`
 같은 인자에 사용할 수 있다. 범위를 벗어난 ID도 `Long.parseLong()`이 거부한다. 변환에 실패하면 폼에서는 바인딩 오류로 수집될 수 있고, 단독 경로 변수나 요청 파라미터에서는 기본 예외 처리로
-`400 Bad Request`가 될 수 있다. [폼 바인딩 오류](10_spring_mvc_form_validation_and_binding_errors.md)
+`400 Bad Request`가 될 수 있다.
 
 ![Spring MVC가 경로 변수 문자열에 맞는 등록된 Converter를 골라 NoteId로 변환한 뒤 컨트롤러에 전달하는 흐름](image/16_path_variable_to_domain_id.png)
-
-**공식
-문서** [Spring Framework 6.2 · 타입 변환](https://docs.spring.io/spring-framework/reference/6.2/core/validation/convert.html) · [Spring Framework 6.2 · MVC 변환 설정](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/conversion.html)
 
 ## 2. 로케일을 사용해 표시하고 다시 읽기
 
@@ -45,16 +42,13 @@ public class NoteIdConverter implements Converter<String, NoteIdConverter.NoteId
 
 ![Formatter가 로케일에 맞춰 숫자를 문자열로 표시하고 제출된 문자열을 같은 로케일의 규칙으로 파싱하는 흐름](image/16_locale_format_print_parse.png)
 
-**공식
-문서** [Spring Framework 6.2 · 필드 포맷팅](https://docs.spring.io/spring-framework/reference/6.2/core/validation/format.html) · [Spring Framework 6.2 · 날짜와 시간 변환](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/conversion.html)
-
 ## 3. JSON 변환과 폼 변환의 적용 위치
 
 경로, 쿼리, 폼의 문자열 변환과 Thymeleaf 폼의 필드 출력에는 Spring의 변환 및 포맷팅 설정이 사용된다. JSON 요청과 응답의
-형식은 [HTTP 메시지 컨버터](06_spring_mvc_request_binding_and_http_responses.md)가 결정한다. 예를 들어 Jackson이 JSON 본문을 읽는 경우 날짜의 JSON
+형식은 HTTP 메시지 컨버터가 결정한다. 예를 들어 Jackson이 JSON 본문을 읽는 경우 날짜의 JSON
 형식은 Jackson 쪽에서 설정한다.
 
 ![경로와 쿼리 문자열은 ConversionService로 대상 타입을 만들고, 폼 필드는 Formatter로 로케일에 따라 파싱하거나 출력한다. JSON 본문은 별도의 HTTP 메시지 컨버터가 읽고 쓴다.](image/16_conversion_formatting_boundaries.png)
 
-**공식
-문서** [Thymeleaf 3.1 · 변환 서비스](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html) · [Spring Framework 6.2 · @RequestBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html)
+> **공식
+> 문서** [Spring Framework 6.2 · 타입 변환](https://docs.spring.io/spring-framework/reference/6.2/core/validation/convert.html) · [Spring Framework 6.2 · MVC 변환 설정](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/conversion.html) · [Spring Framework 6.2 · 필드 포맷팅](https://docs.spring.io/spring-framework/reference/6.2/core/validation/format.html) · [Spring Framework 6.2 · 날짜와 시간 변환](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/conversion.html) · [Thymeleaf 3.1 · 변환 서비스](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html) · [Spring Framework 6.2 · @RequestBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html)

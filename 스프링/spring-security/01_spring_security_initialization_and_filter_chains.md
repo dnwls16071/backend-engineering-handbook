@@ -16,9 +16,6 @@ Spring Boot에서 `spring-boot-starter-security`를 추가하면 서블릿 웹 �
 
 ![Spring Boot의 기본 구성과 앱이 선언한 SecurityFilterChain의 관계, HttpSecurity 초기화와 필터 조립 순서](image/01_security_chain_bootstrap.png)
 
-**공식
-문서** [Spring Boot 3.5 · Spring Security](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · Java Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 API · HttpSecurity](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/config/annotation/web/builders/HttpSecurity.html)
-
 ## 2. HTTP 요청이 체인으로 들어가는 흐름
 
 ```text
@@ -31,9 +28,6 @@ Spring Boot에서 `spring-boot-starter-security`를 추가하면 서블릿 웹 �
 고른다.
 
 ![서블릿 컨테이너의 DelegatingFilterProxy는 Spring의 FilterChainProxy 빈에 요청을 위임한다. FilterChainProxy가 첫 매치인 API 체인이나 기본 체인 하나를 선택하고, 선택된 필터들을 통과한 요청은 애플리케이션으로 간다.](image/01_first_matching_chain.png)
-
-**공식
-문서** [Spring Security 6.5 · Servlet Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html) · [Spring Security 6.5 · HTTP Security](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html)
 
 ## 3. 카탈로그의 기본 체인 등록하기
 
@@ -67,9 +61,9 @@ public class CatalogSecurity {
 ```
 
 애플리케이션 시작 로그의 체인과 필터 목록을 보면 어떤 인증 또는 인가 필터가 구성됐는지 확인할 수 있다. 체인이 여러
-개라면 [다중 보안 설정](11_advanced_spring_security_configuration.md)에서 요청별 선택 순서를 확인한다.
+개라면 다중 보안 설정에서 요청별 선택 순서를 확인한다.
 
 ![카탈로그 예제의 기본 체인이 공개 경로는 통과시키고 인증이 필요한 카탈로그 경로는 로그인 여부를 확인하는 흐름](image/01_catalog_default_chain.png)
 
-**공식
-문서** [Spring Security 6.5 · Security Filters](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html)
+> **공식
+> 문서** [Spring Boot 3.5 · Spring Security](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · Java Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 API · HttpSecurity](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/config/annotation/web/builders/HttpSecurity.html) · [Spring Security 6.5 · Servlet Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html) · [Spring Security 6.5 · HTTP Security](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 · Security Filters](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html)

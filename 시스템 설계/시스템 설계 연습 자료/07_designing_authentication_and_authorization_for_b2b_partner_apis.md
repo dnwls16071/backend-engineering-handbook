@@ -109,11 +109,13 @@ Signature    = HMAC-SHA256(SecretKey, StringToSign)
 - 거부 시 HTTP 상태·오류 형식은 API 계약으로 정한다. 401·403·404를 반환하는 경우에도 DB 변경·반환 데이터·감사 기록을 대조해 차단 여부를 판정한다.
 - 요청 부하·본문 크기·파트너 수·시계 오차·장애 지속 시간과 시험 기간을 먼저 정한다. 검증 지연 분포, 정상 요청 오거부율, 폐기 반영 시간과 감사 기록 누락을 함께 측정해 합의한 기준과 비교한다. 운영과 다른 프록시·캐시·저장소 설정은 차이로 남긴다.
 
-## 9. 관련 문서와 레퍼런스
+## 9. 설계 검토 항목과 참고 자료
 
-- [품질 목표와 시나리오](../아키텍처%20품질%20속성/03_defining_measurable_quality_goals_and_scenarios.md): 차단 시간·연동 비용과 검증 지연을 측정 가능한 목표로
-  구체화한다.
-- [횡단 관심사의 코드 수준 설계](03_code_level_strategies_for_cross_cutting_concerns.md): 공통 검증과 도메인 책임의 배치를 함께 검토한다.
+- 차단 시간, 연동 비용과 검증 지연에 대해 측정 가능한 목표를 정한다.
+- 공통 검증과 도메인별 검증을 각각 어디에서 수행할지 검토한다.
 - [RFC 9421 — HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421.html): 서명 대상·정규화와 재전송 방지 시 고려할 조건을 설명한다.
 - [OWASP — API1:2023 BOLA](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/): 자원 식별자를 받는 API의 객체 수준 인가 필요성을 설명한다.
 - [RFC 6749 — Client Credentials Grant](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.4): 서버 간 클라이언트 자격 증명을 사용하는 토큰 발급 흐름을 정의한다.
+
+> **공식
+> 문서** [객체 수준 권한 검사](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) · [키 수명과 유출 시 조치](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) · [메시지 서명 구성과 재전송 방지](https://www.rfc-editor.org/rfc/rfc9421.html) · [RFC 9421 — HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421.html) · [OWASP — API1:2023 BOLA](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) · [RFC 6749 — Client Credentials Grant](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.4)

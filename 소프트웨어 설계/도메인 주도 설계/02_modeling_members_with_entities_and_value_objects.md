@@ -36,7 +36,7 @@
 
 Spring Framework 7의 JSpecify 방식에서는 `@NullMarked` 범위에 기본 null 계약을 두고, 허용하는 자리에 `@Nullable`을 표시한다. 이는 정적 검사 도구의 근거다. 런타임
 요청 형식은 Bean Validation으로 검사하고, 상태 전이와 값 객체 규칙은 도메인에서 보호한다. 중요 값은 객체 생성 시 검증해 웹 이외의 호출 경로에도 같은 규칙을
-적용한다. [Spring Null-safety](https://docs.spring.io/spring-framework/reference/core/null-safety.html) · [JSpecify User Guide](https://jspecify.dev/docs/user-guide/)
+적용한다.
 
 ## 3. 테스트에서 모델의 언어 사용하기
 
@@ -45,5 +45,8 @@ Spring Framework 7의 JSpecify 방식에서는 `@NullMarked` 범위에 기본 nu
 - 정지된 회원은 재개 조건을 만족해야 다시 활성화된다.
 - 표시 이름을 바꿔도 회원의 정체성은 유지된다.
 
-이메일 중복처럼 여러 회원에 걸친 규칙은 단일 `Member`가 판단할 수 있는 상태와 분리한다. [회원 애플리케이션 경계](03_designing_a_hexagonal_member_application.md)에서
+이메일 중복처럼 여러 회원에 걸친 규칙은 단일 `Member`가 판단할 수 있는 상태와 분리한다. 회원 애플리케이션 경계에서
 중복 조회와 저장 제약의 역할을 정리한다.
+
+> **공식
+> 문서** [Spring Null-safety](https://docs.spring.io/spring-framework/reference/core/null-safety.html) · [JSpecify User Guide](https://jspecify.dev/docs/user-guide/)

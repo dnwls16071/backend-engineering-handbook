@@ -60,5 +60,5 @@ class InterpreterExample {
 
 ## 적용 기준
 
-문법이 작고 표현식을 여러 형태로 조립할 때 적합하다. 정해진 업무 조건을 합성해 후보가 적합한지 확인하는 데 초점이 있다면 [Specification](25_specification_pattern.md)으로 표현할
+문법이 작고 표현식을 여러 형태로 조립할 때 적합하다. 정해진 업무 조건을 합성해 후보가 적합한지 확인하는 데 초점이 있다면 Specification으로 표현할
 수 있다. Evans와 Fowler는 합성 명세의 구현 방법 중 하나로 Interpreter를 설명한다. [Specifications 원문](https://martinfowler.com/apsupp/spec.pdf)

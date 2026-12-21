@@ -11,18 +11,88 @@ MCP 클라이언트로 날씨 서버를 호출한다.
 | 호스트와 MCP 서버       | 호스트 안의 MCP 클라이언트가 연결을 초기화하고 `tools/list`와 `tools/call`을 사용한다.  |
 | MCP 서버와 날씨 API     | 서버가 요청을 검증하고 날씨 API에 접근한 뒤 결과를 반환한다.                            |
 
-[Java 메서드로 만든 날씨 도구](08_calling_external_apis_with_spring_ai_tools.md)와 모델이 상호작용하는 방식은 동일하다. MCP를 추가하면 도구 발견과 실행이 별도
+Java 메서드로 만든 날씨 도구와 모델이 상호작용하는 방식은 동일하다. MCP를 추가하면 도구 발견과 실행이 별도
 서버와의 프로토콜 호출을 거친다. 실습에서는 별도 프로세스를 HTTP로 연결하는 Streamable HTTP 전송을 사용한다.
 
 ![Spring AI 호스트는 모델에 도구 정의를 공개한다. 별도 프로세스의 MCP 날씨 서버에는 Streamable HTTP 클라이언트로 tools/list와 tools/call을 보내며 서버가 날씨 API를 호출한다.](image/09_mcp_streamable_http_tool_boundaries.png)
 
-**공식
-문서** [MCP Architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Spring AI MCP Client](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
-
 ## 2. MCP 서버
 
-별도 Gradle 프로젝트에 [채팅 API 예제](04_building_chat_apis_with_openai_and_ollama.md)의 Boot 설정과 BOM을 적용하고, 다음 의존성으로 구성한다. 앞 문서의
-`WeatherTools.java`를 같은 경로인 `src/main/java/demo/ai/WeatherTools.java`에 복사한다. 나머지 서버 코드는 `src/main/java/demo/mcp/`에 둔다.
+별도 Gradle 프로젝트에서 Java 17과 Spring Boot 4.1.0, Spring AI 2.0.2 BOM을 사용하고 다음 의존성을 추가한다. 날씨 도구는
+`src/main/java/demo/ai/WeatherTools.java`에 저장한다. 나머지 서버 코드는 `src/main/java/demo/mcp/`에 둔다.
+
+<details markdown="1">
+<summary>WeatherTools.java 구현</summary>
+
+```java
+package demo.ai;
+
+import java.net.http.HttpClient;
+import java.time.Duration;
+import java.util.Locale;
+import java.util.Map;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.web.client.RestClient;
+
+public class WeatherTools {
+
+    private static final Map<String, Location> LOCATIONS = Map.of(
+            "seoul", new Location(37.5665, 126.9780),
+            "busan", new Location(35.1796, 129.0756));
+
+    private final RestClient client;
+
+    WeatherTools(RestClient client) {
+        this.client = client;
+    }
+
+    public static WeatherTools openMeteo() {
+        var httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
+        var requestFactory = new JdkClientHttpRequestFactory(httpClient);
+        requestFactory.setReadTimeout(Duration.ofSeconds(5));
+
+        return new WeatherTools(RestClient.builder()
+                .requestFactory(requestFactory)
+                .baseUrl("https://api.open-meteo.com")
+                .build());
+    }
+
+    @Tool(name = "currentWeather", description = "Get the current temperature for Seoul or Busan")
+    public Weather currentWeather(@ToolParam(description = "City name: seoul or busan") String city) {
+        String key = city == null ? "" : city.strip().toLowerCase(Locale.ROOT);
+        Location location = LOCATIONS.get(key);
+        if (location == null) {
+            throw new IllegalArgumentException("Supported cities: seoul, busan");
+        }
+
+        Forecast forecast = client.get()
+                .uri(builder -> builder.path("/v1/forecast")
+                        .queryParam("latitude", location.latitude())
+                        .queryParam("longitude", location.longitude())
+                        .queryParam("current", "temperature_2m")
+                        .queryParam("temperature_unit", "celsius")
+                        .build())
+                .retrieve()
+                .body(Forecast.class);
+
+        if (forecast == null || forecast.current() == null || forecast.current().temperature() == null) {
+            throw new IllegalStateException("Weather response has no current temperature");
+        }
+        return new Weather(key, forecast.current().temperature(), "celsius");
+    }
+
+    public record Weather(String city, double temperature, String unit) {}
+    record Location(double latitude, double longitude) {}
+    record Forecast(Current current) {}
+    record Current(@JsonProperty("temperature_2m") Double temperature) {}
+}
+```
+
+</details>
 
 ```groovy
 dependencies {
@@ -94,9 +164,6 @@ public class McpWeatherTools {
 서버는 모델에 연결하지 않으므로 OpenAI API 키가 필요하지 않다. 서버 디렉터리에서 `./gradlew bootRun`을 실행한다.
 
 ![별도 Spring Boot MCP 서버가 날씨 도구를 등록하고 클라이언트의 Streamable HTTP 도구 호출을 실제 날씨 조회로 연결하는 흐름](image/09_mcp_weather_server_registered_tools.png)
-
-**공식
-문서** [Spring AI MCP Server Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-server-boot-starter-docs.html) · [MCP Server Annotations](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-annotations-server.html)
 
 ## 3. MCP 클라이언트와 ChatClient
 
@@ -189,13 +256,10 @@ class McpWeatherCliConfiguration {
 
 ![MCP 클라이언트 프로파일에서 서버에 연결해 가져온 도구 정의를 ChatClient의 허용 콜백으로 등록하는 흐름](image/09_mcp_tool_callbacks_to_chatclient.png)
 
-**공식
-문서** [Spring AI MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [Spring AI · Tool Calling](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc)
-
 ## 4. CLI와 REST로 확인
 
 ```bash
-# 채팅 프로젝트에서 실행한다. 모델 환경 변수는 04번 문서의 설정을 따른다.
+# 채팅 프로젝트에서 실행한다. 사용할 모델에 맞게 환경 변수를 설정한다.
 ./gradlew bootRun --args='--spring.profiles.active=openai,mcp-client,mcp-cli --spring.main.web-application-type=none --weather.question="서울의 현재 기온은?"'
 
 ./gradlew bootRun --args='--spring.profiles.active=openai,mcp-client'
@@ -207,5 +271,5 @@ curl -G http://localhost:8080/api/mcp/weather \
 
 ![MCP 연결과 도구 목록과 도구 실행과 모델 응답을 순서대로 확인하고 CLI와 REST 응답에서 기온 단위를 대조하는 흐름](image/09_mcp_cli_and_rest_smoke_test.png)
 
-**공식
-문서** [MCP · 초기 연결](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) · [MCP · Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+> **공식
+> 문서** [MCP Architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Spring AI MCP Client](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) · [Spring AI MCP Server Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-server-boot-starter-docs.html) · [MCP Server Annotations](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-annotations-server.html) · [Spring AI MCP Client Boot Starters](https://docs.spring.io/spring-ai/reference/2.0/api/mcp/mcp-client-boot-starter-docs.html) · [Spring AI · Tool Calling](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc) · [MCP · 초기 연결](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) · [MCP · Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)

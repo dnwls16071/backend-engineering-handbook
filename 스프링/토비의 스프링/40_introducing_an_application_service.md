@@ -11,4 +11,7 @@ OrderService는 입력을 받아 주문을 구성하고 도메인 규칙을 실�
 ## 2. 필요한 실패를 서비스 경계에서 확인한다
 
 상품을 준비할 수 없거나 중간 저장이 실패한 경우를 각각 시험한다. 동일한 업무를 웹과 배치에서 호출해도 조정과 트랜잭션 규칙이 같은 진입점으로 모이게
-한다. [Martin Fowler · Service Layer](https://martinfowler.com/eaaCatalog/serviceLayer.html) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
+한다. [Martin Fowler · Service Layer](https://martinfowler.com/eaaCatalog/serviceLayer.html)
+
+> **공식
+> 문서** [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)

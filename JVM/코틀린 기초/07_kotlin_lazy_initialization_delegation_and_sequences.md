@@ -12,8 +12,7 @@
 
 JVM에서 기본 모드인 `SYNCHRONIZED`는 한 스레드가 초기화하도록 동기화한다. `PUBLICATION`은 여러 스레드에서 초기화 블록이 실행될 수 있고 그중 한 결과를 공유한다. `NONE`에는 초기화
 동기화가 없으므로 한 스레드에서만 접근하는 경우에
-쓴다. [Kotlin · 지연 초기화 프로퍼티](https://kotlinlang.org/docs/properties.html#late-initialized-properties-and-variables) · [Kotlin ·
-`LazyThreadSafetyMode`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-lazy-thread-safety-mode/)
+쓴다.
 
 ```kotlin
 class StockReport {
@@ -48,8 +47,7 @@ fun main() {
 `val name by delegate`로 선언하면 프로퍼티를 읽을 때 `delegate`의 `getValue(thisRef, property)`를 호출한다. `var`의 값을 대입할 때는
 `setValue(thisRef, property, value)`도 호출한다. `thisRef`는 프로퍼티를 가진 객체이고 `property`는 이름 등의 메타데이터를 담는다. `by lazy`는 `Lazy<T>`의
 `getValue` 연산자를 통해 `value`를 읽는다. 사용자 정의 위임 객체에는 `operator` 함수를 두거나 `ReadOnlyProperty`와 `ReadWriteProperty`를 구현할 수
-있다. [Kotlin · 위임 프로퍼티와 위임 객체 요구 사항](https://kotlinlang.org/docs/delegated-properties.html) · [Kotlin ·
-`Lazy<T>.getValue`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/get-value.html)
+있다.
 
 ```kotlin
 import kotlin.properties.ReadWriteProperty
@@ -91,8 +89,6 @@ fun main() {
 | `Delegates.vetoable(initial)`   | 값이 바뀌기 전에 콜백을 호출한다. 콜백이 `false`를 반환하면 기존 값을 유지한다.                                                 |
 | `val value by map`              | 프로퍼티 이름을 키로 사용한다. `MutableMap`에 위임한 `var`는 같은 키에 새 값을 쓴다.                                            |
 
-[Kotlin · 표준 위임 객체와 맵 위임](https://kotlinlang.org/docs/delegated-properties.html)
-
 ```kotlin
 import kotlin.properties.Delegates
 
@@ -124,9 +120,9 @@ fun main() {
 
 - `var oldName: String by this::newName`으로 이름을 바꾸는 동안 두 프로퍼티가 같은 값을 읽고 쓰게 할 수 있다. `provideDelegate`를 구현하면 프로퍼티가 위임 객체에
   연결되는 시점에 프로퍼티 이름이나 설정을 확인할 수
-  있다. [Kotlin · 다른 프로퍼티에 위임하기](https://kotlinlang.org/docs/delegated-properties.html#delegating-to-another-property) · [Kotlin · 위임 객체 제공](https://kotlinlang.org/docs/delegated-properties.html#providing-a-delegate)
+  있다.
 - `class LoggedReader(reader: StockReader) : StockReader by reader`는 재정의하지 않은 인터페이스 호출을 `reader`로 전달한다. 래퍼가 재정의한 메서드는
-  래퍼를 통해 호출할 때 적용된다. `reader` 내부에서는 `reader`의 구현을 사용한다. [Kotlin · 인터페이스 위임](https://kotlinlang.org/docs/delegation.html)
+  래퍼를 통해 호출할 때 적용된다. `reader` 내부에서는 `reader`의 구현을 사용한다.
 
 ```kotlin
 interface StockReader {
@@ -159,7 +155,7 @@ fun main() {
 ## 5. `Iterable`과 `Sequence`를 JMH로 비교하기
 
 `Iterable`의 `filter`와 `map`은 단계마다 결과 목록을 만든다. `Sequence`의 중간 연산은 지연되므로 `firstOrNull()`이 값을 찾으면 이후 요소는 평가하지 않는다. 모든 결과를
-소비하거나 입력이 작은 경우에는 시퀀스의 반복 비용도 결과에 영향을 준다. [Kotlin · 시퀀스](https://kotlinlang.org/docs/sequences.html)
+소비하거나 입력이 작은 경우에는 시퀀스의 반복 비용도 결과에 영향을 준다.
 
 ### 비교할 Kotlin 코드
 
@@ -192,7 +188,7 @@ fun main() {
 
 `StockBenchmark.java`에서 목록 크기와 첫 일치 위치를 바꾼다. 입력은 `@Setup`에서 만들고, 벤치마크 메서드는 계산 결과를 반환해 JMH가 소비하게 한다. `ns/op`를 비교할 때는 워밍업,
 측정 반복, JVM 포크를 확보하고 실행 환경도 함께
-기록한다. [OpenJDK · JMH](https://github.com/openjdk/jmh) · [OpenJDK · 결과 소비 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java) · [OpenJDK · 입력 파라미터 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_27_Params.java)
+기록한다.
 
 ```java
 package bench;
@@ -250,3 +246,8 @@ javac --release 17 -cp "out:$KOTLIN_STDLIB:$JMH_CORE" \
 java -cp "out:$KOTLIN_STDLIB:$JMH_CORE:$JOPT_SIMPLE:$COMMONS_MATH3" \
   org.openjdk.jmh.Main 'bench.StockBenchmark.*' -f 2 -wi 3 -w 1s -i 5 -r 1s
 ```
+
+> **공식
+> 문서** [Kotlin · 지연 초기화 프로퍼티](https://kotlinlang.org/docs/properties.html#late-initialized-properties-and-variables) · [Kotlin ·
+> `LazyThreadSafetyMode`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-lazy-thread-safety-mode/) · [Kotlin · 위임 프로퍼티와 위임 객체 요구 사항](https://kotlinlang.org/docs/delegated-properties.html) · [Kotlin ·
+> `Lazy<T>.getValue`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/get-value.html) · [Kotlin · 표준 위임 객체와 맵 위임](https://kotlinlang.org/docs/delegated-properties.html) · [Kotlin · 다른 프로퍼티에 위임하기](https://kotlinlang.org/docs/delegated-properties.html#delegating-to-another-property) · [Kotlin · 위임 객체 제공](https://kotlinlang.org/docs/delegated-properties.html#providing-a-delegate) · [Kotlin · 인터페이스 위임](https://kotlinlang.org/docs/delegation.html) · [Kotlin · 시퀀스](https://kotlinlang.org/docs/sequences.html) · [Kotlin · Sequence.firstOrNull](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/first-or-null.html) · [OpenJDK · JMH](https://github.com/openjdk/jmh) · [OpenJDK · 결과 소비 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_08_DeadCode.java) · [OpenJDK · 입력 파라미터 예제](https://github.com/openjdk/jmh/blob/master/jmh-samples/src/main/java/org/openjdk/jmh/samples/JMHSample_27_Params.java)

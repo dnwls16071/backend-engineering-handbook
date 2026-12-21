@@ -27,9 +27,6 @@ SCAN 0 MATCH 'lab:scan:session:*' COUNT 2
 
 ![SCAN 결과가 비어도 커서가 0이 아니면 계속 호출하고 Cluster에서는 대상 Primary마다 순회하는 흐름](image/12_scan_cursor_until_zero.png)
 
-**공식
-문서** [KEYS의 운영 제약](https://redis.io/docs/latest/commands/keys/) · [SCAN 커서와 보장 범위](https://redis.io/docs/latest/commands/scan/) · [Redis CLI](https://redis.io/docs/latest/develop/tools/cli/) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
-
 ## 2. RDB, AOF, RDB와 AOF 병행
 
 | 구성           | 디스크에 저장하는 것                           | 재시작 시 복구와 설정 기준                                                                                                                            |
@@ -47,9 +44,6 @@ Redis 7 이상에서는 AOF가 기본 파일과 증분 파일, 파일 목록을 
 ![Redis 7 이상에서 RDB 전용 구성은 마지막 RDB 스냅샷을 읽는다. AOF가 활성화되면 RDB 병행 구성에서도 재시작 시 AOF를 사용한다. 매니페스트에 따라 Base 파일이 있으면 읽고 이후 Incremental AOF를 순서대로 재생한다.](image/12_rdb_aof_restart_recovery.png)
 
 RDB 저장과 AOF 재작성은 백그라운드 작업을 시작한다. 데이터 크기가 크거나 쓰기가 많으면 프로세스 생성, 디스크 I/O, 추가 메모리가 지연에 영향을 줄 수 있으므로 실행 중 지표를 확인한다.
-
-**공식
-문서** [Redis 영속화 개요와 AOF 재작성](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [BGSAVE](https://redis.io/docs/latest/commands/bgsave/) · [BGREWRITEAOF](https://redis.io/docs/latest/commands/bgrewriteaof/)
 
 ## 3. AOF로 재시작 후 값 복구하기
 
@@ -84,5 +78,5 @@ redis-cli -h 127.0.0.1 -p 16382 GET lab:persist:order
 
 ![AOF를 켠 실습 Redis에 값을 저장한 뒤 같은 데이터 디렉터리로 정상 재시작하여 값을 확인하는 순서](image/12_aof_write_restart_and_readback.png)
 
-**공식
-문서** [INFO의 영속화 상태](https://redis.io/docs/latest/commands/info/) · [Redis 영속화와 복구](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+> **공식
+> 문서** [KEYS의 운영 제약](https://redis.io/docs/latest/commands/keys/) · [SCAN 커서와 보장 범위](https://redis.io/docs/latest/commands/scan/) · [Redis CLI](https://redis.io/docs/latest/develop/tools/cli/) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [Redis 영속화 개요와 AOF 재작성](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [BGSAVE](https://redis.io/docs/latest/commands/bgsave/) · [BGREWRITEAOF](https://redis.io/docs/latest/commands/bgrewriteaof/) · [INFO의 영속화 상태](https://redis.io/docs/latest/commands/info/) · [Redis 영속화와 복구](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)

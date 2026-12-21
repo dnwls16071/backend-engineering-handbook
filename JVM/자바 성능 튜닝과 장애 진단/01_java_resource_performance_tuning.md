@@ -17,9 +17,6 @@ JVM은 플랫폼 MXBean을 통해 힙과 비힙 메모리, GC, 스레드 등의 
 원격 연결이 필요하면 JMX 에이전트에 포트를 지정하고, 허용된 관리 네트워크에서 TLS와 인증을 사용한다. 읽기 전용 모니터링 권한으로 연결하는 구성을 우선한다. JMX로 이상이 발생한 시간과 리소스를 찾은 뒤,
 원인 코드가 필요하면 JFR로 그 구간을 기록한다.
 
-**공식
-문서** [JDK jconsole](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jconsole.html) · [JMX 모니터링 및 관리](https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html) · [MemoryUsage](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/MemoryUsage.html)
-
 ## 2. 메서드 사용 시 주의할 점
 
 메서드 호출을 줄이기 전에 메서드가 호출될 때마다 무엇을 하는지 본다. 반복문 안의 메서드가 매번 DB를 조회하거나 큰 컬렉션을 복사한다면 호출 횟수와 실제 작업량이 함께 늘어난다. 예를 들어 주문 100건의 고객
@@ -37,9 +34,6 @@ jcmd "$pid" JFR.start name=tuning settings=profile duration=60s filename=tuning.
 
 `pid`에는 관측할 JVM의 PID를 넣는다. 기록 경로는 대상 JVM이 쓸 수 있는 위치로 지정한다. `profile`은 비교적 상세한 기록이 필요할 때 짧은 구간에 사용한다.
 
-**공식
-문서** [HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [OpenJDK JMH 예제](https://github.com/openjdk/jmh/tree/master/jmh-samples) · [JDK jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)
-
 ![JMX와 JConsole에서 이상 시간대의 힙, GC, 스레드를 찾고 JFR에서 실행·할당·락을 확인한 뒤 JMH와 같은 부하의 요청 측정으로 변경을 검증하는 순서](image/01_java_jmx_jfr_jmh_measurement.png)
 
 그림의
@@ -55,9 +49,6 @@ jcmd "$pid" JFR.start name=tuning settings=profile duration=60s filename=tuning.
 - 오래 살아 있는 클래스의 정적 컬렉션에 객체를 계속 추가하면 해당 객체도 계속 참조된다. 같은 부하에서 GC 후 힙 사용량이 꾸준히 높아진다면 컬렉션의 크기, 항목 제거 조건, 객체의 참조 경로를 확인한다.
 - 정적 초기화에서 파일이나 네트워크를 읽으면 시작 시간 또는 클래스가 처음 사용되는 요청의 지연으로 나타날 수 있다. 요청별 상태에는 요청 범위를 사용하고, 전역 캐시에는 용량 상한과 만료 조건을 둔다.
 
-**공식
-문서** [JLS 정적 필드와 final 필드](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.3.1) · [JLS 클래스 초기화](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4) · [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html)
-
 ## 4. 큰 클래스의 코드 분할하기
 
 코드가 길다면 책임과 I/O 경계를 찾아 나눈다. 예를 들어 주문 처리 클래스에서 입력 변환은 `OrderParser`, 업무 규칙은 `OrderValidator`, 원본 저장은 `OrderRepository`로
@@ -67,9 +58,6 @@ jcmd "$pid" JFR.start name=tuning settings=profile duration=60s filename=tuning.
 - JVM 명세의 `code_length < 65536` 제한은 메서드 하나의 바이트코드에 적용된다. 생성 코드나 큰 초기화 블록이 이 한도에 닿았다면 클래스의 소스 줄 수를 줄이는 것보다 생성되는 메서드의 본문을
   나누는 작업이 필요하다.
 - `jdeps -verbose:class -filter:none app.jar`로 컴파일된 클래스 간 의존성을 확인할 수 있다. 호출 빈도와 실행 시간은 JFR 같은 런타임 측정으로 확인한다.
-
-**공식
-문서** [JVM 명세의 Code 속성](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.3) · [JDK jdeps](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdeps.html) · [JDK jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)
 
 ## 5. 디자인 패턴으로 비용 줄이기
 
@@ -83,9 +71,6 @@ jcmd "$pid" JFR.start name=tuning settings=profile duration=60s filename=tuning.
 
 불변 데이터를 공유할 때 `List.copyOf`로 목록 자체의 변경을 막을 수 있지만, 가변 원소는 별도로 관리한다. 지연 초기화는 작업을 첫 사용 시점으로 옮기므로 첫 요청 비용과 실패 처리도 측정한다. 결과
 캐싱은 키가 계속 늘거나 원본이 바뀔 수 있을 때 용량 상한과 무효화 규칙이 필요하다.
-
-**공식
-문서** [Java List의 변경 불가 목록](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html) · [JLS 초기화 시점](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4) · [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html)
 
 ## 6. 파일을 효율적으로 읽기
 
@@ -115,9 +100,6 @@ class LogScan {
 }
 ```
 
-**공식
-문서** [Java Files](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html) · [BufferedReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html) · [InputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html)
-
 ## 7. 최대 힙 메모리를 늘리면 좋은 경우
 
 `-Xmx`는 Java 힙의 상한이고, `-Xms`는 초기·최소 힙 크기를 설정한다. 부하가 몰리는 동안 생존 객체와 새로 할당될 객체가 힙에 들어갈 여유가 부족하면, 상한을 높여 할당 여유를 확보하고 GC 빈도나
@@ -137,10 +119,10 @@ java -Xms512m -Xmx2g -Xlog:gc*:file=gc.log:time,uptime,level,tags -jar app.jar
 여유가 줄어든다. JVM 내부 네이티브 사용량이 필요하면 시작 시 `-XX:NativeMemoryTracking=summary`를 켜고 `jcmd "$pid" VM.native_memory summary`로 본다.
 NMT의 집계 범위와 프로세스 전체 메모리 사용량을 함께 확인한다.
 
-**공식
-문서** [JDK java 실행 옵션](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [G1 GC 튜닝](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html) · [Java 메모리 누수 진단](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html) · [Native Memory Tracking](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html)
-
 ![Java 힙 상한과 프로세스의 힙 외 메모리를 나눠 보고, 같은 부하에서 GC 후 사용량 및 프로세스 메모리의 추세에 따라 힙 상한 실험, 참조 조사, 네이티브 메모리 조사를 고르는 그림](image/01_java_heap_limit_and_process_memory.png)
 
 그림의
 근거 · [JDK 21 메모리 옵션](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [G1 GC 튜닝](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html) · [Java 메모리 누수 진단](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html) · [HotSpot Native Memory Tracking](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html)
+
+> **공식
+> 문서** [JDK jconsole](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jconsole.html) · [JMX 모니터링 및 관리](https://docs.oracle.com/en/java/javase/21/management/monitoring-and-management-using-jmx-technology.html) · [MemoryUsage](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/MemoryUsage.html) · [HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [OpenJDK JMH 예제](https://github.com/openjdk/jmh/tree/master/jmh-samples) · [JDK jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [JLS 정적 필드와 final 필드](https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.3.1) · [JLS 클래스 초기화](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4) · [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) · [JVM 명세의 Code 속성](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.3) · [JDK jdeps](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jdeps.html) · [Java List의 변경 불가 목록](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html) · [JLS 초기화 시점](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4) · [Java Files](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html) · [BufferedReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html) · [InputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html) · [JDK java 실행 옵션](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [G1 GC 튜닝](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html) · [Java 메모리 누수 진단](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html) · [Native Memory Tracking](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html)

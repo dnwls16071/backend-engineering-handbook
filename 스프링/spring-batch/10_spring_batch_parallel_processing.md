@@ -14,9 +14,6 @@
 
 ![변환만 병목인 경우 비동기 Processor를 검토하고 독립 입력 범위가 있으면 파티션별 워커 Step을 사용하는 예시](image/10_select_parallel_unit_by_bottleneck.png)
 
-**공식
-문서** [Spring Batch 5.2 · Scaling and Parallel Processing](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2.2 API · AsyncItemProcessor](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/integration/async/AsyncItemProcessor.html)
-
 ## 2. 파티션마다 입력 범위와 상태 분리하기
 
 예제는 준비한 `Partitioner`와 워커 Step을 로컬 실행기에 연결한다. `Partitioner`는 파티션 이름을 키로, 입력 파일 또는 시작·종료 키를 담은 `ExecutionContext`를 값으로
@@ -46,9 +43,6 @@ public class CatalogPartitions {
 
 `gridSize(4)`는 작업 분할에 전달하는 설정값이다. 실제 동시성은 실행기의 스레드 수, 대기열, 데이터베이스 커넥션 한도에도 좌우된다. 서로 다른 파티션이 같은 출력을 덮어쓰지 않게 범위를 나눈다.
 
-**공식
-문서** [Spring Batch 5.2 · Partitioning](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2 병렬 처리](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · PartitionHandler와 자원 관리](https://docs.spring.io/spring-batch/reference/5.2/scalability.html)
-
 ## 3. 공유 상태와 재시작 확인하기
 
 Multi-threaded Step에서는 항목의 완료 순서가 달라질 수 있다. `SynchronizedItemStreamReader`는 Reader의 `read()` 호출을 동기화한다. Writer의 스레드 안전성,
@@ -56,5 +50,5 @@ Multi-threaded Step에서는 항목의 완료 순서가 달라질 수 있다. `S
 
 ![공유 Reader의 read 호출을 직렬화하는 경우와 파티션마다 Reader와 체크포인트를 분리하는 경우의 비교](image/10_shared_reader_and_partition_checkpoints.png)
 
-**공식
-문서** [Spring Batch 5.2 · Multi-threaded Step](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2.2 API · SynchronizedItemStreamReader](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/support/SynchronizedItemStreamReader.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Scaling and Parallel Processing](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2.2 API · AsyncItemProcessor](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/integration/async/AsyncItemProcessor.html) · [Spring Batch 5.2 · Partitioning](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2 병렬 처리](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · PartitionHandler와 자원 관리](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2 · Multi-threaded Step](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2.2 API · SynchronizedItemStreamReader](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/support/SynchronizedItemStreamReader.html)

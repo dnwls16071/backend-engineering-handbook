@@ -20,9 +20,6 @@ ksqlDB에서는 주문의 이벤트 시각으로 집계 구간을 정할 수 있
 
 ![이벤트 시각과 ROWTIME · 토픽 타임스탬프 또는 지정한 필드 사용. 도착 시각과 이벤트 시각을 대조.](image/45_event_time_to_rowtime.png)
 
-**공식
-문서** [Confluent · Time and Windows](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html) · [Confluent · Timestamp Assignment](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#timestamp-assignment) · [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html#timestamp)
-
 ## 2. 텀블링, 호핑, 세션 윈도우
 
 | 윈도우 | SQL 예시                                                | 포함 방식                                                                                                          |
@@ -36,14 +33,11 @@ ksqlDB에서는 주문의 이벤트 시각으로 집계 구간을 정할 수 있
 
 ![텀블링, 호핑, 세션 윈도우 · 텀블링 윈도우에서 고정 구간 하나에 배정. 세션은 이벤트 간 비활동 간격으로 경계를 결정.](image/45_tumbling_hopping_and_session_assignment.png)
 
-**공식
-문서** [Confluent · Window Types](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#window-types)
-
 ## 3. 고객별 주문 이벤트 집계하기
 
-39번의 로컬 클러스터에서 아래 SQL을 실행한다. 실습 토픽은 한 파티션으로 만들고 고객 ID를 Kafka 키로 사용한다. 세 집계 쿼리가 만들고 유지하는 테이블은 고객 ID와 윈도우 경계로 행을 구분한다.
+로컬 ksqlDB 클러스터에서 아래 SQL을 실행한다. 실습 토픽은 한 파티션으로 만들고 고객 ID를 Kafka 키로 사용한다. 세 집계 쿼리가 만들고 유지하는 테이블은 고객 ID와 윈도우 경계로 행을 구분한다.
 `WINDOWSTART`와 `WINDOWEND`를 결과 값에도 넣어 조회에서 밀리초 경계를
-확인한다. [39번 로컬 실습 환경](39_understanding_ksqldb_architecture_and_parallelism.md)
+확인한다.
 
 ```sql
 SET 'auto.offset.reset' = 'earliest';
@@ -115,9 +109,6 @@ WHERE customer_id = 'c-45';
 
 ![고객별 주문 이벤트 집계하기 · 고객 키와 이벤트 시각으로 묶음. 고객·윈도우 키와 시작·끝 시각을 조회.](image/45_windowed_orders_by_customer.png)
 
-**공식
-문서** [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Session and Tumbling Windows](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#window-types) · [Confluent · Pull Queries on Windowed Tables](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html#window)
-
 ## 4. 지연 허용 기간과 결과 발행
 
 `GRACE PERIOD`는 윈도우가 끝난 뒤 늦은 이벤트를 집계에 반영할 수 있는 기간이다. 진행 기준인 스트림 시간은 해당 처리 작업이 관측한 이벤트 시각 중 최댓값으로 전진한다. `00:01:15` 이벤트가
@@ -136,5 +127,5 @@ WHERE customer_id = 'c-45' AND WINDOWSTART = 1735689600000;
 
 ![지연 허용 기간과 결과 발행 · 이벤트 시각과 윈도우 종료·grace 범위 비교. EMIT CHANGES와 EMIT FINAL의 확인 시점을 구분.](image/45_late_arrivals_grace_and_emit.png)
 
-**공식
-문서** [Confluent · Out-of-Order Events](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#out-of-order-events) · [Confluent · Window Emission and Retention](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#window-emission)
+> **공식
+> 문서** [Confluent · Time and Windows](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html) · [Confluent · Timestamp Assignment](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#timestamp-assignment) · [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html#timestamp) · [Confluent · Window Types](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#window-types) · [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Session and Tumbling Windows](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#window-types) · [Confluent · Pull Queries on Windowed Tables](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html#window) · [Confluent · Out-of-Order Events](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#out-of-order-events) · [Confluent · Window Emission and Retention](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#window-emission)

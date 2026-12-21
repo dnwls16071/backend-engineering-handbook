@@ -3,7 +3,7 @@
 ## 1. `PRD.md`에 제품 요구사항과 인수 조건을 적는다
 
 GitHub `awesome-copilot`의 `prd` 스킬은 문제와 성공 기준을 확인한 뒤 사용자 흐름, 범위, 인수 조건을 정리한다. `PRD.md`에는 주요 사용자, 해결하려는 문제, 첫 출시 범위와 제외
-범위, 성공·실패 시나리오를 기록한다. [GitHub PRD 스킬](https://github.com/github/awesome-copilot/blob/main/skills/prd/SKILL.md)
+범위, 성공·실패 시나리오를 기록한다.
 
 ### 실시간 방명록의 인수 조건 예시
 
@@ -17,7 +17,7 @@ GitHub `awesome-copilot`의 `prd` 스킬은 문제와 성공 기준을 확인한
 
 분석 대상은 Figma의 프레임 또는 레이어 링크로 지정한다. `get_design_context`로 구조를 읽고 `get_screenshot`으로 화면을 대조한다. `get_variable_defs`로 선택
 영역에서 쓰는 색상, 간격, 타이포그래피 변수와 스타일을
-확인한다. [Figma MCP 도구](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/) · [프레임 링크로 조회하기](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/#example-get-design-context)
+확인한다.
 
 ### `DESIGN.md` 구성 예시
 
@@ -33,7 +33,7 @@ GitHub `awesome-copilot`의 `prd` 스킬은 문제와 성공 기준을 확인한
 
 Codex의 `$skill-creator`를 사용해 `memory-bank` 같은 재사용 워크플로를 정의할 수 있다. `SKILL.md`의 `description`에 사용 시점을 적고, 본문에는 읽을 파일과 갱신
 절차를
-둔다. [OpenAI 스킬 작성 가이드](https://developers.openai.com/plugins/build/skills) · [Agent Skills 명세](https://agentskills.io/specification)
+둔다.
 
 ### 메모리 뱅크 스킬과 작업 기록 예시
 
@@ -47,3 +47,6 @@ status.md 기록 예시
 검증 | 실패 응답을 재현하고 닉네임과 메시지가 폼에 남는 것을 확인
 다음 | 두 브라우저에서 새 글이 한 번만 표시되는지 확인
 ```
+
+> **공식
+> 문서** [GitHub PRD 스킬](https://github.com/github/awesome-copilot/blob/main/skills/prd/SKILL.md) · [Figma MCP 도구](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/) · [프레임 링크로 조회하기](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/#example-get-design-context) · [OpenAI 스킬 작성 가이드](https://developers.openai.com/plugins/build/skills) · [Agent Skills 명세](https://agentskills.io/specification)

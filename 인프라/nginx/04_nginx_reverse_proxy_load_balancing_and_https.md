@@ -20,9 +20,6 @@ NGINX는 클라이언트 연결을 받은 뒤, `proxy_pass`로 지정한 업스�
 
 ![HTTP/1.0과 HTTP/1.1 요청을 받은 NGINX가 업스트림 HTTP 버전을 별도로 지정하고 proxy_pass의 URI 유무로 경로를 결정하는 흐름](image/04_forward_proxy_requests_with_independent_http_version.png)
 
-**공식
-문서** [proxy_pass와 URI 매핑](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [proxy_http_version](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_http_version) · [업스트림 DNS resolve](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#server)
-
 ## 2. WebSocket 프록시와 연결 테스트
 
 이 실습에서는 HTTP/1.1 핸드셰이크로 WebSocket 연결을 업그레이드한다. `Upgrade`와 `Connection`은 한 구간에만 적용되는 헤더여서 NGINX가 업스트림 요청에 명시적으로 설정해야 한다.
@@ -32,9 +29,6 @@ NGINX는 클라이언트 연결을 받은 뒤, `proxy_pass`로 지정한 업스�
 `proxy_read_timeout`은 업스트림에서 연속된 두 읽기 사이의 대기 한도다. 장시간 유휴 연결이 필요하면 서버의 Ping 간격과 이 한도를 함께 설정한다.
 
 ![클라이언트의 HTTP/1.1 업그레이드 요청을 받은 NGINX는 업스트림에 Upgrade와 Connection을 명시한다. 업스트림이 101을 반환하면 터널을 통해 Python 서버에 텍스트 ping을 보내고 같은 내용을 받는다.](image/04_websocket_upgrade_and_frame_tunnel.png)
-
-**공식
-문서** [NGINX WebSocket 프록시](https://nginx.org/en/docs/http/websocket.html) · [proxy_read_timeout](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout)
 
 ## 3. 업스트림 로드 밸런싱 방식 5가지
 
@@ -50,9 +44,6 @@ NGINX는 클라이언트 연결을 받은 뒤, `proxy_pass`로 지정한 업스�
 
 ![NGINX가 선택한 업스트림 정책으로 백엔드 하나를 골라 요청을 전달하고 백엔드 이름으로 선택 결과를 확인하는 흐름](image/04_select_upstream_and_verify_backend_identity.png)
 
-**공식
-문서** [NGINX HTTP 로드 밸런싱](https://nginx.org/en/docs/http/load_balancing.html) · [업스트림 모듈](https://nginx.org/en/docs/http/ngx_http_upstream_module.html)
-
 ## 4. 프록시 성능 설정과 측정
 
 | 설정                                          | 조정 기준                                                                                                                                                                                         |
@@ -67,9 +58,6 @@ NGINX는 클라이언트 연결을 받은 뒤, `proxy_pass`로 지정한 업스�
 
 ![NGINX가 업스트림 응답을 버퍼링하고 재사용 가능한 연결을 보관한 뒤 전체와 업스트림 응답 시간을 기록하는 흐름](image/04_reuse_upstream_connections_and_measure_proxy_latency.png)
 
-**공식
-문서** [업스트림 keepalive](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#keepalive) · [프록시 응답 버퍼링](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) · [proxy_cache](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache) · [NGINX 로그 변수](https://nginx.org/en/docs/http/ngx_http_log_module.html#variables) · [업스트림 응답 시간](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#var_upstream_response_time)
-
 ## 5. CA 인증서 적용과 HTTP/2
 
 HTTPS를 제공할 때 `listen ... ssl;`과 함께 `ssl_certificate`에 서버 인증서 체인을, `ssl_certificate_key`에 대응하는 개인 키를 지정한다. 중간 인증서가 있다면
@@ -79,9 +67,6 @@ PEM 파일에 서버 인증서를 먼저 두고 중간 인증서를 이어 붙�
 협상한다. `curl --http2`로 요청한 뒤 `%{http_version}` 값이 `2`인지 확인한다. 앞단에서 HTTP/2를 쓰더라도 뒷단 버전은 `proxy_http_version`이 결정한다.
 
 ![클라이언트가 서버 인증서와 호스트 이름을 검증하고 TLS ALPN에서 h2를 협상한 뒤 실제 HTTP 버전을 확인하는 흐름](image/04_verify_certificate_and_negotiate_http2.png)
-
-**공식
-문서** [NGINX HTTPS와 인증서 체인](https://nginx.org/en/docs/http/configuring_https_servers.html#chains) · [NGINX HTTP/2 모듈](https://nginx.org/en/docs/http/ngx_http_v2_module.html#http2) · [curl 명령줄 옵션](https://curl.se/docs/manpage.html)
 
 ## 6. 실습 · HTTP API 두 개와 WebSocket을 프록시하기
 
@@ -265,5 +250,5 @@ nginx -p "$lab_dir/" -c nginx.conf -s quit
 kill "$backend_pid"
 ```
 
-**공식
-문서** [HTTPS와 인증서](https://nginx.org/en/docs/http/configuring_https_servers.html) · [HTTP/2 협상](https://nginx.org/en/docs/http/ngx_http_v2_module.html#http2) · [업스트림 URI와 HTTP 버전](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [기본 로드 밸런싱](https://nginx.org/en/docs/http/load_balancing.html) · [websockets 서버와 클라이언트 예제](https://websockets.readthedocs.io/en/15.0.1/intro/examples.html) · [OpenSSL 인증서 확장 설정](https://docs.openssl.org/3.5/man5/x509v3_config/) · [curl 명령줄 옵션](https://curl.se/docs/manpage.html)
+> **공식
+> 문서** [proxy_pass와 URI 매핑](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [proxy_http_version](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_http_version) · [업스트림 DNS resolve](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#server) · [NGINX WebSocket 프록시](https://nginx.org/en/docs/http/websocket.html) · [proxy_read_timeout](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout) · [NGINX HTTP 로드 밸런싱](https://nginx.org/en/docs/http/load_balancing.html) · [업스트림 모듈](https://nginx.org/en/docs/http/ngx_http_upstream_module.html) · [업스트림 keepalive](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#keepalive) · [프록시 응답 버퍼링](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) · [proxy_cache](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache) · [NGINX 로그 변수](https://nginx.org/en/docs/http/ngx_http_log_module.html#variables) · [업스트림 응답 시간](https://nginx.org/en/docs/http/ngx_http_upstream_module.html#var_upstream_response_time) · [NGINX HTTPS와 인증서 체인](https://nginx.org/en/docs/http/configuring_https_servers.html#chains) · [NGINX HTTP/2 모듈](https://nginx.org/en/docs/http/ngx_http_v2_module.html#http2) · [curl 명령줄 옵션](https://curl.se/docs/manpage.html) · [HTTPS와 인증서](https://nginx.org/en/docs/http/configuring_https_servers.html) · [HTTP/2 협상](https://nginx.org/en/docs/http/ngx_http_v2_module.html#http2) · [업스트림 URI와 HTTP 버전](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [기본 로드 밸런싱](https://nginx.org/en/docs/http/load_balancing.html) · [websockets 서버와 클라이언트 예제](https://websockets.readthedocs.io/en/15.0.1/intro/examples.html) · [OpenSSL 인증서 확장 설정](https://docs.openssl.org/3.5/man5/x509v3_config/)

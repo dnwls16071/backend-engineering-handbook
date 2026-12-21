@@ -10,9 +10,6 @@
 
 ![Mono가 상품 하나 또는 빈 완료를 표현하고 Flux가 여러 상품을 차례로 보낼 수 있는 신호 흐름](image/02_mono_flux_cardinality_sequence.png)
 
-**공식
-문서** [Reactor · Flux and Mono](https://projectreactor.io/docs/core/release/reference/coreFeatures/simple-ways-to-create-a-flux-or-mono-and-subscribe-to-it.html) · [Reactor · Hot and Cold](https://projectreactor.io/docs/core/release/reference/advancedFeatures/reactor-hotCold.html)
-
 ## 2. 구독, 수요, 취소 연결하기
 
 대부분의 람다 기반 `subscribe(...)`는 제한 없는 수요로 시작한다. 직접 수요를 조절하려면 `BaseSubscriber`에서 필요한 수량을 요청할 수 있다. 다음 예제는 하나씩 요청하고 두 값을 받으면
@@ -57,5 +54,5 @@ public class DemandExample {
 
 WebFlux 컨트롤러에서는 조합한 `Publisher`를 반환한다. 프레임워크가 응답을 쓸 때 그 스트림을 구독하므로 요청 처리의 취소도 같은 실행 흐름에서 전파될 수 있다.
 
-**공식
-문서** [Reactor · BaseSubscriber and Demand](https://projectreactor.io/docs/core/release/reference/coreFeatures/simple-ways-to-create-a-flux-or-mono-and-subscribe-to-it.html) · [Reactor · Cancelling a Subscribe and Reshaping Requests](https://projectreactor.io/docs/core/release/reference/coreFeatures/simple-ways-to-create-a-flux-or-mono-and-subscribe-to-it.html) · [Spring Framework 6.2 · WebFlux Return Values](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/return-types.html)
+> **공식
+> 문서** [Reactor · Flux and Mono](https://projectreactor.io/docs/core/release/reference/coreFeatures/simple-ways-to-create-a-flux-or-mono-and-subscribe-to-it.html) · [Reactor · Hot and Cold](https://projectreactor.io/docs/core/release/reference/advancedFeatures/reactor-hotCold.html) · [Reactor · BaseSubscriber and Demand](https://projectreactor.io/docs/core/release/reference/coreFeatures/simple-ways-to-create-a-flux-or-mono-and-subscribe-to-it.html) · [Reactor · Cancelling a Subscribe and Reshaping Requests](https://projectreactor.io/docs/core/release/reference/coreFeatures/simple-ways-to-create-a-flux-or-mono-and-subscribe-to-it.html) · [Spring Framework 6.2 · WebFlux Return Values](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/return-types.html)

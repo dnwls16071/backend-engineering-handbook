@@ -17,9 +17,6 @@ Java의 JCA는 `Signature`, `Mac`, `KeyFactory` 등 암호 기능의 API와 공�
 
 ![서명된 JWT의 헤더와 페이로드를 읽은 뒤 신뢰된 설정에서 JWS 서명을 검증하고 검증된 클레임을 사용하기까지의 흐름](image/24_jws_structure_and_verification.png)
 
-**공식
-문서** [RFC 7515 · JSON Web Signature](https://www.rfc-editor.org/rfc/rfc7515.html) · [RFC 7519 · JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519.html) · [Java 17 · JCA](https://docs.oracle.com/en/java/javase/17/security/java-cryptography-architecture-jca-reference-guide.html) · [RFC 8725 · JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725.html) · [RFC 9068 · JWT Access Tokens](https://www.rfc-editor.org/rfc/rfc9068.html)
-
 ## 2. 애플리케이션에 필요한 클레임 정책 추가하기
 
 아래 예제는 Spring Security의 기본 시간·issuer 검증을 유지하면서 대상 API와 만료 클레임의 존재를 검사한다. 디코더는 이 검증기를 실행하기 전에 설정한 키로 서명을 확인한다.
@@ -53,5 +50,5 @@ public class CatalogJwtValidation {
 설정한 디코더가 `NimbusJwtDecoder`이면 `setJwtValidator(...)`로 연결한다. 검증이 끝난 뒤에만 `@AuthenticationPrincipal Jwt`로 필요한 클레임을 읽고 인가
 판정에 사용한다.
 
-**공식
-문서** [Spring Security 6.5 · Configuring Validation](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · JWT Runtime Expectations](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html)
+> **공식
+> 문서** [RFC 7515 · JSON Web Signature](https://www.rfc-editor.org/rfc/rfc7515.html) · [RFC 7519 · JSON Web Token](https://www.rfc-editor.org/rfc/rfc7519.html) · [Java 17 · JCA](https://docs.oracle.com/en/java/javase/17/security/java-cryptography-architecture-jca-reference-guide.html) · [RFC 8725 · JWT Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725.html) · [RFC 9068 · JWT Access Tokens](https://www.rfc-editor.org/rfc/rfc9068.html) · [Spring Security 6.5 · Configuring Validation](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · JWT Runtime Expectations](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html)

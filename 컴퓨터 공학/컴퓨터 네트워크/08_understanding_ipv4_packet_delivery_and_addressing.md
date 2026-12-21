@@ -13,9 +13,6 @@ IPv4 주소는 32비트이며, 일반적으로 8비트씩 잘라 점으로 구�
 
 접두사와 일반 서브넷의 브로드캐스트 주소를 비트로 계산한 예다.
 
-**공식
-문서** [RFC 791 §2.3 · IPv4 주소 지정](https://www.rfc-editor.org/rfc/rfc791.html#section-2.3) · [RFC 4632 §3.1 · CIDR 접두사와 최장 접두사 일치](https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1) · [RFC 1122 §3.2.1.3 · 제한·지향 브로드캐스트](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.2.1.3) · [RFC 3021 §2.1 · 점대점 링크의 /31 주소](https://www.rfc-editor.org/rfc/rfc3021.html#section-2.1) · [RFC 5737 §3 · IPv4 문서용 주소 대역](https://www.rfc-editor.org/rfc/rfc5737.html#section-3) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2)
-
 ## 2. 캡슐화와 TCP/IP 송수신 흐름
 
 애플리케이션이 소켓에 쓴 바이트는 TCP 세그먼트의 페이로드가 될 수 있다. IPv4는 세그먼트를 데이터그램에 싣고, Ethernet은 데이터그램을 프레임의 페이로드에 담는다. 이 과정을 캡슐화라고 한다. UDP를
@@ -29,9 +26,6 @@ IPv4 주소는 32비트이며, 일반적으로 8비트씩 잘라 점으로 구�
 
 한 패킷이 여러 링크를 지날 때 유지되는 IP 주소와 다시 만들어지는 프레임을 비교했다.
 
-**공식
-문서** [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 768 · UDP 데이터그램과 헤더](https://www.rfc-editor.org/rfc/rfc768.html) · [RFC 894 · IPv4의 Ethernet 캡슐화](https://www.rfc-editor.org/rfc/rfc894.html) · [Linux send(2) · 소켓 송신](https://man7.org/linux/man-pages/man2/send.2.html#DESCRIPTION) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2)
-
 ## 3. IPv4 헤더에서 읽을 필드
 
 - **버전, 헤더 길이(IHL), 전체 길이.** 버전은 IPv4에서 4다. IHL은 32비트 단위로 헤더 길이를 기록하며, 옵션 없는 최소 헤더는 20바이트다. 전체 길이에는 헤더와 IPv4 페이로드가 모두
@@ -41,9 +35,6 @@ IPv4 주소는 32비트이며, 일반적으로 8비트씩 잘라 점으로 구�
   Fragment Offset은 단편화와 재조립에 쓰인다. DF가 설정된 패킷은 경로의 MTU를 넘는 경우 단편화 대신 폐기될 수 있다.
 
 ![IPv4 패킷의 길이와 주소 필드를 읽고 라우터가 TTL을 줄인 뒤 목적지에서 Protocol 값으로 상위 프로토콜을 선택하는 예](image/08_read_ipv4_header_across_router_and_receiver.png)
-
-**공식
-문서** [RFC 791 §3.1 · IPv4 헤더](https://www.rfc-editor.org/rfc/rfc791.html#section-3.1) · [IANA · IP Protocol Numbers](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml) · [RFC 1812 §5.3.1 · 라우터의 TTL 처리](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.3.1) · [RFC 1191 §2 · IPv4 경로 MTU 탐색](https://www.rfc-editor.org/rfc/rfc1191.html#section-2)
 
 ## 4. 브로드캐스트와 자기 자신을 가리키는 주소
 
@@ -56,9 +47,6 @@ IPv4 주소는 32비트이며, 일반적으로 8비트씩 잘라 점으로 구�
 
 ![255.255.255.255가 로컬 링크에 전달되는 흐름, 127.0.0.1이 호스트 안에서 처리되는 흐름, 0.0.0.0 바인딩의 적용 범위](image/08_compare_ipv4_broadcast_loopback_and_bind_scope.png)
 
-**공식
-문서** [RFC 1122 §3.2.1.3 · 제한·지향 브로드캐스트](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.2.1.3) · [RFC 2644 §2 · 지향 브로드캐스트의 기본 정책](https://www.rfc-editor.org/rfc/rfc2644.html#section-2) · [IANA · IPv4 특수 목적 주소 공간](https://www.iana.org/assignments/iana-ipv4-special-registry) · [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [Linux ip(7) · INADDR_ANY와 로컬 주소](https://man7.org/linux/man-pages/man7/ip.7.html#Address_format)
-
 ## 5. TTL, MTU와 단편화
 
 IPv4 라우터는 패킷을 전달할 때 TTL을 적어도 1 줄인다. TTL이 소진되면 패킷을 폐기하고 적용 조건에 따라 출발지에 ICMP Time Exceeded를 반환한다. 라우터를 여러 번 잘못 순환하는 패킷도 이
@@ -69,9 +57,6 @@ IPv4 라우터는 패킷을 전달할 때 TTL을 적어도 1 줄인다. TTL이 �
 
 ![TTL이 소진될 때의 폐기와 링크 MTU를 넘는 IPv4 패킷에서 DF 설정에 따른 단편화 또는 ICMP 응답을 비교](image/08_handle_ttl_expiry_and_ipv4_path_mtu.png)
 
-**공식
-문서** [RFC 1812 §5.3.1 · 라우터의 TTL 처리](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.3.1) · [RFC 792 · ICMP Echo와 오류 메시지](https://www.rfc-editor.org/rfc/rfc792.html) · [RFC 791 §3.1 · IPv4 헤더](https://www.rfc-editor.org/rfc/rfc791.html#section-3.1) · [RFC 1191 §2 · IPv4 경로 MTU 탐색](https://www.rfc-editor.org/rfc/rfc1191.html#section-2)
-
 ## 6. DHCP로 IPv4 설정 받기
 
 주소가 없는 클라이언트의 전형적인 초기 임대 흐름은 `DHCPDISCOVER → DHCPOFFER → DHCPREQUEST → DHCPACK`이다. 서버는 주소를 제안하고 클라이언트가 선택한 제안을 요청하면 할당을
@@ -79,9 +64,6 @@ IPv4 라우터는 패킷을 전달할 때 TTL을 적어도 1 줄인다. TTL이 �
 다를 수 있다.
 
 ![IPv4 주소가 없는 DHCP 클라이언트가 주소를 찾고 제안을 선택해 임대 및 네트워크 옵션을 받는 순서](image/08_obtain_ipv4_lease_and_network_options.png)
-
-**공식
-문서** [RFC 2131 §3.1 · 새 주소 할당](https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1) · [RFC 2132 §3 · 마스크·라우터·DNS 옵션](https://www.rfc-editor.org/rfc/rfc2132.html#section-3)
 
 ## 7. ARP로 다음 홉의 MAC 주소 찾기
 
@@ -92,9 +74,6 @@ IPv4 라우터는 패킷을 전달할 때 TTL을 적어도 1 줄인다. TTL이 �
 
 초기 연결에서 내 주소를 얻는 단계와 다음 홉의 MAC을 얻는 단계를 이어 그렸다.
 
-**공식
-문서** [RFC 1122 §3.3.1 · 송신 경로 선택](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1) · [RFC 826 · Ethernet 주소 해석](https://www.rfc-editor.org/rfc/rfc826.html) · [RFC 2131 §3.1 · 새 주소 할당](https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1) · [RFC 2132 §3 · 마스크·라우터·DNS 옵션](https://www.rfc-editor.org/rfc/rfc2132.html#section-3)
-
 ## 8. ping에서 보는 RTT와 판단 범위
 
 IPv4 `ping`은 ICMP Echo Request를 보내고 Echo Reply의 도착을 확인한다. RTT(Round-Trip Time)는 요청을 보내고 응답을 받을 때까지의 왕복 시간이다. 성공하면 그 시점에
@@ -102,5 +81,5 @@ ICMP 왕복이 됐음을 확인할 수 있다. ICMP를 별도로 차단하거나
 
 ![ICMP Echo Request 전송부터 Echo Reply 도착까지의 RTT를 측정하고 서비스 접속과 구별하는 흐름](image/08_measure_icmp_round_trip_time.png)
 
-**공식
-문서** [RFC 792 · ICMP Echo와 오류 메시지](https://www.rfc-editor.org/rfc/rfc792.html) · [Linux iputils ping(8) · Echo와 RTT](https://man7.org/linux/man-pages/man8/ping.8.html#DESCRIPTION) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 9110 §3.4 · HTTP 메시지](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4)
+> **공식
+> 문서** [RFC 791 §2.3 · IPv4 주소 지정](https://www.rfc-editor.org/rfc/rfc791.html#section-2.3) · [RFC 4632 §3.1 · CIDR 접두사와 최장 접두사 일치](https://www.rfc-editor.org/rfc/rfc4632.html#section-3.1) · [RFC 1122 §3.2.1.3 · 제한·지향 브로드캐스트](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.2.1.3) · [RFC 3021 §2.1 · 점대점 링크의 /31 주소](https://www.rfc-editor.org/rfc/rfc3021.html#section-2.1) · [RFC 5737 §3 · IPv4 문서용 주소 대역](https://www.rfc-editor.org/rfc/rfc5737.html#section-3) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 768 · UDP 데이터그램과 헤더](https://www.rfc-editor.org/rfc/rfc768.html) · [RFC 894 · IPv4의 Ethernet 캡슐화](https://www.rfc-editor.org/rfc/rfc894.html) · [Linux send(2) · 소켓 송신](https://man7.org/linux/man-pages/man2/send.2.html#DESCRIPTION) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION) · [RFC 791 §3.1 · IPv4 헤더](https://www.rfc-editor.org/rfc/rfc791.html#section-3.1) · [IANA · IP Protocol Numbers](https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml) · [RFC 1812 §5.3.1 · 라우터의 TTL 처리](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.3.1) · [RFC 1191 §2 · IPv4 경로 MTU 탐색](https://www.rfc-editor.org/rfc/rfc1191.html#section-2) · [RFC 2644 §2 · 지향 브로드캐스트의 기본 정책](https://www.rfc-editor.org/rfc/rfc2644.html#section-2) · [IANA · IPv4 특수 목적 주소 공간](https://www.iana.org/assignments/iana-ipv4-special-registry) · [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [Linux ip(7) · INADDR_ANY와 로컬 주소](https://man7.org/linux/man-pages/man7/ip.7.html#Address_format) · [RFC 792 · ICMP Echo와 오류 메시지](https://www.rfc-editor.org/rfc/rfc792.html) · [RFC 2131 §3.1 · 새 주소 할당](https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1) · [RFC 2132 §3 · 마스크·라우터·DNS 옵션](https://www.rfc-editor.org/rfc/rfc2132.html#section-3) · [RFC 1122 §3.3.1 · 송신 경로 선택](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1) · [RFC 826 · Ethernet 주소 해석](https://www.rfc-editor.org/rfc/rfc826.html) · [Linux iputils ping(8) · Echo와 RTT](https://man7.org/linux/man-pages/man8/ping.8.html#DESCRIPTION) · [RFC 9110 §3.4 · HTTP 메시지](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4)

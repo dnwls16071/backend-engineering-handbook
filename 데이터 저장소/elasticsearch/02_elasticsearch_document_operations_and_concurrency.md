@@ -1,6 +1,6 @@
 # Elasticsearch Document Operations and Concurrency
 
-[Docker 실습 환경](01_elasticsearch_fundamentals_and_cluster_architecture.md)에서 문서별 CRUD, 라우팅, 복제와 동시성 제어를 확인한다.
+Docker로 실행한 Elasticsearch 환경에서 문서별 CRUD, 라우팅, 복제와 동시성 제어를 확인한다.
 
 ## 1. 생성, 조회, 수정, 교체
 
@@ -47,9 +47,6 @@ PUT /es-docs-lab/_doc/book-2?routing=store-a&refresh=wait_for
 
 ![book-1에서 _create로 초기 본문을 저장하고 부분 갱신으로 status를 바꾸며 스크립트로 stock을 4에서 6으로 늘린다. PUT /_doc으로 완전히 교체하면 새 본문에서 생략한 필드는 빠진다.](image/02_elasticsearch_crud_field_transitions.png)
 
-**공식
-문서** [Index API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index) · [Update API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-update) · [실시간 GET](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-get)
-
 ## 2. 읽기, 쓰기, 라우팅
 
 일반적으로 Elasticsearch는 문서 ID로 샤드를 결정한다. 사용자 지정 `routing`을 쓴 문서는 조회·수정·삭제에 같은 값을 써야 한다. 검색에 라우팅을 지정하면 대상 샤드를 좁힐 수 있다. 같은
@@ -59,9 +56,6 @@ PUT /es-docs-lab/_doc/book-2?routing=store-a&refresh=wait_for
 기본적으로 실시간이고, `_search`는 리프레시 이후 새 문서를 찾는다. 쓰기 직후 검색해야 하는 예제에서는 `refresh=wait_for`를 지정한다.
 
 ![라우팅으로 선택한 샤드 그룹의 프라이머리가 쓰기를 처리하고 동기 상태의 레플리카로 보낸다. 같은 라우팅으로 조회한 실시간 GET과 검색 리프레시 후의 _search 가시성을 비교한다.](image/02_elasticsearch_routing_and_read_visibility.png)
-
-**공식
-문서** [읽기와 쓰기](https://www.elastic.co/docs/deploy-manage/distributed-architecture/reading-and-writing-documents) · [라우팅 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field) · [리프레시 매개변수](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter)
 
 ## 3. 낙관적 동시성 제어
 
@@ -78,9 +72,6 @@ POST /es-docs-lab/_update/book-1?routing=store-a&if_seq_no=SEQ&if_primary_term=T
 카운터 증가처럼 최신 문서에 다시 적용해도 되는 작업에는 `retry_on_conflict`를 검토한다. 사용자가 읽은 값에 근거해 덮어쓰는 작업은 조건부 갱신을 사용한다.
 
 ![라우팅부터 프라이머리와 레플리카 쓰기까지의 경로와 조건부 수정 충돌](image/02_elasticsearch_routing_and_optimistic_concurrency.png)
-
-**공식
-문서** [낙관적 동시성 제어](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/optimistic-concurrency-control) · [분산 쓰기 경로](https://www.elastic.co/docs/deploy-manage/distributed-architecture/reading-and-writing-documents)
 
 ## 4. 쿼리 기반 일괄 변경과 Bulk
 
@@ -111,5 +102,5 @@ DELETE /es-docs-lab/_doc/book-2?routing=store-a&refresh=wait_for
 
 ![Bulk는 작업 헤더와 본문을 NDJSON으로 보내고 마지막 줄 바꿈을 포함한다. 응답의 items로 항목별 결과를 읽는다. Update by query와 Delete by query는 시작 시점 스냅샷에서 대상을 찾고 충돌과 부분 실패를 확인한다.](image/02_elasticsearch_bulk_ndjson_and_query_snapshot.png)
 
-**공식
-문서** [Bulk API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) · [Update by query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-update-by-query) · [Delete by query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-delete-by-query)
+> **공식
+> 문서** [Index API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index) · [Update API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-update) · [실시간 GET](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-get) · [읽기와 쓰기](https://www.elastic.co/docs/deploy-manage/distributed-architecture/reading-and-writing-documents) · [라우팅 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field) · [리프레시 매개변수](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter) · [낙관적 동시성 제어](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/optimistic-concurrency-control) · [분산 쓰기 경로](https://www.elastic.co/docs/deploy-manage/distributed-architecture/reading-and-writing-documents) · [Bulk API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) · [Update by query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-update-by-query) · [Delete by query](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-delete-by-query)

@@ -7,9 +7,30 @@ ksqlDB에서 고객별 주문 건수와 합계를 자주 조회할 때는 `GROUP
 `CREATE TABLE AS SELECT`(CTAS)는 지속 쿼리를 만들고, 키별 현재 상태를 materialize하며, 변경분을 결과 Kafka 토픽에 기록한다. `CREATE STREAM AS SELECT`
 (CSAS)는 필터링, 컬럼 변환, 스트림 조인 등으로 생성한 결과 이벤트를 토픽에 기록한다. 예를 들어 결제된 주문 이벤트만 발행할 때는 CSAS를, 고객별 누적 결제 금액을 유지할 때는 CTAS를 사용한다.
 
-아래 실습은 40번에서 등록한 주문 스트림 `orders_raw`를 사용한다. 새 집계 쿼리의 `auto.offset.reset`이 기본값 `latest`이면 유효한 커밋 오프셋이 없을 때 새 레코드부터 읽는다.
+<details markdown="1">
+<summary>새 ksqlDB 실습 환경에서 주문 스트림 준비</summary>
+
+```sql
+CREATE STREAM orders_raw (
+    order_id VARCHAR KEY,
+    customer_id VARCHAR,
+    product_id VARCHAR,
+    amount DECIMAL(12, 2),
+    event_ts BIGINT,
+    status VARCHAR
+) WITH (
+    KAFKA_TOPIC='ksql.orders.v1', PARTITIONS=3, REPLICAS=1,
+    KEY_FORMAT='KAFKA', VALUE_FORMAT='JSON', TIMESTAMP='event_ts'
+);
+
+DESCRIBE EXTENDED orders_raw;
+```
+
+</details>
+
+아래 실습은 주문 스트림 `orders_raw`를 사용한다. 새 집계 쿼리의 `auto.offset.reset`이 기본값 `latest`이면 유효한 커밋 오프셋이 없을 때 새 레코드부터 읽는다.
 `earliest`는 토픽에 남아 있는 가장 오래된 오프셋에서 읽기 시작한다. 기존 쿼리가 유효한 오프셋을 커밋했다면 재시작 시 해당 위치에서 이어서 읽는다. 쿼리를 만들기 전에 설정하고, 실습 뒤에는
-`UNSET 'auto.offset.reset';`으로 세션 설정을 해제할 수 있다. [40번 주문 스트림](40_creating_and_querying_ksqldb_streams.md)
+`UNSET 'auto.offset.reset';`으로 세션 설정을 해제할 수 있다.
 
 ```sql
 INSERT INTO orders_raw VALUES ('o-43-1', 'c-43', 'p-43-a', 12.50, 1735689602000, 'PAID');
@@ -51,9 +72,6 @@ WHERE customer_id = 'c-43';
 
 ![집계 결과를 테이블로 만들기 · GROUP BY 키로 이벤트 분류. 같은 키가 반복되면 현재 결과가 계속 갱신.](image/43_group_by_to_materialized_table.png)
 
-**공식
-문서** [Confluent · Materialized Views](https://docs.confluent.io/platform/7.9/ksqldb/concepts/materialized-views.html) · [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · CREATE STREAM AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream-as-select.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-auto-offset-reset) · [Confluent · Pull Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html) · [Confluent · Push Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-push-query.html) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html#latest-by-offset) · [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html)
-
 ## 2. 복합 키와 `AS_VALUE`
 
 `GROUP BY customer_id, product_id`는 두 컬럼을 테이블의 기본 키로 만든다. 그룹 컬럼을 모두 `SELECT`에 넣고 복합 키를 지원하는 `KEY_FORMAT`을 선택한다. 이 예제의
@@ -86,9 +104,6 @@ WHERE customer_id = 'c-43' AND product_id = 'p-43-a';
 
 ![복합 키와 AS_VALUE · GROUP BY 컬럼으로 복합 키 구성. 소비자가 키와 값의 위치를 구분해 읽음.](image/43_composite_key_and_as_value.png)
 
-**공식
-문서** [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/7.9/ksqldb/reference/serialization.html) · [Confluent · AS_VALUE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html#as-value) · [Confluent · Pull Query WHERE Clause](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html#where-clause-guidelines)
-
 ## 3. 재파티셔닝과 RocksDB 상태 저장소
 
 `orders_raw`의 Kafka 키는 `order_id`다. 고객별 집계를 실행하면 ksqlDB가 `customer_id`를 새 키로 사용해 재파티셔닝한다. 같은 고객의 모든 레코드가 같은 작업에 도착해야 해당
@@ -100,5 +115,5 @@ WHERE customer_id = 'c-43' AND product_id = 'p-43-a';
 
 ![재파티셔닝과 RocksDB 상태 저장소 · 집계 키가 달라 재파티셔닝 필요. 로컬 상태 저장소를 갱신하고 변경 로그를 활용.](image/43_repartition_and_state_store.png)
 
-**공식
-문서** [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html) · [Confluent · Performance Guidelines](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/performance-guidelines.html) · [Confluent · Materialized Views](https://docs.confluent.io/platform/7.9/ksqldb/concepts/materialized-views.html)
+> **공식
+> 문서** [Confluent · Materialized Views](https://docs.confluent.io/platform/7.9/ksqldb/concepts/materialized-views.html) · [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · CREATE STREAM AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream-as-select.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-auto-offset-reset) · [Confluent · Pull Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html) · [Confluent · Push Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-push-query.html) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html#latest-by-offset) · [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/7.9/ksqldb/reference/serialization.html) · [Confluent · AS_VALUE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html#as-value) · [Confluent · Pull Query WHERE Clause](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html#where-clause-guidelines) · [Confluent · Performance Guidelines](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/performance-guidelines.html)

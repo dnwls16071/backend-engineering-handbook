@@ -14,9 +14,6 @@ sleep() 중에는 보유한 모니터가 유지된다. 시작 순서는 준비 �
 테스트에서 시작 순서를 조율하려면 `CountDownLatch`로 준비 완료를 알린다. 종료가 필요하면 `join()`으로 기다린다. `sleep()` 자체에는 메모리 동기화 효과가 없으므로 잠시 쉰 뒤 공유 필드를
 다시 읽는다고 값의 가시성이 보장되지는 않는다.
 
-**공식
-문서** [JDK 21 Thread](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JDK 21 Thread.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(long)) · [JDK 21 CountDownLatch](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html) · [JLS 21 §17.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3) · [JDK 21 Thread.join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#join())
-
 ## 2. 종료 플래그로 중단 요청 전달하기
 
 반복 작업 사이에 종료 요청을 확인할 수 있으면 `volatile boolean`으로 요청을 전달할 수 있다. 플래그를 기록하는 작업은 같은 플래그를 이후에 읽는 작업에 happens-before 관계를 만든다.
@@ -51,9 +48,6 @@ final class FlagWorker implements Runnable {
 }
 ```
 
-**공식
-문서** [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JDK 21 Thread.interrupt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#interrupt())
-
 ## 3. 스레드 인터럽트
 
 `interrupt()`는 대상 스레드에 중단 요청을 전달한다. 대상이 `sleep()`, `wait()`, `join()` 중이면 상태가 지워지고 `InterruptedException`이 발생한다. 일반 실행
@@ -69,9 +63,6 @@ final class FlagWorker implements Runnable {
 
 블로킹 I/O의 반응은 API별로 다르다. 예를 들어 `InterruptibleChannel`의 I/O를 하던 스레드에 인터럽트가 들어오면 채널이 닫히고 `ClosedByInterruptException`이
 발생한다. 서비스에서 종료를 설계할 때는 사용 중인 호출의 시간 제한과 취소 계약을 확인한다.
-
-**공식
-문서** [JDK 21 Thread.interrupt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#interrupt()) · [JDK 21 Thread.isInterrupted와 interrupted](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#interrupted()) · [JDK 21 InterruptibleChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/InterruptibleChannel.html) · [JDK 21 ExecutorService · 종료 예제](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## 4. 종료 요청과 종료 확인 분리하기
 
@@ -124,5 +115,5 @@ javac --release 21 ShutdownDemo.java
 java ShutdownDemo
 ```
 
-**공식
-문서** [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JDK 21 Thread.join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#join(java.time.Duration)) · [JDK 21 ExecutorService · 종료 계약](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [JDK 21 CountDownLatch](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html) · [JDK 21 BlockingQueue.take](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html#take()) · [JDK 21 Thread.join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#join())
+> **공식
+> 문서** [JDK 21 Thread](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JDK 21 Thread.sleep](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#sleep(long)) · [JDK 21 CountDownLatch](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CountDownLatch.html) · [JLS 21 §17.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3) · [JDK 21 Thread.join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#join()) · [JDK 21 Thread.interrupt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#interrupt()) · [JDK 21 Thread.isInterrupted와 interrupted](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#interrupted()) · [JDK 21 InterruptibleChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/InterruptibleChannel.html) · [JDK 21 ExecutorService · 종료 예제](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [JDK 21 Thread.join](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#join(java.time.Duration)) · [JDK 21 ExecutorService · 종료 계약](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [JDK 21 BlockingQueue.take](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html#take())

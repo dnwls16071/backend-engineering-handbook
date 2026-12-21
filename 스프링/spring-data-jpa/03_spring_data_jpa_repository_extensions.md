@@ -40,9 +40,6 @@ public class TicketSearchImpl implements TicketSearch {
 
 ![TicketRepository 프록시에서 RepositoryComposition을 거쳐 findHighPriority는 TicketSearchImpl로, save는 SimpleJpaRepository로 위임되는 구조](image/03_repository_fragment_composition.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 사용자 정의 리포지토리 구현](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Data JPA 3.5 · 프래그먼트 구성](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Data Commons 3.5 · 프록시와 구현 호출 인터셉터](https://raw.githubusercontent.com/spring-projects/spring-data-commons/3.5.x/src/main/java/org/springframework/data/repository/core/support/RepositoryFactorySupport.java) · [Spring Data Commons 3.5.13 · 프래그먼트 선택과 실행](https://raw.githubusercontent.com/spring-projects/spring-data-commons/3.5.13/src/main/java/org/springframework/data/repository/core/support/RepositoryComposition.java)
-
 ## 2. 생성·수정 정보를 Auditing으로 기록
 
 `@EnableJpaAuditing`이 붙은 설정 클래스를 등록하고, 감사할 엔티티에 `AuditingEntityListener`를 적용한다. 아래 클래스를 상속한 엔티티의 테이블에는 생성·수정 시각을 저장할 컬럼이
@@ -72,9 +69,6 @@ public abstract class AuditedRecord {
 
 ![활성화한 JPA 감사 리스너가 엔티티 생성과 수정 콜백에서 감사 필드를 채우고 해당 값이 DB에 함께 저장되는 흐름](image/03_auditing_entity_lifecycle.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · Auditing 설정](https://docs.spring.io/spring-data/jpa/reference/3.5/auditing.html) · [Spring Data JPA 3.5 · 감사 필드와 AuditorAware](https://docs.spring.io/spring-data/jpa/reference/3.5/auditing.html) · [Jakarta Persistence 3.1 · 벌크 갱신](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5636)
-
 ## 3. 웹 요청에서 ID·페이징 받기
 
 `DomainClassConverter`를 사용할 수 있는 MVC 환경에서는 `@PathVariable Ticket ticket`이 URI의 ID를 변환하고 해당 리포지토리의 `findById()`로 엔티티를
@@ -95,5 +89,5 @@ public PagedModel<TicketSummary> list(
 
 ![웹 지원을 사용하는 MVC에서 경로의 ID를 변환해 엔티티를 조회하거나 쿼리 파라미터로 Pageable을 만드는 예시](image/03_web_id_and_pageable_binding.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 웹 지원과 DomainClassConverter](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web) · [Spring Data JPA 3.5 · 웹 페이징과 정렬](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.basic.paging-and-sorting) · [Spring Data Commons 3.5 · PagedModel](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/web/PagedModel.html)
+> **공식
+> 문서** [Spring Data JPA 3.5 · 사용자 정의 리포지토리 구현](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Data JPA 3.5 · 프래그먼트 구성](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Data Commons 3.5 · 프록시와 구현 호출 인터셉터](https://raw.githubusercontent.com/spring-projects/spring-data-commons/3.5.x/src/main/java/org/springframework/data/repository/core/support/RepositoryFactorySupport.java) · [Spring Data Commons 3.5.13 · 프래그먼트 선택과 실행](https://raw.githubusercontent.com/spring-projects/spring-data-commons/3.5.13/src/main/java/org/springframework/data/repository/core/support/RepositoryComposition.java) · [Spring Data JPA 3.5 · Auditing 설정](https://docs.spring.io/spring-data/jpa/reference/3.5/auditing.html) · [Spring Data JPA 3.5 · 감사 필드와 AuditorAware](https://docs.spring.io/spring-data/jpa/reference/3.5/auditing.html) · [Jakarta Persistence 3.1 · 벌크 갱신](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5636) · [Spring Data JPA 3.5 · 웹 지원과 DomainClassConverter](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web) · [Spring Data JPA 3.5 · 웹 페이징과 정렬](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.basic.paging-and-sorting) · [Spring Data Commons 3.5 · PagedModel](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/web/PagedModel.html)

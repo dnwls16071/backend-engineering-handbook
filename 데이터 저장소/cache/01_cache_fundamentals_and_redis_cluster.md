@@ -40,8 +40,11 @@
 - 장애 대응이나 읽기 분산이 필요하면 Replication을 고려한다. 쓰기 처리량이나 메모리 용량이 단일 master의 한계에 닿으면 Sharding으로 분산한다.
 - 분산 캐시 전략은 Redis Cluster를 전제로 한다. Docker 실습은 단일 Redis에서 캐시 동작을 확인하는 구성이다.
 
-## 공식 문서
+**출처별 확인 항목**
 
-- 해시 슬롯, 샤딩, 복제와 장애 조치의 동작을
-  설명한다. [Redis Cluster 확장](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/)
-- 키의 만료 시간을 설정하고 변경할 때의 동작을 확인할 수 있다. [Redis EXPIRE](https://redis.io/docs/latest/commands/expire/)
+- **Redis Cluster 확장** 해시 슬롯, 샤딩, 복제와 장애 조치의 동작을
+  설명한다.
+- **Redis EXPIRE** 키의 만료 시간을 설정하고 변경할 때의 동작을 확인할 수 있다.
+
+> **공식
+> 문서** [Redis Cluster 확장](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis EXPIRE](https://redis.io/docs/latest/commands/expire/)

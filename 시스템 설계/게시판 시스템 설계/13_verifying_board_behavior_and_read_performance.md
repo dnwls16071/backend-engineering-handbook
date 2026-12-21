@@ -26,9 +26,10 @@ PASS replayed event advanced the Kafka offset without double-counting the like
 
 Docker Desktop ARM64 VM은 12 vCPU와 약 7.65 GiB 메모리를 제공했다. 앱은 2 vCPU·768 MiB와 JDBC 풀 12개, k6는 2 vCPU·1 GiB와 최대 240 VU로 실행했다. MySQL 8.4.10에 게시글 20,000개를 넣고 601페이지의 20개 ID가 같은지 확인했다.
 
-k6로 각 경로를 80회 워밍업한 뒤 250 req/s를 15초간 적용했다. 목록끼리는 동일 항목, 상세끼리는 동일 게시물을 비교했다. 두 번째 회차에서는 같은 데이터를 사용하여 실행 순서를 뒤집었다. 미시작은 k6가 VU를 할당하지 못해 HTTP 요청 자체를 시작하지 못한 횟수다. [Grafana k6 · Constant arrival rate](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/) · [Grafana k6 · Dropped iterations](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/)
+k6로 각 경로를 80회 워밍업한 뒤 250 req/s를 15초간 적용했다. 목록끼리는 동일 항목, 상세끼리는 동일 게시물을 비교했다. 두 번째 회차에서는 같은 데이터를 사용하여 실행 순서를 뒤집었다. 미시작은
+k6가 VU를 할당하지 못해 HTTP 요청 자체를 시작하지 못한 횟수다.
 
-MySQL `EXPLAIN ANALYZE`의 인덱스 반복자에서 OFFSET 경로는 12,020행을, 커서 경로는 21행을 처리했다. 커서의 추가 한 행은 다음 페이지 여부 확인에 쓰인다. [MySQL 8.4 · EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html#explain-analyze)
+MySQL `EXPLAIN ANALYZE`의 인덱스 반복자에서 OFFSET 경로는 12,020행을, 커서 경로는 21행을 처리했다. 커서의 추가 한 행은 다음 페이지 여부 확인에 쓰인다.
 
 ## 4. 로컬 성능 결과를 해석한다
 
@@ -48,3 +49,6 @@ MySQL `EXPLAIN ANALYZE`의 인덱스 반복자에서 OFFSET 경로는 12,020행�
 같은 상세 응답을 비교했을 때 투영 로더 호출은 직접 조회 3,751·3,751회에서 캐시 경로 3·3회로 줄었다. 두 회차 합계로 99.92% 감소했다. 이 수치는 캐싱과 같은 키 요청 합치기를 함께 적용한 투영 로더 계측값이다. 캐시 경로도 매번 MySQL에서 게시물이 살아 있는지 확인한다.
 
 앱·부하 도구·저장소가 한 VM의 CPU와 메모리를 공유했다. 작은 합성 데이터와 한 게시글에 치우친 상세 조회는 실제 운영의 키 분포와 다르고, 이 실험에서는 조회와 같은 시간대의 대량 쓰기나 다중 노드 복제 부하를 가하지 않았다. 따라서 수치는 이 로컬 시나리오의 상대 비교에 적용한다.
+
+> **공식
+> 문서** [Grafana k6 · Constant arrival rate](https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/) · [Grafana k6 · Dropped iterations](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/) · [MySQL 8.4 · EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html#explain-analyze)

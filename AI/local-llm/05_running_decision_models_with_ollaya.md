@@ -2,9 +2,6 @@
 
 ![Ollaya는 state와 questions를 받아 타입별 답변을 반환한다. 예시 애플리케이션은 임계값과 입력 잘림 여부를 확인해 자동 분류 또는 수동 검토로 보낸다.](image/05_ollaya_decision_and_review.png)
 
-**공식
-문서** [Ollaya API의 요청과 답변 타입](https://ollaya.dev/docs/api) · [Ollaya 결정 결과를 이용한 라우팅](https://ollaya.dev/docs/routing)
-
 ## 1. Ollaya를 설치하고 결정 모델을 실행한다
 
 공식 Quickstart의 운영체제별 설치 절차를 따른다. `ollaya run`은 첫 실행에 모델을 내려받고 필요하면 서버를 자동으로 시작한다. 공식 문서는 CPU에서 시작할 모델로 `laya`를 소개한다.
@@ -19,9 +16,6 @@ ollaya run laya --questions '{"refund":{"type":"noul","instructions":"사용자�
 
 ![Ollaya의 첫 실행에서 모델을 준비하고 티켓 상태와 타입을 정한 질문으로 답변을 받는 흐름](image/05_start_ollaya_and_send_first_typed_question.png)
 
-**공식
-문서** [Ollaya · Quickstart](https://ollaya.dev/docs/quickstart) · [Ollaya · API Reference](https://ollaya.dev/docs/api)
-
 ## 2. Choice, Score, Noul을 목적에 맞게 쓴다
 
 - `choice`는 사전에 정의한 선택지 중 가장 확률이 높은 항목을 반환한다. 티켓 담당팀 분류처럼 후보 집합이 정해진 결정에 쓴다.
@@ -29,8 +23,6 @@ ollaya run laya --questions '{"refund":{"type":"noul","instructions":"사용자�
 - `noul`은 주어진 명제가 참일 확률을 반환한다. 환불 요청 유무처럼 예·아니오로 판단할 질문에 쓴다.
 
 ![같은 티켓을 입력으로 팀 분류, 긴급도 척도, 환불 여부를 각각 타입화해 판단하는 예](image/05_map_choice_score_and_noul_to_application_decisions.png)
-
-**공식 문서** [Ollaya · Questions and Answers](https://ollaya.dev/docs/api)
 
 ## 3. State에 판단 근거를 넣고 질문을 하나씩 쪼갠다
 
@@ -42,17 +34,15 @@ ollaya run laya --questions '{"refund":{"type":"noul","instructions":"사용자�
 
 ![티켓 본문을 공통 상태로 제공하고 환불과 긴급도 질문을 나눈 뒤 잘림 여부를 확인하는 흐름](image/05_split_ticket_questions_and_check_state_truncation.png)
 
-**공식
-문서** [Ollaya · Quickstart의 Custom Questions](https://ollaya.dev/docs/quickstart) · [Ollaya · API Reference](https://ollaya.dev/docs/api)
-
 ## 4. Confidence를 업무 데이터로 검증한다
 
 기본 `choice`·`score` 응답의 `confidence`는 선택지 수를 반영해 정규화한 최상위 확률이다. `noul`의 기본 응답에서는 `noul` 값을 읽는다. `extras: ["laya"]`를 요청하면
 추가로 오는 `laya.confidence`는 엔트로피 기반의 별도 값이다.
 
 업무에서 자동 처리와 검토를 가르는 임계값은 모델과 질문 유형별로 정답이 있는 예제를 돌려 정한다. 확신이 낮거나 근거가 잘린 입력은 검토 대상으로 보내고, 정상 사례와 경계 사례에서 자동 처리율과 오판 수를 함께
-기록한다. 다음 실습은 티켓 분류 결과를 생성 모델의 답변 단계에 전달하는 흐름으로 연결할 수 있다.
+기록한다. 티켓 분류 결과를 생성 모델의 답변 단계에 전달할 수도 있다.
 
 ![질문별 결과와 입력 잘림을 살펴 자동 처리와 수동 검토를 가르는 기준을 평가하는 흐름](image/05_validate_confidence_thresholds_on_labeled_tickets.png)
 
-**공식 문서** [Ollaya · API Reference](https://ollaya.dev/docs/api) · [Ollaya · Routing](https://ollaya.dev/docs/routing)
+> **공식
+> 문서** [Ollaya API의 요청과 답변 타입](https://ollaya.dev/docs/api) · [Ollaya 결정 결과를 이용한 라우팅](https://ollaya.dev/docs/routing) · [Ollaya · Quickstart](https://ollaya.dev/docs/quickstart) · [Ollaya · API Reference](https://ollaya.dev/docs/api) · [Ollaya · Questions and Answers](https://ollaya.dev/docs/api) · [Ollaya · Quickstart의 Custom Questions](https://ollaya.dev/docs/quickstart) · [Ollaya · Routing](https://ollaya.dev/docs/routing)

@@ -21,7 +21,7 @@
 JUnit Jupiter의 기본 수명 주기는 테스트 메서드마다 인스턴스를 새로 만든다. 이 경계 밖에 있는 정적 필드와 DB, 파일, 컨테이너의 상태에는 별도의 격리 방법이 필요하다. `@TempDir`처럼 수명
 주기를 관리하는 기능을 쓰거나, 자원을 연 테스트에서 종료까지 책임지게 한다. Spring 테스트의 트랜잭션 롤백은 해당 테스트 트랜잭션에 참여한 변경에 적용된다. 별도 서버 스레드나 별도 트랜잭션의 쓰기는 직접
 정리할 방법이
-필요하다. [JUnit 테스트 인스턴스 수명 주기](https://docs.junit.org/5.13.4/user-guide/#writing-tests-test-instance-lifecycle) · [Spring TestContext의 트랜잭션 관리](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
+필요하다.
 
 ## 3. 반복되는 검증을 테스트 사례로 표현하기
 
@@ -32,7 +32,7 @@ JUnit Jupiter의 기본 수명 주기는 테스트 메서드마다 인스턴스�
 예제는 서울 시간 기준 평일 15:00 이전에 당일 출고한다. 매개변수 테스트는 마감 시각 경계를, 동적 테스트는 요일 사례를 다룬다. 매개변수 테스트에서는 각 호출에 `@BeforeEach`와
 `@AfterEach`가 적용된다. 동적 테스트에서는 두 콜백의 실행 단위가 팩터리 메서드이므로, 사례별 픽스처를 실행 람다 안에서 만든다. 예제에는 Java 17과 JUnit Jupiter 5의 API, 엔진,
 매개변수 테스트 모듈이
-필요하다. [JUnit 매개변수 테스트](https://docs.junit.org/5.13.4/user-guide/#writing-tests-parameterized-tests) · [JUnit 동적 테스트](https://docs.junit.org/5.13.4/user-guide/#writing-tests-dynamic-tests) · [Java SE 17 Clock](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)
+필요하다.
 
 ```java
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -99,13 +99,16 @@ class ReliableDispatchPolicyTest {
 Spring TestContext는 같은 프로세스에서 같은 구성을 쓰는 테스트에 애플리케이션 컨텍스트를 재사용한다. 필요한 구성이 같은 테스트는 프로파일, 테스트 속성, 빈 재정의 구성을 일관되게 두어 시작 비용을
 줄인다. 컨텍스트가 재사용되면 테스트 사이의 빈과 외부 데이터 상태도 확인해야 한다. 테스트가 컨텍스트 자체의 상태를 변경했다면 변경 범위에 맞춰 초기화한다. `@DirtiesContext`는 변경된 컨텍스트를
 캐시에서 제거해야 하는 경우에
-사용한다. [Spring TestContext의 컨텍스트 캐시](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/ctx-management/caching.html)
+사용한다.
 
 private 메서드의 판단은 호출자가 관찰하는 공개 동작을 통해 검증한다. 독립적인 정책이 별도 책임을 가진다면 그 개념을 타입으로 빼고 새 계약을 테스트할 수 있다. 테스트 데이터 생성이나 상태 확인을 돕는 전용
-메서드는 테스트 소스의 팩터리, 테스트 대역 또는 단언 헬퍼에 둔다. [테스트 시나리오와 API 단언](../테스트%20주도%20개발/02_test_scenarios_and_api_assertions.md)
+메서드는 테스트 소스의 팩터리, 테스트 대역 또는 단언 헬퍼에 둔다.
 
 ## 5. 리뷰할 때 확인할 질문
 
 - 실패 이름에 깨진 규칙이 드러나고, 입력과 기대 결과가 테스트 가까이에 보이는가?
 - 시간과 외부 자원을 누구의 수명 주기에서 만들고 정리하는지 분명한가?
 - 선택한 테스트 범위와 검증 지점이 공개 계약에 맞는가?
+
+> **공식
+> 문서** [JUnit 테스트 인스턴스 수명 주기](https://docs.junit.org/5.13.4/user-guide/#writing-tests-test-instance-lifecycle) · [Spring TestContext의 트랜잭션 관리](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html) · [JUnit 매개변수 테스트](https://docs.junit.org/5.13.4/user-guide/#writing-tests-parameterized-tests) · [JUnit 동적 테스트](https://docs.junit.org/5.13.4/user-guide/#writing-tests-dynamic-tests) · [Java SE 17 Clock](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html) · [Spring TestContext의 컨텍스트 캐시](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/ctx-management/caching.html)

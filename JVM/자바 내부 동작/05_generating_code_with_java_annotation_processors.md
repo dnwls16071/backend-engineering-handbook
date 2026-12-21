@@ -21,9 +21,6 @@ JSR 269는 컴파일 중 애너테이션과 Java 선언을 읽고 처리하는 A
 
 ![RoundEnvironment와 javax.lang.model로 현재 라운드의 선언을 읽고, Filer로 새 파일을 만들며 Messager로 진단을 기록한다. 작성기를 닫아 만든 소스는 다음 라운드의 입력이 될 수 있다.](image/05_java_annotation_processor_model_filer_and_diagnostics.png)
 
-**공식
-문서** [javac의 애너테이션 처리](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#annotation-processing) · [JSR 269](https://jcp.org/en/jsr/detail?id=269) · [Filer](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Filer.html) · [RoundEnvironment](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/RoundEnvironment.html) · [Messager](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Messager.html) · [Processor](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Processor.html) · [javac 처리 라운드](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#how-annotation-processing-works)
-
 ## 2. Lombok이 같은 클래스에 메서드를 추가하는 방식
 
 `class Order { @lombok.Getter private long id; }`를 Lombok으로 처리해 컴파일하면 `Order.class`에 `public long getId()`가 들어간다.
@@ -35,9 +32,6 @@ Lombok은 `javac`에서 애너테이션 프로세서로 시작한 뒤, `javac` �
 
 ![표준 Filer 프로세서는 별도 OrderTypeName 소스와 클래스를 만들고 Lombok Getter는 javac의 Order AST에 getId를 추가해 기존 Order 클래스에 포함시키는 비교](image/05_java_standard_processing_and_lombok_ast.png)
 
-**공식
-문서** [Lombok @Getter](https://projectlombok.org/features/GetterSetter) · [Lombok 실행 경로](https://projectlombok.org/contributing/lombok-execution-path) · [Lombok의 javac Getter 구현](https://github.com/projectlombok/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java) · [javap](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html) · [Lombok Delombok](https://projectlombok.org/features/delombok) · [표준 Filer API](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Filer.html)
-
 ## 3. JDK 23부터 프로세서 실행을 명시하기
 
 JDK 23부터 `javac`는 일반 클래스 경로에 있는 프로세서를 기본으로 찾아 실행하지 않는다. `-processor`로 실행할 프로세서 이름을 지정하거나, `--processor-path` 또는
@@ -48,9 +42,6 @@ Lombok을 사용하는 Gradle 프로젝트는 Lombok을 `compileOnly`와 `annota
 구성은 컴파일러가 Lombok 프로세서를 불러올 때 쓰인다. Maven에서는 `provided` 의존성과 Maven Compiler Plugin의 프로세서 경로 설정을 사용한다.
 
 ![JDK 23부터 일반 클래스 경로에 있는 것만으로 프로세서가 실행되지 않는다. 이름, 검색 경로, 처리 모드를 지정할 수 있고 -proc:only는 처리까지만 수행한다.](image/05_java_javac_processor_discovery_path_and_modes.png)
-
-**공식
-문서** [JDK 23 릴리스 노트](https://www.oracle.com/java/technologies/javase/23-relnote-issues.html) · [OpenJDK의 기본 정책 변경 안내](https://inside.java/2024/06/18/quality-heads-up/) · [javac 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#standard-options) · [Lombok Gradle 설정](https://projectlombok.org/setup/gradle) · [Lombok Maven 설정](https://projectlombok.org/setup/maven)
 
 ## 4. `@GenerateTypeName`으로 별도 클래스 만들기
 
@@ -168,10 +159,6 @@ public class TypeNameProcessor extends AbstractProcessor {
 
 ![프로세서는 @GenerateTypeName이 붙은 Order의 이름과 패키지를 읽어 demo.OrderTypeName의 새 소스를 만든다. 생성한 value()가 demo.Order를 반환한다.](image/05_java_processor_element_to_generated_source.png)
 
-**공식
-문서** [SupportedAnnotationTypes](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/SupportedAnnotationTypes.html) · [JLS의
-`@Retention`](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.6.4.2)
-
 ## 5. `javac`로 컴파일하고 생성 결과 확인하기
 
 네 파일을 저장한 디렉터리에서 실행한다. 첫 번째 `javac`는 프로세서 클래스를 만들고, 두 번째 `javac`는 그 클래스를 불러 애플리케이션 소스를 처리한다. `-s`는 생성 소스의 위치를, `-d`는
@@ -204,5 +191,6 @@ javac -proc:none -classpath build/no-processing -d build/no-processing app/demo/
 
 ![TypeNameProcessor가 첫 컴파일 라운드에서 OrderTypeName 소스를 만들고, 생성된 소스를 두 번째 라운드에서 처리한 뒤 마지막 라운드를 거쳐 클래스 파일을 내보내는 흐름](image/05_java_annotation_processing_rounds.png)
 
-**공식
-문서** [javac 표준 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#standard-options) · [javac의 라운드 출력 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#extra-options) · [javac 처리 라운드](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#how-annotation-processing-works) · [JDK 25 Filer](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Filer.html) · [OpenJDK JDK 23 정책 변경](https://inside.java/2024/06/18/quality-heads-up/)
+> **공식
+> 문서** [javac의 애너테이션 처리](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#annotation-processing) · [JSR 269](https://jcp.org/en/jsr/detail?id=269) · [Filer](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Filer.html) · [RoundEnvironment](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/RoundEnvironment.html) · [Messager](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Messager.html) · [Processor](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Processor.html) · [javac 처리 라운드](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#how-annotation-processing-works) · [Lombok @Getter](https://projectlombok.org/features/GetterSetter) · [Lombok 실행 경로](https://projectlombok.org/contributing/lombok-execution-path) · [Lombok의 javac Getter 구현](https://github.com/projectlombok/lombok/blob/master/src/core/lombok/javac/handlers/HandleGetter.java) · [javap](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html) · [Lombok Delombok](https://projectlombok.org/features/delombok) · [표준 Filer API](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Filer.html) · [JDK 23 릴리스 노트](https://www.oracle.com/java/technologies/javase/23-relnote-issues.html) · [OpenJDK의 기본 정책 변경 안내](https://inside.java/2024/06/18/quality-heads-up/) · [javac 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#standard-options) · [Lombok Gradle 설정](https://projectlombok.org/setup/gradle) · [Lombok Maven 설정](https://projectlombok.org/setup/maven) · [SupportedAnnotationTypes](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/SupportedAnnotationTypes.html) · [JLS의
+> `@Retention`](https://docs.oracle.com/javase/specs/jls/se25/html/jls-9.html#jls-9.6.4.2) · [javac 표준 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#standard-options) · [javac의 라운드 출력 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html#extra-options) · [JDK 25 Filer](https://docs.oracle.com/en/java/javase/25/docs/api/java.compiler/javax/annotation/processing/Filer.html) · [OpenJDK JDK 23 정책 변경](https://inside.java/2024/06/18/quality-heads-up/)

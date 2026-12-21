@@ -110,9 +110,6 @@ volumes:
 
 ![Jenkins는 git-http에서 체크아웃하고 WAR를 공유 볼륨으로 Tomcat에 전달한다. Docker CLI는 인증된 TLS 연결로 전용 엔진을 제어하며 두 HTTP 응답은 서로 다른 호스트 포트에 노출된다.](image/02_jenkins_compose_services_and_data_paths.png)
 
-**공식
-문서** [Jenkins Pipeline Getting Started](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Maven WAR Plugin](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Plugin Manager Mirror Configuration](https://github.com/jenkinsci/plugin-installation-manager-tool#mirror-setup) · [Maven Docker Image](https://hub.docker.com/_/maven) · [Protect Docker Daemon Access](https://docs.docker.com/engine/security/protect-access/)
-
 ## 2. Maven WAR 프로젝트 만들기
 
 `compose.yaml` 옆에 `sample-war/`를 만들고 아래 파일을 저장한다. Maven의 `war` 패키징은 웹 리소스와 의존성을 WAR로 묶는다. 예제는 정적 웹 리소스 하나를 제공하고, 빌드 결과의
@@ -161,8 +158,6 @@ COPY sample.war /usr/local/tomcat/webapps/sample.war
 ```
 
 ![pom.xml의 war 설정과 src/main/webapp/index.html을 사용해 Maven이 target/sample.war를 만든다. 나중 배포용 Dockerfile은 같은 WAR를 입력으로 사용한다.](image/02_jenkins_maven_war_contents_and_build.png)
-
-**공식 문서** [Maven WAR Plugin Usage](https://maven.apache.org/plugins/maven-war-plugin/usage.html)
 
 ## 3. 체크아웃, 빌드, 배포를 Pipeline으로 연결
 
@@ -250,9 +245,6 @@ pipeline {
 
 ![Git에서 체크아웃해 Maven이 만든 sample.war를 보관하고, 공유 볼륨으로 Tomcat에 배포한 다음 같은 파일로 Docker 이미지를 만들어 컨테이너를 교체하고 두 주소를 확인하는 흐름](image/02_jenkins_one_war_two_deployments.png)
 
-**공식
-문서** [Jenkins Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Tomcat Host Automatic Deployment](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html) · [Docker Container Run](https://docs.docker.com/reference/cli/docker/container/run/) · [Pipeline 실행과 Poll SCM](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Maven WAR 패키징](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Tomcat WAR 자동 배포](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html#Automatic_Application_Deployment)
-
 ## 4. Git 저장소와 Jenkins Item 설정
 
 아래 명령을 실행하면 실습 파일을 컨테이너 안에서 커밋하고, 내부 HTTP 주소로 제공한다. `git update-server-info`는 정적 HTTP 서버를 통해 복제할 수 있도록 브랜치와 객체 정보를 갱신한다.
@@ -282,7 +274,7 @@ SH
 ```
 
 1. `http://127.0.0.1:18081`을
-   열어 [01번의 Jenkins 초기 설정](01_devops_ci_cd_and_jenkins_fundamentals.md#4-docker에서-jenkins-시작하기)을 진행한다. 초기 비밀번호는 이 실습
+   열어 Jenkins 초기 설정을 진행한다. 초기 비밀번호는 이 실습
    디렉터리에서 조회한다. 필요한 Pipeline과 Git 플러그인이 설치되어 있는지 확인한다.
 2. **New Item**에서 `sample-war-ci`라는 **Pipeline**을 만든다. **Pipeline script from SCM → Git**에서 저장소 URL은
    `http://git-http/sample-war.git`, Branch Specifier는 `*/main`, Script Path는 `Jenkinsfile`로 설정하고 **Lightweight
@@ -291,9 +283,6 @@ SH
    `http://127.0.0.1:18083/sample/`과 `http://127.0.0.1:18084/sample/`에 같은 페이지가 표시된다.
 
 ![작성용 저장소를 커밋하고 bare 저장소로 푸시한다. update-server-info로 읽기용 정보를 갱신하면 Jenkins의 Pipeline from SCM이 HTTP 주소와 main, Jenkinsfile을 읽는다.](image/02_jenkins_scm_item_and_static_git_metadata.png)
-
-**공식
-문서** [Git update-server-info](https://git-scm.com/docs/git-update-server-info) · [Jenkins Pipeline from SCM](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Jenkins Git Plugin](https://plugins.jenkins.io/git/)
 
 ## 5. Poll SCM으로 변경 배포 확인
 
@@ -316,5 +305,5 @@ SH
 
 ![예약된 폴링이 같은 커밋을 볼 때는 빌드가 없고, 새 커밋을 감지하면 빌드를 예약한다. 이후 WAR와 이미지의 빌드 번호로 두 배포 응답을 확인한다.](image/02_jenkins_poll_scm_revision_decisions.png)
 
-**공식
-문서** [Jenkins Pipeline Triggers](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Git Plugin Polling](https://plugins.jenkins.io/git/) · [Jenkins Pipeline Artifacts](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts) · [Docker Compose Down](https://docs.docker.com/reference/cli/docker/compose/down/)
+> **공식
+> 문서** [Jenkins Pipeline Getting Started](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Maven WAR Plugin](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Plugin Manager Mirror Configuration](https://github.com/jenkinsci/plugin-installation-manager-tool#mirror-setup) · [Maven Docker Image](https://hub.docker.com/_/maven) · [Protect Docker Daemon Access](https://docs.docker.com/engine/security/protect-access/) · [Maven WAR Plugin Usage](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Jenkins Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Tomcat Host Automatic Deployment](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html) · [Docker Container Run](https://docs.docker.com/reference/cli/docker/container/run/) · [Pipeline 실행과 Poll SCM](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Maven WAR 패키징](https://maven.apache.org/plugins/maven-war-plugin/usage.html) · [Tomcat WAR 자동 배포](https://tomcat.apache.org/tomcat-10.1-doc/config/host.html#Automatic_Application_Deployment) · [Git update-server-info](https://git-scm.com/docs/git-update-server-info) · [Jenkins Pipeline from SCM](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Jenkins Git Plugin](https://plugins.jenkins.io/git/) · [Jenkins Pipeline Triggers](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Git Plugin Polling](https://plugins.jenkins.io/git/) · [Jenkins Pipeline Artifacts](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts) · [Docker Compose Down](https://docs.docker.com/reference/cli/docker/compose/down/)

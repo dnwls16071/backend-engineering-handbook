@@ -7,7 +7,7 @@
 
 처음 보는 API를 쓸 때는 결과를 예상하기 어려운 경계부터 확인한다. 예를 들어 청구일 계산에서 `LocalDate.plusMonths`를 쓰려면 1월 31일에 한 달을 더하는 경우를 살펴볼 수 있다. Java는
 계산한 월에 같은 일자가 없으면 해당 월의 마지막 유효 일자로
-조정한다. [Java 17 LocalDate.plusMonths](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html#plusMonths(long))
+조정한다.
 
 ```java
 import java.time.LocalDate;
@@ -34,11 +34,11 @@ class MonthEndLearningTest {
 
 Spring REST Docs는 MockMvc 등으로 실행한 요청과 응답을 바탕으로 스니펫을 생성한다. 테스트의 단언으로 상태 코드와 대표 응답값을 확인하고, 문서 기술자로 경로 변수와 응답 필드의 의미를 설명한다.
 기본 `responseFields`를 쓰면 문서화하지 않은 응답 필드가 추가되거나 필수로 설명한 필드가 빠졌을 때 테스트가 실패한다. 요구사항에 맞게 선택 필드나 생략 범위를 지정할 수
-있다. [Spring REST Docs의 요청·응답 필드 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/request-response-payloads.html)
+있다.
 
 다음 예제는 Java 17, JUnit 5와 Spring REST Docs 3.0의 MockMvc 지원을 사용한다. 테스트용 컨트롤러는 같은 HTTP 계약을 보여 주기 위한 고정 응답을 반환한다. 운영 컨트롤러의
 검증이나 요청 필터까지 문서화하려면 실제 웹 테스트 컨텍스트에서 그 경로를
-실행한다. [Spring Boot의 웹 계층 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html)
+실행한다.
 
 ```java
 import org.junit.jupiter.api.BeforeEach;
@@ -104,4 +104,7 @@ record DocumentationOrderResponse(long id, String status) {}
 테스트는 스니펫을 `target/generated-snippets/orders/get/`에 생성한다. 그중 `path-parameters.adoc`는 요청 경로의 `id`를, `response-fields.adoc`
 는 응답의 `id`와 `status`를 설명한다. AsciiDoc의 `snippets` 속성이 출력 디렉터리를 가리키면
 `include::{snippets}/orders/get/response-fields.adoc[]`로 응답 필드 표를 포함할 수 있다. 중요한 성공과 오류 응답은 각각 테스트로
-실행한다. [Spring REST Docs의 경로 변수 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/path-parameters.html) · [생성한 스니펫 사용하기](https://docs.spring.io/spring-restdocs/tutorial/getting-started/index.html)
+실행한다.
+
+> **공식
+> 문서** [Java 17 LocalDate.plusMonths](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html#plusMonths(long)) · [Spring REST Docs의 요청·응답 필드 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/request-response-payloads.html) · [Spring Boot의 웹 계층 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring REST Docs의 경로 변수 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/path-parameters.html) · [생성한 스니펫 사용하기](https://docs.spring.io/spring-restdocs/tutorial/getting-started/index.html)

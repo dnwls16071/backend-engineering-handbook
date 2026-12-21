@@ -1,7 +1,7 @@
 # Advanced PostgreSQL Query Patterns
 
 서브쿼리는 다른 쿼리의 결과를 조건이나 데이터로 쓰고, CTE는 중간 결과에 이름을 붙인다. 윈도우 함수는 거래 행을 유지하면서 계좌별 합계, 순위, 누적값을 계산한다. 예제를
-실행하려면 [02번 문서](02_postgresql_sorting_aggregation_and_join_patterns.md)의 **실습 데이터 만들기** 블록으로 고객·계좌·거래 테이블을 먼저 준비한다.
+실행하려면 고객(`customers`), 계좌(`accounts`), 거래(`ledger_entries`) 테이블을 먼저 준비한다.
 
 ## 1. 서브쿼리 결과를 조건과 데이터로 사용하기
 
@@ -10,6 +10,45 @@
 | `WHERE ... > (SELECT ...)`   | 계산된 값 하나와 비교                     | 스칼라 서브쿼리는 열 하나와 최대 한 행을 반환해야 한다. 행이 없으면 `NULL`, 여러 행이면 오류다.       |
 | `WHERE EXISTS (SELECT ...)`  | 조건을 만족하는 행이 하나라도 있는지 확인 | 안쪽 쿼리에서 바깥 행의 키를 참조할 수 있다. 일치하는 안쪽 행이 여러 개여도 바깥 행은 한 번만 남는다. |
 | `FROM (SELECT ...) AS alias` | 중간 결과를 테이블처럼 사용               | 안쪽에서 집계하고, 바깥에서 집계 결과를 조회하거나 조인한다.                                          |
+
+<details markdown="1">
+<summary>빈 실습 스키마에서 테이블과 예제 데이터 준비</summary>
+
+```sql
+CREATE TABLE customers (
+    id bigint PRIMARY KEY,
+    name text NOT NULL
+);
+
+CREATE TABLE accounts (
+    id bigint PRIMARY KEY,
+    customer_id bigint NOT NULL REFERENCES customers (id),
+    currency text NOT NULL
+);
+
+CREATE TABLE ledger_entries (
+    id bigint PRIMARY KEY,
+    account_id bigint NOT NULL REFERENCES accounts (id),
+    amount numeric(14, 2) NOT NULL,
+    booked_at timestamptz NOT NULL
+);
+
+INSERT INTO customers (id, name)
+VALUES (1, 'Ara'), (2, 'Jun'), (3, 'Mina');
+
+INSERT INTO accounts (id, customer_id, currency)
+VALUES (101, 1, 'KRW'), (102, 1, 'USD'), (201, 2, 'KRW'), (202, 2, 'KRW');
+
+INSERT INTO ledger_entries (id, account_id, amount, booked_at)
+VALUES
+    (1001, 101, 50000.00, TIMESTAMPTZ '2025-01-31 14:59:00+00'),
+    (1002, 101, 12000.00, TIMESTAMPTZ '2025-01-31 15:00:00+00'),
+    (1003, 101, -3000.00, TIMESTAMPTZ '2025-01-31 15:00:00+00'),
+    (1004, 102, 25.50, TIMESTAMPTZ '2025-02-03 05:00:00+00'),
+    (1005, 201, 5000.00, TIMESTAMPTZ '2025-02-28 15:00:00+00');
+```
+
+</details>
 
 ```sql
 -- 자기 계좌의 평균 거래액보다 큰 거래
@@ -47,9 +86,6 @@ ORDER BY totals.account_id;
 
 ![평균값과 비교하는 스칼라, 출금 여부를 확인하는 EXISTS, 계좌별 집계 테이블을 각각 사용하는 예](image/03_scalar_exists_and_derived_table.png)
 
-**공식
-문서** [스칼라 서브쿼리](https://www.postgresql.org/docs/current/sql-expressions.html) · [EXISTS와 IN](https://www.postgresql.org/docs/current/functions-subquery.html) · [FROM 절의 서브쿼리](https://www.postgresql.org/docs/current/queries-table-expressions.html)
-
 ## 2. WITH 절로 쿼리를 단계별로 나누기
 
 서울 기준으로 2월 거래를 고르고, 계좌별로 집계한 뒤 계좌의 통화를 붙인다. `WITH`에서 각 단계에 이름을 붙이면 기간 조건과 집계 기준을 찾기 쉽다.
@@ -76,8 +112,6 @@ PostgreSQL은 재귀나 부작용이 없는 `SELECT` CTE를 한 번만 참조하
 `EXPLAIN`에서 계획을 확인하고, 중복 계산 비용과 바깥 조건을 안으로 밀어 넣을 여지를 비교한다.
 
 ![2월 거래 필터, 계좌 집계, 통화 JOIN을 WITH로 구성하고 참조 횟수에 따른 실행 계획을 확인하는 흐름](image/03_cte_filter_aggregate_and_join.png)
-
-**공식 문서** [WITH 절과 CTE의 Materialization](https://www.postgresql.org/docs/current/queries-with.html)
 
 ## 3. 윈도우 함수로 집계하면서 거래 행 유지하기
 
@@ -113,9 +147,6 @@ ORDER BY account_id, entry_rank;
 ```
 
 ![같은 계좌의 거래 행을 보존하면서 각 행에 집계값을 붙이고 바깥 조회에서 순번 2까지 남기는 흐름](image/03_window_totals_and_top_two_by_account.png)
-
-**공식
-문서** [PostgreSQL 윈도우 함수 튜토리얼](https://www.postgresql.org/docs/current/tutorial-window.html) · [윈도우 함수 목록](https://www.postgresql.org/docs/current/functions-window.html)
 
 ## 4. 프레임으로 누적값을 계산하고 NTILE로 분위 나누기
 
@@ -164,5 +195,5 @@ ORDER BY a.currency, amount_bucket, e.amount DESC, e.id;
 
 예제에서 KRW 거래 4건은 2건씩 나뉘고, USD 거래 1건은 첫 번째 그룹에 속한다. 그룹 간 행 수는 비슷하지만 금액 간격은 일정하지 않다. 금액이 같은 행도 그룹 경계에서 나뉠 수 있다.
 
-**공식
-문서** [PostgreSQL 18 · 윈도우 프레임](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) · [윈도우 함수의 행 유지](https://www.postgresql.org/docs/18/tutorial-window.html) · [윈도우 함수 호출과 프레임](https://www.postgresql.org/docs/current/sql-expressions.html) · [SELECT의 WINDOW 절](https://www.postgresql.org/docs/current/sql-select.html) · [NTILE](https://www.postgresql.org/docs/current/functions-window.html)
+> **공식
+> 문서** [스칼라 서브쿼리](https://www.postgresql.org/docs/current/sql-expressions.html) · [EXISTS와 IN](https://www.postgresql.org/docs/current/functions-subquery.html) · [FROM 절의 서브쿼리](https://www.postgresql.org/docs/current/queries-table-expressions.html) · [WITH 절과 CTE의 Materialization](https://www.postgresql.org/docs/current/queries-with.html) · [PostgreSQL 윈도우 함수 튜토리얼](https://www.postgresql.org/docs/current/tutorial-window.html) · [윈도우 함수 목록](https://www.postgresql.org/docs/current/functions-window.html) · [PostgreSQL 18 · 윈도우 프레임](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) · [윈도우 함수의 행 유지](https://www.postgresql.org/docs/18/tutorial-window.html) · [윈도우 함수 호출과 프레임](https://www.postgresql.org/docs/current/sql-expressions.html) · [SELECT의 WINDOW 절](https://www.postgresql.org/docs/current/sql-select.html) · [NTILE](https://www.postgresql.org/docs/current/functions-window.html)

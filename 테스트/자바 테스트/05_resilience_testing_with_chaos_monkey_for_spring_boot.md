@@ -2,7 +2,7 @@
 
 카오스 테스트는 장애 조건을 의도적으로 만들고 서비스가 기대한 방식으로 동작하는지 확인한다. Chaos Monkey for Spring Boot(CM4SB)는 Spring 빈의 메서드 호출에 지연이나 예외를 주입할
 수 있다. 이 문서에서는 로컬 REST API의 정상 응답을 먼저 확인한 뒤 지연과 예외를 각각 실험한다. 실습 기준은 **Java 17, Spring Boot 3.4.6, CM4SB 3.2.2**
-다. [CM4SB Reference Guide](https://codecentric.github.io/chaos-monkey-spring-boot/latest/) · [CM4SB 3.2.2 Release](https://github.com/codecentric/chaos-monkey-spring-boot/releases/tag/v3.2.2)
+다.
 
 ## 1. Watcher와 장애 주입 설정
 
@@ -15,7 +15,7 @@
 | `assaults.level`             | 감시 대상에 장애를 주입할 빈도에 영향을 준다. 실습의 `1`은 모든 대상 호출에 적용한다. |
 
 CM4SB는 Spring AOP로 프록시를 거쳐 호출되는 메서드를 관찰한다. 테스트하려는 요청이 실제로 감시 대상 메서드를 실행하는지 먼저 확인한다. 같은 빈 내부에서 직접 호출하는 메서드는 프록시를 거치지 않을 수
-있다. [CM4SB Watchers and Configuration](https://codecentric.github.io/chaos-monkey-spring-boot/latest/) · [Spring AOP Proxying Mechanisms](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)
+있다.
 
 ## 2. 로컬 실습 설정
 
@@ -124,7 +124,7 @@ curl --silent --show-error --output /dev/null \
 
 이 예제에서는 HTTP 상태가 `200`으로 유지되고, CM4SB가 메서드 호출에 약 600~700ms를 더한다. `curl`의 전체 시간에는 연결과 응답 처리 시간도 포함된다. 실제 서비스에서 이 실험을 적용할
 때는 호출자 타임아웃 안에 응답하는지, 제한을 넘었을 때 호출자가 기대한 오류 처리나 대체 동작을 보이는지
-확인한다. [CM4SB Latency Assault](https://codecentric.github.io/chaos-monkey-spring-boot/latest/)
+확인한다.
 
 ## 4. 예외 주입과 원복 후 재확인
 
@@ -136,8 +136,10 @@ curl --silent --show-error --output /dev/null \
 
 같은 요청을 보내면 CM4SB가 대상 호출에 `RuntimeException`을 발생시킨다. 이 예제의 기본 Spring Boot 오류 처리에서는 HTTP `500`이 반환된다. 서비스에 예외 매핑 또는 대체 응답이
 있다면 그 계약에 맞는 상태 코드와 응답 내용을
-확인한다. [CM4SB Exception Assault](https://codecentric.github.io/chaos-monkey-spring-boot/latest/)
+확인한다.
 
 마지막으로 장애 실험을 종료하고 기본 프로필로 다시 실행해 같은 요청이 `200`으로 돌아오는지 확인한다. 결과는 정상, 지연, 예외, 원복으로 구분해 기록하면 상태 코드와 응답 시간이 어느 조건에서 달라졌는지
-비교할 수 있다. 여러 요청의 응답 시간과 오류율을 비교하는
-방법은 [HTTP Performance Testing with Apache JMeter](04_http_performance_testing_with_apache_jmeter.md)에 이어진다.
+비교할 수 있다.
+
+> **공식
+> 문서** [CM4SB Reference Guide](https://codecentric.github.io/chaos-monkey-spring-boot/latest/) · [CM4SB 3.2.2 Release](https://github.com/codecentric/chaos-monkey-spring-boot/releases/tag/v3.2.2) · [CM4SB Watchers and Configuration](https://codecentric.github.io/chaos-monkey-spring-boot/latest/) · [Spring AOP Proxying Mechanisms](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html) · [Chaos Monkey 3.2.2 Watcher](https://raw.githubusercontent.com/codecentric/chaos-monkey-spring-boot/v3.2.2/chaos-monkey-docs/src/main/asciidoc/watcher.adoc) · [Chaos Monkey 3.2.2 Assault](https://raw.githubusercontent.com/codecentric/chaos-monkey-spring-boot/v3.2.2/chaos-monkey-docs/src/main/asciidoc/assaults.adoc) · [Spring Boot 3.4 오류 처리](https://docs.spring.io/spring-boot/3.4/reference/web/servlet.html#error-handling) · [CM4SB Latency Assault](https://codecentric.github.io/chaos-monkey-spring-boot/latest/) · [CM4SB Exception Assault](https://codecentric.github.io/chaos-monkey-spring-boot/latest/)

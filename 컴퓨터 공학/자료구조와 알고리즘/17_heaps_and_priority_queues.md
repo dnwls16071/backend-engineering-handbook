@@ -18,7 +18,7 @@
 
 힙의 루트 조회는 O(1), 위나 아래로 순서를 복구할 때 비교 횟수는 O(log n)이다. Java PriorityQueue는 비교자 순서의 첫 원소를 꺼내므로 역순 비교자를 준다. Python 3.14부터
 제공하는 heapq의 최대 힙 함수는 큰 값을 그대로 넣고 꺼낼 수 있다. 아래 코드는 9, 7 순으로
-꺼낸다. [Java 21 · PriorityQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html) · [Python 3.15 · heapq](https://docs.python.org/3.15/library/heapq.html) · [Open Data Structures §10.1](https://opendatastructures.org/ods-java/10_1_BinaryHeap_Implicit_Bi.html)
+꺼낸다. [Open Data Structures §10.1](https://opendatastructures.org/ods-java/10_1_BinaryHeap_Implicit_Bi.html)
 
 ### Java 21
 
@@ -44,3 +44,6 @@ for key in (9, 4, 6, 2, 7):
     heappush_max(heap, key)
 assert (heappop_max(heap), heappop_max(heap)) == (9, 7)
 ```
+
+> **공식
+> 문서** [Java 21 · PriorityQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html) · [Python 3.15 · heapq](https://docs.python.org/3.15/library/heapq.html)

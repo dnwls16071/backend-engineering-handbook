@@ -5,12 +5,9 @@ Spring AI는 채팅 모델 호출을 Micrometer Observation으로 기록한다. 
 
 ![Spring AI 모델 호출을 Micrometer Observation으로 기록한다. Actuator에서는 개별 미터를 조회하거나 등록된 Prometheus 레지스트리의 스크레이프 형식으로 메트릭을 노출한다.](image/12_model_observation_to_actuator_endpoints.png)
 
-**공식
-문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring Boot Actuator Metrics](https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html) · [Spring Boot 4.1 Actuator Metrics](https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html)
-
 ## 1. 레지스트리와 엔드포인트 설정
 
-[채팅 API 프로젝트](04_building_chat_apis_with_openai_and_ollama.md)의 `build.gradle`에서 `dependencies`에 다음 두 항목을 추가한다.
+채팅 API 프로젝트의 `build.gradle`에서 `dependencies`에 다음 두 항목을 추가한다.
 
 ```groovy
 implementation 'org.springframework.boot:spring-boot-starter-actuator'
@@ -28,12 +25,22 @@ spring.ai.chat.observations.log-prompt=false
 spring.ai.chat.observations.log-completion=false
 ```
 
-프로파일을 활성화한 뒤 [요청 예제](11_measuring_llm_cost_latency_errors_and_quality.md)를 한 번 이상 실행한다. 모델이 토큰 사용량을 응답에 포함해야 사용량 메트릭을
+앱을 실행한 뒤 별도 터미널에서 채팅 API에 한 번 이상 요청을 보낸다. 모델이 토큰 사용량을 응답에 포함해야 사용량 메트릭을
 확인할 수 있다.
 
 ```bash
 ./gradlew bootRun --args='--spring.profiles.active=openai,monitoring'
 ```
+
+<details markdown="1">
+<summary>채팅 API에 요청 보내기</summary>
+
+```bash
+curl -sS http://localhost:8080/api/chat -H 'Content-Type: application/json' \
+  --data '{"message":"배송 문의에 대한 인사말을 한 문장으로 써 주세요."}'
+```
+
+</details>
 
 ```bash
 curl -fsS http://localhost:8080/actuator/health
@@ -44,9 +51,6 @@ curl -fsS http://localhost:8080/actuator/prometheus \
 ```
 
 ![Actuator와 Prometheus 레지스트리를 추가하고 모델 호출 뒤 토큰 사용량이 메트릭으로 보이는지 확인하는 흐름](image/12_actuator_prometheus_registry_activation.png)
-
-**공식
-문서** [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring Boot 4.1 · Actuator Metrics](https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html)
 
 ## 2. Prometheus에 전달되는 이름
 
@@ -61,5 +65,5 @@ curl -fsS http://localhost:8080/actuator/prometheus \
 
 ![앱의 모델과 HTTP 지표를 Actuator에서 확인하고 Prometheus에서 변환된 이름과 input output 태그로 조회하는 흐름](image/12_meter_names_to_prometheus_series.png)
 
-**공식
-문서** [Spring Boot Actuator Endpoints](https://docs.spring.io/spring-boot/4.1/reference/actuator/endpoints.html) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc)
+> **공식
+> 문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring Boot Actuator Metrics](https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html) · [Spring Boot 4.1 Actuator Metrics](https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring Boot 4.1 · Actuator Metrics](https://docs.spring.io/spring-boot/4.1/reference/actuator/metrics.html) · [Spring Boot Actuator Endpoints](https://docs.spring.io/spring-boot/4.1/reference/actuator/endpoints.html)

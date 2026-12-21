@@ -1,7 +1,7 @@
 # Coordinating Reservations with Try-Confirm-Cancel
 
 TCC는 각 서비스가 업무 자원을 먼저 예약한 뒤 조정자의 결정을 받아 확정하거나 해제하는 방식이다. 재고·포인트 서비스는 각 단계의 변경을 자신의 로컬 DB에
-커밋한다. [Apache Seata · TCC Mode](https://seata.apache.org/docs/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+커밋한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 1. 상품과 포인트의 TCC 계약
 
@@ -41,5 +41,5 @@ TCC는 각 서비스가 업무 자원을 먼저 예약한 뒤 조정자의 결�
 
 실패 검증에서는 마지막 재고 경쟁, Cancel이 Try보다 먼저 도착하는 상황, Confirm 커밋 뒤 응답 유실, 주문 서비스 재시작을 다룬다. 각 경우에 예약량, 가용량, 주문에 기록한 결정을 비교한다.
 
-관련
-문서 [Idempotent Order Processing in a Monolith](20_idempotent_order_processing_in_a_monolith.md) · [Orchestrating Order Sagas and Compensations](24_orchestrating_order_sagas_and_compensations.md)
+> **공식
+> 문서** [Apache Seata · TCC Mode](https://seata.apache.org/docs/user/mode/tcc/) · [Try·Confirm·Cancel 단계](https://seata.apache.org/docs/user/mode/tcc/)

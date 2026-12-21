@@ -25,9 +25,6 @@ EXPIRE lab:rate:demo 10
 
 ![Sorted Set에서 점수가 10초 전 이하인 항목을 제거한 다음 현재 창에 남은 요청만 세는 순서](image/07_remove_old_requests_and_count_window.png)
 
-**공식
-문서** [ZREMRANGEBYSCORE](https://redis.io/docs/latest/commands/zremrangebyscore/) · [ZCARD](https://redis.io/docs/latest/commands/zcard/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/)
-
 ## 2. 최근 10초를 기준으로 허용 여부 결정하기
 
 슬라이딩 윈도우는 각 요청이 들어온 시각을 기준으로 범위를 다시 계산한다. 지금 시각을 `now`라고 하면 점수가 `(now - 10000, now]` 범위에 있는 기록을 센다. 정확히 10초 전에 허용한 요청은
@@ -40,12 +37,9 @@ EXPIRE lab:rate:demo 10
 
 재고를 확인하고 차감하는 예제처럼, 기록 수를 읽은 뒤 기록을 추가하기까지의 연산을 원자적으로 처리한다. 예를 들어 이미 4건이 기록된 상태에서 두 요청이 동시에 `ZCARD` 결과 `4`를 읽으면, 각각 새 기록을
 넣어 한도를 넘길 수 있다. Lua 스크립트는 삭제, 개수 확인, 추가를 한 번에
-실행한다. [재고 예제의 확인과 차감](05_preventing_inventory_race_conditions_with_redis.md)
+실행한다.
 
 ![Redis 서버 시각을 기준으로 만료된 요청을 제외하고 최근 10초간 5개 미만일 때만 허용하는 흐름](image/07_sliding_window_admission_decision.png)
-
-**공식
-문서** [Redis 요청 제한](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [Redis TIME](https://redis.io/docs/latest/commands/time/) · [Lua 스크립트의 원자 실행](https://redis.io/docs/latest/develop/programmability/eval-intro/)
 
 ## 3. Lua로 정책을 실행하고 API 응답으로 연결하기
 
@@ -98,5 +92,5 @@ done
 API에서는 인증된 사용자 ID와 API 이름을 키에 포함하고, 실제 비즈니스 로직을 실행하기 전에 이 스크립트를 호출한다. 제한을 넘으면 HTTP `429 Too Many Requests`를 응답하고,
 `Retry-After`에 대기 시간을 초 단위로 올림해 넣을 수 있다. 허용 횟수는 제한기를 통과한 요청을 기준으로 센다.
 
-**공식
-문서** [Redis 공식 문서](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [ZREMRANGEBYSCORE](https://redis.io/docs/latest/commands/zremrangebyscore/) · [ZADD NX](https://redis.io/docs/latest/commands/zadd/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/) · [HTTP 429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) · [Redis CLI의 Lua 실행](https://redis.io/docs/latest/develop/tools/cli/#run-lua-scripts) · [Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after)
+> **공식
+> 문서** [ZREMRANGEBYSCORE](https://redis.io/docs/latest/commands/zremrangebyscore/) · [ZCARD](https://redis.io/docs/latest/commands/zcard/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis 요청 제한](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [Redis TIME](https://redis.io/docs/latest/commands/time/) · [Lua 스크립트의 원자 실행](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis 공식 문서](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [ZADD NX](https://redis.io/docs/latest/commands/zadd/) · [HTTP 429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) · [Redis CLI의 Lua 실행](https://redis.io/docs/latest/develop/tools/cli/#run-lua-scripts) · [Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#name-retry-after)

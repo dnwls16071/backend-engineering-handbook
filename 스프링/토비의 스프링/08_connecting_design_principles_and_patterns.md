@@ -15,3 +15,6 @@
 
 구체적인 교체 이유나 테스트 경계가 있을 때 인터페이스를 추가한다. 역할이 늘어나면 설정과 계약 검증 비용도 생기므로 예측할 수 있는 변화부터
 적용한다. [Robert C. Martin · Open–Closed Principle](https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html) · [Martin Fowler · Dependency Injection](https://martinfowler.com/articles/injection.html)
+
+> **공식
+> 문서** [Spring 6.2 DI](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html)

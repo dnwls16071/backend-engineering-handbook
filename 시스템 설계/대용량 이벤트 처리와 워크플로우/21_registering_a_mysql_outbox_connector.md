@@ -1,13 +1,13 @@
 # Registering a MySQL Outbox Connector
 
 MySQL·Kafka·Connect를 로컬 Compose로 실행한 뒤, 아웃박스만 읽는 Debezium 커넥터를 등록한다. Spring 앱은 변환된 workflow.orders 토픽을
-읽는다. [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/)
+읽는다.
 
 ## 1. 로컬 인프라의 연결 지점을 구성한다
 
 아래를 compose.yaml로 저장한다. 예제는 단일 브로커와 로컬 전용 계정을 사용한다. Compose 서비스는 내부 주소, 호스트 앱은 127.0.0.1의 게시 포트를 사용한다. 아래의 세 포트를 이미 쓰고
 있다면 앱과 명령의 주소도 함께
-바꾼다. [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/) · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Apache Kafka · Single-Broker Docker Compose](https://github.com/apache/kafka/blob/4.3.2/docker/examples/docker-compose-files/single-node/plaintext/docker-compose.yml)
+바꾼다.
 
 ```yaml
 services:
@@ -66,7 +66,7 @@ services:
 
 아래를 db-init.sql로 저장한다. MySQL 이미지가 빈 데이터 디렉터리를 초기화할 때 SQL을 실행한다. 아웃박스는 발행 대상 주문과 함께 쓰고 이후 갱신하지 않는다. CDC 계정은 로컬 실습용 복제 권한을
 가지며, 앱 계정은 처리 결과 테이블에만
-접근한다. [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Docker Official Image · MySQL](https://hub.docker.com/_/mysql) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+접근한다.
 
 ```sql
 CREATE DATABASE workflow_lab;
@@ -101,7 +101,7 @@ GRANT SELECT, INSERT, UPDATE ON workflow_lab.processed_order_events TO 'workflow
 
 아래를 workflow-connector.json으로 저장한다. 스키마 이력과 Connect 내부 토픽은 이 실습 프로젝트 안에서 독립적으로 사용한다. Event Router는 aggregatetype이
 orders이면 workflow.orders로 보내고, aggregateid를 Kafka 키로 사용한다. JSON 본문 자체에 eventId를 둬 리스너가 이를
-사용한다. [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc)
+사용한다.
 
 ```json
 {
@@ -147,4 +147,7 @@ curl -fsS --retry 15 --retry-all-errors --retry-delay 1 "$connect_url/connectors
 ```
 
 상태 API에서 커넥터·태스크가 RUNNING인지 확인한다. RUNNING은 초기 스냅샷 완료를 뜻하지 않으므로, 커넥터 로그 또는 스냅샷 메트릭에서 종료를 확인하고 이어서 주문을
-넣는다. [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html)
+넣는다.
+
+> **공식
+> 문서** [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/) · [Apache Kafka · Single-Broker Docker Compose](https://github.com/apache/kafka/blob/4.3.2/docker/examples/docker-compose-files/single-node/plaintext/docker-compose.yml) · [Docker Official Image · MySQL](https://hub.docker.com/_/mysql) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

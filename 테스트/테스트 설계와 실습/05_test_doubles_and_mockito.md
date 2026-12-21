@@ -23,7 +23,7 @@
 
 영수증 발송 예제에서 수신자 조회 결과는 스터빙으로 제어한다. 발송 여부를 반환값으로 확인하고, 발송 요청은 이 기능의 관찰 가능한 결과이므로 수신자와 주문 ID를 검증한다. 첫 테스트는 한 번의 발송을, 둘째
 테스트는 수신자가 없는 주문의 처리 방식을 검증한다. 예제는 Java 17, JUnit Jupiter 5, Mockito 5의 `mockito-junit-jupiter`를
-사용한다. [Mockito의 BDDMockito API](https://github.com/mockito/mockito/blob/v5.20.0/mockito-core/src/main/java/org/mockito/BDDMockito.java)
+사용한다.
 
 ```java
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -106,14 +106,17 @@ class MockitoReceiptServiceTest {
 
 `MockitoExtension`이 JUnit 테스트에서 애너테이션을 처리한다. 위 예제에서는 생성자에 두 대역을 전달한다. 조립 규칙을 시험하거나 주입할 대상을 명시해야 하면 테스트에서 생성자를 직접 호출하는
 방법도
-있다. [MockitoExtension](https://github.com/mockito/mockito/blob/v5.20.0/mockito-extensions/mockito-junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java) · [Mockito InjectMocks](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/InjectMocks.java)
+있다.
 
 대역 분류에서 Spy는 기록하는 역할을 뜻한다. Mockito의 `@Spy`는 실제 동작을 일부 실행한다는 특성이 있다. `when(spy.method())`를 평가하는 중에 실제 메서드가 호출될 수 있으므로, 준비
 중 실행을 피해야 하는 동작에는 `doReturn(value).when(spy).method()` 같은 형식을
-사용한다. [Mockito Spy](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/Spy.java)
+사용한다.
 
 ## 4. Classicist와 Mockist 관점
 
 Classicist 스타일은 제어하기 쉬운 실제 협력 객체와 함께 실행하고 결과 상태를 검증하는 데 무게를 둔다. Mockist 스타일은 협력 객체의 대역을 두고 객체 사이의 호출 계약을 검증하는 데 무게를 둔다.
 외부 발송처럼 호출 자체가 계약이면 호출을 확인하고, 주문 합계처럼 결과 값으로 충분한 규칙은 공개 결과를 단언한다. 호출 순서나 내부 헬퍼 사용을 고정하기 전에 그 순서나 협력이 업무에서 요구되는지
 확인한다. [Martin Fowler의 Classical and Mockist Testing](https://martinfowler.com/articles/mocksArentStubs.html#ClassicalAndMockistTesting)
+
+> **공식
+> 문서** [Mockito의 BDDMockito API](https://github.com/mockito/mockito/blob/v5.20.0/mockito-core/src/main/java/org/mockito/BDDMockito.java) · [MockitoExtension](https://github.com/mockito/mockito/blob/v5.20.0/mockito-extensions/mockito-junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java) · [Mockito InjectMocks](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/InjectMocks.java) · [Mockito Spy](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/Spy.java)

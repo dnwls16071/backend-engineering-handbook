@@ -17,9 +17,6 @@ Kafka 3.x의 ZooKeeper 모드는 ZooKeeper로 클러스터 메타데이터와 �
 
 ![생태계와 클러스터의 구성 · 토픽과 파티션 구성을 요청. 브로커에 레코드 쓰기·읽기.](image/01_cluster_roles.png)
 
-**공식
-문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Docker](https://kafka.apache.org/43/getting-started/docker/) · [Apache Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/) · [Kafka 4.0 Upgrade](https://kafka.apache.org/40/getting-started/upgrade/) · [Apache Kafka · Introduction](https://kafka.apache.org/43/getting-started/introduction/)
-
 ## 2. 토픽, 파티션, 레코드
 
 - **토픽**은 이벤트의 이름과 보관·복제 정책을 정의한다. 예를 들어 `orders.lifecycle.v1`은 주문 상태 변경 이벤트라는 의미를 전달한다.
@@ -30,9 +27,6 @@ Kafka 3.x의 ZooKeeper 모드는 ZooKeeper로 클러스터 메타데이터와 �
 드러나게 짓고, 변경이 호환되지 않아 토픽을 분리해야 할 때 버전을 붙인다. 발행 서비스, 읽는 서비스, 키와 스키마, 보관 정책도 함께 기록한다.
 
 ![토픽, 파티션, 레코드 · 키에 따라 고른 파티션에 레코드 전송. 같은 파티션의 지정 위치부터 읽기.](image/01_key_partition_and_offsets.png)
-
-**공식
-문서** [Apache Kafka · Protocol and Metadata](https://kafka.apache.org/43/design/protocol/) · [Apache Kafka · Design](https://kafka.apache.org/43/design/design/)
 
 ## 3. 로그 세그먼트와 보관 정책
 
@@ -49,9 +43,6 @@ Kafka 3.x의 ZooKeeper 모드는 ZooKeeper로 클러스터 메타데이터와 �
 소비한 데이터도 보관 정책이 허용하는 기간에는 다시 읽을 수 있다.
 
 ![로그 세그먼트와 보관 정책 · 새 레코드를 활성 세그먼트에 추가. 보관과 정리 정책은 기존 세그먼트에 적용.](image/01_roll_segments_and_cleanup.png)
-
-**공식
-문서** [Apache Kafka · Log Implementation](https://kafka.apache.org/43/implementation/log/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · Log Compaction](https://kafka.apache.org/43/design/design/)
 
 ## 4. 복제, ISR, 생산자 확인
 
@@ -70,9 +61,6 @@ Kafka 3.x의 ZooKeeper 모드는 ZooKeeper로 클러스터 메타데이터와 �
 
 ![복제, ISR, 생산자 확인 · acks=all로 전송. ISR·min.insync.replicas 조건에 따라 확인 또는 오류.](image/01_leader_isr_and_acks.png)
 
-**공식
-문서** [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/)
-
 ## 5. 클라이언트가 브로커를 찾는 흐름
 
 1. `bootstrap.servers`의 주소 중 하나로 연결해 클러스터의 토픽·파티션·브로커 메타데이터를 받는다.
@@ -82,9 +70,6 @@ Kafka 3.x의 ZooKeeper 모드는 ZooKeeper로 클러스터 메타데이터와 �
 Docker 네트워크의 클라이언트는 서비스 이름 `kafka`에 연결할 수 있고, 호스트 클라이언트는 매핑한 호스트 포트를 사용한다. 브로커가 두 환경에 각자 접근 가능한 주소를 광고하도록 리스너를 나눈다.
 
 ![클라이언트가 브로커를 찾는 흐름 · bootstrap 주소에 메타데이터 요청. 반환된 주소로 실제 쓰기·읽기 연결.](image/01_bootstrap_and_advertised_addresses.png)
-
-**공식
-문서** [Apache Kafka · Protocol](https://kafka.apache.org/43/design/protocol/) · [Apache Kafka · Listener Configuration](https://kafka.apache.org/43/security/listener-configuration/)
 
 ## 6. Docker에서 레코드와 복제 상태 확인하기
 
@@ -143,9 +128,7 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh \
 Kafka 4.3.2에서 두 레코드가 파티션 1의 오프셋 0과 1로 읽혔다. 토픽의 세 파티션은 모두 브로커 1을 리더와 ISR로 표시했다. 호스트에서 조회한 메타데이터에는 브로커 주소가
 `localhost:19092`로 표시됐다.
 
-관련
-문서 [Kafka 설계의 배경과 비용](<../../시스템 설계/시스템 설계 연습 자료/10_understanding_kafkas_design_decisions_through_its_original_paper.md>) · [Reliable Asynchronous Messaging Between Services](<../../시스템 설계/마이크로서비스 아키텍처/08_reliable_asynchronous_messaging_between_services.md>)
-
 ![Docker에서 레코드와 복제 상태 확인하기 · 브로커 시작 후 토픽 생성·상태 확인. 파티션·오프셋과 복제 상태 조회.](image/01_local_cluster_round_trip.png)
 
-**공식 문서** [Apache Kafka · Docker](https://kafka.apache.org/43/getting-started/docker/)
+> **공식
+> 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Docker](https://kafka.apache.org/43/getting-started/docker/) · [Apache Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/) · [Kafka 4.0 Upgrade](https://kafka.apache.org/40/getting-started/upgrade/) · [Apache Kafka · Introduction](https://kafka.apache.org/43/getting-started/introduction/) · [Apache Kafka · Protocol and Metadata](https://kafka.apache.org/43/design/protocol/) · [Apache Kafka · Log Implementation](https://kafka.apache.org/43/implementation/log/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · Log Compaction](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka · Protocol](https://kafka.apache.org/43/design/protocol/) · [Apache Kafka · Listener Configuration](https://kafka.apache.org/43/security/listener-configuration/)

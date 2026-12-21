@@ -4,15 +4,13 @@
 
 웹 서버는 정적 파일을 제공하거나 리버스 프록시로 요청을 전달할 수 있다. 웹 애플리케이션 서버는 애플리케이션 코드를 실행해 요청을 처리한다. Tomcat은 HTTP 커넥터와 서블릿 컨테이너를 포함하므로 HTTP
 요청을 직접 받을 수도 있다. 앞단에 별도 웹 서버를 두는 구성에서는 정적 파일 제공, TLS 종료, 요청 분산을 앞단에 맡길 수
-있다. [NGINX 리버스 프록시와 부하 분산](../../인프라/nginx/04_nginx_reverse_proxy_load_balancing_and_https.md)
+있다.
 
 ![브라우저가 리버스 프록시를 거치거나 Tomcat의 HTTP 커넥터에 직접 접속하며, Tomcat 내부의 서블릿 컨테이너에서 서블릿이 애플리케이션 코드를 호출하는 배치 구조](image/01_tomcat_deployment.png)
 
 ```text
 브라우저 → 리버스 프록시(선택) → Tomcat HTTP 커넥터 → 서블릿 → 애플리케이션 코드
 ```
-
-**공식 문서** [Apache Tomcat 10.1 · HTTP Connector](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html)
 
 ## 2. 서블릿과 동시 요청
 
@@ -25,9 +23,6 @@
 
 ![서블릿 컨테이너의 서로 다른 작업 스레드가 같은 서블릿 인스턴스에서 요청별 객체로 동기 요청을 처리하는 흐름](image/01_servlet_concurrent_requests.png)
 
-**공식
-문서** [Jakarta Servlet 6.0 · 서블릿과 요청·응답](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Apache Tomcat 10.1 · HTTP Connector](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html) · [Jakarta Servlet 6.0 · 동시 실행과 비동기 처리](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0)
-
 ## 3. HTML과 HTTP API
 
 | 응답 방식                     | 처리 흐름                                                                         |
@@ -37,12 +32,9 @@
 | HTTP API                      | 서버가 JSON 등의 표현을 반환하고 웹, 모바일 앱 또는 다른 서버가 사용한다.         |
 
 한 서비스에서 첫 화면은 서버가 HTML로 렌더링하고, 이후 검색이나 목록 갱신은 브라우저가 API를 호출하도록 구성할 수 있다. 응답의 종류는 HTTP의 `Content-Type` 헤더로
-표현한다. [HTTP 메시지 구조](<../../컴퓨터 공학/HTTP/03_http_fundamentals_and_message_structure.md>)
+표현한다.
 
 ![서버가 첫 화면은 HTML로 응답하고 브라우저에서 시작한 후속 검색은 JSON API로 처리하는 흐름](image/01_html_render_and_json_api.png)
-
-**공식
-문서** [Spring Framework 6.2 · @ResponseBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responsebody.html)
 
 ## 4. 서블릿에서 Spring MVC까지
 
@@ -51,5 +43,5 @@
 
 ![서블릿 요청의 공통 진입점인 DispatcherServlet이 컨트롤러 실행을 위임하고 모델과 뷰의 결과로 화면을 만드는 흐름](image/01_servlet_to_spring_mvc_dispatch.png)
 
-**공식
-문서** [Jakarta Pages 3.1](https://jakarta.ee/specifications/pages/3.1/) · [Spring Framework 6.2 · DispatcherServlet](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet.html)
+> **공식
+> 문서** [Apache Tomcat 10.1 · HTTP Connector](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html) · [Jakarta Servlet 6.0 · 서블릿과 요청·응답](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Servlet 6.0 · 동시 실행과 비동기 처리](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · @ResponseBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responsebody.html) · [Jakarta Pages 3.1](https://jakarta.ee/specifications/pages/3.1/) · [Spring Framework 6.2 · DispatcherServlet](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet.html)

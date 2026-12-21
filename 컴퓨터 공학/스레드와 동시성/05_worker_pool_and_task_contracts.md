@@ -24,9 +24,6 @@ try (var pool = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
 }
 ```
 
-**공식
-문서** [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html) · [ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html)
-
 ## 2. 작업 실패, 취소, 풀 종료를 구분하기
 
 `submit`한 작업이 예외를 던지면 호출자는 `Future.get()`의 `ExecutionException`에서 원인을 얻는다. `cancel(true)`와 `shutdownNow()`는 실행 중인 코드에
@@ -35,18 +32,12 @@ try (var pool = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
 
 ![작업 예외를 Future에서 확인하고 취소는 인터럽트를 시도하며 풀 종료는 별도로 기다리는 흐름](image/05_distinguish_future_failure_cancellation_and_pool_shutdown.png)
 
-**공식
-문서** [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html)
-
 ## 3. 계산보다 전달이 비쌀 때 묶는 단위
 
 주문 1만 건을 한 건씩 제출하면 작업 객체·큐 접근·완료 통지 역시 1만 번 생긴다. 연속 구간 100건을 한 `Callable`로 묶어 부분합 하나를 돌려주는 경우와 같은 정답을 내는지 비교한다. 묶음이 커지면
 제출 횟수는 줄지만 느린 한 묶음이 풀의 마지막 작업을 오래 잡거나 취소 반응이 늦어질 수 있다.
 
 ![주문 1만 건을 각각 제출하는 경우와 100건씩 묶어 같은 전체 합계를 내는 경우를 비교](image/05_batch_orders_and_merge_partial_totals.png)
-
-**공식
-문서** [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## 4. 생산자가 소비자보다 빠를 때
 
@@ -55,9 +46,6 @@ try (var pool = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
 
 ![생산률이 처리율을 앞지를 때 유한 큐가 차고 지연 또는 거부로 과부하가 제출자에게 전달되는 예](image/05_propagate_queue_saturation_to_producer.png)
 
-**공식
-문서** [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Reactive Streams · bounded queues](https://www.reactive-streams.org/)
-
 ## 5. 같은 풀에 다른 종류의 작업을 넣는 계약
 
 썸네일 생성은 바이트 배열을, 금액 합산은 숫자를 반환한다. 둘을 문자열 명령과 형변환으로 섞는 대신 각 작업을 `Callable<byte[]>`와 `Callable<Long>`으로 표현하면 `submit`의 반환
@@ -65,5 +53,5 @@ try (var pool = new ThreadPoolExecutor(1, 1, 0, TimeUnit.SECONDS,
 
 ![썸네일 생성 작업과 금액 합산 작업을 같은 실행기에 맡기되 각각의 Future에서 맞는 타입으로 결과를 받는 흐름](image/05_submit_typed_tasks_and_collect_matching_results.png)
 
-**공식
-문서** [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)
+> **공식
+> 문서** [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html) · [ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html) · [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [Reactive Streams · bounded queues](https://www.reactive-streams.org/)

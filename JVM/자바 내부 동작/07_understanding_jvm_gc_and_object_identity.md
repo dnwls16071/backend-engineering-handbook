@@ -25,9 +25,6 @@
 젊은 세대 수집이 잦다면 할당률을 확인한다. Old 점유량과 승격이 계속 늘면 살아 있는 데이터의 증가와 승격 압력을 함께 살핀다. G1의 Mixed 수집은 Young 리전과 수집 대상으로 고른 Old 리전을 함께
 처리한다.
 
-**공식
-문서** [JVMS 21 §2.5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5.3) · [JDK 21 G1 수집기](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html) · [JDK 21 Object.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)) · [OpenJDK 21 Mark Word](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/hotspot/share/oops/markWord.hpp) · [Oracle HotSpot GC 백서 · 세대 수집](https://www.oracle.com/technetwork/java/javase/tech/memorymanagement-whitepaper-1-150020.pdf) · [JDK 21 G1 튜닝](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html)
-
 ## 2. GC의 Mark·Sweep·Compact
 
 Mark, Sweep, Compact는 수집기가 생존 객체를 식별하고 공간을 회수하는 서로 다른 작업이다. 조합과 수행 시점은 수집기마다 다르다.
@@ -51,9 +48,6 @@ Mark, Sweep, Compact는 수집기가 생존 객체를 식별하고 공간을 회
 JDK 21 G1의 일반 회수는 선택한 리전에서 생존 객체를 옮기는 evacuation에 기반한다. 심한 메모리 압박에서 G1이 수행하는 Full GC는 전체 힙을 대상으로 멈춤 상태에서 제자리 압축을 수행한다.
 Young·Mixed·Full 이벤트를 나눠 로그에서 확인한다.
 
-**공식
-문서** [JVMS 21 §2.5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5.3) · [Oracle HotSpot GC 백서 · 수집 단계](https://www.oracle.com/technetwork/java/javase/tech/memorymanagement-whitepaper-1-150020.pdf) · [JDK 21 G1 수집기](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html) · [JVMTI 21 힙 참조 종류](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html#jvmtiHeapReferenceKind) · [JDK 21 참조와 도달 가능성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html)
-
 ## 3. GC 루트와 객체 도달 가능성
 
 GC 관점에서 객체의 생존을 판단할 때는 프로그램이 시작점으로 삼는 참조에서 객체까지 경로를 찾는다. 이 시작점을 GC Roots라고 한다. JVM 도구 인터페이스에서는 스택의 지역 참조와 JNI 전역 참조 등이
@@ -72,9 +66,6 @@ GC 관점에서 객체의 생존을 판단할 때는 프로그램이 시작점�
 
 Java의 `java.lang.ref`는 soft, weak, phantom 도달 가능성을 따로 정의한다. 단순한 개수 비교로 생존 여부를 판단하기보다 어떤 참조 경로가 있는지 확인한다. 힙 덤프를 분석한다면 객체가
 몇 개 있는지와 함께 무엇이 그 객체를 붙잡는지 살핀다.
-
-**공식
-문서** [JVMTI 21 힙 참조 종류](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html#jvmtiHeapReferenceKind) · [JDK 21 참조와 도달 가능성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html) · [JDK 21 메모리 누수 진단](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html)
 
 ## 4. HotSpot G1 GC의 동작과 로그 읽기
 
@@ -102,9 +93,6 @@ java -XX:+UseG1GC '-Xlog:gc*,safepoint' -jar app.jar
 
 먼저 로그에서 Young·Mixed·Full 수집, 동시 마킹, 수집 전후 점유량을 구분한다. 튜닝에서는 동일한 요청 부하에서 멈춤 시간과 처리량을 함께 비교하고, 변경한 설정을 한 번에 하나씩 검증한다.
 
-**공식
-문서** [JDK 21 G1 수집기](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html) · [JDK 21 G1 튜닝](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html) · [JDK 21 java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html)
-
 ## 5. HotSpot 객체 메모리 레이아웃과 식별 해시
 
 JVM 명세는 객체의 내부 구조를 특정하지 않는다. JDK 21 HotSpot의 일반 객체를 관찰할 때는 헤더, 인스턴스 필드, 정렬에 필요한 패딩을 구분한다. 레이아웃과 크기는 JVM 빌드, 설정, 타입에 따라
@@ -129,9 +117,6 @@ Mark Word의 표현은 객체 상태에 따라 달라진다. 실제 오프셋과
 JOL(Java Object Layout)은 JVM의 실제 레이아웃을 관찰하는 도구다. 인스턴스 크기와 참조를 따라 도달한 객체 그래프의 크기를 구분해 해석하고, 보고서에 JDK 버전과 압축 참조·객체 정렬 조건을
 함께 기록한다.
 
-**공식
-문서** [JVMS 21 §2.7](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.7) · [OpenJDK 21 oopDesc](https://raw.githubusercontent.com/openjdk/jdk/jdk-21%2B35/src/hotspot/share/oops/oop.hpp) · [OpenJDK Java Object Layout](https://github.com/openjdk/jol) · [OpenJDK 21 Mark Word](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/hotspot/share/oops/markWord.hpp) · [JDK 21 System.identityHashCode](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#identityHashCode(java.lang.Object)) · [JDK 21 Object.hashCode](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()) · [JLS 21 §15.21.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3) · [JDK 21 HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html)
-
 ## 6. Object의 동일성과 값 동등성
 
 참조의 동일성은 두 참조가 같은 객체를 가리키는지를 뜻한다. 값 동등성은 클래스가 `equals()`의 계약으로 정의한다. `Object.equals()`의 기본 구현은 동일성을 비교한다.
@@ -154,9 +139,6 @@ JOL(Java Object Layout)은 JVM의 실제 레이아웃을 관찰하는 도구다.
 
 `equals()`의 비교 필드를 `hashCode()`에도 반영한다. 맵의 키로 들어간 뒤에 그 키의 동등성에 영향을 주는 필드가 바뀌는 사용은 피한다. 값 객체에 불변 필드를 사용하면 비교 기준을 유지할 수
 있다.
-
-**공식
-문서** [JLS 21 §15.21.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3) · [JDK 21 Object.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)) · [JDK 21 String.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equals(java.lang.Object)) · [JDK 21 Object.hashCode](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()) · [JDK 21 Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html)
 
 ## 7. MyString에서 equals()와 hashCode() 구현하기
 
@@ -220,5 +202,5 @@ java MyString
 검증은 객체 참조의 동일성, 내용의 동등성, 다른 타입·`null` 처리, 동등한 값의 해시와 `HashMap.get` 결과를 확인한다. 동등하지 않은 두 값이 반드시 다른 해시코드를 내야 한다는 조건은 두지
 않는다.
 
-**공식
-문서** [JDK 21 Object.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)) · [JDK 21 Object.hashCode](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()) · [JDK 21 HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) · [JDK 21 Objects](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Objects.html) · [JDK 21 HashMap.get](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#get(java.lang.Object)) · [JLS 21 §15.21.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3)
+> **공식
+> 문서** [JVMS 21 §2.5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5.3) · [JDK 21 G1 수집기](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html) · [JDK 21 Object.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)) · [OpenJDK 21 Mark Word](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/hotspot/share/oops/markWord.hpp) · [Oracle HotSpot GC 백서 · 세대 수집](https://www.oracle.com/technetwork/java/javase/tech/memorymanagement-whitepaper-1-150020.pdf) · [JDK 21 G1 튜닝](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-garbage-collector-tuning.html) · [Oracle HotSpot GC 백서 · 수집 단계](https://www.oracle.com/technetwork/java/javase/tech/memorymanagement-whitepaper-1-150020.pdf) · [JVMTI 21 힙 참조 종류](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html#jvmtiHeapReferenceKind) · [JDK 21 참조와 도달 가능성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html) · [JDK 21 메모리 누수 진단](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html) · [JDK 21 java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [JVMS 21 §2.7](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.7) · [OpenJDK 21 oopDesc](https://raw.githubusercontent.com/openjdk/jdk/jdk-21%2B35/src/hotspot/share/oops/oop.hpp) · [OpenJDK Java Object Layout](https://github.com/openjdk/jol) · [JDK 21 System.identityHashCode](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#identityHashCode(java.lang.Object)) · [JDK 21 Object.hashCode](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()) · [JLS 21 §15.21.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3) · [JDK 21 HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [JDK 21 String.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equals(java.lang.Object)) · [JDK 21 Map](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html) · [JDK 21 HashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html) · [JDK 21 Objects](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Objects.html) · [JDK 21 HashMap.get](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html#get(java.lang.Object))

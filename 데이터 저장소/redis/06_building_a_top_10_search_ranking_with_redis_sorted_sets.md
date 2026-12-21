@@ -24,9 +24,6 @@ ZRANGE lab:search:demo 0 0 REV WITHSCORES
 
 ![ZADD로 점수를 정하고 ZINCRBY로 누적한 뒤 ZRANGE로 순서와 점수를 확인하는 흐름](image/06_sorted_set_assign_increment_and_read.png)
 
-**공식
-문서** [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZADD](https://redis.io/docs/latest/commands/zadd/) · [ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/)
-
 ## 2. 검색 횟수를 늘리고 Top 10 조회하기
 
 이 예제는 2026년 11월 19일의 검색어 12개에 초기 점수를 넣는다. 애플리케이션에서는 집계 대상을 검색 요청 기준으로 정의하고, 기록할 때 앞뒤 공백이나 대소문자를 어떻게 처리할지 정한다. 예를 들어
@@ -54,9 +51,6 @@ ZRANGE lab:search:daily:2026-11-19 0 9 REV WITHSCORES
 `oauth`가 `8`점으로 Top 10에 들어오고 `testing`은 11위로 밀려난다. 상위 10개만 보여주더라도 집계 대상 키워드의 점수를 유지해야 이후 순위 변화를 반영할 수 있다. 여러 클라이언트가 같은
 키워드에 보낸 `ZINCRBY`는 각각 원자적으로 처리된다. 이벤트 중복 전송을 걸러야 한다면 검색 이벤트 식별자를 기준으로 별도 집계 정책을 둔다.
 
-**공식
-문서** [ZRANGE의 순위 범위와 REV 동작](https://redis.io/docs/latest/commands/zrange/) · [ZINCRBY](https://redis.io/docs/latest/commands/zincrby/)
-
 ## 3. 날짜별 집계와 보관 기간
 
 일간 순위는 서비스에서 정한 시간대의 날짜를 키에 포함한다. 예를 들어 `Asia/Seoul` 기준 자정이 지나면 다음 날짜의 키에 기록하고, 조회할 때도 같은 기준으로 키를 고른다.
@@ -76,5 +70,5 @@ TTL lab:search:daily:2026-11-20
 
 ![같은 시간대의 날짜로 랭킹 키를 만들고 MULTI EXEC에서 점수 증가와 최초 TTL 설정을 함께 실행하는 흐름](image/06_partition_rankings_by_day_with_ttl.png)
 
-**공식
-문서** [EXPIRE와 NX 옵션](https://redis.io/docs/latest/commands/expire/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/)
+> **공식
+> 문서** [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZADD](https://redis.io/docs/latest/commands/zadd/) · [ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [ZRANGE의 순위 범위와 REV 동작](https://redis.io/docs/latest/commands/zrange/) · [EXPIRE와 NX 옵션](https://redis.io/docs/latest/commands/expire/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/)

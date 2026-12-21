@@ -10,9 +10,6 @@ ID 토큰의 `sub`와 일치하는지 확인한다.
 
 ![OpenID Provider가 발급한 ID 토큰은 로그인 클라이언트가 검증해 로그인에 사용한다. 액세스 토큰은 발급된 대상에 맞춰 UserInfo나 API에 보내고, UserInfo 결과를 쓰기 전에 ID 토큰과 sub를 대조한다.](image/17_oidc_token_destinations.png)
 
-**공식
-문서** [OpenID Connect Core 1.0 · Authentication](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Core 1.0 · ID Token and UserInfo](https://openid.net/specs/openid-connect-core-1_0.html)
-
 ## 2. ID 토큰 검증 항목
 
 | 클레임 또는 정보 | 확인할 내용                                                                 |
@@ -28,15 +25,12 @@ ID 토큰의 `sub`와 일치하는지 확인한다.
 
 ![OIDC 클라이언트가 ID 토큰의 서명과 issuer, audience, 유효 기간, 요청과 관련된 값을 확인한 뒤 issuer와 sub로 로그인 주체를 연결하는 흐름](image/17_oidc_id_token_validation_sequence.png)
 
-**공식
-문서** [OpenID Connect Core 1.0 · ID Token Validation and Claims](https://openid.net/specs/openid-connect-core-1_0.html)
-
 ## 3. 공급자 메타데이터에서 엔드포인트 찾기
 
 OIDC Discovery의 `.well-known/openid-configuration`은 인가, 토큰, UserInfo, 공개 키 세트 등 공급자 설정을 찾는 데 사용된다. Spring
-Security에서는 [클라이언트 등록](19_oauth2_client_registration_and_authorized_client_storage.md)의 `issuer-uri`로 연결할 수 있다.
+Security에서는 클라이언트 등록의 `issuer-uri`로 연결할 수 있다.
 
 ![클라이언트가 공급자 메타데이터를 조회해 인가·토큰·UserInfo 엔드포인트와 공개 키 주소를 얻는 흐름](image/17_oidc_metadata_discovery_sequence.png)
 
-**공식
-문서** [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html)
+> **공식
+> 문서** [OpenID Connect Core 1.0 · Authentication](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Core 1.0 · ID Token and UserInfo](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Core 1.0 · ID Token Validation and Claims](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html)

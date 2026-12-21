@@ -7,9 +7,6 @@
 
 ![flatMap 내부에 둔 onErrorResume이 실패한 항목 A만 대체 발행자로 전환하고 다른 항목 B의 성공 경로는 진행되는 예시](image/04_inner_fallback_sequence.png)
 
-**공식
-문서** [Reactor · Handling Errors](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html)
-
 ## 2. 일시적 오류에만 재시도 적용하기
 
 `retryWhen`은 오류 뒤 상류를 다시 구독한다. 따라서 재구독할 때 작업이 실제로 다시 시작되는지 확인한다. 아래는 읽기 작업의 시도당 제한 시간, 일시적 오류의 백오프, 전체 제한 시간을 조합한 예다.
@@ -43,9 +40,6 @@ public class CatalogRetry {
 이 예제는 최초 호출 뒤 최대 두 번 더 시도한다. 실제 HTTP 클라이언트가 오류를 감싸서 전달한다면 재시도 분류를 그 타입에 맞춘다. 재시도를 적용하기 전·후 중 어디에 오류 관찰을 두느냐에 따라 개별 시도
 실패와 최종 실패를 서로 다른 지표로 볼 수 있다.
 
-**공식
-문서** [Reactor · Retrying](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html) · [Reactor · Retry with Exponential Backoff](https://projectreactor.io/docs/core/release/reference/faq.html)
-
 ## 3. 신호를 관찰하는 부수 효과
 
 | 연산자       | 관찰하는 시점                    |
@@ -60,5 +54,5 @@ public class CatalogRetry {
 
 ![정상 값과 완료는 상류에서 하류로 전달되고 취소는 반대 방향으로 전파되며 doFinally가 종료 유형을 관찰하는 두 흐름](image/04_signal_observation_sequence.png)
 
-**공식
-문서** [Reactor · Peeking into a Sequence](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · doFinally](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html)
+> **공식
+> 문서** [Reactor · Handling Errors](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html) · [Reactor · Retrying](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html) · [Reactor · Retry with Exponential Backoff](https://projectreactor.io/docs/core/release/reference/faq.html) · [Reactor · Peeking into a Sequence](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · doFinally](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html)

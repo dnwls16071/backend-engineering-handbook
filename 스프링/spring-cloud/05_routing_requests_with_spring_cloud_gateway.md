@@ -10,9 +10,6 @@
 
 ![클라이언트 요청의 경로와 메서드를 Gateway가 검사해 Users, Catalogs, Orders 중 라우트를 선택한다. 주문 라우트의 대상은 Orders 서비스 ID다.](image/05_gateway_route_selection.png)
 
-**공식
-문서** [Spring Cloud Gateway · Server Variants](https://docs.spring.io/spring-cloud-gateway/reference/) · [Spring Cloud Gateway WebFlux · ReactiveLoadBalancerClientFilter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Spring Cloud Gateway WebFlux · Route Predicate Factories](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/request-predicates.html) · [Spring Cloud Gateway WebFlux · How It Works](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html)
-
 ## 2. WebFlux와 Web MVC 선택
 
 Server WebFlux는 Spring WebFlux와 Reactor 기반으로 요청을 비동기 처리하며, Server Web MVC는 Servlet과 WebMvc.fn의 `RouterFunction`으로 라우팅한다.
@@ -20,9 +17,6 @@ Server WebFlux는 Spring WebFlux와 Reactor 기반으로 요청을 비동기 처
 확인한다.
 
 ![같은 주문 경로가 WebFlux의 Reactor 흐름 또는 Web MVC의 Servlet과 RouterFunction 흐름에서 처리되는 비교](image/05_webflux_and_webmvc_gateway_dispatch.png)
-
-**공식
-문서** [Spring Cloud Gateway · Server WebFlux](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/starter.html) · [Spring Cloud Gateway · Server Web MVC](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc/starter.html) · [Spring Cloud Gateway Web MVC · How It Works](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc/how-it-works.html)
 
 ## 3. 외부에 공개할 라우트와 검증
 
@@ -34,5 +28,5 @@ WebFlux의 DiscoveryClient Route Definition Locator를 활성화하면 발견한
 
 ![명시적 공개 라우트의 경로와 메서드를 먼저 검사한 뒤 Eureka의 Orders 후보를 조회하는 예시](image/05_explicit_routes_and_discovered_services.png)
 
-**공식
-문서** [Spring Cloud Gateway WebFlux · DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway WebFlux · Route Predicate Factories](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/request-predicates.html) · [Spring Cloud Gateway WebFlux · Gateway Metrics Filter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Spring Cloud Gateway WebFlux · ReactiveLoadBalancerClientFilter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html)
+> **공식
+> 문서** [Spring Cloud Gateway · Server Variants](https://docs.spring.io/spring-cloud-gateway/reference/) · [Spring Cloud Gateway WebFlux · ReactiveLoadBalancerClientFilter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Spring Cloud Gateway WebFlux · Route Predicate Factories](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/request-predicates.html) · [Spring Cloud Gateway WebFlux · How It Works](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/how-it-works.html) · [Spring Cloud Gateway · Server WebFlux](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/starter.html) · [Spring Cloud Gateway · Server Web MVC](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc/starter.html) · [Spring Cloud Gateway Web MVC · How It Works](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc/how-it-works.html) · [Spring Cloud Gateway WebFlux · DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway WebFlux · Gateway Metrics Filter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html)

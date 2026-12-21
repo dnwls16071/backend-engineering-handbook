@@ -5,12 +5,9 @@ Grafana는 `prometheus:9090`으로 연결된다. 호스트에서는 루프백으
 
 ![Compose에서 Prometheus는 app의 Actuator를 스크레이프하고 Grafana는 Prometheus 서버를 조회한다. 토큰 사용량, 모델 호출 p95, HTTP 오류율은 서로 다른 시계열로 그린다.](image/13_compose_prometheus_grafana_token_dashboard.png)
 
-**공식
-문서** [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/) · [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Prometheus 쿼리 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/)
-
 ## 1. Compose와 Prometheus 설정
 
-[Actuator 설정](12_exposing_spring_ai_metrics_with_actuator.md)을 적용한 채팅 프로젝트의 `build.gradle`에 다음 항목을 추가한다.
+Actuator 설정을 적용한 채팅 프로젝트의 `build.gradle`에 다음 항목을 추가한다.
 
 ```groovy
 tasks.named('bootJar') {
@@ -79,7 +76,7 @@ datasources:
     isDefault: true
 ```
 
-[OpenAI 프로파일](04_building_chat_apis_with_openai_and_ollama.md)의 환경 변수를 설정하고 앱을 빌드한다. 이미 8080 포트에서 `bootRun`을 실행 중이면 종료한
+OpenAI 프로파일의 환경 변수를 설정하고 앱을 빌드한다. 이미 8080 포트에서 `bootRun`을 실행 중이면 종료한
 뒤 Compose를 실행한다.
 
 ```bash
@@ -93,12 +90,19 @@ Prometheus 데이터 소스로 패널을 추가한다. 최초 기본 자격 증�
 
 ![Compose 안에서 Prometheus가 채팅 앱의 Actuator를 스크레이프하고 Grafana가 시작 시 데이터 소스를 등록하는 흐름](image/13_compose_scrape_and_grafana_provisioning.png)
 
-**공식
-문서** [Grafana Docker 설치](https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/) · [Grafana Provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/) · [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) · [Prometheus · Configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config)
-
 ## 2. 토큰, 지연, 오류 패널
 
-[채팅 요청 예제](11_measuring_llm_cost_latency_errors_and_quality.md)를 몇 번 실행한다. 최초 시계열이 생긴 뒤 연속된 스크레이프 표본이 쌓이면 조회한다.
+채팅 API에 요청을 몇 번 보낸다. 최초 시계열이 생긴 뒤 연속된 스크레이프 표본이 쌓이면 조회한다.
+
+<details markdown="1">
+<summary>채팅 API에 요청 보내기</summary>
+
+```bash
+curl -sS http://localhost:8080/api/chat -H 'Content-Type: application/json' \
+  --data '{"message":"배송 문의에 대한 인사말을 한 문장으로 써 주세요."}'
+```
+
+</details>
 
 **최근 5분 입력·출력 토큰 수**
 
@@ -135,8 +139,9 @@ sum(rate(http_server_requests_seconds_count{
 ```
 
 토큰 패널의 단위는 토큰, 지연은 초, 오류는 0~1 범위의 비율로 설정한다. 요청이 없는 구간이나 아직 5xx 시계열이 없는 구간은 빈 값으로 나타날 수 있다. `increase`는 스크레이프 사이 값을 추정하므로
-집계값에 소수점이 생길 수 있다. 개별 요청의 사용량은 [비용 비교 실습](14_analyzing_and_controlling_rag_token_costs.md)의 응답 메타데이터에서 확인한다.
+집계값에 소수점이 생길 수 있다. 개별 요청의 사용량은 응답 메타데이터에서 확인한다.
 
 ![Grafana가 충분한 스크레이프 표본으로 토큰 증가량과 모델 p95와 채팅 API 오류 비율을 각각 질의하는 흐름](image/13_token_latency_and_error_panels.png)
 
-**공식 문서** [Prometheus Query Functions](https://prometheus.io/docs/prometheus/latest/querying/functions/)
+> **공식
+> 문서** [Docker Compose Networking](https://docs.docker.com/compose/how-tos/networking/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/) · [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Prometheus 쿼리 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/) · [Grafana Docker 설치](https://grafana.com/docs/grafana/latest/setup-grafana/installation/docker/) · [Grafana Provisioning](https://grafana.com/docs/grafana/latest/administration/provisioning/) · [Prometheus · Configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config) · [Prometheus Query Functions](https://prometheus.io/docs/prometheus/latest/querying/functions/)

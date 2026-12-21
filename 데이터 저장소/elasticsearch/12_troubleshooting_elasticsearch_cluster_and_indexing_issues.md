@@ -1,7 +1,7 @@
 # Troubleshooting Elasticsearch Cluster and Indexing Issues
 
 장애가 시작된 시각, 영향받은 인덱스·별칭, 요청의 HTTP 상태와 `error.type`을 먼저 기록한다. 실패한 Bulk라면 동일한 요청의 항목별 응답도
-확보한다. [모니터링 지표](11_monitoring_elasticsearch_with_cat_apis_and_node_stats.md)를 같은 시간대와 비교하고 관찰한 원인에 맞춰 복구한다.
+확보한다. 모니터링 지표를 같은 시간대와 비교하고 관찰한 원인에 맞춰 복구한다.
 
 ## 1. 클러스터가 yellow 또는 red일 때
 
@@ -20,15 +20,12 @@ GET /_cat/nodes?v=true&h=name,node.role,master
 
 ![yellow는 프라이머리가 모두 할당되지만 레플리카가 일부 미할당된 상태다. red는 프라이머리가 하나 이상 미할당되어 그 샤드의 데이터에 접근하지 못할 수 있다. CAT shards로 누락 사본을 확인하고 노드와 로그의 시간대를 대조한다.](image/12_elasticsearch_yellow_vs_red_by_shard_copy.png)
 
-**공식
-문서** [Red or yellow cluster health](https://www.elastic.co/docs/troubleshoot/elasticsearch/red-yellow-cluster-status)
-
 ## 2. 문서를 색인할 수 없을 때
 
 `cluster_block_exception`이면 인덱스의 쓰기 블록과 디스크 상태를 확인한다. Flood-stage를 넘으면 Elasticsearch는 해당 노드에 샤드가 있는 인덱스에
 `index.blocks.read_only_allow_delete`를 설정한다. 디스크 여유를 확보해 사용량이 high watermark 아래로 내려가면 Elasticsearch가 자동으로 설정한 블록을 해제한다.
 `403`은 권한 오류에도 쓰이므로 오류 본문의 타입과 이유를 읽는다. 매핑 오류라면 문서와 타입을, `429`
-라면 [쓰기 거절 지표](13_diagnosing_elasticsearch_write_thread_pool_rejections.md)를 확인한다.
+라면 쓰기 거절 지표를 확인한다.
 
 아래 예제는 별도의 로컬 인덱스에 임시 쓰기 블록을 설정한다. 첫 번째 문서 색인은 `cluster_block_exception`을 반환한다. `null`로 수동 블록을 초기화하면 같은 요청이 성공한다.
 
@@ -56,9 +53,6 @@ PUT /es-troubleshoot-lab/_doc/blocked?refresh=wait_for
 
 ![Flood-stage 워터마크를 넘으면 영향을 받는 인덱스에 read_only_allow_delete가 설정되고, 디스크 사용량이 high watermark 아래가 되면 자동 해제된다. 로컬에서 직접 설정한 index.blocks.write는 해당 설정을 null로 초기화하는 예제다.](image/12_elasticsearch_disk_watermark_and_write_blocks.png)
 
-**공식
-문서** [Disk watermark errors](https://www.elastic.co/docs/troubleshoot/elasticsearch/fix-watermark-errors) · [Index blocks](https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-block)
-
 ## 3. 일부 문서만 간헐적으로 검색에서 빠질 때
 
 | 확인 결과                            | 다음 점검                                                                                                   |
@@ -82,13 +76,10 @@ GET /es-troubleshoot-lab/_doc/valid
 
 ![Bulk 요청이 HTTP 200이어도 items에서 valid는 저장되고 unexpectedField가 있는 invalid는 strict 매핑으로 실패할 수 있다. 저장이 성공한 문서가 검색에 빠지면 같은 ID 조회와 refresh, 별칭, 쿼리, 샤드 응답을 확인한다.](image/12_elasticsearch_bulk_items_and_missing_hits.png)
 
-**공식
-문서** [Bulk API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) · [Refresh parameter](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter) · [Dynamic 매핑](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dynamic) · [Search API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search) · [실시간 GET](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-get)
-
 ## 4. 샤드를 배치할 수 없을 때
 
 `unassigned.reason`은 샤드가 미할당 상태가 된 계기다. 현재 배치를 막는 제약은 `_cluster/allocation/explain`의 `deciders`에서
-찾는다. [01번 단일 노드 실습](01_elasticsearch_fundamentals_and_cluster_architecture.md)에서는 같은 샤드 사본을 한 노드에 배치할 수 없어서 `same_shard`
+찾는다. 단일 노드에서는 같은 샤드 사본을 한 노드에 배치할 수 없어서 `same_shard`
 가 나온다.
 
 ```http
@@ -102,9 +93,6 @@ GET /_cluster/settings?include_defaults=true&filter_path=*.cluster.routing.alloc
 샤드의 상태를 다시 확인한다.
 
 ![CAT의 unassigned.reason은 미할당 계기를 보여 준다. Allocation explain의 노드별 deciders가 현재 배치를 막는 조건을 보여 주며, 한 노드에 같은 샤드의 프라이머리와 레플리카를 함께 둘 수 없어 same_shard가 거절할 수 있다.](image/12_elasticsearch_allocation_reason_and_deciders.png)
-
-**공식
-문서** [Cluster allocation explain API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-allocation-explain) · [Shard allocation settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings)
 
 ## 5. GC가 자주 발생할 때
 
@@ -121,5 +109,5 @@ GC가 길어진 시간대에 큰 Bulk, 동시 요청 증가, 비용이 큰 검�
 
 ![샤드 미할당, 색인 실패, 검색 누락, GC 증가의 증상별 진단 경로](image/12_elasticsearch_triage_missing_hits_and_shards.png)
 
-**공식
-문서** [High JVM memory pressure](https://www.elastic.co/docs/troubleshoot/elasticsearch/high-jvm-memory-pressure) · [클러스터 상태](https://www.elastic.co/docs/troubleshoot/elasticsearch/red-yellow-cluster-status) · [할당 결정](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-allocation-explain) · [디스크 워터마크](https://www.elastic.co/docs/troubleshoot/elasticsearch/fix-watermark-errors) · [Bulk 응답](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) · [Refresh 매개변수](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter) · [Search API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search)
+> **공식
+> 문서** [Red or yellow cluster health](https://www.elastic.co/docs/troubleshoot/elasticsearch/red-yellow-cluster-status) · [Disk watermark errors](https://www.elastic.co/docs/troubleshoot/elasticsearch/fix-watermark-errors) · [Index blocks](https://www.elastic.co/docs/reference/elasticsearch/index-settings/index-block) · [Bulk API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) · [Refresh parameter](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter) · [Dynamic 매핑](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dynamic) · [Search API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-search) · [실시간 GET](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-get) · [Cluster allocation explain API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-allocation-explain) · [Shard allocation settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/cluster-level-shard-allocation-routing-settings) · [High JVM memory pressure](https://www.elastic.co/docs/troubleshoot/elasticsearch/high-jvm-memory-pressure) · [클러스터 상태](https://www.elastic.co/docs/troubleshoot/elasticsearch/red-yellow-cluster-status) · [할당 결정](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cluster-allocation-explain) · [디스크 워터마크](https://www.elastic.co/docs/troubleshoot/elasticsearch/fix-watermark-errors) · [Bulk 응답](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk) · [Refresh 매개변수](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/refresh-parameter)

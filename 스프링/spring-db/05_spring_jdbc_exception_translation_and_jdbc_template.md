@@ -17,13 +17,10 @@ Spring의 `SQLExceptionTranslator`는 JDBC 예외를 공통 `DataAccessException
 
 ![JDBC 작업의 SQLException을 Spring의 SQLExceptionTranslator에 전달해 원인과 함께 공통 DataAccessException으로 돌려주는 흐름](image/05_sql_exception_translation_sequence.png)
 
-**공식
-문서** [Java 17 · SQLException](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html) · [Spring Framework 6.2 · SQLExceptionTranslator](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html)
-
 ## 2. JdbcTemplate에 반복 작업 맡기기
 
 `JdbcTemplate`은 연결과 문장을 준비하고 실행한 뒤 JDBC 자원을 정리한다. 애플리케이션은 SQL, 바인딩 값, 행을 객체로 변환할 규칙을 전달한다. 아래
-저장소는 [계좌 테이블](01_jdbc_fundamentals_and_crud.md)과 [트랜잭션 서비스](04_spring_jdbc_transaction_management.md)에 연결한다. `update()`는
+저장소는 계좌 테이블과 트랜잭션 서비스에 연결한다. `update()`는
 영향받은 행 수를, `query()`는 `RowMapper`가 변환한 결과 목록을 반환한다.
 
 ![계좌 저장소가 JdbcTemplate으로 SQL을 실행하고 변경 행 수나 조회 목록을 받거나, JDBC 예외가 DataAccessException으로 변환되어 전파되는 흐름](image/05_jdbc_template_exception_translation.png)
@@ -71,9 +68,6 @@ public class JdbcTemplateAccounts implements SpringAccountTransfers.Accounts {
 기본 키 조회에는 최대 한 행만 있으므로 결과 목록이 비어 있으면 계좌가 없는 경우다. 한 행 반환이 계약이라면 `queryForObject()`를 사용할 수 있다. 이 메서드는 행이 없거나 둘 이상이면 결과 크기
 오류를 발생시킨다.
 
-**공식
-문서** [Spring Framework 6.2 · JdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring Framework 6.2 API · JdbcTemplate](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/JdbcTemplate.html)
-
 ## 3. 예외 변환과 트랜잭션을 함께 적용하기
 
 같은 `DataSource`를 사용하는 `JdbcTemplate` 호출은 Spring이 열어 둔 트랜잭션에 참여한다. 변환된 `DataAccessException`은 런타임 예외이므로 서비스 메서드 밖으로 전달되면
@@ -81,5 +75,5 @@ public class JdbcTemplateAccounts implements SpringAccountTransfers.Accounts {
 
 ![JdbcTemplate이 변환한 DataAccessException이 트랜잭션 메서드 밖으로 전달되면 기본 규칙에 따라 롤백되는 흐름](image/05_data_access_exception_rollback.png)
 
-**공식
-문서** [Spring Framework 6.2 · JDBC 연결 관리](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html) · [Spring Framework 6.2 · 롤백 규칙](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/rolling-back.html)
+> **공식
+> 문서** [Java 17 · SQLException](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/SQLException.html) · [Spring Framework 6.2 · SQLExceptionTranslator](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring Framework 6.2 · JdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring Framework 6.2 API · JdbcTemplate](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/JdbcTemplate.html) · [Spring Framework 6.2 · JDBC 연결 관리](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html) · [Spring Framework 6.2 · 롤백 규칙](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/rolling-back.html)

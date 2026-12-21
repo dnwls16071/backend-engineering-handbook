@@ -1,6 +1,6 @@
 # Advanced Querydsl Projections and Dynamic Queries
 
-화면에 필요한 열만 조회하려면 프로젝션을 사용한다. 검색 조건이 입력에 따라 달라지면 자바에서 조건식을 조합한다. 아래 예제는 [작업과 프로젝트 모델](01_querydsl_jpa_fundamentals.md)을
+화면에 필요한 열만 조회하려면 프로젝션을 사용한다. 검색 조건이 입력에 따라 달라지면 자바에서 조건식을 조합한다. 아래 예제는 작업과 프로젝트 모델을
 사용한다.
 
 ## 1. 스칼라, 튜플, DTO 프로젝션
@@ -43,9 +43,6 @@ DTO 생성자에 `@QueryProjection`을 붙여 `QTaskSummary`를 생성하면 `se
 
 ![선택 목록에 따라 문자열, Tuple, 생성자 DTO로 결과를 받고 QueryProjection을 쓰면 Q DTO가 빌드에서 생성되는 예](image/02_projection_to_scalar_tuple_or_task_summary.png)
 
-**공식
-문서** [Querydsl 5.0 · DTO 프로젝션 API](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/Projections.java) · [Querydsl 5.0 · QueryProjection](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/annotations/QueryProjection.java) · [Querydsl 5.0 · JPA 조회 실행](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java)
-
 ## 2. 입력에 따라 달라지는 검색 조건
 
 ```java
@@ -66,9 +63,6 @@ List<Task> matches = queryFactory.selectFrom(task).where(filters).fetch();
 
 ![제목과 최소 우선순위가 있을 때만 조건식을 만들고 AND로 조합해 조회하는 흐름](image/02_optional_search_predicates.png)
 
-**공식
-문서** [Querydsl 5.0 · BooleanBuilder](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/BooleanBuilder.java) · [Querydsl 5.0 · null 조건 처리](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java)
-
 ## 3. 일괄 갱신과 삭제
 
 ```java
@@ -86,9 +80,6 @@ entityManager.clear();
 
 ![같은 쓰기 트랜잭션에서 대기 변경을 flush하고 페치한 엔티티를 거치지 않는 벌크 갱신 뒤 영속성 컨텍스트를 clear하는 흐름](image/02_bulk_update_flush_execute_clear.png)
 
-**공식
-문서** [Querydsl 5.0 · 벌크 갱신 API](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAUpdateClause.java) · [Jakarta Persistence 3.1 · 벌크 갱신과 삭제](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5636)
-
 ## 4. 함수 호출
 
 `lower()`와 `concat()`처럼 제공되는 표현식은 메서드로 조합한다. DB 함수가 필요하면
@@ -97,5 +88,5 @@ entityManager.clear();
 
 ![replace의 함수 이름과 세 인자를 Querydsl 템플릿에 제공하고 JPA 구현체와 DB가 지원할 때 변환된 문자열을 받는 흐름](image/02_string_template_database_function.png)
 
-**공식
-문서** [Querydsl 5.0 · Expressions.stringTemplate](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/dsl/Expressions.java) · [Jakarta Persistence 3.1 · DB 함수 호출](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1)
+> **공식
+> 문서** [Querydsl 5.0 · DTO 프로젝션 API](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/Projections.java) · [Querydsl 5.0 · QueryProjection](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/annotations/QueryProjection.java) · [Querydsl 5.0 · JPA 조회 실행](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java) · [Querydsl 5.0 · BooleanBuilder](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/BooleanBuilder.java) · [Querydsl 5.0 · null 조건 처리](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java) · [Querydsl 5.0 · 벌크 갱신 API](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAUpdateClause.java) · [Jakarta Persistence 3.1 · 벌크 갱신과 삭제](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5636) · [Querydsl 5.0 · Expressions.stringTemplate](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/types/dsl/Expressions.java) · [Jakarta Persistence 3.1 · DB 함수 호출](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1)

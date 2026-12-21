@@ -10,7 +10,7 @@
 - 구체 생성자는 택배 또는 매장 수령 라벨을 선택한다. 상위 흐름은 제품의 공통 계약을 사용한다.
 
 이미 여러 작업 유형이 공통 흐름을 공유하고 객체 생성 단계가 유형마다 달라질 때 적합하다. 한 메서드가 인자를 분기해 객체를 고르는 단순 팩토리와 비교할 때, 여기서 생성 선택의 위치는 하위 타입의 재정의다. 관련
-제품 여러 개를 호환되는 세트로 구성해야 한다면 [추상 팩토리](12_abstract_factory_pattern.md)를 검토한다.
+제품 여러 개를 호환되는 세트로 구성해야 한다면 추상 팩토리를 검토한다.
 
 ## Java 17 예제
 
@@ -66,6 +66,6 @@ class FactoryMethodExample {
 ```
 
 호출자는 동일한 `prepare` 흐름을 사용하고, 선택한 하위 타입에 따라 라벨만 달라진다. 생성 외의 작업 순서까지 여러 단계로 고정하는
-구조는 [템플릿 메서드](03_template_method_pattern.md)에서 다룬다.
+구조가 필요하면 템플릿 메서드를 검토한다.
 
 참고 [Design Patterns · Factory Method](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610)

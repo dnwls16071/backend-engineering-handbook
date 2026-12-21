@@ -21,9 +21,6 @@ Kafka 컨슈머는 파티션에서 레코드를 읽고, 처리를 끝낸 위치�
 
 ![컨슈머 그룹과 파티션 할당 · 같은 그룹과 토픽으로 참여. 한 그룹 안에서 파티션별 소유 멤버 할당.](image/05_assign_partition_to_group_members.png)
 
-**공식
-문서** [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · Consumer Rebalance Protocol](https://kafka.apache.org/43/operations/consumer-rebalance-protocol/)
-
 ## 2. 오프셋과 커밋
 
 같은 파티션에도 두 가지 위치가 있다. `position()`은 컨슈머가 다음에 읽을 오프셋이고, 커밋된 오프셋은 같은 그룹이 재시작하거나 파티션을 넘겨받을 때 이어서 읽을 위치다. 오프셋 41까지 처리를 마쳤다면
@@ -46,9 +43,6 @@ DB 반영을 끝낸 뒤 Kafka에 커밋하면 두 작업 사이의 장애로 같
 
 ![오프셋과 커밋 · 가져온 레코드를 처리. 다음에 읽을 오프셋 커밋.](image/05_processed_offset_and_commit.png)
 
-**공식
-문서** [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · ConsumerRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
-
 ## 3. 리밸런싱과 안전한 종료
 
 | 콜백                     | 할 일                                                                                                                                   |
@@ -62,12 +56,9 @@ DB 반영을 끝낸 뒤 Kafka에 커밋하면 두 작업 사이의 장애로 같
 
 ![리밸런싱과 안전한 종료 · wakeup으로 대기 중인 루프 깨우기. 루프 소유 스레드에서 소비자 종료.](image/05_revoke_partitions_and_shutdown.png)
 
-**공식
-문서** [Apache Kafka · ConsumerRebalanceListener](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRebalanceListener.html) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
-
 ## 4. Docker에서 수동 커밋과 재시작 확인하기
 
-[01번의 Docker Kafka](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)를 띄운 디렉터리에서 두 파티션을 가진 토픽을
+Docker Kafka를 띄운 디렉터리에서 두 파티션을 가진 토픽을
 만든다. 같은 키로 레코드 두 건을 보내면 두 건의 커밋과 재시작 경계를 한 파티션에서 확인할 수 있다.
 
 ```bash
@@ -188,9 +179,7 @@ java -cp '.:lib/*' OrderConsumer
 
 `created`와 `paid`의 처리 및 `committed=…` 출력을 확인하고 Ctrl+C로 종료한다. 같은 셸에서 `publish_orders 'order-901:shipped'`를 실행한 뒤 컨슈머를 다시
 시작한다. 새 실행에서는 `shipped`부터 읽는다. 다른 터미널에서 아래 명령을 실행해 레코드가 들어간 파티션의 `CURRENT-OFFSET`이 `LOG-END-OFFSET`과 같고 `LAG`가 `0`인지
-확인한다. 토픽과 그룹의 정보를 더 자세히
-조회하려면 [03번의 소비자 그룹과 오프셋 조회](03_managing_kafka_topics_records_and_consumer_groups_with_the_cli.md#4-소비자-그룹과-오프셋-조회)를
-참고한다.
+확인한다. 토픽별로 소비자 그룹과 커밋한 오프셋도 확인한다.
 
 ```bash
 docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh \
@@ -202,9 +191,6 @@ Lag은 0이었다.
 
 ![Docker에서 수동 커밋과 재시작 확인하기 · 같은 키의 두 레코드를 읽어 일부만 커밋. 같은 그룹으로 재시작해 커밋 경계 확인.](image/05_restart_after_manual_commit.png)
 
-**공식
-문서** [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)
-
 ## 5. 멀티스레드 컨슈머 설계
 
 파티션 수만큼 독립적으로 소비할 수 있다면 스레드마다 컨슈머를 하나씩 두고 같은 그룹에 참여시키는 구성이 단순하다. 레코드 처리 시간이 길거나 편차가 크면 `poll()`을 호출하는 스레드가 작업을 워커 풀에 맡길
@@ -214,9 +200,6 @@ Lag은 0이었다.
 실행한다. 파티션을 반납한 뒤에는 이전 할당에서 시작한 워커의 결과가 새 할당의 커밋에 섞이지 않도록 구분한다.
 
 ![멀티스레드 컨슈머 설계 · 파티션별 레코드를 워커에 전달. 연속으로 완료된 범위의 다음 오프셋 커밋.](image/05_poll_thread_and_worker_offsets.png)
-
-**공식
-문서** [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
 
 ## 6. 컨슈머 Lag과 Burrow
 
@@ -231,5 +214,5 @@ Burrow는 여러 시점의 커밋 오프셋과 Lag 변화를 이동 구간에서
 
 ![컨슈머 Lag과 Burrow · 파티션별 로그 끝 위치 수집. 차이와 시간에 따른 추세를 보고 정체 구간 구분.](image/05_lag_and_burrow_evaluation.png)
 
-**공식
-문서** [Apache Kafka · Basic Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/) · [LinkedIn · Burrow](https://github.com/linkedin/Burrow)
+> **공식
+> 문서** [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · Consumer Rebalance Protocol](https://kafka.apache.org/43/operations/consumer-rebalance-protocol/) · [Apache Kafka · ConsumerRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · ConsumerRebalanceListener](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRebalanceListener.html) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Basic Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/) · [LinkedIn · Burrow](https://github.com/linkedin/Burrow)

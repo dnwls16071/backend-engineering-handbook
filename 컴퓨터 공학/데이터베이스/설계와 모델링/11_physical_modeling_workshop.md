@@ -1,6 +1,7 @@
 # Physical Modeling Workshop
 
-[논리 모델링 실습](08_logical_modeling_workshop.md)의 주문 모델을 실제 테이블로 옮긴다. 실습 환경은 MySQL 8.4의 InnoDB다. SQL 블록은 빈 실습 스키마의 한 세션에서 위에서부터 실행한다. 금액은 단일 통화를 전제로 하며, 예제의 날짜·시각은 UTC로 입력한다.
+주문의 논리 모델을 실제 테이블로 옮긴다. 실습 환경은 MySQL 8.4의 InnoDB다. SQL 블록은 빈 실습 스키마의 한 세션에서 위에서부터 실행한다. 금액은 단일 통화를 전제로 하며, 예제의 날짜·시각은
+UTC로 입력한다.
 
 ## 1. 테이블 정의와 접근 패턴
 
@@ -13,7 +14,8 @@
 | `shop_payments` | 해당 주문의 성공한 결제 한 건. 결제 행이 생기기 전에는 0건일 수 있다. |
 | `shop_shipments` | 해당 주문의 출고 한 건. 출고하기 전에는 0건일 수 있다. |
 
-회원별 최신 주문 조회에는 `(member_id, ordered_at DESC, order_id DESC)`를 사용 후보로 둔다. 주문 상세 조회는 `(order_id, line_no)` 고유 제약의 인덱스를 활용할 수 있어 같은 접두어의 인덱스를 중복으로 만들 필요가 있는지 확인한다. MySQL InnoDB는 자식 외래 키의 앞쪽 열과 일치하는 인덱스를 요구하며, 적합한 인덱스가 없으면 생성한다. [CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [외래 키 인덱스 요건](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [정렬 최적화](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html)
+회원별 최신 주문 조회에는 `(member_id, ordered_at DESC, order_id DESC)`를 사용 후보로 둔다. 주문 상세 조회는 `(order_id, line_no)` 고유 제약의 인덱스를 활용할
+수 있어 같은 접두어의 인덱스를 중복으로 만들 필요가 있는지 확인한다. MySQL InnoDB는 자식 외래 키의 앞쪽 열과 일치하는 인덱스를 요구하며, 적합한 인덱스가 없으면 생성한다.
 
 ```sql
 CREATE TABLE shop_members (
@@ -115,7 +117,8 @@ JOIN shop_products AS p ON p.product_id = i.product_id
 WHERE i.order_id = 100 AND i.line_no = 1;
 ```
 
-상품 10의 현재가는 15.00이고 주문 100의 첫 항목 단가는 12.50이다. 조회용 총액을 유지하기로 했다면 항목을 수정하는 모든 경로에서 항목과 총액을 함께 저장해야 한다. 동시에 같은 주문을 변경할 수 있다면 주문 행을 잠그는 순서와 집계 시 읽기 범위를 정하고, 병행 실행에서 총액이 어긋나지 않는지 검증한다. [MySQL 트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
+상품 10의 현재가는 15.00이고 주문 100의 첫 항목 단가는 12.50이다. 조회용 총액을 유지하기로 했다면 항목을 수정하는 모든 경로에서 항목과 총액을 함께 저장해야 한다. 동시에 같은 주문을 변경할 수
+있다면 주문 행을 잠그는 순서와 집계 시 읽기 범위를 정하고, 병행 실행에서 총액이 어긋나지 않는지 검증한다.
 
 ![현재 상품 가격과 주문 시점 단가의 저장 경계](image/11_database_order_price_snapshot_and_verification.png)
 
@@ -150,4 +153,8 @@ SHOW CREATE TABLE shop_order_items;
 
 최신 주문 101은 총액이 12.50이며 결제와 출고 열은 `NULL`이다. 주문 100의 총액과 결제액은 모두 34.40이다. 항목 누락이나 총액 불일치를 찾는 조회는 0행을 반환한다. 샘플 데이터가 작으므로 회원별 조회에서 인덱스가 선택되는지는 보장되지 않는다. 운영과 비슷한 데이터량과 분포에서 실제 계획을 비교한다.
 
-`SHOW CREATE TABLE`로 고유 제약, 외래 키, 자동 생성된 인덱스를 확인한다. 모델링 도구의 역공학 기능으로 물리 ERD를 만들면 배포한 스키마의 참조 관계를 볼 수 있다. 항목이 하나 이상이어야 한다는 업무 규칙처럼 DDL에 없는 조건은 개념 모델 및 정의서에서도 확인한다. [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [SHOW CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/show-create-table.html) · [MySQL Workbench 스키마 역공학](https://dev.mysql.com/doc/workbench/en/wb-reverse-engineer-live.html)
+`SHOW CREATE TABLE`로 고유 제약, 외래 키, 자동 생성된 인덱스를 확인한다. 모델링 도구의 역공학 기능으로 물리 ERD를 만들면 배포한 스키마의 참조 관계를 볼 수 있다. 항목이 하나 이상이어야
+한다는 업무 규칙처럼 DDL에 없는 조건은 개념 모델 및 정의서에서도 확인한다.
+
+> **공식
+> 문서** [CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [외래 키 인덱스 요건](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [정렬 최적화](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [MySQL 트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [InnoDB 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [SHOW CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/show-create-table.html) · [MySQL Workbench 스키마 역공학](https://dev.mysql.com/doc/workbench/en/wb-reverse-engineer-live.html)

@@ -47,8 +47,6 @@ ORDER BY CASE ticket_status WHEN 'OPEN' THEN 0 ELSE 1 END, ticket_id;
 
 진행 중인 1번과 4번이 먼저 표시된다. `>= 90`을 `>= 30`보다 먼저 검사해 3번의 120분을 `long`으로 분류한다. `elapsed_min`이 없는 5번은 `unknown`이다.
 
-**공식 문서** [CASE 표현식](https://dev.mysql.com/doc/refman/8.4/en/flow-control-functions.html)
-
 ## 2. 분류한 값으로 그룹화하기
 
 ```sql
@@ -65,8 +63,6 @@ ORDER BY duration_band;
 ```
 
 MySQL 8.4의 `GROUP BY`에서는 같은 쿼리의 `SELECT`에서 정한 별칭을 사용할 수 있다. 이 문법을 사용할 수 없는 DBMS에서는 파생 테이블이나 CTE에서 먼저 분류 열을 만들고, 바깥 쿼리에서 그 열로 그룹화한다. 실습의 분류 결과는 `long` 1건, `medium` 2건, `short` 1건, `unknown` 1건이다.
-
-**공식 문서** [MySQL의 GROUP BY 처리](https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html)
 
 ## 3. 조건별 집계를 열로 펼치기
 
@@ -91,8 +87,9 @@ ORDER BY team_code;
 
 `COUNT(CASE WHEN ... THEN 1 ELSE 0 END)`은 0도 값으로 세므로 모든 입력 행을 집계한다. `GROUP BY` 없이 전체를 집계할 때 입력이 0행이면 `COUNT()`는 0, `SUM()`은 `NULL`을 반환한다.
 
-**공식 문서** [COUNT와 SUM의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
-
 ![CASE 결과에 따라 티켓의 상태별 건수와 종료 소요 시간을 집계하는 과정](image/05_sql_case_and_conditional_aggregation.png)
 
 그림의 근거 · [CASE 표현식](https://dev.mysql.com/doc/refman/8.4/en/flow-control-functions.html) · [집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
+
+> **공식
+> 문서** [CASE 표현식](https://dev.mysql.com/doc/refman/8.4/en/flow-control-functions.html) · [MySQL의 GROUP BY 처리](https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html) · [COUNT와 SUM의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)

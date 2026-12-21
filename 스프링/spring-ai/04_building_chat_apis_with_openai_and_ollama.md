@@ -50,9 +50,6 @@ public class AiApplication {
 
 ![Gradle 프로젝트에 Boot와 Spring AI 의존성을 적용하고 채팅 애플리케이션 진입점과 CLI 표준 입력을 연결하는 흐름](image/04_gradle_boms_model_starters_and_boot_entry.png)
 
-**공식
-문서** [Spring AI · 시작하기](https://docs.spring.io/spring-ai/reference/2.0/getting-started.html) · [springdoc · Spring Boot 호환 범위](https://springdoc.org/) · [Spring Boot 4.1 · Gradle 실행](https://docs.spring.io/spring-boot/4.1/gradle-plugin/running.html)
-
 ## 2. OpenAI와 Ollama 프로파일
 
 두 모델 스타터를 함께 쓰는 실습에서는 채팅에 사용하지 않는 OpenAI 자동 설정을 끈다. `src/main/resources/application.properties`에 공통 설정을 둔다.
@@ -98,9 +95,6 @@ Spring AI 2.0의 채팅 모델 속성은 `spring.ai.openai.chat.model`, `spring.
 선택된다.
 
 ![OpenAI와 Ollama 프로파일이 같은 ChatClient의 채팅 모델을 선택한다. 일반 채팅 API는 완성된 답변을 JSON으로, 스트리밍 API는 Flux의 조각을 SSE로 반환한다.](image/04_chat_provider_profiles_and_sse.png)
-
-**공식
-문서** [OpenAI · API 빠른 시작](https://developers.openai.com/api/docs/quickstart) · [OpenAI · API 키 보관](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) · [Ollama · Docker](https://docs.ollama.com/docker) · [Ollama · GGUF 가져오기](https://docs.ollama.com/import) · [Ollama · Qwen 2.5](https://ollama.com/library/qwen2.5:3b) · [Spring AI · OpenAI Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html) · [Spring AI · Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI OpenAI Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html) · [Spring AI Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html)
 
 ## 3. 동기 응답과 SSE 스트리밍
 
@@ -160,4 +154,5 @@ curl -N http://localhost:8080/api/chat/stream -H 'Content-Type: application/json
 
 ![일반 채팅 API는 완성 문장을 JSON으로 응답하고 SSE API는 생성 과정의 텍스트 조각을 순서대로 보내는 비교](image/04_blocking_chat_and_sse_responses.png)
 
-**공식 문서** [Spring AI · ChatClient 응답 형태](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html)
+> **공식
+> 문서** [Spring AI · 시작하기](https://docs.spring.io/spring-ai/reference/2.0/getting-started.html) · [springdoc · Spring Boot 호환 범위](https://springdoc.org/) · [Spring Boot 4.1 · Gradle 실행](https://docs.spring.io/spring-boot/4.1/gradle-plugin/running.html) · [OpenAI · API 빠른 시작](https://developers.openai.com/api/docs/quickstart) · [OpenAI · API 키 보관](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) · [Ollama · Docker](https://docs.ollama.com/docker) · [Ollama · GGUF 가져오기](https://docs.ollama.com/import) · [Ollama · Qwen 2.5](https://ollama.com/library/qwen2.5:3b) · [Spring AI · OpenAI Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html) · [Spring AI · Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI OpenAI Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html) · [Spring AI Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html) · [Spring AI · ChatClient 응답 형태](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html)

@@ -15,13 +15,10 @@ Writer가 DB 트랜잭션에 참여하면 해당 청크의 쓰기 결과는 커�
 
 ![Processor에서 일부를 걸러낸 후 ItemWriter가 출력 Chunk를 받고 DB 쓰기는 트랜잭션 커밋에서 확정되는 흐름](image/07_writer_receives_filtered_chunk.png)
 
-**공식
-문서** [Spring Batch 5.2 · Item Processing and Writing](https://docs.spring.io/spring-batch/reference/5.2/processor.html) · [Spring Batch 5.2 · Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [Spring Batch 5.2 · FlatFileItemWriter](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/flat-files/file-item-writer.html) · [Spring Batch 5.2 · Database Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [Spring Batch 5.2 · Reader and Writer Implementations](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-reader-writer-implementations.html)
-
 ## 2. 기준일별 카탈로그를 스테이징에 쓰기
 
 다음 예제는 단계와 같은 트랜잭션에 참여하는 `DataSource`를 사용한다. `businessDate`는
-문서의 [Job 파라미터](02_spring_batch_job_configuration_and_execution.md)에서 전달한다.
+Job 파라미터로 전달한다.
 
 ![JdbcBatchItemWriter가 승인된 출력 항목을 기준일과 SKU로 바인딩해 catalog_stage에 기록한다. 업무 쓰기는 청크 커밋이나 롤백에 따르고, 스테이징 결과는 검증 후에 공개할 수 있다.](image/07_jdbc_writer_staging_commit_and_publication.png)
 
@@ -60,9 +57,6 @@ public class CatalogWriters {
 }
 ```
 
-**공식
-문서** [DB Reader와 Writer](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [청크 처리](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)
-
 ## 3. 재실행과 출력 공개 규칙 정하기
 
 같은 기준일을 새 인스턴스로 다시 적재하는 경우 기존 행과의 충돌을 어떻게 처리할지 정한다. 전체 교체라면 스테이징을 분리한 뒤 검증한 결과를 공개할 수 있다. 파일 출력에서는 재시작 시 이어 쓸 위치와 결과 파일의
@@ -70,5 +64,5 @@ public class CatalogWriters {
 
 ![파일이나 스테이징에 중간 산출물을 저장하고 재시작 후 전체 결과를 검증한 다음 공개하는 예시](image/07_staged_output_publish_and_rerun.png)
 
-**공식
-문서** [Spring Batch 5.2 · FlatFileItemWriter의 재시작과 파일 설정](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/flat-files/file-item-writer.html) · [Spring Batch 5.2 · Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Item Processing and Writing](https://docs.spring.io/spring-batch/reference/5.2/processor.html) · [Spring Batch 5.2 · Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [Spring Batch 5.2 · FlatFileItemWriter](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/flat-files/file-item-writer.html) · [Spring Batch 5.2 · Database Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [Spring Batch 5.2 · Reader and Writer Implementations](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-reader-writer-implementations.html) · [DB Reader와 Writer](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [청크 처리](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [Spring Batch 5.2 · FlatFileItemWriter의 재시작과 파일 설정](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/flat-files/file-item-writer.html) · [Spring Batch 5.2 · Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)

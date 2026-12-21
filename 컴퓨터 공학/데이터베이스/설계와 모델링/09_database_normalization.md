@@ -21,7 +21,8 @@
 2. **부분 종속을 분리한다.** 주문 시각과 회원 ID는 `order_id`로 결정된다. 이 정보는 Order에 두고, `(order_id, line_no)` 전체가 필요한 상품 ID, 수량, 주문 당시 단가는 OrderItem에 남긴다.
 3. **이행 종속을 분리한다.** Order에 회원의 현재 이메일도 넣으면 `order_id → member_id → member_email`이 된다. 현재 이메일은 Member가 관리하고 Order에는 참조인 `member_id`를 둔다. 주문 당시 단가처럼 과거의 거래 사실로 정해진 값은 현재 상품 단가와 구분해 OrderItem에 남긴다.
 
-Order와 OrderItem을 다시 조인할 때는 양쪽의 공통 열인 `order_id`가 Order의 키이므로 각 항목은 해당 주문 한 건에만 붙는다. 분해할 때는 필요한 사실을 조인으로 복원할 수 있는 무손실 분해인지, 분리한 테이블의 제약만으로 원래 종속성을 확인할 수 있는지도 확인한다. [무손실 분해와 종속성 보존](https://db-book.com/slides-dir/PDF-dir/ch7.pdf) · [쇼핑몰 논리 모델](08_logical_modeling_workshop.md)
+Order와 OrderItem을 다시 조인할 때는 양쪽의 공통 열인 `order_id`가 Order의 키이므로 각 항목은 해당 주문 한 건에만 붙는다. 분해할 때는 필요한 사실을 조인으로 복원할 수 있는 무손실
+분해인지, 분리한 테이블의 제약만으로 원래 종속성을 확인할 수 있는지도 확인한다. [무손실 분해와 종속성 보존](https://db-book.com/slides-dir/PDF-dir/ch7.pdf)
 
 ![함수 종속성에 따라 현재 회원 정보와 주문 당시 정보를 분해하는 예](image/09_database_functional_dependencies_and_normalization.png)
 
@@ -39,4 +40,5 @@ Order와 OrderItem을 다시 조인할 때는 양쪽의 공통 열인 `order_id`
 
 ## 조회 비용은 물리 모델에서 검증하기
 
-정규화된 구조에서 업무 규칙을 명시한 뒤 실제 조회의 조인, 인덱스, 데이터 분포를 확인한다. 반복적으로 읽는 집계 값을 저장할 필요가 있다면 원본, 갱신 트랜잭션, 불일치 검증 방법을 함께 정한다. 예를 들어 주문 총액을 저장한다면 주문 항목의 수량과 단가 합계에서 다시 계산할 수 있어야 한다. [IBM의 정규화 비용](https://www.ibm.com/think/topics/database-normalization) · [물리적 모델링](10_physical_database_modeling.md)
+정규화된 구조에서 업무 규칙을 명시한 뒤 실제 조회의 조인, 인덱스, 데이터 분포를 확인한다. 반복적으로 읽는 집계 값을 저장할 필요가 있다면 원본, 갱신 트랜잭션, 불일치 검증 방법을 함께 정한다. 예를 들어 주문
+총액을 저장한다면 주문 항목의 수량과 단가 합계에서 다시 계산할 수 있어야 한다. [IBM의 정규화 비용](https://www.ibm.com/think/topics/database-normalization)

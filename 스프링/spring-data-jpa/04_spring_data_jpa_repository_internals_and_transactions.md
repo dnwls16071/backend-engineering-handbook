@@ -27,9 +27,6 @@ public void renameTicket(Long id, String title) {
 
 ![서비스가 연 트랜잭션에서 상속받은 CRUD 호출들이 같은 바깥 경계에 참여하는 흐름](image/04_service_transaction_over_repository_calls.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 트랜잭션 기본값과 서비스 경계](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/transactions.html) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)
-
 ## 2. save()가 persist()와 merge()를 선택하는 기준
 
 | 상태 판별                             | 새 엔티티 조건     |
@@ -42,9 +39,6 @@ public void renameTicket(Long id, String title) {
 `saveAndFlush()`로 플러시를 요청할 수도 있으며, 커밋 여부는 바깥 트랜잭션에 달려 있다.
 
 ![SimpleJpaRepository.save는 EntityInformation으로 새 엔티티 여부를 판별한다. 새 엔티티면 persist 후 받은 객체를 그대로 반환하고, 기존으로 판별하면 merge의 결과를 반환한다. 준영속 입력과 merge 결과는 다른 인스턴스일 수 있다.](image/04_simple_jpa_repository_save_branches.png)
-
-**공식
-문서** [Spring Data JPA 3.5 · SimpleJpaRepository](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/SimpleJpaRepository.html) · [Spring Data JPA 3.5 · 저장과 새 엔티티 판별](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html) · [Jakarta Persistence 3.1 · 준영속 상태 병합](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#merging-detached-entity-state) · [SimpleJpaRepository.save 소스](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/SimpleJpaRepository.java)
 
 ## 3. 식별자를 직접 지정하는 엔티티
 
@@ -74,5 +68,5 @@ public abstract class AssignedIdEntity<ID> implements Persistable<ID> {
 
 ![직접 부여한 ID가 있는 엔티티에서 Persistable의 isNew 값으로 첫 save를 persist로 위임하고 JPA 콜백으로 플래그를 전환하는 흐름](image/04_assigned_id_persistable_lifecycle.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 직접 할당 ID와 Persistable](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html)
+> **공식
+> 문서** [Spring Data JPA 3.5 · 트랜잭션 기본값과 서비스 경계](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/transactions.html) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955) · [Spring Data JPA 3.5 · SimpleJpaRepository](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/SimpleJpaRepository.html) · [Spring Data JPA 3.5 · 저장과 새 엔티티 판별](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html) · [Jakarta Persistence 3.1 · 준영속 상태 병합](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#merging-detached-entity-state) · [SimpleJpaRepository.save 소스](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/SimpleJpaRepository.java) · [Spring Data JPA 3.5 · 직접 할당 ID와 Persistable](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html)

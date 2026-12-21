@@ -203,3 +203,6 @@
 - [Microsoft — Strangler Fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig): 퍼사드를 통한 점진적 전환과 공존, 적용 조건을 설명한다.
 - [Ian Cartwright·Rob Horn·James Lewis — Patterns of Legacy Displacement](https://martinfowler.com/articles/patterns-legacy-displacement/): 전환 목표, 경계 발견과 과도기 아키텍처의 사례를 설명한다.
 - [Microsoft — Anti-Corruption Layer pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer): 서로 다른 시스템의 모델과 의미를 번역하는 계층을 설명한다.
+
+> **공식
+> 문서** [Microsoft Strangler Fig](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) · [Microsoft Anti-Corruption Layer](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer) · [Microsoft — Strangler Fig pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) · [Microsoft — Anti-Corruption Layer pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer)

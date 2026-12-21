@@ -12,9 +12,6 @@
 
 ![문서와 질문을 같은 임베딩 모델로 표현한다. 코사인 유사도, 서버가 정한 메타데이터 조건, topK를 조합하며 Elasticsearch cosine의 검색 점수는 코사인 값과 범위가 다르다.](image/06_vector_similarity_and_metadata_filters.png)
 
-**공식
-문서** [Spring AI · Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Elasticsearch · kNN 및 유사도](https://www.elastic.co/docs/solutions/search/vector/knn) · [Elasticsearch · dense_vector 유사도와 점수](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector) · [Spring AI · Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Elasticsearch dense_vector](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector)
-
 ## 2. VectorStore와 SearchRequest
 
 `VectorStore.add(...)`로 문서를 넣으면 구현이 임베딩을 만들고 저장한다. `SearchRequest`에는 질문, 후보 수, 점수 임계값, 메타데이터 조건을 넣을 수 있다. 아래의 정책 분류 값은
@@ -44,4 +41,5 @@ class PolicySearch {
 
 ![애플리케이션이 질의와 topK 및 최소 유사도와 접근 메타데이터 조건을 적용해 적합한 청크만 가져오는 흐름](image/06_search_request_metadata_and_similarity.png)
 
-**공식 문서** [Spring AI · Vector Store API](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)
+> **공식
+> 문서** [Spring AI · Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Elasticsearch · kNN 및 유사도](https://www.elastic.co/docs/solutions/search/vector/knn) · [Elasticsearch · dense_vector 유사도와 점수](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector) · [Spring AI · Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Elasticsearch dense_vector](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/dense-vector) · [Spring AI · Vector Store API](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)

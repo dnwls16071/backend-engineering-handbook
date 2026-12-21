@@ -13,7 +13,7 @@
 | 예약 수량으로 0개 요청     | 잘못된 입력이라는 오류가 발생한다.            |
 
 각 사례가 추가될 때마다 앞서 확인한 사례도 함께 실행한다. 호출자가 사용할 `reserve`와 `remainingSeats`를 먼저 정하면, 구현을 작성하기 전에 호출 방식과 반환 계약을 검토할 수
-있다. [TDD의 시나리오 목록과 피드백 루프](../테스트%20주도%20개발/01_tdd_fundamentals_and_feedback_loops.md)
+있다.
 
 ## 2. Red → Green → Refactor로 반복하기
 
@@ -27,7 +27,7 @@
 ## 3. 한 주기를 마친 예제
 
 아래 Java 예제는 앞의 네 사례가 모두 실행되는 상태다. 좌석 부족 테스트에는 실패 후 상태까지 포함해 잘못된 차감이 발생하면 드러나게 한다. `assertThrows`의 실행 람다에는 검사하려는 호출을
-넣는다. [JUnit 5의 예외 단언](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions)
+넣는다.
 
 ```java
 import org.junit.jupiter.api.Test;
@@ -106,3 +106,5 @@ class TddSeatPoolTest {
 | Red      | 다음에 추가할 사례가 예상한 이유로 실패하는가?        |
 | Green    | 이번 사례와 기존 사례가 함께 통과하는가?              |
 | Refactor | 공개 동작이 유지되면서 구현의 의도가 더 분명해졌는가? |
+
+> **공식 문서** [JUnit 5의 예외 단언](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions)

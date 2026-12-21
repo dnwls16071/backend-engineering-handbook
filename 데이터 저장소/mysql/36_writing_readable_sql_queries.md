@@ -5,9 +5,6 @@ SQL을 읽을 때 먼저 결과가 무엇을 한 행으로 표현하는지 확�
 
 ![테넌트 42의 월간 주문을 이름 있는 CTE로 정의하고 주문 단위에서 고객 단위로 집계해 정렬하는 흐름](image/36_writing_readable_sql_queries.png)
 
-**공식
-문서** [MySQL WITH 구문](https://dev.mysql.com/doc/refman/8.4/en/with.html) · [CTE 병합과 구체화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [COUNT 집계](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count)
-
 ## 행의 단위와 필터를 드러낸다
 
 다음 쿼리는 테넌트의 11월 주문을 먼저 정의하고, 고객당 한 행으로 집계한다. 날짜 범위의 종료는 포함하지 않아 시각이나 소수 초 정밀도가 달라져도 월 경계가 분명하다.
@@ -30,12 +27,9 @@ ORDER BY paid_order_count DESC, customer_id;
 ```
 
 이 결과는 해당 기간에 주문한 고객만 포함한다. 주문이 없는 고객도 표시해야 한다면 `customers`를 기준으로 월 집계를 외부
-조인한다. [LEFT JOIN Semantics and Optimization](34_left_join_semantics_and_optimization.md)
+조인한다.
 
 ![행의 단위와 필터를 드러낸다 · CTE에서 테넌트와 월의 반열린 날짜 범위를 정의. 주문 없는 고객까지 필요하면 고객 테이블을 기준으로 결과 연결.](image/36_filter_period_in_cte_then_aggregate_by_customer.png)
-
-**공식
-문서** [MySQL WITH 구문](https://dev.mysql.com/doc/refman/8.4/en/with.html) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)
 
 ## 리팩터링 전후를 비교한다
 
@@ -44,5 +38,5 @@ ORDER BY paid_order_count DESC, customer_id;
 
 ![리팩터링 전후를 비교한다 · 괄호와 열 별칭으로 조건과 행의 단위를 드러냄. 행 수·중복·NULL 의미 및 실측 비용을 변경 전후 대조.](image/36_validate_semantics_and_plan_after_sql_refactor.png)
 
-**공식
-문서** [MySQL 연산자 우선순위](https://dev.mysql.com/doc/refman/8.4/en/operator-precedence.html) · [MySQL 파생 테이블과 CTE 최적화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+> **공식
+> 문서** [MySQL WITH 구문](https://dev.mysql.com/doc/refman/8.4/en/with.html) · [CTE 병합과 구체화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [COUNT 집계](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [MySQL 연산자 우선순위](https://dev.mysql.com/doc/refman/8.4/en/operator-precedence.html) · [MySQL 파생 테이블과 CTE 최적화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html)

@@ -10,11 +10,7 @@
 같은 두 작업이 CPU 시간을 나눠 쓰거나 서로 다른 코어에서 병렬로 실행되는 예다.
 
 예를 들어 요청 A가 소켓 응답을 기다리는 동안 요청 B가 실행될 수 있다. 요청을 함께 진행시키는 데는 코어 하나로도 충분할 수 있다. 독립된 CPU 계산 두 개를 같은 시간에 실행하려면 실행 자원도 둘 이상
-필요하다. 코어 수와 별개로, 공유 상태에 접근하는 코드에는 실행 순서에 따른 오류가 생길 수 있다. 준비 큐와 선점
-예제는 [CPU 스케줄링과 동기화](03_understanding_scheduling_ipc_and_synchronization.md)에서 이어서 볼 수 있다.
-
-**공식
-문서** [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf)
+필요하다. 코어 수와 별개로, 공유 상태에 접근하는 코드에는 실행 순서에 따른 오류가 생길 수 있다.
 
 ## 2. 원자성, 동기화와 교착 상태
 
@@ -26,21 +22,15 @@
 
 ![독립 카운터에는 원자적 증가를 사용하고 큐의 항목과 개수는 하나의 임계 구역에서 갱신하는 비교](image/05_atomic_counter_and_locked_multifield_update.png)
 
-**공식
-문서** [OSTEP §26.3 공유 카운터와 원자성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [POSIX pthread_mutex_lock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [POSIX pthread_cond_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [OSTEP §32.3 교착 상태와 락 순서](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf)
-
 ## 3. CPU, 메모리, 장치와 프로세스
 
 CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데이터를 담는다. 저장 장치는 파일을 보존하고, 네트워크 인터페이스는 패킷을 송수신한다. 커널은 스케줄러, 메모리 관리자, 파일 시스템, 드라이버를 통해
-이 자원을 여러 실행 주체에 제공한다. 장치가 전송을 맡는 경우의 데이터 경로는 [인터럽트와 DMA](01_understanding_interrupts_dma_and_device_io.md)에서 볼 수 있다.
+이 자원을 여러 실행 주체에 제공한다.
 
 실행 파일을 띄우면 운영체제는 실행 중인 프로그램을 **프로세스**로 관리한다. 같은 실행 파일을 두 번 띄워도 각 프로세스는 별도의 실행 상태와 주소 공간을 가질 수 있다. 한 프로세스 안의 스레드는 주소 공간을
 함께 쓰면서도 각각 프로그램 카운터, 레지스터 상태, 호출 스택을 갖는다. 프로세스를 프로그램의 실행 중인 ‘아바타’로 떠올리면, 디스크에 보관된 파일과 실행에 필요한 상태를 구분하기 쉽다.
 
 ![같은 파일에서 두 프로세스가 시작되어 서로 다른 주소 공간을 사용하고 한 프로세스의 스레드들은 주소 공간만 공유하는 흐름](image/05_start_processes_and_schedule_thread_contexts.png)
-
-**공식
-문서** [OSTEP §4 프로세스의 추상화](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §36.2 시스템 구조와 I/O 장치](https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf) · [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [OSTEP §26 스레드의 실행 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [Linux 커널 · Process Addresses](https://docs.kernel.org/mm/process_addrs.html)
 
 ## 4. 프로세스의 자원 요청을 운영체제가 처리하는 방식
 
@@ -53,9 +43,6 @@ CPU는 명령을 실행하고, RAM은 실행 중에 사용하는 코드와 데�
 ![사용자 모드의 코드가 read 시스템 콜로 커널에 진입한다. 커널이 디스크립터를 확인하고 데이터를 사용자 버퍼에 전달한 뒤 반환하면 사용자 코드가 이어서 실행된다.](image/05_file_read_user_and_kernel_modes.png)
 
 파일 읽기를 따라가며 사용자 모드에서 커널 모드로 진입하고 돌아오는 경로를 표시했다.
-
-**공식
-문서** [OSTEP §6.2 보호 모드와 시스템 콜](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux open(2) · 반환값과 EACCES](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2) · 동작과 반환값](https://man7.org/linux/man-pages/man2/read.2.html)
 
 ## 5. 사용자 모드, 커널 모드와 가상화
 
@@ -73,9 +60,6 @@ API로 가상 CPU를 만들고 실행하며, 일부 장치 처리가 필요하�
 
 게스트 내부의 권한 모드 전환과 게스트에서 호스트로 제어가 넘어가는 VM exit를 구분했다.
 
-**공식
-문서** [OSTEP §6.2–6.3 보호 모드와 실행 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux 커널 · 시스템 콜과 인터럽트 진입](https://docs.kernel.org/core-api/entry.html) · [QEMU · 시스템 에뮬레이션 소개](https://www.qemu.org/docs/master/system/introduction.html) · [Linux KVM API · 가상 CPU 생성과 KVM_RUN](https://docs.kernel.org/virt/kvm/api.html) · [Intel · Privilege domains and VMX transitions](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux KVM API · kvm_run의 exit_reason](https://docs.kernel.org/virt/kvm/api.html#the-kvm-run-structure)
-
 ## 6. 가상 메모리가 프로세스별 주소 공간을 제공하는 방법
 
 가상 메모리 환경에서 프로그램은 **가상 주소**로 메모리를 읽고 쓴다. 커널이 각 주소 공간의 매핑을 관리하고 CPU의 MMU가 가상 주소를 **물리 주소**로 변환해 접근 권한을 검사한다. 예를 들어 두
@@ -86,8 +70,7 @@ API로 가상 CPU를 만들고 실행하며, 일부 장치 처리가 필요하�
 같은 가상 주소를 사용해도 프로세스마다 주소 변환 결과가 달라질 수 있다.
 
 가상 머신에서는 게스트 운영체제가 사용하는 주소 변환 위에 게스트 물리 주소를 호스트 물리 주소로 변환하는 단계가 더해질 수 있다. 예를 들어 x86 하드웨어의 2단계 페이징 경로는 게스트 가상 주소 → 게스트 물리
-주소 → 호스트 물리 주소로 이어진다. 한 운영체제 안에서의 페이지 크기, TLB, 접근 권한 계산은 [메모리 관리와 페이징](04_understanding_memory_management_and_paging.md)
-에서 볼 수 있다.
+주소 → 호스트 물리 주소로 이어진다.
 
-**공식
-문서** [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 커널 · 페이지 테이블과 주소 변환](https://docs.kernel.org/mm/page_tables.html) · [Linux KVM x86 MMU · 주소 변환과 TDP](https://docs.kernel.org/virt/kvm/x86/mmu.html)
+> **공식
+> 문서** [Go Blog · Concurrency is not parallelism](https://go.dev/blog/waza-talk) · [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §26.3 공유 카운터와 원자성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [POSIX pthread_mutex_lock](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [POSIX pthread_cond_wait](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [OSTEP §32.3 교착 상태와 락 순서](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [OSTEP §4 프로세스의 추상화](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §36.2 시스템 구조와 I/O 장치](https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf) · [Linux 커널 · 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [OSTEP §26 스레드의 실행 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [Linux 커널 · Process Addresses](https://docs.kernel.org/mm/process_addrs.html) · [OSTEP §6.2 보호 모드와 시스템 콜](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux open(2) · 반환값과 EACCES](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2) · 동작과 반환값](https://man7.org/linux/man-pages/man2/read.2.html) · [OSTEP §6.2–6.3 보호 모드와 실행 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [Linux 커널 · 시스템 콜과 인터럽트 진입](https://docs.kernel.org/core-api/entry.html) · [QEMU · 시스템 에뮬레이션 소개](https://www.qemu.org/docs/master/system/introduction.html) · [Linux KVM API · 가상 CPU 생성과 KVM_RUN](https://docs.kernel.org/virt/kvm/api.html) · [Intel · Privilege domains and VMX transitions](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux KVM API · kvm_run의 exit_reason](https://docs.kernel.org/virt/kvm/api.html#the-kvm-run-structure) · [Linux 커널 · 페이지 테이블과 주소 변환](https://docs.kernel.org/mm/page_tables.html) · [Linux KVM x86 MMU · 주소 변환과 TDP](https://docs.kernel.org/virt/kvm/x86/mmu.html)

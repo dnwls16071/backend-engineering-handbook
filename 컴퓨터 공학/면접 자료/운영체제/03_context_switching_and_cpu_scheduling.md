@@ -27,8 +27,7 @@
 **꼬리 질문 · 전환 횟수가 많은 서비스에서 무엇을 확인하나요?**
 
 Linux에서는 `getrusage()`의 자발적·비자발적 전환 횟수와 `/proc/<pid>/schedstat`의 실행 큐 대기 시간을 같은 구간에서 확인합니다. 자발적 전환이 늘면 I/O나 락 대기를, 비자발적
-전환과 실행 큐 대기 시간이 함께 늘면 CPU 경합을 우선 확인합니다. 처리량과 p99 지연도 함께 비교해 서비스가 실제로 영향을 받는지 판단합니다. [Linux
-`getrusage(2)`](https://man7.org/linux/man-pages/man2/getrusage.2.html) · [Linux 스케줄러 통계](https://docs.kernel.org/scheduler/sched-stats.html)
+전환과 실행 큐 대기 시간이 함께 늘면 CPU 경합을 우선 확인합니다. 처리량과 p99 지연도 함께 비교해 서비스가 실제로 영향을 받는지 판단합니다.
 
 ## 3. CPU 스케줄링이란 무엇이며 왜 필요한가요?
 
@@ -37,15 +36,13 @@ Linux에서는 `getrusage()`의 자발적·비자발적 전환 횟수와 `/proc/
 > CPU 스케줄링은 커널이 실행 가능한 스레드 중 어느 것을 어느 CPU에서 언제 실행할지 정하는 일입니다. 여러 스레드가 코어를 공유할 때는 CPU 시간을 배분해야 하고, 실행 중인 스레드가 I/O 때문에 잠들면
 > 다른 스레드에 실행 기회를 줘 CPU를 활용합니다. 선점형 정책은 현재 스레드가 스스로 양보하기 전에도 실행권을 바꿀 수 있습니다. 대화형 작업은 첫 실행까지의 응답 시간을, 배치 작업은 완료 시간과 처리량을,
 > 실시간 작업은 마감 시간 준수를 중요하게 봅니다. 스케줄러는 정책과 작업 특성에 따라 이 목표들에 다른 비중을
-> 둡니다. [OSTEP의 스케줄링 목표와 지표](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Linux
-> `sched(7)`의 스케줄링 정책](https://man7.org/linux/man-pages/man7/sched.7.html)
+> 둡니다. [OSTEP의 스케줄링 목표와 지표](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf)
 
 **꼬리 질문 · CPU 사용률과 실행 큐 대기 시간 중 무엇을 보나요?**
 
 둘을 같이 봅니다. CPU 사용률은 CPU가 얼마나 바쁜지, 실행 큐 대기 시간은 실행할 준비를 마친 스레드가 CPU를 얼마나 기다렸는지 보여줍니다. 시스템 전체 CPU 사용률이 낮아도 한 코어에 실행이 집중되면
 지연이 커질 수 있습니다. 코어별 사용률과 스레드별 실행 큐 대기 시간을 비교하고, CPU 친화성 설정으로 사용할 수 있는 코어가 제한돼 있는지도
-확인합니다. [Linux 스케줄러 통계](https://docs.kernel.org/scheduler/sched-stats.html) · [Linux
-`sched(7)`의 CPU 친화성](https://man7.org/linux/man-pages/man7/sched.7.html)
+확인합니다.
 
 ## 4. 대표적인 CPU 스케줄링 알고리즘을 비교해 주세요.
 
@@ -60,9 +57,7 @@ Linux에서는 `getrusage()`의 자발적·비자발적 전환 횟수와 `/proc/
 
 전환으로 소비하는 CPU 시간과 실행 큐의 대기 시간을 함께 봅니다. 단일 코어에서 CPU를 계속 쓰는 같은 우선순위 작업만 있다고 가정하면, 할당량이 길수록 다음 차례까지 더 기다리고 짧을수록 더 자주 전환합니다.
 Linux의 실시간 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드끼리 순서를 돌리며 실제 할당량은 `sched_rr_get_interval()`로 조회할 수 있습니다. 일반 작업에 적용되는 Linux
-스케줄러는 별도의 정책을 따르며, 커널 문서는 6.6부터 공정 스케줄링이 CFS에서 EEVDF로 전환하기 시작했다고 설명합니다. [Linux
-`sched(7)`](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux
-`sched_rr_get_interval(2)`](https://man7.org/linux/man-pages/man2/sched_rr_get_interval.2.html) · [Linux EEVDF 문서](https://docs.kernel.org/scheduler/sched-eevdf.html)
+스케줄러는 별도의 정책을 따르며, 커널 문서는 6.6부터 공정 스케줄링이 CFS에서 EEVDF로 전환하기 시작했다고 설명합니다.
 
 ## 5. 스케줄링에서 기아 상태란 무엇이며 어떻게 방지하나요?
 
@@ -71,10 +66,17 @@ Linux의 실시간 `SCHED_RR`은 같은 우선순위의 실행 가능 스레드�
 > 기아 상태는 스레드가 실행할 준비를 마쳤는데도 다른 스레드가 계속 선택돼 CPU를 무기한 기다릴 수 있는 상태입니다. 예를 들어 엄격한 우선순위 정책에서 높은 우선순위 작업이 계속 실행 가능하면 낮은 우선순위
 > 작업은 기회를 얻지 못합니다. 에이징은 오래 기다린 작업의 우선순위를 높여 실행 기회를 줍니다. MLFQ에서는 주기적으로 작업의 우선순위를 상향해 낮은 큐에 남은 작업도 실행되게 할 수 있습니다. 운영 중에는 낮은
 > 우선순위 작업의 최대 대기 시간과 실제로 받은 CPU 시간을 확인해 우선순위 설정의 영향을
-> 살핍니다. [OSTEP의 MLFQ 기아 문제와 우선순위 상향](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf) · [Linux 스케줄러 통계](https://docs.kernel.org/scheduler/sched-stats.html)
+> 살핍니다. [OSTEP의 MLFQ 기아 문제와 우선순위 상향](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf)
 
 **꼬리 질문 · 우선순위 역전과는 어떻게 구분하나요?**
 
 우선순위 역전은 높은 우선순위 스레드가 낮은 우선순위 스레드가 가진 락을 기다릴 때 생깁니다. 두 스레드 사이 우선순위의 작업이 락 소유자를 계속 선점하면 대기가 길어집니다. 우선순위 상속을 지원하는 락은 소유자의
 우선순위를 일시적으로 높여 락을 빨리 반납할 기회를 줍니다. CPU 스케줄링 기아를 진단할 때는 실행 큐 대기를, 이런 우선순위 역전을 진단할 때는 락 대기와 소유자의 실행 지연을
-확인합니다. [Linux RT-mutex의 우선순위 역전과 상속](https://docs.kernel.org/locking/rt-mutex-design.html)
+확인합니다.
+
+> **공식 문서** [Linux
+> `getrusage(2)`](https://man7.org/linux/man-pages/man2/getrusage.2.html) · [Linux 스케줄러 통계](https://docs.kernel.org/scheduler/sched-stats.html) · [Linux >
+> `sched(7)`의 스케줄링 정책](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux
+> `sched(7)`의 CPU 친화성](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux
+> `sched(7)`](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux
+> `sched_rr_get_interval(2)`](https://man7.org/linux/man-pages/man2/sched_rr_get_interval.2.html) · [Linux EEVDF 문서](https://docs.kernel.org/scheduler/sched-eevdf.html) · [Linux RT-mutex의 우선순위 역전과 상속](https://docs.kernel.org/locking/rt-mutex-design.html)

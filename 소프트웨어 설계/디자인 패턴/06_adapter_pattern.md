@@ -42,9 +42,12 @@ public class AdapterExample {
 ```
 
 실행 결과는 `25.0`이다. 화씨를 반환하는 센서는 그대로 두고 어댑터 경계에서 단위를 바꾼다. JDK의 `InputStreamReader`도 바이트 입력을 지정한 문자 집합으로 해석해 문자 입력으로 제공하는
-사례다. [Java InputStreamReader](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/InputStreamReader.html)
+사례다.
 
 ## 적용할 때 볼 점
 
 - 메서드 이름이나 값의 형태뿐 아니라 오류, 누락값, 정밀도도 대상 인터페이스의 계약에 맞춘다. 센서가 유효 범위를 벗어난 값을 오류 표시로 사용한다면 해당 값이 일반 온도로 바뀌지 않도록 처리한다.
-- 파사드는 여러 구성 요소에 대한 사용 흐름을 단순하게 만든다. 어댑터의 핵심은 한쪽의 계약을 다른 쪽에 맞추는 변환이다. [Facade Pattern](01_facade_pattern.md)
+- 파사드는 여러 구성 요소에 대한 사용 흐름을 단순하게 만든다. 어댑터의 핵심은 한쪽의 계약을 다른 쪽에 맞추는 변환이다.
+
+> **공식
+> 문서** [Java InputStreamReader](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/InputStreamReader.html)

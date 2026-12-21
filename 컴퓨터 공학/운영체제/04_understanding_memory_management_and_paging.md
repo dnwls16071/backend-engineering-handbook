@@ -7,9 +7,6 @@
 
 ![커널이 가상 페이지와 물리 프레임의 매핑 및 권한을 설정하고 CPU 접근 시 MMU가 이를 적용하는 흐름](image/04_kernel_mapping_and_mmu_permission_check.png)
 
-**공식
-문서** [Linux 메모리 관리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 페이지 테이블](https://docs.kernel.org/mm/page_tables.html)
-
 ## 2. 절대 주소와 상대 주소
 
 절대 주소는 선택한 주소 공간에서 위치를 주소값으로 직접 지정하고, 상대 주소는 기준점에서 얼마나 떨어져 있는지를 오프셋으로 표현한다. 절대·상대는 주소를 표현하는 방식이고, 가상·물리는 주소가 어느 공간에
@@ -24,9 +21,6 @@ x86-64의 위치 독립 코드에서는 명령어와 같은 모듈 안의 데이
 
 ![베이스·한계 모델의 범위 검사와 x86-64 RIP 상대 주소의 변위 계산을 별개 예제로 비교](image/04_base_bounds_and_rip_relative_addresses.png)
 
-**공식
-문서** [GNU 어셈블러 · x86 메모리 참조](https://sourceware.org/binutils/docs/as/i386_002dMemory.html) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [OSTEP · 동적 재배치](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) · [x86-64 psABI · 위치 독립 코드 모델](https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex)
-
 ## 3. 오버레이와 스와핑
 
 **오버레이**(overlay)는 한 프로그램에서 동시에 필요하지 않은 부분을 같은 메모리 영역에 번갈아 적재하는 방식이다. IBM System/360의 예에서는 루트 부분을 메모리에 유지하고, 함께 실행할 필요가
@@ -40,9 +34,6 @@ x86-64의 위치 독립 코드에서는 명령어와 같은 모듈 안의 데이
 
 ![오버레이의 부분 적재와 초기 UNIX의 프로세스 이미지 이동, Linux 페이지 회수의 단위를 비교하는 흐름](image/04_compare_overlay_swapping_and_linux_reclaim.png)
 
-**공식
-문서** [IBM System/360 FORTRAN 프로그래머 가이드 · Linkage Editor Overlay Feature](https://bitsavers.computerhistory.org/pdf/ibm/360/fortran/GC28-6817-2_OS360_FORTRAN_IV_G_and_H_Programmers_Guide_197006.pdf) · [Ritchie·Thompson · The UNIX Time-Sharing System, V. Processes and Images](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html) · [Linux 익명 메모리](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory) · [Linux 메모리 회수](https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim)
-
 ## 4. 연속 메모리 할당
 
 연속 할당 모델에서는 프로세스에 물리적으로 이어진 구간 하나를 준다. **고정 분할**은 미리 크기를 정한 파티션을 배정한다. 16 KiB 파티션을 10 KiB 프로세스에 통째로 배정하면 파티션 안에 남는 6
@@ -55,9 +46,6 @@ KiB가 **내부 단편화**다.
 **가변 분할**은 요청 크기에 맞는 연속 구간을 빈 공간에서 잘라 배정한다. 할당과 반환을 반복하면 빈 공간이 여러 조각으로 나뉠 수 있다. 예를 들어 8 KiB와 6 KiB의 빈 구간이 서로 떨어져 있으면 총
 14 KiB가 비어 있어도 연속된 12 KiB 요청을 처리할 수 없다. 이렇게 할당된 구간 바깥의 빈 공간이 흩어지는 현상이 **외부 단편화**다.
 
-**공식
-문서** [OSTEP · 동적 재배치의 고정 슬롯과 내부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) · [OSTEP · 가변 크기 할당과 외부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf)
-
 ## 5. 가상 메모리
 
 가상 메모리는 프로그램이 사용하는 주소와 실제 물리 메모리의 배치를 분리한다. 서로 다른 주소 공간의 같은 가상 주소를 다른 프레임에 연결해 격리할 수 있고, 공유 메모리처럼 함께 쓸 데이터는 서로 다른 주소 공간에
@@ -67,9 +55,6 @@ KiB가 **내부 단편화**다.
 실제 프레임을 할당할 수 있다. 따라서 가상 주소 범위를 확보한 크기와 RAM에 상주하는 크기는 따로 봐야 한다.
 
 ![프로세스가 익명 가상 범위를 확보한 뒤 처음 쓴 페이지에 실제 프레임이 할당되는 흐름](image/04_demand_allocate_anonymous_frames_on_write.png)
-
-**공식
-문서** [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 프로세스 주소 공간](https://docs.kernel.org/mm/process_addrs.html) · [Linux 익명 메모리](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory)
 
 ## 6. 페이징과 주소 변환
 
@@ -96,9 +81,6 @@ MMU는 주소 변환 정보를 캐시하는 **TLB**(Translation Lookaside Buffer
 
 예시 페이지 프레임 매핑에서 가상 페이지 번호가 바뀌고 오프셋이 유지되는 과정이다.
 
-**공식
-문서** [OSTEP · 페이징과 주소 변환](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) · [Linux 페이지 테이블](https://docs.kernel.org/mm/page_tables.html) · [Intel SDM Vol. 3A · Caching Translation Information](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf) · [OSTEP · Multi-level Page Tables](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf)
-
 ## 7. 가상 메모리 접근 권한
 
 메모리 보호에서는 읽기(R), 쓰기(W), 명령어 실행(X)을 구분한다. Linux의 `mprotect()`는 이러한 접근 유형을 매핑 권한으로 지정하며, 실제 하드웨어에서 권한이 서로 독립적인지는 아키텍처와 설정에
@@ -113,11 +95,11 @@ MMU는 주소 변환 정보를 캐시하는 **TLB**(Translation Lookaside Buffer
 (COW) 때문에 읽기 전용으로 둔 페이지에 허용된 쓰기가 발생하면, 커널은 쓰기 가능한 매핑을 준비한다. 사용자 주소가 매핑되지 않았거나 매핑이 해당 접근을 허용하지 않으면 Linux는 현재 스레드에
 `SIGSEGV`를 전달한다.
 
-Linux에서 RSS는 상주 메모리 크기를 나타내며, `getrusage()`는 페이지 폴트를 I/O 필요 여부에 따라 minor와 major로 센다. 두 지표의 해석
-예시는 [메모리 관리와 가상 메모리 면접 문서](<../면접 자료/운영체제/04_memory_management_and_virtual_memory.md>)에 있다.
+Linux에서 RSS는 상주 메모리 크기를 나타내며, `getrusage()`는 페이지 폴트를 I/O 필요 여부에 따라 minor와 major로 센다.
 
-**공식 문서** [Linux
-`mprotect(2)`](https://man7.org/linux/man-pages/man2/mprotect.2.html) · [Intel SDM Vol. 3A · Access Rights](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf) · [Linux 페이지 폴트 처리](https://docs.kernel.org/mm/page_tables.html) · [Linux
-`sigaction(2)` · SEGV_MAPERR와 SEGV_ACCERR](https://man7.org/linux/man-pages/man2/sigaction.2.html) · [Linux
-`/proc` · VmRSS](https://docs.kernel.org/filesystems/proc.html) · [Linux
-`getrusage(2)`](https://man7.org/linux/man-pages/man2/getrusage.2.html)
+> **공식
+> 문서** [Linux 메모리 관리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux 페이지 테이블](https://docs.kernel.org/mm/page_tables.html) · [GNU 어셈블러 · x86 메모리 참조](https://sourceware.org/binutils/docs/as/i386_002dMemory.html) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [OSTEP · 동적 재배치](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) · [x86-64 psABI · 위치 독립 코드 모델](https://gitlab.com/x86-psABIs/x86-64-ABI/-/blob/master/x86-64-ABI/low-level-sys-info.tex) · [IBM System/360 FORTRAN 프로그래머 가이드 · Linkage Editor Overlay Feature](https://bitsavers.computerhistory.org/pdf/ibm/360/fortran/GC28-6817-2_OS360_FORTRAN_IV_G_and_H_Programmers_Guide_197006.pdf) · [Ritchie·Thompson · The UNIX Time-Sharing System, V. Processes and Images](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/cacm.html) · [Linux 익명 메모리](https://docs.kernel.org/admin-guide/mm/concepts.html#anonymous-memory) · [Linux 메모리 회수](https://docs.kernel.org/admin-guide/mm/concepts.html#reclaim) · [OSTEP · 동적 재배치의 고정 슬롯과 내부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf) · [OSTEP · 가변 크기 할당과 외부 단편화](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-freespace.pdf) · [Linux 프로세스 주소 공간](https://docs.kernel.org/mm/process_addrs.html) · [OSTEP · 페이징과 주소 변환](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf) · [Intel SDM Vol. 3A · Caching Translation Information](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf) · [OSTEP · Multi-level Page Tables](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-smalltables.pdf) · [Linux
+> `mprotect(2)`](https://man7.org/linux/man-pages/man2/mprotect.2.html) · [Intel SDM Vol. 3A · Access Rights](https://cdrdv2-public.intel.com/929359/253668-093-sdm-vol-3a.pdf) · [Linux 페이지 폴트 처리](https://docs.kernel.org/mm/page_tables.html) · [Linux
+> `sigaction(2)` · SEGV_MAPERR와 SEGV_ACCERR](https://man7.org/linux/man-pages/man2/sigaction.2.html) · [Linux
+> `/proc` · VmRSS](https://docs.kernel.org/filesystems/proc.html) · [Linux
+> `getrusage(2)`](https://man7.org/linux/man-pages/man2/getrusage.2.html)

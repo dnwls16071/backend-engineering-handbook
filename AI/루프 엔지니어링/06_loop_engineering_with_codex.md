@@ -1,7 +1,7 @@
 # Loop Engineering과 Codex
 
-[5번 문서](<../검증 엔지니어링/05_verification_engineering_with_codex.md>)에서는 변경을 받아들일 증거를 정했다. 6번 문서에서는 그 증거로 다음
-시도를 결정하고, 여러 회차를 어디서 끝낼지 설계한다. Codex 명령 중심의 요약은 [Codex 루프 엔지니어링](../codex/13_loop_engineering_with_codex.md)에도 있다.
+변경을 검증한 결과를 바탕으로 다음
+시도를 결정하고, 여러 회차를 어디서 끝낼지 설계한다.
 
 ## 1. 빅테크 엔지니어들이 말하는 Loop Engineering
 
@@ -13,9 +13,6 @@ OpenAI의 **Performance Factory**는 이를 운영에 적용했다. 성능 알�
 
 Codex에서 사람이 시작하는 단일 장기 작업은 CLI의 `/goal`에 결과와 확인 방법을 적어 진행할 수 있다. 스케줄이나 CI 이벤트로 여러 실행을 연결해야 한다면 외부 실행기가 `codex exec`를
 호출하고 검사 결과에 따라 재시도·보류·종료를 결정하는 구조를 쓸 수 있다.
-
-**공식
-문서** [Anthropic · Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops) · [OpenAI Cookbook · Build iterative repair loops with Codex](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [OpenAI · Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) · [OpenAI · Codex 장기 작업](https://learn.chatgpt.com/docs/long-running-work?surface=cli) · [OpenAI · 비대화형 실행](https://learn.chatgpt.com/docs/non-interactive-mode)
 
 ## 2. 루프 설계 체크리스트 4가지
 
@@ -29,9 +26,6 @@ Codex에서 사람이 시작하는 단일 장기 작업은 CLI의 `/goal`에 결
 
 `/goal`에 목표를 설정해도 권한과 승인 정책은 그대로 적용된다. 별도 워크트리마다 실험 대상과 기록을 분리하고, 성능을 비교할 때는 동일한 측정 환경을 사용한다. 같은 머신에서 성능 측정을 동시에 돌리면 서로의
 자원 사용이 결과에 섞일 수 있으므로 탐색과 최종 측정을 분리한다.
-
-**공식
-문서** [OpenAI · Long-running work](https://learn.chatgpt.com/docs/long-running-work?surface=cli) · [OpenAI Cookbook · 반복 기록과 종료 조건](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex#generalize-to-a-continuous-loop) · [OpenAI · 비대화형 실행](https://learn.chatgpt.com/docs/non-interactive-mode) · [OpenAI · Git worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) · [Karpathy · autoresearch 실험 명세](https://github.com/karpathy/autoresearch/blob/master/program.md)
 
 ## 3. 목표를 수치로 나타내기 어려울 때
 
@@ -50,9 +44,6 @@ Codex에 구현을 맡기고 검토는 별도 세션에서 수행할 수 있다.
 직접 측정이 느리거나 흔들릴 때는 대리 지표로 짧은 루프를 만들 수 있다. 예를 들어 요청당 DB 쿼리 수를 실험 중 확인하고, 실제 쿼리 비용과 사용자 응답 시간도 별도로 측정한다. 쿼리 수가 줄어도 응답 시간이
 개선되지 않는다면 채택 근거를 다시 확인한다.
 
-**공식
-문서** [OpenAI · Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenAI Cookbook · 검토·수정·검증](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [Anthropic · 성능 대리 지표와 실측](https://claude.dev/blog/how-we-made-claude-ai-faster/)
-
 ## 4. Anthropic이 2주 만에 핵심 사용자 경험을 약 3배 개선한 방법
 
 Anthropic은 2026년 8월 2주간의 스프린트에서 claude.ai와 데스크톱 앱의 핵심 사용자 경험을 약 3배 빠르게 만들었다고 보고했다. 앱 시작, 대화 시작·열기, 메시지 전송을 중심으로 13개 측정
@@ -67,9 +58,6 @@ Anthropic은 2026년 8월 2주간의 스프린트에서 claude.ai와 데스크�
 
 Codex로 옮길 때도 피드백을 두 단계로 둔다. 로컬에서는 짧은 벤치마크로 후보를 좁히고, 테스트와 같은 환경에서의 반복 측정으로 후보를 채택한다. 출시를 맡은 팀은 실제 트래픽의 지표를 확인하고 다음 탐색과 회귀
 검사에 반영한다.
-
-**공식
-문서** [Anthropic · How we made claude.ai 3x faster in two weeks](https://claude.dev/blog/how-we-made-claude-ai-faster/) · [OpenAI · Codex로 성능 회귀 조사와 배포 후 확인](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/)
 
 ## 5. 밤새 실행하는 코드 최적화 루프
 
@@ -98,5 +86,5 @@ Codex로 옮길 때도 피드백을 두 단계로 둔다. 로컬에서는 짧은
 시간을 강제로 제한하거나 실행 증거를 자동 수집할 때는 외부 실행기가 `codex exec --json`의 이벤트를 기록하고 자체 타이머와 검증 명령으로 다음 회차를 판단할 수 있다. 아침에는 채택 후보를 동일한
 환경에서 다시 측정하고, diff와 정확성 테스트를 확인한 뒤 검토에 올린다.
 
-**공식
-문서** [OpenAI · Speeding up agentic workflows with WebSockets](https://openai.com/index/speeding-up-agentic-workflows-with-websockets/) · [GPU MODE · QR v2 대회 결과](https://www.gpumode.com/leaderboard/774?tab=rankings) · [OpenAI · Long-running work](https://learn.chatgpt.com/docs/long-running-work?surface=cli) · [OpenAI · 비대화형 실행과 JSONL](https://learn.chatgpt.com/docs/non-interactive-mode) · [Sankalp · Codex 실험 기록](https://sankalp.bearblog.dev/autoresearch/)
+> **공식
+> 문서** [Anthropic · Getting started with loops](https://claude.com/resources/articles/getting-started-with-loops) · [OpenAI Cookbook · Build iterative repair loops with Codex](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [OpenAI · Performance Factory](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) · [OpenAI · Codex 장기 작업](https://learn.chatgpt.com/docs/long-running-work?surface=cli) · [OpenAI · 비대화형 실행](https://learn.chatgpt.com/docs/non-interactive-mode) · [OpenAI · Long-running work](https://learn.chatgpt.com/docs/long-running-work?surface=cli) · [OpenAI Cookbook · 반복 기록과 종료 조건](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex#generalize-to-a-continuous-loop) · [OpenAI · Git worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) · [Karpathy · autoresearch 실험 명세](https://github.com/karpathy/autoresearch/blob/master/program.md) · [OpenAI · Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [Anthropic · Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) · [OpenAI Cookbook · 검토·수정·검증](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [Anthropic · 성능 대리 지표와 실측](https://claude.dev/blog/how-we-made-claude-ai-faster/) · [Anthropic · How we made claude.ai 3x faster in two weeks](https://claude.dev/blog/how-we-made-claude-ai-faster/) · [OpenAI · Codex로 성능 회귀 조사와 배포 후 확인](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/) · [OpenAI · Speeding up agentic workflows with WebSockets](https://openai.com/index/speeding-up-agentic-workflows-with-websockets/) · [GPU MODE · QR v2 대회 결과](https://www.gpumode.com/leaderboard/774?tab=rankings) · [OpenAI · 비대화형 실행과 JSONL](https://learn.chatgpt.com/docs/non-interactive-mode) · [Sankalp · Codex 실험 기록](https://sankalp.bearblog.dev/autoresearch/)

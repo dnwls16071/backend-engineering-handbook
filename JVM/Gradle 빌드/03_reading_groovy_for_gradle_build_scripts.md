@@ -11,9 +11,6 @@ println 'Hello, Groovy'
 
 ![groovy Hello.groovy는 호환 JDK와 설치한 Groovy CLI에서 실행된다. build.gradle은 Gradle이 배포판에 포함된 Groovy DSL 런타임에서 빌드 모델을 설정하는 데 사용한다.](image/03_gradle_standalone_groovy_vs_build_dsl_runtime.png)
 
-**공식
-문서** [Apache Groovy · Install Groovy](https://groovy-lang.org/install.html) · [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html)
-
 ## 2. 변수, 문자열, 리스트와 맵
 
 `def`로 변수를 선언하거나 `int`, `String`처럼 타입을 명시한다. 작은따옴표 문자열은 치환을 하지 않으며, 큰따옴표 문자열에서 보간을 사용하면 `GString`이 될 수 있다. 리스트는
@@ -31,9 +28,6 @@ println phases[0]
 ```
 
 ![options.name과 options.port가 GString 보간에 들어가 catalog:8080을 만든다. phases[0]은 compile을 찾는다. 보간 문자열을 String 키로 쓸 때는 toString으로 맞출 수 있다.](image/03_gradle_groovy_interpolation_map_and_list_values.png)
-
-**공식
-문서** [Groovy 4.0.33 · Syntax](https://docs.groovy-lang.org/4.0.33/html/documentation/core-syntax.html) · [Groovy 4.0.33 · Semantics](https://docs.groovy-lang.org/4.0.33/html/documentation/core-semantics.html)
 
 ## 3. 메서드, 클래스, 조건과 반복
 
@@ -61,9 +55,6 @@ if (tasks) {
 
 ![Groovy Truth에서 빈 리스트면 반복이 실행되지 않는다. 목록에 두 Task 이름이 있으면 메서드의 마지막 보간 표현식이 반환되어 app:compileJava와 app:test가 출력된다.](image/03_gradle_groovy_truth_and_implicit_method_return.png)
 
-**공식
-문서** [Groovy 4 · Object Orientation](https://docs.groovy-lang.org/docs/groovy-4.0.24/html/documentation/core-object-orientation.html) · [Groovy 4.0.33 · Semantics](https://docs.groovy-lang.org/4.0.33/html/documentation/core-semantics.html) · [Apache Groovy · Closures](https://docs.groovy-lang.org/latest/html/documentation/core-closures.html)
-
 ## 4. 클로저와 Gradle DSL 연결하기
 
 `repositories { mavenCentral() }`에서 중괄호는 Groovy 클로저다. Gradle은 이 설정 클로저를 통해 저장소 구성 모델을 설정하며, `dependencies`나
@@ -71,5 +62,5 @@ if (tasks) {
 
 ![프로젝트의 repositories 블록은 RepositoryHandler, dependencies는 DependencyHandler의 모델을 설정한다. tasks.register의 구성 클로저는 등록한 Task가 필요할 때 적용된다.](image/03_gradle_groovy_closure_receivers_for_dsl.png)
 
-**공식
-문서** [Apache Groovy · Closures](https://docs.groovy-lang.org/latest/html/documentation/core-closures.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle · Declaring Dependencies](https://docs.gradle.org/current/userguide/declaring_dependencies.html) · [Gradle DSL · Project](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html) · [Gradle · Avoiding Unnecessary Task Configuration](https://docs.gradle.org/current/userguide/task_configuration_avoidance.html)
+> **공식
+> 문서** [Apache Groovy · Install Groovy](https://groovy-lang.org/install.html) · [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Groovy 4.0.33 · Syntax](https://docs.groovy-lang.org/4.0.33/html/documentation/core-syntax.html) · [Groovy 4.0.33 · Semantics](https://docs.groovy-lang.org/4.0.33/html/documentation/core-semantics.html) · [Groovy 4 · Object Orientation](https://docs.groovy-lang.org/docs/groovy-4.0.24/html/documentation/core-object-orientation.html) · [Apache Groovy · Closures](https://docs.groovy-lang.org/latest/html/documentation/core-closures.html) · [Gradle · Declaring Dependencies](https://docs.gradle.org/current/userguide/declaring_dependencies.html) · [Gradle DSL · Project](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html) · [Gradle · Avoiding Unnecessary Task Configuration](https://docs.gradle.org/current/userguide/task_configuration_avoidance.html)

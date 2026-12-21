@@ -1,6 +1,6 @@
 # Valkey Data Structures for Application Features
 
-필요한 조회·갱신 형태에 맞춰 자료구조를 고른다. 아래 명령은 [단일 노드](01_valkey_fundamentals_and_command_execution.md)의 `vk`로 실행한다.
+필요한 조회·갱신 형태에 맞춰 자료구조를 고른다. 아래 명령은 셸 함수 `vk() { docker exec valkey-lab valkey-cli --raw "$@"; }`를 정의한 뒤 실행한다.
 
 ## 1. 장바구니와 세션
 
@@ -19,7 +19,7 @@ vk TTL lab:session:demo
 ```
 
 String의 JSON 객체는 전체 교체가 간단하고 Hash는 필드 단위로 읽고 고치기 좋다. `HSET`으로 기존 Hash에 값을 쓰면 키 수준 TTL이 유지된다. 활동이 있을 때 세션의 수명을 다시 늘리는
-정책이라면 `EXPIRE`를 별도로 실행한다. [Hashes](https://valkey.io/topics/hashes/) · [EXPIRE](https://valkey.io/commands/expire/)
+정책이라면 `EXPIRE`를 별도로 실행한다.
 
 ## 2. 찜 목록과 기간별 인기 순위
 
@@ -37,7 +37,7 @@ vk ZRANGE lab:ranking:2026-11-20 0 9 REV WITHSCORES
 
 랭킹 키에 기간을 포함하면 날짜별 순위를 독립적으로 관리할 수 있다. 일별 키는 업무 시간대 기준으로 만들고, 기간이 끝난 뒤 보존 시각도 그 기준으로 정한다. 위 TTL은 첫 실행부터 48시간의 실습용 값이다. 한
 멤버를 다시 저장하면 점수를 수정할 수 있으며, 점수가 같을 때는 멤버의 사전식 순서로 비교한다. `REV`에서는 동점 순서도
-역순이다. [Sorted sets](https://valkey.io/topics/sorted-sets/) · [ZRANGE](https://valkey.io/commands/zrange/)
+역순이다.
 
 ## 3. 최근 본 상품과 카운팅
 
@@ -62,9 +62,12 @@ vk PFCOUNT lab:visitors:approx
 
 `INCR`은 이벤트 총량을, Set은 정확한 고유 방문자 수를 센다. HyperLogLog는 멤버 열거 없이 고유 수를 근사하는 용도다. 사용자 ID를 제한된 정수 오프셋으로 매핑할 수 있으면 Bitmap도 사용할
 수 있다. 드문 값에 큰 오프셋이 붙으면 높은 위치까지 메모리가 할당될 수
-있다. [Lists](https://valkey.io/topics/lists/) · [HyperLogLog](https://valkey.io/topics/hyperloglogs/) · [SETBIT](https://valkey.io/commands/setbit/)
+있다.
 
 ![장바구니에는 Hash, 순위에는 Sorted Set, 최근 기록에는 List를 쓰고 총 이벤트와 고유 방문자 수를 분리하는 구조](image/03_valkey_data_structure_selection.png)
 
 그림의
 근거 · [Valkey Hashes](https://valkey.io/topics/hashes/) · [Valkey ZRANGE](https://valkey.io/commands/zrange/) · [Valkey Lists](https://valkey.io/topics/lists/) · [Valkey Sets](https://valkey.io/topics/sets/) · [Valkey HyperLogLog](https://valkey.io/topics/hyperloglogs/) · [Valkey EXPIRE](https://valkey.io/commands/expire/)
+
+> **공식
+> 문서** [Hashes](https://valkey.io/topics/hashes/) · [EXPIRE](https://valkey.io/commands/expire/) · [Sorted sets](https://valkey.io/topics/sorted-sets/) · [ZRANGE](https://valkey.io/commands/zrange/) · [Lists](https://valkey.io/topics/lists/) · [HyperLogLog](https://valkey.io/topics/hyperloglogs/) · [SETBIT](https://valkey.io/commands/setbit/) · [Valkey Hashes](https://valkey.io/topics/hashes/) · [Valkey ZRANGE](https://valkey.io/commands/zrange/) · [Valkey Lists](https://valkey.io/topics/lists/) · [Valkey Sets](https://valkey.io/topics/sets/) · [Valkey HyperLogLog](https://valkey.io/topics/hyperloglogs/) · [Valkey EXPIRE](https://valkey.io/commands/expire/)

@@ -16,7 +16,7 @@ JPA와 인메모리 구현은 같은 출력 계약을 만족할 수
 
 패키지명이나 인터페이스 개수보다 경계를 건너는 타입이 중요하다. 입력 포트는 가입 명령과 결과를 정의한다. 출력 포트는 가입에 필요한 조회와 저장 능력을 표현한다. 컨트롤러의 요청 객체와 JPA의 조회 타입은 각
 어댑터에서 변환한다. 하나의 목적을 수행하는 관련 작업은 한 포트로 묶을 수
-있다. [포트와 어댑터 개요](<../../시스템 설계/아키텍처 패턴/09_decoupling_business_logic_from_technology_with_ports_and_adapters.md>)
+있다.
 
 ## 2. 회원 가입의 책임 나누기
 
@@ -30,7 +30,7 @@ JPA와 인메모리 구현은 같은 출력 계약을 만족할 수
 
 유스케이스의 요청 명령에는 업무 입력만 담는다. 필수 값과 문자열 형식은 요청 경계에서 검사할 수 있고, 도메인은 언제 호출하더라도 불변식을 지킨다. 이메일 중복에 대한 사전 조회는 빠른 피드백을 주지만, 두
 트랜잭션이 동시에 통과할 수 있다. 업무에서 정한 이메일 비교 기준과 맞는 DB 유일 제약을 적용하고, 해당 제약 위반을 중복 이메일 결과로
-변환한다. [Spring Bean Validation](https://docs.spring.io/spring-framework/reference/core/validation/beanvalidation.html) · [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/)
+변환한다.
 
 ## 3. 변경과 테스트의 경계
 
@@ -43,6 +43,7 @@ JPA와 인메모리 구현은 같은 출력 계약을 만족할 수
 | 저장 어댑터 통합 테스트 | 실제 매핑, DB 제약, 동시 가입, 커밋 경계                   |
 | 웹 테스트               | HTTP 요청에서 명령으로 변환한 값, 상태 코드와 오류 계약    |
 
-인메모리 어댑터는 업무 흐름을 빠르게 확인하는 데 유용하다. DB 제약 위반이 flush나 commit에서 드러나는 시점은 실제 영속 어댑터와 함께 검증한다. 식별자와 매핑
-선택은 [04번](04_jpa_mapping_and_entity_identity_in_domain_models.md), HTTP
-계약은 [06번](06_designing_web_api_adapters_and_error_contracts.md)에서 다룬다.
+인메모리 어댑터는 업무 흐름을 빠르게 확인하는 데 유용하다. DB 제약 위반이 flush나 commit에서 드러나는 시점은 실제 영속 어댑터와 함께 검증한다.
+
+> **공식
+> 문서** [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2) · [Spring Bean Validation](https://docs.spring.io/spring-framework/reference/core/validation/beanvalidation.html) · [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/)

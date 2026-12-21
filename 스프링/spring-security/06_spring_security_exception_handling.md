@@ -17,18 +17,15 @@
 
 ![ExceptionTranslationFilter는 AuthenticationException이나 익명·기억하기 인증 요청에서 발생한 AccessDeniedException을 인증 진입점에 넘긴다. 충분히 인증된 요청에서 권한이 부족해 AccessDeniedException이 발생하면 접근 거부 처리기로 넘긴다.](image/06_security_exception_routing.png)
 
-**공식
-문서** [Spring Security 6.5 API · ExceptionTranslationFilter](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/web/access/ExceptionTranslationFilter.html) · [Spring Security 6.5 · Handling Security Exceptions](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html) · [Spring Security 6.5 · CSRF 처리](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html)
-
 ## 2. 브라우저와 API의 응답 맞추기
 
 `http.exceptionHandling(...)`에서 진입점과 접근 거부 처리기를 설정할 수 있다. 브라우저 체인에서는 로그인 화면으로 보내고, 기계가 호출하는 API 체인에서는 계약에 맞는 상태 코드와 짧은
 오류 본문을 반환할 수 있다. 카탈로그 API의 응답을 확인할 때는 인증 수단이 부족한 요청과 이미 인증했지만 권한이 부족한 요청을 각각 테스트한다.
 
 MVC의 `@ControllerAdvice`는 컨트롤러 처리 경로의 예외를 다룬다. 디스패처에 들어가기 전에 서블릿 필터에서 종료된 요청은 필터 체인에 연결된 처리기가 응답을
-만든다. [Spring MVC API 예외 처리](../spring-mvc/15_spring_mvc_api_exception_handling.md)
+만든다.
 
 ![브라우저 로그인 체인의 리다이렉트와 HTTP Basic API 체인의 401 챌린지를 비교한 예시](image/06_browser_and_api_auth_responses.png)
 
-**공식
-문서** [Spring Security 6.5 · HTTP Basic](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/basic.html) · [Spring Security 6.5 API · HttpSecurity](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/config/annotation/web/builders/HttpSecurity.html) · [Spring Security 6.5 · Servlet Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html)
+> **공식
+> 문서** [Spring Security 6.5 API · ExceptionTranslationFilter](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/web/access/ExceptionTranslationFilter.html) · [Spring Security 6.5 · Handling Security Exceptions](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html) · [Spring Security 6.5 · CSRF 처리](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [Spring Security 6.5 · HTTP Basic](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/basic.html) · [Spring Security 6.5 API · HttpSecurity](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/config/annotation/web/builders/HttpSecurity.html) · [Spring Security 6.5 · Servlet Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html)

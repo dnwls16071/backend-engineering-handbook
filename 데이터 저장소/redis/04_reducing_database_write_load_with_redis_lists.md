@@ -7,7 +7,7 @@
 
 좋아요 데이터를 어떻게 사용할지 먼저 정하면 필요한 자료구조가 좁혀진다. 카운터만 증가시키려면 String의 `INCR`이 간단하다. 각 요청의 사용자와 게시물을 보존해 워커가 순서대로 처리하려면 List를 사용할
 수 있다. 여러 소비자 그룹의 진행 위치와 미확인 작업을 관리하려면 Streams를
-고려한다. [Redis 자료구조](01_redis_data_structures_and_usage_patterns.md) · [Pub/Sub과 Streams](02_redis_pub_sub_and_streams_messaging_patterns.md)
+고려한다.
 
 | List 명령 | 작업 큐에서의 역할                                                                  |
 |-----------|-------------------------------------------------------------------------------------|
@@ -26,9 +26,6 @@ LRANGE lab:likes:list-demo 0 -1
 대기 목록에서 처리 중인 목록으로 옮긴다.
 
 ![좋아요 건수만 세면 INCR를 쓰고 원본 이벤트가 필요하면 List 또는 Streams를 쓰는 흐름 비교](image/04_choose_counter_list_or_stream_for_likes.png)
-
-**공식
-문서** [Redis Lists](https://redis.io/docs/latest/develop/data-types/lists/) · [LRANGE](https://redis.io/docs/latest/commands/lrange/) · [LPOP](https://redis.io/docs/latest/commands/lpop/) · [LMOVE](https://redis.io/docs/latest/commands/lmove/) · [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) · [INCR](https://redis.io/docs/latest/commands/incr/)
 
 ## 2. 좋아요 이벤트를 모아 워커에 배정하기
 
@@ -49,9 +46,6 @@ LRANGE lab:likes:processing 0 -1
 사용한다면 처리 중인 이벤트의 소유자와 남은 유효 시간을 기록해 회수 대상을 구분한다.
 
 ![API가 이벤트를 ready의 오른쪽에 넣고 워커가 왼쪽부터 processing으로 옮겨 배치하는 흐름](image/04_claim_like_events_from_ready_list.png)
-
-**공식
-문서** [RPUSH](https://redis.io/docs/latest/commands/rpush/) · [LMOVE의 처리 목록 패턴](https://redis.io/docs/latest/commands/lmove/)
 
 ## 3. 배치로 저장하고 게시물별 카운터 갱신하기
 
@@ -95,9 +89,6 @@ SELECT like_count FROM post_like_counts WHERE post_id = 42;
 
 ![PostgreSQL에서 중복 좋아요를 건너뛰고 실제 삽입 행만 게시물별로 세어 카운터를 갱신하는 순서](image/04_insert_new_likes_and_update_post_counts.png)
 
-**공식
-문서** [PostgreSQL INSERT, ON CONFLICT, RETURNING](https://www.postgresql.org/docs/current/sql-insert.html) · [데이터를 변경하는 WITH 절](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING)
-
 ## 4. DB 커밋 이후 확인하고 중단된 작업 회수하기
 
 DB 커밋이 끝나면 `LREM`으로 처리 목록에서 해당 이벤트를 제거한다. 같은 JSON 문자열을 써야 하므로 워커는 Redis에서 받은 원본 값을 보관한다.
@@ -128,5 +119,5 @@ LLEN lab:likes:processing
 
 ![좋아요 이벤트는 Redis ready에서 processing으로 LMOVE하고 워커가 PostgreSQL에 반영한다. 커밋 후 원본으로 LREM한다. 커밋 직후 워커가 중단되면 원본을 회수해 재처리하며, 같은 게시물과 사용자의 좋아요는 중복 삽입되지 않아 집계가 유지된다.](image/04_list_queue_commit_and_recovery.png)
 
-**공식
-문서** [LREM](https://redis.io/docs/latest/commands/lrem/) · [Redis 영속화](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [Redis LMOVE 작업 큐 패턴](https://redis.io/docs/latest/commands/lmove/) · [PostgreSQL INSERT](https://www.postgresql.org/docs/current/sql-insert.html)
+> **공식
+> 문서** [Redis Lists](https://redis.io/docs/latest/develop/data-types/lists/) · [LRANGE](https://redis.io/docs/latest/commands/lrange/) · [LPOP](https://redis.io/docs/latest/commands/lpop/) · [LMOVE](https://redis.io/docs/latest/commands/lmove/) · [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) · [INCR](https://redis.io/docs/latest/commands/incr/) · [RPUSH](https://redis.io/docs/latest/commands/rpush/) · [LMOVE의 처리 목록 패턴](https://redis.io/docs/latest/commands/lmove/) · [PostgreSQL INSERT, ON CONFLICT, RETURNING](https://www.postgresql.org/docs/current/sql-insert.html) · [데이터를 변경하는 WITH 절](https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-MODIFYING) · [LREM](https://redis.io/docs/latest/commands/lrem/) · [Redis 영속화](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [Redis LMOVE 작업 큐 패턴](https://redis.io/docs/latest/commands/lmove/) · [PostgreSQL INSERT](https://www.postgresql.org/docs/current/sql-insert.html)

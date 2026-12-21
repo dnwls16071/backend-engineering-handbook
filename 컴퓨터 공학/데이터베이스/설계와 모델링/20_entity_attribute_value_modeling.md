@@ -12,7 +12,8 @@ EAV는 가변 속성을 엔티티와 속성 정의를 참조하는 값 행으로
 
 ## 1. 속성 정의와 값의 종류 검증하기
 
-실습 환경은 MySQL 8.4(InnoDB)다. 상품은 속성당 값 하나를 가지며, 속성은 카테고리 하나에만 속한다. 값 테이블의 복합 외래 키는 상품과 속성 정의의 카테고리가 같은지, 정의에 저장한 값의 종류가 일치하는지 검사한다. `CHECK`는 값 행에서 그 종류에 해당하는 열만 채우도록 제한한다. [MySQL 복합 외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL 행 단위 CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+실습 환경은 MySQL 8.4(InnoDB)다. 상품은 속성당 값 하나를 가지며, 속성은 카테고리 하나에만 속한다. 값 테이블의 복합 외래 키는 상품과 속성 정의의 카테고리가 같은지, 정의에 저장한 값의 종류가
+일치하는지 검사한다. `CHECK`는 값 행에서 그 종류에 해당하는 열만 채우도록 제한한다.
 
 ```sql
 CREATE TABLE dd20_products (
@@ -78,14 +79,20 @@ WHERE w.attribute_id = 1 AND w.number_value >= 70
 ORDER BY p.product_id;
 ```
 
-첫 조회는 101의 너비 72.50과 마감 `oak`를 두 행으로 반환한다. 두 가지 속성 조건을 함께 검색하면 상품 101만 나온다. 숫자 검색은 속성 식별자와 숫자 값으로 범위를 좁히는 복합 인덱스를 후보로 삼을 수 있다. [MySQL 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html)
+첫 조회는 101의 너비 72.50과 마감 `oak`를 두 행으로 반환한다. 두 가지 속성 조건을 함께 검색하면 상품 101만 나온다. 숫자 검색은 속성 식별자와 숫자 값으로 범위를 좁히는 복합 인덱스를 후보로 삼을
+수 있다.
 
 ## 2. 제약이 보장하는 경계 확인하기
 
-- 복합 외래 키와 `CHECK`는 존재하는 값 행의 종류와 범위를 검증하는 데 쓸 수 있다. 상품을 게시할 때 필요한 속성 값이 모두 존재하는지는 별도의 쓰기 규칙으로 확인한다. MySQL의 `CHECK`에는 다른 테이블의 열이나 서브쿼리를 넣을 수 없다. [MySQL CHECK 제약의 표현식 범위](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+- 복합 외래 키와 `CHECK`는 존재하는 값 행의 종류와 범위를 검증하는 데 쓸 수 있다. 상품을 게시할 때 필요한 속성 값이 모두 존재하는지는 별도의 쓰기 규칙으로 확인한다. MySQL의 `CHECK`에는 다른
+  테이블의 열이나 서브쿼리를 넣을 수 없다.
 - 속성별 고정 선택지를 강제하려면 가능한 값의 목록을 관계로 두고 그 값을 참조하도록 정의할 수 있다. 값 여러 개가 필요한 속성은 중복 판단 기준과 순서를 정한 뒤 키에 선택지 ID 또는 순번을 포함한다.
-- 속성을 여러 개 조합하면 같은 값 테이블을 여러 번 조인하거나 값을 그룹화해야 한다. 안정적인 핵심 값과 필터가 많은 속성은 전용 열이나 테이블로 두고, 동적으로 추가해야 할 희소 속성에 EAV를 적용할지 검토한다. 엔티티별 속성을 한 번에 읽는 비중이 높다면 [JSON 모델](21_json_data_modeling.md)과 비교한다.
+- 속성을 여러 개 조합하면 같은 값 테이블을 여러 번 조인하거나 값을 그룹화해야 한다. 안정적인 핵심 값과 필터가 많은 속성은 전용 열이나 테이블로 두고, 동적으로 추가해야 할 희소 속성에 EAV를 적용할지
+  검토한다. 엔티티별 속성을 한 번에 읽는 비중이 높다면 JSON 모델과 비교한다.
 
 ![EAV의 상품·정의·값 테이블과 카테고리 및 종류 제약](image/20_database_eav_definitions_and_typed_values.png)
 
 그림의 근거 · [EAV 설계 원 논문](https://pmc.ncbi.nlm.nih.gov/articles/PMC2110957/) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+
+> **공식
+> 문서** [MySQL 복합 외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL 행 단위 CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [MySQL CHECK 제약의 표현식 범위](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)

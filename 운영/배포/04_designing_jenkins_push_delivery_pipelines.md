@@ -10,9 +10,6 @@ Declarative Pipeline에서는 `agent`로 실행 위치를 정하고, `stages`와
 
 ![Jenkins 컨트롤러가 Jenkinsfile의 단계와 에이전트를 정한다. 에이전트가 체크아웃, 테스트, 빌드와 게시를 마친 뒤 검증한 digest로 배포한다. API 반영과 롤아웃 완료, 상품 API 요청 성공을 각각 확인한다.](image/04_delivery_jenkins_pipeline_agent_and_rollout_sequence.png)
 
-**공식
-문서** [Jenkins · Managing Nodes](https://www.jenkins.io/doc/book/managing/nodes/) · [Jenkins · Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Jenkins · Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Kubernetes · kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-
 ## 2. 자격 증명과 에이전트 권한
 
 Jenkins 자격 증명에는 비밀 문자열, 사용자 이름과 비밀번호, 파일, SSH 키 등이 있다. `credentials()` 또는 `withCredentials`로 필요한 단계에만 바인딩한다. 레지스트리 게시용과
@@ -22,9 +19,6 @@ Kubernetes 배포 단계는 허용한 환경의 리소스에 필요한 동작만
 권한과 Kubernetes 리소스 변경 권한은 각각 설정하고 확인한다.
 
 ![Jenkins 자격 증명 저장소의 레지스트리 게시용 자격은 이미지 게시 단계에, 환경별 배포 자격은 Kubernetes 적용 단계에 바인딩한다. Jenkins의 작업 실행 권한과 대상 Kubernetes의 리소스 권한은 따로 설정한다.](image/04_delivery_jenkins_stage_credentials_and_policy_boundaries.png)
-
-**공식
-문서** [Jenkins · Using Credentials](https://www.jenkins.io/doc/book/using/using-credentials/) · [Jenkins · Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins · Credentials Binding](https://www.jenkins.io/doc/pipeline/steps/credentials-binding/) · [Jenkins · Controller Isolation](https://www.jenkins.io/doc/book/security/controller-isolation/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Jenkins · Managing Security](https://www.jenkins.io/doc/book/security/managing-security/)
 
 ## 3. 파라미터와 승인 단계
 
@@ -38,9 +32,6 @@ Jenkins의 인증과 인가는 별개다. 역할 기반 인가 플러그인을 �
 
 승인에 사용한 정보와 배포 성공을 판정하는 지점을 표시했다.
 
-**공식
-문서** [Jenkins · Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Jenkins · Managing Security](https://www.jenkins.io/doc/book/security/managing-security/) · [Jenkins 플러그인 · Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Jenkins 플러그인 · Slack Notification](https://plugins.jenkins.io/slack/)
-
 ## 4. post 블록, Slack 알림과 배포 결과
 
 Declarative Pipeline의 `post`에서는 `success`, `failure`, `aborted`, `always` 등 단계나 전체 파이프라인의 결과에 맞춰 알림과 기록을 남긴다. Slack
@@ -52,5 +43,5 @@ Notification 플러그인을 쓰면 `slackSend`로 결과를 전송할 수 있�
 
 ![Jenkins Declarative Pipeline의 post 조건은 성공, 실패, 중단 결과에 맞춰 동작한다. always는 결과와 무관하게 실행된다. 배포 성공 알림은 롤아웃과 실제 API 스모크 검증을 통과한 뒤 발송하는 예다.](image/04_delivery_jenkins_post_outcomes_and_notifications.png)
 
-**공식
-문서** [Jenkins · Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 플러그인 · Slack Notification](https://plugins.jenkins.io/slack/) · [Jenkins · Credentials Binding](https://www.jenkins.io/doc/pipeline/steps/credentials-binding/) · [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+> **공식
+> 문서** [Jenkins · Managing Nodes](https://www.jenkins.io/doc/book/managing/nodes/) · [Jenkins · Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Jenkins · Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Kubernetes · kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Jenkins · Using Credentials](https://www.jenkins.io/doc/book/using/using-credentials/) · [Jenkins · Credentials Binding](https://www.jenkins.io/doc/pipeline/steps/credentials-binding/) · [Jenkins · Controller Isolation](https://www.jenkins.io/doc/book/security/controller-isolation/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Jenkins · Managing Security](https://www.jenkins.io/doc/book/security/managing-security/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Jenkins 플러그인 · Role-based Authorization Strategy](https://plugins.jenkins.io/role-strategy/) · [Jenkins 플러그인 · Slack Notification](https://plugins.jenkins.io/slack/)

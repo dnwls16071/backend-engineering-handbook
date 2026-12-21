@@ -55,9 +55,12 @@ Sub Filter를 사용하면 필터가 수용 한계에 가까워질 때 새 필�
 
 필터에서 개별 원소를 삭제해야 한다면, Counting Bloom Filter나 Cuckoo Filter의 메모리 사용량과 갱신 비용을 비교한다.
 
-## 공식 문서
+**출처별 확인 항목**
 
-- 초기 수용량, 목표 오탐률, Sub Filter 확장 배수를 설정하는 옵션을 설명한다. [Redis BF.RESERVE](https://redis.io/docs/latest/commands/bf.reserve/)
-- Split을 설계할 때 확인할 키당 비트 오프셋과 크기 제한을 설명한다. [Redis SETBIT](https://redis.io/docs/latest/commands/setbit/)
-- 분할된 키들이 해시 슬롯을 거쳐 어느 샤드로 배치되는지 확인할 수
-  있다. [Redis Cluster 키 분배 명세](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)
+- **Redis BF.RESERVE** 초기 수용량, 목표 오탐률, Sub Filter 확장 배수를 설정하는 옵션을 설명한다.
+- **Redis SETBIT** Split을 설계할 때 확인할 키당 비트 오프셋과 크기 제한을 설명한다.
+- **Redis Cluster 키 분배 명세** 분할된 키들이 해시 슬롯을 거쳐 어느 샤드로 배치되는지 확인할 수
+  있다.
+
+> **공식
+> 문서** [Redis BF.RESERVE](https://redis.io/docs/latest/commands/bf.reserve/) · [Redis SETBIT](https://redis.io/docs/latest/commands/setbit/) · [Redis Cluster 키 분배 명세](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/)

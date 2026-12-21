@@ -46,4 +46,6 @@ class ChainOfResponsibilityExample {
 규칙을 교체할 때 체인의 역할이 분명해진다.
 
 서블릿의 필터 체인은 각 필터가 다음 처리의 실행 여부를 정하는 사례다. 다음 필터 호출 전후에 작업을 수행할 수도 있으므로, 문의 분류 예제처럼 한 처리기에서 종료하는 규칙은 각 체인의 계약에서
-결정한다. [Java Servlet FilterChain](https://docs.oracle.com/javaee/7/api/javax/servlet/FilterChain.html)
+결정한다.
+
+> **공식 문서** [Java Servlet FilterChain](https://docs.oracle.com/javaee/7/api/javax/servlet/FilterChain.html)

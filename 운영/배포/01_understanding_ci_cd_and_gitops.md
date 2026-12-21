@@ -11,9 +11,6 @@ CI(지속적 통합)는 변경을 자주 통합하고 빌드와 테스트로 결
 
 ![소스 커밋에서 빌드와 테스트를 거쳐 검증된 산출물이 만들어진다. 지속적 전달에서는 운영 배포 앞에 승인 단계를 둘 수 있고, 지속적 배포에서는 검증을 통과한 변경이 자동으로 운영에 적용된다.](image/01_delivery_ci_and_production_release_paths.png)
 
-**공식
-문서** [Microsoft Learn · Continuous Integration](https://learn.microsoft.com/en-us/devops/develop/what-is-continuous-integration) · [Jenkins · Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Microsoft Learn · Continuous Delivery](https://learn.microsoft.com/en-us/devops/deliver/what-is-continuous-delivery) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/)
-
 ## 2. Kubernetes가 맡는 제어 루프
 
 서버 호스트에서 배포하는 스크립트는 파일 배치, 프로세스 재시작, 정상 상태 확인을 순서대로 실행할 수 있다. Kubernetes를 사용하는 방식에서는 Deployment로 이미지, 복제본, 업데이트 전략이라는
@@ -21,9 +18,6 @@ CI(지속적 통합)는 변경을 자주 통합하고 빌드와 테스트로 결
 컨트롤러에 맡긴다.
 
 ![배포 작업이 Kubernetes API에 복제본 3개를 선언한다. Deployment 컨트롤러가 ReplicaSet을 조정하고 ReplicaSet 컨트롤러가 Pod 생성을 요청한다. 컨트롤러는 다시 관찰해 선언된 상태와 맞는지 확인한다.](image/01_delivery_kubernetes_deployment_reconciliation_loop.png)
-
-**공식
-문서** [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes · Controllers](https://kubernetes.io/docs/concepts/architecture/controller/) · [Kubernetes · kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/)
 
 ## 3. Push와 Pull에서 바뀌는 실행 주체
 
@@ -40,9 +34,6 @@ GitOps의 네 원칙은 선언적 상태, 버전이 붙은 불변 이력, 자동
 
 원하는 상태를 읽는 곳과 실제 적용 권한을 가진 실행 주체를 비교했다.
 
-**공식
-문서** [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Kubernetes · kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Argo CD · GitOps CD](https://argo-cd.readthedocs.io/en/stable/) · [Argo CD · Architectural Overview](https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [OpenGitOps · GitOps 원칙](https://opengitops.dev/#principles) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/)
-
 ## 4. 도입 상태를 점검하는 기준
 
 - 선언과 이력. 현재 배포 상태를 저장소의 특정 리비전에서 재구성할 수 있는지, 태그가 바뀌어도 같은 digest를 사용할 수 있는지 확인한다.
@@ -51,5 +42,5 @@ GitOps의 네 원칙은 선언적 상태, 버전이 붙은 불변 이력, 자동
 
 ![배포 선언 리비전과 이미지 digest로 현재 상태를 재구성하는지, 적용 권한과 자동 보정 및 삭제 정책을 제어하는지, 이전 선언과 실제 서비스 응답으로 복구를 검증하는지를 확인한다.](image/01_delivery_gitops_adoption_control_checklist.png)
 
-**공식
-문서** [OpenGitOps · GitOps 원칙](https://opengitops.dev/#principles) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Git · git revert](https://git-scm.com/docs/git-revert) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Argo CD · Resource Health](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/)
+> **공식
+> 문서** [Microsoft Learn · Continuous Integration](https://learn.microsoft.com/en-us/devops/develop/what-is-continuous-integration) · [Jenkins · Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Microsoft Learn · Continuous Delivery](https://learn.microsoft.com/en-us/devops/deliver/what-is-continuous-delivery) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes · Controllers](https://kubernetes.io/docs/concepts/architecture/controller/) · [Kubernetes · kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/) · [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Argo CD · GitOps CD](https://argo-cd.readthedocs.io/en/stable/) · [Argo CD · Architectural Overview](https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [OpenGitOps · GitOps 원칙](https://opengitops.dev/#principles) · [Git · git revert](https://git-scm.com/docs/git-revert) · [Argo CD · Resource Health](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/)

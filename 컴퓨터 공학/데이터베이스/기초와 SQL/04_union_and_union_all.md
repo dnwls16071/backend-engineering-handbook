@@ -28,8 +28,6 @@ INSERT INTO lab05_archived_alerts (component_name, priority)
 VALUES ('gateway', 65), ('worker', 70), ('metrics', 10);
 ```
 
-**공식 문서** [집합 연산의 결과 열 이름과 자료형](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html)
-
 ## 2. 필요한 중복 처리 선택하기
 
 | 연산 | 중복 처리 |
@@ -55,8 +53,6 @@ ORDER BY service, score;
 
 `UNION`은 `('gateway', 65)`를 한 행으로 합쳐 5행을 반환하고, `UNION ALL`은 같은 조합을 두 번 유지해 6행을 반환한다. `metrics`는 두 행의 점수가 다르므로 두 결과에 모두 두 번 나온다. 행에 출처 표시를 추가하면 그 값도 중복 비교에 포함된다. 모든 기록을 보존해야 할 때는 `UNION ALL`을 사용하면 중복 제거 작업도 생략된다.
 
-**공식 문서** [UNION 문법](https://dev.mysql.com/doc/refman/8.4/en/union.html) · [DISTINCT와 ALL](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html)
-
 ![UNION과 UNION ALL에서 현재·보관 알림의 중복 처리 비교](image/04_sql_union_duplicates_and_column_positions.png)
 
 그림의 근거 · [집합 연산](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html)
@@ -80,4 +76,5 @@ ORDER BY score DESC, service;
 
 현재 알림에서는 `gateway`가, 보관 알림에서는 `worker`가 가장 높은 점수를 얻는다. 최종 결과는 `('worker', 70)`, `('gateway', 65)` 순서다. 괄호 안의 정렬은 각 쿼리에서 상위 한 행을 고르는 데 사용한다. 마지막 정렬은 선택된 두 행의 표시 순서를 결정한다.
 
-**공식 문서** [집합 연산에서 ORDER BY와 LIMIT 사용](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html)
+> **공식
+> 문서** [집합 연산의 결과 열 이름과 자료형](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [UNION 문법](https://dev.mysql.com/doc/refman/8.4/en/union.html) · [DISTINCT와 ALL](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [집합 연산에서 ORDER BY와 LIMIT 사용](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html)

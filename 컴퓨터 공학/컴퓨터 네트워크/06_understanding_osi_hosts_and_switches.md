@@ -22,18 +22,12 @@ MAC 주소는 링크에서 프레임을 보낼 상대를, IP 주소는 IP 전달
 
 각 필드를 볼 때 어떤 계층의 전달 문제인지 짚을 수 있다.
 
-**공식
-문서** [ITU-T X.200 §7 · OSI 참조 모델](https://www.itu.int/rec/T-REC-X.200-199407-I/en) · [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 9110 §3.4 · HTTP 메시지](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 768 · UDP 데이터그램과 헤더](https://www.rfc-editor.org/rfc/rfc768.html) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [RFC 894 · IPv4의 Ethernet 캡슐화](https://www.rfc-editor.org/rfc/rfc894.html) · [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [RFC 9293 §3.1 · TCP 헤더 형식](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.1)
-
 ## 2. 호스트, 인터페이스, 라우터
 
 호스트는 클라이언트나 서버처럼 통신의 끝점으로 데이터를 만들고 소비하는 시스템이다. 한 호스트가 여러 네트워크 인터페이스와 IP 주소를 가질 수 있다. 웹 서비스 이름은 DNS로 주소를 찾는 데 쓰이며, 소켓이
 바인딩한 주소와 포트는 연결할 끝점을 정한다. 라우터는 여러 네트워크를 이어 IP 패킷을 다음 홉으로 전달한다. 하나의 장비에서 호스트와 라우터 역할이 함께 동작할 수도 있다.
 
 ![클라이언트가 DNS 응답으로 주소를 얻고 라우터를 거쳐 서버 인터페이스의 소켓에 연결하는 흐름](image/06_resolve_service_name_route_and_reach_bound_socket.png)
-
-**공식
-문서** [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [RFC 1034 §5.3.3 · DNS 리졸버의 해석 과정](https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2)
 
 ## 3. 스위치가 프레임을 전달하는 방법과 비용
 
@@ -45,5 +39,5 @@ L2 스위치는 같은 브리지 도메인에서 MAC 주소를 기준으로 프�
 
 ![같은 VLAN에서 스위치가 프레임 전체를 받은 뒤 전달하는 방식과 수신 도중 전달에 착수하는 방식을 비교한 그림](image/06_compare_store_and_forward_with_cut_through.png)
 
-**공식
-문서** [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [Cisco Catalyst · Inter-VLAN Routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html) · [Cisco Nexus 9000 · Configuring Switching Modes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-104x/m-configuring-switching-modes.pdf)
+> **공식
+> 문서** [ITU-T X.200 §7 · OSI 참조 모델](https://www.itu.int/rec/T-REC-X.200-199407-I/en) · [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 9110 §3.4 · HTTP 메시지](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 768 · UDP 데이터그램과 헤더](https://www.rfc-editor.org/rfc/rfc768.html) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [RFC 894 · IPv4의 Ethernet 캡슐화](https://www.rfc-editor.org/rfc/rfc894.html) · [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [RFC 9293 §3.1 · TCP 헤더 형식](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.1) · [RFC 1034 §5.3.3 · DNS 리졸버의 해석 과정](https://www.rfc-editor.org/rfc/rfc1034.html#section-5.3.3) · [Cisco Catalyst · Inter-VLAN Routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html) · [Cisco Nexus 9000 · Configuring Switching Modes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-104x/m-configuring-switching-modes.pdf)

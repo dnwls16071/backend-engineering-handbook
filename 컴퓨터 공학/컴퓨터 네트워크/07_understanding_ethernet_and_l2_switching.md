@@ -8,9 +8,6 @@
 
 ![송신 호스트의 IPv4 데이터그램을 MAC 주소와 EtherType을 포함한 Ethernet 프레임으로 만들어 상대 NIC에 보내는 순서](image/07_carry_ipv4_in_an_ethernet_frame.png)
 
-**공식
-문서** [RFC 894 · IPv4의 Ethernet 캡슐화](https://www.rfc-editor.org/rfc/rfc894.html) · [RFC 9542 §2.1 · 48비트 MAC 식별자](https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1) · [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [Cisco Nexus 9000 · Configuring Switching Modes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-104x/m-configuring-switching-modes.pdf) · [Linux 커널 · NAPI 수신 경로](https://docs.kernel.org/networking/napi.html)
-
 ## 2. L2 스위치가 학습하고 전달하는 순서
 
 1. 스위치는 프레임이 들어온 포트와 출발지 MAC의 관계를 해당 VLAN의 MAC 주소 테이블에 학습한다.
@@ -21,9 +18,6 @@
 ![프레임 헤더의 출발지 MAC으로 A의 포트를 학습한다. 목적지 B를 모를 때 같은 VLAN에 플러딩하고, B의 응답을 받아 B의 포트를 학습한다.](image/07_ethernet_frame_and_mac_learning.png)
 
 MAC 학습에 쓰는 출발지 주소와 전달에 쓰는 목적지 주소를 함께 표시했다.
-
-**공식
-문서** [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [RFC 894 · IPv4의 Ethernet 캡슐화](https://www.rfc-editor.org/rfc/rfc894.html) · [Cisco Nexus 9000 · Configuring Switching Modes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-104x/m-configuring-switching-modes.pdf)
 
 ## 3. LAN, WAN과 브로드캐스트 도메인
 
@@ -37,5 +31,5 @@ LAN과 WAN은 연결 범위와 운영에서 쓰는 구분이다. Ethernet에서 
 
 스위치 한 대에서도 VLAN을 나누면 링크의 브로드캐스트 범위가 갈라진다.
 
-**공식
-문서** [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [RFC 826 · Ethernet 주소 해석](https://www.rfc-editor.org/rfc/rfc826.html) · [RFC 1122 §3.3.1 · 송신 경로 선택](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1) · [Cisco Catalyst · Inter-VLAN Routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html) · [RFC 5737 §3 · IPv4 문서용 주소 대역](https://www.rfc-editor.org/rfc/rfc5737.html#section-3)
+> **공식
+> 문서** [RFC 894 · IPv4의 Ethernet 캡슐화](https://www.rfc-editor.org/rfc/rfc894.html) · [RFC 9542 §2.1 · 48비트 MAC 식별자](https://www.rfc-editor.org/rfc/rfc9542.html#section-2.1) · [Cisco Catalyst · Ethernet MAC Address Learning](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst6500/ios/15-3SY/config_guide/sup2T/15_2_sy_swcg_2T/ethernet_virtual_connection.html) · [Cisco Nexus 9000 · Configuring Switching Modes](https://www.cisco.com/c/en/us/td/docs/dcn/nx-os/nexus9000/104x/configuration/layer-2-switching/cisco-nexus-9000-series-nx-os-layer-2-switching-configuration-guide-104x/m-configuring-switching-modes.pdf) · [Linux 커널 · NAPI 수신 경로](https://docs.kernel.org/networking/napi.html) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [RFC 826 · Ethernet 주소 해석](https://www.rfc-editor.org/rfc/rfc826.html) · [RFC 1122 §3.3.1 · 송신 경로 선택](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1) · [Cisco Catalyst · Inter-VLAN Routing](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html) · [RFC 5737 §3 · IPv4 문서용 주소 대역](https://www.rfc-editor.org/rfc/rfc5737.html#section-3)

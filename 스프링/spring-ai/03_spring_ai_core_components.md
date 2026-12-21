@@ -4,9 +4,6 @@ Spring AI 요청은 `ChatClient`에서 메시지와 옵션을 구성하고, 어�
 
 ![ChatClient가 구성한 요청은 예시 Advisor들을 order에 따라 거쳐 ChatModel로 전달된다. 응답이 돌아올 때는 반대 순서로 처리하며 결과를 텍스트, ChatResponse, Java 타입으로 읽을 수 있다.](image/03_chatclient_advisor_chain_and_result_types.png)
 
-**공식
-문서** [Spring AI · Chat Client](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)
-
 ## 1. 구성 요소별 역할
 
 | 구성 요소         | 역할                                                                                                                                        |
@@ -18,9 +15,6 @@ Spring AI 요청은 `ChatClient`에서 메시지와 옵션을 구성하고, 어�
 | Structured Output | 모델의 출력을 Java 타입으로 변환한다. 형식 변환 후에도 필수 필드와 업무 규칙을 확인한다.                                                    |
 
 ![ChatClient가 메시지와 옵션을 조립하고 Advisor와 모델을 거친 응답을 Java 타입으로 변환한 뒤 검증하는 흐름](image/03_prompt_advisors_and_output_validation.png)
-
-**공식
-문서** [Spring AI · Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html) · [Spring AI · Prompts](https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html) · [Spring AI · 구조화 출력 변환기](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)
 
 ## 2. ChatClient로 결과 읽기
 
@@ -54,5 +48,5 @@ class TicketSummary {
 
 ![ChatClient에서 응답 본문과 전체 메타데이터와 구조화 타입 및 스트림을 호출 계약에 따라 선택하는 흐름](image/03_chatclient_result_reading_paths.png)
 
-**공식
-문서** [Spring AI · ChatClient 결과와 스트리밍](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI · 구조화 출력](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)
+> **공식
+> 문서** [Spring AI · Chat Client](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI · Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html) · [Spring AI · Prompts](https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html) · [Spring AI · 구조화 출력 변환기](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI · ChatClient 결과와 스트리밍](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI · 구조화 출력](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)

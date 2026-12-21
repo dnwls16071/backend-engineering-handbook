@@ -27,13 +27,11 @@ flowchart LR
 **참고
 자료** [Netflix TechBlog · Kafka Inside Keystone Pipeline](https://netflixtechblog.com/kafka-inside-keystone-pipeline-dd5aeabaf6bb) · [Netflix TechBlog · Keystone Real-time Stream Processing Platform](https://netflixtechblog.com/keystone-real-time-stream-processing-platform-a3ee651812a)
 
-**공식 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/)
-
 ## 2. 주문 시스템에 적용해 보기
 
 주문 서비스에서 `OrderConfirmed`를 발행하고, 정산·알림·분석 서비스가 각자의 그룹으로 소비하는 설계를 가정한다. 같은 주문의 상태 변경 순서가 중요하므로 `orderId`를 키로 사용한다. Kafka의
 순서 보장은 파티션 단위다. 동시 발행자가 같은 주문의 상태를 변경할 수 있다면 소비자도 이벤트 버전이나 업무 상태 전이 규칙을
-검사한다. [Kafka로 주문 Saga 구성하기](<../../시스템 설계/마이크로서비스 아키텍처/25_choreographing_order_sagas_with_kafka.md>)
+검사한다.
 
 | 설계 결정 | 주문 시스템에서 확인할 항목                                                                                                         |
 |-----------|-------------------------------------------------------------------------------------------------------------------------------------|
@@ -42,11 +40,7 @@ flowchart LR
 | 처리 위치 | Kafka 안에서 보강·집계하려면 Kafka Streams를, 외부 시스템과 데이터를 옮기려면 Kafka Connect를 검토한다.                             |
 | 복구 범위 | 장애 감지·복구·재처리 시간을 고려해 보관 기간을 정한다. 결제·알림처럼 외부 부작용이 있는 소비자는 이벤트 ID로 중복 반영을 제어한다. |
 
-[Outbox와 CDC](<../../시스템 설계/마이크로서비스 아키텍처/11_distributed_transactions_sagas_and_outbox.md>) · [Kafka Streams 처리 모델](07_kafka_streams_dsl_joins_and_stateful_processing.md) · [Kafka Connect 파이프라인](08_building_and_operating_kafka_connect_pipelines.md)
-
 ![주문 시스템에 적용해 보기 · 주문 변경과 이벤트를 같은 DB 트랜잭션에 저장. 독립 소비자가 처리하며 중복을 제어.](image/09_order_outbox_and_consumers.png)
-
-**공식 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/)
 
 ## 3. 운영 시나리오로 검증하기
 
@@ -58,8 +52,9 @@ flowchart LR
 | 새 분석 모델로 재처리       | 별도 그룹과 목적지로 재처리하고, 사용 가능한 가장 이른 오프셋이 필요한 기간을 포함하는지 확인한다.                                               |
 
 운영 화면에서는 발행 실패율, 파티션별 Lag, 이벤트 시각에서 목적지 반영까지의 지연을 함께 본다. 브로커가 정상이어도 목적지 쓰기 실패로 애플리케이션 처리가 밀릴 수
-있다. [Consumer Lag 확인](05_developing_reliable_kafka_consumer_applications.md#6-컨슈머-lag과-burrow)
+있다.
 
 ![운영 시나리오로 검증하기 · 중복·지연·소비 중단 상황으로 검증. 주문과 후속 상태를 대조.](image/09_validate_event_recovery.png)
 
-**공식 문서** [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/)
+> **공식
+> 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/)

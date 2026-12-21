@@ -6,8 +6,8 @@
 큰 수를 쓰면 기준점과 공개 점을 모두 알아도 원래 비밀 정수를 찾아내기 어렵다.
 
 **ECDH**는 이 성질을 이용하는 키 합의 방식이다. X25519를 예로 들면 민지는 비밀 값 `a`로 공개 값 `A`를 만들고, 준호는 `b`로 `B`를 만든다. 둘은 `A`와 `B`만 교환한다. 민지가
-`X25519(a, B)`로 얻은 결과와 준호가 `X25519(b, A)`로 얻은 결과는 같은 32바이트다. [앞 문서의 RSA 키 전달](07_rsa_key_transport_and_tls_handshake.md)
-에서는 송신자가 파일 키를 만들어 보냈지만 여기서는 둘 다 자기 기기에서 공유 비밀을 계산한다.
+`X25519(a, B)`로 얻은 결과와 준호가 `X25519(b, A)`로 얻은 결과는 같은 32바이트다. RSA 키 전달에서는 송신자가 파일 키를 만들어 보냈지만 여기서는 둘 다 자기 기기에서 공유 비밀을
+계산한다.
 
 ![민지는 자기 비밀 값 a와 준호의 공개 값 B를, 준호는 자기 비밀 값 b와 민지의 공개 값 A를 X25519에 입력해 같은 공유 비밀을 얻는다.](image/09_x25519_key_agreement.png)
 
@@ -16,9 +16,6 @@
 
 ECC의 효율을 볼 때는 같은 보안 강도에서 키 크기를 비교해야 한다. NIST의 고전적 보안 강도 표에서 약 128비트 수준에 해당하는 예는 RSA 모듈러스 3072비트와 ECC P-256이다. 이 표는 키 크기
 비교에 쓰이며, 서명·검증·키 합의에 걸리는 시간은 별도의 측정 대상이다.
-
-**공식
-문서** [NIST FIPS 186-5 §6 · ECDSA](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf) · [RFC 7748 §5 · 곡선 위의 스칼라 곱](https://www.rfc-editor.org/rfc/rfc7748.html#section-5) · [RFC 7748 §6.1 · X25519 키 합의](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1) · [RFC 9846 §2 · TLS 1.3 핸드셰이크](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §7.1 · 키 스케줄](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3) · [NIST SP 800-57 Part 1 Rev. 5 표 2 · 키 길이별 보안 강도](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf#page=68)
 
 ## 2. ECDSA와 Ed25519로 배포 메시지 확인하기
 
@@ -34,8 +31,7 @@ ECC의 효율을 볼 때는 같은 보안 강도에서 키 크기를 비교해�
 공개키는 32바이트이고 서명은 64바이트다. 이름이 비슷한 X25519는 두 기기가 비밀을 합의할 때 쓰고, Ed25519는 메시지에 서명할 때 쓴다.
 
 두 역할은 한 연결 안에서도 구별할 수 있다. 예를 들어 TLS 1.3에서 `x25519`는 `key_share`에 쓸 그룹이고, `ecdsa_secp256r1_sha256`과 `ed25519`는
-`CertificateVerify`에 쓸 수 있는 서명 방식이다. [핸드셰이크 흐름도](08_x509_private_ca_and_tls_handshake.md#4-tls-13-최초-핸드셰이크를-네-단계로-읽기)의
-앞부분에서는 키 합의를, 서버 인증 단계에서는 서명 검증을 찾을 수 있다.
+`CertificateVerify`에 쓸 수 있는 서명 방식이다. 핸드셰이크 초반에는 키 합의를, 서버 인증 단계에서는 서명 검증을 찾을 수 있다.
 
-**공식
-문서** [NIST FIPS 186-5 §6 · ECDSA](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf) · [RFC 8032 §5.1 · Ed25519 키 생성·서명·검증](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1) · [RFC 7748 §6.1 · X25519 키 합의](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1) · [RFC 9846 §4.2.3 · 서명 알고리즘](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.3) · [RFC 9846 §4.2.8 · Key Share](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.8) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3)
+> **공식
+> 문서** [NIST FIPS 186-5 §6 · ECDSA](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf) · [RFC 7748 §5 · 곡선 위의 스칼라 곱](https://www.rfc-editor.org/rfc/rfc7748.html#section-5) · [RFC 7748 §6.1 · X25519 키 합의](https://www.rfc-editor.org/rfc/rfc7748.html#section-6.1) · [RFC 9846 §2 · TLS 1.3 핸드셰이크](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §7.1 · 키 스케줄](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3) · [NIST SP 800-57 Part 1 Rev. 5 표 2 · 키 길이별 보안 강도](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf#page=68) · [RFC 8032 §5.1 · Ed25519 키 생성·서명·검증](https://www.rfc-editor.org/rfc/rfc8032.html#section-5.1) · [RFC 9846 §4.2.3 · 서명 알고리즘](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.3) · [RFC 9846 §4.2.8 · Key Share](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.2.8)

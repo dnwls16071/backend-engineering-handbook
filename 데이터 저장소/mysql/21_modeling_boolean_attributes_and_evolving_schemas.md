@@ -10,9 +10,6 @@
 
 ![논리 모델에서 뜻을 고정 · 계정의 응답·거부·미응답을 서로 다른 상태로 정함. 세 상태를 조회와 통계가 서로 구별하는지 확인.](image/21_distinguish_true_false_and_missing_flags.png)
 
-**공식
-문서** [MySQL의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/problems-with-null.html) · [MySQL CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
-
 ## 2. 물리 모델 선택
 
 | 방식                      | 적합한 경우와 비용                                                                                                                                    |
@@ -22,12 +19,7 @@
 | EAV                       | 속성 정의가 자주 바뀌거나 값이 드문 경우, 엔터티·속성 코드·값을 행으로 둔다. 속성별 자료형과 제약, 여러 속성을 한 번에 검색하는 방법을 설계해야 한다. |
 | JSON 속성                 | 변동이 잦고 주로 엔터티와 함께 읽는 속성 묶음을 한 컬럼에 둔다. 자주 필터링하는 경로는 생성 열 또는 함수 인덱스로 노출할 수 있다.                     |
 
-[Entity-Attribute-Value Modeling](<../../컴퓨터 공학/데이터베이스/설계와 모델링/20_entity_attribute_value_modeling.md>)
-
 ![계정·플래그 정의를 외래 키로 참조하는 플래그 값과 LEFT JOIN 결과의 동의 1, 거부 0, 미응답 NULL](image/21_boolean_flag_rows_and_absence.png)
-
-**공식
-문서** [EAV Modeling Guidelines](https://pmc.ncbi.nlm.nih.gov/articles/PMC2110957/) · [MySQL JSON Data Type](https://dev.mysql.com/doc/refman/8.4/en/json.html) · [MySQL 외래 키](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL LEFT JOIN](https://dev.mysql.com/doc/refman/8.4/en/join.html)
 
 ## 3. 실습 · 명시적 거부와 값의 부재
 
@@ -67,9 +59,6 @@ JSON에 둘 수 있다.
 
 ![실습 · 명시적 거부와 값의 부재 · 계정에 대해 거부 0이 저장된 플래그와 값이 없는 플래그를 준비. 0은 명시적 거부 · NULL 보완 행은 미응답으로 해석.](image/21_distinguish_rejection_from_missing_flag_row.png)
 
-**공식
-문서** [MySQL JOIN Syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [외래 키 규칙](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
-
 ## 4. 스키마 변경을 서비스 배포와 맞추기
 
 새 컬럼이나 테이블을 추가한 뒤 기존 버전의 애플리케이션과 함께 동작하도록 배포한다. 과거 데이터를 작은 배치로 채우고 누락과 값 차이를 검사한 다음 읽기를 전환한다. 이전 형식은 전환이 확인된 뒤 제거한다.
@@ -77,5 +66,5 @@ MySQL에서는 변경 종류에 따라 온라인 DDL의 알고리즘과 잠금 �
 
 ![스키마 변경을 서비스 배포와 맞추기 · 새 값을 읽고 쓸 수 있는 스키마를 먼저 추가. 새 경로를 검증한 뒤 이전 열·읽기 경로 정리.](image/21_migrate_boolean_attributes_in_compatible_order.png)
 
-**공식
-문서** [InnoDB Online DDL Operations](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html) · [Generated Column Index Optimization](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html)
+> **공식
+> 문서** [MySQL의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/problems-with-null.html) · [MySQL CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [EAV Modeling Guidelines](https://pmc.ncbi.nlm.nih.gov/articles/PMC2110957/) · [MySQL JSON Data Type](https://dev.mysql.com/doc/refman/8.4/en/json.html) · [MySQL 외래 키](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL LEFT JOIN](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [MySQL JOIN Syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [외래 키 규칙](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [InnoDB Online DDL Operations](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html) · [Generated Column Index Optimization](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html)

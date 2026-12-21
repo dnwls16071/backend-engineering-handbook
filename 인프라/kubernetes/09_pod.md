@@ -19,9 +19,6 @@
 
 ![앱은 실행 환경의 정보와 Pod의 생명주기를 함께 고려한다 · 필요한 Pod 메타데이터 전달. 종료 신호 전달 후 앱 정리.](image/09_pod_identity_and_lifecycle.png)
 
-**공식
-문서** [Pod 네트워크](https://kubernetes.io/docs/concepts/workloads/pods/) · [Downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
-
 ## 2. Pod phase, 컨테이너 상태와 kubectl의 표시값을 구분한다
 
 | 구분                         | 주요 값                                                                            | 의미                                                      |
@@ -39,9 +36,6 @@
 - Deployment의 Pod처럼 `restartPolicy: Always`인 경우 앱이 종료 코드 `0`으로 끝나도 컨테이너가 다시 시작될 수 있다. 종료 코드만으로 Pod의 최종 상태를 단정하지 않는다.
 
 ![Pod phase가 Running이어도 컨테이너에는 CrashLoopBackOff가 표시되고 Pod Ready는 false일 수 있다. 컨테이너 상태와 마지막 종료 사유, 재시작 횟수를 각각 확인한다.](image/09_pod_phase_container_state_and_readiness.png)
-
-**공식
-문서** [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 ## 3. Downward API로 지원되는 자기 Pod 정보를 주입한다
 
@@ -109,9 +103,6 @@ spec:
 - 이 예시는 API 호출이 필요 없어 ServiceAccount 토큰 자동 마운트를 껐다. **Downward API 자체를 사용하기 위해 Pod 조회 권한을 부여할 필요는 없다.**
 - 앱에서 Pod 정보 확인 API를 제공한다면 필요한 필드만 노출한다. annotation 전체나 실행 환경에 민감한 값이 포함될 수 있다.
 
-**공식
-문서** [Downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) · [ServiceAccount](https://kubernetes.io/docs/concepts/security/service-accounts/) · [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
-
 ## 4. Kubernetes API 조회에는 ServiceAccount와 RBAC를 연결한다
 
 - Downward API가 지원하지 않는 상태나 다른 리소스 정보가 필요하면 Kubernetes API를 조회할 수 있다. 앱이 etcd에 직접 접근하는 방식은 아니다.
@@ -171,9 +162,6 @@ roleRef:
 
 ![Kubernetes API 조회에는 ServiceAccount와 RBAC를 연결한다 · ServiceAccount 자격 증명으로 조회 요청. 허용된 조회 결과 또는 접근 거부 응답.](image/09_service_account_and_api_authorization.png)
 
-**공식
-문서** [ServiceAccount](https://kubernetes.io/docs/concepts/security/service-accounts/) · [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
-
 ## 5. Pod 종료는 요청 경로 변경과 프로세스 종료가 함께 진행된다
 
 - **일반적인 정상 삭제에서는 종료 유예 시간이 시작되고, `preStop`이 있으면 이를 실행한 뒤 기본적으로 SIGTERM을 전달한다.** 앱은 남은 시간 안에 작업을 마무리해야 한다.
@@ -212,9 +200,6 @@ containers:
 - 정상 종료 절차는 OOM 강제 종료나 노드 장애 등에서 항상 실행되는 것이 아니다. 이런 경우에도 중복·재처리가 안전하도록 작업을 설계한다.
 - `--grace-period=0 --force`를 사용하는 강제 삭제는 정상적인 드레인·종료를 보장하지 않는다. API에서 Pod가 사라져도 기존 프로세스의 종료 확인을 기다린 것은 아닐 수 있다.
 
-**공식
-문서** [Pod 종료 절차](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [종료 중 엔드포인트](https://kubernetes.io/docs/tutorials/services/pods-and-endpoint-termination-flow/)
-
 ## 6. Graceful shutdown은 앱의 실제 작업을 정리하는 절차이다
 
 1. 신규 HTTP 요청과 새 작업의 수락을 중단한다.
@@ -239,8 +224,6 @@ spring:
 - SIGTERM에 따른 종료가 `143`으로 관측될 수 있지만 앱·런타임에 따라 다르다. 특정 종료 코드만으로 요청이 정상 완료되었는지 판단하지 않는다.
 
 ![Graceful shutdown은 앱의 실제 작업을 정리하는 절차이다 · 종료 절차 시작 및 신호 전달. 정리 후 프로세스 종료.](image/09_graceful_work_drain.png)
-
-**공식 문서** [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
 
 ## 7. 종료 원인은 상태, 이전 로그와 종료 메시지를 함께 확인한다
 
@@ -273,9 +256,6 @@ kubectl get pod <pod> -n <namespace> \
 
 ![종료 원인은 상태, 이전 로그와 종료 메시지를 함께 확인한다 · 상태와 재시작 횟수 확인. 이전 인스턴스의 로그를 같은 시각의 이벤트와 대조.](image/09_diagnose_container_exit.png)
 
-**공식
-문서** [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Kubernetes · Determine the Reason for Pod Failure](https://kubernetes.io/docs/tasks/debug/debug-application/determine-reason-pod-failure/)
-
 ## 8. 정보 주입과 종료 동작을 실제 요청으로 검증한다
 
 | 확인 상황                   | 기대하는 결과                                                              |
@@ -293,5 +273,5 @@ kubectl get pod <pod> -n <namespace> \
 
 ![정보 주입과 종료 동작을 실제 요청으로 검증한다 · 요청으로 주입된 정보와 현재 동작 확인. 종료 로그와 완료·중단 여부 확인.](image/09_pod_metadata_and_shutdown_test.png)
 
-**공식
-문서** [Downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
+> **공식
+> 문서** [Pod 네트워크](https://kubernetes.io/docs/concepts/workloads/pods/) · [Downward API](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [ServiceAccount](https://kubernetes.io/docs/concepts/security/service-accounts/) · [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Pod 종료 절차](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [종료 중 엔드포인트](https://kubernetes.io/docs/tutorials/services/pods-and-endpoint-termination-flow/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Kubernetes · Determine the Reason for Pod Failure](https://kubernetes.io/docs/tasks/debug/debug-application/determine-reason-pod-failure/)

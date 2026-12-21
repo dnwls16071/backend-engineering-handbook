@@ -11,4 +11,7 @@ PaymentService는 애플리케이션이 소유하는 ExRateProvider를 참조한
 ## 2. DIP와 주입을 각각 확인한다
 
 DIP는 코드 의존 방향을 다루고 DI는 그 규약을 만족하는 객체를 넣는 방법이다. 인터페이스가 인프라 모델을 그대로 노출하거나 서비스가 외부 구현 이름을 알아야 하면 타입 경계를 다시
-확인한다. [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture?trk=public_post_comment-text) · [Spring 6.2 DI](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html)
+확인한다. [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture?trk=public_post_comment-text)
+
+> **공식
+> 문서** [Spring 6.2 DI](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html)

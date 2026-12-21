@@ -29,9 +29,6 @@ values를 사용한다.
 
 ![html_strip이 태그를 제거한 뒤 standard tokenizer가 단어를 분리하고 lowercase가 토큰을 소문자로 바꾼다. 위치를 저장하는 text 필드의 역색인은 용어를 문서 ID와 위치에 연결한다.](image/03_elasticsearch_analyzer_stages_and_postings.png)
 
-**공식
-문서** [텍스트 분석](https://www.elastic.co/docs/manage-data/data-store/text-analysis) · [Analyze API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-analyze) · [언어별 분석기](https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer) · [사용자 지정 분석기](https://www.elastic.co/docs/reference/text-analysis/analysis-custom-analyzer) · [HTML strip character filter](https://www.elastic.co/docs/reference/text-analysis/analysis-htmlstrip-charfilter) · [Index options](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/index-options)
-
 ## 2. 매핑, 필드 타입, 템플릿
 
 아래 템플릿과 상품 데이터를 만들면 이후 검색·페이지네이션·집계 예제에서 `es-catalog` 별칭으로 사용할 수 있다.
@@ -85,9 +82,6 @@ GET /es-catalog/_search
 
 ![카탈로그 텍스트 분석과 역색인, doc values, _source의 차이](image/03_elasticsearch_analysis_postings_and_doc_values.png)
 
-**공식
-문서** [매핑](https://www.elastic.co/docs/manage-data/data-store/mapping) · [Multi-fields](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/multi-fields) · [인덱스 템플릿](https://www.elastic.co/docs/manage-data/data-store/templates) · [텍스트 분석](https://www.elastic.co/docs/manage-data/data-store/text-analysis) · [Doc values](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values) · [_source 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-source-field)
-
 ## 3. 동적 매핑과 매핑 변경
 
 `dynamic:true`는 새 필드의 타입을 추론한다. `false`는 새 필드를 매핑에 추가하지 않고 원본에 유지하며, `strict`는 미등록 필드를 포함한 문서를 거절한다. `runtime`은 지원되는 새
@@ -139,5 +133,5 @@ POST /_aliases
 
 ![새 매핑 적용부터 재색인 검증과 단일 요청 별칭 전환까지의 흐름](image/03_elasticsearch_reindex_and_alias_cutover.png)
 
-**공식
-문서** [Dynamic mapping](https://www.elastic.co/docs/manage-data/data-store/mapping/dynamic-mapping) · [Reindex API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex) · [Aliases](https://www.elastic.co/docs/manage-data/data-store/aliases)
+> **공식
+> 문서** [텍스트 분석](https://www.elastic.co/docs/manage-data/data-store/text-analysis) · [Analyze API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-analyze) · [언어별 분석기](https://www.elastic.co/docs/reference/text-analysis/analysis-lang-analyzer) · [사용자 지정 분석기](https://www.elastic.co/docs/reference/text-analysis/analysis-custom-analyzer) · [HTML strip character filter](https://www.elastic.co/docs/reference/text-analysis/analysis-htmlstrip-charfilter) · [Index options](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/index-options) · [매핑](https://www.elastic.co/docs/manage-data/data-store/mapping) · [Multi-fields](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/multi-fields) · [인덱스 템플릿](https://www.elastic.co/docs/manage-data/data-store/templates) · [Doc values](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values) · [_source 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-source-field) · [Dynamic mapping](https://www.elastic.co/docs/manage-data/data-store/mapping/dynamic-mapping) · [Reindex API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-reindex) · [Aliases](https://www.elastic.co/docs/manage-data/data-store/aliases)

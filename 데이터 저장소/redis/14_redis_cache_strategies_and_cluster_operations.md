@@ -69,10 +69,7 @@ finally:
 ```
 
 `Barrier`는 여덟 요청이 모두 첫 미스를 확인할 때까지 기다리게 한다. 정상 실습에서는 여덟 요청이 모두 `product-42`를 받고 `Origin reads: 1`이 출력된다. 원본을 읽은 요청이 먼저
-캐시를 채우고, 나머지 요청은 락 안에서 그 값을 읽는다. [스탬피드 완화 전략](../cache/06_mitigating_cache_stampedes.md)
-
-**공식
-문서** [redis-py Lock 구현](https://github.com/redis/redis-py/blob/v6.4.0/redis/lock.py#L83-L224) · [Redis Cache-Aside 실습](https://redis.io/docs/latest/develop/use-cases/cache-aside/redis-py/) · [redis-py Lock 구현](https://github.com/redis/redis-py/blob/v6.4.0/redis/lock.py#L87-L169) · [토큰을 비교하는 해제 구현](https://github.com/redis/redis-py/blob/v6.4.0/redis/lock.py#L253-L268) · [redis-py 설치와 연결](https://redis.io/docs/latest/develop/clients/redis-py/)
+캐시를 채우고, 나머지 요청은 락 안에서 그 값을 읽는다.
 
 ## 2. Cluster의 해시 슬롯과 재분배
 
@@ -91,9 +88,6 @@ Redis Cluster는 키에 `CRC16`을 적용해 16,384개 해시 슬롯 중 하나�
 
 재분배 전후에는 `CLUSTER SHARDS` 또는 `CLUSTER NODES`로 슬롯 소유권을 보고, `redis-cli --cluster check`로 슬롯 범위와 노드 간 할당 상태를 확인한다. 이동량을 정할
 때는 노드별 메모리와 지연도 함께 본다.
-
-**공식
-문서** [Redis Cluster ASK](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/#ask-redirection) · [Redis Cluster MOVED](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/#moved-redirection) · [Redis Cluster 슬롯 재분배](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis CLI 8.0 구현](https://github.com/redis/redis/blob/8.0/src/redis-cli.c) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [CLUSTER SHARDS](https://redis.io/docs/latest/commands/cluster-shards/) · [CLUSTER NODES](https://redis.io/docs/latest/commands/cluster-nodes/)
 
 ## 3. 로컬에서 배포 구성 실습하기
 
@@ -167,7 +161,7 @@ rcli 16380 GET lab:topology:message
 ```
 
 먼저 `16379`에서 `PONG`과 쓰기 성공을 확인한다. 이어 `16380`을 Replica로 연결하고, 이 Replica에서 `hello`가 조회될 때까지 기다린다. 복제는 비동기이므로 실습 스크립트에서 조회
-결과를 확인하며 기다린다. 이 단계가 끝나면 1절 Python 예제를 실행할 수 있다. [서버 구성 기본 실습](03_redis_server_setup_and_deployment_topologies.md)
+결과를 확인하며 기다린다. 이 단계가 끝나면 1절 Python 예제를 실행할 수 있다.
 
 ### 3.2 Sentinel로 자동 장애 조치 확인
 
@@ -270,5 +264,5 @@ redis-cli --cluster rebalance 127.0.0.1:17000 \
 3. **이동 결과 점검**에서 `--cluster check`로 16,384개 슬롯의 커버리지를 확인한다. `--cluster rebalance --cluster-simulate`로 `17001`에 가중치 2를 준
    계획을 미리 보고 현재 슬롯 배정을 유지한다.
 
-**공식
-문서** [Redis 복제](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/) · [Redis Sentinel 배포](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) · [Redis Cluster 구성과 장애 조치](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis CLI 8.0 구현](https://github.com/redis/redis/blob/8.0/src/redis-cli.c)
+> **공식
+> 문서** [redis-py Lock 구현](https://github.com/redis/redis-py/blob/v6.4.0/redis/lock.py#L83-L224) · [Redis Cache-Aside 실습](https://redis.io/docs/latest/develop/use-cases/cache-aside/redis-py/) · [redis-py Lock 구현](https://github.com/redis/redis-py/blob/v6.4.0/redis/lock.py#L87-L169) · [토큰을 비교하는 해제 구현](https://github.com/redis/redis-py/blob/v6.4.0/redis/lock.py#L253-L268) · [redis-py 설치와 연결](https://redis.io/docs/latest/develop/clients/redis-py/) · [Redis Cluster ASK](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/#ask-redirection) · [Redis Cluster MOVED](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/#moved-redirection) · [Redis Cluster 슬롯 재분배](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis CLI 8.0 구현](https://github.com/redis/redis/blob/8.0/src/redis-cli.c) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [CLUSTER SHARDS](https://redis.io/docs/latest/commands/cluster-shards/) · [CLUSTER NODES](https://redis.io/docs/latest/commands/cluster-nodes/) · [Redis 복제](https://redis.io/docs/latest/operate/oss_and_stack/management/replication/) · [Redis Sentinel 배포](https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/) · [Redis Cluster 구성과 장애 조치](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/)

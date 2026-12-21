@@ -28,9 +28,6 @@ FROM event_payloads ORDER BY event_id;
 
 ![JSON 문서 자체의 SQL NULL, 경로 누락, 경로에 있는 JSON null은 JSON_CONTAINS_PATH와 JSON_TYPE으로 구별한다. 검색 인덱스는 우선순위의 스칼라 표현식과 태그 배열의 멤버십에 맞춰 선택한다.](image/43_json_null_states_and_path_indexes.png)
 
-**공식
-문서** [MySQL JSON 데이터 타입](https://dev.mysql.com/doc/refman/8.4/en/json.html) · [MySQL JSON 스키마 검증](https://dev.mysql.com/doc/refman/8.4/en/json-validation-functions.html) · [MySQL JSON 검색 함수](https://dev.mysql.com/doc/refman/8.4/en/json-search-functions.html) · [MySQL JSON 속성 함수](https://dev.mysql.com/doc/refman/8.4/en/json-attribute-functions.html) · [JSON 타입 구별](https://dev.mysql.com/doc/refman/8.4/en/json-attribute-functions.html#function_json-type) · [다중 값 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#create-index-multi-valued)
-
 ## 검색 조건에 맞게 인덱스를 만든다
 
 ```sql
@@ -52,5 +49,5 @@ WHERE 7 MEMBER OF (payload->'$.tag_ids');
 
 ![검색 조건에 맞게 인덱스를 만든다 · 조회가 스칼라 경로 비교인지 배열 멤버십인지 구분. ON EMPTY·ON ERROR에 따른 결과와 실제 키 사용을 확인.](image/43_index_json_scalar_or_array_access_pattern.png)
 
-**공식
-문서** [MySQL JSON 검색 함수](https://dev.mysql.com/doc/refman/8.4/en/json-search-functions.html) · [MySQL 생성 열 인덱스 최적화](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html) · [MySQL 다중 값 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html)
+> **공식
+> 문서** [MySQL JSON 데이터 타입](https://dev.mysql.com/doc/refman/8.4/en/json.html) · [MySQL JSON 스키마 검증](https://dev.mysql.com/doc/refman/8.4/en/json-validation-functions.html) · [MySQL JSON 검색 함수](https://dev.mysql.com/doc/refman/8.4/en/json-search-functions.html) · [MySQL JSON 속성 함수](https://dev.mysql.com/doc/refman/8.4/en/json-attribute-functions.html) · [JSON 타입 구별](https://dev.mysql.com/doc/refman/8.4/en/json-attribute-functions.html#function_json-type) · [다중 값 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#create-index-multi-valued) · [MySQL 생성 열 인덱스 최적화](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html) · [MySQL 다중 값 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html)

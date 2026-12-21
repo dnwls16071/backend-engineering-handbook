@@ -1,12 +1,12 @@
 # Building and Querying Kafka Streams Topologies
 
-Kafka Streams는 앱 프로세스에 포함하는 Java 라이브러리다. 별도의 스트림 처리 클러스터 없이 기존 Kafka 브로커를 사용하고, 앱 인스턴스 간에 입력 파티션 단위로 작업을 나눈다. 12번의 주문
+Kafka Streams는 앱 프로세스에 포함하는 Java 라이브러리다. 별도의 스트림 처리 클러스터 없이 기존 Kafka 브로커를 사용하고, 앱 인스턴스 간에 입력 파티션 단위로 작업을 나눈다. 주문
 이벤트에서 `PLACED`만 골라 고객별 누적 건수를 만들고, Spring MVC API에서 로컬 상태를
-조회한다. [Producing and Consuming Events with Spring Kafka](12_producing_and_consuming_events_with_spring_kafka.md)
+조회한다.
 
 ## 1. DSL로 집계 토폴로지 정의하기
 
-11번 프로젝트에 `org.apache.kafka:kafka-streams`를 추가한다. `application.properties`에
+Spring Kafka를 사용하는 프로젝트에 `org.apache.kafka:kafka-streams`를 추가한다. `application.properties`에
 `spring.kafka.streams.application-id=study-order-counts-v1`을 넣고, 단일 브로커에서는
 `spring.kafka.streams.properties[replication.factor]=1`을 설정한다. `@EnableKafkaStreams`로 활성화하면 Spring Boot가 설정 빈을 구성하고,
 `StreamsBuilderFactoryBean`이 `KafkaStreams`를 시작하고 종료한다.
@@ -14,7 +14,7 @@ Kafka Streams는 앱 프로세스에 포함하는 Java 라이브러리다. 별�
 `src/main/java/example/kafka/OrderStreamsConfiguration.java`를 추가한다. `stream()`으로 입력 토픽을 읽고, `filter()`로 집계할 이벤트를 고르고,
 `groupByKey().count()`로 상태를 갱신한다. `Materialized.as()`는 상태 저장소에 조회용 이름을 붙인다. 문자열 키를 그대로 사용하므로 키 변경에 따른 재파티셔닝이 필요 없다. 값
 변환에는 `mapValues()`, 출력 토픽으로 결과를 보낼 때는 `to()`를
-사용한다. [07번 Kafka Streams 조인과 윈도우](07_kafka_streams_dsl_joins_and_stateful_processing.md)
+사용한다.
 
 ```java
 package example.kafka;
@@ -48,9 +48,6 @@ public class OrderStreamsConfiguration {
 ```
 
 ![DSL로 집계 토폴로지 정의하기 · 주문 이벤트가 집계 경로로 들어옴. 이름이 있는 저장소를 HTTP 조회에 연결.](image/13_aggregation_topology_and_store.png)
-
-**공식
-문서** [Apache Kafka · Streams Architecture](https://kafka.apache.org/41/streams/architecture/) · [Spring Boot · Kafka Streams](https://docs.spring.io/spring-boot/4.0/reference/messaging/kafka.html#messaging.kafka.streams) · [Apache Kafka · Streams DSL](https://kafka.apache.org/41/streams/developer-guide/dsl-api/)
 
 ## 2. Interactive Queries를 HTTP로 열기
 
@@ -100,12 +97,9 @@ public class OrderCountController {
 
 ![Interactive Queries를 HTTP로 열기 · 집계 키 조회 요청. 집계값 또는 키 없음·저장소 준비 중 상태 응답.](image/13_http_interactive_query_routing.png)
 
-**공식
-문서** [Apache Kafka · Interactive Queries](https://kafka.apache.org/41/streams/developer-guide/interactive-queries/) · [Spring for Apache Kafka · Interactive Query Support](https://docs.spring.io/spring-kafka/reference/4.0/streams.html#interactive-query-support)
-
 ## 3. 집계와 조회 확인하기
 
-앱을 재시작하고, 12번의 발행 API로 새 고객 키에 `PLACED`, `CANCELLED`, `PLACED`를 순서대로 전송한다.
+앱을 재시작하고, 주문 발행 API로 새 고객 키에 `PLACED`, `CANCELLED`, `PLACED`를 순서대로 전송한다.
 `GET /customers/{customerId}/placed-order-count`에서 처리 완료 후 `2`를 확인한다. 발행 직후에는 상태 저장소가 이전 값을 반환할 수 있다.
 `kafka-streams-test-utils`의 `TopologyTestDriver`로 같은 입력을 주고 저장소의 값을 검사하면 브로커 없이 필터와 집계를 검증할 수 있다.
 
@@ -113,4 +107,5 @@ public class OrderCountController {
 
 ![집계와 조회 확인하기 · 동일한 키의 테스트 이벤트를 순서대로 발행. HTTP 조회 결과를 입력과 대조.](image/13_verify_streams_aggregate.png)
 
-**공식 문서** [Apache Kafka · Testing a Streams Application](https://kafka.apache.org/41/streams/developer-guide/testing/)
+> **공식
+> 문서** [Apache Kafka · Streams Architecture](https://kafka.apache.org/41/streams/architecture/) · [Spring Boot · Kafka Streams](https://docs.spring.io/spring-boot/4.0/reference/messaging/kafka.html#messaging.kafka.streams) · [Apache Kafka · Streams DSL](https://kafka.apache.org/41/streams/developer-guide/dsl-api/) · [Apache Kafka · Interactive Queries](https://kafka.apache.org/41/streams/developer-guide/interactive-queries/) · [Spring for Apache Kafka · Interactive Query Support](https://docs.spring.io/spring-kafka/reference/4.0/streams.html#interactive-query-support) · [Apache Kafka · Testing a Streams Application](https://kafka.apache.org/41/streams/developer-guide/testing/)

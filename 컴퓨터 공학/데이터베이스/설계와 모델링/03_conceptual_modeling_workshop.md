@@ -31,7 +31,8 @@
 
 그림의 근거 · [모델링 개념](https://docs.oracle.com/en/database/oracle/sql-developer-data-modeler/24.3/dmdug/data-modeler-concepts-usage.html)
 
-신규 회원과 신규 상품은 주문 기록이 없어도 존재한다. 주문을 만들고 결제를 기다리는 구간에는 결제 기록이 없을 수 있다. 배송은 결제 성공 후 시작한다. 실습에서는 주문당 성공한 결제와 출고를 각각 최대 한 건 기록한다. 재시도 이력, 부분 환불, 분할 배송이 필요해지면 독립된 사건과 관계의 최대 수를 다시 정한다. 확정 주문에 항목이 최소 한 개 필요하다는 규칙은 주문 확정 시점을 기준으로 검증한다. [Oracle Data Modeler의 관계와 카디널리티](https://docs.oracle.com/en/database/oracle/sql-developer-data-modeler/22.2/dmdug/data-modeler-concepts-usage.html)
+신규 회원과 신규 상품은 주문 기록이 없어도 존재한다. 주문을 만들고 결제를 기다리는 구간에는 결제 기록이 없을 수 있다. 배송은 결제 성공 후 시작한다. 실습에서는 주문당 성공한 결제와 출고를 각각 최대 한 건
+기록한다. 재시도 이력, 부분 환불, 분할 배송이 필요해지면 독립된 사건과 관계의 최대 수를 다시 정한다. 확정 주문에 항목이 최소 한 개 필요하다는 규칙은 주문 확정 시점을 기준으로 검증한다.
 
 ## 3. 팀에서 쓸 용어 확정하기
 
@@ -42,4 +43,8 @@
 | 주문 수량 | Ordered Quantity | 한 주문 항목에 포함된 상품 개수 |
 | 수령 주소 | Shipping Address | 해당 배송에 사용하기로 정한 주소. 회원 정보가 바뀌어도 이미 접수한 배송의 주소를 확인하는 데 쓴다. |
 
-이 용어로 “상품 판매가를 변경한 뒤 과거 주문 금액을 다시 조회한다”와 “결제를 기다리는 주문을 조회한다”를 검토한다. 두 질문에 답하는 데 필요한 데이터가 어느 엔티티에 속하는지 확인한 뒤 논리 모델에서 키와 제약 조건을 결정한다. [논리 모델링 실습](08_logical_modeling_workshop.md)
+이 용어로 “상품 판매가를 변경한 뒤 과거 주문 금액을 다시 조회한다”와 “결제를 기다리는 주문을 조회한다”를 검토한다. 두 질문에 답하는 데 필요한 데이터가 어느 엔티티에 속하는지 확인한 뒤 논리 모델에서 키와
+제약 조건을 결정한다.
+
+> **공식
+> 문서** [모델링 개념](https://docs.oracle.com/en/database/oracle/sql-developer-data-modeler/24.3/dmdug/data-modeler-concepts-usage.html) · [Oracle Data Modeler의 관계와 카디널리티](https://docs.oracle.com/en/database/oracle/sql-developer-data-modeler/22.2/dmdug/data-modeler-concepts-usage.html)

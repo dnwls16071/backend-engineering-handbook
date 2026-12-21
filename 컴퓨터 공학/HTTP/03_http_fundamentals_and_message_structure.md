@@ -12,9 +12,6 @@ TLS 협상에 드는 시간이 늘어난다.
 
 ![하나의 지속 연결에 두 HTTP 요청을 보내도 각 요청은 자기 메서드와 대상, 헤더로 처리한다. 서버는 요청의 인증 정보로 공유 상태를 조회할 수 있다.](image/03_http_stateless_requests_on_persistent_connection.png)
 
-**공식
-문서** [RFC 9110 §1.1 · 무상태인 HTTP](https://www.rfc-editor.org/rfc/rfc9110.html#section-1.1) · [RFC 9112 §9.3 · 연결의 지속성](https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3) · [RFC 9110 §11.6.2 · Authorization](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.2)
-
 ## 2. HTTP 버전별 전송
 
 | 버전     | 메시지와 전송 방식                                                                         |
@@ -27,9 +24,6 @@ TLS 협상에 드는 시간이 늘어난다.
 HTTP/2와 HTTP/3에서는 메서드와 상태 코드 등을 `:method`, `:status` 같은 의사 헤더 필드로 전달한다.
 
 ![HTTP/1.1은 시작 줄과 헤더를, HTTP/2는 TCP 위 여러 스트림 프레임을, HTTP/3는 UDP 위 QUIC 스트림을 사용한다.](image/03_http_http_versions_wire_layers.png)
-
-**공식
-문서** [RFC 1945 §4 · HTTP/1.0 메시지](https://www.rfc-editor.org/rfc/rfc1945.html#section-4) · [RFC 9112 §2.1 · HTTP/1.1 메시지 형식](https://www.rfc-editor.org/rfc/rfc9112.html#section-2.1) · [RFC 9113 §5 · HTTP/2 스트림과 다중화](https://www.rfc-editor.org/rfc/rfc9113.html#section-5) · [RFC 9114 §6 · HTTP/3의 QUIC 매핑](https://www.rfc-editor.org/rfc/rfc9114.html#section-6)
 
 ## 3. HTTP/1.1 메시지 읽기
 
@@ -60,5 +54,5 @@ Content-Length: 15
 
 ![요청의 시작 줄과 응답의 상태 줄은 서로 형식이 다르다. 마지막 헤더의 CRLF 다음 빈 줄에서 본문이 시작하며 예시 JSON은 15바이트다.](image/03_http_http11_message_crlf_and_body_bytes.png)
 
-**공식
-문서** [RFC 9112 §2.1 · 메시지 형식과 CRLF](https://www.rfc-editor.org/rfc/rfc9112.html#section-2.1) · [RFC 9112 §6.3 · 메시지 본문 길이](https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3) · [RFC 9110 §8.6 · Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.6)
+> **공식
+> 문서** [RFC 9110 §1.1 · 무상태인 HTTP](https://www.rfc-editor.org/rfc/rfc9110.html#section-1.1) · [RFC 9112 §9.3 · 연결의 지속성](https://www.rfc-editor.org/rfc/rfc9112.html#section-9.3) · [RFC 9110 §11.6.2 · Authorization](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.2) · [RFC 1945 §4 · HTTP/1.0 메시지](https://www.rfc-editor.org/rfc/rfc1945.html#section-4) · [RFC 9112 §2.1 · HTTP/1.1 메시지 형식](https://www.rfc-editor.org/rfc/rfc9112.html#section-2.1) · [RFC 9113 §5 · HTTP/2 스트림과 다중화](https://www.rfc-editor.org/rfc/rfc9113.html#section-5) · [RFC 9114 §6 · HTTP/3의 QUIC 매핑](https://www.rfc-editor.org/rfc/rfc9114.html#section-6) · [RFC 9112 §2.1 · 메시지 형식과 CRLF](https://www.rfc-editor.org/rfc/rfc9112.html#section-2.1) · [RFC 9112 §6.3 · 메시지 본문 길이](https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3) · [RFC 9110 §8.6 · Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.6)

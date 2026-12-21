@@ -14,13 +14,10 @@ Security의 위임 실행기는 작업을 제출할 때 컨텍스트를 가져�
 | `@Async` 또는 `CompletableFuture`       | 사용하는 실행기를 확인하고 전파가 필요한 경우 위임 실행기를 지정한다.                         |
 | Servlet의 `AsyncContext.start(...)`     | Spring Security의 Servlet API 통합이 적용된 요청에서 등록한 작업에 컨텍스트를 전달할 수 있다. |
 
-**공식
-문서** [Spring Security 6.5 · Concurrency Support](https://docs.spring.io/spring-security/reference/6.5/features/integrations/concurrency.html) · [Spring Security 6.5 · Spring MVC 비동기 통합](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/mvc.html) · [Spring Security 6.5 · Servlet API AsyncContext](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/servlet-api.html)
-
 ## 2. 실행기에 보안 컨텍스트 전파하기
 
 아래 예제는 현재 사용자 이름을 비동기 작업에서 읽는다. 인증이 있는지 표시하는 용도이며, 권한이 필요한 실제
-작업에는 [메서드 인가](08_spring_security_request_and_method_authorization.md)를 적용한다.
+작업에는 메서드 인가를 적용한다.
 
 ```java
 import java.util.Optional;
@@ -54,5 +51,5 @@ public class AsyncCatalogTasks {
 
 ![위임 비동기 실행기가 제출 시점의 컨텍스트를 작업에 묶고 작업자에서 적용한 뒤 이전 상태를 복원하거나 비우는 흐름](image/12_delegated_async_context_execution.png)
 
-**공식
-문서** [Spring Security 6.5 · Concurrency Support](https://docs.spring.io/spring-security/reference/6.5/features/integrations/concurrency.html) · [Spring Security 6.5 API · DelegatingSecurityContextAsyncTaskExecutor](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/task/DelegatingSecurityContextAsyncTaskExecutor.html) · [Spring Security 6.5 · Persisting Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/persistence.html)
+> **공식
+> 문서** [Spring Security 6.5 · Concurrency Support](https://docs.spring.io/spring-security/reference/6.5/features/integrations/concurrency.html) · [Spring Security 6.5 · Spring MVC 비동기 통합](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/mvc.html) · [Spring Security 6.5 · Servlet API AsyncContext](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/servlet-api.html) · [Spring Security 6.5 API · DelegatingSecurityContextAsyncTaskExecutor](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/task/DelegatingSecurityContextAsyncTaskExecutor.html) · [Spring Security 6.5 · Persisting Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/persistence.html)

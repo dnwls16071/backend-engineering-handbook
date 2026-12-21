@@ -4,8 +4,7 @@ Querydsl JPA는 자바 표현식으로 JPQL 쿼리를 구성한다. 생성된 Q 
 SQL로 번역한다.
 
 이 문서의 예제는 **Java 17, Spring Boot 3.x, Querydsl 5.0**을 기준으로 한다. `Task`에는 `id`, `title`, `priority`, `completed`와 지연 로딩으로
-설정한 선택적 다대일 관계 `project`가 있다. `Project`에는 `id`와 `name`이 있다. `QTask.task`와 `QProject.project`는 생성된 Q 타입의 기본 인스턴스다. Q 타입
-생성은 [06번 문서](06_querydsl_5_configuration_for_spring_boot.md)에서 다룬다.
+설정한 선택적 다대일 관계 `project`가 있다. `Project`에는 `id`와 `name`이 있다. `QTask.task`와 `QProject.project`는 생성된 Q 타입의 기본 인스턴스다.
 
 ## 1. 조회 조건과 결과 타입
 
@@ -33,9 +32,6 @@ List<Task> tasks = queryFactory
 | `select(task.id.count()).from(task).fetchOne()` | 명시적인 집계식으로 전체 행 수를 조회한다.                                 |
 
 ![QTask 경로로 조건과 정렬을 조립한 뒤 EntityManager에 JPQL을 넘기고 SQL 결과를 작업 목록으로 받는 흐름](image/01_qtype_predicates_and_query_execution.png)
-
-**공식
-문서** [Querydsl 5.0 · JPAQueryFactory](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java) · [Querydsl 5.0 · 쿼리 조건 결합](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java) · [Querydsl 5.0 · JPA 조회 실행](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java)
 
 ## 2. 연관관계 조인과 페치 조인
 
@@ -70,9 +66,6 @@ List<Task> loaded = queryFactory
 
 ![LEFT JOIN ON에서 작업 행을 유지하는 결과와 LEFT FETCH JOIN에서 연관 프로젝트를 함께 로딩하는 흐름](image/01_left_join_on_and_fetch_join.png)
 
-**공식
-문서** [Querydsl 5.0 · fetchJoin()](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/JPAQueryBase.java) · [Hibernate 6.6 · 페치 조인과 페이징](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#explicit-fetch-join) · [Jakarta Persistence 3.1 · 조인](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1)
-
 ## 3. 집계, 서브쿼리, 조건식
 
 ```java
@@ -105,5 +98,5 @@ List<Task> highestPriority = queryFactory
 
 ![GROUP BY와 HAVING을 적용해 프로젝트별 집계를 얻고 별도 별칭의 MAX 서브쿼리로 최고 우선순위 작업을 선택하는 흐름](image/01_group_filter_and_max_priority_subquery.png)
 
-**공식
-문서** [Querydsl 5.0 · JPAExpressions](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/JPAExpressions.java) · [Jakarta Persistence 3.1 · JPQL 서브쿼리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196) · [Jakarta Persistence 3.1 · JPQL 집계](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1)
+> **공식
+> 문서** [Querydsl 5.0 · JPAQueryFactory](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java) · [Querydsl 5.0 · 쿼리 조건 결합](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java) · [Querydsl 5.0 · JPA 조회 실행](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java) · [Querydsl 5.0 · fetchJoin()](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/JPAQueryBase.java) · [Hibernate 6.6 · 페치 조인과 페이징](https://docs.hibernate.org/orm/6.6/querylanguage/html_single/#explicit-fetch-join) · [Jakarta Persistence 3.1 · 조인](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Querydsl 5.0 · JPAExpressions](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/JPAExpressions.java) · [Jakarta Persistence 3.1 · JPQL 서브쿼리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196) · [Jakarta Persistence 3.1 · JPQL 집계](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1)

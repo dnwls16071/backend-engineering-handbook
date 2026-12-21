@@ -18,9 +18,6 @@
 
 ![프로세스 실행과 정상 서비스 제공은 다르다 · 컨테이너를 기동하고 준비 상태 검사. 준비된 대상에 요청 전달.](image/04_started_vs_ready_request_path.png)
 
-**공식
-문서** [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
-
 ## 2. Startup 성공 후 Readiness와 Liveness가 독립적으로 동작한다
 
 ![startupProbe가 기동 완료를 확인한 뒤 readinessProbe와 livenessProbe가 독립적으로 실행되고, readiness는 Service 요청 대상을 조정하며 liveness 실패 기준 도달 시에는 컨테이너를 종료하는 흐름](image/kubernetes_probe_startup_and_checks.png)
@@ -43,8 +40,6 @@
 - Liveness가 Readiness 성공을 기다리는 것은 아니다. 업무 초기화가 남아 있어도 앱이 정상적으로 진행 중이라면 Liveness가 성공할 수 있다.
 - Startup Probe를 생략했다면 나머지 검사는 각각의 지연 설정에 따라 시작한다. 느린 기동을 너무 이른 Liveness 검사로 실패시키지 않도록 한다.
 
-**공식 문서** [Kubernetes Probe](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
-
 ## 3. 상태 검사 API와 요청 차단의 범위를 구분한다
 
 | 검사 방식   | 성공 기준                                             | 확인할 점                                                             |
@@ -61,9 +56,6 @@
 - 따라서 Pod 안에서 업무 API 호출은 성공해도 Service 경유 요청은 전달되지 않을 수 있다. 요청을 보낸 위치와 경로를 구분해 확인한다.
 
 ![kubelet은 Pod IP의 검사 경로를 호출한다. 일반 클라이언트는 Service를 통해 준비된 엔드포인트의 업무 경로로 간다. 준비 상태는 일반 Service 전달 대상에 반영된다.](image/04_probe_and_service_request_paths.png)
-
-**공식
-문서** [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 ## 4. 검사 간격, 시간 제한과 연속 실패 횟수를 함께 정한다
 
@@ -83,9 +75,6 @@
 - 요청 제한 시간은 상태 검사 API의 정상 응답 시간과 부하 시 지연을 고려해 정한다. 너무 짧으면 정상 앱도 실패로 판단할 수 있다.
 
 ![검사 간격, 시간 제한과 연속 실패 횟수를 함께 정한다 · periodSeconds 간격으로 검사. 연속 실패가 failureThreshold에 도달하면 검사 종류에 맞춰 처리.](image/04_probe_period_timeout_threshold.png)
-
-**공식
-문서** [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 
 ## 5. 기동 허용 범위와 운영 중 실패 기준을 따로 설정한다
 
@@ -126,9 +115,6 @@ livenessProbe:
 
 ![기동 허용 범위와 운영 중 실패 기준을 따로 설정한다 · startupProbe로 기동 완료 확인. 평상시 검사 주기와 실패 한도는 기동 시간과 별도로 설정.](image/04_startup_budget_vs_runtime_failure.png)
 
-**공식
-문서** [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
-
 ## 6. 일시적 장애를 불필요한 재시작으로 키우지 않는다
 
 ![일시적 장애 때 Readiness 실패로 Service 요청 대상에서 제외하고 Liveness는 실패 기준에 도달하기 전에 회복해 재시작 없이 요청을 재개하는 예시와, 실패가 지속되면 컨테이너를 종료하는 기준](image/kubernetes_probe_transient_failure.png)
@@ -141,8 +127,6 @@ livenessProbe:
 - 외부 의존성을 Readiness에 포함할지는 그 의존성이 필수인지, 다른 기능은 계속 제공할 수 있는지와 대체 응답 가능성을 고려해 정한다.
 - 계속 증가하는 메모리 누수나 회복 불가능한 교착 상태를 단순한 일시적 장애와 같게 취급하지 않는다.
 - 상태 검사 API 자체도 가볍게 만든다. 매번 무거운 DB 조회나 긴 외부 호출을 실행하면 검사가 부하와 오탐을 늘릴 수 있다.
-
-**공식 문서** [Kubernetes Probe](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
 
 ## 7. 로그, 이벤트와 실제 요청 경로를 함께 검증한다
 
@@ -169,5 +153,5 @@ kubectl get endpointslices -n <namespace>
 
 ![로그, 이벤트와 실제 요청 경로를 함께 검증한다 · 로그와 Pod 이벤트에서 검사 실패 시각 확인. 실패와 복구 시점의 재시작·요청 흐름 검증.](image/04_verify_events_and_probe_routing.png)
 
-**공식
-문서** [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
+> **공식
+> 문서** [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes Probe](https://kubernetes.io/docs/concepts/workloads/pods/probes/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)

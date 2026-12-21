@@ -24,9 +24,6 @@ public class QuoteFacade {
 
 ![외부에서 워크플로 프록시를 거쳐도 대상의 this.quote()는 타깃 안에서 실행되어 조회 어드바이스를 우회한다. QuoteFacade가 주입받은 PriceLookup 프록시를 호출하면 조회에 맞는 어드바이스를 거쳐 실제 대상에 위임한다.](image/12_self_invocation_and_injected_proxy.png)
 
-**공식
-문서** [Spring Framework 6.2 · 프록시와 자기 호출](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [Spring Framework 6.2 · 자기 호출 처리 방식](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [Spring Framework 6.2 · Self Injection](https://docs.spring.io/spring-framework/reference/6.2/core/beans/annotation-config/autowired.html)
-
 ## 2. 타입과 가로채기 한계
 
 | 항목                   | 확인할 점                                                                                                              |
@@ -40,9 +37,6 @@ public class QuoteFacade {
 
 ![JDK 프록시와 클래스 프록시의 주입 타입과 가로채기 제약을 실제 외부 빈 호출에서 비교하는 흐름](image/12_jdk_and_cglib_interception_constraints.png)
 
-**공식
-문서** [Spring Framework 6.2 · 프록시 생성 제약](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [Spring Boot 3.5 · AOP 자동 설정](https://docs.spring.io/spring-boot/3.5/reference/features/aop.html) · [Spring Framework 6.2 · Transactional 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html)
-
 ## 3. 어드바이스가 실행되지 않을 때
 
 1. 컨테이너에서 받은 빈을 호출하는지 확인한다. `AopUtils.isAopProxy()`는 프록시 여부를 확인하는 데 쓸 수 있다.
@@ -51,5 +45,5 @@ public class QuoteFacade {
 
 ![컨테이너에서 얻은 실제 빈의 프록시 여부와 호출 경계 및 포인트컷 일치 여부를 순서대로 검사하는 흐름](image/12_diagnose_missing_spring_aop_advice.png)
 
-**공식
-문서** [Spring Framework 6.2 · AopUtils API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/aop/support/AopUtils.html) · [Spring Framework 6.2 · 프록시 생성 제약](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [Spring Framework 6.2 · 포인트컷 선언](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html)
+> **공식
+> 문서** [Spring Framework 6.2 · 프록시와 자기 호출](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [Spring Framework 6.2 · 자기 호출 처리 방식](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [Spring Framework 6.2 · Self Injection](https://docs.spring.io/spring-framework/reference/6.2/core/beans/annotation-config/autowired.html) · [Spring Framework 6.2 · 프록시 생성 제약](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html) · [Spring Boot 3.5 · AOP 자동 설정](https://docs.spring.io/spring-boot/3.5/reference/features/aop.html) · [Spring Framework 6.2 · Transactional 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html) · [Spring Framework 6.2 · AopUtils API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/aop/support/AopUtils.html) · [Spring Framework 6.2 · 포인트컷 선언](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html)

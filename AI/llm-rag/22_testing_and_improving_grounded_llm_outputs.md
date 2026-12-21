@@ -1,13 +1,13 @@
 # Testing and Improving Grounded LLM Outputs
 
 첫 생성 실험은 검색한 공개 도움말만 모델에 제공하고, 근거가 부족하면 보류하며, 인용한 ID가 실제로 전달된 후보에 있는지
-검사한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401) · [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)
+검사한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 
 ## 1. 구조화한 답변과 근거 목록을 연결한다
 
 아래를 answer.cjs로 저장한다. 기존 로컬 검색 앱을 종료한 뒤 같은 컬렉션 ID로 node answer.cjs를 실행한다. 질의는 POST /rag/answer로 보낸다. format으로 JSON 응답을
 요청하되, API가 보낸 출력은 애플리케이션에서 다시
-검사한다. [Ollama · Generate a Chat Message](https://docs.ollama.com/api/chat) · [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [Express 5 · API](https://expressjs.com/en/5x/api/) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)
+검사한다.
 
 ```javascript
 // answer.cjs
@@ -57,4 +57,7 @@ module.exports = { answerFromHits };
 
 검색에서 정답 청크가 올라왔는지 먼저 검사한다. 답변에서는 ID가 올바르더라도 그 청크가 주장을 지지하는지 확인한다. 주소 변경·근거 부족·다른 버전의 질문을 비교하고, 검색 k·입력 길이·질문 형식은 한 번에
 하나씩
-조정한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html) · [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)
+조정한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
+
+> **공식
+> 문서** [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) · [Ollama · Generate a Chat Message](https://docs.ollama.com/api/chat) · [Express 5 · API](https://expressjs.com/en/5x/api/) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)

@@ -16,9 +16,6 @@ MyBatis 매퍼는 현재 Spring 트랜잭션에 연결된 `SqlSession`을 사용
 
 그림 근거 ·
 
-**공식
-문서** [MyBatis Starter 호환성](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/) · [Starter 3.0.5 릴리스](https://github.com/mybatis/spring-boot-starter/releases/tag/mybatis-spring-boot-3.0.5) · [Spring JDBC 지연 연결](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html) · [Spring의 합성 어노테이션과 프록시 모드](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html) · [MyBatis-Spring SqlSessionTemplate](https://mybatis.org/spring/sqlsession.html) · [Spring 선언적 트랜잭션](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html) · [Reader 연결 선택](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html) · [MyBatis-Spring 트랜잭션](https://mybatis.org/spring/transactions.html)
-
 ## 2. 두 커넥션 풀을 하나의 DataSource로 노출하기
 
 Spring Boot의 의존성 관리를 쓰는 프로젝트에 다음 의존성을 추가한다. `jdbc-url`에는 각각 Writer와 Reader의 JDBC 엔드포인트를 지정한다. 두 서버에 같은 업무 스키마가 있어야 하며
@@ -123,9 +120,6 @@ public class CatalogDataSourceConfiguration {
 
 ![트랜잭션 매니저와 SqlSessionFactoryBean이 같은 지연 DataSource 빈을 사용하고 이 빈이 Reader 또는 Writer 풀로 연결하는 흐름](image/17_lazy_datasource_two_pool_wiring.png)
 
-**공식
-문서** [MyBatis Starter 설치](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/) · [Spring Boot의 Hikari DataSource 설정](https://docs.spring.io/spring-boot/3.5/how-to/data-access.html) · [PostgreSQL 객체 권한](https://www.postgresql.org/docs/18/ddl-priv.html) · [MyBatis-Spring의 동일 DataSource 조건](https://mybatis.org/spring/transactions.html) · [Spring 지연 연결의 기본 속성](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html) · [HikariCP 풀 속성](https://github.com/brettwooldridge/HikariCP/tree/HikariCP-6.3.3)
-
 ## 3. 서비스 경계에 Reader·Writer 의도 선언하기
 
 설정과 서비스는 `@SpringBootApplication`의 컴포넌트 스캔 범위에 두고, 두 합성 어노테이션을 서비스와 같은 `example.routing` 패키지에 둔다. 두 어노테이션의 기본 전파 방식은
@@ -212,9 +206,6 @@ class CatalogCommandService {
 
 ![새 Reader·Writer 트랜잭션에서 같은 매퍼 조회의 위치가 달라지고 REQUIRED로 합류하면 바깥 Writer 연결을 따르는 예시](image/17_mybatis_service_intent_and_required_join.png)
 
-**공식
-문서** [Spring Boot의 패키지 구조](https://docs.spring.io/spring-boot/3.5/reference/using/structuring-your-code.html) · [Spring 합성 어노테이션과 기본값](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html) · [MyBatis-Spring 트랜잭션](https://mybatis.org/spring/transactions.html) · [Spring REQUIRED 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [PostgreSQL Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)
-
 ## 4. 복제 지연과 전파 경계 확인하기
 
 - PostgreSQL 복제본에 커밋이 반영되기까지 시간이 걸릴 수 있다. 쓰기 직후 다른 요청에서 방금 커밋한 값이 필요하면 그 조회의 트랜잭션을 Writer에서 시작한다. Reader는 복제 지연을 허용하는
@@ -230,5 +221,5 @@ SELECT current_database(), inet_server_addr(), pg_is_in_recovery();
 
 ![Writer 커밋 뒤 Reader에 복제가 반영되기 전에는 새 조회가 이전 값을 받을 수 있어 최신값이 필요한 새 경계는 Writer에서 시작하는 흐름](image/17_replica_lag_and_transaction_boundary.png)
 
-**공식
-문서** [PostgreSQL Hot Standby](https://www.postgresql.org/docs/18/hot-standby.html) · [Spring 트랜잭션 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [PostgreSQL Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 복구 상태 함수](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-RECOVERY-INFO-TABLE) · [Aurora Reader 엔드포인트](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html)
+> **공식
+> 문서** [MyBatis Starter 호환성](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/) · [Starter 3.0.5 릴리스](https://github.com/mybatis/spring-boot-starter/releases/tag/mybatis-spring-boot-3.0.5) · [Spring JDBC 지연 연결](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html) · [Spring의 합성 어노테이션과 프록시 모드](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html) · [MyBatis-Spring SqlSessionTemplate](https://mybatis.org/spring/sqlsession.html) · [Spring 선언적 트랜잭션](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html) · [Reader 연결 선택](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html) · [MyBatis-Spring 트랜잭션](https://mybatis.org/spring/transactions.html) · [MyBatis Starter 설치](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/) · [Spring Boot의 Hikari DataSource 설정](https://docs.spring.io/spring-boot/3.5/how-to/data-access.html) · [PostgreSQL 객체 권한](https://www.postgresql.org/docs/18/ddl-priv.html) · [MyBatis-Spring의 동일 DataSource 조건](https://mybatis.org/spring/transactions.html) · [Spring 지연 연결의 기본 속성](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/datasource/LazyConnectionDataSourceProxy.html) · [HikariCP 풀 속성](https://github.com/brettwooldridge/HikariCP/tree/HikariCP-6.3.3) · [Spring Boot의 패키지 구조](https://docs.spring.io/spring-boot/3.5/reference/using/structuring-your-code.html) · [Spring 합성 어노테이션과 기본값](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/annotations.html) · [Spring REQUIRED 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [PostgreSQL Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL Hot Standby](https://www.postgresql.org/docs/18/hot-standby.html) · [Spring 트랜잭션 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [PostgreSQL 복구 상태 함수](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-RECOVERY-INFO-TABLE) · [Aurora Reader 엔드포인트](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Endpoints.Reader.html)

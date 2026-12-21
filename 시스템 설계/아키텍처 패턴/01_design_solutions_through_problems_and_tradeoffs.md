@@ -171,3 +171,6 @@
 - 패턴 적용으로 새롭게 발생하는 문제도 검토한다.
 - **패턴은 모든 문제를 없애는 정답이 아니라 트레이드오프를 선택하는 수단이다.**
 - 선택한 이유와 감수할 비용을 설명할 수 있어야 한다.
+
+> **공식
+> 문서** [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 PREPARE TRANSACTION](https://www.postgresql.org/docs/18/sql-prepare-transaction.html)

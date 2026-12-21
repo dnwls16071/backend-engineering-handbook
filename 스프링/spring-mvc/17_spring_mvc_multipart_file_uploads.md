@@ -27,9 +27,6 @@ API에서는 `Part`로 파트를 읽을 수 있고, Spring MVC에서는 멀티�
 
 ![멀티파트 요청의 메타데이터와 파일은 별도 파트다. 멀티파트 처리 이후 JSON 파트는 미디어 타입에 맞는 메시지 컨버터로 DTO가 되고, 파일 파트는 MultipartFile로 받아 필요하면 요청 중 저장소로 옮긴다.](image/17_multipart_parts_to_controller.png)
 
-**공식
-문서** [Jakarta Servlet 6.0 · 멀티파트 처리](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · Multipart Resolver](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/multipart.html) · [Spring Framework 6.2 · Multipart](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/multipart-forms.html) · [Spring Framework 6.2 API · MultipartFile](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html)
-
 ## 2. 크기 제한과 저장 경로 분리하기
 
 Spring Boot에서 파일 하나의 상한과 멀티파트 요청 전체의 상한을 각각 지정할 수 있다. 아래 예에서는 파일 하나를 최대 5MB로 제한하고, 폼 필드와 멀티파트 형식에 필요한 여유를 포함해 전체를 6MB로
@@ -45,9 +42,6 @@ spring.servlet.multipart.max-request-size=6MB
 
 ![파일과 요청 전체 크기를 각각 확인한 뒤 정상 업로드를 서버가 정한 식별자로 저장하는 흐름](image/17_multipart_limits_and_storage_id.png)
 
-**공식
-문서** [Spring Boot 3.5 · 멀티파트 속성](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html#application-properties.web.spring.servlet.multipart.max-file-size) · [Spring Framework 6.2 API · MultipartFile](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html)
-
 ## 3. 첨부 파일 조회와 다운로드
 
 메모에 첨부 파일을 연결할 때는 저장 식별자, 표시용 파일 이름, 크기, 소유 관계를 함께 기록한다. 다운로드는 `/attachments/{id}`처럼 식별자로 조회한 뒤 접근 권한을 확인하고 파일을 응답으로
@@ -55,5 +49,5 @@ spring.servlet.multipart.max-request-size=6MB
 
 ![다운로드 요청에서 서버가 파일의 식별자를 조회해 접근 권한을 확인한 뒤 Content-Disposition과 파일 본문을 보내는 흐름](image/17_authorized_attachment_download.png)
 
-**공식
-문서** [Spring Framework 6.2 · ResponseEntity](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responseentity.html) · [RFC 6266 · Content-Disposition](https://www.rfc-editor.org/rfc/rfc6266.html)
+> **공식
+> 문서** [Jakarta Servlet 6.0 · 멀티파트 처리](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · Multipart Resolver](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/multipart.html) · [Spring Framework 6.2 · Multipart](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/multipart-forms.html) · [Spring Framework 6.2 API · MultipartFile](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/multipart/MultipartFile.html) · [Spring Boot 3.5 · 멀티파트 속성](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html#application-properties.web.spring.servlet.multipart.max-file-size) · [Spring Framework 6.2 · ResponseEntity](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responseentity.html) · [RFC 6266 · Content-Disposition](https://www.rfc-editor.org/rfc/rfc6266.html)

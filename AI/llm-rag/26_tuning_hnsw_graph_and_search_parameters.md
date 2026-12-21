@@ -1,7 +1,7 @@
 # Tuning HNSW Graph and Search Parameters
 
 HNSW의 그래프 밀도, 구성 탐색 폭, 질의 탐색 폭은 인덱스 비용과 재현율에 서로 다른 시점에서 영향을
-준다. [Malkov·Yashunin · HNSW](https://arxiv.org/abs/1603.09320) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma 1.5.5 · HNSW Configuration](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/api/collection_configuration.py)
+준다. [Malkov·Yashunin · HNSW](https://arxiv.org/abs/1603.09320)
 
 ## 1. 로컬 Chroma의 파라미터를 구분한다
 
@@ -15,7 +15,7 @@ HNSW의 그래프 밀도, 구성 탐색 폭, 질의 탐색 폭은 인덱스 비�
 
 다음은 Chroma 1.5.5에서 새 컬렉션을 만든 뒤 ef_search를 바꾸는 예다. M·거리·구성 탐색 폭을 바꾸는 실험은 새 컬렉션으로 구축한다. 비교는 같은 데이터·필터·질의와 정확 검색 top-k를
 기준으로
-한다. [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma 1.5.5 · HNSW Configuration](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/api/collection_configuration.py) · [Malkov·Yashunin · HNSW](https://arxiv.org/abs/1603.09320) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)
+한다. [Malkov·Yashunin · HNSW](https://arxiv.org/abs/1603.09320)
 
 ```python
 import chromadb
@@ -31,3 +31,6 @@ collection = client.create_collection(
 collection.modify(configuration={"hnsw": {"ef_search": 128}})
 assert collection.configuration["hnsw"]["ef_search"] == 128
 ```
+
+> **공식
+> 문서** [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma 1.5.5 · HNSW Configuration](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/api/collection_configuration.py) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)

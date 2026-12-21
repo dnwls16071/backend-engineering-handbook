@@ -13,7 +13,7 @@
 
 Kafka에서 순서의 기본 단위는 파티션이다. 같은 주문의 순서를 유지해야 한다면 파티셔닝 정책과 소비자 내부의 동시 처리 방식도 확인한다. RabbitMQ의 publisher confirm은 브로커가 받아들였음을
 확인하는 절차이고, 소비자의 업무 처리 완료는 소비자 ACK와
-별도다. [Kafka Consumer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [RabbitMQ Reliability](https://www.rabbitmq.com/docs/reliability)
+별도다.
 
 ## 재고 예약 소비자의 처리 흐름
 
@@ -27,7 +27,9 @@ Kafka에서 순서의 기본 단위는 파티션이다. 같은 주문의 순서�
 그림의
 근거 · [Apache Kafka · KafkaConsumer API 4.3](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Microservices.io · Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)
 
-메시지 발행 확인, 소비자 진행 위치, 외부 DB의 커밋은 각각 다른 경계다. Kafka 트랜잭션의 보장 범위를 외부 DB 변경까지 자동으로 확장해 해석하지 않는다. 발행과 DB 변경을 연결하는
-방법은 [Transactional Outbox](11_distributed_transactions_sagas_and_outbox.md), 이벤트
-스키마는 [이벤트 주도 설계](12_designing_event_driven_service_interactions.md)에서
-다룬다. [Kafka Producer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)
+메시지 발행 확인, 소비자 진행 위치, 외부 DB의 커밋은 각각 다른 경계다. Kafka 트랜잭션의 보장 범위를 외부 DB 변경까지 자동으로 확장해 해석하지 않는다. 발행과 DB 변경을 연결할 때는
+Transactional Outbox를 검토하고, 이벤트 스키마도 함께
+정한다. [Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html)
+
+> **공식
+> 문서** [Kafka Consumer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [RabbitMQ Reliability](https://www.rabbitmq.com/docs/reliability) · [Apache Kafka · KafkaConsumer API 4.3](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka Producer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)

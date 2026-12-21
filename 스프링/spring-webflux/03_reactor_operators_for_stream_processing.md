@@ -12,8 +12,6 @@
 
 ![Reactor 체인에서 concatMap으로 조회를 순서대로 진행하고 filter가 비활성 상품을 제외하면 map이 활성 상품의 ID를 전달하는 흐름](image/03_reactor_transform_filter_sequence.png)
 
-**공식 문서** [Reactor · Operator Choice](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html)
-
 ## 2. 여러 스트림을 결합하기
 
 `merge`는 여러 발행자의 값을 도착하는 순서대로 섞는다. `concat`은 현재 스트림이 완료된 뒤 다음 스트림을 구독한다. `zip`은 각 스트림에서 대응하는 값이 있어야 하나의 결과를 만든다.
@@ -42,9 +40,6 @@ public class CatalogOperators {
 }
 ```
 
-**공식
-문서** [Reactor · Combining Publishers](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · FAQ on zip](https://projectreactor.io/docs/core/release/reference/faq.html)
-
 ## 3. 조건 검사와 집계에서 완료 시점 확인하기
 
 - `any`는 일치하는 값을 찾으면 `true`로 종료할 수 있다. `false`는 입력이 끝날 때 결정된다.
@@ -54,5 +49,5 @@ public class CatalogOperators {
 
 ![any는 조건을 만족하는 값을 만나면 입력을 더 읽지 않고 결과를 낼 수 있고 reduce는 완료 뒤 집계 결과를 전달하는 예시](image/03_short_circuit_and_reduce_sequence.png)
 
-**공식
-문서** [Reactor · Boolean Checks and Aggregation](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html)
+> **공식
+> 문서** [Reactor · Operator Choice](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · Combining Publishers](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · FAQ on zip](https://projectreactor.io/docs/core/release/reference/faq.html) · [Reactor · Boolean Checks and Aggregation](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html)

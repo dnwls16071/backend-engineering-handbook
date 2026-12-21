@@ -10,7 +10,7 @@ public interface TaskRepository extends JpaRepository<Task, Long>,
         TaskSearchRepository, QuerydslPredicateExecutor<Task> {}
 ```
 
-위 코드는 [04번 문서](04_spring_data_jpa_querydsl_repositories_and_pagination.md)의 `TaskRepository`에 실행기 인터페이스를 추가한 형태다.
+위 코드는 `TaskRepository`에 실행기 인터페이스를 추가한 형태다.
 `findOne()`, `findAll()`, `count()`, `exists()`에 Querydsl `Predicate`를 전달할 수 있다.
 
 ```java
@@ -25,9 +25,6 @@ Page<Task> page = taskRepository.findAll(
 없다. 연관 경로 접근이 묵시적 조인을 일으킬 수 있으므로, 관계가 없는 행도 포함해야 하는 조회는 생성 SQL을 확인한다.
 
 ![미완료 작업 조건과 Pageable을 기본 실행기에 전달해 Task 엔티티 페이지를 받는 흐름](image/05_execute_predicate_as_entity_page.png)
-
-**공식
-문서** [Spring Data JPA 3.5 · QuerydslPredicateExecutor](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.extensions.querydsl) · [Spring Data JPA 3.5 · QuerydslJpaPredicateExecutor](https://github.com/spring-projects/spring-data-jpa/blob/3.5.4/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/QuerydslJpaPredicateExecutor.java)
 
 ## 2. Querydsl Web 바인딩
 
@@ -56,9 +53,6 @@ public interface TaskRepository extends JpaRepository<Task, Long>,
 
 ![웹 요청의 허용된 필드만 Predicate에 포함하고 서버에서 별도로 사용자 접근 범위를 더하는 흐름](image/05_bind_allowed_web_filters_and_add_scope.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · Querydsl Web 바인딩](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.type-safe) · [Spring Data Commons 3.5 · QuerydslBindings](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/querydsl/binding/QuerydslBindings.html)
-
 ## 3. QuerydslRepositorySupport와 직접 구성
 
 | 방식                                    | 제공하는 기능                                                 | 적합한 상황                                        |
@@ -75,5 +69,5 @@ public interface TaskRepository extends JpaRepository<Task, Long>,
 
 ![기반 클래스에서는 from과 applyPagination을 호출하고 프래그먼트에서는 조회 열과 조인, 데이터 및 카운트를 직접 구성하는 비교](image/05_pagination_helper_or_explicit_query_factory.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · QuerydslRepositorySupport](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/QuerydslRepositorySupport.html) · [Spring Data JPA 3.5 · 페이징 적용 API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/Querydsl.html) · [Querydsl 5.0 · JPAQueryFactory](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java)
+> **공식
+> 문서** [Spring Data JPA 3.5 · QuerydslPredicateExecutor](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.extensions.querydsl) · [Spring Data JPA 3.5 · QuerydslJpaPredicateExecutor](https://github.com/spring-projects/spring-data-jpa/blob/3.5.4/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/QuerydslJpaPredicateExecutor.java) · [Spring Data JPA 3.5 · Querydsl Web 바인딩](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.type-safe) · [Spring Data Commons 3.5 · QuerydslBindings](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/querydsl/binding/QuerydslBindings.html) · [Spring Data JPA 3.5 · QuerydslRepositorySupport](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/QuerydslRepositorySupport.html) · [Spring Data JPA 3.5 · 페이징 적용 API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/support/Querydsl.html) · [Querydsl 5.0 · JPAQueryFactory](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java)

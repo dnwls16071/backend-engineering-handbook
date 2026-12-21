@@ -7,7 +7,7 @@
 
 `reserveTest`나 `성공 테스트`는 실패했을 때 검증하던 조건을 알기 어렵다. “재고가 3개인 상품을 2개 예약하면 남은 재고는 1개다”처럼 판정을 바꾸는 조건과 행동, 결과를 담으면 테스트 보고서에서도
 규칙을 읽을 수 있다. JUnit Jupiter의 `@DisplayName`은 클래스와 메서드의 표시 이름을 지정하므로 Java 식별자와 별개로 문장을 쓸 수
-있다. [JUnit 5 표시 이름](https://docs.junit.org/5.13.4/user-guide/#writing-tests-display-names)
+있다.
 
 표시 이름은 호출 메서드의 이름이나 내부 분기보다 사용자가 기대하는 의미를 표현한다. 재고 예약의 성공과 재고 부족에 따른 거절처럼 업무 결과가 달라지는 경우에는 시나리오를 각각 둔다.
 
@@ -21,12 +21,12 @@
 
 Given, When, Then은 시나리오의 맥락, 행동, 결과를 나누는 표현이다. JUnit 테스트에서도 준비, 호출, 단언을 읽는 순서에 맞게 배치할 수 있다. 팀 간 협업에서는 이 문장으로 기대 동작을 먼저
 합의하고, 합의한 내용을 코드의 검증 결과와
-연결한다. [Cucumber의 Given, When, Then](https://cucumber.io/docs/gherkin/reference/) · [테스트 시나리오와 API 단언](../테스트%20주도%20개발/02_test_scenarios_and_api_assertions.md)
+연결한다.
 
 ## 3. JUnit 5로 예약 규칙 기록하기
 
 아래 예제에서 예약에 성공하면 남은 재고를 나타내는 새 값이 반환된다. 재고를 초과한 요청은 예외로 거절한다. 성공 테스트의 단언은 상태 변화의 결과를, 거절 테스트의 단언은 호출자가 받을 실패 유형을 확인한다. 두
-테스트는 사전 상태를 각자 준비한다. [JUnit 5 단언과 예외 검증](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions)
+테스트는 사전 상태를 각자 준비한다.
 
 ```java
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -75,4 +75,7 @@ record BddStock(int quantity) {
 
 `assertThrows`에는 거절을 일으키는 호출을 넘긴다. 이렇게 하면 객체 준비 단계와 예약 요청에서 발생한 예외를 구분할 수 있다. 테스트를 검토할 때는 표시 이름의 조건과 Given의 데이터가 일치하는지,
 Then의 단언이 그 조건의 결과를 직접 관찰하는지
-확인한다. [JUnit 5의 assertThrows](https://docs.junit.org/5.13.4/user-guide/#writing-tests-exception-handling)
+확인한다.
+
+> **공식
+> 문서** [JUnit 5 표시 이름](https://docs.junit.org/5.13.4/user-guide/#writing-tests-display-names) · [Cucumber의 Given, When, Then](https://cucumber.io/docs/gherkin/reference/) · [JUnit 5 단언과 예외 검증](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions) · [JUnit 5의 assertThrows](https://docs.junit.org/5.13.4/user-guide/#writing-tests-exception-handling)

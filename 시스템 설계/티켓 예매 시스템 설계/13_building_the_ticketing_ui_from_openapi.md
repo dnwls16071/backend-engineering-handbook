@@ -2,7 +2,7 @@
 
 OpenAPI 3.1.1 계약을 바탕으로 TypeScript 타입과 HTTP 호출 코드를 생성한다. 서버에서 쓰는 DTO와 화면에서 보여 주는 상태를 같은 계약으로 대조하고, 화면은 서버가 반환한 선점·입장·결제
 상태를
-표시한다. [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [OpenAPI Generator · TypeScript Fetch](https://openapi-generator.tech/docs/generators/typescript-fetch/)
+표시한다.
 
 ![OpenAPI 계약에서 TypeScript 타입과 HTTP 호출 코드를 생성한다. 예매 화면은 서버 응답에 따라 대기, 선점, 결제 처리, 확정 순으로 상태를 표시한다. 기한 만료나 409 응답에서는 최신 상태를 조회한다.](image/13_openapi_client_and_booking_ui_states.png)
 
@@ -13,19 +13,19 @@ OpenAPI 3.1.1 계약을 바탕으로 TypeScript 타입과 HTTP 호출 코드를 
 
 대기 중에는 상태를 일정 간격으로 조회하고, 허용된 경우에만 선점 요청에 입장권을 사용한다. 선점 응답의 `expiresAt`으로 남은 시간을 표시한다. 타이머가 끝나거나 다른 탭과 상태가 어긋나면 서버를 다시
 조회하며, 최종 판매 상태는 서버가
-판정한다. [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [PostgreSQL 18 · Current Date and Time](https://www.postgresql.org/docs/18/functions-datetime.html) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html)
+판정한다.
 
 ## 2. 재시도와 에러를 상태별로 처리한다
 
 선점 버튼을 누르면 사용자 동작에 요청 키를 하나 부여하고, 동일 요청을 재시도할 때는 그 키를 다시 쓴다. `409`의 문제 코드에 따라 좌석 또는 선점 상태를 새로 읽는다. 결제 요청이 `202`로 접수되면 결제
 조회에서 확정을 받을 때까지 결제 처리 중을 보여
-준다. [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html)
+준다.
 
 ## 3. 화면에서도 경합을 재현한다
 
 두 탭에서 마지막 좌석을 요청하거나 결제 응답을 지연시켜 화면이 어떻게 바뀌는지 확인한다. 새 OpenAPI로 타입을 생성한 뒤 UI와 계약 테스트를 함께 실행한다. 화면에서 성공을 표시하는 시점과 서버의 확정
 주문이 일치하는지
-기록한다. [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [OpenAPI Generator · TypeScript Fetch](https://openapi-generator.tech/docs/generators/typescript-fetch/) · [PostgreSQL 18 · Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)
+기록한다.
 
 ## 4. 로컬 실습 결과
 
@@ -41,10 +41,10 @@ Apple Silicon 장비 한 대의 Docker Desktop에서 측정했다. 부하 발생
 
 - **공유 자원과 네트워크 경로.** k6, Nginx, Spring Boot, PostgreSQL은 Docker Desktop의 같은 가상 머신에 할당된 CPU와 메모리를 나눠 썼다. 부하 발생기와 서버가 동시에
   바쁘면 자원 경합이 지연에 영향을 줄 수 있다. 이번 혼합 시험은 Docker 내부의 Nginx로 직접 요청했다. 운영에서 외부 로드 밸런서나 노드 간 통신을 거치면 사용자 왕복 시간도 달라질 수
-  있다. [측정 로그 발췌](#측정-로그-발췌) · [Docker Desktop 리소스](https://docs.docker.com/desktop/settings-and-maintenance/settings/#vm-resources) · [Grafana k6 하드웨어 고려 사항](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/#hardware-considerations)
+  있다. [측정 로그 발췌](#측정-로그-발췌)
 - **기능 구성과 시험 시간.** 혼합 부하의 p95는 캐시·대기열·Kafka를 끈 상태에서 좌석 조회와 선점의 HTTP 응답을 대상으로 한다. 운영에서 캐시 적중률은 DB 조회량을 바꾸고, 사용자 체감 시간에는
   입장 대기가 더해질 수 있다. 알림은 예매 확정 뒤 별도 경로에서 처리한다. 15~20초씩 한 번씩 실행한 이 값은 해당 로컬 설정을 비교하는 데
-  사용한다. [측정 로그 발췌](#측정-로그-발췌) · [Redis 캐시](09_caching_seat_reads_and_gating_requests_with_redis.md#1-좌석-목록에는-최신성-정책을-둔다) · [가상 대기실](10_designing_a_virtual_waiting_room.md#2-상태-조회와-입장권을-분리한다) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+  사용한다. [측정 로그 발췌](#측정-로그-발췌)
 
 ### 혼합 부하와 동일 좌석 경합
 
@@ -98,3 +98,6 @@ PASS duplicate delivery did not create a second notification
 Nginx reduced-limit test: POST [403, 403, 429], GET 200
 Redis offline: seats=48, hold HTTP 503, DB reads=4, rejected before DB=6
 ```
+
+> **공식
+> 문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [OpenAPI Generator · TypeScript Fetch](https://openapi-generator.tech/docs/generators/typescript-fetch/) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [PostgreSQL 18 · Current Date and Time](https://www.postgresql.org/docs/18/functions-datetime.html) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [PostgreSQL 18 · Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) · [Docker Desktop 리소스](https://docs.docker.com/desktop/settings-and-maintenance/settings/#vm-resources) · [Grafana k6 하드웨어 고려 사항](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/#hardware-considerations) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

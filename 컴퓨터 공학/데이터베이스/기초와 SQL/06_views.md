@@ -47,8 +47,6 @@ SHOW CREATE VIEW lab07_team_activity;
 
 활성 명단에는 1번과 3번이 나온다. 팀별 집계에서 `support`는 전체 2명, 활성 1명이고 `platform`은 전체 1명, 활성 1명이다. MySQL 8.4의 `SHOW CREATE VIEW`로 저장된 뷰 정의를 확인한다.
 
-**공식 문서** [CREATE VIEW](https://dev.mysql.com/doc/refman/8.4/en/create-view.html) · [SHOW CREATE VIEW](https://dev.mysql.com/doc/refman/8.4/en/show-create-view.html)
-
 ## 2. 뷰의 정의 변경과 행 수정 구분하기
 
 뷰의 정의를 바꾸는 작업과 뷰를 통해 원본 행을 수정하는 작업은 다르다. 수정할 수 있는 뷰의 조건은 DBMS마다 다르다. 아래 MySQL 8.4 예제에서 `ALTER VIEW`는 활성 명단을 `support` 팀으로 좁힌다. 이 단순 뷰의 각 행이 원본 한 행과 대응하므로 `UPDATE`로 이름을 바꾸면 원본 테이블에 반영된다.
@@ -77,8 +75,6 @@ ORDER BY table_name;
 
 원본의 1번 행에 `Nari Kim`이 기록된다. 같은 뷰에서 이 행의 `team_code`를 `'platform'`으로 바꾸려 하면 수정한 행이 뷰 조건을 벗어나므로 `WITH CHECK OPTION`이 거절한다. MySQL 8.4에서는 집계 뷰를 수정할 수 없다. `INFORMATION_SCHEMA.VIEWS`의 `IS_UPDATABLE`로 수정 가능 여부를 확인한다. 삽입에는 필수 열과 기본값 등 별도 조건도 적용된다.
 
-**공식 문서** [ALTER VIEW](https://dev.mysql.com/doc/refman/8.4/en/alter-view.html) · [수정·삽입 가능한 뷰](https://dev.mysql.com/doc/refman/8.4/en/view-updatability.html) · [WITH CHECK OPTION](https://dev.mysql.com/doc/refman/8.4/en/view-check-option.html)
-
 ![원본 데이터로 만든 필터 뷰와 팀 집계 뷰의 노출·갱신 경계](image/06_sql_view_visibility_and_updatability.png)
 
 그림의 근거 · [뷰 만들기](https://dev.mysql.com/doc/refman/8.4/en/create-view.html) · [갱신 가능한 뷰](https://dev.mysql.com/doc/refman/8.4/en/view-updatability.html) · [뷰 CHECK OPTION](https://dev.mysql.com/doc/refman/8.4/en/view-check-option.html)
@@ -96,8 +92,6 @@ FROM lab07_team_activity
 WHERE team_code = 'support';
 ```
 
-**공식 문서** [뷰 권한과 SQL SECURITY](https://dev.mysql.com/doc/refman/8.4/en/create-view.html) · [GRANT](https://dev.mysql.com/doc/refman/8.4/en/grant.html) · [뷰 처리 알고리즘](https://dev.mysql.com/doc/refman/8.4/en/view-algorithms.html)
-
 ## 4. 실습 객체 정리하기
 
 `DROP VIEW`로 두 뷰의 정의를 제거한 뒤 원본 테이블의 행 수를 확인한다. 마지막에 실습용 원본 테이블을 제거한다.
@@ -113,4 +107,5 @@ DROP TABLE lab07_agents;
 
 뷰를 지운 시점에는 원본의 3행을 조회할 수 있다.
 
-**공식 문서** [DROP VIEW](https://dev.mysql.com/doc/refman/8.4/en/drop-view.html)
+> **공식
+> 문서** [CREATE VIEW](https://dev.mysql.com/doc/refman/8.4/en/create-view.html) · [SHOW CREATE VIEW](https://dev.mysql.com/doc/refman/8.4/en/show-create-view.html) · [ALTER VIEW](https://dev.mysql.com/doc/refman/8.4/en/alter-view.html) · [수정·삽입 가능한 뷰](https://dev.mysql.com/doc/refman/8.4/en/view-updatability.html) · [WITH CHECK OPTION](https://dev.mysql.com/doc/refman/8.4/en/view-check-option.html) · [뷰 권한과 SQL SECURITY](https://dev.mysql.com/doc/refman/8.4/en/create-view.html) · [GRANT](https://dev.mysql.com/doc/refman/8.4/en/grant.html) · [뷰 처리 알고리즘](https://dev.mysql.com/doc/refman/8.4/en/view-algorithms.html) · [DROP VIEW](https://dev.mysql.com/doc/refman/8.4/en/drop-view.html)

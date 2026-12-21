@@ -14,7 +14,7 @@ Database per Service는 데이터를 쓰고 스키마를 바꿀 권한을 정하
 
 CAP 정리의 일관성은 단일 최신 복사본처럼 동작하는 성질에 관한 것이며, ACID의 C와 같은 뜻으로 사용하지 않는다. 정리는 분할 상황에서 해당 일관성과 가용성을 동시에 보장할 수 없다는 결과다. 실제 설계에서는
 기능별로 허용할 실패와 오래된 데이터의 범위를
-명시한다. [Gilbert와 Lynch · CAP 논문](https://dl.acm.org/doi/10.1145/564585.564601) · [MariaDB Partitioning Overview](https://mariadb.com/docs/server/server-usage/partitioning-tables/partitioning-overview)
+명시한다. [Gilbert와 Lynch · CAP 논문](https://dl.acm.org/doi/10.1145/564585.564601)
 
 ## 두 MariaDB 샤드의 설계 검토
 
@@ -27,6 +27,8 @@ CAP 정리의 일관성은 단일 최신 복사본처럼 동작하는 성질에 
 근거 · [Chris Richardson · The Scale Cube](https://microservices.io/articles/scalecube.html) · [Oracle Java SE 21 · Math.floorMod](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#floorMod(int,int)) · [Microservices.io · Database per Service](https://microservices.io/patterns/data/database-per-service)
 
 고객 키가 없는 주문 조회는 라우팅 매핑이나 별도 읽기 모델이 필요할 수 있다. 고객별 집중도, 전역 ID, 테넌트 유일 제약, 샤드 장애와 재분배를 함께 검토한다. 샤드 수를 나머지 연산의 분모로 직접 쓰면 개수가
-늘 때 많은 키의 위치가 바뀐다. 운영에서 확장이 예상되면 가상 버킷 매핑이나 이동 절차를 먼저 설계한다. 서비스 간
-조회는 [CQRS와 읽기 모델](10_cross_service_queries_cqrs_and_event_sourcing.md)에서 이어서
-다룬다. [Chris Richardson · Scale Cube](https://microservices.io/articles/scalecube.html)
+늘 때 많은 키의 위치가 바뀐다. 운영에서 확장이 예상되면 가상 버킷 매핑이나 이동 절차를 먼저 설계한다. 서비스 간 조회에는 CQRS와 읽기 모델을
+검토한다. [Chris Richardson · Scale Cube](https://microservices.io/articles/scalecube.html)
+
+> **공식
+> 문서** [MariaDB Partitioning Overview](https://mariadb.com/docs/server/server-usage/partitioning-tables/partitioning-overview) · [Oracle Java SE 21 · Math.floorMod](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html#floorMod(int,int))

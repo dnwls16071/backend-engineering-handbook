@@ -29,9 +29,6 @@ terraform {
 처음 연결할 때는 미리 준비한 버킷 이름을 `TF_STATE_BUCKET` 환경 변수에 설정하고 `terraform init -backend-config="bucket=$TF_STATE_BUCKET"`을 실행한다.
 로컬 상태를 이관할 때도 같은 버킷 인수를 전달한다.
 
-**공식
-문서** [Terraform S3 Backend](https://developer.hashicorp.com/terraform/language/backend/s3) · [Terraform Init](https://developer.hashicorp.com/terraform/cli/commands/init)
-
 ## 2. 변수, 함수, 안정적인 주소
 
 아래는 AWS 계정 없이 평가할 수 있는 변수·함수 예제다. 별도의 로컬 구성에 두면 S3 백엔드 없이 실행할 수 있다. `cidrsubnet`은 `/16` 네트워크를 `/24`로 나누고 마지막 인수로 서브넷 번호를
@@ -74,9 +71,6 @@ output "subnet_cidrs" {
 예를 들어 `stage`의 `private`은 `10.30.11.0/24`다. `for_each`에서 논리 키를 유지하면 목록 순서가 바뀌어도 리소스 주소가 안정적이다. 키를 바꾸는 작업은 실제 객체의 교체 계획과
 구분해 `moved`로 주소 이전을 선언할 수 있다.
 
-**공식
-문서** [cidrsubnet](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet) · [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each) · [Module Refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring)
-
 ## 3. GitHub 변경 흐름
 
 PR에서 `terraform fmt -check`와 `validate`를 실행하고, 권한 있는 경로에서 환경별 `plan`을 검토한다. 병합 후 동일 환경의 적용이 겹치지 않도록 잠금과 실행 직렬화를 함께 사용한다.
@@ -88,5 +82,5 @@ GitHub Actions에서 AWS 권한이 필요하면 OIDC로 단기 역할을 사용�
 
 ![PR에서 검사와 계획을 검토하고 병합한 뒤 GitHub Actions가 OIDC로 AWS 단기 역할을 얻어 대상 환경에 적용하는 흐름](image/03_github_oidc_terraform_sequence.png)
 
-**공식
-문서** [Terraform Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock) · [GitHub Actions · AWS OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+> **공식
+> 문서** [Terraform S3 Backend](https://developer.hashicorp.com/terraform/language/backend/s3) · [Terraform Init](https://developer.hashicorp.com/terraform/cli/commands/init) · [cidrsubnet](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet) · [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each) · [Module Refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring) · [Terraform Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock) · [GitHub Actions · AWS OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)

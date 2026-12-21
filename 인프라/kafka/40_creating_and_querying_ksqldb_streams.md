@@ -17,15 +17,12 @@
 
 ![스트림과 테이블의 키 · 각 행을 개별 이벤트로 읽기. 삭제 메시지와 키 유무에 따른 처리 차이를 확인.](image/40_stream_events_and_table_key_updates.png)
 
-**공식
-문서** [Confluent · Stream Processing Concepts](https://docs.confluent.io/platform/7.9/ksqldb/concepts/overview.html) · [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/current/ksqldb/reference/serialization.html)
-
 ## 2. 주문 스트림과 실습 데이터 만들기
 
-39번의 ksqlDB CLI에서 실행한다. `ksql.orders.v1`이 없으면 아래 DDL이 파티션 3개, 복제 계수 1로 토픽을 생성한다. 이미 존재하는 토픽을 등록할 때는 실제 키·값의 포맷에 맞춰 선언한다.
+ksqlDB CLI에서 실행한다. `ksql.orders.v1`이 없으면 아래 DDL이 파티션 3개, 복제 계수 1로 토픽을 생성한다. 이미 존재하는 토픽을 등록할 때는 실제 키·값의 포맷에 맞춰 선언한다.
 `KEY_FORMAT='KAFKA'`의 `VARCHAR`는 Kafka 문자열 직렬화 형식으로 읽고, `VALUE_FORMAT='JSON'`은 Schema Registry 없이 JSON 값에 선언한 컬럼을 매핑한다.
 `AVRO`, `PROTOBUF`, `JSON_SR`를 쓰려면 Schema Registry가
-필요하다. [39번 서버와 CLI 구성](39_understanding_ksqldb_architecture_and_parallelism.md#3-기존-kafka에-서버와-cli-연결)
+필요하다.
 
 ```sql
 CREATE STREAM orders_raw (
@@ -58,9 +55,6 @@ INSERT INTO orders_raw VALUES ('o-103', 'c-2', 'p-3', 85.00, 1735689603000, 'PAI
 
 ![주문 스트림과 실습 데이터 만들기 · 키와 값 포맷으로 입력 스트림 정의. 주문 소비 결과의 키와 레코드 내용 확인.](image/40_create_order_stream_and_load_events.png)
 
-**공식
-문서** [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/current/ksqldb/reference/serialization.html) · [Confluent · INSERT VALUES](https://docs.confluent.io/platform/current/ksqldb/developer-guide/ksqldb-reference/insert-values.html)
-
 ## 3. Push, pull, 지속 쿼리
 
 이미 넣어 둔 이벤트를 읽으려면 새 쿼리를 시작하기 전에 `earliest`를 지정한다. `auto.offset.reset`은 유효한 초기 오프셋이 없을 때 적용된다. `earliest`는 현재 보존된 첫 오프셋부터
@@ -87,9 +81,6 @@ SELECT order_id, status FROM orders_raw WHERE order_id = 'o-101' LIMIT 2;
 
 ![Push, pull, 지속 쿼리 · push로 갱신을 구독하거나 pull로 현재 값을 조회. 지속 쿼리의 계산 결과를 출력 토픽에 기록.](image/40_push_pull_and_persistent_queries.png)
 
-**공식
-문서** [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-auto-offset-reset) · [Confluent · SELECT Push Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-push-query.html) · [Confluent · SELECT Pull Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html) · [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html) · [Confluent · KsqlConfig](https://github.com/confluentinc/ksql/blob/master/ksqldb-common/src/main/java/io/confluent/ksql/util/KsqlConfig.java) · [Confluent · Query Concepts](https://docs.confluent.io/platform/current/ksqldb/concepts/queries.html) · [Confluent · Quick Reference](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/quick-reference.html)
-
 ## 4. 키가 없는 스트림에 값 컬럼 추가
 
 `ALTER STREAM ... ADD COLUMN`으로 토픽에 직접 등록한 스트림에 값 컬럼을 더한다. `CREATE STREAM AS SELECT`로 만든 스트림의 출력 스키마는 쿼리가 정의한다. 아래에서
@@ -112,5 +103,5 @@ SELECT order_id, channel FROM orders_unkeyed40 EMIT CHANGES LIMIT 2;
 
 ![키가 없는 스트림에 값 컬럼 추가 · 키 없는 스트림의 값 컬럼 정의 확장. 기존 레코드와 새 레코드에서 필드 읽기 결과 확인.](image/40_extend_stream_value_columns.png)
 
-**공식
-문서** [Confluent · Quick Reference](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/quick-reference.html#alter-stream) · [Confluent · Data Types](https://docs.confluent.io/platform/current/ksqldb/reference/sql/data-types.html)
+> **공식
+> 문서** [Confluent · Stream Processing Concepts](https://docs.confluent.io/platform/7.9/ksqldb/concepts/overview.html) · [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/current/ksqldb/reference/serialization.html) · [Confluent · INSERT VALUES](https://docs.confluent.io/platform/current/ksqldb/developer-guide/ksqldb-reference/insert-values.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-auto-offset-reset) · [Confluent · SELECT Push Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-push-query.html) · [Confluent · SELECT Pull Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html) · [Confluent · KsqlConfig](https://github.com/confluentinc/ksql/blob/master/ksqldb-common/src/main/java/io/confluent/ksql/util/KsqlConfig.java) · [Confluent · Query Concepts](https://docs.confluent.io/platform/current/ksqldb/concepts/queries.html) · [Confluent · Quick Reference](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/quick-reference.html) · [Confluent · Quick Reference](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/quick-reference.html#alter-stream) · [Confluent · Data Types](https://docs.confluent.io/platform/current/ksqldb/reference/sql/data-types.html)

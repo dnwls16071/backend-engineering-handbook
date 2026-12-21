@@ -54,8 +54,6 @@
 
 ![유효 요청 10,000건에서 실패 80건과 1초를 넘겨 성공한 79건을 빼면 9,841건이 1초 안에 정상 완료했다. 같은 가상 표본에서 정상 응답 p99와 오류율 기준은 충족하고, 1초 이내 정상 완료 비율은 98.41%로 99% 기준에 미달한다.](image/07_test_vs_operational_success_criteria.png)
 
-[Google SRE · 응답 시간 백분위](https://sre.google/sre-book/service-level-objectives/#aggregation) · [Google SRE Workbook · SLI와 SLO 설정](https://sre.google/workbook/implementing-slos/)
-
 ## 6. 합의한 기준으로 행사 전 테스트를 다시 판정한다
 
 | 확인 항목     | 기준                | 가상 테스트 결과  | 판정 |
@@ -65,3 +63,6 @@
 | 오류율        | 1% 이하             | 10%               | 미달 |
 
 이 시험 조건에서는 두 성능 목표 모두 미달이다. 실제 행사를 판단하려면 시험에서 사용한 요청 패턴, 데이터 규모, 실행 환경이 행사 조건을 대표하는지도 확인한다.
+
+> **공식
+> 문서** [Google SRE · 응답 시간 백분위](https://sre.google/sre-book/service-level-objectives/#aggregation) · [Google SRE Workbook · SLI와 SLO 설정](https://sre.google/workbook/implementing-slos/)

@@ -1,7 +1,7 @@
 # Collector Performance and Scaling
 
 Collector를 확장할 때 수신 처리량뿐 아니라 큐 포화, Exporter 오류, CPU와 메모리를 함께 본다. 병목이 백엔드에 있다면 Collector 복제만으로 목적지 처리량을 늘리기
-어렵다. [Collector 확장](https://opentelemetry.io/docs/collector/scaling/) · [Collector 자체 텔레메트리](https://opentelemetry.io/docs/collector/internal-telemetry/) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/)
+어렵다.
 
 ## 1. 구성 요소별 확장 제약
 
@@ -14,9 +14,12 @@ Collector를 확장할 때 수신 처리량뿐 아니라 큐 포화, Exporter �
 ## 2. 병목을 실험으로 구분하기
 
 Collector의 수신 거절, Exporter 큐의 현재 크기와 최대 용량, 전송 실패를 같은 타임라인에 놓는다. 큐가 계속 증가할 때는 목적지 지연·오류를 확인하고 유입 속도와 전송 처리량을 함께
-측정한다. [Collector 자체 텔레메트리](https://opentelemetry.io/docs/collector/internal-telemetry/) · [Collector 확장](https://opentelemetry.io/docs/collector/scaling/) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/)
+측정한다.
 
 ## 3. 조정 전후를 비교하기
 
 같은 유입 패턴과 조회 성공 기준에서 Batch 크기, Exporter 동시성, Collector 복제 수 중 하나씩 바꾼다. 로컬 실습의 메모리와 배치 수치는 학습을 위한 설정이므로 운영 값은 실제 부하에서
-정한다. [Collector 0.144 Batch Processor](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/processor/batchprocessor/README.md) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/) · [Collector 확장](https://opentelemetry.io/docs/collector/scaling/) · [Collector 0.144 Memory Limiter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/processor/memorylimiterprocessor/README.md)
+정한다.
+
+> **공식
+> 문서** [Collector 확장](https://opentelemetry.io/docs/collector/scaling/) · [Collector 자체 텔레메트리](https://opentelemetry.io/docs/collector/internal-telemetry/) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/) · [Collector 게이트웨이 배포](https://opentelemetry.io/docs/collector/deploy/gateway/) · [Collector Contrib 0.144 Tail Sampling](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/v0.144.0/processor/tailsamplingprocessor/README.md) · [Collector 0.144 Batch Processor](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/processor/batchprocessor/README.md) · [Collector 0.144 Memory Limiter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/processor/memorylimiterprocessor/README.md)

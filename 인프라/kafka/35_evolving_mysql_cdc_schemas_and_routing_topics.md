@@ -1,7 +1,7 @@
 # Evolving MySQL CDC Schemas and Routing Topics
 
 Debezium은 MySQL의 DDL을 binlog 순서대로 적용해 변경 시점의 행 구조로 레코드를 만든다. Kafka 토픽에 이미 기록된 레코드는 당시 스키마를 유지한다. JDBC Sink의 대상 컬럼을 바꿀 때는
-새 레코드와 재처리할 예전 레코드를 모두 고려한다. [MySQL CDC 실습](33_capturing_mysql_binlog_changes_with_debezium.md)
+새 레코드와 재처리할 예전 레코드를 모두 고려한다.
 
 ## 1. RegexRouter로 레코드의 토픽 이름을 바꾼다
 
@@ -18,7 +18,7 @@ transforms.route.replacement=orders.cdc.v1
 Kafka 원본 토픽을 유지하면서 싱크의 테이블 이름을 정할 수도 있다. 싱크는 `topics`에 지정된 원본 토픽을 구독한 뒤 `unwrap`, `route` 순서로 적용한다. Confluent JDBC Sink가
 받는 토픽 이름은 `orders_replica`가 되며, `table.name.format=${topic}`이 이 이름을 대상 테이블로 사용한다. 대상 DB와 연결의 기본 스키마에 그 테이블을 준비한다. 구독과
 Kafka 소비 오프셋은 원본 토픽을 기준으로 한다. 37번처럼 테이블 하나를 고정할 때는 `table.name.format=public.orders_replica`로 직접 지정할 수
-있다. [MySQL에서 PostgreSQL로 복제](37_replicating_mysql_changes_to_postgresql_with_kafka_connect.md)
+있다.
 
 ```properties
 topics=mysql-cdc.shop.orders
@@ -32,9 +32,6 @@ table.name.format=${topic}
 ```
 
 ![RegexRouter로 레코드의 토픽 이름을 바꾼다 · 소스 레코드의 토픽이 정규식에 매칭. 싱크의 구독과 기존 데이터 위치도 확인.](image/35_regex_router_topic_mapping.png)
-
-**공식
-문서** [Debezium · MySQL Connector](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Confluent · JDBC Sink Overview](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Apache Kafka · RegexRouter](https://kafka.apache.org/43/kafka-connect/user-guide/#org.apache.kafka.connect.transforms.RegexRouter) · [Apache Kafka · SinkTask](https://kafka.apache.org/43/javadoc/org/apache/kafka/connect/sink/SinkTask.html) · [Confluent · JDBC Sink Table Mapping](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
 
 ## 2. 컬럼 변경과 대상을 함께 배포한다
 
@@ -52,14 +49,12 @@ Confluent JDBC Sink의 `auto.evolve=true`는 optional이거나 기본값이 있�
 
 ![컬럼 변경과 대상을 함께 배포한다 · 싱크가 새 컬럼을 수용할 수 있도록 준비. 대상 반영 후 기존 레코드 처리도 확인.](image/35_coordinate_source_and_target_ddl.png)
 
-**공식
-문서** [MySQL 8.4 · ALTER TABLE](https://dev.mysql.com/doc/refman/8.4/en/alter-table.html) · [MySQL 8.4 · SQL Modes](https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html) · [Confluent · Auto-creation and Auto-evolution](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [Confluent · JdbcSinkConfig](https://github.com/confluentinc/kafka-connect-jdbc/blob/master/src/main/java/io/confluent/connect/jdbc/sink/JdbcSinkConfig.java)
-
 ## 3. 스키마가 바뀐 위치에서 레코드를 검증한다
 
-33번 실습을 마친 뒤 `shop.orders`에 nullable 메모와 기본값이 있는 채널을 추가한다. 37번의 싱크를 이미 붙였다면 `PUT /connectors/shop-orders-pg-sink/stop`을
-요청하고 `STOPPED`를 확인한 뒤 PostgreSQL의 `public.orders_replica`에 아래 컬럼을 먼저 추가한다. 대상 테이블 메타데이터는 싱크 작업을 재개할 때 다시 읽는다. 37번을 기본
-스키마부터 시작하려면 33번의 새 실습 환경에서 진행한다.
+MySQL CDC를 구성한 뒤 `shop.orders`에 nullable 메모와 기본값이 있는 채널을 추가한다. PostgreSQL 싱크를 이미 붙였다면
+`PUT /connectors/shop-orders-pg-sink/stop`을
+요청하고 `STOPPED`를 확인한 뒤 PostgreSQL의 `public.orders_replica`에 아래 컬럼을 먼저 추가한다. 대상 테이블 메타데이터는 싱크 작업을 재개할 때 다시 읽는다. 기본 스키마로
+싱크를 시작하려면 별도의 MySQL CDC 환경을 준비한다.
 
 ```sql
 ALTER TABLE public.orders_replica
@@ -96,9 +91,6 @@ mysql_cdc_compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh \
 
 ![스키마가 바뀐 위치에서 레코드를 검증한다 · 변경 전후 원본 값을 캡처. 변경 경계 직전·직후의 필드와 타입을 비교.](image/35_inspect_records_at_schema_change.png)
 
-**공식
-문서** [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Confluent · JDBC Sink Table Definition Cache](https://github.com/confluentinc/kafka-connect-jdbc/blob/master/src/main/java/io/confluent/connect/jdbc/sink/DbStructure.java) · [Debezium · MySQL Connector](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Apache Kafka · GetOffsetShell](https://github.com/apache/kafka/blob/trunk/tools/src/main/java/org/apache/kafka/tools/GetOffsetShell.java)
-
 ## 4. `no_data`로 기존 행 없는 첫 실행을 재현한다
 
 Debezium 3.7에서는 예전 설정의 `schema_only`에 해당하는 모드로 `snapshot.mode=no_data`를 사용한다. 새 소스는 테이블 구조와 시작 위치를 읽고, 행 이벤트 발행을 그 위치
@@ -134,5 +126,5 @@ mysql_cdc_read 1 mysql-cdc-r2.shop.orders | cut -f2- |
 
 ![no_data로 기존 행 없는 첫 실행을 재현한다 · no_data 모드로 초기 스키마와 위치 확보. 이후 커밋된 변경이 토픽에 들어오는지 확인.](image/35_no_data_snapshot_and_new_changes.png)
 
-**공식
-문서** [Debezium · MySQL Snapshot Settings](https://debezium.io/documentation/reference/3.7/connectors/mysql.html#mysql-snapshots) · [Apache Kafka · Distributed Workers](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium · MySQL Connector](https://debezium.io/documentation/reference/3.7/connectors/mysql.html)
+> **공식
+> 문서** [Debezium · MySQL Connector](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Confluent · JDBC Sink Overview](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Apache Kafka · RegexRouter](https://kafka.apache.org/43/kafka-connect/user-guide/#org.apache.kafka.connect.transforms.RegexRouter) · [Apache Kafka · SinkTask](https://kafka.apache.org/43/javadoc/org/apache/kafka/connect/sink/SinkTask.html) · [Confluent · JDBC Sink Table Mapping](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [MySQL 8.4 · ALTER TABLE](https://dev.mysql.com/doc/refman/8.4/en/alter-table.html) · [MySQL 8.4 · SQL Modes](https://dev.mysql.com/doc/refman/8.4/en/sql-mode.html) · [Confluent · Auto-creation and Auto-evolution](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [Confluent · JdbcSinkConfig](https://github.com/confluentinc/kafka-connect-jdbc/blob/master/src/main/java/io/confluent/connect/jdbc/sink/JdbcSinkConfig.java) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Confluent · JDBC Sink Table Definition Cache](https://github.com/confluentinc/kafka-connect-jdbc/blob/master/src/main/java/io/confluent/connect/jdbc/sink/DbStructure.java) · [Apache Kafka · GetOffsetShell](https://github.com/apache/kafka/blob/trunk/tools/src/main/java/org/apache/kafka/tools/GetOffsetShell.java) · [Debezium · MySQL Snapshot Settings](https://debezium.io/documentation/reference/3.7/connectors/mysql.html#mysql-snapshots) · [Apache Kafka · Distributed Workers](https://kafka.apache.org/43/kafka-connect/user-guide/)

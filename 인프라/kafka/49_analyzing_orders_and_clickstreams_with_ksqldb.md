@@ -5,7 +5,7 @@
 
 ## 1. 입력 토픽과 테스트 이벤트 만들기
 
-[39번 ksqlDB 환경](39_understanding_ksqldb_architecture_and_parallelism.md)의 CLI에서 아래 SQL을 실행한다. 이 실습의 주문에는 주문 한 건당 상태 이벤트
+ksqlDB CLI에서 아래 SQL을 실행한다. 이 실습의 주문에는 주문 한 건당 상태 이벤트
 하나가 들어오며, `PAID`만 매출에 포함한다. 실제 토픽이 여러 상태 변경을 담으면 결제 이벤트의 고유 식별자로 중복을 제어하거나 주문별 최신 상태 테이블에서 집계한다. 금액은 센트 단위 정수로 저장하고,
 `event_ts`는 UTC epoch 밀리초로 적는다.
 
@@ -52,14 +52,11 @@ SET 'auto.offset.reset' = 'earliest';
 메시지 타임스탬프와 세그먼트 설정의 영향을 받으므로, payload의 시각을 바꿨다면 토픽의 레코드 시각도 따로 확인한다. 반복 실행은 새 실습 환경이나 새 스트림·토픽 이름을 사용한다. 같은 키의 주문을 스트림에
 다시 쓰면 집계가 늘어난다.
 
-큰 입력이 필요하면 [47번 Datagen 구성](47_ingesting_ksqldb_data_with_kafka_connect_and_datagen.md)에 주문용 Avro 스키마를 지정할 수 있다. 생성된
+큰 입력이 필요하면 Datagen 구성에 주문용 Avro 스키마를 지정할 수 있다. 생성된
 데이터에서는 입력 키와 포맷, `event_ts`의 단위, 고객·상품 식별자의 일치 여부를 먼저 확인한다. 고객 지역이나 상품 속성을 별도 테이블에서 조인하는
-경우 [44번 조인 문서](44_joining_ksqldb_streams_and_tables.md)의 테이블 로딩 순서와 키 규칙을 적용한다.
+경우 테이블 로딩 순서와 조인 키를 확인한다.
 
 ![입력 토픽과 테스트 이벤트 만들기 · 주문·클릭·참조 테스트 이벤트 발행. 키, 금액과 이벤트 시각을 확인.](image/49_set_up_click_order_and_reference_events.png)
-
-**공식
-문서** [Confluent · Stream/Table Duality](https://docs.confluent.io/platform/current/ksqldb/concepts/materialized-views.html#stream-table-duality) · [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html) · [Confluent · Custom Timestamp Column](https://docs.confluent.io/platform/7.9/ksqldb/how-to-guides/use-a-custom-timestamp-column.html) · [Apache Kafka · Topic Configuration](https://kafka.apache.org/43/configuration/topic-configs/)
 
 ## 2. 결제 건수, 매출, 고객 등급 집계하기
 
@@ -108,9 +105,6 @@ CREATE TABLE shop_coupon_candidates AS
 
 ![결제 건수, 매출, 고객 등급 집계하기 · 결제 주문을 필터링하고 고객 등급 연결. 샘플의 결제·미결제 입력으로 결과 검증.](image/49_paid_orders_revenue_and_customer_tier.png)
 
-**공식
-문서** [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Scalar Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html#as-value) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html)
-
 ## 3. 주문·클릭을 30분 구간으로 집계하기
 
 30분 tumbling window는 서로 겹치지 않는다. 예제에서는 늦게 들어온 이벤트를 5분까지 허용한다. 브랜드 클릭 비율의 분모는 같은 윈도우의 전체 클릭이고, 페이지별 클릭과 브랜드별 클릭은 같은 원본에서
@@ -153,9 +147,9 @@ CREATE TABLE shop_brand_top_prices AS
 `COUNT_DISTINCT`는 세션 ID의 고유 개수 추정치다. 여기서 같은 세션의 장바구니와 상품 페이지 클릭은 두 클릭으로 세지만 한 세션으로 집계한다.
 
 `SHOW QUERIES;`와 `DESCRIBE SHOP_BRAND_SALES EXTENDED;`로 지속 쿼리와 결과 토픽을
-확인한다. [50번 Elasticsearch·Kibana 문서](50_visualizing_realtime_ksqldb_analytics_with_kibana.md)는 브랜드별 최신 집계와 클릭 이벤트를 표시한다.
+확인한다.
 
 ![주문·클릭을 30분 구간으로 집계하기 · 이벤트 시각으로 30분 구간 배정. 서로 다른 이벤트 종류의 입력과 결과를 대조.](image/49_aggregate_orders_and_clicks_by_window.png)
 
-**공식
-문서** [Confluent · Time and Windows](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html)
+> **공식
+> 문서** [Confluent · Stream/Table Duality](https://docs.confluent.io/platform/current/ksqldb/concepts/materialized-views.html#stream-table-duality) · [Confluent · CREATE STREAM](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream.html) · [Confluent · Custom Timestamp Column](https://docs.confluent.io/platform/7.9/ksqldb/how-to-guides/use-a-custom-timestamp-column.html) · [Apache Kafka · Topic Configuration](https://kafka.apache.org/43/configuration/topic-configs/) · [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Scalar Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html#as-value) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html) · [Confluent · Time and Windows](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html)

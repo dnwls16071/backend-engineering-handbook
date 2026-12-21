@@ -12,12 +12,9 @@ Kafka Java 프로듀서는 같은 파티션으로 갈 레코드를 배치로 묶
 | `all`  | 리더가 현재 ISR 전체의 확인을 기다린다.      | `min.insync.replicas`를 충족하지 못하면 쓰기가 실패한다. Kafka 4.3의 기본값이다.                         |
 
 복제 계수 3, `min.insync.replicas=2`인 토픽은 ISR이 세 개일 때 세 복제본의 확인을 기다린다. ISR이 두 개로 줄면 두 복제본으로 쓸 수 있고, 하나까지 줄면 `acks=all` 쓰기가
-실패한다. [01번 · 복제와 ISR](01_apache_kafka_cluster_and_log_fundamentals.md#4-복제-isr-생산자-확인)
+실패한다.
 
 ![브로커의 확인 수준을 고른다 · 요청에 확인 수준 지정. acks 및 최소 ISR 조건에 따른 결과 반환.](image/19_acks_and_isr_threshold.png)
-
-**공식
-문서** [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
 
 ## 2. 파티션별 배치가 얼마나 차는지 본다
 
@@ -32,15 +29,12 @@ Kafka Java 프로듀서는 같은 파티션으로 갈 레코드를 배치로 묶
 
 단일 호출 스레드가 매번 `send().get()`을 실행하면 응답이 올 때까지 다음 레코드를 제출하지 못한다. 같은 파티션에 한꺼번에 제출한 레코드가 적어 배치가 작아지므로 `linger.ms`를 늘려도 대기만
 길어질 수 있다. 콜백을 사용하거나 여러 레코드를 제출한 뒤 Future를 모아 확인하면 기다리는 동안에도 레코드를 쌓을 수
-있다. [18번 · Java 프로듀서 실습](18_building_and_debugging_java_kafka_producers.md#2-피자-주문의-생성과-조리를-발행한다)
+있다.
 
 부하를 비교할 때 키 분포와 레코드 크기, 전송량을 고정하고 `linger.ms` 또는 `batch.size`를 하나씩 바꾼다. `batch-size-avg`, `records-per-request-avg`,
 `record-queue-time-avg`로 배치 효과를 확인하고, 애플리케이션에서 전송 완료까지의 p95 지연과 `record-error-rate`를 함께 본다.
 
 ![파티션별 배치가 얼마나 차는지 본다 · 같은 파티션의 레코드를 배치에 추가. 배치로 묶어 브로커에 전송.](image/19_batch_bytes_and_linger.png)
-
-**공식
-문서** [Kafka 4.3.2 · RecordAccumulator 소스](https://raw.githubusercontent.com/apache/kafka/4.3.2/clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java) · [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#batch.size) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Kafka · Producer Metrics](https://kafka.apache.org/43/operations/monitoring/)
 
 ## 3. 타임아웃과 재시도 범위를 구분한다
 
@@ -57,9 +51,6 @@ Kafka Java 프로듀서는 같은 파티션으로 갈 레코드를 배치로 묶
 
 ![타임아웃과 재시도 범위를 구분한다 · 전송 요청마다 응답 대기 시간 적용. 성공하거나 제한을 넘으면 최종 결과 전달.](image/19_request_timeout_and_delivery_budget.png)
 
-**공식
-문서** [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
-
 ## 4. 중복과 유실을 어느 범위에서 제어할지 정한다
 
 | 전달 의미                  | 실패 상황에서의 동작                                                                                                                                                         |
@@ -73,12 +64,9 @@ Kafka Java 프로듀서는 같은 파티션으로 갈 레코드를 배치로 묶
 발생한다.
 
 같은 이벤트를 애플리케이션이 `send()`로 두 번 제출하면 별개의 전송으로 처리된다. 애플리케이션 재발행에 대비하려면 안정적인 이벤트 ID로 중복 반영을
-제어한다. [06번 · 멱등 프로듀서와 트랜잭션](06_kafka_producer_idempotence_and_transactions.md)
+제어한다.
 
 ![중복과 유실을 어느 범위에서 제어할지 정한다 · 멱등 전송 설정으로 재시도 중복 제어. 업무 부작용은 앱의 중복 처리 정책까지 확인.](image/19_delivery_guarantee_boundaries.png)
-
-**공식
-문서** [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#enable.idempotence) · [Kafka · 4.0 Producer 변경](https://kafka.apache.org/43/getting-started/upgrade/)
 
 ## 5. 커스텀 파티셔너가 필요한 조건을 정한다
 
@@ -87,8 +75,9 @@ Kafka Java 프로듀서는 같은 파티션으로 갈 레코드를 배치로 묶
 
 커스텀 규칙을 배포하기 전에 키 없는 입력, 한 개뿐인 파티션, 파티션 증설, 특정 키의 트래픽 집중을 확인한다. 운영 중 규칙이나 파티션 수가 바뀌면 같은 키의 다음 레코드가 다른 파티션으로 갈 수 있으므로,
 소비자가 기대하는 순서 범위도
-확인한다. [04번 · Java 커스텀 파티셔너 구현](04_developing_reliable_kafka_producer_applications.md#3-java로-키-파티션-번호-커스텀-파티셔너를-검증한다)
+확인한다.
 
 ![커스텀 파티셔너가 필요한 조건을 정한다 · 키 분포와 쏠림을 측정. 파티션 수가 바뀔 때 배치와 순서에 미치는 영향 검증.](image/19_custom_partitioner_tradeoff.png)
 
-**공식 문서** [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class)
+> **공식
+> 문서** [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Kafka 4.3.2 · RecordAccumulator 소스](https://raw.githubusercontent.com/apache/kafka/4.3.2/clients/src/main/java/org/apache/kafka/clients/producer/internals/RecordAccumulator.java) · [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#batch.size) · [Kafka · Producer Metrics](https://kafka.apache.org/43/operations/monitoring/) · [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#enable.idempotence) · [Kafka · 4.0 Producer 변경](https://kafka.apache.org/43/getting-started/upgrade/) · [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class)

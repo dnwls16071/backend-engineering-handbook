@@ -12,9 +12,6 @@ Gateway, Users, Catalogs도 이 경로를 사용할 경우 설정 서버의 연�
 
 Config Client는 실행 초기에 설정을 가져온다. 서버는 Git이나 파일 시스템 백엔드에서 요청에 맞는 속성 소스를 조회한다.
 
-**공식
-문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Config 5.0.6 파일 시스템 백엔드](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/file-system-backend.html) · [Config Data Import](https://docs.spring.io/spring-cloud-config/reference/client.html#spring-boot-config-data-import) · [Config Environment Repository](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html) · [Config Git Backend](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/git-backend.html)
-
 ## 2. 서비스·환경·설정 리비전을 서로 다른 축으로 선택한다
 
 Config Server의 환경 조회 경로는 `/{application}/{profile}/{label}` 형태다. 예를 들어 `/orders/prod/release-42`에서 `orders`는 서비스 이름,
@@ -26,9 +23,6 @@ Git 백엔드는 변경 검토와 리비전 추적에 적합하다. `file:` URI�
 Config Server가 이 백엔드를 쓸 경우 일관된 파일 사본을 제공할 공유 파일 시스템이 필요하다.
 
 ![Config Server가 orders prod release-42를 각각 애플리케이션과 프로필과 Git 리비전으로 해석해 속성을 반환하는 예시](image/09_config_application_profile_and_label.png)
-
-**공식
-문서** [Config Environment Repository](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html) · [Config 리소스 조회](https://docs.spring.io/spring-cloud-config/reference/client.html#locating-remote-configuration-resources) · [Config Git Backend](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/git-backend.html) · [Config 5.0.6 파일 시스템 백엔드](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/file-system-backend.html)
 
 ## 3. 원격 설정이 없을 때 시작을 허용할지 결정한다
 
@@ -43,9 +37,6 @@ Config Data는 기본 프로필을 먼저 불러온 다음 활성 프로필의 �
 
 ![Config Data의 필수 import와 optional import가 서버에 연결하지 못한 경우 기동에 미치는 영향을 비교하는 흐름](image/09_mandatory_and_optional_config_import.png)
 
-**공식
-문서** [Config Data Import](https://docs.spring.io/spring-cloud-config/reference/client.html#spring-boot-config-data-import) · [Config Client Fail Fast](https://docs.spring.io/spring-cloud-config/reference/client.html#config-client-fail-fast) · [Config Environment Repository](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html) · [Config Client Retry](https://docs.spring.io/spring-cloud-config/reference/client.html#config-client-retry)
-
 ## 4. 저장소 장애와 잘못된 설정을 구분해 복구한다
 
 기동에 실패하면 Config Client에서 서버까지의 연결·인증, 서버에서 저장소까지의 접근, 마지막으로 application·profile·label과 원격 속성의 실제 구성 순서로 확인한다. 이전 설정으로
@@ -53,5 +44,5 @@ Config Data는 기본 프로필을 먼저 불러온 다음 활성 프로필의 �
 
 ![설정 기동 실패 시 클라이언트 연결과 서버 저장소 접근과 조회 조건을 차례로 확인하고 호환되는 리비전으로 다시 기동하는 흐름](image/09_diagnose_config_supply_failures.png)
 
-**공식
-문서** [Config Environment Repository](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html) · [Config 리소스 조회](https://docs.spring.io/spring-cloud-config/reference/client.html#locating-remote-configuration-resources) · [Config Client Fail Fast](https://docs.spring.io/spring-cloud-config/reference/client.html#config-client-fail-fast)
+> **공식
+> 문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Config 5.0.6 파일 시스템 백엔드](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/file-system-backend.html) · [Config Data Import](https://docs.spring.io/spring-cloud-config/reference/client.html#spring-boot-config-data-import) · [Config Environment Repository](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository.html) · [Config Git Backend](https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/git-backend.html) · [Config 리소스 조회](https://docs.spring.io/spring-cloud-config/reference/client.html#locating-remote-configuration-resources) · [Config Client Fail Fast](https://docs.spring.io/spring-cloud-config/reference/client.html#config-client-fail-fast) · [Config Client Retry](https://docs.spring.io/spring-cloud-config/reference/client.html#config-client-retry)

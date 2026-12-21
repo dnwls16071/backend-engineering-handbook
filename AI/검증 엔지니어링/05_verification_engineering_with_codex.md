@@ -1,6 +1,6 @@
 # Verification Engineering과 Codex
 
-[4번 문서](<../하네스 엔지니어링/04_harness_engineering_with_codex.md>)에서는 Codex가 작업할 환경과 도구를 설계했다. 이 문서에서는 요구사항을 판정 기준으로
+Codex의 작업 요구사항을 판정 기준으로
 바꾸고, 어떤 근거를 모아 언제 변경을
 받아들일지 정한다.
 
@@ -15,9 +15,6 @@ OpenAI의 Codex 팀은 자동 리뷰어에 저장소 탐색과 명령 실행을 
 이 문서에서 Verification Engineering은 **완료 조건을 실행 가능한 검사로 만들고, 검사 결과를 해당 변경에 연결해, 실패·승인·재검증을 운영하는 일**을 뜻한다. Codex에 결제 재시도 오류를
 맡긴다면 “수정 완료”의 기준을 동일 키로 요청을 반복해도 결제 승인과 서비스의 결제 기록이 각각 한 건만 남는다는 관찰로 정의한다.
 
-**공식
-문서** [Vercel · Ship 2026 recap, Tobi Lütke와의 대화](https://vercel.com/blog/vercel-ship-2026-recap) · [OpenAI · A Practical Approach to Verifying Code at Scale](https://openai.com/safety-alignment/scaling-code-verification/) · [Google · The Anatomy of Harness Engineering](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/)
-
 ## 2. 검증 원칙 1 — Cheap First
 
 실패를 빠르게 구분할 수 있는 검사부터 실행한다. 영향받은 파일의 포맷·Lint·타입 검사와 재현 테스트를 작업 가까이에서 돌리고, 서비스 간 동작이 중요하면 통합·계약 테스트와 실행 중인 환경의 스모크 테스트로
@@ -25,9 +22,6 @@ OpenAI의 Codex 팀은 자동 리뷰어에 저장소 탐색과 명령 실행을 
 
 Codex에는 저장소에서 실제로 쓰는 검증 명령을 주고, 실패하면 명령·종료 상태·첫 유효한 오류를 기록하게 한다. 의존성 설치나 테스트 환경 문제가 생겼다면 제품 결함 재현과 구분해 기록한다. 빠른 검사를 통과한
 뒤에는 해당 변경이 요구하는 검증까지 진행한다.
-
-**공식
-문서** [Anthropic · How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) · [OpenAI Cookbook · Iterating Development Workflows with Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex) · [Vercel · How do you verify code from a software factory?](https://vercel.com/i/verify-software-factory-code)
 
 ## 3. 검증 원칙 2 — Force, Don't Ask
 
@@ -37,9 +31,6 @@ Codex에는 저장소에서 실제로 쓰는 검증 명령을 주고, 실패하�
 합격 기준과 검사 설정도 보호한다. 변경 대상 PR이 검증 기준이나 CI 설정까지 고쳤다면 그 변경 자체를 담당자에게 리뷰받는다. 테스트 약화나 검증 생략을 발견할 수 있도록 수정된 테스트와 검사 범위를 확인하고,
 증거가 적용되는 커밋을 기록한다. 새 검사를 도입할 때는 경고만 기록하는 기간에 오탐을 먼저 확인할 수 있다.
 
-**공식
-문서** [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Stop hook](https://learn.chatgpt.com/docs/hooks#stop) · [OpenAI · Follow a goal](https://learn.chatgpt.com/docs/use-cases/follow-goals) · [GitHub · About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Anthropic · How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
-
 ## 4. 검증 원칙 3 — Cross-Check
 
 구현과 다른 근거로 검사한다. 버그 수정이라면 같은 회귀 테스트가 변경 전에는 **보고된 이유로 실패**하고 변경 후에는 통과하는지 본다. 기대 결과는 독립된 픽스처나 계약에서 가져온다. 동작을 유지하는
@@ -47,9 +38,6 @@ Codex에는 저장소에서 실제로 쓰는 검증 명령을 주고, 실패하�
 
 Codex에서는 구현 세션과 검토 세션을 나눠 요구사항, 실제 diff, 테스트 출력, 대상 SHA를 검토자에게 전달할 수 있다. CLI에서 작업 트리를 검토할 때 `/review`를 사용한다. 리뷰 지적은 관련
 경로·재현 조건·관찰 가능한 결과로 확인한다. 같은 불변식이라도 단위 테스트의 함수 결과와 통합 테스트의 저장 상태가 서로 다른 근거가 될 수 있다.
-
-**공식
-문서** [Vercel · Software factory의 테스트와 독립 리뷰](https://vercel.com/i/verify-software-factory-code) · [Anthropic · 속성 테스트와 차등 테스트](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) · [OpenAI · Codex CLI 명령](https://learn.chatgpt.com/docs/developer-commands?surface=cli) · [OpenAI · A Practical Approach to Verifying Code at Scale](https://openai.com/safety-alignment/scaling-code-verification/)
 
 ## 5. 검증 원칙 4 — Never Miss Twice
 
@@ -59,9 +47,6 @@ Codex에서는 구현 세션과 검토 세션을 나눠 요구사항, 실제 dif
 Anthropic 팀은 장애를 일으킨 PR과 후속 수정·롤백을 리뷰어 평가에 활용한다. Codex 리뷰를 개선할 때도 과거 결함과 정상 변경을 함께 남겨 누락과 오탐을 확인한다. 예를 들어 결제 재시도에 따른 중복
 기록을 놓쳤다면 연속 요청 사례를 회귀 테스트로 고정하고, 동시 요청이나 응답 유실도 기존 계약에 따른 별도 검증으로 추가할지 판단한다.
 
-**공식
-문서** [Anthropic · How the Claude Code team does code review, 평가 방법](https://claude.dev/blog/solving-code-review-at-anthropic/) · [Google · The Anatomy of Harness Engineering](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/) · [OpenAI · Review GitHub pull requests with Codex](https://learn.chatgpt.com/docs/third-party/github)
-
 ## 6. 검증 원칙 5 — Stuck or Risky, Call a Human
 
 중단 조건은 작업 전에 정한다. 같은 원인으로 검증 실패가 반복되거나, 제품 요구사항이 충돌하거나, 권한·데이터·배포 영향에 대해 담당자의 판단이 필요하면 결정을 요청한다. 안전한 로컬 재현이나 로그 확인처럼 이미
@@ -69,9 +54,6 @@ Anthropic 팀은 장애를 일으킨 PR과 후속 수정·롤백을 리뷰어 �
 
 Anthropic은 자체 검증에서 세 번의 수정 라운드 뒤에도 실패하면 사람을 부르는 사례를 공개했다. Foreman은 리뷰 수정 재시도를 최대 두 번으로 제한한다. 이 숫자는 각 팀의 운영 예시다. Codex에서
 후속 검사를 `Stop` 훅으로 연결한다면 반복 제한을 두고, 마지막 실패 원인과 필요한 결정을 넘긴다. 인계에는 **검증 상태, 마지막 실패와 로그, 해본 조치, 영향 범위, 사람에게 필요한 결정**을 포함한다.
-
-**공식
-문서** [Anthropic · Failing tests require human attention](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) · [Vercel · Foreman의 독립 리뷰와 수정 한도](https://vercel.com/kb/guide/eve-software-factory) · [OpenAI · Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) · [OpenAI · Stop hook](https://learn.chatgpt.com/docs/hooks#stop)
 
 ## 7. Anthropic이 공개한 여섯 겹의 검증 파이프라인
 
@@ -87,9 +69,6 @@ Anthropic의 Claude Code 팀은 검증을 여섯 층으로 설명한다. 아래 
 
 원문 도식에서 빠른 탐지와 롤백은 여섯 층 아래에서 남은 실패를 처리한다. 플래그 비활성화나 이전 배포로 복구할 조건을 함께 정하고, 회고에서 어느 검사가 실패를 잡았어야 했는지 확인한다.
 
-**공식
-문서** [Anthropic · How the Claude Code team does code review, Layer by Layer](https://claude.dev/blog/solving-code-review-at-anthropic/) · [OpenAI · Review GitHub pull requests with Codex](https://learn.chatgpt.com/docs/third-party/github) · [GitHub · About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
-
 ## 8. Vercel이 공개한 Software Factory의 검증 파이프라인
 
 **Foreman 템플릿**은 분류 → 분석 → 구현 → 독립 리뷰의 네 단계를 둔다. 분석 단계가 실제 저장소에서 인수 기준을 작성하고, 구현 단계는 저장소의 검사를 실행해 브랜치와 근거를 전달한다. 리뷰 단계는
@@ -100,9 +79,6 @@ Anthropic의 Claude Code 팀은 검증을 여섯 층으로 설명한다. 아래 
 
 Codex에서 이 방식을 적용할 때는 요구사항별로 **변경 전 관찰, 변경 후 관찰, 검증한 SHA와 환경, 실행 명령·결과, 미확인 항목**을 PR에 남긴다. 실패·실행 불가·미실행은 구분해 기록한다. 브라우저나
 프리뷰를 사용했다면 어느 배포와 계정 조건에서 어떤 동작을 실제로 관찰했는지 적는다.
-
-**공식
-문서** [Vercel · Build a software factory with eve](https://vercel.com/kb/guide/eve-software-factory) · [Vercel · Building a software factory for AI SDK](https://vercel.com/blog/building-a-software-factory-for-ai-sdk) · [Vercel · How do you verify code from a software factory?](https://vercel.com/i/verify-software-factory-code)
 
 ## 9. 적용 예시 — Codex에 검증 가능한 완료 기준 주기
 
@@ -124,5 +100,5 @@ Codex에서 이 방식을 적용할 때는 요구사항별로 **변경 전 관�
 확인한 근거와 영향 범위, 다음 단계에 필요한 결정을 보고해.
 ```
 
-**공식
-문서** [OpenAI · Follow a goal](https://learn.chatgpt.com/docs/use-cases/follow-goals) · [OpenAI Cookbook · Iterating Development Workflows with Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex) · [Vercel · Evidence for a proposed change](https://vercel.com/i/verify-software-factory-code)
+> **공식
+> 문서** [Vercel · Ship 2026 recap, Tobi Lütke와의 대화](https://vercel.com/blog/vercel-ship-2026-recap) · [OpenAI · A Practical Approach to Verifying Code at Scale](https://openai.com/safety-alignment/scaling-code-verification/) · [Google · The Anatomy of Harness Engineering](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/) · [Anthropic · How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) · [OpenAI Cookbook · Iterating Development Workflows with Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex) · [Vercel · How do you verify code from a software factory?](https://vercel.com/i/verify-software-factory-code) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Stop hook](https://learn.chatgpt.com/docs/hooks#stop) · [OpenAI · Follow a goal](https://learn.chatgpt.com/docs/use-cases/follow-goals) · [GitHub · About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Vercel · Software factory의 테스트와 독립 리뷰](https://vercel.com/i/verify-software-factory-code) · [Anthropic · 속성 테스트와 차등 테스트](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) · [OpenAI · Codex CLI 명령](https://learn.chatgpt.com/docs/developer-commands?surface=cli) · [Anthropic · How the Claude Code team does code review, 평가 방법](https://claude.dev/blog/solving-code-review-at-anthropic/) · [OpenAI · Review GitHub pull requests with Codex](https://learn.chatgpt.com/docs/third-party/github) · [Anthropic · Failing tests require human attention](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) · [Vercel · Foreman의 독립 리뷰와 수정 한도](https://vercel.com/kb/guide/eve-software-factory) · [OpenAI · Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) · [Anthropic · How the Claude Code team does code review, Layer by Layer](https://claude.dev/blog/solving-code-review-at-anthropic/) · [Vercel · Build a software factory with eve](https://vercel.com/kb/guide/eve-software-factory) · [Vercel · Building a software factory for AI SDK](https://vercel.com/blog/building-a-software-factory-for-ai-sdk) · [Vercel · Evidence for a proposed change](https://vercel.com/i/verify-software-factory-code)

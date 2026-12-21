@@ -23,9 +23,6 @@ docker compose ps
 
 ![로컬에서 Control Center 시작하기 · 로컬 Confluent Compose 서비스 시작. UI에서 연결 상태와 클러스터 표시 확인.](image/26_control_center_start_and_connect.png)
 
-**공식
-문서** [Confluent · Quick Start](https://docs.confluent.io/control-center/current/quickstart.html) · [Confluent · 버전 호환성](https://docs.confluent.io/platform/current/installation/versions-interoperability.html) · [Confluent · 실습용 Compose](https://github.com/confluentinc/cp-all-in-one/blob/8.2.0-post/cp-all-in-one/docker-compose.yml) · [Confluent · 시작 확인](https://docs.confluent.io/control-center/current/quickstart.html#verify-control-center-is-running) · [Confluent · 문제 해결](https://docs.confluent.io/control-center/current/installation/troubleshooting.html)
-
 ## 2. 토픽과 메시지 조회
 
 클러스터를 선택하고 **Topics → Add a Topic**에서 `orders.control-center.v1`을 만든다. 파티션 수와 복제 계수를 각각 1로 지정한다. 아래 CLI로 레코드 두 건을 발행하고,
@@ -47,14 +44,11 @@ printf '%s\n' 'order-1-created' 'order-2-created' |
 
 ![토픽과 메시지 조회 · 토픽과 파티션 선택. 표시된 키·값·오프셋을 CLI와 대조.](image/26_control_center_topic_inspection.png)
 
-**공식
-문서** [Confluent · 토픽 생성](https://docs.confluent.io/control-center/current/topics/create.html) · [Confluent · 메시지 보기](https://docs.confluent.io/control-center/current/topics/messages.html)
-
 ## 3. 소비자 그룹과 Lag 확인
 
 두 건을 읽고 종료하는 소비자로 `control-center-lab-v1` 그룹의 커밋을 만든다. `kafka-consumer-groups --describe`에서 `CURRENT-OFFSET`이 2인지 확인한 뒤
 동일 토픽에 두 건을 추가로 발행한다. 소비를 다시 시작하기 전에는 `LOG-END-OFFSET`이 4이고 Lag는 2다. 아래 기대값은 새 토픽과 새 그룹에서 실행한
-경우다. [03번 CLI 오프셋 조회](03_managing_kafka_topics_records_and_consumer_groups_with_the_cli.md#4-소비자-그룹과-오프셋-조회)
+경우다.
 
 ```bash
 ccli kafka-console-consumer --topic orders.control-center.v1 --group control-center-lab-v1 \
@@ -73,9 +67,6 @@ ccli kafka-consumer-groups --describe --group control-center-lab-v1
 
 ![소비자 그룹과 Lag 확인 · 생산을 계속하며 소비를 잠시 멈춤. 소비 재개 후 Lag 추세 확인.](image/26_control_center_observe_consumer_lag.png)
 
-**공식
-문서** [Confluent · Consumer Lag](https://docs.confluent.io/control-center/current/clients/consumers.html#monitor-consumer-lag) · [Confluent · 토픽 조회](https://docs.confluent.io/control-center/current/topics/overview.html)
-
 ## 4. Apache Kafka 실습으로 돌아가기
 
 Confluent Compose 디렉터리에서 서비스를 중지한다.
@@ -84,7 +75,7 @@ Confluent Compose 디렉터리에서 서비스를 중지한다.
 docker compose stop
 ```
 
-이후 [01번 Apache Kafka Compose](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)를 저장한 **원래
+이후 Apache Kafka Compose 파일을 저장한 **원래
 디렉터리**에서 아래 명령을 실행한다. 두 스택은 별개 클러스터이므로 각 실습의 토픽과 소비자 그룹은 생성한 클러스터에서 조회한다. Apache Kafka 실습 쉘에서는 `/opt/kafka/bin/`의 `.sh`
 도구와 `kafka:29092`를 사용하고, 호스트에서는 `localhost:19092`로 접속한다.
 
@@ -96,5 +87,5 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh \
 
 ![Apache Kafka 실습으로 돌아가기 · Control Center용 Compose 환경 정리. CLI로 대상 토픽과 브로커 확인.](image/26_return_to_apache_kafka_lab.png)
 
-**공식
-문서** [Apache Kafka · Quickstart](https://kafka.apache.org/quickstart/) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)
+> **공식
+> 문서** [Confluent · Quick Start](https://docs.confluent.io/control-center/current/quickstart.html) · [Confluent · 버전 호환성](https://docs.confluent.io/platform/current/installation/versions-interoperability.html) · [Confluent · 실습용 Compose](https://github.com/confluentinc/cp-all-in-one/blob/8.2.0-post/cp-all-in-one/docker-compose.yml) · [Confluent · 시작 확인](https://docs.confluent.io/control-center/current/quickstart.html#verify-control-center-is-running) · [Confluent · 문제 해결](https://docs.confluent.io/control-center/current/installation/troubleshooting.html) · [Confluent · 토픽 생성](https://docs.confluent.io/control-center/current/topics/create.html) · [Confluent · 메시지 보기](https://docs.confluent.io/control-center/current/topics/messages.html) · [Confluent · Consumer Lag](https://docs.confluent.io/control-center/current/clients/consumers.html#monitor-consumer-lag) · [Confluent · 토픽 조회](https://docs.confluent.io/control-center/current/topics/overview.html) · [Apache Kafka · Quickstart](https://kafka.apache.org/quickstart/) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)

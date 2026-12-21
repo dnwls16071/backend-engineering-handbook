@@ -23,13 +23,10 @@ GET /_nodes/stats/thread_pool,indexing_pressure,breaker?filter_path=nodes.*.name
 
 ![Bulk 조정은 write_coordination, 샤드 쓰기는 write 풀을 사용한다. 색인 압력과 circuit breaker는 별도 지표로 본다. 같은 노드의 누적 거절이 120에서 150으로 변했다면 해당 구간에 30건이 증가했다.](image/13_elasticsearch_write_429_stage_and_counter_deltas.png)
 
-**공식
-문서** [Thread pool settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/thread-pool-settings) · [Rejected requests](https://www.elastic.co/docs/troubleshoot/elasticsearch/rejected-requests) · [Indexing pressure](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/indexing-pressure-settings) · [Circuit breaker settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/circuit-breaker-settings)
-
 ## 2. 부하를 낮추고 실패 항목 재처리
 
 1. Bulk 본문의 바이트 크기와 동시에 전송하는 요청 수를 각각 확인한다. 동시성을 먼저 줄여 거절 증가가 멈추는지 보고, 큰 요청이 메모리 압력을 높이면 한 요청의 배치를 나눈다.
-2. 노드 한 곳에 거절이 집중되면 [샤드와 지표](11_monitoring_elasticsearch_with_cat_apis_and_node_stats.md)를 확인한다. 특정 라우팅 값이나 쓰기 인덱스에 요청이
+2. 노드 한 곳에 거절이 집중되면 샤드와 지표를 확인한다. 특정 라우팅 값이나 쓰기 인덱스에 요청이
    몰리는지 살펴본다.
 3. 재시도 가능한 항목에 횟수 제한과 지터를 넣은 지수 백오프를 적용한다. 항목별 응답이 있다면 성공 항목은 완료 처리하고, 거절된 항목만 다시 보낸다. 매핑 오류는 데이터를 수정하고 재처리한다.
 4. 타임아웃처럼 처리 결과가 불명확할 때는 ID, 이벤트 버전과 작업의 멱등성을 확인한다. 같은 ID로 다시 색인해도 뒤늦은 재시도가 더 최신 데이터를 덮을 수 있다. 카운터 증가 스크립트는 중복 실행되면 값이
@@ -40,5 +37,5 @@ GET /_nodes/stats/thread_pool,indexing_pressure,breaker?filter_path=nodes.*.name
 
 ![Bulk 쓰기 거절을 찾는 지표와 요청 및 항목 단위 재시도 판단](image/13_elasticsearch_bulk_write_rejection_paths.png)
 
-**공식
-문서** [Tune for indexing speed](https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed) · [Thread pool settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/thread-pool-settings) · [Rejected requests](https://www.elastic.co/docs/troubleshoot/elasticsearch/rejected-requests) · [Indexing pressure](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/indexing-pressure-settings) · [Bulk API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk)
+> **공식
+> 문서** [Thread pool settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/thread-pool-settings) · [Rejected requests](https://www.elastic.co/docs/troubleshoot/elasticsearch/rejected-requests) · [Indexing pressure](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/indexing-pressure-settings) · [Circuit breaker settings](https://www.elastic.co/docs/reference/elasticsearch/configuration-reference/circuit-breaker-settings) · [Tune for indexing speed](https://www.elastic.co/docs/deploy-manage/production-guidance/optimize-performance/indexing-speed) · [Bulk API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-bulk)

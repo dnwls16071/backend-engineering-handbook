@@ -63,9 +63,6 @@ final class Wire {
 }
 ```
 
-**공식
-문서** [JDK 21 ServerSocket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html) · [JDK 21 Socket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html) · [RFC 9293 §3.7](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.7) · [RFC 3629 §3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) · [JDK 21 DataOutputStream.writeInt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html#writeInt(int)) · [JDK 21 DataInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInputStream.html) · [JDK 21 CharsetDecoder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/CharsetDecoder.html) · [JDK 21 CharsetEncoder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/CharsetEncoder.html)
-
 ## 2. TCP 에코 서버 만들기
 
 `EchoServer.java`는 루프백에 바인딩하고 연결 한 개를 처리한 뒤 다음 연결을 받는다. 읽기 대기는 5초로 제한한다. 연결 처리를 시작한 후에는 15초 뒤 소켓을 닫도록 예약하여, 상대가 바이트를 조금씩
@@ -137,9 +134,6 @@ public class EchoServer {
 }
 ```
 
-**공식
-문서** [JDK 21 ServerSocket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html) · [JDK 21 Socket.setSoTimeout과 close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#setSoTimeout(int)) · [JDK 21 ScheduledThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html)
-
 ## 3. TCP 에코 클라이언트 만들기
 
 `EchoClient.java`는 최대 2초 동안 연결을 시도한다. 연결한 뒤 메시지를 한 건 보내고 `shutdownOutput()`으로 송신 방향을 닫은 다음 응답 한 건과 EOF를 확인한다. 응답 전에 EOF를
@@ -193,9 +187,6 @@ java EchoServer
 java EchoClient '안녕 TCP'
 ```
 
-**공식
-문서** [JDK 21 Socket.connect](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#connect(java.net.SocketAddress,int)) · [JDK 21 Socket.setSoTimeout](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#setSoTimeout(int)) · [JDK 21 Socket.shutdownOutput](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#shutdownOutput()) · [JDK 21 ScheduledThreadPoolExecutor.schedule](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html#schedule(java.lang.Runnable,long,java.util.concurrent.TimeUnit)) · [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JDK 21 java](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html)
-
 ## 4. 연결을 제한하는 멀티스레드 구조
 
 연결 하나가 읽기를 기다리는 동안 다른 연결을 처리하도록 `BoundedEchoServer.java`는 `accept()` 루프에서 연결을 작업 풀에 넘긴다. 작업자 네 개가 처리 중인 연결을 맡으며, 대기 중인
@@ -245,9 +236,6 @@ javac --release 21 -encoding UTF-8 Wire.java EchoServer.java EchoClient.java Bou
 java BoundedEchoServer
 ```
 
-**공식
-문서** [JDK 21 ServerSocket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html) · [JDK 21 ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [JDK 21 ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html) · [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JDK 21 java](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html)
-
 ## 5. 여러 참가자에게 전송하는 채팅 서버로 확장하기
 
 채팅 서버는 같은 길이·UTF-8 규칙을 사용하고, 유효한 프레임을 읽으면 보낸 사람을 포함한 현재 참가자에게 복제한다. 연결마다 수신 루프 하나와 송신 루프 하나를 두고, 소켓에 프레임을 쓰는 주체는 송신 루프 한
@@ -283,9 +271,6 @@ stop      → 이미 종료 중이면 반환
 관리 작업 → 두 루프가 끝난 뒤 참가자 슬롯 반환
 ```
 
-**공식
-문서** [RFC 9293 §2.2](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [JDK 21 DataOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html) · [JDK 21 BlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html) · [JDK 21 Socket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#close()) · [JDK 21 Thread.join과 interrupt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [JDK 21 Semaphore.tryAcquire](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html#tryAcquire()) · [JDK 21 ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html) · [JDK 21 ScheduledThreadPoolExecutor.schedule](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html#schedule(java.lang.Runnable,long,java.util.concurrent.TimeUnit)) · [JDK 21 AtomicBoolean.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html#compareAndSet(boolean,boolean)) · [JDK 21 Socket.setSoTimeout과 close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#setSoTimeout(int))
-
 ## 6. 터미널에서 입력과 수신을 함께 처리하는 채팅 클라이언트
 
 채팅 클라이언트는 서버의 프레임을 읽는 작업과 사용자의 입력을 보내는 작업을 분리한다. 로컬 입력의 EOF나 `/quit`은 마지막 `Wire.write()`가 끝난 뒤 `shutdownOutput()`으로 알린다.
@@ -316,5 +301,5 @@ Thread.ofPlatform().name("chat-terminal").daemon(true).start(() -> {
 });
 ```
 
-**공식
-문서** [JDK 21 Socket.shutdownOutput](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#shutdownOutput()) · [JDK 21 InputStreamReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html) · [JDK 21 Console.charset와 reader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/Console.html#charset()) · [JDK 21 Thread · Daemon threads](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#setDaemon(boolean)) · [JDK 21 Socket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#close()) · [JDK 21 BufferedReader.readLine](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html#readLine()) · [JDK 21 ScheduledFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledFuture.html)
+> **공식
+> 문서** [JDK 21 ServerSocket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html) · [JDK 21 Socket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html) · [RFC 9293 §3.7](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.7) · [RFC 3629 §3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) · [JDK 21 DataOutputStream.writeInt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html#writeInt(int)) · [JDK 21 DataInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInputStream.html) · [JDK 21 CharsetDecoder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/CharsetDecoder.html) · [JDK 21 CharsetEncoder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/CharsetEncoder.html) · [JDK 21 Socket.setSoTimeout과 close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#setSoTimeout(int)) · [JDK 21 ScheduledThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html) · [JDK 21 Socket.connect](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#connect(java.net.SocketAddress,int)) · [JDK 21 Socket.setSoTimeout](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#setSoTimeout(int)) · [JDK 21 Socket.shutdownOutput](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#shutdownOutput()) · [JDK 21 ScheduledThreadPoolExecutor.schedule](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledThreadPoolExecutor.html#schedule(java.lang.Runnable,long,java.util.concurrent.TimeUnit)) · [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JDK 21 java](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [JDK 21 ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [JDK 21 ArrayBlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ArrayBlockingQueue.html) · [RFC 9293 §2.2](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [JDK 21 DataOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html) · [JDK 21 BlockingQueue](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/BlockingQueue.html) · [JDK 21 Socket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#close()) · [JDK 21 Thread.join과 interrupt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html) · [JDK 21 Semaphore.tryAcquire](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html#tryAcquire()) · [JDK 21 AtomicBoolean.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicBoolean.html#compareAndSet(boolean,boolean)) · [JDK 21 InputStreamReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html) · [JDK 21 Console.charset와 reader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/Console.html#charset()) · [JDK 21 Thread · Daemon threads](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#setDaemon(boolean)) · [JDK 21 BufferedReader.readLine](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html#readLine()) · [JDK 21 ScheduledFuture](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ScheduledFuture.html)

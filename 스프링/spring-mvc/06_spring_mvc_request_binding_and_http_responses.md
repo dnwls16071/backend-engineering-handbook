@@ -20,9 +20,6 @@ Spring MVC는 URL과 HTTP 메서드에 더해 파라미터, 헤더, 미디어 �
 
 ![Spring MVC가 메서드와 경로 및 미디어 타입으로 핸들러를 고른 뒤 경로 값과 쿼리 또는 본문에서 컨트롤러 인자를 구성하는 흐름](image/06_mvc_request_mapping_and_arguments.png)
 
-**공식
-문서** [Spring Framework 6.2 · 요청 매핑](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-requestmapping.html) · [Spring Framework 6.2 · 메서드 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/arguments.html) · [Spring Framework 6.2 · @ModelAttribute](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html) · [Spring Framework 6.2 · @RequestBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html)
-
 ## 2. 응답 처리 방식
 
 | 응답                  | 처리 방식                                                                             |
@@ -35,9 +32,6 @@ Spring MVC는 URL과 HTTP 메서드에 더해 파라미터, 헤더, 미디어 �
 반환값 핸들러는 반환 타입과 애너테이션을 보고 처리 방식을 결정한다. 메시지 컨버터는 본문을 읽거나 쓸 때 대상 Java 타입과 미디어 타입을 확인한다.
 
 ![쿼리와 폼 필드 바인딩 및 JSON 본문 변환을 요청 쪽에, 뷰의 HTML 렌더링 및 메시지 컨버터의 본문 작성을 응답 쪽에 표시한 그림](image/06_request_arguments_and_responses.png)
-
-**공식
-문서** [Spring Boot 3.5 · 정적 콘텐츠](https://docs.spring.io/spring-boot/3.5/reference/web/servlet.html#web.servlet.spring-mvc.static-content) · [Spring Framework 6.2 · 반환 타입](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/return-types.html) · [Spring Framework 6.2 · ResponseEntity](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responseentity.html)
 
 ## 3. JSON으로 메모 생성하고 조회하기
 
@@ -105,8 +99,6 @@ public class NotesApi {
 
 ![메모 API가 POST 성공에 201과 Location을 반환하면 클라이언트가 해당 URL로 GET해 메모를 조회하는 흐름](image/06_create_note_then_fetch_location.png)
 
-**공식 문서** [RFC 9110 · 201 Created](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2)
-
 ## 4. 요청 처리 경로 확인하기
 
 매핑이 의도대로 선택되는지 확인할 때는 HTTP 메서드, 경로, `Content-Type`, `Accept`를 비교한다. 애플리케이션 로그는 SLF4J 등 로깅 API로 남기고, Spring Boot에서는
@@ -114,4 +106,5 @@ public class NotesApi {
 
 ![HTTP 메서드, 경로, Content-Type, Accept를 대조하고 필요한 경우 Boot의 로거 설정으로 진단 로그를 확인하는 순서](image/06_request_mapping_diagnostics.png)
 
-**공식 문서** [Spring Boot 3.5 · 로깅](https://docs.spring.io/spring-boot/3.5/reference/features/logging.html)
+> **공식
+> 문서** [Spring Framework 6.2 · 요청 매핑](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-requestmapping.html) · [Spring Framework 6.2 · 메서드 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/arguments.html) · [Spring Framework 6.2 · @ModelAttribute](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html) · [Spring Framework 6.2 · @RequestBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html) · [Spring Boot 3.5 · 정적 콘텐츠](https://docs.spring.io/spring-boot/3.5/reference/web/servlet.html#web.servlet.spring-mvc.static-content) · [Spring Framework 6.2 · 반환 타입](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/return-types.html) · [Spring Framework 6.2 · ResponseEntity](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/responseentity.html) · [RFC 9110 · 201 Created](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2) · [Spring Boot 3.5 · 로깅](https://docs.spring.io/spring-boot/3.5/reference/features/logging.html)

@@ -35,9 +35,6 @@
 
 ![동일한 기준으로 후보별 문서 근거를 찾고 모델의 구조화 결과를 정책과 출처로 검증해 검토로 보낼지 정하는 흐름](image/22_compare_candidates_with_rubric_and_evidence.png)
 
-**공식
-문서** [Spring AI · Vector Store API](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc) · [Spring AI · Structured Output](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output/converters.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)
-
 ## 2. 구조와 근거를 따로 확인하기
 
 스키마로 누락된 필드와 허용되지 않는 상태 값을 검출한다. 각 근거 ID가 실제 검색 집합에 있는지와, 인용한 청크가 해당 항목을 지지하는지를 따로 확인한다. 모델이 제안한 점수를 쓰는 경우 점수의 집계, 필수
@@ -47,7 +44,5 @@
 
 후보 누락, 오래된 루브릭, 검색 결과 없음, 같은 기준에 대한 상충 근거를 평가 데이터에 넣는다. 보고서에서 추천 정확도와 검토 전환 비율을 함께 보면 입력 데이터나 정책 변경의 영향을 비교할 수 있다.
 
-관련 문서 [Tuning and Evaluating RAG Systems](21_tuning_and_evaluating_rag_systems.md)
-
-**공식
-문서** [Spring AI · Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI · Evaluation Testing](https://docs.spring.io/spring-ai/reference/2.0/api/testing.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI 평가 테스트](https://docs.spring.io/spring-ai/reference/2.0/api/testing.html)
+> **공식
+> 문서** [Spring AI · Vector Store API](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc) · [Spring AI · Structured Output](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output/converters.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc) · [Spring AI · Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI · Evaluation Testing](https://docs.spring.io/spring-ai/reference/2.0/api/testing.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI 평가 테스트](https://docs.spring.io/spring-ai/reference/2.0/api/testing.html)

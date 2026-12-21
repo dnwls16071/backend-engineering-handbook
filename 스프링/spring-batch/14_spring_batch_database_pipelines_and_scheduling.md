@@ -14,9 +14,6 @@ DB 기반 청크 Step을 구성할 때는 읽기 방식, 변환과 필터링, �
 
 ![커서를 계속 읽는 방식과 정렬 키로 페이지마다 쿼리하는 방식을 비교하고 청크 커밋 간격을 분리하는 그림](image/14_cursor_vs_paging_reader_queries.png)
 
-**공식
-문서** [Spring Batch 5.2 · Database Readers and Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html)
-
 ## 2. 기준일 파라미터로 Reader를 구성하기
 
 예제는 `catalog_source`에 `id bigint PRIMARY KEY`, `business_date date NOT NULL`, `sku`, `price_cents`가 있다고 가정한다. 컨테이너의
@@ -61,8 +58,6 @@ public class CatalogPagingConfiguration {
 
 ![StepScope Reader가 실행 파라미터 businessDate를 바인딩하고 해당 기준일의 원본을 ID 오름차순으로 조회하는 흐름](image/14_business_date_paging_reader_binding.png)
 
-**공식 문서** [Spring Batch 5.2 · Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html)
-
 ## 3. Processor와 Writer의 책임
 
 `ItemProcessor`는 읽기 모델을 출력 모델로 매핑하고, 유효성 규칙과 제외 조건을 적용한다. 적재 대상이 아니면 `null`을 반환해 필터링하고, 잘못된 입력은 의도한 예외를 발생시켜 스킵 또는 실패
@@ -72,9 +67,6 @@ public class CatalogPagingConfiguration {
 플러시한다. Spring Batch 5.2에서는 Writer가 기본적으로 쓰기 후 영속성 컨텍스트를 비운다. 청크가 클 때 JDBC 배치 크기와 JPA 플러시·메모리 사용량을 함께 측정한다.
 
 ![Processor가 입력을 검증 또는 필터링한 뒤 JDBC Writer는 SQL 배치로 JPA Writer는 EntityManager로 기록하는 비교](image/14_processor_and_jdbc_or_jpa_writer.png)
-
-**공식
-문서** [Spring Batch 5.2 · Item Processing](https://docs.spring.io/spring-batch/reference/5.2/processor.html) · [Spring Batch 5.2 · Database Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [JpaItemWriter API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/database/JpaItemWriter.html)
 
 ## 4. Scheduler에서 Job 실행하기
 
@@ -86,8 +78,5 @@ public class CatalogPagingConfiguration {
 여러 인스턴스에서 스케줄러가 각각 실행될 수 있다. 공유 JobRepository로 동일 JobInstance의 실행을 조정하고, 스케줄 실행자를 하나로 제한해야 하면 외부 스케줄러나 별도 분산 조정을 사용한다.
 실패 작업을 이어갈 때는 원래 식별 파라미터를 유지한다. 매 실행 시각을 새 식별 파라미터로 추가하면 동일 기준일에도 새 인스턴스가 시작된다.
 
-관련
-문서 [Spring Batch Item Readers and Checkpoints](06_spring_batch_item_readers_and_checkpoints.md) · [Spring Batch Item Writers and Output](07_spring_batch_item_writers_and_output.md)
-
-**공식
-문서** [Spring Framework · Task Execution and Scheduling](https://docs.spring.io/spring-framework/reference/integration/scheduling.html) · [DB Reader와 Writer](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [청크 처리](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [Spring Scheduler](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Database Readers and Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [Spring Batch 5.2 · Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [Spring Batch 5.2 · Item Processing](https://docs.spring.io/spring-batch/reference/5.2/processor.html) · [Spring Batch 5.2 · Database Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [JpaItemWriter API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/database/JpaItemWriter.html) · [Spring Framework · Task Execution and Scheduling](https://docs.spring.io/spring-framework/reference/integration/scheduling.html) · [DB Reader와 Writer](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [청크 처리](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [Spring Scheduler](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)

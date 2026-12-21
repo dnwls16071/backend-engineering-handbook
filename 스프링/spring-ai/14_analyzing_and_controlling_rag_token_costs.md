@@ -5,7 +5,7 @@
 
 ## 1. 비교용 문서와 엔드포인트
 
-[인메모리 RAG 프로젝트](07_building_rag_chatbots_with_elasticsearch.md)에 다음 클래스를 추가한다. `cost-lab` 프로파일은 인메모리 저장소에 테스트용 청크 24개를
+인메모리 RAG 프로젝트에 다음 클래스를 추가한다. `cost-lab` 프로파일은 인메모리 저장소에 테스트용 청크 24개를
 적재한다. 두 요청에서 검색 필터, 시스템 프롬프트, 모델, 질문을 고정한다. 응답에는 Advisor가 선택한 청크 수와 모델이 보고한 토큰 사용량을 담는다.
 
 ```java
@@ -104,14 +104,10 @@ class RagCostLabData {
 
 ![테스트용 청크 24개를 넣고 모델과 질문과 필터를 고정해 선택 청크 수와 입력 및 출력 토큰을 비교하는 흐름](image/14_controlled_rag_cost_experiment.png)
 
-**공식
-문서** [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html)
-
 ## 2. 동일한 질문으로 재현
 
-Ollama에 [채팅 모델](04_building_chat_apis_with_openai_and_ollama.md)
-과 [RAG 임베딩 모델](07_building_rag_chatbots_with_elasticsearch.md)을 내려받고 앱을 호스트에서 실행한다. 프로파일 순서를 아래와 같이 두면 `rag` 설정이
-`ollama`의 임베딩 설정을 덮어쓴다. 13번 Compose의 앱을 실행 중이면 8080번 포트를 비우고 실행한다.
+Ollama에 채팅 모델과 RAG 임베딩 모델을 내려받고 앱을 호스트에서 실행한다. 프로파일 순서를 아래와 같이 두면 `rag` 설정이
+`ollama`의 임베딩 설정을 덮어쓴다. Compose로 띄운 앱이 8080번 포트를 사용 중이면 해당 앱을 먼저 중지한다.
 
 ```bash
 ./gradlew bootRun --args='--spring.profiles.active=ollama,rag,cost-lab,monitoring'
@@ -140,9 +136,6 @@ done
 
 비용은 각각 `입력 토큰 × 입력 단가 ÷ 1,000,000`과 `출력 토큰 × 출력 단가 ÷ 1,000,000`을 더해 구한다. OpenAI 실측값을 계산할 때는 실제 모델과 캐시 단가를 사용한다.
 
-**공식
-문서** [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [OpenAI API 가격](https://developers.openai.com/api/docs/pricing) · [OpenAI API 가격표](https://developers.openai.com/api/docs/pricing)
-
 ## 3. 운영 설정으로 옮기기
 
 - 검색 후보 수와 최종 프롬프트에 첨부할 청크 수를 별도로 제한한다. 청크 수와 함께 총 컨텍스트 토큰 한도를 둔다.
@@ -151,5 +144,5 @@ done
 
 ![후보 검색과 최종 첨부 한도를 따로 적용하고 품질과 p95와 입력 토큰이 유지되는 값을 선택하는 흐름](image/14_rag_retrieval_and_prompt_budgets.png)
 
-**공식
-문서** [Spring AI · RAG](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/retrieval-augmented-generation.adoc) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)
+> **공식
+> 문서** [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [OpenAI API 가격](https://developers.openai.com/api/docs/pricing) · [OpenAI API 가격표](https://developers.openai.com/api/docs/pricing) · [Spring AI · RAG](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/retrieval-augmented-generation.adoc) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)

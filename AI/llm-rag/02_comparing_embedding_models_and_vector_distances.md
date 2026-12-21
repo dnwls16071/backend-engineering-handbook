@@ -1,7 +1,7 @@
 # Comparing Embedding Models and Vector Distances
 
 텍스트를 임베딩하는 인코더는 학습 목표에 맞게 가까워질 표현을 만든다. 저장한 문서와 질문은 호환되는 같은 모델·리비전과 검색용 입력 전처리로
-인코딩한다. [Reimers·Gurevych · Sentence-BERT](https://arxiv.org/abs/1908.10084) · [Google · EmbeddingGemma Model Card](https://huggingface.co/google/embeddinggemma-300m) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings)
+인코딩한다. [Reimers·Gurevych · Sentence-BERT](https://arxiv.org/abs/1908.10084)
 
 ## 1. 거리의 정의와 방향을 확인한다
 
@@ -14,4 +14,7 @@
 ## 2. 정규화와 거리 기준값을 확인한다
 
 모든 벡터가 L2 단위 벡터라면 코사인, 내적, 제곱 L2의 순위 관계가 일치한다. 서로 다른 모델이나 거리 함수의 점수 범위는 별도로 검증한다. 너무 짧거나 비어 있는 입력과 처리 불가한 벡터는 색인 전에
-걸러낸다. [scikit-learn · Cosine Similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed)
+걸러낸다.
+
+> **공식
+> 문서** [Google · EmbeddingGemma Model Card](https://huggingface.co/google/embeddinggemma-300m) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings) · [scikit-learn · Cosine Similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed)

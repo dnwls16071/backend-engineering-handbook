@@ -16,13 +16,10 @@ Jenkins와 클러스터는 Docker Compose에서 실행하며, Jenkins는 전용 
 
 ![Ansible이 Kubernetes API에 Deployment와 Service를 적용한다. Deployment는 Pod 두 개를 유지하고 Service는 app 레이블이 맞는 Pod를 선택해 요청을 전달한다.](image/04_jenkins_kubernetes_control_and_service_selection.png)
 
-**공식
-문서** [kind Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Kubernetes Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/)
-
 ## 2. Docker Compose에 kind와 Jenkins 구성
 
-새 실습 디렉터리에 `Dockerfile`을 둔다. 같은 Dockerfile의 `engine`은 kind가 사용할 엔진 이미지를, `jenkins`는 빌드와 배포 명령을 실행할 이미지를 정의한다. Ansible 설치
-구성은 [앞 문서](03_infrastructure_as_code_with_jenkins_and_ansible.md)를 이어서 사용한다.
+새 실습 디렉터리에 `Dockerfile`을 둔다. 같은 Dockerfile의 `engine`은 kind가 사용할 엔진 이미지를, `jenkins`는 빌드와 배포 명령을 실행할 이미지를 정의한다. Jenkins 실행
+환경에 Ansible을 미리 설치한다.
 
 ```dockerfile
 FROM docker:28-cli AS tools
@@ -128,9 +125,6 @@ kubeadmConfigPatches:
 
 ![Ansible의 구성 요청은 docker:6443의 Kubernetes API에 전달되고, 서비스 확인 요청은 docker:8080에서 kind 노드의 NodePort 30080을 지나 포트 80의 Nginx Pod에 도달하는 구조](image/04_jenkins_kind_control_and_http_paths.png)
 
-**공식
-문서** [kind v0.30.0 Release](https://github.com/kubernetes-sigs/kind/releases/tag/v0.30.0) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Docker Daemon TLS](https://docs.docker.com/engine/security/protect-access/) · [kind Configuration](https://kind.sigs.k8s.io/docs/user/configuration/) · [kind NodePort Mappings](https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings) · [Ansible API 접근](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes NodePort](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)
-
 ## 3. 클러스터 생성과 kubectl 기본 명령
 
 아래의 `docker compose up`은 4절 파일을 `lab/`에 저장한 뒤 실행한다. kind가 만든 kubeconfig의 서버 주소를 Compose 내부 주소로 지정해 Jenkins 볼륨에 저장한다.
@@ -168,9 +162,6 @@ lab_kubectl logs deployment/jenkins-lab-web
 ```
 
 ![kind가 클러스터 설정을 내보내면 Jenkins는 Compose 내부 API 주소를 가진 kubeconfig로 사용한다. 실습의 진단 명령은 노드 내부 kubectl로 노드, 롤아웃, 이벤트와 로그를 조회한다.](image/04_jenkins_kind_kubeconfig_and_diagnostics.png)
-
-**공식
-문서** [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/) · [kubectl rollout status](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/) · [kind Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/) · [Kubernetes · Configuring cluster access](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/)
 
 ## 4. 매니페스트와 Ansible 플레이북
 
@@ -262,12 +253,9 @@ spec:
 
 ![빌드 번호가 응답 본문에 들어가고 image_ref는 Jinja 매니페스트의 컨테이너 이미지에 바인딩된다. 노드에 이미지를 로드한 뒤 Deployment·Service를 적용하고 HTTP 본문으로 빌드를 확인한다.](image/04_jenkins_jenkinsfile_manifest_binding_and_service_check.png)
 
-**공식
-문서** [Loading an Image Into Your Cluster](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes Images](https://kubernetes.io/docs/concepts/containers/images/) · [Ansible Kubernetes Module](https://docs.ansible.com/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Ansible URI Module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/uri_module.html)
-
 ## 5. Jenkins에서 빌드와 Kubernetes 배포 연결
 
-`http://127.0.0.1:18087`에서 [Jenkins 초기 설정](01_devops_ci_cd_and_jenkins_fundamentals.md#4-docker에서-jenkins-시작하기)을 진행한다.
+`http://127.0.0.1:18087`에서 Jenkins 초기 설정을 진행한다.
 **New Item**에서 `kind-deploy`라는 **Pipeline**을 만들고 **Pipeline script**에 다음 내용을 저장한다. 빌드 번호를 이미지 태그에 포함해 배포할 버전을 구분한다.
 
 ```groovy
@@ -312,7 +300,7 @@ rollout status deployment/jenkins-lab-web`로 롤아웃을 확인한다. 작업�
 
 Git 변경을 시작점으로 사용하려면 저장소 루트에 `Jenkinsfile`과 `lab/`을 커밋하고 Item을 **Pipeline script from SCM**으로 설정한다. `options`에
 `skipDefaultCheckout()`을 추가하고, Prepare 단계에서는 `deleteDir()` 다음에 `checkout scm`을 실행한다. 준비 명령의 복사 경로를 `cp -R lab/. .`로 바꾸면
-체크아웃한 코드에서 매니페스트와 이미지를 준비한다. 변경 감지 일정은 [SCM 체크아웃과 Poll SCM](02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md) 방식으로
+체크아웃한 코드에서 매니페스트와 이미지를 준비한다. 변경 감지 일정은 SCM 체크아웃과 Poll SCM 방식으로
 연결한다.
 
 실습을 종료할 때는 `docker compose exec -T docker-engine kind delete cluster --name jenkins-lab`으로 실습 클러스터를 지운 뒤
@@ -320,5 +308,5 @@ Git 변경을 시작점으로 사용하려면 저장소 루트에 `Jenkinsfile`�
 
 ![Jenkins가 같은 빌드 번호의 Docker 이미지를 만들어 kind 노드에 로드한 다음 Ansible이 해당 태그의 Deployment와 Service를 적용하고 응답의 빌드 번호를 확인하는 흐름](image/04_jenkins_build_load_and_apply_to_kind.png)
 
-**공식
-문서** [Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [kind 로컬 이미지 로드](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes 로컬 이미지 정책](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) · [Ansible Kubernetes 리소스 적용](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes 롤아웃](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+> **공식
+> 문서** [kind Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Kubernetes Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [kind v0.30.0 Release](https://github.com/kubernetes-sigs/kind/releases/tag/v0.30.0) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Docker Daemon TLS](https://docs.docker.com/engine/security/protect-access/) · [kind Configuration](https://kind.sigs.k8s.io/docs/user/configuration/) · [kind NodePort Mappings](https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings) · [Ansible API 접근](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes NodePort](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport) · [kubectl Quick Reference](https://kubernetes.io/docs/reference/kubectl/quick-reference/) · [kubectl rollout status](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/) · [Kubernetes · Configuring cluster access](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Loading an Image Into Your Cluster](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes Images](https://kubernetes.io/docs/concepts/containers/images/) · [Ansible Kubernetes Module](https://docs.ansible.com/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Ansible URI Module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/uri_module.html) · [Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [kind 로컬 이미지 로드](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster) · [Kubernetes 로컬 이미지 정책](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy) · [Ansible Kubernetes 리소스 적용](https://docs.ansible.com/projects/ansible/latest/collections/kubernetes/core/k8s_module.html) · [Kubernetes 롤아웃](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)

@@ -14,9 +14,6 @@
 
 ![세션 A가 잠근 작업 1을 세션 B가 건너뛰어 작업 2를 잠그고 각 트랜잭션에서 RUNNING으로 기록하는 순서](image/11_locking_reads_with_skip_locked.png)
 
-**공식
-문서** [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [세컨더리와 클러스터드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
-
 ## 실습 · 두 세션에서 서로 다른 작업 선점
 
 실습 환경은 MySQL 8.4(InnoDB)다. 같은 스키마의 두 세션을 사용한다. 먼저 테이블과 작업을 한 번 만든다.
@@ -61,5 +58,5 @@ COMMIT;
 
 ![실습 · 두 세션에서 서로 다른 작업 선점 · 작업 1을 FOR UPDATE로 선점. 작업 2를 RUNNING으로 기록하고 커밋.](image/11_claim_two_distinct_jobs_with_skip_locked.png)
 
-**공식
-문서** [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)
+> **공식
+> 문서** [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [세컨더리와 클러스터드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)

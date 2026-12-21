@@ -1,7 +1,7 @@
 # Managing Kafka Topics, Records, and Consumer Groups with the CLI
 
 Kafka 4.3.2 CLI로 토픽을 만들고 설정을 확인한 뒤, 레코드를 발행·소비하고 소비자 그룹의 오프셋을 조회한다. 브로커와 CLI는
-모두 [01번 Docker Compose 환경](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)을 사용한다.
+모두 Docker Compose 환경을 사용한다.
 
 ## 1. 로컬 브로커와 CLI 연결
 
@@ -22,9 +22,6 @@ kcli kafka-topics.sh --list
 ```
 
 ![로컬 브로커와 CLI 연결 · 컨테이너 안에서 kafka:29092로 접속. localhost:19092로 같은 브로커 접속.](image/03_cli_bootstrap_from_host_and_container.png)
-
-**공식
-문서** [Apache Kafka · Quick Start](https://kafka.apache.org/43/getting-started/quickstart/) · [Apache Kafka · Quickstart](https://kafka.apache.org/quickstart/) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)
 
 ## 2. 토픽 생성과 설정 변경
 
@@ -58,9 +55,6 @@ kcli kafka-configs.sh --entity-type topics --entity-name orders.cli.v1 \
 
 ![토픽 생성과 설정 변경 · 파티션과 복제 수를 지정해 토픽 생성. describe로 적용 결과와 파티션 배치 확인.](image/03_topic_create_alter_describe.png)
 
-**공식
-문서** [Apache Kafka · Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · Broker Configs](https://kafka.apache.org/43/configuration/broker-configs/#auto.create.topics.enable) · [Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
-
 ## 3. 키가 있는 레코드 발행과 소비
 
 Producer의 `--reader-property`로 표준 입력을 키와 값으로 나눈다. Consumer의 `--formatter-property`는 읽은 레코드의 출력 항목을 지정한다.
@@ -83,9 +77,6 @@ kcli kafka-console-consumer.sh --topic orders.cli.v1 --group cli-check-v1 \
 
 ![키가 있는 레코드 발행과 소비 · 키·값을 구분해 레코드 발행. 키와 파티션·오프셋 출력으로 실제 배치 확인.](image/03_keyed_cli_round_trip.png)
 
-**공식
-문서** [Apache Kafka · Quick Start](https://kafka.apache.org/43/getting-started/quickstart/) · [Kafka 4.3.2 · Console Consumer Options](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/consumer/ConsoleConsumerOptions.java)
-
 ## 4. 소비자 그룹과 오프셋 조회
 
 `CURRENT-OFFSET`은 그룹이 커밋한 다음 읽기 위치다. `LOG-END-OFFSET`과의 차이인 `LAG`를 보면 파티션별 적체를 관찰할 수 있다. 세 건을 오프셋 0~2에서 소비해 모두 커밋하면 해당
@@ -106,8 +97,6 @@ Docker의 Kafka 4.3.2에서 세 레코드가 파티션 1의 오프셋 0~2에 기
 
 ![소비자 그룹과 오프셋 조회 · 그룹의 커밋 위치와 멤버 조회. 파티션별 커밋과 로그 끝 위치의 차이 확인.](image/03_group_offsets_and_lag.png)
 
-**공식 문서** [Apache Kafka · Managing Consumer Groups](https://kafka.apache.org/43/operations/basic-kafka-operations/)
-
 ## 5. 다른 운영 도구와 버전 호환성
 
 | 도구                           | 확인할 값                                  |
@@ -125,9 +114,9 @@ docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh --version
 
 클라이언트와 브로커는 공통으로 지원하는 Kafka 요청 API 버전을 사용한다. CLI 버전을 브로커 릴리스에 맞추면 옵션 이름과 관리자 기능의 차이로 인한 혼란을 줄일 수 있다. `--version`은 CLI의
 버전을, `kafka-broker-api-versions.sh`는 브로커가 지원하는 API 범위를 보여
-준다. [클러스터 운영과 상태 조회](02_operating_self_managed_and_managed_kafka_clusters.md)
+준다.
 
 ![다른 운영 도구와 버전 호환성 · 브로커에 요청 API 버전 조회. 실습 옵션과 관리자 기능은 해당 CLI·브로커 버전에서 확인.](image/03_cli_and_broker_compatibility.png)
 
-**공식
-문서** [Apache Kafka · Protocol](https://kafka.apache.org/43/design/protocol/) · [Kafka 4.3 Upgrade](https://kafka.apache.org/43/getting-started/upgrade/)
+> **공식
+> 문서** [Apache Kafka · Quick Start](https://kafka.apache.org/43/getting-started/quickstart/) · [Apache Kafka · Quickstart](https://kafka.apache.org/quickstart/) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · Broker Configs](https://kafka.apache.org/43/configuration/broker-configs/#auto.create.topics.enable) · [Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3.2 · Console Consumer Options](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/consumer/ConsoleConsumerOptions.java) · [Apache Kafka · Managing Consumer Groups](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Protocol](https://kafka.apache.org/43/design/protocol/) · [Kafka 4.3 Upgrade](https://kafka.apache.org/43/getting-started/upgrade/)

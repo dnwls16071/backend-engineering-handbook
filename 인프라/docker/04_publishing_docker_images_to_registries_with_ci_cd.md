@@ -5,8 +5,7 @@ Docker Hub에는 공개 이미지를, GitHub Container Registry(GHCR)에는 접�
 
 ## 1. 빌드할 이미지와 배포 식별자 정하기
 
-아래를 실습용 애플리케이션 디렉터리의 `Dockerfile`로 저장한다. 이 이미지는 컨테이너의 기본 명령으로 한 줄을 출력하고 종료한다. 각 명령은 이 디렉터리에서 실행한다. 이미지의 레이어와 Dockerfile
-빌드 과정은 [02번 빌드 문서](02_configuring_container_storage_and_optimizing_docker_builds.md)에서 다룬다.
+아래를 실습용 애플리케이션 디렉터리의 `Dockerfile`로 저장한다. 이 이미지는 컨테이너의 기본 명령으로 한 줄을 출력하고 종료한다. 각 명령은 이 디렉터리에서 실행한다.
 
 ```dockerfile
 FROM alpine:3.23
@@ -24,9 +23,6 @@ docker build -t "$local_image" . &&
 SHA를 태그로 사용해 빌드의 출처를 찾기 쉽게 한다. 이미지나 멀티플랫폼 인덱스의 digest는 레지스트리에서 조회한다.
 
 ![Dockerfile에서 로컬 이미지를 빌드하고 --pull=never로 그 이미지만 실행해 출력과 종료 상태를 확인한다. 태그는 이름을 붙이는 참조다. 게시한 레지스트리에서 조회한 digest로 매니페스트 또는 인덱스를 지정할 수 있다.](image/04_docker_local_smoke_test_tag_and_registry_digest.png)
-
-**공식
-문서** [Docker Hub · Push Images](https://docs.docker.com/docker-hub/repos/manage/hub-images/push/) · [GitHub · Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [Docker · Image Tag](https://docs.docker.com/reference/cli/docker/image/tag/) · [Docker · Imagetools Inspect](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Set the pull policy (--pull)](https://docs.docker.com/reference/cli/docker/container/run/)
 
 ## 2. Docker Hub에 공개 이미지 게시하기
 
@@ -48,9 +44,6 @@ Docker Hub의 **Tags** 화면에서 `v1.0.0`과 대상 플랫폼이 표시되는
 
 ![게시에는 쓰기 권한을 가진 Docker ID와 올바른 대상 네임스페이스가 필요하다. docker push 뒤 Tags에서 v1.0.0과 플랫폼을 확인하고, 로그인하지 않은 환경에서 pull해 Public 설정을 검증한다.](image/04_docker_hub_public_push_and_anonymous_pull.png)
 
-**공식
-문서** [Docker Hub · Create a Repository](https://docs.docker.com/docker-hub/repos/create/) · [Docker · Personal Access Tokens](https://docs.docker.com/security/access-tokens/personal-access-tokens/) · [Docker · Login](https://docs.docker.com/reference/cli/docker/login/) · [Docker Hub · Tags](https://docs.docker.com/docker-hub/repos/manage/hub-images/tags/) · [Docker · Pull by Digest](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier) · [Docker Hub · Push Images](https://docs.docker.com/docker-hub/repos/manage/hub-images/push/)
-
 ## 3. GHCR에 비공개 이미지 게시하기
 
 GHCR의 경로는 `ghcr.io/<owner>/<image>:<tag>`다. 여기서 `GHCR_OWNER`는 소문자로 쓴 사용자 또는 조직 이름이고 `GHCR_USER`는 토큰을 발급한 로그인 계정이다. 로컬에서
@@ -71,9 +64,6 @@ Workflow가 접근해야 한다면 **Manage Actions access**에서 그 저장소
 수도 있다.
 
 ![로컬 게시자는 토큰 발급 계정과 쓰기 권한으로 ghcr.io에 게시한다. 새 패키지는 기본 Private이다. 배포 계정은 read:packages 범위와 패키지 읽기 권한이 필요하고, 다른 저장소 Workflow의 접근은 패키지 설정에서 지정한다.](image/04_docker_ghcr_private_access_and_pull_scopes.png)
-
-**공식
-문서** [GitHub · Container Registry Authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry) · [GitHub · Publishing Container Images](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#pushing-container-images) · [GitHub · Package Access Control](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility)
 
 ## 4. GitHub Actions에서 검증한 이미지를 게시하기
 
@@ -130,9 +120,9 @@ jobs:
 스모크 테스트가 실패하면 일반적인 Step 실행 조건에 따라 게시 Step이 건너뛰어진다. 이미지를 배포하는 다음 Job에서 `needs: publish`를 지정하면
 `${{ needs.publish.outputs.image_ref }}`로 게시된 digest 참조를 읽을 수 있다. 배포 대상에서 같은 참조로 이미지를 내려받아 재검증한다. 여러 CPU 아키텍처가 필요하면
 Buildx 멀티플랫폼 빌드에서 각각의 실행 조건을 검증하고, 게시된 이미지 인덱스의 digest를
-사용한다. [GitOps로 이어지는 컨테이너 CI 예제](../../운영/관측/03_building_container_ci_with_github_actions.md)
+사용한다.
 
 ![GitHub Actions에서 같은 로컬 이미지를 검사하고 GHCR에 게시한 뒤 digest를 다음 Job에 전달하는 흐름](image/04_docker_ci_smoke_test_publish_and_digest.png)
 
-**공식
-문서** [GitHub · Publish Docker Images](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [actions/checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) · [GitHub · Passing Job Outputs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [Docker · Multi-platform Builds](https://docs.docker.com/build/building/multi-platform/) · [Step 상태 조건](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions) · [게시 이미지 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [이미지 digest로 pull](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)
+> **공식
+> 문서** [Docker Hub · Push Images](https://docs.docker.com/docker-hub/repos/manage/hub-images/push/) · [GitHub · Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [Docker · Image Tag](https://docs.docker.com/reference/cli/docker/image/tag/) · [Docker · Imagetools Inspect](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Set the pull policy (--pull)](https://docs.docker.com/reference/cli/docker/container/run/) · [Docker Hub · Create a Repository](https://docs.docker.com/docker-hub/repos/create/) · [Docker · Personal Access Tokens](https://docs.docker.com/security/access-tokens/personal-access-tokens/) · [Docker · Login](https://docs.docker.com/reference/cli/docker/login/) · [Docker Hub · Tags](https://docs.docker.com/docker-hub/repos/manage/hub-images/tags/) · [Docker · Pull by Digest](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier) · [GitHub · Container Registry Authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry) · [GitHub · Publishing Container Images](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#pushing-container-images) · [GitHub · Package Access Control](https://docs.github.com/en/packages/learn-github-packages/configuring-a-packages-access-control-and-visibility) · [GitHub · Publish Docker Images](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [actions/checkout v7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1) · [GitHub · Passing Job Outputs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [Docker · Multi-platform Builds](https://docs.docker.com/build/building/multi-platform/) · [Step 상태 조건](https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions) · [게시 이미지 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [이미지 digest로 pull](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier)

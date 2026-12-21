@@ -6,9 +6,6 @@ MySQL 8.4의 InnoDB 잠금 조회는 충돌하는 행 잠금을 기본적으로 
 
 ![작업 41의 행 잠금이 충돌할 때 기본 FOR UPDATE는 기다리고 NOWAIT는 오류 3572를 반환하며 SKIP LOCKED는 작업 42로 넘어가는 비교](image/41_locking_reads_with_nowait_and_skip_locked.png)
 
-**공식
-문서** [MySQL SELECT 구문](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 오류 3572](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_nowait) · [InnoDB 잠금 조회 옵션](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [메타데이터 잠금의 범위](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)
-
 ## 작업 하나를 선점한다
 
 `jobs`는 `job_id`를 기본 키로, `(status, job_id)`를 보조 인덱스로 가진 InnoDB 작업 테이블이다. `EXPLAIN`에서 상태 조건과 정렬에 이 인덱스를 사용하는지 확인한다. 잠금
@@ -37,9 +34,6 @@ COMMIT;
 
 ![작업 하나를 선점한다 · 상태와 작업 키 순으로 후보를 조회하고 하나를 잠금. 커밋하고 작업 실행 · 후보 없음은 변경 없이 종료.](image/41_claim_one_job_using_status_index.png)
 
-**공식
-문서** [InnoDB의 문장별 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
-
 ## 경합과 재시도를 처리한다
 
 - `NOWAIT` 오류로 선점을 포기할 때는 롤백으로 트랜잭션을 닫는다. 다시 시도하는 경우 잠시 기다린 뒤 새 트랜잭션에서 후보를 조회한다. 데드락은 InnoDB가 트랜잭션 전체를 롤백하므로 처음부터 다시
@@ -47,10 +41,7 @@ COMMIT;
 - `SKIP LOCKED`의 빈 결과는 해당 시점에 잠글 수 있는 행을 찾지 못했다는 뜻이다. 잠겨서 건너뛴 행은 다른 폴링에서 조회될 수 있다. 두 옵션은 행 잠금에만 적용되므로 테이블 잠금이나 DDL과 충돌하는
   메타데이터 잠금에서는 대기가 생길 수 있다.
 
-두 세션 실습은 [Locking Reads with SKIP LOCKED](11_locking_reads_with_skip_locked.md), 잠금 조회의 기본
-동작은 [Locking Reads with SELECT FOR UPDATE](31_locking_reads_with_select_for_update.md)를 참고한다.
-
 ![경합과 재시도를 처리한다 · 같은 행이 잠겨 있는 상태에서 NOWAIT 또는 SKIP LOCKED 조회. 포기할 트랜잭션은 닫고 정책에 따라 새 트랜잭션으로 재시도.](image/41_handle_nowait_error_and_skip_locked_empty_result.png)
 
-**공식
-문서** [InnoDB 오류 처리](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 메타데이터 잠금](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)
+> **공식
+> 문서** [MySQL SELECT 구문](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 오류 3572](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_nowait) · [InnoDB 잠금 조회 옵션](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [메타데이터 잠금의 범위](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [InnoDB의 문장별 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB 오류 처리](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 메타데이터 잠금](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)

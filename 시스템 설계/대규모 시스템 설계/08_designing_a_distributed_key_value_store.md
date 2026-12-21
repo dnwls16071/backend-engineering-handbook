@@ -8,7 +8,8 @@
 
 ## 1. 라우팅과 복제를 구성한다
 
-키 해시로 파티션을 찾고 여러 장애 영역에 복제본을 둔다. 해시 범위를 나누면 많은 키의 요청을 분산할 수 있지만 한 키의 집중은 별도로 다뤄야 한다. 저장소 장애 때는 어느 복제본이 읽기·쓰기를 처리할지 정한다. [Amazon · Dynamo](https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/)
+키 해시로 파티션을 찾고 여러 장애 영역에 복제본을 둔다. 해시 범위를 나누면 많은 키의 요청을 분산할 수 있지만 한 키의 집중은 별도로 다뤄야 한다. 저장소 장애 때는 어느 복제본이 읽기·쓰기를 처리할지
+정한다. [Amazon · Dynamo](https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store)
 
 ## 2. 쿼럼과 충돌 해결을 분리한다
 
@@ -20,4 +21,8 @@
 
 ## 3. 복제본의 수렴과 삭제를 검증한다
 
-복구한 노드는 버전과 값의 차이를 대조한다. 삭제를 전파할 때는 삭제 표시를 남기고, 이전 값이 다시 살아나지 않도록 복제·대조 완료 조건을 확인한 뒤 제거한다. 노드 손실·네트워크 분리·재합류 순서에서 최신성과 오류율을 측정한다. [Amazon · Dynamo](https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+복구한 노드는 버전과 값의 차이를 대조한다. 삭제를 전파할 때는 삭제 표시를 남기고, 이전 값이 다시 살아나지 않도록 복제·대조 완료 조건을 확인한 뒤 제거한다. 노드 손실·네트워크 분리·재합류 순서에서 최신성과
+오류율을 측정한다. [Amazon · Dynamo](https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store)
+
+> **공식
+> 문서** [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)

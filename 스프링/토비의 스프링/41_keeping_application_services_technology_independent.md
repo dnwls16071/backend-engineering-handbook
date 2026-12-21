@@ -11,4 +11,7 @@
 ## 2. 테스트에서 바깥 구현을 교체한다
 
 서비스의 테스트는 메모리 저장 대역이나 고정 시간으로 실행한다. DB 쿼리와 트랜잭션, HTTP 오류 매핑은 각 어댑터와 실제 구성의 테스트에서 따로
-확인한다. [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html) · [Java 21 Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
+확인한다. [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html)
+
+> **공식
+> 문서** [Java 21 Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)

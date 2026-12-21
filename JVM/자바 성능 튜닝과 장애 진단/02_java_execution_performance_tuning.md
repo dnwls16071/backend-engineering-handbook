@@ -18,9 +18,6 @@ long elapsedNanos = System.nanoTime() - started;
 - 메서드나 자료구조를 비교할 때는 JMH에서 워밍업과 JVM 포크를 사용한다. API 전체를 측정할 때는 대표 요청과 동시성을 유지하고 **처리량, p95 응답 시간, 오류율**을 함께 본다. 평균만 보면 일부
   요청이 길게 지연되는 현상을 놓칠 수 있다.
 
-**공식
-문서** [Java System.nanoTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html) · [OpenJDK JMH 예제](https://github.com/openjdk/jmh/tree/master/jmh-samples)
-
 ## 2. List 반복문의 처리 속도 높이기
 
 순회 성능은 반복문 문법보다 `List` 구현체와 접근 방식에 좌우된다. 모든 원소를 한 번씩 읽는다면 향상된 `for`나 `Iterator`를 사용하면 인덱스를 바탕으로 매번 위치를 찾는 비용을 피할 수 있다.
@@ -33,9 +30,6 @@ long elapsedNanos = System.nanoTime() - started;
 
 반복문 안에서 네트워크 호출, 정렬, 복사를 반복하는지도 확인한다. 그런 작업이 병목이라면 반복문 문법을 바꾸는 것보다 실행 횟수나 데이터 크기를 줄이는 편이 효과적이다.
 
-**공식
-문서** [Java RandomAccess](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/RandomAccess.html) · [Java ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html)
-
 ## 3. StringBuilder와 StringBuffer 선택하기
 
 반복문에서 기존 문자열에 조각을 계속 붙이면 이전 결과를 포함한 문자열을 반복해서 만들 수 있다. 한 스레드가 문자열을 조립하는 경우 `StringBuilder`에 `append`하고 마지막에 한 번
@@ -44,9 +38,6 @@ long elapsedNanos = System.nanoTime() - started;
 - `StringBuilder`는 동기화를 제공하지 않는다. 요청이나 메서드 안에서 빌더를 만들면 공유에 따른 동기화 비용도 피할 수 있다.
 - `StringBuffer`는 개별 연산을 동기화한다. 길이를 확인한 뒤 내용을 수정하는 것처럼 여러 호출을 묶어야 하는 로직은 별도의 조율이 필요하다.
 - 짧고 고정된 표현식은 `+`를 그대로 사용할 수 있다. 수많은 조각을 붙이는 구간에서는 예상 길이를 알 때 빌더의 초기 용량을 설정하고, 할당량과 처리 시간을 비교한다.
-
-**공식
-문서** [Java StringBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html) · [Java StringBuffer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuffer.html)
 
 ## 4. 데이터베이스 쿼리 실행 속도 높이기
 
@@ -67,9 +58,6 @@ LIMIT 20;
 위 쿼리는 예시다. `ANALYZE`는 구문을 실제 실행하므로, 변경 쿼리는 부작용을 통제할 수 있는 환경에서 조사한다. 검색 조건과 정렬에 맞는 인덱스를 검토하되, 읽는 행이 많은 경우 순차 스캔이 더 적합할 수
 있고 인덱스에는 저장 공간과 쓰기 비용이 든다. 변경 전후를 비슷한 데이터 분포와 캐시 상태로 비교한다.
 
-**공식
-문서** [PostgreSQL 실행 계획 해석](https://www.postgresql.org/docs/current/using-explain.html) · [EXPLAIN 명령](https://www.postgresql.org/docs/current/sql-explain.html) · [PostgreSQL 인덱스](https://www.postgresql.org/docs/current/indexes-intro.html)
-
 ## 5. 멀티스레딩으로 처리량 높이기
 
 CPU 계산이 주된 작업과 I/O 대기가 주된 작업을 구분한다. CPU가 이미 포화됐다면 스레드를 더 만드는 것만으로 처리량이 늘기 어렵다. I/O 대기가 많다면 여러 작업의 대기 시간을 겹칠 수 있지만, DB
@@ -80,9 +68,6 @@ CPU 계산이 주된 작업과 I/O 대기가 주된 작업을 구분한다. CPU�
 - JDK 21의 가상 스레드는 블로킹 I/O가 많은 작업의 동시성을 높이는 데 적합하다. CPU 계산 자체의 실행을 가속하지는 않는다. 가상 스레드는 작업별로 만들고, 공유 DB나 외부 API의 동시 접근은 커넥션
   풀이나 세마포어로 제한한다.
 - 스레드 수만 보지 말고 큐 대기 시간, 처리량, p95, 타임아웃을 함께 비교한다. 동시성이 늘면서 대기만 길어지는 지점이 해당 시스템의 한계에 가깝다.
-
-**공식
-문서** [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Java Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html) · [OpenJDK JEP 444 Virtual Threads](https://openjdk.org/jeps/444)
 
 ## 6. JMeter 설치와 API 부하 테스트
 
@@ -100,9 +85,6 @@ CPU 계산이 주된 작업과 I/O 대기가 주된 작업을 구분한다. CPU�
 동시 사용자 수와 초당 요청 수는 별개다. 비교할 때는 요청 비율, 테스트 데이터, 부하 구간을 고정한 뒤 처리량, p95·p99, 오류율을 함께 본다. 부하 발생기의 CPU나 네트워크가 포화되면 서버가 처리할 수
 있는 한계를 제대로 측정하기 어렵다.
 
-**공식
-문서** [Apache JMeter 다운로드](https://jmeter.apache.org/download_jmeter.cgi) · [JMeter 설치 및 CLI 실행](https://jmeter.apache.org/usermanual/get-started.html) · [JMeter 보고서](https://jmeter.apache.org/usermanual/generating-dashboard.html)
-
 ![별도 호스트의 JMeter CLI가 테스트 계획으로 Java API를 호출하고 HTTP 결과를 기록하는 동안 대상 서버 지표와 부하 발생기 포화 여부를 함께 확인하는 구조](image/02_java_jmeter_load_and_target_hosts.png)
 
 그림의
@@ -116,9 +98,6 @@ CPU 계산이 주된 작업과 I/O 대기가 주된 작업을 구분한다. CPU�
 - TTL은 오래된 값을 허용할 수 있는 시간과 원본의 처리 용량을 고려해 정한다. Redis를 사용하면 `RedisCacheConfiguration`에서 캐시별 TTL을 설정할 수 있다.
 - 히트율만으로 개선 효과를 판단하기 어렵다. 원본 호출 수와 전체 응답 지연을 보고, 캐시가 비어 있는 시작 구간과 값이 채워진 구간을 모두 측정한다. 인기 키의 만료 시점에 동시 미스가 원본으로 몰리는지도
   확인한다.
-
-**공식
-문서** [Spring 캐시 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/integration/cache/annotations.html) · [Spring Data Redis 캐시 설정](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html)
 
 ## 8. Spring Boot 내장 Tomcat 튜닝하기
 
@@ -135,9 +114,6 @@ Spring Boot 3.5의 Tomcat 설정은 요청을 처리하는 스레드, 수락하�
 `server.tomcat.mbeanregistry.enabled=true`를 설정한다. 워커가 바쁜 이유가 DB 대기라면 워커 수 증설로 DB 쪽 대기가 더 늘 수 있다. 병목에 맞는 설정 한 가지를 바꿔
 재측정한다.
 
-**공식
-문서** [Spring Boot 3.5 애플리케이션 속성](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html) · [Tomcat 10.1 HTTP Connector](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html) · [Spring Boot Actuator 지표](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html)
-
 ![Tomcat의 OS 연결 대기열, 커넥터 소켓, 요청 워커가 각각 제어하는 범위와 요청 내부의 커넥션 획득, PostgreSQL 쿼리 실행, 결과 가져오기 대기 구간을 표시한 그림](image/02_java_tomcat_queue_and_database_waits.png)
 
 그림의
@@ -152,10 +128,10 @@ Spring Boot 3.5의 Tomcat 설정은 요청을 처리하는 스레드, 수락하�
 - Logback의 `AsyncAppender`는 출력 작업을 큐로 넘긴다. 큐가 포화되면 설정에 따라 낮은 레벨의 로그를 버리거나, 호출 측이 대기하거나, 새 로그를 유실할 수 있다. 큐 크기와
   `discardingThreshold`, `neverBlock`의 동작을 확인하고, 종료 시 큐가 얼마나 비워지는지도 확인한다.
 
-**공식
-문서** [SLF4J 매뉴얼](https://www.slf4j.org/manual.html) · [Logback AsyncAppender](https://logback.qos.ch/manual/appenders-async-sift.html)
-
 ![요청 스레드의 SLF4J 이벤트가 Logback AsyncAppender 큐를 거쳐 기록되며, 큐가 부족할 때 임계값 폐기, 포화 시 호출 스레드 대기 또는 로깅 유실로 이어지는 그림](image/02_java_logback_async_queue_saturation.png)
 
 그림의
 근거 · [SLF4J 호출](https://www.slf4j.org/manual.html) · [Logback AsyncAppender](https://logback.qos.ch/manual/appenders-async-sift.html)
+
+> **공식
+> 문서** [Java System.nanoTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html) · [OpenJDK JMH 예제](https://github.com/openjdk/jmh/tree/master/jmh-samples) · [Java RandomAccess](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/RandomAccess.html) · [Java ArrayList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayList.html) · [Java StringBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuilder.html) · [Java StringBuffer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StringBuffer.html) · [PostgreSQL 실행 계획 해석](https://www.postgresql.org/docs/current/using-explain.html) · [EXPLAIN 명령](https://www.postgresql.org/docs/current/sql-explain.html) · [PostgreSQL 인덱스](https://www.postgresql.org/docs/current/indexes-intro.html) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Java Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html) · [OpenJDK JEP 444 Virtual Threads](https://openjdk.org/jeps/444) · [Apache JMeter 다운로드](https://jmeter.apache.org/download_jmeter.cgi) · [JMeter 설치 및 CLI 실행](https://jmeter.apache.org/usermanual/get-started.html) · [JMeter 보고서](https://jmeter.apache.org/usermanual/generating-dashboard.html) · [Spring 캐시 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/integration/cache/annotations.html) · [Spring Data Redis 캐시 설정](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Spring Boot 3.5 애플리케이션 속성](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html) · [Tomcat 10.1 HTTP Connector](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html) · [Spring Boot Actuator 지표](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html) · [SLF4J 매뉴얼](https://www.slf4j.org/manual.html) · [Logback AsyncAppender](https://logback.qos.ch/manual/appenders-async-sift.html)

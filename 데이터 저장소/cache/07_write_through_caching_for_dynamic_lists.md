@@ -5,7 +5,7 @@ Write-Through는 데이터의 생성·수정·삭제 시점에 원본 저장소�
 
 ## 목록 페이지를 통째로 캐시할 때의 비용
 
-- [Look-Aside](02_springboot_caching_with_redis.md)로 페이지 응답을 저장하면 페이지 번호, 크기, 필터 조합마다 캐시 키가 생긴다.
+- Look-Aside로 페이지 응답을 저장하면 페이지 번호, 크기, 필터 조합마다 캐시 키가 생긴다.
 - 최신순 목록에 항목 하나가 추가되면 뒤쪽 페이지의 경계도 밀린다. 변경마다 관련 페이지의 캐시를 무효화하면 갱신 범위가 넓고 캐시 히트율이 떨어질 수 있다.
 - 정렬된 항목 인덱스를 공유하면 변경된 항목 위주로 갱신하고, 조회 시 필요한 범위를 잘라서 페이지를 만들 수 있다.
 
@@ -38,11 +38,14 @@ Write-Through는 데이터의 생성·수정·삭제 시점에 원본 저장소�
 - 첫 몇 페이지에 조회가 몰리고 항목 변경이 잦다면, 최신 N개를 유지하는 비용 대비 효과가 크다. N은 실제 페이지별 조회 분포와 캐시 메모리 예산을 보고 정한다.
 - 쓰기마다 캐시 갱신이 추가된다. 원본 쓰기 성공 후 캐시 갱신이 실패하면 목록과 단건 데이터에 차이가 생길 수 있으므로, 운영 설계에서는 재시도와 불일치 복구 방법을 정한다.
 
-## 공식 문서
+**출처별 확인 항목**
 
-- 원본과 캐시를 쓰기 시점에 함께 업데이트하는 흐름과 쓰기 비용을
-  설명한다. [Amazon ElastiCache Write-Through](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html)
-- 항목을 점수로 정렬하고 순위나 점수 범위로 조회하는 방법을
-  설명한다. [Redis Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/)
-- 최신 N개를 유지할 때 순위 범위를 기준으로 초과 항목을 지울 수
-  있다. [Redis ZREMRANGEBYRANK](https://redis.io/docs/latest/commands/zremrangebyrank/)
+- **Amazon ElastiCache Write-Through** 원본과 캐시를 쓰기 시점에 함께 업데이트하는 흐름과 쓰기 비용을
+  설명한다.
+- **Redis Sorted Set** 항목을 점수로 정렬하고 순위나 점수 범위로 조회하는 방법을
+  설명한다.
+- **Redis ZREMRANGEBYRANK** 최신 N개를 유지할 때 순위 범위를 기준으로 초과 항목을 지울 수
+  있다.
+
+> **공식
+> 문서** [Amazon ElastiCache Write-Through](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html) · [Redis Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [Redis ZREMRANGEBYRANK](https://redis.io/docs/latest/commands/zremrangebyrank/)

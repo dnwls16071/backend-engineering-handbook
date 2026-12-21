@@ -17,9 +17,6 @@ NGINX 설정은 지시어를 어느 블록에 두느냐에 따라 적용 범위�
 
 ![NGINX가 main, events, http 블록을 읽고 요청의 서버와 정확히 일치하는 location을 선택하는 흐름](image/02_parse_config_and_match_request_context.png)
 
-**공식
-문서** [NGINX 설정 파일 구조](https://nginx.org/en/docs/beginners_guide.html#conf_structure) · [HTTP server와 location](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) · [NGINX의 요청 처리 순서](https://nginx.org/en/docs/http/request_processing.html)
-
 ## 2. 상속과 덮어쓰기
 
 상속 규칙은 지시어마다 다르다. 예를 들어 `gzip on;`을 `http`에 두고 특정 `location`에 `gzip off;`를 지정하면 그 경로만 압축하지 않는다.
@@ -29,9 +26,6 @@ NGINX 설정은 지시어를 어느 블록에 두느냐에 따라 적용 범위�
 `add_header_inherit merge;`를 사용해 상위 헤더 목록을 합칠 수 있다.
 
 ![상위 gzip 및 응답 헤더 설정이 일반 경로에 적용되고 하위 location의 지시어가 동작을 바꾸는 흐름](image/02_inherit_gzip_and_override_response_headers.png)
-
-**공식
-문서** [gzip 지시어](https://nginx.org/en/docs/http/ngx_http_gzip_module.html#gzip) · [add_header 상속 규칙](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header) · [add_header_inherit](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header_inherit)
 
 ## 3. include로 설정 파일 나누기
 
@@ -46,9 +40,6 @@ NGINX 설정은 지시어를 어느 블록에 두느냐에 따라 적용 범위�
 
 ![NGINX의 main 안에서 events와 http가 분리되고, 실습의 http 안에서 include가 server 블록을 읽는다. 기본 add_header 규칙에서 /app.css는 server 헤더를 상속하고, /health는 location에 선언한 헤더 목록을 사용한다.](image/02_configuration_contexts_and_header_inheritance.png)
 
-**공식
-문서** [include 지시어](https://nginx.org/en/docs/ngx_core_module.html#include) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html) · [설정 파일 구조](https://nginx.org/en/docs/beginners_guide.html#conf_structure) · [헤더 상속](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header)
-
 ## 4. 워커 수와 연결 한도 설정
 
 | 지시어                    | 조정할 때 볼 항목                                                                                                                 |
@@ -61,9 +52,6 @@ NGINX 설정은 지시어를 어느 블록에 두느냐에 따라 적용 범위�
 조정할 때는 같은 요청 패턴에서 초당 요청 수, p95 응답 시간, 오류율과 CPU 사용량을 비교한다.
 
 ![프록시 워커가 클라이언트와 업스트림 소켓을 열고 두 소켓이 워커 연결 한도와 파일 디스크립터 한도에 영향을 주는 흐름](image/02_count_client_and_upstream_connections_per_worker.png)
-
-**공식
-문서** [worker_processes](https://nginx.org/en/docs/ngx_core_module.html#worker_processes) · [worker_connections](https://nginx.org/en/docs/ngx_core_module.html#worker_connections) · [worker_rlimit_nofile](https://nginx.org/en/docs/ngx_core_module.html#worker_rlimit_nofile)
 
 ## 5. 기본 설정
 
@@ -133,9 +121,6 @@ curl -fsS -D - -o /dev/null http://127.0.0.1:18081/health
 
 ![실습에서 CSS에는 파일과 공통 헤더가 전달되고 /health에는 경로 전용 응답과 헤더가 전달되는 흐름](image/02_serve_css_and_check_path_specific_headers.png)
 
-**공식
-문서** [sendfile](https://nginx.org/en/docs/http/ngx_http_core_module.html#sendfile) · [keepalive_timeout](https://nginx.org/en/docs/http/ngx_http_core_module.html#keepalive_timeout) · [types](https://nginx.org/en/docs/http/ngx_http_core_module.html#types) · [add_header 상속 규칙](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header)
-
 ## 6. gzip 설정과 전송량 비교
 
 같은 터미널에서 압축 설정 파일을 교체하고 설정 검사를 통과하면 리로드한다. 새 설정이 반영된 뒤, 동일한 파일을 압축 없이 한 번, gzip을 사용해 한 번 다운로드한다.
@@ -178,5 +163,5 @@ curl -fsS -H 'Accept-Encoding: gzip' -D - -o /dev/null \
 
 실습을 마치면 `nginx -p "$lab_dir/" -c nginx.conf -s quit`으로 실습 인스턴스를 종료한다.
 
-**공식
-문서** [gzip 필터와 헤더](https://nginx.org/en/docs/http/ngx_http_gzip_module.html) · [인코딩 협상](https://www.rfc-editor.org/rfc/rfc9110.html#name-accept-encoding) · [설정 리로드 동작](https://nginx.org/en/docs/control.html#reconfiguration)
+> **공식
+> 문서** [NGINX 설정 파일 구조](https://nginx.org/en/docs/beginners_guide.html#conf_structure) · [HTTP server와 location](https://nginx.org/en/docs/http/ngx_http_core_module.html#location) · [NGINX의 요청 처리 순서](https://nginx.org/en/docs/http/request_processing.html) · [gzip 지시어](https://nginx.org/en/docs/http/ngx_http_gzip_module.html#gzip) · [add_header 상속 규칙](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header) · [add_header_inherit](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header_inherit) · [include 지시어](https://nginx.org/en/docs/ngx_core_module.html#include) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html) · [설정 파일 구조](https://nginx.org/en/docs/beginners_guide.html#conf_structure) · [헤더 상속](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header) · [worker_processes](https://nginx.org/en/docs/ngx_core_module.html#worker_processes) · [worker_connections](https://nginx.org/en/docs/ngx_core_module.html#worker_connections) · [worker_rlimit_nofile](https://nginx.org/en/docs/ngx_core_module.html#worker_rlimit_nofile) · [sendfile](https://nginx.org/en/docs/http/ngx_http_core_module.html#sendfile) · [keepalive_timeout](https://nginx.org/en/docs/http/ngx_http_core_module.html#keepalive_timeout) · [types](https://nginx.org/en/docs/http/ngx_http_core_module.html#types) · [gzip 필터와 헤더](https://nginx.org/en/docs/http/ngx_http_gzip_module.html) · [인코딩 협상](https://www.rfc-editor.org/rfc/rfc9110.html#name-accept-encoding) · [설정 리로드 동작](https://nginx.org/en/docs/control.html#reconfiguration)

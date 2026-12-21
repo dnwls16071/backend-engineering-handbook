@@ -6,11 +6,28 @@ Mockito로 협력 객체의 응답을 제어하고, 테스트 대상이 어떤 �
 ## 1. Mockito 시작하기
 
 스텁은 조회 결과나 실패를 미리 지정한다. 호출 검증은 테스트를 실행한 뒤 어떤 요청이 있었는지 확인한다. 하나의 Mockito 모의 객체에서 두 기능을 함께 사용할 수
-있다. [Mockito API](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/Mockito.java)
+있다.
 
-[JUnit 5 문서](01_junit_5_fundamentals_and_extensions.md)의 Gradle 테스트 설정에 다음 의존성을 추가한다. 이 모듈은 Jupiter 확장과 Mockito 코어를
+JUnit 5를 사용하는 Gradle 테스트 설정에 다음 의존성을 추가한다. 이 모듈은 Jupiter 확장과 Mockito 코어를
 제공한다. 아래 Java 예제는 같은 테스트 패키지에
-둔다. [MockitoExtension](https://github.com/mockito/mockito/blob/v5.17.0/mockito-extensions/mockito-junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java)
+둔다.
+
+<details markdown="1">
+<summary>Java 17 프로젝트의 JUnit 5 기본 설정</summary>
+
+```groovy
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test', Test) {
+    useJUnitPlatform()
+}
+```
+
+</details>
 
 ```groovy
 dependencies {
@@ -22,7 +39,7 @@ dependencies {
 
 `mock(InventoryGateway.class)`는 인터페이스를 구현하는 모의 객체를 만든다. 테스트에서 생성자를 호출해 어떤 대역이 들어가는지 드러낼 수 있다. 반복되는 선언은 `@Mock`과
 `@ExtendWith(MockitoExtension.class)`로 줄일 수
-있다. [Mockito API](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/Mockito.java) · [MockitoExtension](https://github.com/mockito/mockito/blob/v5.17.0/mockito-extensions/mockito-junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java)
+있다.
 
 ```java
 import org.junit.jupiter.api.Test;
@@ -83,7 +100,7 @@ class ManualMockTest {
 
 스텁이 없는 메서드의 기본 응답은 반환 타입에 따라 다르다. 예를 들어 `int`의 기본 응답은 `0`이다. 부족한 재고나 조회 실패처럼 시나리오에 중요한 응답은 명시한다. `MockitoExtension`의 기본
 엄격성인 `STRICT_STUBS`는 사용하지 않은 스텁이나 일부 인자 불일치를 발견하는 데 도움이 된다. 공통 설정에는 여러 테스트가 실제로 사용하는 스텁만
-둔다. [Mockito API](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/Mockito.java) · [Strictness](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/quality/Strictness.java)
+둔다.
 
 ```java
 import org.junit.jupiter.api.BeforeEach;
@@ -186,17 +203,17 @@ class ReservationPracticeTest {
 
 `verify(mock)`는 지정한 인자로 한 번 호출됐는지 확인한다. `times(n)`은 정확한 횟수를, `never()`는 지정한 호출이 없었는지를 확인한다. `verifyNoInteractions(mock)`
 는 그 객체에 대한 모든 호출이 없었는지 검사한다. 재고를 조회한 뒤 확보만 생략해야 하는 시나리오에는 `never()`로 확보 호출을
-검증한다. [Mockito API](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/Mockito.java)
+검증한다.
 
 한 호출에서 매처나 캡처를 쓰면 같은 호출의 나머지 인자도 `eq(...)` 같은 매처로 표현한다. 값이 이미 정해져 있으면 인자를 그대로 검증해도 된다. `ArgumentCaptor`는 보내진 인자의 여러 필드를
 따로 단언할 때 적합하다. `InOrder`는 호출 순서가 계약에 포함될 때
-사용한다. [ArgumentMatchers](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/ArgumentMatchers.java) · [ArgumentCaptor](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/ArgumentCaptor.java)
+사용한다.
 
 ## 6. Given–When–Then과 BDDMockito
 
 Given에서는 `given(...).willReturn(...)`으로 응답을 준비한다. When에서는 테스트 대상의 동작을 실행한다. Then에서는 결과를 단언하고 `then(mock).should()`로 필요한
 호출을 검증한다. BDD API는 같은 스터빙과 검증을 테스트 단계에 맞춘 이름으로
-표현한다. [BDDMockito API](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/BDDMockito.java)
+표현한다.
 
 ```java
 import org.junit.jupiter.api.Test;
@@ -225,3 +242,6 @@ class ReservationBddTest {
     }
 }
 ```
+
+> **공식
+> 문서** [Mockito API](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/Mockito.java) · [MockitoExtension](https://github.com/mockito/mockito/blob/v5.17.0/mockito-extensions/mockito-junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java) · [Strictness](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/quality/Strictness.java) · [Mockito 5.17.0 스터빙과 검증](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/Mockito.java) · [Mockito 5.17.0 ArgumentCaptor](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/ArgumentCaptor.java) · [ArgumentMatchers](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/ArgumentMatchers.java) · [ArgumentCaptor](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/ArgumentCaptor.java) · [BDDMockito API](https://github.com/mockito/mockito/blob/v5.17.0/mockito-core/src/main/java/org/mockito/BDDMockito.java)

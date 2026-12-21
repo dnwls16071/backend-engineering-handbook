@@ -13,7 +13,7 @@
 
 JUnit Jupiter의 `@Test`는 실행할 테스트 메서드를 표시하고, `assertTrue`, `assertFalse`, `assertEquals` 같은 단언이 결과를 확인한다. 테스트 본문에서 준비한 값,
 실행한 동작, 검증한 결과를 흐름대로 읽을 수 있게
-작성한다. [JUnit 5의 테스트 메서드](https://docs.junit.org/5.13.4/user-guide/#writing-tests-classes-and-methods) · [JUnit 5의 단언](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions)
+작성한다.
 
 ## 2. 정상 입력에서 경계 사례로 넓히기
 
@@ -26,13 +26,13 @@ JUnit Jupiter의 `@Test`는 실행할 테스트 메서드를 표시하고, `asse
 | 마감 1초 후      | 불가           |
 
 이처럼 입력 범위를 나눈 뒤에는 각 사례가 증명하는 규칙을 설명할 수 있어야 한다. 잘못된 입력에 대한 오류 동작도 공개 계약에 포함된다면 별도 사례로
-둔다. [테스트 시나리오와 단언](../테스트%20주도%20개발/02_test_scenarios_and_api_assertions.md)
+둔다.
 
 ## 3. 제어하기 어려운 의존을 분리하기
 
 시스템 시각을 직접 읽는 정책은 테스트하는 순간에 따라 결과가 달라질 수 있다. 이 예제는 시각을 얻는 책임을 `Clock`으로 받는다. 실제 호출자는 시스템 시계를, 테스트는 `Clock.fixed`를 전달한다.
 세 테스트의 입력 시각은 각각 고정되므로 대기하거나 실행 순서에 기대지 않고 마감의 경계를 확인할 수
-있다. [Java 17의 Clock](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)
+있다.
 
 ```java
 import java.time.Clock;
@@ -94,3 +94,6 @@ class UnitCancellationPolicyTest {
 | 단위 테스트 | 공개 동작 하나를 짧은 입력과 단언으로 확인하는가?  |
 | 사례 세분화 | 대표 입력, 경계값, 계약에 있는 예외가 드러나는가?  |
 | 의존 제어   | 실행 시각과 외부 상태를 입력처럼 준비할 수 있는가? |
+
+> **공식
+> 문서** [JUnit 5의 테스트 메서드](https://docs.junit.org/5.13.4/user-guide/#writing-tests-classes-and-methods) · [JUnit 5의 단언](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions) · [Java 17의 Clock](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)

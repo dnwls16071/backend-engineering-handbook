@@ -77,3 +77,6 @@
 - [ISO/IEC 25023:2016 — Measurement of system and software product quality](https://www.iso.org/standard/35747.html): 제품 품질의 측정항목과 적용 방법을 설명한다.
 - [ISO/IEC 25030:2019 — Quality requirements framework](https://www.iso.org/standard/72116.html): 품질 요구사항의 도출, 정의와 관리 체계를 설명한다.
 - [ISO/IEC 25019:2023 — Quality-in-use model](https://www.iso.org/standard/78177.html): 사용 맥락에서의 품질을 다루는 모델을 설명한다.
+
+> **공식
+> 문서** [ISO/IEC 25010:2023 — Product quality model](https://www.iso.org/standard/78176.html) · [ISO/IEC 25023:2016 — Measurement of system and software product quality](https://www.iso.org/standard/35747.html) · [ISO/IEC 25030:2019 — Quality requirements framework](https://www.iso.org/standard/72116.html) · [ISO/IEC 25019:2023 — Quality-in-use model](https://www.iso.org/standard/78177.html)

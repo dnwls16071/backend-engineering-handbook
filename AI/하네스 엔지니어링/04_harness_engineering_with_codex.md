@@ -1,8 +1,7 @@
 # Harness Engineering과 Codex
 
 Codex가 무엇을 읽고, 어떤 도구로 작업하며, 어디까지 변경할 수 있고, 무엇으로 결과를 검증하는지
-설계한다. [2번 문서](<../컨텍스트 엔지니어링/02_context_engineering_for_codex.md>)의 컨텍스트
-관리와 [3번 문서](../second_brain/03_building_a_second_brain_with_codex.md)의 지식 관리가 이 작업 환경의 일부다.
+설계한다. 컨텍스트 관리와 지식 관리가 이 작업 환경의 일부다.
 
 ## 1. 빅테크 엔지니어들이 말하는 Harness Engineering
 
@@ -12,9 +11,6 @@ Cloud는 모델에 도구와 실행 환경을 연결하는 소프트웨어를 �
 
 Codex의 에이전트 루프에 팀이 더하는 하네스는 저장소 지침, 실행 환경, 검증 도구, 병합 정책이다. 예를 들어 결제 재시도 오류를 맡기려면 Codex가 계약과 정상 패턴을 찾고, 안전한 테스트 환경에서 실패를
 재현하고, 수정 결과를 다시 검증할 수 있어야 한다.
-
-**공식
-문서** [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Google Cloud · Agent harnesses](https://cloud.google.com/blog/topics/developers-practitioners/agent-factory-recap-agent-harnesses-shifting-left-and-autonomous-coding) · [Google · The Anatomy of Harness Engineering](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/) · [Anthropic · Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
 
 ## 2. 하네스를 개선할 때 손보는 다섯 곳
 
@@ -26,9 +22,6 @@ OpenAI·Google·Uber 사례를 Codex 저장소에 적용할 수 있도록 다섯
 4. **실행 통제**. 샌드박스와 승인 정책으로 작업 범위를 정한다. Hook으로 관찰 가능한 이벤트에서 검사를 실행하고, 공용 브랜치의 병합 조건은 CI에 둔다.
 5. **피드백과 평가**. 빠른 Lint와 테스트로 수정에 필요한 오류를 전달한다. 같은 작업 입력으로 하네스 변경 전후의 도구 선택, 테스트 성공, 시간과 토큰 사용량을 비교한다.
 
-**공식
-문서** [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [OpenAI · Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) · [Google · Behavioral evaluations](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/) · [Uber · How Uber Evals 1 Million Agent Skill Invocations a Month](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/)
-
 ## 3. 지시 파일에 적었는데 에이전트가 안 지킬 때
 
 Anthropic은 `CLAUDE.md` 문제를 진단할 때 실제 로딩 여부, 구체성, 다른 지시와의 충돌을 확인하라고 안내한다. **Codex에서 점검할 파일은 `AGENTS.md`다.**
@@ -39,9 +32,6 @@ Anthropic은 `CLAUDE.md` 문제를 진단할 때 실제 로딩 여부, 구체성
    정리한다.
 3. **반드시 필요한 동작을 자동화한다.** 수정 후 검사에는 지원되는 Hook 이벤트를 쓰고, 병합 전에 꼭 통과해야 할 검증은 CI에 둔다. 파일·네트워크 권한은 샌드박스와 승인 정책으로 설정한다.
 
-**공식
-문서** [Anthropic · Claude Code 지시 로딩 및 충돌 진단](https://code.claude.com/docs/en/memory#claude-isnt-following-my-claudemd) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Hooks](https://learn.chatgpt.com/docs/hooks) · [OpenAI · Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)
-
 ## 4. 최신 모델에서 상시 지침을 덜어내는 기준
 
 Anthropic은 최신 Claude가 개선된 판단력을 발휘할 수 있도록 과거 모델에 맞춘 고정 절차를 재검토하라고 안내한다. 코드에서 쉽게 알아낼 수 있는 디렉터리 구조나 의존성 목록도 `CLAUDE.md`에서
@@ -50,21 +40,15 @@ Anthropic은 최신 Claude가 개선된 판단력을 발휘할 수 있도록 과
 Codex의 루트 `AGENTS.md`에는 팀만 아는 예외, 변경 시 지켜야 할 불변식, 정확한 검증 명령과 문서 위치를 남긴다. 모델에게 순서를 일일이 지정하던 지침은 완료 기준과 필수 제약으로 줄여 본다. 동일한
 모델과 체크아웃에서 평소 작업을 다시 실행해 성공률, 빠뜨린 제약, 재작업과 비용을 비교한 뒤 채택한다.
 
-**공식
-문서** [Anthropic · Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) · [Anthropic · My CLAUDE.md is too large](https://code.claude.com/docs/en/memory#my-claude-md-is-too-large) · [Gloaguen 외 · Evaluating AGENTS.md, v3](https://arxiv.org/abs/2602.11988v3) · [OpenAI · Codex Best practices](https://learn.chatgpt.com/guides/best-practices)
-
 ## 5. 지시 파일과 Second Brain이 있어도 Skill이 필요한 이유
 
 - **`AGENTS.md`**에는 프로젝트에서 매번 적용해야 하는 작업 규칙과 먼저 찾아갈 문서 위치를 둔다.
-- **[Second Brain](../second_brain/03_building_a_second_brain_with_codex.md)**에는 재시도 정책을 선택한 이유, 이전 장애의 증거, 승인된 런북처럼 찾아볼
+- **Second Brain**에는 재시도 정책을 선택한 이유, 이전 장애의 증거, 승인된 런북처럼 찾아볼
   지식을 둔다.
 - **Skill**에는 “실패한 CI를 분류할 때 로그를 어떻게 추리고 어떤 결과를 반환할지”처럼 반복할 절차를 담는다. 필요하면 참조 문서, 스크립트와 출력 예시를 같이 묶는다.
 
 Codex는 처음에 Skill 이름과 설명, 경로를 제공하고 선택한 Skill의 `SKILL.md` 전체를 읽는다. 작업마다 긴 절차를 미리 넣는 비용을 줄일 수 있다. 정책 원문은 기존 문서에 두고 Skill에서는
 그 문서를 읽을 시점과 사용할 검증 방법을 지정한다.
-
-**공식
-문서** [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/)
 
 ## 6. 만들어 둔 Skill을 Codex가 안 불러 쓸 때
 
@@ -81,8 +65,6 @@ description: CI가 실패했거나 테스트 잡의 원인 분류를 요청받�
 ---
 ```
 
-**공식 문서** [OpenAI · Build skills, 호출 방식·탐색 경로·자동 호출 정책](https://learn.chatgpt.com/docs/build-skills)
-
 ## 7. Skill이 오히려 성능을 떨어뜨리는 순간
 
 기존 테스트와 다른 버전의 명령을 고정하거나, 관련 없는 작업에서도 호출되거나, 독립적으로 끝낼 수 있는 일을 긴 절차로 강제하면 재탐색과 불필요한 도구 호출이 늘어난다. SkillsBench v4에서는 검토해
@@ -92,9 +74,6 @@ description: CI가 실패했거나 테스트 잡의 원인 분류를 요청받�
 Uber는 실제 요청을 사용해 적합한 Skill과 도구가 올바른 순서로 선택됐는지 평가하고, 격리 환경에서 작성자의 로컬 설정에 대한 숨은 의존성을 찾았다. Codex에서도 **Skill 없음·명시 호출·자동
 선택**을 같은 요청으로 비교한다. 대상 작업과 비대상 작업을 모두 넣고, 테스트 통과, 호출 정확도, 읽은 자료와 재작업을 확인한다.
 
-**공식
-문서** [Li 외 · SkillsBench, v4](https://arxiv.org/abs/2602.12670v4) · [How Well Do Agentic Skills Work in the Wild](https://arxiv.org/abs/2604.04323) · [Uber · How Uber Evals 1 Million Agent Skill Invocations a Month](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/)
-
 ## 8. MCP vs CLI, 무엇을 쓸까?
 
 - **CLI**는 Codex가 작업하는 환경에 도구가 설치돼 있고, 빌드·테스트·Git처럼 입력과 출력이 명확한 작업에 먼저 검토한다. 질의, 상태 확인, 결과 필터링을 스크립트로 묶으면 중간 응답이 컨텍스트에
@@ -103,9 +82,6 @@ Uber는 실제 요청을 사용해 적합한 Skill과 도구가 올바른 순서
   노출한다.
 - **선택 기준**은 설치 가능 여부, 인증과 권한, 호출 횟수, 모델에게 반환되는 데이터량이다. Uber의 코드 실행 방식은 스크립트 안에서 조회와 상태 확인을 처리한 사례이며, 같은 업무에 두 연결 방식이 있을
   때 실제로 측정할 항목을 보여 준다.
-
-**공식
-문서** [OpenAI · Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp) · [Uber · Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/) · [Anthropic · Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp)
 
 ## 9. Skill + MCP Pattern
 
@@ -123,9 +99,6 @@ MCP      Context7에서 라이브러리 ID와 버전을 지정해 관련 절을 
 Codex의 Skill은 `agents/openai.yaml`에 MCP 도구 의존성을 선언할 수 있다. 작업 지침에는 연결 실패나 권한 부족 때 사용할 확인 경로도 적는다. 공개 API를 조사하는 경우 공식 버전
 문서로 넘어가고, 접근 권한이 필요한 사내 자료는 접근 가능한 근거까지만 보고한다.
 
-**공식
-문서** [OpenAI · Build skills, Tool dependencies](https://learn.chatgpt.com/docs/build-skills) · [OpenAI · Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp) · [Upstash · Context7 MCP](https://github.com/upstash/context7/blob/master/packages/mcp/README.md)
-
 ## 10. Context7을 연결해도 오래된 코드가 나오는 이유
 
 1. **조회 자체가 빠졌다.** 도구가 연결됐어도 해당 작업에서 호출됐는지 확인해야 한다. 라이브러리 API나 설정을 바꿀 때 구현 전에 Context7으로 확인하라는 규칙을 두고, 결과에 근거 링크를 남기게
@@ -135,9 +108,6 @@ Codex의 Skill은 `agents/openai.yaml`에 MCP 도구 의존성을 선언할 수 
 3. **조회와 검증이 이어지지 않았다.** 코드베이스에 오래된 사용례가 많으면 그대로 따라 할 수 있다. 변경할 API·옵션·적용 조건을 좁혀 조회하고, 설치 버전의 공식 문서와 변경 이력에 맞는지 대조한 뒤
    컴파일·테스트한다.
 
-**공식
-문서** [Upstash · Context7 MCP, 조회와 자동 호출 규칙](https://github.com/upstash/context7/blob/master/packages/mcp/README.md) · [Upstash · Context7 MCP 4.8.0 변경 이력](https://github.com/upstash/context7/blob/master/packages/mcp/CHANGELOG.md#480) · [OpenAI · Prompting Codex](https://learn.chatgpt.com/docs/prompting)
-
 ## 11. Codex가 처음 보는 CLI 명령을 잘 쓰게 하려면?
 
 먼저 작업할 환경에서 실행 파일과 버전을 확인하고, 최상위 `--help`에서 하위 명령을 찾은 뒤 해당 하위 명령의 `--help`를 읽게 한다. 읽기 전용 예시나 테스트 환경에서 작은 입력으로 확인하고,
@@ -145,9 +115,6 @@ Codex의 Skill은 `agents/openai.yaml`에 MCP 도구 의존성을 선언할 수 
 
 팀 CLI를 관리한다면 하위 명령별 `--help`에 필수 입력, 짧은 예시, 부작용을 명시한다. 자동화할 수 있도록 비대화형 실행과 구조화된 출력을 제공하고, 데이터는 stdout, 진단은 stderr로 보낸다.
 실패 종료 코드와 오류에 어느 입력이 잘못됐는지, 다음에 무엇을 확인할지를 넣는다.
-
-**공식
-문서** [Command Line Interface Guidelines · Help, Output, Errors](https://clig.dev/) · [OpenAI · Prompting Codex](https://learn.chatgpt.com/docs/prompting) · [Uber · CLI tool resolution and Code-Mode](https://www.uber.com/us/en/blog/efficient-software-factory/)
 
 ## 12. Anthropic 공식 문서가 경고하는 Hook 차단 실패 두 가지
 
@@ -157,9 +124,6 @@ Codex의 Skill은 `agents/openai.yaml`에 MCP 도구 의존성을 선언할 수 
 
 Codex에서는 `/hooks`에서 해당 정의의 신뢰 상태와 적용 범위를 확인한다. `Bash`, `apply_patch`, MCP의 지원 범위를 현재 문서와 대조하고, 정상·거부·검사 오류가 의도한 결과가 되는지
 별도의 테스트 환경에서 검사한다. 실제 파일과 서비스에 대한 접근은 샌드박스, 승인 정책, 서비스 권한에서 제한한다.
-
-**공식
-문서** [Anthropic · Hooks guide, Hook not firing와 Limitations](https://code.claude.com/docs/en/hooks-guide) · [Anthropic · Block the action when a hook fails](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) · [OpenAI · Hooks, Tool coverage와 Review and trust hooks](https://learn.chatgpt.com/docs/hooks) · [OpenAI · Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)
 
 ## 13. Hook으로 테스트했는데 Codex가 실패 원인을 모르는 이유
 
@@ -177,9 +141,6 @@ Codex에서는 `/hooks`에서 해당 정의의 신뢰 상태와 적용 범위를
 }
 ```
 
-**공식
-문서** [OpenAI · Hooks, Common output fields](https://learn.chatgpt.com/docs/hooks#common-output-fields) · [OpenAI · PostToolUse](https://learn.chatgpt.com/docs/hooks#posttooluse) · [OpenAI · Stop](https://learn.chatgpt.com/docs/hooks#stop)
-
 ## 14. 팀 컨벤션을 리뷰 대신 Lint로 강제하는 이유
 
 OpenAI 팀은 스키마와 타입 이름, 구조화 로그, 파일 크기, 아키텍처 의존 방향처럼 판별할 수 있는 규칙을 커스텀 Lint와 구조 테스트로 검사했다. 오류 메시지에 고치는 방법도 넣었다. Codex는 위반한
@@ -188,5 +149,5 @@ OpenAI 팀은 스키마와 타입 이름, 구조화 로그, 파일 크기, 아�
 백엔드에서는 예를 들어 도메인 모듈이 인프라 구현에 직접 의존하는지를 구조 테스트로 판별한다. 실패 메시지에는 위반한 의존성과 허용된 인터페이스를 알려 준다. 리뷰에서는 경계가 실제 요구사항에 맞는지, 예외가
 필요한지, 회귀 테스트가 위험을 충분히 다루는지 판단한다.
 
-**공식
-문서** [OpenAI · Harness engineering, Enforcing architecture and taste](https://openai.com/index/harness-engineering/) · [Google · What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) · [GitHub · About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+> **공식
+> 문서** [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Google Cloud · Agent harnesses](https://cloud.google.com/blog/topics/developers-practitioners/agent-factory-recap-agent-harnesses-shifting-left-and-autonomous-coding) · [Google · The Anatomy of Harness Engineering](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/) · [Anthropic · Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) · [OpenAI · Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) · [Google · Behavioral evaluations](https://developers.googleblog.com/en/the-anatomy-of-harness-engineering-how-to-evaluate-iterate-and-guard-ai-coding-agents/) · [Uber · How Uber Evals 1 Million Agent Skill Invocations a Month](https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/) · [Anthropic · Claude Code 지시 로딩 및 충돌 진단](https://code.claude.com/docs/en/memory#claude-isnt-following-my-claudemd) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Hooks](https://learn.chatgpt.com/docs/hooks) · [Anthropic · My CLAUDE.md is too large](https://code.claude.com/docs/en/memory#my-claude-md-is-too-large) · [Gloaguen 외 · Evaluating AGENTS.md, v3](https://arxiv.org/abs/2602.11988v3) · [OpenAI · Codex Best practices](https://learn.chatgpt.com/guides/best-practices) · [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills) · [OpenAI · Build skills, 호출 방식·탐색 경로·자동 호출 정책](https://learn.chatgpt.com/docs/build-skills) · [Li 외 · SkillsBench, v4](https://arxiv.org/abs/2602.12670v4) · [How Well Do Agentic Skills Work in the Wild](https://arxiv.org/abs/2604.04323) · [OpenAI · Model Context Protocol](https://learn.chatgpt.com/docs/extend/mcp) · [Uber · Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/) · [Anthropic · Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [OpenAI · Build skills, Tool dependencies](https://learn.chatgpt.com/docs/build-skills) · [Upstash · Context7 MCP](https://github.com/upstash/context7/blob/master/packages/mcp/README.md) · [Upstash · Context7 MCP, 조회와 자동 호출 규칙](https://github.com/upstash/context7/blob/master/packages/mcp/README.md) · [Upstash · Context7 MCP 4.8.0 변경 이력](https://github.com/upstash/context7/blob/master/packages/mcp/CHANGELOG.md#480) · [OpenAI · Prompting Codex](https://learn.chatgpt.com/docs/prompting) · [Command Line Interface Guidelines · Help, Output, Errors](https://clig.dev/) · [Uber · CLI tool resolution and Code-Mode](https://www.uber.com/us/en/blog/efficient-software-factory/) · [Anthropic · Hooks guide, Hook not firing와 Limitations](https://code.claude.com/docs/en/hooks-guide) · [Anthropic · Block the action when a hook fails](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails) · [OpenAI · Hooks, Tool coverage와 Review and trust hooks](https://learn.chatgpt.com/docs/hooks) · [OpenAI · Hooks, Common output fields](https://learn.chatgpt.com/docs/hooks#common-output-fields) · [OpenAI · PostToolUse](https://learn.chatgpt.com/docs/hooks#posttooluse) · [OpenAI · Stop](https://learn.chatgpt.com/docs/hooks#stop) · [OpenAI · Harness engineering, Enforcing architecture and taste](https://openai.com/index/harness-engineering/) · [Google · What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) · [GitHub · About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)

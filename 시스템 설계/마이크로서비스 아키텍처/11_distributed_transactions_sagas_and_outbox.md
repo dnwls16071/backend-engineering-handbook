@@ -22,13 +22,15 @@
 하며, 자동으로 회복하지 못하면 운영 확인으로 넘긴다.
 
 오케스트레이션은 조정자가 단계·기한·보상을 명시한다. 코레오그래피는 각 참여자가 정해진 이벤트에 반응한다. 참여자가 늘어날수록 흐름을 추적할 방법과 서로의 실패를 해석하는 규칙을 함께
-마련한다. [Saga 흐름과 보상](../아키텍처%20패턴/04_saga_pattern.md)
+마련한다.
 
 ## Dual Write, Outbox, CDC
 
 업무 DB를 커밋한 뒤 별도로 발행하면 두 작업 사이에서 중단될 수 있다. 상태 변경과 발행할 메시지를 같은 DB 트랜잭션으로 기록하고, 릴레이가 Outbox를 폴링하거나 CDC로 커밋된 변경을 읽어 발행한다.
 릴레이가 발행한 직후 중단되면 중복 발행될 수 있어 소비자도 멱등해야 한다. Outbox는 한 서비스의 기록과 발행을 연결하며 서비스 간 보상 자체는 Saga의 계약으로
-다룬다. [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Outbox 신뢰성 설계](../시스템%20설계%20연습%20자료/06_publishing_events_reliably_with_the_transactional_outbox_pattern.md)
+다룬다. [Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html)
 
 분산 데이터베이스를 쓰면 제품이 제공하는 범위에서 여러 파티션에 대한 원자적 트랜잭션을 사용할 수 있다. 여러 서비스의 독립 저장소와 외부 결제 호출까지 같은 커밋이 되는지는 별개로
-확인한다. [Google Spanner · Transactions](https://cloud.google.com/spanner/docs/transactions)
+확인한다.
+
+> **공식 문서** [Google Spanner · Transactions](https://cloud.google.com/spanner/docs/transactions)

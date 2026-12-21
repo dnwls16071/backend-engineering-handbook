@@ -12,7 +12,6 @@
 - Utility Tree는 품질 요구를 계층적으로 정리하고, 구체적인 시나리오까지 상세화한 구조이다.
 - 시나리오는 업무상 중요도와 달성의 어려움·위험을 기준으로 우선순위를 정한다.
 - 중요하고 달성 위험이 큰 시나리오가 주요 분석 대상이 된다.
-- 시나리오의 작성 요소는 [품질 목표와 시나리오](../아키텍처%20품질%20속성/03_defining_measurable_quality_goals_and_scenarios.md)에서 확인할 수 있다.
 
 ### Utility Tree의 일부를 작성하는 예시
 
@@ -68,9 +67,12 @@
 - 실무에서는 위험 대응을 맡을 담당자와 추가 검증 작업을 연결해 후속 조치를 추적할 수 있다.
 - 가정한 부하, 장애 범위나 요구사항이 바뀌면 해당 분석 결과도 다시 확인한다.
 - 여러 이해관계자의 품질 요구가 얽힌 큰 변경은 ATAM 같은 체계적인 평가를 검토할 수 있다.
-- 범위가 좁은 변경을 검토할 때는 [가벼운 아키텍처 리뷰](06_conducting_lightweight_architecture_reviews.md)에서 위험을 먼저 식별하고 필요한 분석을 추가한다.
+- 범위가 좁은 변경을 검토할 때는 가벼운 아키텍처 리뷰에서 위험을 먼저 식별하고 필요한 분석을 추가한다.
 
 ## 6. 레퍼런스
 
 - [SEI — ATAM: Method for Architecture Evaluation](https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/): 평가 목적, Utility Tree와 위험·민감점·트레이드오프 지점의 정의를 설명하는 기술 보고서이다.
 - [SEI — Architecture Tradeoff Analysis Method Collection](https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/): 아홉 단계와 이해관계자 참여, 평가 산출물과 위험 주제를 설명한다.
+
+> **공식
+> 문서** [SEI — ATAM: Method for Architecture Evaluation](https://www.sei.cmu.edu/library/atam-method-for-architecture-evaluation/) · [SEI — Architecture Tradeoff Analysis Method Collection](https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/)

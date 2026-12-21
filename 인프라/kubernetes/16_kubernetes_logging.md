@@ -3,9 +3,9 @@
 ## 1. 컨테이너 로그를 노드에서 수집해 중앙에 보관한다
 
 - **앱이 `stdout`·`stderr`로 출력하면 컨테이너 런타임이 노드에 로그 파일을 기록한다.** 일반적인 Linux 노드에서 기본 경로는 `/var/log/pods`이며 kubelet이 로그 회전을
-  관리한다. Pod 교체나 노드 장애 뒤에도 로그를 조회하려면 외부 백엔드에 전송해 보관한다. [Pod 종료 상태와 이전 로그](09_pod.md)
+  관리한다. Pod 교체나 노드 장애 뒤에도 로그를 조회하려면 외부 백엔드에 전송해 보관한다.
 - 노드 로그를 읽는 수집기는 보통 DaemonSet으로 배치한다. 앱에서 OpenTelemetry SDK로 계측하는 경우에는 로그를 OTLP로 Collector에 보낼 수도 있다. 같은 로그를 표준 출력과 OTLP
-  양쪽으로 수집하면 중복 저장될 수 있다. [DaemonSet과 노드별 수집](13_kubernetes_patterns.md)
+  양쪽으로 수집하면 중복 저장될 수 있다.
 
 | 계층      | 도구 예시                                                              | 역할                                                                               |
 |:----------|:-----------------------------------------------------------------------|:-----------------------------------------------------------------------------------|
@@ -17,9 +17,6 @@
   종료되었다. Grafana Alloy는 OpenTelemetry Collector 구성요소와 Prometheus 수집 기능을 포함하는 배포판이다.
 
 ![컨테이너 로그를 노드에서 수집해 중앙에 보관한다 · stdout·stderr로 로그 기록. 가공한 로그를 중앙 저장소에 전송.](image/16_container_logs_to_central_storage.png)
-
-**공식
-문서** [Kubernetes 로깅 아키텍처](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [OpenTelemetry Collector 배포 형태](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/) · [OpenSearch FAQ](https://opensearch.org/faq/) · [Promtail 지원 종료](https://grafana.com/docs/loki/latest/send-data/promtail/) · [Grafana Alloy 개요](https://grafana.com/docs/opentelemetry/collector/)
 
 ## 2. Loki 배포 방식은 읽기·쓰기를 얼마나 독립적으로 확장할지에 따라 달라진다
 
@@ -36,9 +33,6 @@
 
 ![Loki 배포 방식은 읽기·쓰기를 얼마나 독립적으로 확장할지에 따라 달라진다 · 쓰기 또는 조회 요청 전송. 읽기·쓰기의 규모와 격리 요구로 배포 방식을 선택.](image/16_loki_deployment_modes.png)
 
-**공식
-문서** [Loki 배포 모드](https://grafana.com/docs/loki/latest/get-started/deployment-modes/) · [Loki Gateway 구조](https://grafana.com/docs/loki/latest/get-started/quick-start/quick-start/) · [Loki 인증 문서](https://grafana.com/docs/loki/latest/operations/authentication/)
-
 ## 3. 라벨과 시간으로 인덱스를 찾고 청크에서 로그를 읽는다
 
 - **Loki의 스트림은 같은 라벨 집합을 가진 로그 항목의 묶음이다.** 인덱스는 스트림·시간과 해당 청크를 연결한다. 청크에는 로그 본문과 타임스탬프, 설정에 따라 구조화 메타데이터가 들어간다. TSDB는
@@ -51,12 +45,9 @@
 | 인덱스·보존 | Index Gateway, Compactor                   | Index Gateway는 조회에 필요한 인덱스 접근을 제공한다. Compactor는 인덱스를 정리하고 설정된 보존 정책을 적용한다.                |
 
 - S3 호환 객체 저장소는 로그와 인덱스를 보존하는 계층이다. Ingester의 WAL처럼 컴포넌트가 재시작 후 복구에 사용하는 로컬 상태는 별도로
-  고려한다. [쿠버네티스 스토리지와 PV·PVC](12_pv_and_pvc.md)
+  고려한다.
 
 ![라벨과 시간으로 인덱스를 찾고 청크에서 로그를 읽는다 · 라벨 조건과 조회 시간 전송. 청크에서 읽은 로그 반환.](image/16_loki_index_and_chunk_read.png)
-
-**공식
-문서** [Loki 아키텍처](https://grafana.com/docs/loki/latest/get-started/architecture/) · [Loki TSDB 인덱스](https://grafana.com/docs/loki/latest/operations/storage/tsdb/) · [Loki WAL](https://grafana.com/docs/loki/latest/operations/storage/wal/) · [Loki 로그 보존](https://grafana.com/docs/loki/latest/operations/storage/retention/)
 
 ## 4. OpenTelemetry Collector는 수신·처리·전송을 파이프라인으로 연결한다
 
@@ -71,12 +62,9 @@
 - `service.pipelines`에서 `logs`, `metrics`, `traces`에 사용할 Receiver·Processor·Exporter를 연결한다. Extension은
   `service.extensions`에서 활성화한다. Collector 이미지에 필요한 컴포넌트가 포함되어 있는지도 확인한다.
 - 노드 파일 수집은 DaemonSet, 여러 앱의 OTLP 수신은 중앙 Deployment로 구성할 수 있다. Kubernetes 이벤트처럼 클러스터 범위에서 읽는 데이터는 단일 활성 수집기 등으로 중복 수집을
-  막는다. Pod 속성 보강이나 이벤트 조회에는 필요한 Kubernetes API 권한을 별도로 연결한다. [ServiceAccount와 RBAC](09_pod.md)
+  막는다. Pod 속성 보강이나 이벤트 조회에는 필요한 Kubernetes API 권한을 별도로 연결한다.
 
 ![OpenTelemetry Collector는 수신·처리·전송을 파이프라인으로 연결한다 · receiver로 로그 수신. exporter로 대상에 전송.](image/16_otel_receive_process_export.png)
-
-**공식
-문서** [OpenTelemetry Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Loki의 OTLP 로그 수집](https://grafana.com/docs/loki/latest/send-data/otel/) · [OpenTelemetry Collector Helm 차트](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/)
 
 ## 5. 앱은 메시지와 검색에 필요한 필드를 구조화해 기록한다
 
@@ -92,9 +80,6 @@
   Collector에서 제거하거나 마스킹한다.
 
 ![앱은 메시지와 검색에 필요한 필드를 구조화해 기록한다 · 메시지와 검색 필드를 구조화해 기록. 필요한 경우 trace_id로 요청과 연결.](image/16_structured_logging_data_model.png)
-
-**공식
-문서** [OpenTelemetry 로그 데이터 모델](https://opentelemetry.io/docs/specs/otel/logs/data-model/) · [OpenTelemetry 로그 개념](https://opentelemetry.io/docs/concepts/signals/logs/) · [OpenTelemetry 민감 데이터 처리](https://opentelemetry.io/docs/security/handling-sensitive-data/)
 
 ## 6. 자주 쓰는 분류는 인덱스 라벨에, 개별 식별자는 구조화 메타데이터에 둔다
 
@@ -112,20 +97,14 @@
 
 ![자주 쓰는 분류는 인덱스 라벨에, 개별 식별자는 구조화 메타데이터에 둔다 · 서비스·환경처럼 분류에 쓰는 속성 전송. 라벨·시간으로 좁힌 후 상세 속성 필터링.](image/16_loki_labels_and_structured_metadata.png)
 
-**공식
-문서** [Loki OTLP 속성 매핑](https://grafana.com/docs/loki/latest/send-data/otel/) · [Loki 구조화 메타데이터](https://grafana.com/docs/loki/latest/get-started/labels/structured-metadata/)
-
 ## 7. LogQL은 스트림을 먼저 좁힌 뒤 필요한 로그를 찾는다
 
 - Grafana에서 Loki를 조회할 때는 시간 범위와 서비스·Namespace 같은 인덱스 라벨로 후보 스트림을 좁힌다. 그 안에서 구조화 메타데이터나 본문으로 필터링하고, 본문에만 있는 JSON 필드는 파싱해서
   조건을 적용한다.
 - 장애 분석에서는 Prometheus와 Grafana에서 오류율이 오른 시간과 서비스를 찾고, 같은 범위의 Loki 로그에서 실패 이유와 `trace_id`를 확인할 수 있다. 트레이스 백엔드까지 연계했다면 같은
-  ID로 서비스 간 호출 흐름을 따라간다. [쿠버네티스 모니터링과 Grafana](15_kubernetes_monitoring.md)
+  ID로 서비스 간 호출 흐름을 따라간다.
 
 ![Linux 노드의 컨테이너 로그 파일을 OpenTelemetry Collector가 읽어 속성을 보강한 뒤 OTLP HTTP로 Loki에 전송한다. Grafana는 시간과 라벨로 Loki 스트림을 좁혀 trace_id나 본문을 필터링한다.](image/16_otel_node_logs_to_loki_and_grafana.png)
-
-**공식
-문서** [LogQL 로그 쿼리](https://grafana.com/docs/loki/latest/query/log_queries/) · [OpenTelemetry 로그 데이터 모델](https://opentelemetry.io/docs/specs/otel/logs/data-model/) · [Kubernetes 로깅](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/configuration/) · [Loki OTLP 수집](https://grafana.com/docs/loki/latest/send-data/otel/)
 
 ## 8. 로그가 없거나 중복되면 수집과 조회 경로를 순서대로 확인한다
 
@@ -141,5 +120,5 @@
 
 ![로그가 없거나 중복되면 수집과 조회 경로를 순서대로 확인한다 · 로그 원본, 수신기, 재시도와 중복 수집 여부 확인. 같은 요청을 단계별로 추적.](image/16_diagnose_missing_or_duplicate_logs.png)
 
-**공식
-문서** [OpenTelemetry Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/) · [Kubernetes 로깅 아키텍처](https://kubernetes.io/docs/concepts/cluster-administration/logging/)
+> **공식
+> 문서** [Kubernetes 로깅 아키텍처](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [OpenTelemetry Collector 배포 형태](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/) · [OpenSearch FAQ](https://opensearch.org/faq/) · [Promtail 지원 종료](https://grafana.com/docs/loki/latest/send-data/promtail/) · [Grafana Alloy 개요](https://grafana.com/docs/opentelemetry/collector/) · [Loki 배포 모드](https://grafana.com/docs/loki/latest/get-started/deployment-modes/) · [Loki Gateway 구조](https://grafana.com/docs/loki/latest/get-started/quick-start/quick-start/) · [Loki 인증 문서](https://grafana.com/docs/loki/latest/operations/authentication/) · [Loki 아키텍처](https://grafana.com/docs/loki/latest/get-started/architecture/) · [Loki TSDB 인덱스](https://grafana.com/docs/loki/latest/operations/storage/tsdb/) · [Loki WAL](https://grafana.com/docs/loki/latest/operations/storage/wal/) · [Loki 로그 보존](https://grafana.com/docs/loki/latest/operations/storage/retention/) · [OpenTelemetry Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Loki의 OTLP 로그 수집](https://grafana.com/docs/loki/latest/send-data/otel/) · [OpenTelemetry Collector Helm 차트](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/) · [OpenTelemetry 로그 데이터 모델](https://opentelemetry.io/docs/specs/otel/logs/data-model/) · [OpenTelemetry 로그 개념](https://opentelemetry.io/docs/concepts/signals/logs/) · [OpenTelemetry 민감 데이터 처리](https://opentelemetry.io/docs/security/handling-sensitive-data/) · [Loki OTLP 속성 매핑](https://grafana.com/docs/loki/latest/send-data/otel/) · [Loki 구조화 메타데이터](https://grafana.com/docs/loki/latest/get-started/labels/structured-metadata/) · [LogQL 로그 쿼리](https://grafana.com/docs/loki/latest/query/log_queries/) · [Kubernetes 로깅](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/configuration/) · [Loki OTLP 수집](https://grafana.com/docs/loki/latest/send-data/otel/) · [OpenTelemetry Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/)

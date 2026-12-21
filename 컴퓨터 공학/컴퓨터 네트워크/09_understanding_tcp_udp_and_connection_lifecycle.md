@@ -10,9 +10,6 @@ TCP 헤더에는 포트, 시퀀스 번호, ACK 번호, 헤더 길이, 플래그,
 
 ![앱이 A와 B를 보내도 TCP는 수신 앱에 바이트 스트림을 제공하고 UDP는 도착한 각 데이터그램의 경계를 유지하는 예](image/09_compare_tcp_byte_stream_and_udp_datagram_reads.png)
 
-**공식
-문서** [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 768 · UDP 데이터그램과 헤더](https://www.rfc-editor.org/rfc/rfc768.html) · [RFC 8085 §3 · UDP 애플리케이션 설계 지침](https://www.rfc-editor.org/rfc/rfc8085.html#section-3) · [RFC 9293 §3.1 · TCP 헤더 형식](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.1) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION)
-
 ## 2. SYN, SYN-ACK, ACK로 연결 열기
 
 일반적인 능동 열기에서 클라이언트는 초기 시퀀스 번호 `x`를 담은 SYN을 보낸다. 서버는 자기 번호 `y`와 확인 번호 `x+1`을 담은 SYN-ACK를 돌려준다. 클라이언트는 `y+1`을 확인하는 ACK를
@@ -21,9 +18,6 @@ TCP 헤더에는 포트, 시퀀스 번호, ACK 번호, 헤더 길이, 플래그,
 ![TCP는 SYN, SYN-ACK, ACK로 연결한다. 예시의 정상 종료에서 각 방향이 FIN과 ACK를 주고받은 뒤 먼저 종료한 쪽은 TIME-WAIT에 들어간다.](image/09_tcp_handshake_and_orderly_teardown.png)
 
 한 연결에서 각 방향의 송신을 독립적으로 닫는 경우다.
-
-**공식
-문서** [RFC 9293 §3.5 · TCP 연결 수립](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5) · [RFC 9293 §3.3.2 · TCP 연결 상태](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2) · [RFC 9293 §3.6 · TCP 연결 종료](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6)
 
 ## 3. 연결 종료, 반쪽 닫힘과 TIME-WAIT
 
@@ -36,18 +30,12 @@ FIN은 자신이 더 보낼 데이터가 없음을 알린다. 상대는 FIN을 A
 
 ![먼저 FIN을 보낸 쪽이 상대의 데이터를 계속 받고 상대 방향의 FIN까지 확인한 뒤 TIME-WAIT에 들어가는 예](image/09_follow_tcp_half_close_and_time_wait.png)
 
-**공식
-문서** [RFC 9293 §3.6 · TCP 연결 종료](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6) · [RFC 9293 §3.3.2 · TCP 연결 상태](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION)
-
 ## 4. 연결 상태와 애플리케이션 처리 결과
 
 TCP 연결 상태는 양 끝의 프로토콜 상태다. 중간 경로가 끊기거나 상대 호스트가 전원 장애로 정지해도 다른 쪽의 소켓은 곧바로 그 사실을 알지 못할 수 있다. 데이터 전송에서의 재전송, 설정한 TCP
 keepalive, 또는 앱이 정한 heartbeat와 응답 기한은 서로 다른 관찰 수단이다. TCP ACK는 상대 TCP가 확인한 바이트를 나타내며 게임 서버의 처리 완료나 DB 커밋은 업무 응답으로 판단한다.
 
 ![서버 TCP가 수신 바이트를 확인한 뒤 애플리케이션이 별도로 명령을 처리하고 업무 응답을 반환하는 순서](image/09_distinguish_tcp_ack_from_application_result.png)
-
-**공식
-문서** [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 9293 §3.8.4 · TCP keepalive](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.8.4) · [Linux send(2) · 소켓 송신](https://man7.org/linux/man-pages/man2/send.2.html#DESCRIPTION)
 
 ## 5. 게임 서버에서 보이는 메시지 경계와 재접속 문제
 
@@ -62,5 +50,5 @@ keepalive, 또는 앱이 정한 heartbeat와 응답 기한은 서로 다른 관�
 
 한 번 읽은 바이트가 한 메시지보다 적거나 많을 수 있는 예다.
 
-**공식
-문서** [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION) · [RFC 9110 §9.2.2 · 멱등성과 재시도](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [RFC 768 · UDP 데이터그램과 헤더](https://www.rfc-editor.org/rfc/rfc768.html) · [RFC 8085 §3 · UDP 애플리케이션 설계 지침](https://www.rfc-editor.org/rfc/rfc8085.html#section-3)
+> **공식
+> 문서** [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 768 · UDP 데이터그램과 헤더](https://www.rfc-editor.org/rfc/rfc768.html) · [RFC 8085 §3 · UDP 애플리케이션 설계 지침](https://www.rfc-editor.org/rfc/rfc8085.html#section-3) · [RFC 9293 §3.1 · TCP 헤더 형식](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.1) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION) · [RFC 9293 §3.5 · TCP 연결 수립](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5) · [RFC 9293 §3.3.2 · TCP 연결 상태](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2) · [RFC 9293 §3.6 · TCP 연결 종료](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6) · [RFC 9293 §3.8.4 · TCP keepalive](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.8.4) · [Linux send(2) · 소켓 송신](https://man7.org/linux/man-pages/man2/send.2.html#DESCRIPTION) · [RFC 9110 §9.2.2 · 멱등성과 재시도](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)

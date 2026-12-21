@@ -17,13 +17,9 @@ Streams DSL에서 `stream()`과 `table()`로 입력을 정의하고, `filter()`,
 | `state.dir`, `num.standby.replicas`        | 로컬 상태 위치와 복구에 사용할 대기 상태 복제본 수를 정한다.                                                                                          |
 | `processing.guarantee`                     | 기본 `at_least_once`에서는 복구 중 재처리가 일어날 수 있다. `exactly_once_v2`는 Kafka 출력, 상태 변경 로그, 입력 오프셋의 커밋에 트랜잭션을 적용한다. |
 
-분산 실행에서는 인스턴스마다 별도의 로컬 상태 디렉터리를 사용한다. Kafka 트랜잭션의 처리 보장 범위는 06번 문서에서 확인할 수
-있다. [Kafka Producer Idempotence and Transactions](06_kafka_producer_idempotence_and_transactions.md)
+분산 실행에서는 인스턴스마다 별도의 로컬 상태 디렉터리를 사용한다.
 
 ![처리 토폴로지와 주요 설정 · application.id와 처리 단계 구성. 변환·집계한 결과를 지정 토픽에 기록.](image/07_streams_topology_config.png)
-
-**공식
-문서** [Apache Kafka · Streams Architecture](https://kafka.apache.org/43/streams/architecture/) · [Apache Kafka · Streams DSL](https://kafka.apache.org/43/streams/developer-guide/dsl-api/) · [Apache Kafka · Streams Configs](https://kafka.apache.org/43/streams/developer-guide/config-streams/)
 
 ## 2. KStream, KTable, GlobalKTable과 조인
 
@@ -42,8 +38,6 @@ Streams DSL에서 `stream()`과 `table()`로 입력을 정의하고, `filter()`,
 
 ![KStream, KTable, GlobalKTable과 조인 · 새 이벤트 도착. 매칭 값을 이벤트에 결합.](image/07_stream_table_join_inputs.png)
 
-**공식 문서** [Apache Kafka · Streams DSL Joins](https://kafka.apache.org/43/streams/developer-guide/dsl-api/#joining)
-
 ## 3. 윈도우와 Interactive Queries
 
 `windowedBy()`는 이벤트 시각으로 집계 범위를 나눈다. 텀블링 윈도우는 겹치지 않는 고정 구간을, 호핑 윈도우는 일정한 간격으로 시작하는 겹치는 구간을 만든다. 슬라이딩 윈도우는 이벤트 시각 차이를
@@ -55,13 +49,10 @@ Streams DSL에서 `stream()`과 `table()`로 입력을 정의하고, `filter()`,
 
 ![윈도우와 Interactive Queries · 이벤트 시각에 맞는 윈도우 상태 갱신. 해당 인스턴스의 저장소에서 집계 결과 응답.](image/07_window_state_and_interactive_queries.png)
 
-**공식
-문서** [Apache Kafka · Streams DSL Windowing](https://kafka.apache.org/43/streams/developer-guide/dsl-api/#windowing) · [Apache Kafka · Interactive Queries](https://kafka.apache.org/43/streams/developer-guide/interactive-queries/)
-
 ## 4. Docker에서 주문 조인과 윈도우 집계 확인하기
 
-01번의 Docker Kafka가 실행 중인 디렉터리에서 네 토픽을 만든다. 고객 등급과 지역 이름을 먼저 발행한다. 주문 레코드의 값은 `주문 ID|지역 코드|이벤트 시각(밀리초)`
-형식이다. [01번 Docker Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
+Docker Kafka가 실행 중인 디렉터리에서 네 토픽을 만든다. 고객 등급과 지역 이름을 먼저 발행한다. 주문 레코드의 값은 `주문 ID|지역 코드|이벤트 시각(밀리초)`
+형식이다.
 
 ```bash
 for topic in streams.orders.v1 streams.customers.v1 streams.regions.v1 streams.enriched.v1; do
@@ -205,8 +196,6 @@ Kafka 4.3.2에서 `2025-01-01T00:00:00Z`에 시작한 윈도우의 고객 `c-1` 
 
 ![Docker에서 주문 조인과 윈도우 집계 확인하기 · 참조 값을 먼저 넣고 주문 이벤트 발행. 출력 토픽의 보강된 주문과 집계 확인.](image/07_order_enrichment_and_window_lab.png)
 
-**공식 문서** [Apache Kafka · Streams DSL](https://kafka.apache.org/43/streams/developer-guide/dsl-api/)
-
 ## 5. Processor API와 Spark Structured Streaming
 
 Processor API는 `process()`에서 레코드를 직접 처리하고, `ProcessorContext`로 다음 노드에 전달하거나 연결된 상태 저장소에 접근한다. `schedule()`을 통해 스트림 시간 또는
@@ -221,5 +210,5 @@ Processor API는 `process()`에서 레코드를 직접 처리하고, `ProcessorC
 
 ![Processor API와 Spark Structured Streaming · 사용자 정의 처리와 상태 범위 결정. 세밀한 레코드 처리와 외부 실행 엔진의 운영 조건을 비교.](image/07_processor_api_and_streaming_engine.png)
 
-**공식
-문서** [Apache Kafka · Processor API](https://kafka.apache.org/43/streams/developer-guide/processor-api/) · [Apache Kafka · Streams Architecture](https://kafka.apache.org/43/streams/architecture/) · [Apache Spark · Structured Streaming Programming Guide](https://spark.apache.org/docs/latest/streaming/index.html) · [Apache Spark · DataFrame and Dataset APIs](https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html)
+> **공식
+> 문서** [Apache Kafka · Streams Architecture](https://kafka.apache.org/43/streams/architecture/) · [Apache Kafka · Streams DSL](https://kafka.apache.org/43/streams/developer-guide/dsl-api/) · [Apache Kafka · Streams Configs](https://kafka.apache.org/43/streams/developer-guide/config-streams/) · [Apache Kafka · Streams DSL Joins](https://kafka.apache.org/43/streams/developer-guide/dsl-api/#joining) · [Apache Kafka · Streams DSL Windowing](https://kafka.apache.org/43/streams/developer-guide/dsl-api/#windowing) · [Apache Kafka · Interactive Queries](https://kafka.apache.org/43/streams/developer-guide/interactive-queries/) · [Apache Kafka · Processor API](https://kafka.apache.org/43/streams/developer-guide/processor-api/) · [Apache Spark · Structured Streaming Programming Guide](https://spark.apache.org/docs/latest/streaming/index.html) · [Apache Spark · DataFrame and Dataset APIs](https://spark.apache.org/docs/latest/streaming/apis-on-dataframes-and-datasets.html)

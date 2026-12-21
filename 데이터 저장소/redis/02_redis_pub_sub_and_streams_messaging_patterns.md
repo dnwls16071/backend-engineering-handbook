@@ -12,9 +12,6 @@ Redis Pub/Sub으로 현재 접속한 화면에 주문 알림을 보내고, Redis
 | 연결이 끊겼을 때 | 끊긴 동안의 메시지를 다시 받을 수 없다.                | 보관 중인 엔트리는 다시 읽을 수 있다. 그룹에서는 아직 확인되지 않은 작업도 회수할 수 있다. |
 | 주문 서비스 예시 | 접속 중인 관리자 화면에 새 주문을 표시한다.            | 주문 이벤트를 결제와 배송 작업에서 각각 소비한다.                                          |
 
-**공식
-문서** [Pub/Sub 전달 방식](https://redis.io/docs/latest/develop/pubsub/#delivery-semantics) · [XREADGROUP](https://redis.io/docs/latest/commands/xreadgroup/) · [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/) · [XACK](https://redis.io/docs/latest/commands/xack/)
-
 ## 1. Pub/Sub · 접속 중인 구독자에게 실시간 전달
 
 `SUBSCRIBE`로 채널을 구독하고, 다른 클라이언트에서 `PUBLISH`로 메시지를 보낸다. 실습은 같은 Redis에 연결한 터미널 두 개에서 진행한다.
@@ -39,9 +36,6 @@ Pub/Sub의 전달 방식은 at-most-once다. 구독자가 끊겨 있거나 메�
 
 ![현재 연결된 구독자에게만 알림이 전달되고 재연결 후에는 지난 메시지를 받지 않는 흐름](image/02_pubsub_delivery_during_subscription.png)
 
-**공식
-문서** [Redis Pub/Sub 전달 방식](https://redis.io/docs/latest/develop/pubsub/#delivery-semantics) · [SUBSCRIBE](https://redis.io/docs/latest/commands/subscribe/) · [PUBLISH](https://redis.io/docs/latest/commands/publish/)
-
 ## 2. Streams · 주문 이벤트를 저장하고 읽기
 
 Streams의 각 엔트리는 ID와 필드·값 쌍으로 구성된다. `XADD`로 저장하고 `XRANGE`로 ID 범위를 조회한다. 예제는 이후 명령에서 그대로 쓸 수 있도록 ID를 직접 지정한다. 보통은
@@ -58,9 +52,6 @@ XREAD COUNT 1 STREAMS lab:orders:events 0-0
 이벤트를 기다리는 소비자는 `BLOCK`에 밀리초 단위 대기 시간을 줄 수 있다.
 
 ![주문 이벤트 1-0과 2-0을 추가하고 소비자가 0-0부터 읽어 마지막 ID 이후로 진행하는 흐름](image/02_stream_append_and_resume_from_id.png)
-
-**공식
-문서** [Redis Streams 개요](https://redis.io/docs/latest/develop/data-types/streams/) · [XADD](https://redis.io/docs/latest/commands/xadd/) · [XREAD](https://redis.io/docs/latest/commands/xread/) · [XRANGE](https://redis.io/docs/latest/commands/xrange/)
 
 ## 3. Consumer Group · 작업 분담과 재처리
 
@@ -105,9 +96,6 @@ XRANGE lab:orders:events - +
 
 ![billing 그룹의 미확인 이벤트 2-0을 워커 B가 회수해 처리한 뒤 PEL에서만 제거하는 순서](image/02_stream_pending_claim_and_ack.png)
 
-**공식
-문서** [XGROUP CREATE](https://redis.io/docs/latest/commands/xgroup-create/) · [XREADGROUP](https://redis.io/docs/latest/commands/xreadgroup/) · [XPENDING](https://redis.io/docs/latest/commands/xpending/) · [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/) · [XACK](https://redis.io/docs/latest/commands/xack/)
-
 ## 4. Streams의 보관 정책
 
 이벤트가 계속 쌓이면 `XADD ... MAXLEN ~ 10000`이나 `XTRIM`으로 보관량을 제한할 수 있다. `~`는 정확한 개수보다 트리밍 효율을 우선하는 옵션이다. 너무 일찍 트리밍하면 늦게 따라오는
@@ -115,5 +103,5 @@ XRANGE lab:orders:events - +
 
 ![근사 보관량에 따라 오래된 엔트리가 제거되면 지연된 소비자가 그 엔트리를 재처리할 수 없는 흐름](image/02_stream_retention_vs_replay_window.png)
 
-**공식
-문서** [XTRIM](https://redis.io/docs/latest/commands/xtrim/) · [Redis Persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+> **공식
+> 문서** [Pub/Sub 전달 방식](https://redis.io/docs/latest/develop/pubsub/#delivery-semantics) · [XREADGROUP](https://redis.io/docs/latest/commands/xreadgroup/) · [XAUTOCLAIM](https://redis.io/docs/latest/commands/xautoclaim/) · [XACK](https://redis.io/docs/latest/commands/xack/) · [Redis Pub/Sub 전달 방식](https://redis.io/docs/latest/develop/pubsub/#delivery-semantics) · [SUBSCRIBE](https://redis.io/docs/latest/commands/subscribe/) · [PUBLISH](https://redis.io/docs/latest/commands/publish/) · [Redis Streams 개요](https://redis.io/docs/latest/develop/data-types/streams/) · [XADD](https://redis.io/docs/latest/commands/xadd/) · [XREAD](https://redis.io/docs/latest/commands/xread/) · [XRANGE](https://redis.io/docs/latest/commands/xrange/) · [XGROUP CREATE](https://redis.io/docs/latest/commands/xgroup-create/) · [XPENDING](https://redis.io/docs/latest/commands/xpending/) · [XTRIM](https://redis.io/docs/latest/commands/xtrim/) · [Redis Persistence](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)

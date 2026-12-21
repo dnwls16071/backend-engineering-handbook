@@ -21,9 +21,6 @@ ksqlDB는 Kafka 토픽을 읽고 쓰는 스트림 처리 애플리케이션을 S
 
 ![SQL에서 토폴로지까지 · SQL 명령을 서버에 제출. 입력 이벤트를 읽어 변환 결과를 출력 토픽에 발행.](image/39_sql_to_stream_processing_topology.png)
 
-**공식
-문서** [Confluent · Deployment Modes](https://docs.confluent.io/platform/current/ksqldb/operate-and-deploy/how-it-works.html) · [Confluent · Performance Guidelines](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/performance-guidelines.html) · [Confluent · Kafka Streams Architecture](https://docs.confluent.io/platform/7.9/streams/architecture.html)
-
 ## 2. 프로세스, 스레드, 태스크
 
 | 실행 단위     | 병렬 처리에서 하는 일                                                                                                                                      |
@@ -40,16 +37,13 @@ ksqlDB는 Kafka 토픽을 읽고 쓰는 스트림 처리 애플리케이션을 S
 
 ![프로세스, 스레드, 태스크 · 파티션을 처리하는 태스크 할당. 파티션 수와 실제 부하 분포가 병렬 처리 범위를 결정.](image/39_partitions_tasks_and_threads.png)
 
-**공식
-문서** [Confluent · Kafka Streams Architecture](https://docs.confluent.io/platform/7.9/streams/architecture.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-num-stream-threads) · [Confluent · Capacity Planning](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/capacity-planning.html)
-
 ## 3. 기존 Kafka에 서버와 CLI 연결
 
-Confluent Platform `7.9.11`의 서버와 CLI 이미지를 같은 태그로 사용한다. 이 구성은 이미 실행 중인 PLAINTEXT Kafka 브로커에 연결한다. 예를 들어 01번 단일 브로커 실습의
+Confluent Platform `7.9.11`의 서버와 CLI 이미지를 같은 태그로 사용한다. 이 구성은 이미 실행 중인 PLAINTEXT Kafka 브로커에 연결한다. 예를 들어 단일 브로커 환경의
 `compose.yaml` 디렉터리에서 `docker compose -p kafka-lab up -d --wait kafka`로 브로커를 시작하면 기본 네트워크는 `kafka-lab_default`, 컨테이너용
 주소는 `kafka:29092`다. 다른 클러스터를 사용하면 `KSQL_LAB_NETWORK`와 `KSQL_LAB_BOOTSTRAP`을 해당 환경에 맞춘다. 서버 컨테이너에서 브로커가 광고하는 주소에도 접근할 수
 있어야 한다. 브로커부터 함께 구성할 때는 Confluent Quick Start의 동일 버전 예제를 사용할 수
-있다. [01번 Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
+있다.
 
 아래 내용을 `compose.ksqldb.yaml`로 저장한다. REST API는 호스트의 `127.0.0.1:18088`과 Compose 네트워크의 `ksqldb:8088`에서 접속할 수 있다. 내부 토픽 복제
 계수는 단일 브로커에서도 동작하도록 `1`을 사용한다.
@@ -98,5 +92,5 @@ SHOW QUERIES;
 
 ![기존 Kafka에 서버와 CLI 연결 · CLI에서 서버 REST 주소로 접속. 서버 상태와 토픽 조회 결과 확인.](image/39_ksql_lab_server_and_cli_connections.png)
 
-**공식
-문서** [Confluent · ksqlDB Quick Start](https://docs.confluent.io/platform/7.9/ksqldb/quickstart.html) · [Confluent · ksqlDB Docker Installation](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/installation/install-ksqldb-with-docker.html) · [Confluent · Quick Reference](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/quick-reference.html)
+> **공식
+> 문서** [Confluent · Deployment Modes](https://docs.confluent.io/platform/current/ksqldb/operate-and-deploy/how-it-works.html) · [Confluent · Performance Guidelines](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/performance-guidelines.html) · [Confluent · Kafka Streams Architecture](https://docs.confluent.io/platform/7.9/streams/architecture.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-num-stream-threads) · [Confluent · Capacity Planning](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/capacity-planning.html) · [Confluent · ksqlDB Quick Start](https://docs.confluent.io/platform/7.9/ksqldb/quickstart.html) · [Confluent · ksqlDB Docker Installation](https://docs.confluent.io/platform/7.9/ksqldb/operate-and-deploy/installation/install-ksqldb-with-docker.html) · [Confluent · Quick Reference](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/quick-reference.html)

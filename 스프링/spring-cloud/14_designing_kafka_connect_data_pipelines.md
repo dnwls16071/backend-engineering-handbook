@@ -7,9 +7,6 @@
 
 ![주문 MariaDB에서 Source Connector로 수집하고 Kafka 토픽에서 Sink Connector가 읽어 조회 저장소에 기록하는 흐름](image/14_kafka_connect_pipeline.png)
 
-**공식
-문서** [Apache Kafka Connect 4.2 · 사용자 가이드](https://kafka.apache.org/42/kafka-connect/user-guide/) · [Confluent · JDBC Sink](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Debezium 3.7 · MariaDB Connector](https://debezium.io/documentation/reference/3.7/connectors/mariadb.html)
-
 ## 2. JDBC 폴링과 MariaDB CDC
 
 Confluent JDBC Source는 SQL을 주기적으로 실행해 결과 행을 내보낸다. 증분 모드에서 새 행을 표시하는 증가 열이나 수정 시각 열로 진행 위치를 추적한다. 조회 간격 동안 여러 번 바뀐 행은 다음
@@ -23,9 +20,6 @@ Debezium 3.7의 MariaDB 커넥터는 초기 스냅샷 지점부터 binlog를 읽
 
 ![JDBC 폴링은 조회 시점의 행을 읽고 Debezium은 스냅샷 이후 binlog에서 삽입과 수정과 삭제를 따라가는 비교](image/14_jdbc_polling_and_mariadb_cdc.png)
 
-**공식
-문서** [Confluent · JDBC Source](https://docs.confluent.io/kafka-connectors/jdbc/current/source-connector/overview.html) · [Debezium 3.7 · MariaDB Connector](https://debezium.io/documentation/reference/3.7/connectors/mariadb.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Confluent · JDBC Sink](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)
-
 ## 3. 전달 보장과 재처리
 
 Kafka Connect 4.2의 exactly-once 지원 여부는 커넥터 종류와 설정에 달려 있다. Source는 커넥터 지원과 분산 Worker 구성이 필요하고, Sink는 커넥터가 이를 지원하며 중단된
@@ -37,5 +31,5 @@ upsert로 같은 상태 변경을 다시 적용할 수 있게 한다.
 
 ![at-least-once JDBC Sink가 오프셋 확정 전에 중단되면 같은 레코드를 안정적인 키로 다시 upsert하는 흐름](image/14_jdbc_sink_replay_and_upsert.png)
 
-**공식
-문서** [Apache Kafka Connect 4.2 · 전달 보장](https://kafka.apache.org/42/kafka-connect/user-guide/#exactly-once-support) · [Confluent · JDBC Sink](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Apache Kafka Connect 4.2 · 운영](https://kafka.apache.org/42/kafka-connect/user-guide/)
+> **공식
+> 문서** [Apache Kafka Connect 4.2 · 사용자 가이드](https://kafka.apache.org/42/kafka-connect/user-guide/) · [Confluent · JDBC Sink](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Debezium 3.7 · MariaDB Connector](https://debezium.io/documentation/reference/3.7/connectors/mariadb.html) · [Confluent · JDBC Source](https://docs.confluent.io/kafka-connectors/jdbc/current/source-connector/overview.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Apache Kafka Connect 4.2 · 전달 보장](https://kafka.apache.org/42/kafka-connect/user-guide/#exactly-once-support) · [Apache Kafka Connect 4.2 · 운영](https://kafka.apache.org/42/kafka-connect/user-guide/)

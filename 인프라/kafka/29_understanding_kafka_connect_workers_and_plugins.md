@@ -1,8 +1,8 @@
 # Understanding Kafka Connect Workers and Plugins
 
-Kafka Connect는 외부 데이터와 Kafka 토픽 사이의 전송을 플러그인으로 실행한다. 파일을 읽으려면 소스 커넥터를, Kafka의 레코드를 데이터베이스에 쓰려면 싱크 커넥터를 등록한다. 분산 워커를 설치해
-소스와 싱크를 연결하는 실행 명령은 08번에 있다. 이 편에서는 플러그인을 설치한 뒤 어떤 구성 요소가 실제 데이터를 처리하는지
-살펴본다. [08번 Connect 파이프라인](08_building_and_operating_kafka_connect_pipelines.md)
+Kafka Connect는 외부 데이터와 Kafka 토픽 사이의 전송을 플러그인으로 실행한다. 파일을 읽으려면 소스 커넥터를, Kafka의 레코드를 데이터베이스에 쓰려면 싱크 커넥터를 등록한다. 여기서는 플러그인을
+설치한 뒤 어떤 구성 요소가 실제 데이터를 처리하는지
+살펴본다.
 
 ## 1. 플러그인과 실행 단위를 구분한다
 
@@ -19,9 +19,6 @@ Converter가 바이트를 Connect 레코드로 읽고, SMT를 거친 레코드�
 
 ![플러그인과 실행 단위를 구분한다 · 워커가 설치된 플러그인 클래스 검색. 각 태스크가 할당된 데이터 범위를 전송.](image/29_connect_plugin_connector_task.png)
 
-**공식
-문서** [Apache Kafka · Connect Overview](https://kafka.apache.org/43/kafka-connect/overview/) · [Apache Kafka · Connector Development Guide](https://kafka.apache.org/43/kafka-connect/connector-development-guide/) · [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/)
-
 ## 2. 플러그인 배포와 기동 순서
 
 Confluent Marketplace에서 파일·JDBC·CDC 커넥터를 비교할 때는 소스/싱크 방향, 대상 시스템과 지원 버전, 라이선스, 추가 JDBC 드라이버 유무를 확인한다. 예를 들어 파일을 모아 읽는
@@ -33,15 +30,12 @@ SpoolDir, SQL로 폴링하는 JDBC Source, 변경 로그를 읽는 Debezium은 �
 
 ![플러그인 배포와 기동 순서 · 필요한 워커에 같은 플러그인 배치. REST의 플러그인 목록에서 로딩 결과 확인.](image/29_install_plugins_before_worker_start.png)
 
-**공식
-문서** [Confluent · Marketplace](https://www.confluent.io/hub/) · [Apache Kafka · Plugin Discovery](https://kafka.apache.org/43/kafka-connect/user-guide/#plugin-discovery) · [Apache Kafka · Running Kafka Connect](https://kafka.apache.org/43/kafka-connect/user-guide/#running-kafka-connect)
-
 ## 3. 등록 이후에 확인할 것
 
 분산 워커는 설정을 `config.storage.topic`, 기본 소스 진행 위치를 `offset.storage.topic`, 커넥터와 작업 상태를 `status.storage.topic`에 기록한다. 설정 토픽은
 한 파티션을 쓰며 세 토픽은 모두 컴팩션을 사용한다. 싱크가 Kafka에서 어디까지 읽었는지는 해당 싱크의 소비자 그룹 오프셋으로 확인한다.
 
-08번의 실습 워커가 호스트의 `18083` 포트에서 실행 중이라면 아래에서 버전, 플러그인, 설정 정의를 확인한다. `file-source`까지 등록했다면 커넥터 상태와 각 작업 상태를 따로 읽는다.
+FileStream 워커가 호스트의 `18083` 포트에서 실행 중이라면 아래에서 버전, 플러그인, 설정 정의를 확인한다. `file-source`까지 등록했다면 커넥터 상태와 각 작업 상태를 따로 읽는다.
 
 ```bash
 connect_url=http://127.0.0.1:18083
@@ -58,9 +52,9 @@ curl -fsS "$connect_url/connectors/file-source/status" |
 Kafka Connect 4.3.2에서 FileStream 소스 플러그인, 설정 정의의 `file`·`topic` 항목, 커넥터와 작업의 `RUNNING` 상태를 확인했다.
 
 HTTP 등록이 성공해도 외부 시스템 인증이나 입력 파일 접근에 실패하면 Task가 `FAILED`가 될 수 있다. 플러그인 발견, 설정·작업 생성, 데이터 흐름을 순서대로 확인하면 문제가 어느 단계에 있는지 알 수
-있다. 다음 편은 이 절차로 SpoolDir를 등록하고 파일 처리 위치를 확인한다. [SpoolDir CSV 실습](30_ingesting_csv_files_with_kafka_connect_spooldir.md)
+있다.
 
 ![등록 이후에 확인할 것 · 커넥터 등록 후 태스크 상태 조회. 토픽의 키·값과 오류 로그 대조.](image/29_verify_connect_task_after_registration.png)
 
-**공식
-문서** [Apache Kafka · Running Kafka Connect](https://kafka.apache.org/43/kafka-connect/user-guide/#running-kafka-connect) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/)
+> **공식
+> 문서** [Apache Kafka · Connect Overview](https://kafka.apache.org/43/kafka-connect/overview/) · [Apache Kafka · Connector Development Guide](https://kafka.apache.org/43/kafka-connect/connector-development-guide/) · [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Confluent · Marketplace](https://www.confluent.io/hub/) · [Apache Kafka · Plugin Discovery](https://kafka.apache.org/43/kafka-connect/user-guide/#plugin-discovery) · [Apache Kafka · Running Kafka Connect](https://kafka.apache.org/43/kafka-connect/user-guide/#running-kafka-connect) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/)

@@ -4,9 +4,6 @@
 
 ![바깥 customers의 각 고객 ID로 주문을 제한하고 최근 두 건을 선택하며, 주문 없는 고객은 NULL 주문 열이 있는 한 행으로 남기는 LEFT JOIN LATERAL](image/30_lateral_derived_tables_for_top_n_queries.png)
 
-**공식
-문서** [MySQL LATERAL 파생 테이블](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [SELECT의 정렬과 LIMIT](https://dev.mysql.com/doc/refman/8.4/en/select.html)
-
 ## 고객마다 최근 두 건 조회
 
 ```sql
@@ -28,9 +25,6 @@ ORDER BY c.customer_id, recent.created_at DESC, recent.order_id DESC;
 
 ![고객마다 최근 두 건 조회 · 고객 한 명을 바깥 결과에서 읽음. LEFT JOIN은 주문 없는 고객도 NULL 보완 행으로 반환.](image/30_select_latest_two_orders_per_customer_with_lateral.png)
 
-**공식
-문서** [MySQL LATERAL 조인 제약](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [MySQL JOIN 문법](https://dev.mysql.com/doc/refman/8.4/en/join.html)
-
 ## 실행 계획 비교
 
 `orders(customer_id, created_at, order_id)`를 인덱스 후보로 두고 `EXPLAIN ANALYZE`에서 바깥 고객 수, 안쪽 접근의 반복 횟수와 실제 행 수를 본다. 적은 고객마다 몇
@@ -39,5 +33,5 @@ ORDER BY c.customer_id, recent.created_at DESC, recent.order_id DESC;
 
 ![실행 계획 비교 · 고객별 최근 주문의 LATERAL 계획 실측. 같은 결과에서 고객 수와 반복 조회 비용을 비교.](image/30_compare_lateral_loop_count_with_window_plan.png)
 
-**공식
-문서** [MySQL 윈도 함수](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+> **공식
+> 문서** [MySQL LATERAL 파생 테이블](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [SELECT의 정렬과 LIMIT](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL LATERAL 조인 제약](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [MySQL JOIN 문법](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [MySQL 윈도 함수](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)

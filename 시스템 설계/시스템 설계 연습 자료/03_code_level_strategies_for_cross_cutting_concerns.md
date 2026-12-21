@@ -34,8 +34,8 @@
 | AOP | 프록시를 거치는 메서드 호출 전후 | 메서드 단위의 로깅·트랜잭션 등. 프록시를 거치지 않는 내부 호출에는 적용되지 않을 수 있다. |
 
 - 이 표는 Java/Spring 기반 시스템의 선택지다. 프레임워크가 달라도 **어떤 실행 경로에서 어느 범위에 적용되는가**라는 판단은 같다.
-- 보안 검사를 MVC Interceptor에만 의존하지 않는다. Spring은 보안 적용에 필터 체인과 연동된 방식을 권장한다. [Spring MVC — Interceptors](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-config/interceptors.html)
-- Spring AOP는 프록시 기반이므로 같은 객체 안에서 직접 호출한 메서드는 advice를 거치지 않는다. [Spring Framework — AOP Proxies](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)
+- 보안 검사를 MVC Interceptor에만 의존하지 않는다. Spring은 보안 적용에 필터 체인과 연동된 방식을 권장한다.
+- Spring AOP는 프록시 기반이므로 같은 객체 안에서 직접 호출한 메서드는 advice를 거치지 않는다.
 - 실행 순서와 예외 경로는 실제 프레임워크 구성에서 확인한다. Filter, Interceptor와 AOP를 항상 같은 순서로 모두 거친다고 가정하지 않는다.
 
 ![Servlet 필터, MVC 인터셉터, Spring AOP 프록시의 적용 지점과 자체 호출 경로](image/spring_cross_cutting_execution_boundaries.png)
@@ -51,7 +51,7 @@
 | 별도 공통 서비스·API | 여러 서비스가 같은 정책이나 데이터를 독립적으로 조회·변경해야 하는 처리 | 네트워크 호출, 가용성과 배포 의존성이 생긴다. |
 
 - 한 관심사를 한 위치에만 둘 필요는 없다. 게이트웨이에서 신원을 확인하고 서비스에서 자원별 권한을 판단할 수 있다.
-- 중앙 배치가 정책 변경의 영향을 줄이는지는 배포 방식과 호출 범위에 달려 있다. [Microsoft — Gateway Offloading](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading)
+- 중앙 배치가 정책 변경의 영향을 줄이는지는 배포 방식과 호출 범위에 달려 있다.
 
 ## 5. 변경 빈도·적용 범위·업무 맥락으로 결정한다
 
@@ -64,3 +64,6 @@
 
 - 최종 결정에는 공통 정책의 소유자, 적용 대상, 예외 규칙과 검증 방법을 남긴다.
 - 적용 범위를 잘못 정하면 누락 또는 중복 실행이 생길 수 있으므로 정상 요청과 오류·우회 경로를 함께 확인한다.
+
+> **공식
+> 문서** [Spring MVC — Interceptors](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-config/interceptors.html) · [Spring Framework — AOP Proxies](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html) · [MVC Interceptors](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-config/interceptors.html) · [Spring AOP 프록시](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html) · [Microsoft — Gateway Offloading](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading)

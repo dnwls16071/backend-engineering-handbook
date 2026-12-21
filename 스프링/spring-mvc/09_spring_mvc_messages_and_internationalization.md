@@ -20,9 +20,6 @@ Thymeleaf에서는 `#{notes.title}`로 메시지를 읽고, `#{notes.summary(${n
 
 ![템플릿이 메시지 코드와 로케일로 MessageSource에서 해당 문구를 찾아 화면에 렌더링하는 흐름](image/09_message_code_to_localized_text.png)
 
-**공식
-문서** [Spring Boot 3.5 · 국제화](https://docs.spring.io/spring-boot/3.5/reference/features/internationalization.html) · [Thymeleaf 3.1 · 메시지 표현식](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#messages) · [Spring Framework 6.2 · MessageSource](https://docs.spring.io/spring-framework/reference/6.2/core/beans/context-introduction.html#context-functionality-messagesource)
-
 ## 2. 요청에 적용할 로케일 결정하기
 
 | 방식                         | 로케일을 얻는 위치                     |
@@ -39,5 +36,5 @@ Thymeleaf에서는 `#{notes.title}`로 메시지를 읽고, `#{notes.summary(${n
 언어 선택 UI를 붙일 때는 쿠키 또는 세션 기반 리졸버와 `LocaleChangeInterceptor`를 구성할 수 있다. 예를 들어 `?lang=ko`를 해석해 선택을 다음 요청에 유지한다. 헤더 기반
 리졸버에서는 브라우저가 보낸 값을 읽으며 서버에서 언어 설정을 갱신하려면 변경을 지원하는 리졸버를 사용한다.
 
-**공식
-문서** [Spring Boot 3.5 · 국제화](https://docs.spring.io/spring-boot/3.5/reference/features/internationalization.html) · [Spring Framework 6.2 · LocaleResolver](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/localeresolver.html) · [Spring Framework 6.2 · LocaleResolver와 LocaleChangeInterceptor](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/localeresolver.html)
+> **공식
+> 문서** [Spring Boot 3.5 · 국제화](https://docs.spring.io/spring-boot/3.5/reference/features/internationalization.html) · [Thymeleaf 3.1 · 메시지 표현식](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#messages) · [Spring Framework 6.2 · MessageSource](https://docs.spring.io/spring-framework/reference/6.2/core/beans/context-introduction.html#context-functionality-messagesource) · [Spring Framework 6.2 · LocaleResolver](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/localeresolver.html) · [Spring Framework 6.2 · LocaleResolver와 LocaleChangeInterceptor](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/localeresolver.html)

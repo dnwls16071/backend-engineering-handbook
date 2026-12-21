@@ -17,17 +17,35 @@ ksqlDB에서 주문에 고객 등급을 붙일 때는 스트림에서 테이블�
 `SELECT *`로 포함하거나 명시적으로 선택한다.
 
 스트림끼리 조인하면 새 이벤트가 들어온 쪽과 시간 범위에 있는 상대 이벤트를 모두 짝짓는다. 양쪽의 도착 순서가 이벤트 시각과 달라도, 조인 시간 범위 안에 있고 지연 허용 기간이 남아 있는 이벤트끼리는 매칭될 수
-있다. 같은 주문에 배송 이벤트가 두 건이면 결과도 두 건이 될 수 있다. [46번 주문과 배송의 윈도우 조인](46_correlating_ksqldb_streams_with_windowed_joins.md)
+있다. 같은 주문에 배송 이벤트가 두 건이면 결과도 두 건이 될 수 있다.
 
 ![입력에 따른 조인 종류 · 입력이 스트림인지 테이블인지 확인. 스트림 간 조인은 시간 윈도우가 필요.](image/44_join_kind_by_input_type.png)
 
-**공식
-문서** [Confluent · Join Streams and Tables](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html) · [Confluent · Join Capabilities](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#join-capabilities) · [Confluent · Synthetic Keys](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/synthetic-keys.html) · [Confluent · Stream-Stream Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#stream-stream-joins)
-
 ## 2. 스트림과 테이블 조인으로 주문 보강하기
 
-아래 SQL은 40번의 파티션 3개짜리 `orders_raw`를 사용한다. 주문의 Kafka 키는 `order_id`이고 조인에 쓰는 `customer_id`는 값 컬럼이다. ksqlDB는 왼쪽 입력을 고객 ID
-기준으로 재파티셔닝하여 오른쪽 테이블의 기본 키와 맞춘다. [40번 주문 스트림](40_creating_and_querying_ksqldb_streams.md)
+<details markdown="1">
+<summary>새 ksqlDB 실습 환경에서 주문 스트림 준비</summary>
+
+```sql
+CREATE STREAM orders_raw (
+    order_id VARCHAR KEY,
+    customer_id VARCHAR,
+    product_id VARCHAR,
+    amount DECIMAL(12, 2),
+    event_ts BIGINT,
+    status VARCHAR
+) WITH (
+    KAFKA_TOPIC='ksql.orders.v1', PARTITIONS=3, REPLICAS=1,
+    KEY_FORMAT='KAFKA', VALUE_FORMAT='JSON', TIMESTAMP='event_ts'
+);
+
+DESCRIBE EXTENDED orders_raw;
+```
+
+</details>
+
+아래 SQL은 파티션 3개짜리 `orders_raw`를 사용한다. 주문의 Kafka 키는 `order_id`이고 조인에 쓰는 `customer_id`는 값 컬럼이다. ksqlDB는 왼쪽 입력을 고객 ID
+기준으로 재파티셔닝하여 오른쪽 테이블의 기본 키와 맞춘다.
 
 ```sql
 SET 'auto.offset.reset' = 'earliest';
@@ -74,9 +92,6 @@ SELECT order_id, tier FROM orders_with_tier_44 EMIT CHANGES LIMIT 2;
 
 ![스트림과 테이블 조인으로 주문 보강하기 · 새 주문 이벤트 도착. 참조 값과 주문을 결합.](image/44_enrich_order_from_current_table.png)
 
-**공식
-문서** [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html) · [Confluent · Stream-Table Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#stream-table-joins) · [Confluent · Stream-Table Join Semantics](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#semantics-of-stream-table-joins)
-
 ## 3. 테이블 조인으로 현재 상태 유지하기
 
 기본 키 조인은 두 테이블에서 같은 키의 현재 행을 연결한다. 외래 키 조인은 왼쪽 테이블의 값 컬럼과 오른쪽 테이블의 기본 키를 연결한다. 아래 예제에서 하나의 고객은 여러 청구 설정을 가질 수 있다. 출력
@@ -110,9 +125,6 @@ WHERE billing_id = 'bill-44-1';
 
 ![테이블 조인으로 현재 상태 유지하기 · 한쪽 키의 상태 변경 통지. 결과 테이블에 새 결합 상태나 삭제를 반영.](image/44_maintain_joined_table_state.png)
 
-**공식
-문서** [Confluent · Table-Table Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#table-table-joins) · [Confluent · Foreign-Key Table-Table Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#semantics-of-foreign-key-table-table-joins)
-
 ## 4. 코파티셔닝과 조인 키 확인하기
 
 코파티셔닝은 같은 조인 키의 레코드가 양쪽에서 같은 스트림 작업에 도착하도록 하는 조건이다. 두 입력의 조인 키 SQL 타입, 파티션 수, 파티셔닝 전략이 일치해야 한다. Kafka 키의 직렬화 바이트가 달라지면
@@ -125,5 +137,5 @@ WHERE billing_id = 'bill-44-1';
 
 ![코파티셔닝과 조인 키 확인하기 · 조인 키 타입·파티션 수·배치 방식 비교. 필요한 입력만 재파티셔닝하고 실제 매칭 확인.](image/44_verify_join_key_and_copartitioning.png)
 
-**공식
-문서** [Confluent · Co-Partitioning Requirements](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html#co-partitioning-requirements) · [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html)
+> **공식
+> 문서** [Confluent · Join Streams and Tables](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html) · [Confluent · Join Capabilities](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#join-capabilities) · [Confluent · Synthetic Keys](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/synthetic-keys.html) · [Confluent · Stream-Stream Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#stream-stream-joins) · [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html) · [Confluent · Stream-Table Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#stream-table-joins) · [Confluent · Stream-Table Join Semantics](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#semantics-of-stream-table-joins) · [Confluent · Table-Table Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#table-table-joins) · [Confluent · Foreign-Key Table-Table Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#semantics-of-foreign-key-table-table-joins) · [Confluent · Co-Partitioning Requirements](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html#co-partitioning-requirements)

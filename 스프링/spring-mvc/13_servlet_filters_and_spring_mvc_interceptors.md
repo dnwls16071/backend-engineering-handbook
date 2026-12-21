@@ -20,9 +20,6 @@ HTTP 요청 → 서블릿 필터 체인 → DispatcherServlet → 핸들러 매�
 `@ResponseBody`나 `ResponseEntity`의 본문은 `HandlerAdapter`가 반환하기 전에 작성될 수 있다. 이 응답의 본문에 공통 처리를 적용하려면 `ResponseBodyAdvice`를
 사용할 수 있다.
 
-**공식
-문서** [Jakarta Servlet 6.0 · 필터](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · 핸들러 인터셉터](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/handlermapping-interceptor.html)
-
 ## 2. 공통 처리의 적용 범위 정하기
 
 요청 전체의 소요 시간을 측정하려면 필터에서 체인을 호출하기 전과 `finally`에서 경과 시간을 기록할 수 있다. 어떤 컨트롤러가 선택됐는지 기록하려면 인터셉터의 `preHandle()`에서
@@ -34,18 +31,15 @@ Spring Security의 필터 체인에서 로그인 경로, 공개 경로, 인증�
 
 ![필터가 요청 체인을 감싸서 경과 시간을 재고 MVC 인터셉터가 핸들러 선택 후 컨트롤러 정보를 기록하는 동기 요청 예시](image/13_filter_timing_and_handler_logging.png)
 
-**공식
-문서** [Jakarta Servlet 6.0 · 필터](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · 인터셉터 등록](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/interceptors.html) · [Spring Framework 6.2 · 인터셉터와 보안 처리](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/interceptors.html) · [Spring Security 6.5 · 서블릿 아키텍처](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html)
-
 ## 3. 요청 속성과 재디스패치
 
 필터는 `REQUEST`, `ERROR`, `ASYNC` 등의 디스패치 유형에 따라 다시 실행될 수 있다. `ASYNC`에서는 작업이 다른 스레드나 디스패치에 걸쳐 진행될 수 있으므로 동기 호출의 `finally`
-만으로 전체 비동기 작업 시간을 측정하기 어렵다. [오류 디스패치 문서](14_servlet_exception_dispatch_and_error_pages.md)에서 오류 처리 시의 적용 범위를 이어서 다룬다.
+만으로 전체 비동기 작업 시간을 측정하기 어렵다.
 
 컨트롤러에 공통 값을 넘길 때는 필터나 인터셉터가 요청 속성에 값을 넣고 `@RequestAttribute`로 받을 수 있다. 별도의 인자 이름이나 타입을 컨트롤러 시그니처에 일관되게 도입하려면
 `HandlerMethodArgumentResolver`를 등록한다.
 
 ![필터가 넣은 요청 속성을 컨트롤러가 읽고 비동기 재디스패치에서 등록 조건에 따라 필터가 다시 실행되는 흐름](image/13_request_attribute_and_async_dispatch.png)
 
-**공식
-문서** [Jakarta Servlet 6.0 · 디스패치 유형과 비동기 처리](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · 컨트롤러 메서드 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/arguments.html)
+> **공식
+> 문서** [Jakarta Servlet 6.0 · 필터](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · 핸들러 인터셉터](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/handlermapping-interceptor.html) · [Spring Framework 6.2 · 인터셉터 등록](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/interceptors.html) · [Spring Framework 6.2 · 인터셉터와 보안 처리](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-config/interceptors.html) · [Spring Security 6.5 · 서블릿 아키텍처](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html) · [Jakarta Servlet 6.0 · 디스패치 유형과 비동기 처리](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · 컨트롤러 메서드 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/arguments.html)

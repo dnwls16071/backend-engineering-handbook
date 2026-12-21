@@ -19,9 +19,6 @@ HTTP 헤더는 표현의 형식, 클라이언트의 선호, 메시지 전송 방
 
 ![Content-Type은 미디어 타입과 charset을, Content-Language는 대상 언어를, Content-Encoding은 콘텐츠 코딩을 알린다. Content-Length는 전송할 콘텐츠의 바이트 수를 뜻한다.](image/07_http_representation_encoding_and_octets.png)
 
-**공식
-문서** [RFC 9110 §8.1 · 표현과 메타데이터](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.1) · [RFC 9110 §8.3 · Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3) · [RFC 9110 §8.4 · Content-Encoding](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.4) · [RFC 9110 §8.6 · Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.6)
-
 ## 2. 콘텐츠 협상
 
 클라이언트는 `Accept`로 미디어 타입, `Accept-Language`로 언어, `Accept-Encoding`으로 콘텐츠 코딩에 대한 선호를 표현한다. `Accept-Charset`은 UTF-8이 널리
@@ -41,9 +38,6 @@ Accept-Encoding: gzip
 
 ![Accept, Accept-Language, Accept-Encoding으로 선호를 전달하고 서버가 표현을 선택한다. 선택에 영향을 준 요청 헤더를 Vary에 표시하면 캐시는 그 값도 비교한다.](image/07_http_content_negotiation_and_vary_selection.png)
 
-**공식
-문서** [RFC 9110 §12.1 · 선제적 콘텐츠 협상](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.1) · [RFC 9110 §12.4.2 · 품질 가중치](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.4.2) · [RFC 9110 §12.5.5 · Vary](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.5.5) · [RFC 9111 §4.1 · Vary가 있는 응답의 선택](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.1)
-
 ## 3. 길이, 압축, 청크, 범위
 
 | 방식               | 관련 필드                              | 메시지를 읽는 기준                                                 |
@@ -58,9 +52,6 @@ HTTP/1.1 송신자는 `Transfer-Encoding`이 있는 메시지에 `Content-Length
 
 ![Content-Length로 정한 수만큼 읽거나 chunked의 영 청크에서 끝을 찾는다. Range는 전체 표현 중 요청한 구간이며 206의 Content-Range로 실제 범위를 확인한다.](image/07_http_fixed_length_chunk_framing_and_range.png)
 
-**공식
-문서** [RFC 9110 §8.4 · 콘텐츠 코딩](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.4) · [RFC 9112 §6.3 · 메시지 본문 길이](https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3) · [RFC 9112 §7.1 · 청크 전송 코딩](https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1) · [RFC 9110 §14 · Range와 Content-Range](https://www.rfc-editor.org/rfc/rfc9110.html#section-14)
-
 ## 4. 요청 맥락, 상태, 인증
 
 | 필드                                | 읽을 수 있는 정보                                                             |
@@ -74,9 +65,6 @@ HTTP/1.1 송신자는 `Transfer-Encoding`이 있는 메시지에 `Content-Length
 | `Authorization`, `WWW-Authenticate` | 클라이언트 자격 증명과 서버가 제시하는 인증 과제                              |
 
 ![Host·Referer는 요청의 대상과 맥락을 전하고, 401의 WWW-Authenticate는 서버의 인증 과제를 제공한다. 클라이언트는 필요한 경우 새 요청의 Authorization에 자격 증명을 넣는다.](image/07_http_request_context_and_authentication_exchange.png)
-
-**공식
-문서** [RFC 9110 §7.2 · Host와 authority](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.2) · [RFC 9110 §10.1 · 요청 맥락 필드](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.1) · [RFC 9110 §10.2 · 응답 맥락 필드](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2) · [RFC 9110 §11.6 · 인증 자격 증명과 과제](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6)
 
 ## 5. 쿠키와 요청 상태
 
@@ -99,5 +87,5 @@ Set-Cookie: session_id=example123; Max-Age=1800; Path=/; Secure; HttpOnly; SameS
 
 ![브라우저는 응답의 Set-Cookie를 저장하고, 호스트와 경로, 만료, Secure, SameSite 조건에 맞는 요청에만 Cookie를 넣는다. 서버는 받은 식별자로 세션을 조회한다.](image/07_http_cookie_storage_matching_and_session.png)
 
-**공식
-문서** [RFC 6265 §5.3 · 쿠키 저장 모델과 전송](https://www.rfc-editor.org/rfc/rfc6265.html#section-5.3) · [RFC 6265 §5.4 · Cookie 헤더 생성](https://www.rfc-editor.org/rfc/rfc6265.html#section-5.4) · [IETF httpbis 쿠키 초안 22 · SameSite](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-4.1.2.7)
+> **공식
+> 문서** [RFC 9110 §8.1 · 표현과 메타데이터](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.1) · [RFC 9110 §8.3 · Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3) · [RFC 9110 §8.4 · Content-Encoding](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.4) · [RFC 9110 §8.6 · Content-Length](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.6) · [RFC 9110 §12.1 · 선제적 콘텐츠 협상](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.1) · [RFC 9110 §12.4.2 · 품질 가중치](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.4.2) · [RFC 9110 §12.5.5 · Vary](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.5.5) · [RFC 9111 §4.1 · Vary가 있는 응답의 선택](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.1) · [RFC 9110 §8.4 · 콘텐츠 코딩](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.4) · [RFC 9112 §6.3 · 메시지 본문 길이](https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3) · [RFC 9112 §7.1 · 청크 전송 코딩](https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1) · [RFC 9110 §14 · Range와 Content-Range](https://www.rfc-editor.org/rfc/rfc9110.html#section-14) · [RFC 9110 §7.2 · Host와 authority](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.2) · [RFC 9110 §10.1 · 요청 맥락 필드](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.1) · [RFC 9110 §10.2 · 응답 맥락 필드](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2) · [RFC 9110 §11.6 · 인증 자격 증명과 과제](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6) · [RFC 6265 §5.3 · 쿠키 저장 모델과 전송](https://www.rfc-editor.org/rfc/rfc6265.html#section-5.3) · [RFC 6265 §5.4 · Cookie 헤더 생성](https://www.rfc-editor.org/rfc/rfc6265.html#section-5.4) · [IETF httpbis 쿠키 초안 22 · SameSite](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-4.1.2.7)

@@ -80,9 +80,11 @@
 - 선택 전에 업무·분석 담당자는 이벤트 등급·검색 패턴·최신성·보관 기준을, 클라이언트·서버 개발 담당자는 발생량·재시도·게임 영향 조건을, 운영·보안 담당자는 내구성·복구·접근·비용 한도를 확인한다. 이후 같은 피크·장애 시나리오로 현 구조와 후보를 비교한다.
 - 선택한 구조는 확인된 요구, 대안별 시험 결과, 감수할 운영 비용과 재검토 조건을 연결해 기록한다. 검증되지 않은 성능이나 무손실 보장은 결과로 적지 않는다.
 
-## 8. 관련 문서
+## 8. 설계 검토 항목
 
-- [품질 목표와 시나리오](../아키텍처%20품질%20속성/03_defining_measurable_quality_goals_and_scenarios.md): 수집·검색 지연과 복구 목표를 측정 가능한 기준으로
-  구체화한다.
-- [큐로 트래픽 급증 흡수하기](../아키텍처%20패턴/10_buffering_traffic_spikes_with_queues.md): 버퍼를 도입할 조건과 적체·복구를 검토한다.
-- [분산 시스템 설계의 세 가지 기준](02_three_criteria_for_designing_distributed_systems.md): 장애와 데이터 경계를 함께 판단한다.
+- 수집·검색 지연과 복구 목표를 측정 가능한 기준으로 구체화한다.
+- 버퍼를 도입할 조건과 적체 시 복구 방안을 검토한다.
+- 장애의 영향 범위와 데이터 경계를 함께 검토한다.
+
+> **공식
+> 문서** [버퍼가 수집과 처리를 분리하는 원리](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [버퍼 용량과 보관](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [이벤트 식별자로 안전하게 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

@@ -1,7 +1,7 @@
 # Tuning Debezium Snapshots, Offsets, and Batching
 
 MySQL CDC의 초기 스냅샷은 기존 행을 Kafka에 채운다. 이후 재시작의 복구 범위는 Connect가 저장한 소스 오프셋과 MySQL에 남아 있는 binlog가 결정한다. 처리량을 조정할 때는
-Debezium의 소스 큐와 JDBC Sink의 DB 기록 배치를 각각 측정한다. [MySQL CDC 실습](33_capturing_mysql_binlog_changes_with_debezium.md)
+Debezium의 소스 큐와 JDBC Sink의 DB 기록 배치를 각각 측정한다.
 
 ## 1. 스냅샷에서 스트리밍으로 전환한다
 
@@ -10,23 +10,21 @@ binlog를 읽는다. 초기 스냅샷 도중 장애가 나면 다시 시작할 �
 `min.row.count.to.stream.results`는 스냅샷 조회 결과를 메모리에 쌓는 대신 스트리밍할 행 수 기준이며, `0`으로 지정하면 모든 결과를 스트리밍한다. 나중에 특정 테이블의 기존 행을
 보충하려면 스트리밍 중 기본 키 범위를 청크로 읽는 증분 스냅샷을 검토한다.
 
-| 위치                  | 의미                                                                                                                                                                                    |
-|-----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Debezium 소스 오프셋  | MySQL binlog 파일·바이트 위치와 재개에 필요한 이벤트·행 위치를 저장한다. GTID를 켠 환경에서는 처리한 GTID 집합도 기록한다. 33번 분산 워커에서는 `mysql-cdc-connect-offsets`에 보관한다. |
-| Debezium 스키마 이력  | 이전 binlog를 그 시점의 스키마로 해석하도록 DDL 이력을 저장한다. 실습에서는 `mysql-cdc-schema-history`에 보관한다.                                                                      |
-| JDBC Sink 소비 오프셋 | 싱크가 Kafka 토픽의 어느 파티션에서 얼마나 읽었는지 기록한다. Connect REST의 싱크 오프셋에서 확인한다.                                                                                  |
+| 위치                  | 의미                                                                                                                                                                                           |
+|-----------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Debezium 소스 오프셋  | MySQL binlog 파일·바이트 위치와 재개에 필요한 이벤트·행 위치를 저장한다. GTID를 켠 환경에서는 처리한 GTID 집합도 기록한다. MySQL CDC용 분산 워커에서는 `mysql-cdc-connect-offsets`에 보관한다. |
+| Debezium 스키마 이력  | 이전 binlog를 그 시점의 스키마로 해석하도록 DDL 이력을 저장한다. 실습에서는 `mysql-cdc-schema-history`에 보관한다.                                                                             |
+| JDBC Sink 소비 오프셋 | 싱크가 Kafka 토픽의 어느 파티션에서 얼마나 읽었는지 기록한다. Connect REST의 싱크 오프셋에서 확인한다.                                                                                         |
 
 Kafka 발행 후 소스 오프셋이 저장되기 전에 장애가 나면 일부 변경이 재발행될 수 있다. 싱크에서도 DB 커밋 뒤 Kafka 소비 위치를 기록하기 전 장애가 나면 같은 이벤트를 다시 받을 수 있다. `id`가
 안정적인 행 상태 복제는 기본 키 upsert와 삭제로 이 재처리를 흡수한다.
 
 ![스냅샷에서 스트리밍으로 전환한다 · 스냅샷 기준 위치와 대상 테이블 읽기. 이어지는 binlog 위치부터 변경 캡처.](image/34_snapshot_to_binlog_streaming.png)
 
-**공식
-문서** [Debezium · MySQL Failure Handling](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Confluent · JDBC Sink Configuration](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [Debezium · MySQL Snapshots](https://debezium.io/documentation/reference/3.7/connectors/mysql.html#mysql-snapshots) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Confluent · JDBC Sink Overview](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)
-
 ## 2. 저장된 위치와 binlog 보존 범위를 비교한다
 
-33번 실습에서 다섯 레코드를 확인한 뒤 같은 셸에서 커넥터를 중지한다. `status`가 `STOPPED`를 표시하면 REST 오프셋의 `offset.file`을 `SHOW BINARY LOGS`에 나온 파일
+MySQL CDC 토픽에서 다섯 레코드를 확인한 뒤 같은 셸에서 커넥터를 중지한다. `status`가 `STOPPED`를 표시하면 REST 오프셋의 `offset.file`을 `SHOW BINARY LOGS`에 나온
+파일
 목록과 대조한다. `SHOW BINARY LOG STATUS`는 서버가 현재 쓰는 위치를 보여 준다. 소스 오프셋이 존재하는지 확인하고 중단 중에 발생한 변경이 다음 절에서 재개되는지 본다.
 
 ```bash
@@ -50,9 +48,6 @@ mysql_cdc_sql -e 'SHOW BINARY LOGS; SHOW BINARY LOG STATUS; SELECT @@GLOBAL.binl
 `binlog_expire_logs_seconds`에는 예상 최대 중단 시간과 재시작 후 밀린 변경을 따라잡을 시간까지 포함한다. 대량 변경일의 binlog 증가량과 디스크 여유로 설정값을 검증한다.
 
 ![저장된 위치와 binlog 보존 범위를 비교한다 · 저장된 source offset 읽기. 요청 위치가 사라졌다면 지원되는 복구·재스냅샷 방식 검토.](image/34_resume_position_and_binlog_retention.png)
-
-**공식
-문서** [MySQL 8.4 · SHOW BINARY LOGS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-logs.html) · [MySQL 8.4 · SHOW BINARY LOG STATUS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-log-status.html) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [MySQL 8.4 · Binary Logging Options](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html) · [Debezium · MySQL Connector](https://debezium.io/documentation/reference/3.7/connectors/mysql.html)
 
 ## 3. 금액과 시간을 원본과 대조한다
 
@@ -82,9 +77,6 @@ MySQL `DATETIME`은 시간대 없는 달력 시각이다. 기본 `time.precision
 
 ![금액과 시간을 원본과 대조한다 · 정밀도와 시간 관련 원래 타입 확인. 소수점·시간대·경계값을 원본과 대조.](image/34_validate_decimal_and_temporal_values.png)
 
-**공식
-문서** [Debezium · MySQL Data Mappings](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Apache Kafka · JsonConverter Configuration](https://github.com/apache/kafka/blob/trunk/connect/json/src/main/java/org/apache/kafka/connect/json/JsonConverterConfig.java) · [MySQL 8.4 · DATE, DATETIME, and TIMESTAMP](https://dev.mysql.com/doc/refman/8.4/en/datetime.html) · [Confluent · JDBC Sink Configuration](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html)
-
 ## 4. 소스 큐와 JDBC 배치를 따로 조정한다
 
 | 단계           | 설정                                                                                | 확인할 점                                                                                                                                                                     |
@@ -99,9 +91,9 @@ MySQL `DATETIME`은 시간대 없는 달력 시각이다. 기본 `time.precision
 `MilliSecondsBehindSource`와 워커의 힙, Kafka 쓰기 지연을 함께 본다. 소스 큐가 계속 차면 Kafka로 내보내는 속도를 확인하고, 싱크의 소비 지연이 늘면 JDBC 쓰기와 DB 병목을
 확인한다.
 
-37번의 PostgreSQL 싱크를 붙인 실습 환경에서 REST API로 배치와 소비 설정을 적용한다. 싱크 작업이 다시 `RUNNING`이면 새 키 500개를 추가하고 같은 키를 갱신한다. MySQL의
+PostgreSQL 싱크를 붙인 실습 환경에서 REST API로 배치와 소비 설정을 적용한다. 싱크 작업이 다시 `RUNNING`이면 새 키 500개를 추가하고 같은 키를 갱신한다. MySQL의
 `shop.orders`와 PostgreSQL의 `public.orders_replica`에서 이 범위의 행 개수, `paid` 상태의 행 개수, 금액 합계를
-비교한다. [MySQL에서 PostgreSQL로 복제](37_replicating_mysql_changes_to_postgresql_with_kafka_connect.md)
+비교한다.
 
 ```bash
 curl -fsS -X PATCH -H 'Content-Type: application/json' \
@@ -139,5 +131,5 @@ PostgreSQL에서는 `FROM public.orders_replica`로 바꾼다. 싱크가 처리�
 
 ![소스 큐와 JDBC 배치를 따로 조정한다 · 읽은 변경을 소스 큐에 쌓음. 싱크는 대상 DB 쓰기 배치를 별도로 구성.](image/34_cdc_queue_and_jdbc_batch_limits.png)
 
-**공식
-문서** [Debezium · MySQL Connector Metrics](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Confluent · JDBC Sink Configuration](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [MySQL 8.4 · WITH](https://dev.mysql.com/doc/refman/8.4/en/with.html)
+> **공식
+> 문서** [Debezium · MySQL Failure Handling](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Confluent · JDBC Sink Configuration](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [Debezium · MySQL Snapshots](https://debezium.io/documentation/reference/3.7/connectors/mysql.html#mysql-snapshots) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Confluent · JDBC Sink Overview](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [MySQL 8.4 · SHOW BINARY LOGS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-logs.html) · [MySQL 8.4 · SHOW BINARY LOG STATUS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-log-status.html) · [MySQL 8.4 · Binary Logging Options](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html) · [Debezium · MySQL Connector](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Debezium · MySQL Data Mappings](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Apache Kafka · JsonConverter Configuration](https://github.com/apache/kafka/blob/trunk/connect/json/src/main/java/org/apache/kafka/connect/json/JsonConverterConfig.java) · [MySQL 8.4 · DATE, DATETIME, and TIMESTAMP](https://dev.mysql.com/doc/refman/8.4/en/datetime.html) · [Debezium · MySQL Connector Metrics](https://debezium.io/documentation/reference/3.7/connectors/mysql.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [MySQL 8.4 · WITH](https://dev.mysql.com/doc/refman/8.4/en/with.html)

@@ -31,9 +31,6 @@ dependencies {
 
 ![Gradle의 실행 의존성과 APT를 Querydsl 5.0 Jakarta로 맞추고 compileJava 중 생성된 QTask.java를 확인하는 흐름](image/06_gradle_jakarta_apt_generates_q_types.png)
 
-**공식
-문서** [Querydsl 5.0 릴리스 · Jakarta 지원](https://github.com/querydsl/querydsl/releases/tag/QUERYDSL_5_0_0) · [Spring Boot 3.5 · Gradle 관리 버전 변경](https://docs.spring.io/spring-boot/3.5/gradle-plugin/managing-dependencies.html#managing-dependencies.dependency-management-plugin.customizing) · [Spring Data JPA 3.5 · Querydsl 어노테이션 처리](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html)
-
 ## 2. Spring Boot 2.6·2.7과 3.x 비교
 
 | 환경                                      | 엔티티 import         | `querydsl-jpa` 분류자 | `querydsl-apt` 분류자 |
@@ -46,9 +43,6 @@ dependencies {
 
 ![javax용 엔티티와 APT를 쓰던 구성에서 엔티티 import와 두 Jakarta 분류자를 맞추고 이전 Q 타입을 지운 뒤 재생성하는 흐름](image/06_switch_boot_javax_to_jakarta_querydsl.png)
 
-**공식
-문서** [Spring Boot 3.0 · Jakarta 마이그레이션](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) · [Querydsl 5.0 릴리스 · Jakarta 지원](https://github.com/querydsl/querydsl/releases/tag/QUERYDSL_5_0_0) · [Maven Central · Querydsl APT 5.0.0](https://repo.maven.apache.org/maven2/com/querydsl/querydsl-apt/5.0.0/)
-
 ## 3. PageableExecutionUtils 패키지
 
 ```java
@@ -56,13 +50,9 @@ import org.springframework.data.support.PageableExecutionUtils;
 ```
 
 기존 예제의 `org.springframework.data.repository.support.PageableExecutionUtils` import를 위 패키지로 바꾼다. `getPage()`는 내용과 페이지 정보로
-전체 건수를 계산할 수 있으면 카운트 실행을 생략한다. 검색 조건이 들어간 사용 예는 [04번 문서](04_spring_data_jpa_querydsl_repositories_and_pagination.md)에서
-다룬다.
+전체 건수를 계산할 수 있으면 카운트 실행을 생략한다.
 
 ![org.springframework.data.support에서 가져온 getPage에 내용과 Pageable 및 카운트 공급자를 넘기면 추론 불가 시에만 공급자가 실행되는 흐름](image/06_pageable_execution_utils_import_and_count_supplier.png)
-
-**공식
-문서** [Spring Data Commons 3.5 · PageableExecutionUtils](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/support/PageableExecutionUtils.html) · [Spring Data Commons 3.5 · 카운트 생략 조건](https://github.com/spring-projects/spring-data-commons/blob/3.5.4/src/main/java/org/springframework/data/support/PageableExecutionUtils.java)
 
 ## 4. fetchResults()와 fetchCount() 전환
 
@@ -91,5 +81,5 @@ Long total = queryFactory
 
 ![복합 JPQL에서 결과를 메모리에서 셀 수 있는 기존 API를 대신해 필요한 결과와 계산 기준을 명시한 별도 조회를 실행하는 흐름](image/06_replace_deprecated_page_and_count_methods.png)
 
-**공식
-문서** [Querydsl 5.0 · 카운트 API의 사용 중단 안내](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/CHANGELOG.md#user-content-deprecations) · [Querydsl 5.0 · AbstractJPAQuery 구현](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java) · [Jakarta Persistence 3.1 · JPQL 서브쿼리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196)
+> **공식
+> 문서** [Querydsl 5.0 릴리스 · Jakarta 지원](https://github.com/querydsl/querydsl/releases/tag/QUERYDSL_5_0_0) · [Spring Boot 3.5 · Gradle 관리 버전 변경](https://docs.spring.io/spring-boot/3.5/gradle-plugin/managing-dependencies.html#managing-dependencies.dependency-management-plugin.customizing) · [Spring Data JPA 3.5 · Querydsl 어노테이션 처리](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html) · [Spring Boot 3.0 · Jakarta 마이그레이션](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-3.0-Migration-Guide#jakarta-ee) · [Maven Central · Querydsl APT 5.0.0](https://repo.maven.apache.org/maven2/com/querydsl/querydsl-apt/5.0.0/) · [Spring Data Commons 3.5 · PageableExecutionUtils](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/support/PageableExecutionUtils.html) · [Spring Data Commons 3.5 · 카운트 생략 조건](https://github.com/spring-projects/spring-data-commons/blob/3.5.4/src/main/java/org/springframework/data/support/PageableExecutionUtils.java) · [Querydsl 5.0 · 카운트 API의 사용 중단 안내](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/CHANGELOG.md#user-content-deprecations) · [Querydsl 5.0 · AbstractJPAQuery 구현](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/AbstractJPAQuery.java) · [Jakarta Persistence 3.1 · JPQL 서브쿼리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a5196)

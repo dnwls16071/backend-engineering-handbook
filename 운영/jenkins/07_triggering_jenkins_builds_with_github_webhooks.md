@@ -6,7 +6,7 @@ GitHub 저장소에 커밋을 푸시하면 GitHub가 Jenkins에 `push` 이벤트
 ## 1. Docker에서 Jenkins 실행
 
 새 실습 디렉터리에 다음 내용을 `Dockerfile`로 저장한다. 공식 Jenkins 이미지에 Maven과 GitHub 플러그인을 추가한다. Maven
-프로젝트는 [02번의 샘플 WAR](02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md#2-maven-war-프로젝트-만들기)를 사용한다.
+프로젝트는 `sample-war`를 사용한다.
 
 ```dockerfile
 FROM maven:3.9.11-eclipse-temurin-21 AS maven
@@ -80,13 +80,10 @@ docker compose exec -T webhook-proxy nginx -t
 docker compose exec -T jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
-`http://127.0.0.1:18081`에서 [01번의 Jenkins 초기 설정](01_devops_ci_cd_and_jenkins_fundamentals.md#4-docker에서-jenkins-시작하기)을
-진행한다. 앞선 실습이 `18081`을 사용 중이면 이 실습의 호스트 포트를 다른 값으로 바꾼다.
+`http://127.0.0.1:18081`에서 Jenkins 초기 설정을
+진행한다. 다른 컨테이너가 `18081`을 사용 중이면 이 실습의 호스트 포트를 다른 값으로 바꾼다.
 
 ![로컬 UI 포트는 Jenkins로 직접 연결된다. GitHub 프로필에서만 시작하는 터널은 NGINX 프록시로 연결되고 허용된 POST 경로만 Jenkins 플러그인에 전달된다.](image/07_jenkins_webhook_compose_network_boundaries.png)
-
-**공식
-문서** [Jenkins GitHub Plugin](https://plugins.jenkins.io/github/) · [GitHub Push Event](https://docs.github.com/en/webhooks/webhook-events-and-payloads#push) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [GitHub Plugin Releases](https://plugins.jenkins.io/github/#plugin-releases) · [Compose Profiles](https://docs.docker.com/compose/how-tos/profiles/) · [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [NGINX proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [GitHub Webhook Delivery Validation](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)
 
 ## 2. GitHub 저장소와 Pipeline 연결
 
@@ -130,9 +127,6 @@ pipeline {
 
 ![sample-war-webhook Item은 Git 저장소의 main과 Jenkinsfile을 따른다. 첫 수동 실행에서 githubPush 트리거와 기준 Git 리비전이 기록되어 다음 이벤트의 폴링 결과와 비교된다.](image/07_jenkins_webhook_job_registration_and_revision.png)
 
-**공식
-문서** [Jenkins Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Jenkins GitHub Plugin](https://plugins.jenkins.io/github/) · [Jenkins Pipeline from SCM](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Jenkins Git Plugin Credentials](https://plugins.jenkins.io/git/#plugin-content-credentials)
-
 ## 3. Webhook 서명과 HTTPS 주소 설정
 
 1. Jenkins의 **Manage Jenkins → Credentials**에 충분히 긴 임의 문자열을 **Secret text**로 등록하고 ID를 `github-webhook-secret`으로 지정한다.
@@ -159,9 +153,6 @@ GitHub 저장소의 **Settings → Webhooks → Add webhook**에서 다음 값�
 
 ![GitHub push가 임시 HTTPS 터널과 Nginx를 거쳐 Jenkins로 전달되면 GitHub 플러그인이 서명을 확인하고 SCM 폴링을 깨우며, 새 커밋이 있을 때 빌드를 예약하는 흐름](image/07_jenkins_webhook_to_scm_and_build.png)
 
-**공식
-문서** [Jenkins GitHub Shared Secrets Configuration](https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy) · [GitHub Webhook Delivery Validation](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [Creating GitHub Webhooks](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks) · [NGINX 요청 전달](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [Jenkins GitHub 트리거](https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/)
-
 ## 4. 푸시부터 빌드까지 확인
 
 1. GitHub Webhook의 **Recent Deliveries**에서 `ping` 응답이 `2xx`인지 확인한다.
@@ -179,5 +170,5 @@ docker compose --profile github stop tunnel
 
 ![GitHub의 Recent Deliveries에서 2xx를 확인해도 새 리비전이 없으면 빌드가 생기지 않을 수 있다. 빌드가 생성되면 콘솔의 체크아웃 SHA와 WAR 아티팩트를 푸시와 비교한다.](image/07_jenkins_webhook_delivery_vs_build_checkpoints.png)
 
-**공식
-문서** [Troubleshooting GitHub Webhooks](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/troubleshooting-webhooks) · [Jenkins GitHub Plugin](https://plugins.jenkins.io/github/)
+> **공식
+> 문서** [Jenkins GitHub Plugin](https://plugins.jenkins.io/github/) · [GitHub Push Event](https://docs.github.com/en/webhooks/webhook-events-and-payloads#push) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [GitHub Plugin Releases](https://plugins.jenkins.io/github/#plugin-releases) · [Compose Profiles](https://docs.docker.com/compose/how-tos/profiles/) · [Cloudflare Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) · [NGINX proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [GitHub Webhook Delivery Validation](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [Jenkins Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) · [Jenkins Pipeline from SCM](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Jenkins Git Plugin Credentials](https://plugins.jenkins.io/git/#plugin-content-credentials) · [Jenkins GitHub Shared Secrets Configuration](https://github.com/jenkinsci/github-plugin/blob/v1.47.0/src/main/resources/org/jenkinsci/plugins/github/config/GitHubPluginConfig/config.groovy) · [Creating GitHub Webhooks](https://docs.github.com/en/webhooks/using-webhooks/creating-webhooks) · [NGINX 요청 전달](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [Jenkins GitHub 트리거](https://www.jenkins.io/doc/pipeline/steps/params/pipelinetriggers/) · [Troubleshooting GitHub Webhooks](https://docs.github.com/en/webhooks/testing-and-troubleshooting-webhooks/troubleshooting-webhooks)

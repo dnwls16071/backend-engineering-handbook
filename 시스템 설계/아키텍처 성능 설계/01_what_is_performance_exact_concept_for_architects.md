@@ -28,10 +28,13 @@
 
 상품 조회가 느려졌을 때 서버 증설, 데이터 분산, 캐시 도입, 쿼리 최적화는 병목에 따라 선택할 수 있는 방법이다. 설계의 출발점은 **목표에 미달하는 부하 조건과 실제 병목을 파악하는 것**이다.
 
-## 4. 공식 문서
+## 4. 성능 표준과 설계 지침의 적용 범위
 
-- **제품 품질 모델**의 발행 정보와 적용 범위는 ISO 표준 소개에 있다. [ISO/IEC 25010:2023 공식 소개](https://www.iso.org/standard/78176.html)
+- **제품 품질 모델**의 발행 정보와 적용 범위는 ISO 표준 소개에 있다.
 - **성능 효율성**은 3.2절, **확장성**은 3.8.2절에 정의되어 있다. 시간 반응성, 자원 활용성, 용량의 정의는 3.2.1–3.2.3절에
-  있다. [GSO의 ISO/IEC 25010:2023 공식 채택본](https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html)
+  있다.
 - **병목을 파악한 뒤 개선책을 선택하는 접근**은 요청 경로 계측, 부하 테스트, 개선 우선순위를 다루는 지침에서
-  확인했다. [AWS Well-Architected · 성능 병목 파악](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html#implementation-guidance)
+  확인했다.
+
+> **공식
+> 문서** [ISO/IEC 25010:2023 공식 소개](https://www.iso.org/standard/78176.html) · [GSO의 ISO/IEC 25010:2023 공식 채택본](https://gso-sims-preview-doc-aws.s3-eu-west-1.amazonaws.com/gso-iso-iec-25010-2025-en.html) · [AWS Well-Architected · 성능 병목 파악](https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html#implementation-guidance)

@@ -1,14 +1,15 @@
 # Ingesting CSV Files with Kafka Connect SpoolDir
 
-SpoolDir CSV Source Connector는 입력 디렉터리에서 완성된 CSV를 찾아 행마다 Kafka 레코드를 발행한다. 처리한 파일은 완료 경로로 옮긴다. 파일이 계속 자라는 환경의 Kafka 프로듀서는
-23번에 있으며, 이 실습은 다 쓴 파일을 이름 변경으로 전달하는 방식이다. [파일 추가를 추적하는 Java 프로듀서](23_publishing_file_events_to_kafka.md)
+SpoolDir CSV Source Connector는 입력 디렉터리에서 완성된 CSV를 찾아 행마다 Kafka 레코드를 발행한다. 처리한 파일은 완료 경로로 옮긴다. 이 실습에서는 쓰기를 마친 파일의 이름을 바꿔
+입력 디렉터리에 전달한다.
 
 ## 1. 워커에 플러그인과 파일 경로를 준비한다
 
-08번의 `compose.yaml`, `compose.connect.yaml`, `connect-worker.properties`를 새 실습 디렉터리에 준비한다. Confluent Marketplace의
+Kafka와 Connect 워커용 `compose.yaml`, `compose.connect.yaml`, `connect-worker.properties`를 새 실습 디렉터리에 준비한다. Confluent
+Marketplace의
 `confluentinc/kafka-connect-spooldir` 패키지를 내려받아 `plugins/spooldir/` 아래 압축을 풀고, 플러그인 JAR와 동봉된 의존성을 함께 둔다. Marketplace의
 2.0.72 릴리스와 사용 중인 워커의 지원 범위를 확인한다. `connect-worker.properties`의 기존 `plugin.path` 값에 `,/opt/connect-plugins`를
-추가한다. [08번 FileStream 실습](08_building_and_operating_kafka_connect_pipelines.md#4-docker에서-분산-워커-실행하기)
+추가한다.
 
 `compose.spool.yaml`을 추가한다. 여러 워커가 하나의 커넥터를 실행할 수 있는 구성에서는 작업을 받은 워커가 입력·완료·오류 경로와 같은 파일을 볼 수 있어야 한다. 이 예시는 워커 하나로 진행한다.
 
@@ -49,9 +50,6 @@ mv spool/in/orders-001.csv.part spool/in/orders-001.csv
 저장된 오프셋을 먼저 확인하고, 입력 파일과 Connect 내부 토픽 데이터를 보존한 상태에서 작업을 재개한다.
 
 ![워커에 플러그인과 파일 경로를 준비한다 · 플러그인을 설치해 워커 시작. 쓸 작업 파일과 처리 가능한 완성 파일을 구분.](image/30_spooldir_plugin_and_file_mount.png)
-
-**공식
-문서** [Confluent · SpoolDir Connectors](https://docs.confluent.io/kafka-connectors/spooldir/current/index.html) · [Confluent Marketplace · Kafka Connect Spooldir](https://www.confluent.io/hub/confluentinc/kafka-connect-spooldir) · [Apache Kafka · Plugin Discovery](https://kafka.apache.org/43/kafka-connect/user-guide/#plugin-discovery) · [Confluent · CSV Source Connector](https://docs.confluent.io/kafka-connectors/spooldir/current/connectors/csv_source_connector.html)
 
 ## 2. Converter와 SMT가 포함된 CSV Source 등록
 
@@ -104,9 +102,6 @@ ls -l spool/finished
 
 ![Converter와 SMT가 포함된 CSV Source 등록 · 처리할 CSV 레코드를 읽음. Converter로 직렬화해 토픽에 기록.](image/30_csv_converter_and_smt_pipeline.png)
 
-**공식
-문서** [Confluent · CSV Schema Generation](https://docs.confluent.io/kafka-connectors/spooldir/current/connectors/csv_source_connector.html) · [Apache Kafka · Connect Transformations](https://kafka.apache.org/43/kafka-connect/user-guide/#transformations) · [HTTPie · Redirected Input](https://httpie.io/docs/cli/redirected-input) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [kcat · README](https://github.com/edenhill/kcat)
-
 ## 3. 파일 진행 위치와 재처리 범위
 
 소스의 오프셋은 프로듀서가 쓰는 Kafka 파티션 오프셋과 별개다. 소스는 커넥터가 정의한 `sourcePartition`과 `sourceOffset`으로 원본 파일의 진행 위치를 관리한다. 분산 워커는 이를 기본
@@ -136,5 +131,5 @@ Kafka Connect 4.3.2의 FileStream 소스로 정지·초기화·재개 절차를 
 
 ![파일 진행 위치와 재처리 범위 · 파일을 읽고 저장 대상 진행 위치 생성. 대상 파일과 저장 위치를 대조해 읽을 범위 결정.](image/30_spooldir_progress_and_replay.png)
 
-**공식
-문서** [Apache Kafka · Connector Development Guide](https://kafka.apache.org/43/kafka-connect/connector-development-guide/) · [Apache Kafka · Connect Configuration](https://kafka.apache.org/43/configuration/kafka-connect-configs/) · [Apache Kafka · Connect Offsets API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api)
+> **공식
+> 문서** [Confluent · SpoolDir Connectors](https://docs.confluent.io/kafka-connectors/spooldir/current/index.html) · [Confluent Marketplace · Kafka Connect Spooldir](https://www.confluent.io/hub/confluentinc/kafka-connect-spooldir) · [Apache Kafka · Plugin Discovery](https://kafka.apache.org/43/kafka-connect/user-guide/#plugin-discovery) · [Confluent · CSV Source Connector](https://docs.confluent.io/kafka-connectors/spooldir/current/connectors/csv_source_connector.html) · [Confluent · CSV Schema Generation](https://docs.confluent.io/kafka-connectors/spooldir/current/connectors/csv_source_connector.html) · [Apache Kafka · Connect Transformations](https://kafka.apache.org/43/kafka-connect/user-guide/#transformations) · [HTTPie · Redirected Input](https://httpie.io/docs/cli/redirected-input) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [kcat · README](https://github.com/edenhill/kcat) · [Apache Kafka · Connector Development Guide](https://kafka.apache.org/43/kafka-connect/connector-development-guide/) · [Apache Kafka · Connect Configuration](https://kafka.apache.org/43/configuration/kafka-connect-configs/) · [Apache Kafka · Connect Offsets API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api)

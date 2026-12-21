@@ -7,18 +7,12 @@
 
 ![HttpServer가 POST 요청을 등록된 핸들러에 전달하고 해당 핸들러의 스레드가 계산과 응답까지 맡는 예](image/03_dispatch_job_request_to_http_handler.png)
 
-**공식
-문서** [HttpServer](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html)
-
 ## 2. 계산 중에도 다음 요청 받기
 
 상태 조회형 API에서는 핸들러가 입력을 검사하고 작업을 수락한 뒤 작업 ID와 조회 경로를 `202 Accepted`로 보낸다. 계산은 별도 실행기에 제출한다. 제출이 거부되면 성공 응답을 보내기 전에 대기 상태를
 정리한다. 클라이언트는 `GET /jobs/{id}`로 `queued`, `running`, `succeeded`, `failed` 중 현재 상태를 읽을 수 있다. 202만으로 계산 성공을 확정할 수는 없다.
 
 ![요청 스레드가 사용자와 작업 ID를 기록하고 워커가 결과를 저장한다. 이후 상태 요청에서 소유자를 확인해 결과를 보낸다.](image/03_http_job_lifecycle.png)
-
-**공식
-문서** [RFC 9110 §15.3.3 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)
 
 ## 3. 로그인한 사용자와 결과 연결하기
 
@@ -41,9 +35,6 @@ try (var workers = Executors.newFixedThreadPool(2)) {
 
 ![요청에서 인증된 사용자와 작업 ID로 키를 만들고 같은 사용자 키에 해당하는 상태와 결과를 조회하는 흐름](image/03_store_and_read_job_by_owner_and_id.png)
 
-**공식
-문서** [ThreadLocal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html) · [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html)
-
 ## 4. 한 파일에 있어도 요청 처리와 계산을 분리하기
 
 Java에서는 요청 처리기와 워커가 같은 클래스에 있어도 진입점으로 역할을 구분할 수 있다. `handle`은 입력과 응답, `Callable.call`은 계산, `main`은 서버와 실행기 조립을 담당한다.
@@ -51,5 +42,5 @@ Java에서는 요청 처리기와 워커가 같은 클래스에 있어도 진입
 
 ![main에서 서버를 조립하고 HTTP 핸들러가 계산 작업에 위임하는 흐름과 계산을 직접 테스트하는 경로를 비교](image/03_separate_http_handler_calculation_and_direct_test.png)
 
-**공식
-문서** [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [HttpServer](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
+> **공식
+> 문서** [HttpServer](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.httpserver/com/sun/net/httpserver/HttpServer.html) · [RFC 9110 §15.3.3 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [ThreadLocal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ThreadLocal.html) · [ConcurrentHashMap](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) · [Callable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Callable.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)

@@ -10,9 +10,6 @@ Spring Framework의 IoC 컨테이너는 애플리케이션 객체를 만들고 �
 
 ![같은 OrderService 코드가 주입된 DiscountPolicy 계약을 호출해 고정액 또는 정률 할인 결과를 얻는 예시](image/01_discount_policy_contract_calls.png)
 
-**공식
-문서** [Spring Framework 6.2 · IoC와 의존관계 주입](https://docs.spring.io/spring-framework/reference/6.2/core/beans/introduction.html) · [Spring Framework 6.2 · Dependency Injection](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html)
-
 ## 2. SOLID를 주문 예제에 적용
 
 | 원칙                      | 주문 예제에서 확인할 점                                                       |
@@ -28,17 +25,14 @@ Spring Framework의 IoC 컨테이너는 애플리케이션 객체를 만들고 �
 
 ![의존관계 역전에서는 OrderService가 DiscountPolicy 계약에 의존한다. 구성 코드가 정책 구현을 선택하면 Spring IoC 컨테이너가 생성자를 통해 연결하고, 주문 실행에서는 서비스가 주입된 정책의 discountFor를 호출한다.](image/01_discount_policy_dependency_inversion.png)
 
-**공식
-문서** [Robert C. Martin · SOLID의 목적](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) · [Spring Framework 6.2 · 생성자 주입](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html)
-
 ## 3. Spring Framework와 Spring Boot
 
 Spring Framework는 컨테이너, AOP, 트랜잭션, 웹 기능 등을 제공한다. Spring Boot는 클래스패스와 설정을 바탕으로 필요한 구성을 자동 적용하고, 애플리케이션을 실행할 수 있는 기본 구성을
 제공한다. 도메인 객체를 연결하는 원리는 Boot의 자동 설정을 사용하는 경우에도 같다.
 
-[02번 문서](02_modeling_orders_and_discount_policies.md)에서 할인 정책의 계약과 주문 처리 흐름을 순수 Java로 구성한다.
+할인 정책의 계약과 주문 처리 흐름을 순수 Java로 구성한다.
 
 ![Spring Boot가 클래스패스와 설정 및 기존 빈 조건에 따라 자동 설정을 적용하고 Spring 컨테이너가 빈을 생성하고 연결하는 흐름](image/01_boot_auto_configuration_and_spring_container.png)
 
-**공식
-문서** [Spring Framework 6.2 · 개요](https://docs.spring.io/spring-framework/reference/6.2/overview.html) · [Spring Boot 3.5 · 자동 설정](https://docs.spring.io/spring-boot/3.5/reference/using/auto-configuration.html) · [Spring Boot 3.5 · 자동 설정 조건](https://docs.spring.io/spring-boot/3.5/reference/features/developing-auto-configuration.html)
+> **공식
+> 문서** [Spring Framework 6.2 · IoC와 의존관계 주입](https://docs.spring.io/spring-framework/reference/6.2/core/beans/introduction.html) · [Spring Framework 6.2 · Dependency Injection](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html) · [Robert C. Martin · SOLID의 목적](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html) · [Spring Framework 6.2 · 생성자 주입](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html) · [Spring Framework 6.2 · 개요](https://docs.spring.io/spring-framework/reference/6.2/overview.html) · [Spring Boot 3.5 · 자동 설정](https://docs.spring.io/spring-boot/3.5/reference/using/auto-configuration.html) · [Spring Boot 3.5 · 자동 설정 조건](https://docs.spring.io/spring-boot/3.5/reference/features/developing-auto-configuration.html)

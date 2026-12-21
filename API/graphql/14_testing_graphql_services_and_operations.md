@@ -1,13 +1,13 @@
 # Testing GraphQL Services and Operations
 
 단위 테스트는 배치·인가 같은 서비스 동작을, GraphQL 연산 테스트는 SDL·검증·resolver 연결과 응답 모양을 확인한다. HTTP·WebSocket 계층은 실제 전송을 포함한 검사를 별도로
-둔다. [Node.js 24 · Test Runner](https://nodejs.org/download/release/v24.5.0/docs/api/test.html) · [Apollo Server · Integration Testing](https://www.apollographql.com/docs/apollo-server/testing/testing) · [Apollo Server · Subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions)
+둔다.
 
 ## 1. Node 테스트 러너와 격리된 Prisma DB를 사용한다
 
 다음 코드를 blog.test.mjs로 저장한다. 별도의 DATABASE_URL=file:./test.db에 migrate deploy와 generate를 실행한 뒤 node --test blog.test.mjs로
 실행한다. 단위 테스트는 작성자 순서를, 연산 테스트는 공개 글·본인 글·인가 오류·같은 시각의 커서 경계를
-검증한다. [Node.js 24 · Test Runner](https://nodejs.org/download/release/v24.5.0/docs/api/test.html) · [Prisma ORM 6 · Migrate Workflows](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/development-and-production) · [Apollo Server · Integration Testing](https://www.apollographql.com/docs/apollo-server/testing/testing) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3) · [Relay · GraphQL Cursor Connections](https://relay.dev/graphql/connections.htm)
+검증한다.
 
 ```javascript
 // blog.test.mjs
@@ -107,4 +107,7 @@ test("blog operations preserve authorization and cursor order", async () => {
 
 executeOperation에 contextValue를 주입하면 HTTP 컨텍스트 함수는 거치지 않는다. 토큰 헤더를 처리하는 HTTP 테스트와, 실제 WebSocket에서 연결·구독·이벤트·종료를 확인하는
 테스트를 별도로
-둔다. [Apollo Server · Integration Testing](https://www.apollographql.com/docs/apollo-server/testing/testing) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [graphql-ws · Protocol](https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md) · [Apollo Server · Subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions)
+둔다.
+
+> **공식
+> 문서** [Node.js 24 · Test Runner](https://nodejs.org/download/release/v24.5.0/docs/api/test.html) · [Apollo Server · Integration Testing](https://www.apollographql.com/docs/apollo-server/testing/testing) · [Apollo Server · Subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions) · [Prisma ORM 6 · Migrate Workflows](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/development-and-production) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3) · [Relay · GraphQL Cursor Connections](https://relay.dev/graphql/connections.htm) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [graphql-ws · Protocol](https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md)

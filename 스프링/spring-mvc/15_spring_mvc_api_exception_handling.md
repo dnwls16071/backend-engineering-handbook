@@ -3,7 +3,7 @@
 ## 1. 예외가 HTTP 응답으로 바뀌는 위치
 
 Spring MVC는 `HandlerExceptionResolver` 체인에 예외를 전달한다. 기본 구성의 각 리졸버는 아래 역할을 맡는다. 처리되지 않은
-예외는 [서블릿 컨테이너의 오류 처리](14_servlet_exception_dispatch_and_error_pages.md)로 이어질 수 있다.
+예외는 서블릿 컨테이너의 오류 처리로 이어질 수 있다.
 
 | 리졸버                              | 역할                                                                           |
 |-------------------------------------|--------------------------------------------------------------------------------|
@@ -15,9 +15,6 @@ Spring MVC는 `HandlerExceptionResolver` 체인에 예외를 전달한다. 기�
 애플리케이션에 있으면 적용할 패키지나 컨트롤러 타입을 지정할 수 있다.
 
 ![DispatcherServlet이 컨트롤러 예외를 HandlerExceptionResolver 체인에 넘기고 처리 가능한 리졸버가 오류 응답을 만드는 흐름](image/15_mvc_exception_resolver_chain.png)
-
-**공식
-문서** [Spring Framework 6.2 · 예외 리졸버](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/exceptionhandlers.html) · [Spring Framework 6.2 · @ExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html)
 
 ## 2. ProblemDetail로 오류 응답 작성하기
 
@@ -54,16 +51,13 @@ public class NoteApiErrors {
 API 핸들러에서 메모를 찾지 못했을 때 `NoteMissingException`을 던지면 이 어드바이스가 `404` 오류 본문을 만든다. 내부 예외 메시지나 사용자 입력 원문은 노출 범위를 검토한 뒤 응답에
 넣는다.
 
-**공식
-문서** [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · 오류 응답](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html)
-
 ## 3. 공통 요청 오류 묶기
 
 Spring MVC의 표준 예외도 같은 형식으로 반환하려면 `ResponseEntityExceptionHandler`를 상속하는 `@ControllerAdvice`를 둘 수 있다. JSON을 읽지 못한
-경우, [Bean Validation 제약 위반](11_spring_mvc_bean_validation.md), 리소스를 찾지 못한 경우를 구분하면 클라이언트가 요청을 고치거나 다른 동작을 선택할 수 있다. 미디어
+경우, Bean Validation 제약 위반, 리소스를 찾지 못한 경우를 구분하면 클라이언트가 요청을 고치거나 다른 동작을 선택할 수 있다. 미디어
 타입과 응답 본문 모양도 HTTP 상태 코드와 함께 검증한다.
 
 ![JSON 읽기와 DTO 검증의 서로 다른 예외를 ResponseEntityExceptionHandler 기반 조언이 공통 오류 응답 형식으로 바꾸는 흐름](image/15_standard_mvc_errors_to_problem_details.png)
 
-**공식
-문서** [Spring Framework 6.2 · ResponseEntityExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html)
+> **공식
+> 문서** [Spring Framework 6.2 · 예외 리졸버](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/exceptionhandlers.html) · [Spring Framework 6.2 · @ExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · 오류 응답](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html) · [Spring Framework 6.2 · ResponseEntityExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html)

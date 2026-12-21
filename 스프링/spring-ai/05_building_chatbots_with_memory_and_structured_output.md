@@ -1,6 +1,6 @@
 # Building Spring AI Chatbots with Memory and Structured Output
 
-[04번 채팅 앱](04_building_chat_apis_with_openai_and_ollama.md)에 대화 메모리, CLI, 동기·스트리밍 REST 호출, 고객 문의 긴급도 분류를 추가한다. 대화 흐름과
+Java 17, Spring Boot 4.1.0, Spring AI 2.0.2 기반 채팅 앱에 대화 메모리, CLI, 동기·스트리밍 REST 호출, 고객 문의 긴급도 분류를 추가한다. 대화 흐름과
 분류는 서로 다른 `ChatClient`를 쓴다.
 
 ## 1. Chat Options와 프롬프트 패턴
@@ -23,9 +23,6 @@
 각 패턴의 효과는 같은 평가 문의 집합으로 비교한다.
 
 ![프로파일 기본 옵션에 요청별 모델 옵션을 추가하고 역할과 출력 규칙을 구성해 같은 평가 질문으로 비교하는 흐름](image/05_chat_options_and_prompt_policy.png)
-
-**공식
-문서** [Spring AI · Chat Model과 옵션](https://docs.spring.io/spring-ai/reference/2.0/api/chatmodel.html) · [OpenAI · 프롬프트 설계](https://developers.openai.com/api/docs/guides/prompt-engineering)
 
 ## 2. 대화별 메모리를 적용한 서비스
 
@@ -96,9 +93,6 @@ class SupportChat {
 
 `entity(Triage.class)`는 응답을 Java 타입으로 변환한다. 모델이 분류 예시를 잘 따르는지는 긴급도별 테스트 문의로 평가한다. 실패한 변환과 응답 검증 오류는 호출부의 오류 계약으로 처리한다.
 
-**공식
-문서** [Spring AI · Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI · 구조화 출력 변환기](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)
-
 ## 3. CLI와 REST에서 같은 서비스 호출
 
 ```java
@@ -166,5 +160,5 @@ REST 앱에서는 `ollama`나 `openai`만 활성화한다. 동일한 `conversati
 
 ![CLI 또는 REST가 같은 채팅 서비스의 대화 ID를 넘기고 다른 ID에 이전 주문 번호가 섞이지 않는지 검증하는 흐름](image/05_shared_cli_rest_conversation_id.png)
 
-**공식
-문서** [Spring AI · Chat Memory](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc) · [Spring Boot 4.1 · 프로파일](https://docs.spring.io/spring-boot/4.1/reference/features/profiles.html)
+> **공식
+> 문서** [Spring AI · Chat Model과 옵션](https://docs.spring.io/spring-ai/reference/2.0/api/chatmodel.html) · [OpenAI · 프롬프트 설계](https://developers.openai.com/api/docs/guides/prompt-engineering) · [Spring AI · Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI · 구조화 출력 변환기](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [Spring AI · Chat Memory](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chat-memory.adoc) · [Spring Boot 4.1 · 프로파일](https://docs.spring.io/spring-boot/4.1/reference/features/profiles.html)

@@ -12,9 +12,6 @@
 
 통신 구간의 보호와 요청 신원에 대한 접근 결정을 비교했다.
 
-**공식
-문서** [Istio · Understanding TLS Configuration](https://istio.io/latest/docs/ops/configuration/traffic-management/tls-configuration/) · [Istio · Security](https://istio.io/latest/docs/concepts/security/) · [Istio · Secure Gateways](https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/) · [Istio · RequestAuthentication](https://istio.io/latest/docs/reference/config/security/request_authentication/) · [Istio · AuthorizationPolicy](https://istio.io/latest/docs/reference/config/security/authorization-policy/)
-
 ## 2. PeerAuthentication과 업스트림 TLS 선택
 
 `PeerAuthentication`은 워크로드가 받는 연결에 대한 mTLS 요구를 정의한다. Sidecar에서 `PERMISSIVE`는 평문과 mTLS를 허용하며 `STRICT`는 mTLS를 요구한다. 반대로
@@ -25,9 +22,6 @@ Ambient에서는 `ztunnel` 사이의 HBONE 연결에 mTLS가 포함된다. 공�
 거치지 않는 연결을 제한할 수 있다고 설명한다. 인증과 인가의 적용 범위는 데이터 평면 모드와 정책을 집행하는 구성 요소에 맞춰 확인한다.
 
 ![PeerAuthentication과 업스트림 TLS 선택 · 앱이 대상 서비스에 요청. 수신 쪽 PeerAuthentication이 허용하는 모드와 대조.](image/22_inbound_mtls_and_upstream_tls.png)
-
-**공식
-문서** [Istio · PeerAuthentication](https://istio.io/latest/docs/reference/config/security/peer_authentication/) · [Istio · Understanding TLS Configuration](https://istio.io/latest/docs/ops/configuration/traffic-management/tls-configuration/) · [Istio · DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [Istio · Ambient Overview](https://istio.io/latest/docs/ambient/overview/) · [Istio · Use Layer 7 features](https://istio.io/latest/docs/ambient/usage/l7-features/)
 
 ## 3. cert-manager에서 발급하는 게이트웨이 인증서와 메시 인증서
 
@@ -41,9 +35,6 @@ Gateway API에 맞춰 확인한다.
 
 ![cert-manager에서 발급하는 게이트웨이 인증서와 메시 인증서 · 게이트웨이 인증서 또는 메시 발급 경로 구성. 공개 진입점과 워크로드 간 신뢰 관계를 각각 확인.](image/22_gateway_and_mesh_certificate_paths.png)
 
-**공식
-문서** [cert-manager · Annotated Gateway resource](https://cert-manager.io/docs/usage/gateway/) · [Istio · Secure Gateways](https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/) · [cert-manager · Securing Istio Service Mesh](https://cert-manager.io/docs/usage/istio-csr/) · [Istio · Security](https://istio.io/latest/docs/concepts/security/)
-
 ## 4. JWT 검증과 접근 허용 규칙
 
 `RequestAuthentication`은 선택한 HTTP 트래픽 처리 지점에서 JWT 규칙을 적용한다. `issuer`, 필요한 `audiences`, 서명 검증용 JWKS 등의 설정으로 토큰의 발급자와 대상
@@ -56,5 +47,5 @@ waypoint나 게이트웨이를 지나는지 확인한다.
 
 ![JWT 검증과 접근 허용 규칙 · 토큰을 포함한 API 요청 제출. AuthorizationPolicy에서 조건을 만족한 요청만 전달.](image/22_jwt_validation_then_authorization.png)
 
-**공식
-문서** [Istio · RequestAuthentication](https://istio.io/latest/docs/reference/config/security/request_authentication/) · [Istio · AuthorizationPolicy](https://istio.io/latest/docs/reference/config/security/authorization-policy/) · [Istio · JWT Token Authorization](https://istio.io/latest/docs/tasks/security/authorization/authz-jwt/) · [Istio · Security](https://istio.io/latest/docs/concepts/security/) · [Istio · Use Layer 7 features](https://istio.io/latest/docs/ambient/usage/l7-features/)
+> **공식
+> 문서** [Istio · Understanding TLS Configuration](https://istio.io/latest/docs/ops/configuration/traffic-management/tls-configuration/) · [Istio · Security](https://istio.io/latest/docs/concepts/security/) · [Istio · Secure Gateways](https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/) · [Istio · RequestAuthentication](https://istio.io/latest/docs/reference/config/security/request_authentication/) · [Istio · AuthorizationPolicy](https://istio.io/latest/docs/reference/config/security/authorization-policy/) · [Istio · PeerAuthentication](https://istio.io/latest/docs/reference/config/security/peer_authentication/) · [Istio · DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [Istio · Ambient Overview](https://istio.io/latest/docs/ambient/overview/) · [Istio · Use Layer 7 features](https://istio.io/latest/docs/ambient/usage/l7-features/) · [cert-manager · Annotated Gateway resource](https://cert-manager.io/docs/usage/gateway/) · [cert-manager · Securing Istio Service Mesh](https://cert-manager.io/docs/usage/istio-csr/) · [Istio · JWT Token Authorization](https://istio.io/latest/docs/tasks/security/authorization/authz-jwt/)

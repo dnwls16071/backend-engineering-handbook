@@ -22,9 +22,6 @@ Namespace를 생성한 직후에는 기본적으로 Namespace 사이의 Pod 통�
 
 ![Namespace로 서비스 리소스의 범위를 정한다 · 대상 Namespace에 앱 리소스 요청. PV처럼 클러스터 범위인 리소스를 별도로 확인.](image/17_namespace_resource_scope.png)
 
-**공식
-문서** [Kubernetes Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) · [Kubernetes ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes 멀티테넌시](https://kubernetes.io/docs/concepts/security/multi-tenancy/) · [Kubernetes ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/)
-
 ## 2. ConfigMap이 변경되면 앱의 설정 읽기 방식을 확인한다
 
 | Pod에서 사용하는 방식            | ConfigMap 변경 뒤의 동작                                                                                                     |
@@ -34,18 +31,15 @@ Namespace를 생성한 직후에는 기본적으로 Namespace 사이의 Pod 통�
 | `subPath`로 마운트한 파일        | 기존 컨테이너의 단일 파일 마운트에는 ConfigMap 변경이 전달되지 않는다.                                                       |
 
 ConfigMap API에 새 값이 보이는 시점과 컨테이너의 파일에 보이는 시점 사이에는 kubelet 동기화 및 캐시 전파 시간이 있다. 환경변수 주입과 파일 마운트 방법은 기존 문서에서 확인할 수
-있다. [ConfigMap과 Secret으로 실행 설정 분리하기](05_understanding_k8s_via_app_features_configmap_secret.md)
+있다.
 
 ![ConfigMap이 변경되면 앱의 설정 읽기 방식을 확인한다 · 값을 변경. subPath 갱신 제한과 앱의 재로딩 여부 확인.](image/17_configmap_update_and_application_reload.png)
-
-**공식
-문서** [Kubernetes ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/#mounted-configmaps-are-updated-automatically)
 
 ## 3. PVC의 바인딩, 동시 접근과 데이터 보존을 확인한다
 
 Pod는 PVC를 통해 저장소를 사용한다. PVC는 용량, 접근 모드, StorageClass 등을 요청하고, PV는 해당 요청에 연결될 저장소를 표현한다. StorageClass의 프로비저너가 동적 생성을 지원하면
 PVC에 맞는 저장소와 PV를 만들 수 있다. `storageClassName`을 생략한 PVC에는 기본 StorageClass가 적용될 수 있다. `WaitForFirstConsumer`인 클래스에서는 PVC를
-사용하는 Pod가 생기기 전까지 PVC가 `Pending`일 수 있다. [PV와 PVC](12_pv_and_pvc.md)
+사용하는 Pod가 생기기 전까지 PVC가 `Pending`일 수 있다.
 
 | 접근 모드                   | 지원되는 마운트 범위                                                                                                           |
 |:----------------------------|:-------------------------------------------------------------------------------------------------------------------------------|
@@ -55,16 +49,13 @@ PVC에 맞는 저장소와 PV를 만들 수 있다. `storageClassName`을 생략
 | `ReadWriteOncePod` (`RWOP`) | 클러스터 전체에서 한 Pod만 읽기·쓰기로 마운트할 수 있다. Kubernetes v1.29부터 안정 기능이며, 지원하는 CSI 드라이버가 필요하다. |
 
 접근 모드는 PVC와 PV의 매칭에 쓰이며 실제 지원 범위는 드라이버에 따라 달라진다. 읽기 전용을 적용하려면 Pod의 마운트 설정과 저장소 권한도 확인한다. 공유 파일에 여러 Pod가 쓰는 경우 앱이 동시 쓰기의
-정합성을 관리해야 한다. [PV·PVC, Deployment, Service, HPA로 앱 운영하기](06_understanding_k8s_via_app_features_core_resources.md)
+정합성을 관리해야 한다.
 
 볼륨 문제가 생기면 `lab_kubectl get pvc -n service-lab`에서 `STATUS`, `VOLUME`, `STORAGECLASS`를 확인한다. `Pending`이 지속되면 PVC와 Pod의
 `describe` 이벤트에서 프로비저닝·스케줄링 실패를 확인한다. `Bound`인 경우 연결된 PV의 `persistentVolumeReclaimPolicy`를 조회한다. `Retain`은 PVC 해제 후 저장
 자원을 보존하며, `Delete`는 지원되는 프로비저너에서 PV와 실제 저장소 삭제까지 이어진다. 반환 정책과 데이터 보존 계획을 먼저 확인하고, 바인딩이나 마운트 문제는 PVC를 유지한 채 진단한다.
 
 ![PVC의 바인딩, 동시 접근과 데이터 보존을 확인한다 · 스토리지 조건과 바인딩 시점 지정. PVC 삭제 시 PV 반환 정책으로 데이터 보존 여부 확인.](image/17_pvc_bind_mount_and_reclaim.png)
-
-**공식
-문서** [Kubernetes Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes PV 접근 모드](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) · [Kubernetes PV 반환 정책](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming) · [Kubernetes StorageClass 바인딩 모드](https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode)
 
 ## 4. Probe로 기동, 요청 수신과 재시작 조건을 설정한다
 
@@ -76,12 +67,9 @@ PVC에 맞는 저장소와 PV를 만들 수 있다. `storageClassName`을 생략
 
 일시적으로 외부 의존 서비스에 연결할 수 없을 때는 Readiness를 통해 요청 유입을 줄일 수 있다. Liveness에는 교착처럼 해당 컨테이너의 재시작으로 회복할 수 있는 상태를 사용한다. 검사 주기와 연속
 실패 횟수는 기동 시간과 일시적인 응답 지연을 고려해 설정한다. Service의 `publishNotReadyAddresses`가 기본값인 경우 EndpointSlice의 `conditions.ready`로 일반
-트래픽 대상 여부를 관찰할 수 있다. [Pod Probe 설정과 운영 예시](04_probe.md)
+트래픽 대상 여부를 관찰할 수 있다.
 
 ![Probe로 기동, 요청 수신과 재시작 조건을 설정한다 · startup 이후 readiness·liveness 확인. liveness 실패는 재시작 조건에 사용.](image/17_probes_and_endpoint_readiness.png)
-
-**공식
-문서** [Kubernetes Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/) · [Kubernetes EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions)
 
 ## 5. CPU·메모리의 requests와 limits를 관찰한다
 
@@ -94,8 +82,6 @@ Pod에 맞는 노드가 없다면 `lab_kubectl describe pod -n service-lab`에�
 느리다면 CPU 제한으로 인한 스로틀링과 Probe 타임아웃을 함께 살핀다. 재시작이 반복되면 `Last State`의 종료 사유와 Probe 실패 이벤트를 함께 확인한다.
 
 ![CPU·메모리의 requests와 limits를 관찰한다 · CPU·메모리 요청량 및 상한 지정. CPU 제어와 메모리 부족 종료의 신호를 구분.](image/17_watch_cpu_memory_requests_and_limits.png)
-
-**공식 문서** [Kubernetes Pod·컨테이너 자원 관리](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 
 ## 6. 실습에서 설정 반영과 Service 대상 변화를 확인한다
 
@@ -244,9 +230,6 @@ lab_kubectl delete -n service-lab pod/web service/web configmap/web-config
 
 ![실습에서 ConfigMap의 MESSAGE가 v2로 바뀌면 실행 중인 환경변수는 v1을 유지하고 일반 마운트 파일은 전파 뒤 v2로 바뀐다. Readiness 실패는 EndpointSlice 준비 조건을 바꾸고 Liveness 연속 실패는 같은 Pod의 컨테이너를 재시작시킨다.](image/17_configuration_and_probe_lab_observations.png)
 
-**공식
-문서** [Kubernetes Probe 구성 실습](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes ConfigMap 갱신](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
-
 ## 7. Pod를 교체한 뒤에도 PVC의 파일이 남는지 확인한다
 
 `lab_kubectl get storageclass`에서 기본 StorageClass와 동적 프로비저너를 확인한다. 기본 클래스가 없으면 사용할 클래스 이름을 PVC의 `spec.storageClassName`에
@@ -298,5 +281,5 @@ PVC가 `Bound`이고 마지막 출력이 `persisted`인지 확인한다. 실습 
 
 ![Pod를 교체한 뒤에도 PVC의 파일이 남는지 확인한다 · 마운트된 볼륨에 파일 쓰기. 이전 파일이 그대로 읽히는지 확인.](image/17_read_persistent_file_after_pod_replacement.png)
 
-**공식
-문서** [Kubernetes · Persistent Volume 구성 실습](https://kubernetes.io/docs/tasks/configure-pod-container/configure-persistent-volume-storage/) · [Kubernetes · PV 반환 정책](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming)
+> **공식
+> 문서** [Kubernetes Namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) · [Kubernetes ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes Persistent Volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes 멀티테넌시](https://kubernetes.io/docs/concepts/security/multi-tenancy/) · [Kubernetes ResourceQuota](https://kubernetes.io/docs/concepts/policy/resource-quotas/) · [Kubernetes ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/#mounted-configmaps-are-updated-automatically) · [Kubernetes Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes PV 접근 모드](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) · [Kubernetes PV 반환 정책](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming) · [Kubernetes StorageClass 바인딩 모드](https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode) · [Kubernetes Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/) · [Kubernetes EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions) · [Kubernetes Pod·컨테이너 자원 관리](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) · [Kubernetes Probe 구성 실습](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes ConfigMap 갱신](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes · Persistent Volume 구성 실습](https://kubernetes.io/docs/tasks/configure-pod-container/configure-persistent-volume-storage/) · [Kubernetes · PV 반환 정책](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming)

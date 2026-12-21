@@ -104,3 +104,6 @@
 
 - [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html): 맥락·자극·응답·측정으로 품질 시나리오를 표현하고 분석 방법을 정하는 기준을 설명한다.
 - [ISO/IEC 25023:2016 — Measurement of system and software product quality](https://www.iso.org/standard/35747.html): 측정 방법과 시스템 맥락에 따라 정해야 하는 평가 수준을 구분한다.
+
+> **공식
+> 문서** [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html) · [ISO/IEC 25023:2016 — Measurement of system and software product quality](https://www.iso.org/standard/35747.html)

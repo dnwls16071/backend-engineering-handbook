@@ -5,7 +5,7 @@ Avro payload를 담는다. JDBC Sink의 `AvroConverter`는 그 ID로 Schema Regi
 
 ## 1. Schema Registry 실행과 Avro 메시지 왕복
 
-[01번 Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)의 `compose.yaml` 옆에
+Kafka 브로커용 `compose.yaml` 옆에
 `compose.registry.yaml`을 둔다. Registry는 Kafka의 `kafka:29092`를 사용하고 단일 브로커 실습에서는 내부 `_schemas` 토픽의 복제 계수를 `1`로 설정한다. 호스트의
 `curl`은 `127.0.0.1:8081`, 다른 Compose 서비스는 `schema-registry:8081`을 사용한다.
 
@@ -49,9 +49,6 @@ curl -fsS "$registry/subjects/$topic-value/versions/latest" | jq '{subject, vers
 
 ![Schema Registry 실행과 Avro 메시지 왕복 · writer schema를 등록하고 ID 확인. 조회한 스키마로 바이너리를 해석.](image/36_avro_schema_id_round_trip.png)
 
-**공식
-문서** [Confluent · Avro 콘솔 실습](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html) · [Confluent · Kafka Connect with Schema Registry](https://docs.confluent.io/platform/current/schema-registry/connect.html) · [Confluent · Docker Image Configuration](https://docs.confluent.io/platform/current/installation/docker/config-reference.html) · [Confluent · Schema Registry Configuration](https://docs.confluent.io/platform/current/schema-registry/installation/config.html) · [Confluent · Schema Registry 컨테이너에서 CLI 실행](https://github.com/confluentinc/agent-skills/blob/main/skills/kafka-streams-programming/references/docker-compose.md)
-
 ## 2. Subject, 버전, Connect 스키마
 
 기본 `TopicNameStrategy`는 키와 값을 각각 `<topic>-key`, `<topic>-value` subject에 등록한다. Subject에는 스키마 버전과 유효 호환성 정책이 있다. Kafka
@@ -69,15 +66,12 @@ CDC에서 키의 Avro 스키마를 바꾸면 직렬화된 키 바이트와 파�
 
 ![Subject, 버전, Connect 스키마 · Connect 스키마를 subject의 Avro 버전으로 관리. subject의 버전과 전송된 스키마 ID를 구분.](image/36_subject_versions_and_connect_schema.png)
 
-**공식
-문서** [Confluent · Subject Name Strategy and Wire Format](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html) · [Confluent · Schema Registry API](https://docs.confluent.io/platform/current/schema-registry/develop/api.html) · [Confluent · Kafka Connect Converters](https://docs.confluent.io/platform/current/connect/userguide.html) · [Confluent · Connect와 스키마](https://docs.confluent.io/platform/current/schema-registry/connect.html)
-
 ## 3. 호환성 허용과 거부 확인
 
 `BACKWARD`는 새 reader schema가 직전 writer schema의 데이터를 읽을 수 있는지 검사한다. `FORWARD`는 기존 reader가 새 writer의 데이터를 읽는 방향이다. `FULL`은
 두 방향을 모두 검사하고, `*_TRANSITIVE`는 모든 이전 버전을 검사한다. `BACKWARD`일 때 `default: null`인 nullable 필드를 추가하면 새 reader는 이전 데이터의 누락 필드를
 `null`로 채울 수 있다. 기본값 없이 필수 필드를 추가하면 이전 데이터에 그 값을 채울 방법이
-없다. [14번 Avro 스키마 변경](14_evolving_kafka_event_schemas_with_avro.md#2-호환성-방향과-배포-순서)
+없다.
 
 매번 별도 subject에 `BACKWARD`를 적용한다. 두 후보를 v1에 대해 검사한 뒤 허용된 후보만 등록하고, 거부된 후보를 등록하려고 하면 HTTP `409`가 오는지 확인한다. Registry 전체 정책과
 CDC 토픽 subject는 기존 설정으로 운영할 수 있다.
@@ -114,14 +108,10 @@ CDC 토픽 subject는 기존 설정으로 운영할 수 있다.
 
 ![호환성 허용과 거부 확인 · 호환 가능한 스키마 후보 검사. subject 설정에 따른 허용과 거부 비교.](image/36_test_registry_compatibility_decisions.png)
 
-**공식
-문서** [Confluent · Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) · [Apache Avro · Schema Resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) · [Confluent · Schema Registry API](https://docs.confluent.io/platform/current/schema-registry/develop/api.html)
-
 ## 4. Debezium Source와 JDBC Sink에 Avro 적용
 
-[38번 PostgreSQL CDC 실습의 준비 및 등록 절](38_capturing_postgresql_changes_with_debezium_and_jdbc_sink.md#2-postgresql과-connect-준비)
-에서 PostgreSQL과 JDBC 플러그인을 준비하고 `pg-source.json`, `pg-sink.json`을 만든다. 워커는 `127.0.0.1:18084`에서
-접속한다. [08번 FileStream 실습](08_building_and_operating_kafka_connect_pipelines.md#4-docker에서-분산-워커-실행하기)의 Connect REST는
+PostgreSQL CDC를 구성하려면 PostgreSQL과 JDBC 플러그인을 준비하고 `pg-source.json`, `pg-sink.json`을 만든다. 워커는 `127.0.0.1:18084`에서
+접속한다. FileStream 워커의 Connect REST는
 `18083`이다. Debezium 이미지에 Confluent converter와 의존 JAR을 추가해야 한다. Debezium의 설치 목록에 따라 호환되는 버전의 JAR을 `plugins/avro/`에 모으고
 다음을 `compose.avro-connect.yaml`에 저장한다.
 
@@ -190,5 +180,5 @@ pg_sink_sql -c 'SELECT id, status FROM public.orders_pg38_avro WHERE id = 36;'
 
 ![Debezium Source와 JDBC Sink에 Avro 적용 · 소스 Converter가 writer schema 확인. 싱크가 같은 Registry로 해석해 대상 DB에 적용.](image/36_avro_connect_source_to_sink.png)
 
-**공식
-문서** [Debezium · Confluent Schema Registry 설치](https://debezium.io/documentation/reference/3.7/configuration/avro.html#deploying-confluent-schema-registry-with-debezium-containers) · [Debezium · Connect 이미지 플러그인 경로](https://github.com/debezium/container-images/blob/main/connect-base/3.7/Dockerfile) · [Confluent · Connect Converter 설정](https://docs.confluent.io/platform/current/schema-registry/connect.html) · [Debezium · PostgreSQL Connector Properties](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-connector-properties) · [Confluent · Avro 콘솔 실습](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html) · [Confluent · JDBC Sink Upsert](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)
+> **공식
+> 문서** [Confluent · Avro 콘솔 실습](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html) · [Confluent · Kafka Connect with Schema Registry](https://docs.confluent.io/platform/current/schema-registry/connect.html) · [Confluent · Docker Image Configuration](https://docs.confluent.io/platform/current/installation/docker/config-reference.html) · [Confluent · Schema Registry Configuration](https://docs.confluent.io/platform/current/schema-registry/installation/config.html) · [Confluent · Schema Registry 컨테이너에서 CLI 실행](https://github.com/confluentinc/agent-skills/blob/main/skills/kafka-streams-programming/references/docker-compose.md) · [Confluent · Subject Name Strategy and Wire Format](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html) · [Confluent · Schema Registry API](https://docs.confluent.io/platform/current/schema-registry/develop/api.html) · [Confluent · Kafka Connect Converters](https://docs.confluent.io/platform/current/connect/userguide.html) · [Confluent · Connect와 스키마](https://docs.confluent.io/platform/current/schema-registry/connect.html) · [Confluent · Schema Evolution and Compatibility](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) · [Apache Avro · Schema Resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) · [Debezium · Confluent Schema Registry 설치](https://debezium.io/documentation/reference/3.7/configuration/avro.html#deploying-confluent-schema-registry-with-debezium-containers) · [Debezium · Connect 이미지 플러그인 경로](https://github.com/debezium/container-images/blob/main/connect-base/3.7/Dockerfile) · [Confluent · Connect Converter 설정](https://docs.confluent.io/platform/current/schema-registry/connect.html) · [Debezium · PostgreSQL Connector Properties](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-connector-properties) · [Confluent · JDBC Sink Upsert](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)

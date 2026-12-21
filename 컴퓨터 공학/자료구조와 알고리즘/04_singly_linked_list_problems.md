@@ -16,11 +16,11 @@
 
 `[3,1,3,2,1]`에서 첫 등장만 남기려면 `seen`과 직전 보존 노드를 유지한다. 이미 본 값이면 이전 노드의 next를 현재의 다음으로 잇고, 새 값이면 보존 노드를 전진시킨다. 결과는 `[3,1,2]`
 다. 해시가 고르게 분산되면 기대 O(n) 시간, 서로 다른 값 수만큼 공간이 든다. 리스트 객체에 tail·size가 있으면 최종 보존 노드와 개수도
-반영한다. [Open Data Structures §3.1 · SLList](https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html) · [HashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html) · [Python · set and frozenset](https://docs.python.org/3.15/library/stdtypes.html#set-types-set-frozenset)
+반영한다. [Open Data Structures §3.1 · SLList](https://opendatastructures.org/ods-java/3_1_SLList_Singly_Linked_Li.html)
 
 노드가 비트 1 → 0 → 1을 담고 있으면 왼쪽부터 `result = 2 * result + bit`로 누적한다. 값은 차례로 1, 2, 5가 된다. Java `int`·`long`은 범위가 정해져 있어 긴
 입력이면 `BigInteger`를 고려한다. Python `int`는 자릿수가 늘어나므로 매우 큰 수의 산술 비용까지 분석할 때는 비트 길이도 입력에
-포함한다. [Convert Binary Number in a Linked List](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/) · [Java 21 · BigInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html) · [Python · 내장 자료형](https://docs.python.org/3.15/library/stdtypes.html)
+포함한다. [Convert Binary Number in a Linked List](https://leetcode.com/problems/convert-binary-number-in-a-linked-list-to-integer/)
 
 ## 3. 순서를 보존하는 분할과 부분 뒤집기
 
@@ -81,3 +81,6 @@ assert not has_cycle(a)
 b.next = a
 assert has_cycle(a)
 ```
+
+> **공식
+> 문서** [HashSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashSet.html) · [Python · set and frozenset](https://docs.python.org/3.15/library/stdtypes.html#set-types-set-frozenset) · [Java 21 · BigInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigInteger.html) · [Python · 내장 자료형](https://docs.python.org/3.15/library/stdtypes.html)

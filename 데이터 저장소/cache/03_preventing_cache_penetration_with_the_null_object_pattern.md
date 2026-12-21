@@ -41,11 +41,14 @@ Spring Boot 예제에서는 Service Layer가 Redis를 먼저 조회하고, 캐�
 
 - 같은 미존재 키가 반복되고 가능한 키 수가 제한적이면 Null Object가 간단한 해법이다. TTL은 신규 데이터가 조회되기까지 허용할 지연을 기준으로 잡는다.
 - 캐시 용량은 TTL 동안 유입되는 서로 다른 미존재 키 수와 항목당 메모리 사용량을 기준으로 가늠한다. 입력 범위가 넓으면 입력 검증으로 줄일 수 있는 키 범위부터 확인한다.
-- 서로 다른 미존재 키가 계속 들어오고 유효 키 집합을 유지할 수 있다면, [Bloom Filter](04_bloom_filter_fundamentals.md)로 해당 키의 포함 가능성을 먼저 확인할 수 있다.
+- 서로 다른 미존재 키가 계속 들어오고 유효 키 집합을 유지할 수 있다면, Bloom Filter로 해당 키의 포함 가능성을 먼저 확인할 수 있다.
 
-## 공식 문서
+**출처별 확인 항목**
 
-- Redis 캐시의 null 값 저장 여부와 TTL 설정을
-  설명한다. [Spring Data Redis 3.5 캐시 설정](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html)
-- HTTP 404처럼 대상이 없다는 응답을 별도 TTL로 캐싱하는
-  사례다. [Google Cloud CDN Negative Caching](https://docs.cloud.google.com/cdn/docs/using-negative-caching)
+- **Spring Data Redis 3.5 캐시 설정** Redis 캐시의 null 값 저장 여부와 TTL 설정을
+  설명한다.
+- **Google Cloud CDN Negative Caching** HTTP 404처럼 대상이 없다는 응답을 별도 TTL로 캐싱하는
+  사례다.
+
+> **공식
+> 문서** [Spring Data Redis 3.5 캐시 설정](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Google Cloud CDN Negative Caching](https://docs.cloud.google.com/cdn/docs/using-negative-caching)

@@ -29,9 +29,6 @@
 
 ![Spring Batch 5.2에서 멀티스레드 청크와 파티션과 비동기 Processor의 트랜잭션 위치를 비교하는 흐름](image/16_spring_batch_52_parallel_transaction_owners.png)
 
-**공식
-문서** [Spring Batch 5.2 · Scaling and Parallel Processing](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [AsyncItemProcessor API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/integration/async/AsyncItemProcessor.html) · [AsyncItemWriter API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/integration/async/AsyncItemWriter.html) · [SynchronizedItemStreamReader API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/support/SynchronizedItemStreamReader.html)
-
 ## 2. Spring Batch 6.x에서 바뀐 실행 경계
 
 6.x의 새 `ChunkOrientedStep`에서 Multi-threaded Step의 Reader와 Writer는 Step 스레드에서 순차 실행되고, Processor가 워커에서 병렬로 실행된다. 이 워커 또한
@@ -42,18 +39,12 @@ Step 스레드에 묶인 청크 트랜잭션에 참여하지 않는다. 버전 �
 워커에서 청크 전체를 처리해야 하면 6.x의 Local Chunking을 검토할 수 있다. 이 경우 위임된 청크 처리기가 트랜잭션과 Retry·Skip 정책을 책임진다. 기존 Multi-threaded Step을
 옮길 때에는 DB 커밋 위치, Reader 상태, 재시작 범위를 같은 장애 시나리오로 다시 확인한다.
 
-**공식
-문서** [Spring Batch 6 · New Concurrency Model](https://github.com/spring-projects/spring-batch/blob/v6.0.3/spring-batch-docs/modules/ROOT/pages/whatsnew.adoc) · [Spring Batch 6 · Scaling and Parallel Processing](https://github.com/spring-projects/spring-batch/blob/v6.0.3/spring-batch-docs/modules/ROOT/pages/scalability.adoc) · [Spring Batch 6.0.3 병렬 처리](https://github.com/spring-projects/spring-batch/blob/v6.0.3/spring-batch-docs/modules/ROOT/pages/scalability.adoc) · [Spring Batch 5.2 병렬 처리](https://docs.spring.io/spring-batch/reference/5.2/scalability.html)
-
 ## 3. 처리량과 정합성을 함께 검증하기
 
 같은 입력으로 초당 처리량, 청크 지연, 커넥션 풀 대기, 워커 큐를 비교한다. 특정 워커의 처리 실패를 재현하고 재실행 뒤 누락·중복과 완료 상태를 조회한다. 출력 순서가 업무 계약이면 병렬 실행에 맡기지 않고
 결과를 별도로 정렬한다. 스레드 수를 늘릴 때는 DB 커넥션, 잠금 경합, 외부 호출 한도가 수용하는 동시성을 넘지 않게 한다.
 
-관련
-문서 [Spring Batch Parallel Processing](10_spring_batch_parallel_processing.md) · [Spring Batch Execution Metadata and Transaction Boundaries](13_spring_batch_execution_metadata_and_transaction_boundaries.md)
-
 ![동일 입력에서 처리량과 자원 대기를 비교하고 특정 워커 실패 뒤 재시작 결과의 누락과 중복을 검사하는 흐름](image/16_parallel_load_and_restart_verification.png)
 
-**공식
-문서** [Spring Batch 5.2 · Scaling and Parallel Processing](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2 · Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Scaling and Parallel Processing](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [AsyncItemProcessor API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/integration/async/AsyncItemProcessor.html) · [AsyncItemWriter API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/integration/async/AsyncItemWriter.html) · [SynchronizedItemStreamReader API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/support/SynchronizedItemStreamReader.html) · [Spring Batch 6 · New Concurrency Model](https://github.com/spring-projects/spring-batch/blob/v6.0.3/spring-batch-docs/modules/ROOT/pages/whatsnew.adoc) · [Spring Batch 6 · Scaling and Parallel Processing](https://github.com/spring-projects/spring-batch/blob/v6.0.3/spring-batch-docs/modules/ROOT/pages/scalability.adoc) · [Spring Batch 6.0.3 병렬 처리](https://github.com/spring-projects/spring-batch/blob/v6.0.3/spring-batch-docs/modules/ROOT/pages/scalability.adoc) · [Spring Batch 5.2 병렬 처리](https://docs.spring.io/spring-batch/reference/5.2/scalability.html) · [Spring Batch 5.2 · Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html)

@@ -5,9 +5,6 @@
 
 ![3월 8~9일 종일 일정의 종료 날짜 경계와 뉴욕 금요일 정오 반복 시리즈의 원래 발생 및 이동 후 UTC 슬롯](image/22_calendar_all_day_and_recurring_slots.png)
 
-**공식
-문서** [Google Calendar Concepts](https://developers.google.com/workspace/calendar/api/concepts/events-calendars) · [Google Calendar Events Resource](https://developers.google.com/workspace/calendar/api/v3/reference/events) · [Google Calendar 기간 필터](https://developers.google.com/workspace/calendar/api/v3/reference/events/list) · [Google Calendar 반복 발생과 예외](https://developers.google.com/workspace/calendar/api/guides/recurringevents)
-
 ## 1. 논리 모델과 종일 일정
 
 일정에는 캘린더, 일정 ID, 표시 제목, 일정 종류, 시작과 종료가 있다. 종일 일정은 날짜로 저장하고 시각 일정은 시간대가 있는 시각으로 해석한다. Google Calendar API의 `start.date`와
@@ -39,9 +36,6 @@ WHERE calendar_id = 10
 
 ![논리 모델과 종일 일정 · 종일 일정의 시작 날짜와 제외되는 종료 날짜 저장. 조회 기간과 겹치는 날짜 슬롯 반환.](image/22_store_all_day_event_as_date_interval.png)
 
-**공식
-문서** [Google Calendar Events Resource](https://developers.google.com/workspace/calendar/api/v3/reference/events) · [Events List Filters](https://developers.google.com/workspace/calendar/api/v3/reference/events/list)
-
 ## 2. 반복 규칙과 서로 의존하는 속성
 
 반복 시리즈는 시작 날짜 또는 지역 시각, 지속 시간이나 종료, 반복 규칙, 시각 일정의 시간대, 개별 예외를 함께 해석한다. 예를 들어 뉴욕에서 매주 금요일 낮 12시에 시작하는 일정은 서머타임 전후에 서로 다른
@@ -57,9 +51,6 @@ Google Calendar API에서는 변경된 발생도 `recurringEventId`와 `original
 원래 발생을 식별하면 예외를 덮어쓸 때 문제가 생긴다.
 
 ![반복 규칙과 서로 의존하는 속성 · 시작 시각·표준 시간대·반복 규칙 전달. 조회 기간에 포함될 발생 목록 반환.](image/22_expand_recurring_rules_and_apply_exceptions.png)
-
-**공식
-문서** [Google Calendar Recurring Events](https://developers.google.com/workspace/calendar/api/guides/recurringevents) · [RFC 5545 iCalendar](https://www.rfc-editor.org/rfc/rfc5545.html) · [RFC 5545 · 반복 규칙](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10)
 
 ## 3. 렌더링 모델 · 조회 기간의 발생을 슬롯으로 표현
 
@@ -94,5 +85,5 @@ ORDER BY starts_at_utc, series_id, original_start_utc;
 
 ![렌더링 모델 · 조회 기간의 발생을 슬롯으로 표현 · 조회 대상 기간을 전달. 종일 날짜 슬롯과 시간 있는 표시 슬롯 반환.](image/22_render_occurrences_as_windowed_slots.png)
 
-**공식
-문서** [Google Calendar 반복 발생과 예외](https://developers.google.com/workspace/calendar/api/guides/recurringevents) · [Google Calendar 기간 필터](https://developers.google.com/workspace/calendar/api/v3/reference/events/list)
+> **공식
+> 문서** [Google Calendar Concepts](https://developers.google.com/workspace/calendar/api/concepts/events-calendars) · [Google Calendar Events Resource](https://developers.google.com/workspace/calendar/api/v3/reference/events) · [Google Calendar 기간 필터](https://developers.google.com/workspace/calendar/api/v3/reference/events/list) · [Google Calendar 반복 발생과 예외](https://developers.google.com/workspace/calendar/api/guides/recurringevents) · [Events List Filters](https://developers.google.com/workspace/calendar/api/v3/reference/events/list) · [Google Calendar Recurring Events](https://developers.google.com/workspace/calendar/api/guides/recurringevents) · [RFC 5545 iCalendar](https://www.rfc-editor.org/rfc/rfc5545.html) · [RFC 5545 · 반복 규칙](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.10)

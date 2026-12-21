@@ -34,9 +34,6 @@ try (var input = java.nio.file.Files.newInputStream(path)) {
 **참고
 자료** [C++ 작업 초안 · 객체 수명](https://eel.is/c++draft/basic.life) · [C++ 작업 초안 · 블록 변수 수명](https://eel.is/c++draft/stmt.dcl) · [C++ 작업 초안 · unique_ptr 소멸자](https://eel.is/c++draft/unique.ptr.single.dtor) · [C++ 작업 초안 · unique_ptr](https://eel.is/c++draft/unique.ptr)
 
-**공식
-문서** [JVMS 21 §2.1](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.1) · [JVMS 21 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JDK 21 HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [JVMS 21 §2.5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5.3) · [JDK 21 참조와 도달 가능성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html) · [JLS 21 §14.20.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.3)
-
 ## 2. JVM의 구성요소와 실행 흐름
 
 JDK의 `javac`가 Java 소스를 `.class` 파일로 컴파일한다. JVM은 클래스 파일을 로드하고 링크한 다음, 초기화 조건을 충족할 때 초기화한다. 런타임 데이터 영역을 사용해 메서드 명령을 실행한다.
@@ -56,9 +53,6 @@ JDK의 `javac`가 Java 소스를 `.class` 파일로 컴파일한다. JVM은 클�
 HotSpot은 인터프리터로 바이트코드를 실행하고, 실행 빈도와 프로파일 정보를 바탕으로 JIT(Just-In-Time) 컴파일을 적용할 수 있다. 해석과 컴파일의 전환은 HotSpot의 실행 전략이다.
 
 GC는 도달 가능성 등을 바탕으로 힙 공간을 회수한다. JVM 명세는 특정 수집 알고리즘이나 객체 헤더 배치를 지정하지 않는다. 비교할 때는 JDK 버전과 선택한 수집기를 함께 기록한다.
-
-**공식
-문서** [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JVMS 21 §2.1](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.1) · [JVMS 21 §5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html) · [JVMS 21 §2.5–2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JDK 21 HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [JDK 21 ClassLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html) · [JVMS 21 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JVMS 21 §2.5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5.3) · [JVMS 21 §2.13](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.13)
 
 ## 3. .class 파일과 Java 바이트코드 읽기
 
@@ -92,9 +86,6 @@ javap -c -v Sum
 
 이 메서드의 `iload_0`과 `iload_1`은 두 지역 변수 슬롯의 값을 피연산자 스택에 올린다. `iadd`는 두 값을 꺼내 합을 올리고, `ireturn`은 정수 결과를 호출자에게 반환한다. `javap`
 출력의 `0`, `1` 같은 번호는 명령의 바이트 오프셋이다.
-
-**공식
-문서** [JVMS 21 §4.1](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.1) · [JVMS 21 §4.7.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.3) · [JDK 21 javap](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html) · [JVMS 21 §4.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.4) · [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JVMS 21 §6.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html#jvms-6.5)
 
 ## 4. 클래스 로더와 로딩·링크·초기화
 
@@ -145,9 +136,6 @@ java InitOrder
 정적 초기화가 실패하면 최초 요청의 `ExceptionInInitializerError`와 이후 같은 클래스에 대한 `NoClassDefFoundError`가 함께 보일 수 있다. 최초 실패 로그에서 예외의 원인을
 확인한다.
 
-**공식
-문서** [JVMS 21 §5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html) · [JDK 21 ClassLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html) · [JVMS 21 §5.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.4) · [JVMS 21 §5.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.5) · [JLS 21 §12.4.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.1)
-
 ## 5. JVM 런타임 데이터 영역
 
 JVM 명세는 영역이 스레드 사이에서 공유되는지와 어떤 데이터를 다루는지 정의한다. HotSpot의 메모리 주소 배치와 크기는 구현과 설정에 따라 달라진다.
@@ -171,9 +159,6 @@ JVM 스택이 허용 범위를 넘으면 `StackOverflowError`가 발생한다. �
 HotSpot에서 Metaspace는 네이티브 메모리에서 클래스 메타데이터를 관리한다. 메서드 영역은 JVM 명세의 개념이며, Metaspace를 그 영역 전체의 물리적 배치로 간주할 수 없다. `jcmd`의
 `GC.heap_info`로 힙을 확인하고, JVM 시작 시 NMT를 활성화한 경우 `VM.native_memory summary`로 HotSpot 내부 메모리 사용량을 구분한다.
 
-**공식
-문서** [JVMS 21 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JVMS 21 §2.13](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.13) · [JDK 21 클래스 메타데이터](https://docs.oracle.com/en/java/javase/21/gctuning/other-considerations.html) · [JDK 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [JDK 21 Native Memory Tracking](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html)
-
 ## 6. JVM 스택과 메서드 호출 프레임
 
 메서드가 호출되면 실행 스레드에 프레임이 생기고, 호출이 정상 반환하거나 예외로 끝나면 프레임이 제거된다. 프레임에는 지역 변수 배열, 피연산자 스택과 현재 메서드가 속한 타입의 런타임 상수 풀 참조가 있다.
@@ -194,9 +179,6 @@ HotSpot에서 Metaspace는 네이티브 메모리에서 클래스 메타데이�
 
 현재 메서드에 맞는 예외 처리기가 없으면 호출이 비정상 종료되고 JVM은 호출자에서 처리기를 찾는다. 깊은 호출에서 `StackOverflowError`가 보이면 반복되는 프레임과 종료 조건을 먼저 확인한다.
 HotSpot에서 플랫폼 스레드의 스택 크기를 바꿀 때는 `-Xss`와 스레드 수가 메모리에 미치는 영향을 함께 고려한다.
-
-**공식
-문서** [JVMS 21 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JVMS 21 §6.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html#jvms-6.5) · [JDK 21 javap](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html) · [JVMS 21 §2.10](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.10) · [JVMS 21 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JDK 21 java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html)
 
 ## 7. JVM 힙 할당과 GC 관측
 
@@ -223,5 +205,5 @@ jcmd <pid> GC.heap_info
 예시의 `512m`는 실행 옵션을 보여 주기 위한 값이다. 원인을 좁힐 때는 로그의 수집 전후 힙 사용량과 애플리케이션 지연을 함께 기록한다. `GC.heap_info`는 접근 가능한 JVM의 한 시점 힙 정보를
 확인하는 명령이다.
 
-**공식
-문서** [JVMS 21 §2.5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5.3) · [JDK 21 G1 수집기](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html) · [Oracle HotSpot GC 백서 · 세대 수집](https://www.oracle.com/technetwork/java/javase/tech/memorymanagement-whitepaper-1-150020.pdf) · [JDK 21 java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [JDK 21 Native Memory Tracking](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html) · [JDK 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)
+> **공식
+> 문서** [JVMS 21 §2.1](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.1) · [JVMS 21 §2.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JDK 21 HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/21/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [JVMS 21 §2.5.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5.3) · [JDK 21 참조와 도달 가능성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ref/package-summary.html) · [JLS 21 §14.20.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.3) · [JDK 21 javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JVMS 21 §5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html) · [JVMS 21 §2.5–2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.5) · [JDK 21 ClassLoader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ClassLoader.html) · [JVMS 21 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JVMS 21 §2.13](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.13) · [JVMS 21 §4.1](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.1) · [JVMS 21 §4.7.3](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.3) · [JDK 21 javap](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html) · [JVMS 21 §4.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.4) · [JVMS 21 §6.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html#jvms-6.5) · [JVMS 21 §5.4](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.4) · [JVMS 21 §5.5](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-5.html#jvms-5.5) · [JLS 21 §12.4.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4.1) · [JDK 21 클래스 메타데이터](https://docs.oracle.com/en/java/javase/21/gctuning/other-considerations.html) · [JDK 21 jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [JDK 21 Native Memory Tracking](https://docs.oracle.com/en/java/javase/21/vm/native-memory-tracking.html) · [JVMS 21 §2.10](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.10) · [JDK 21 java 명령](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [JDK 21 G1 수집기](https://docs.oracle.com/en/java/javase/21/gctuning/garbage-first-g1-garbage-collector1.html) · [Oracle HotSpot GC 백서 · 세대 수집](https://www.oracle.com/technetwork/java/javase/tech/memorymanagement-whitepaper-1-150020.pdf)

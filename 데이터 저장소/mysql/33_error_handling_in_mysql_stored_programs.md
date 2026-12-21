@@ -5,9 +5,6 @@
 
 ![start_job 프로시저의 조건부 UPDATE 성공 경로와 0행 변경 시 SIGNAL, EXIT 핸들러의 ROLLBACK 및 RESIGNAL 경로](image/33_error_handling_in_mysql_stored_programs.png)
 
-**공식
-문서** [MySQL DECLARE HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html) · [명시적 업무 오류](https://dev.mysql.com/doc/refman/8.4/en/signal.html) · [기존 오류의 재전달](https://dev.mysql.com/doc/refman/8.4/en/resignal.html) · [START TRANSACTION의 암시적 커밋](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html)
-
 ## 트랜잭션을 소유하는 프로시저 예제
 
 다음 예제에서는 호출자가 열린 트랜잭션 없이 프로시저를 호출한다. `START TRANSACTION`은 이미 열려 있는 트랜잭션을 암시적으로 커밋하므로, 호출자가 트랜잭션을 관리하는 구조에서는 프로시저의 시작·종료
@@ -43,5 +40,5 @@ DELIMITER ;
 
 ![트랜잭션을 소유하는 프로시저 예제 · 진단 구문을 쓰는 예제의 프로시저를 열린 트랜잭션 없이 호출. RESIGNAL로 원래 오류를 호출자에게 전달.](image/33_rollback_and_resignal_from_procedure_handler.png)
 
-**공식
-문서** [암시적 커밋](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html) · [mysql 클라이언트 명령](https://dev.mysql.com/doc/refman/8.4/en/mysql-commands.html) · [MySQL SIGNAL](https://dev.mysql.com/doc/refman/8.4/en/signal.html) · [MySQL RESIGNAL](https://dev.mysql.com/doc/refman/8.4/en/resignal.html) · [MySQL GET DIAGNOSTICS](https://dev.mysql.com/doc/refman/8.4/en/get-diagnostics.html) · [MySQL DECLARE HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)
+> **공식
+> 문서** [MySQL DECLARE HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html) · [명시적 업무 오류](https://dev.mysql.com/doc/refman/8.4/en/signal.html) · [기존 오류의 재전달](https://dev.mysql.com/doc/refman/8.4/en/resignal.html) · [START TRANSACTION의 암시적 커밋](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html) · [암시적 커밋](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html) · [mysql 클라이언트 명령](https://dev.mysql.com/doc/refman/8.4/en/mysql-commands.html) · [MySQL SIGNAL](https://dev.mysql.com/doc/refman/8.4/en/signal.html) · [MySQL RESIGNAL](https://dev.mysql.com/doc/refman/8.4/en/resignal.html) · [MySQL GET DIAGNOSTICS](https://dev.mysql.com/doc/refman/8.4/en/get-diagnostics.html)

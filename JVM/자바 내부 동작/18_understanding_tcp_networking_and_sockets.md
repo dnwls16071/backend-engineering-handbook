@@ -15,9 +15,6 @@
 
 각 계층은 자기 헤더를 추가하고, 라우터는 나가는 링크에 맞춰 프레임을 새로 만든다.
 
-**공식
-문서** [RFC 1122 §1.1.3](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [JDK 21 Socket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html) · [RFC 9293 §2.2](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 9293 §2.2, §3.1](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.1) · [RFC 894](https://www.rfc-editor.org/rfc/rfc894.html) · [RFC 9293 §3.7](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.7)
-
 ## 2. 가정용 공유기와 인터넷 연결
 
 노트북이 가정의 Wi-Fi에 접속하면 단말은 LAN의 구성원이 된다. 전형적인 IPv4 구성에서 DHCP 서버는 단말에 주소를 임대하고, 서브넷 마스크, 기본 라우터, DNS 서버 주소를 옵션으로 내려준다. 이
@@ -34,9 +31,6 @@
 단말로 되돌린다. 방화벽은 연결 상태와 규칙을 바탕으로 통과 여부를 결정한다. IPv6에서는 라우터 광고와 SLAAC 또는 DHCPv6를 사용하는 구성이 가능하며, 주소 변환 없이도 IPv6 방화벽이 외부에서 시작한
 연결을 정책에 따라 필터링할 수 있다.
 
-**공식
-문서** [RFC 2131 §1, §3.1](https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1) · [RFC 2132 §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html#section-3.3) · [RFC 1034 §2.4](https://www.rfc-editor.org/rfc/rfc1034.html#section-2.4) · [RFC 3022 §2.2](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) · [RFC 6092 §3.3](https://www.rfc-editor.org/rfc/rfc6092.html#section-3.3) · [RFC 1034 §2.4, §5.2](https://www.rfc-editor.org/rfc/rfc1034.html#section-5.2) · [RFC 1122 §3.3.1](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1) · [RFC 1918 §3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3) · [RFC 7084 §4.3](https://www.rfc-editor.org/rfc/rfc7084.html#section-4.3)
-
 ## 3. 소켓과 연결 생명주기
 
 소켓은 통신을 위해 애플리케이션이 사용하는 끝점이다. Java의 `ServerSocket`은 `bind()`로 로컬 주소와 포트에 묶여 새 연결을 기다리고, `accept()`는 연결마다 별도의 `Socket`을
@@ -48,9 +42,6 @@
 ![ServerSocket은 로컬 포트에 바인딩하고 accept 호출마다 별도의 Socket을 반환한다. 연결별 소켓을 닫아도 다음 연결은 수락할 수 있고, 리스너를 닫으면 대기 중인 accept가 예외로 끝난다.](image/18_socket_listener_and_sessions.png)
 
 리스너와 연결별 Socket은 수명과 닫는 주체가 각각 다르다.
-
-**공식
-문서** [JDK 21 ServerSocket.bind와 accept](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#bind(java.net.SocketAddress,int)) · [JDK 21 Socket.connect와 스트림](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#connect(java.net.SocketAddress,int)) · [JDK 21 ServerSocket.accept](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#accept()) · [JDK 21 ServerSocket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#close()) · [JDK 21 Socket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#close())
 
 ## 4. 포트 바인딩과 연결 식별
 
@@ -67,9 +58,6 @@
 TCP에서 연결은 `(로컬 IP, 로컬 포트, 원격 IP, 원격 포트)`로 구분한다. 예를 들어 서버가 `127.0.0.1:19090` 하나에서 들어도 클라이언트의 포트가 `51001`과 `51002`라면 서로 다른
 연결이다. 프로토콜이 TCP로 고정이라는 전제를 풀면 프로토콜까지 포함한 5개 값으로 통신을 구분한다.
 
-**공식
-문서** [RFC 6335 §6](https://www.rfc-editor.org/rfc/rfc6335.html#section-6) · [JDK 21 InetSocketAddress](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetSocketAddress.html) · [JDK 21 BindException](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/BindException.html) · [RFC 9293 §3.9.1.1](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.9.1.1) · [RFC 6056 §2.2](https://www.rfc-editor.org/rfc/rfc6056.html#section-2.2) · [JDK 21 ServerSocket.bind](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#bind(java.net.SocketAddress,int)) · [JDK 21 ServerSocket.getLocalPort](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#getLocalPort())
-
 ## 5. TCP 연결 수립과 바이트 스트림
 
 보통 클라이언트가 `SYN`을 보내고 서버가 `SYN+ACK`로 응답한 뒤 클라이언트가 `ACK`를 보낸다. 이 3방향 핸드셰이크에서 양쪽은 초기 순서 번호를 알리고 상대가 보낸 번호를 확인한다. 연결이 성립하면 각
@@ -81,9 +69,6 @@ TCP에서 연결은 `(로컬 IP, 로컬 포트, 원격 IP, 원격 포트)`로 �
 
 정상 종료에서 한쪽은 자신의 송신 방향을 `FIN`으로 닫을 수 있고, 상대 방향은 계속 열려 있을 수 있다. Java에서 `shutdownOutput()`을 호출하면 앞서 쓴 데이터 뒤에 TCP의 정상적인 송신
 종료가 이어진다. 상대가 앞선 바이트를 모두 읽으면 입력 스트림에 EOF가 나타난다. 송신을 닫은 쪽도 상대의 응답을 읽을 수 있다.
-
-**공식
-문서** [RFC 9293 §2.2](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 9293 §3.5](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5) · [RFC 9293 §3.6.1](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6.1) · [JDK 21 Socket.shutdownOutput](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#shutdownOutput()) · [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read())
 
 ## 6. 소켓 프로그래밍에서 자주 생기는 문제
 
@@ -101,5 +86,5 @@ TCP에서 연결은 `(로컬 IP, 로컬 포트, 원격 IP, 원격 포트)`로 �
 - **재시도와 중복 처리**. 클라이언트가 응답을 잃으면 서버에서 이미 요청을 처리했는지 모를 수 있다. TCP 재전송은 전송 계층의 기능이다. 부작용이 있는 애플리케이션 요청을 다시 보낼 때는 멱등 연산이나 요청
   ID를 사용한 중복 제거처럼 재시도의 의미를 별도로 정의한다.
 
-**공식
-문서** [RFC 9293 §3.7](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.7) · [JDK 21 Socket.setSoTimeout](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#setSoTimeout(int)) · [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [JDK 21 DataInputStream.readFully](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInputStream.html#readFully(byte%5B%5D)) · [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read()) · [JDK 21 Socket.getInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#getInputStream()) · [JDK 21 Socket.connect](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#connect(java.net.SocketAddress,int)) · [JDK 21 Socket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#close()) · [JDK 21 ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [RFC 9293 §2.2](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2)
+> **공식
+> 문서** [RFC 1122 §1.1.3](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [JDK 21 Socket](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html) · [RFC 9293 §2.2](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 9293 §2.2, §3.1](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.1) · [RFC 894](https://www.rfc-editor.org/rfc/rfc894.html) · [RFC 9293 §3.7](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.7) · [RFC 2131 §1, §3.1](https://www.rfc-editor.org/rfc/rfc2131.html#section-3.1) · [RFC 2132 §3.3, §3.5, §3.8](https://www.rfc-editor.org/rfc/rfc2132.html#section-3.3) · [RFC 1034 §2.4](https://www.rfc-editor.org/rfc/rfc1034.html#section-2.4) · [RFC 3022 §2.2](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) · [RFC 6092 §3.3](https://www.rfc-editor.org/rfc/rfc6092.html#section-3.3) · [RFC 1034 §2.4, §5.2](https://www.rfc-editor.org/rfc/rfc1034.html#section-5.2) · [RFC 1122 §3.3.1](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.3.1) · [RFC 1918 §3](https://www.rfc-editor.org/rfc/rfc1918.html#section-3) · [RFC 7084 §4.3](https://www.rfc-editor.org/rfc/rfc7084.html#section-4.3) · [JDK 21 ServerSocket.bind와 accept](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#bind(java.net.SocketAddress,int)) · [JDK 21 Socket.connect와 스트림](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#connect(java.net.SocketAddress,int)) · [JDK 21 ServerSocket.accept](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#accept()) · [JDK 21 ServerSocket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#close()) · [JDK 21 Socket.close](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#close()) · [RFC 6335 §6](https://www.rfc-editor.org/rfc/rfc6335.html#section-6) · [JDK 21 InetSocketAddress](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetSocketAddress.html) · [JDK 21 BindException](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/BindException.html) · [RFC 9293 §3.9.1.1](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.9.1.1) · [RFC 6056 §2.2](https://www.rfc-editor.org/rfc/rfc6056.html#section-2.2) · [JDK 21 ServerSocket.bind](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#bind(java.net.SocketAddress,int)) · [JDK 21 ServerSocket.getLocalPort](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/ServerSocket.html#getLocalPort()) · [RFC 9293 §3.5](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.5) · [RFC 9293 §3.6.1](https://www.rfc-editor.org/rfc/rfc9293.html#section-3.6.1) · [JDK 21 Socket.shutdownOutput](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#shutdownOutput()) · [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read()) · [JDK 21 Socket.setSoTimeout](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#setSoTimeout(int)) · [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [JDK 21 DataInputStream.readFully](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInputStream.html#readFully(byte%5B%5D)) · [JDK 21 Socket.getInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#getInputStream()) · [JDK 21 Socket.connect](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/Socket.html#connect(java.net.SocketAddress,int)) · [JDK 21 ThreadPoolExecutor](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)

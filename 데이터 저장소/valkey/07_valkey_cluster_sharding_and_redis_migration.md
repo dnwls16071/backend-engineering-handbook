@@ -5,7 +5,7 @@ Valkey Cluster는 키를 여러 프라이머리에 분산하고, 각 프라이�
 ## 1. Docker에서 6노드 클러스터 만들기
 
 3개 프라이머리와 프라이머리당 레플리카 1개를 구성한다. 이 실습에서는 노드 사이의 슬롯 이동과 주소 안내가 동작하도록 모두 같은 Docker 네트워크에 두고, 클라이언트도 컨테이너 내부에서 실행한다. 명령 포트와
-노드 간 Cluster Bus가 서로 닿아야 한다. [Cluster 튜토리얼](https://valkey.io/topics/cluster-tutorial/)
+노드 간 Cluster Bus가 서로 닿아야 한다.
 
 ```bash
 docker network create valkey-cluster-lab
@@ -32,7 +32,7 @@ docker exec valkey-c1 valkey-cli CLUSTER NODES
 
 키는 16,384개 슬롯 중 하나에 배정된다. Cluster는 슬롯별로 담당 프라이머리를 관리한다. 일반 클라이언트가 틀린 노드에 명령을 보내면 `MOVED`와 슬롯 소유 노드 주소를 받는다. Cluster를
 지원하는 클라이언트는 슬롯 정보를 갱신하고 다시 요청한다. 슬롯 이동 중 `ASK`를 받으면 해당 요청을 대상 노드에 `ASKING`과 함께 보내고, 그 응답만으로 슬롯 소유자를 바꾸지
-않는다. [Cluster specification](https://valkey.io/topics/cluster-spec/)
+않는다.
 
 ```bash
 docker exec valkey-c1 valkey-cli CLUSTER KEYSLOT 'cart:{42}:item'
@@ -69,11 +69,11 @@ docker exec valkey-c1 valkey-cli --cluster check valkey-c1:6379
 ```
 
 Valkey 9.0부터 서버가 슬롯을 원자적으로 이동시키는 별도 기능도 제공한다. 사용 중인 제품·CLI·서비스가 어떤 방식을 지원하는지
-확인한다. [Valkey 9.0](https://valkey.io/download/9.0/) · [Cluster 사양의 슬롯 이동](https://valkey.io/topics/cluster-spec/)
+확인한다.
 
 장애 조치에서는 기존 프라이머리가 담당하던 슬롯을 레플리카가 물려받는다. 계획된 승격은 `CLUSTER NODES`와 `ROLE`로 연결이 정상인 레플리카를 확인한 뒤 그 노드에서 `CLUSTER FAILOVER`를
 실행한다. 실행 후 새 프라이머리와 슬롯 범위를 확인한다. 프라이머리 장애 시 자동 승격에는 충분한 수의 프라이머리 투표가
-필요하다. [CLUSTER FAILOVER](https://valkey.io/commands/cluster-failover/)
+필요하다.
 
 | 구성     | 선택 기준                                                                                             |
 |----------|-------------------------------------------------------------------------------------------------------|
@@ -89,7 +89,7 @@ Valkey 9.0부터 서버가 슬롯을 원자적으로 이동시키는 별도 기�
 
 8.0은 비동기 I/O 스레딩을 도입했고, 9.1은 I/O 처리 모델을 개선했다. I/O 스레드는 네트워크 처리를 분담하지만 비싼 명령이 데이터 경로를 점유하는 문제까지 해결하지는 않는다. 공개된 백만 단위 처리량은
 특정 하드웨어·연결 수·요청 크기의 벤치마크
-결과다. [Valkey 8.0](https://valkey.io/download/8.0/) · [Valkey 9.1](https://valkey.io/download/9.1/)
+결과다.
 
 임시 노드에서 스레드 1개와 4개를 같은 조건으로 비교한다. 운영 데이터가 없는 실습용 인스턴스이며 벤치마크 명령이 값을 쓴다.
 
@@ -105,7 +105,7 @@ done
 ```
 
 같은 명령 조합, 요청 크기, 동시 연결 수, 파이프라인 깊이에서 반복 측정한다. `-q`를 빼면 지연 분포도 확인할 수 있다. 별도 클라이언트에서 측정하면 네트워크와 TLS 비용을 함께 포함할 수 있다. 단일
-Hot Key, 긴 Lua, 저장 장치 병목은 각각 별도 지표로 확인한다. [Valkey benchmark](https://valkey.io/topics/benchmark/)
+Hot Key, 긴 Lua, 저장 장치 병목은 각각 별도 지표로 확인한다.
 
 ## 5. 버전 차이와 Redis 마이그레이션
 
@@ -121,9 +121,12 @@ Redis OSS 7.2 계열에서 옮길 때는 클라이언트, RDB·AOF, ACL, Lua, �
 승격하는 경로를 검토한다.
 
 전환 전 실제 명령 목록과 표본 데이터로 읽기·쓰기·TTL·장애 조치를 검사한다. 전환 후 대표 키와 만료, 애플리케이션 오류를 확인하고, 되돌릴 때 전환 이후 쓰기를 어떻게 복구할지 미리
-정한다. [Redis에서 Valkey로 마이그레이션](https://valkey.io/topics/migration/)
+정한다.
 
 ![Redis OSS 7.2 계열에서 Valkey 9.2.0으로 전환할 때 버전별 호환성과 레플리카 동기화, 전환 이후 쓰기와 복귀를 검증하는 흐름](image/07_redis_to_valkey_migration_checks.png)
 
 그림의
 근거 · [Valkey Redis migration](https://valkey.io/topics/migration/) · [Valkey 9.2 릴리스](https://valkey.io/download/9.2/)
+
+> **공식
+> 문서** [Cluster 튜토리얼](https://valkey.io/topics/cluster-tutorial/) · [Cluster specification](https://valkey.io/topics/cluster-spec/) · [Valkey Cluster specification](https://valkey.io/topics/cluster-spec/) · [Valkey Cluster tutorial](https://valkey.io/topics/cluster-tutorial/) · [Valkey CLUSTER KEYSLOT](https://valkey.io/commands/cluster-keyslot/) · [Valkey 9.0](https://valkey.io/download/9.0/) · [Cluster 사양의 슬롯 이동](https://valkey.io/topics/cluster-spec/) · [CLUSTER FAILOVER](https://valkey.io/commands/cluster-failover/) · [Valkey 9.0 릴리스](https://valkey.io/download/9.0/) · [Valkey CLUSTER FAILOVER](https://valkey.io/commands/cluster-failover/) · [Valkey 8.0](https://valkey.io/download/8.0/) · [Valkey 9.1](https://valkey.io/download/9.1/) · [Valkey benchmark](https://valkey.io/topics/benchmark/) · [7.2](https://valkey.io/download/7.2/) · [8.0](https://valkey.io/download/8.0/) · [8.1](https://valkey.io/download/8.1/) · [9.0](https://valkey.io/download/9.0/) · [9.1](https://valkey.io/download/9.1/) · [9.2](https://valkey.io/download/9.2/) · [Redis에서 Valkey로 마이그레이션](https://valkey.io/topics/migration/) · [Valkey Redis migration](https://valkey.io/topics/migration/) · [Valkey 9.2 릴리스](https://valkey.io/download/9.2/)

@@ -14,9 +14,6 @@ MySQL 8.4에서 테이블 정의를 보호하는 메타데이터 락의 대기 �
 
 ![세션 A가 공유 메타데이터 락을 보유하면 B의 ALTER가 배타 요청을 대기한다. 그 요청이 대기열에 들어간 뒤에는 같은 테이블을 조회하려는 세션 C도 기다릴 수 있다.](image/53_metadata_lock_queue_blocks_later_selects.png)
 
-**공식
-문서** [MySQL 메타데이터 락](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [온라인 DDL과 메타데이터 락](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-performance.html) · [메타데이터 대기 세션](https://dev.mysql.com/doc/refman/8.4/en/sys-schema-table-lock-waits.html)
-
 ## 2. 앞에서 열린 트랜잭션 찾기
 
 현재 실행 중인 SQL이 없어도 열린 트랜잭션은 조회한 테이블의 메타데이터 락을 보유할 수 있다. 대기 관계에서 차단 세션과 테이블을 찾고, 해당 연결의 트랜잭션과 요청 시작 시간을 대조한다.
@@ -31,9 +28,6 @@ WHERE object_schema = DATABASE();
 
 ![앞에서 열린 트랜잭션 찾기 · 대기 뷰에서 waiting_pid와 blocking_pid의 테이블을 확인. 연결 ID와 트랜잭션 시작 및 서비스 요청 시각을 대조.](image/53_find_idle_transaction_holding_metadata_lock.png)
 
-**공식
-문서** [sys.schema_table_lock_waits](https://dev.mysql.com/doc/refman/8.4/en/sys-schema-table-lock-waits.html) · [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)
-
 ## 3. lock_wait_timeout으로 DDL 대기 제한하기
 
 `lock_wait_timeout`은 메타데이터 락을 얻기까지의 대기를 제한한다. 여러 락을 각각 요청하면 문장 전체의 대기 시간은 설정값보다 길어질 수 있다. `innodb_lock_wait_timeout`은
@@ -44,9 +38,6 @@ SET SESSION lock_wait_timeout = 5;
 ```
 
 ![lock_wait_timeout으로 DDL 대기 제한하기 · 전용 배포 연결에 lock_wait_timeout을 설정. 경합으로 실패하면 차단을 조사한 뒤 배포를 재시도.](image/53_bound_ddl_metadata_lock_wait.png)
-
-**공식
-문서** [MySQL lock_wait_timeout](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_lock_wait_timeout) · [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)
 
 ## 4. 온라인 DDL 알고리즘을 명시하기
 
@@ -60,9 +51,6 @@ SET SESSION lock_wait_timeout = 5;
 동일한 테이블 정의에서 먼저 확인한다.
 
 ![온라인 DDL 알고리즘을 명시하기 · ALTER 작업에 대해 INSTANT·INPLACE·COPY의 지원 범위를 확인. 미지원은 오류로 드러나며 시작·끝의 메타데이터 락 대기도 검증.](image/53_request_ddl_algorithm_and_lock_level_explicitly.png)
-
-**공식
-문서** [InnoDB 온라인 DDL 지원표](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html) · [온라인 DDL과 메타데이터 락](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-performance.html)
 
 ## 5. 배포 전 읽기 전용 점검 SQL
 
@@ -90,5 +78,5 @@ WHERE object_schema = DATABASE();
 
 ![배포 전 읽기 전용 점검 SQL · 배포 대상 스키마의 현재 MDL과 대기 관계를 조회. 점검 뒤에도 새 대기가 생길 수 있어 배포 연결에서 제한 시간 유지.](image/53_preflight_ddl_by_reading_metadata_lock_waits.png)
 
-**공식
-문서** [Performance Schema metadata_locks](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-metadata-locks-table.html) · [sys.schema_table_lock_waits](https://dev.mysql.com/doc/refman/8.4/en/sys-schema-table-lock-waits.html)
+> **공식
+> 문서** [MySQL 메타데이터 락](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [온라인 DDL과 메타데이터 락](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-performance.html) · [메타데이터 대기 세션](https://dev.mysql.com/doc/refman/8.4/en/sys-schema-table-lock-waits.html) · [sys.schema_table_lock_waits](https://dev.mysql.com/doc/refman/8.4/en/sys-schema-table-lock-waits.html) · [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [MySQL lock_wait_timeout](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_lock_wait_timeout) · [InnoDB 온라인 DDL 지원표](https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html) · [Performance Schema metadata_locks](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-metadata-locks-table.html)

@@ -14,9 +14,6 @@
 테스트 이름은 요구사항을 담고, 단언은 실패할 때 기대값과 실제값을 보여주도록 작성한다. 여러 구조를 검사하는 복잡한 조건은 이름 있는 헬퍼나 AssertJ의 `satisfies`로 표현할 수 있다.
 `matches` 같은 불리언 조건으로 묶을 때도 무엇이 틀렸는지 알 수 있도록 실패 메시지를 검토한다.
 
-**공식
-문서** [JUnit 매개변수화 테스트](https://docs.junit.org/5.14.4/writing-tests/parameterized-classes-and-tests.html) · [AssertJ 사용 가이드](https://assertj.github.io/doc/)
-
 ## 2. HTTP 계약과 접근 권한 검사
 
 | 검증 대상 | 시나리오로 남길 내용                                                                                                             |
@@ -31,9 +28,6 @@
 
 상태 변경을 확인할 때는 이어지는 공개 조회에서 변경 결과를 검사할 수 있다. 예를 들어 생성 응답의 `Location`이 실제로 조회 가능한지 확인한다. 후속 조회가 필요한 테스트라면 준비에 쓰인 API의 실패도
 즉시 드러나도록 한다.
-
-**공식
-문서** [HTTP 응답 의미와 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html) · [Spring Security OAuth 2.0 테스트](https://docs.spring.io/spring-security/reference/servlet/test/mockmvc/oauth2.html)
 
 ## 3. 목록과 페이지네이션에서 놓치기 쉬운 사례
 
@@ -53,5 +47,5 @@
 금액은 숫자 값만 중요한지, 소수 자릿수까지 계약인지 구분한다. `BigDecimal`의 `compareTo`는 `2.0`과 `2.00`을 숫자 값으로 같게 본다. `equals`는 스케일도 비교한다. 시간은 가능한
 경우 고정된 시각을 준비하고, 실제 시각을 써야 하는 테스트에서는 요청 전후에 관측한 시각과 API가 보장하는 정밀도를 기준으로 범위를 검증한다.
 
-**공식
-문서** [JDK BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) · [JDK Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html)
+> **공식
+> 문서** [JUnit 매개변수화 테스트](https://docs.junit.org/5.14.4/writing-tests/parameterized-classes-and-tests.html) · [AssertJ 사용 가이드](https://assertj.github.io/doc/) · [HTTP 응답 의미와 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html) · [Spring Security OAuth 2.0 테스트](https://docs.spring.io/spring-security/reference/servlet/test/mockmvc/oauth2.html) · [JDK BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) · [JDK Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html)

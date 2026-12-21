@@ -14,13 +14,10 @@ Micrometer가 HTTP 요청과 JVM 상태를 계측하고, Spring Boot Actuator가
 
 ![HTTP 요청 횟수와 지속 시간, JVM 메모리 관측값이 Actuator에서 노출되어 Prometheus에 수집되는 흐름](image/05_instrument_scrape_and_query_sns_metrics.png)
 
-**공식
-문서** [Spring Boot 3.5 Actuator Metrics](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html) · [Prometheus 데이터 모델](https://prometheus.io/docs/concepts/data_model/) · [Prometheus 구성 개요](https://prometheus.io/docs/introduction/overview/)
-
 ## 2. Actuator와 Micrometer Prometheus Registry 연결하기
 
 컨테이너 빌드 실습에서 사용한 Gradle 의존성에 Prometheus Registry를
-추가한다. [컨테이너 빌드 실습](01_containerizing_spring_boot_with_jib_and_docker_compose.md)
+추가한다.
 
 ```groovy
 dependencies {
@@ -30,7 +27,7 @@ dependencies {
 ```
 
 `application.yml`에 HTTP 엔드포인트 노출과 히스토그램 설정을 추가한다. 새 태그로 이미지를 빌드해 kind에 로드하고 `sns-api` Deployment에
-반영한다. [kind 앱 배포](02_deploying_spring_boot_on_kind_with_gateway_api.md)
+반영한다.
 
 ```yaml
 management:
@@ -48,7 +45,7 @@ management:
 kubectl --context kind-sns -n sns port-forward svc/sns-api 8080:8080
 ```
 
-다른 터미널에서 앱 요청을 보낸 뒤 메트릭을 읽는다. Spring Security 설정을 직접 관리하는 앱이라면 Prometheus의 접근 권한도 확인한다. 앞 편의 Gateway는 `/api`만 라우팅하므로
+다른 터미널에서 앱 요청을 보낸 뒤 메트릭을 읽는다. Spring Security 설정을 직접 관리하는 앱이라면 Prometheus의 접근 권한도 확인한다. Gateway는 `/api`만 라우팅하므로
 수집에는 클러스터 내부 Service를 사용한다.
 
 ```bash
@@ -58,9 +55,6 @@ curl -fsS http://127.0.0.1:8080/actuator/prometheus |
 ```
 
 ![Prometheus Registry를 추가하고 히스토그램과 Actuator 노출을 설정한 뒤 클러스터 내부 경로에서 수집 응답을 확인하는 흐름](image/05_expose_actuator_registry_inside_cluster.png)
-
-**공식
-문서** [Spring Boot 3.5 Actuator Endpoints](https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html) · [Spring Boot 히스토그램 설정](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html#actuator.metrics.customizing.per-meter-properties) · [Spring Boot Actuator 보안](https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.security)
 
 ## 3. Prometheus Operator로 ServiceMonitor 등록하기
 
@@ -120,9 +114,6 @@ kubectl --context kind-sns -n monitoring port-forward svc/obs-prometheus 9090:90
 `이면 스크레이프가 성공한 것이다. 대상이 보이지 않으면 ServiceMonitor의 릴리스 라벨, Service 라벨, Service 포트 이름, EndpointSlice를 확인한다. 대상이 `DOWN`이면
 Targets 화면의 스크레이프 오류와 Actuator 응답을 확인한다.
 
-**공식
-문서** [kube-prometheus-stack 92.10.0](https://github.com/prometheus-community/helm-charts/releases/tag/kube-prometheus-stack-92.10.0) · [차트 설정](https://github.com/prometheus-community/helm-charts/blob/kube-prometheus-stack-92.10.0/charts/kube-prometheus-stack/values.yaml) · [Prometheus 차트 리소스 템플릿](https://github.com/prometheus-community/helm-charts/blob/kube-prometheus-stack-92.10.0/charts/kube-prometheus-stack/templates/prometheus/prometheus.yaml) · [ServiceMonitor API](https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.ServiceMonitor) · [Prometheus Operator의 ServiceMonitor](https://prometheus-operator.dev/docs/getting-started/design/) · [Spring Boot 3.5 Actuator Metrics](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html) · [PromQL 히스토그램 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) · [Prometheus Operator 문제 해결](https://prometheus-operator.dev/docs/platform/troubleshooting/)
-
 ## 4. Grafana에서 요청률·오류율·p95 대시보드 만들기
 
 Grafana를 포트 포워딩하고 `http://127.0.0.1:3000`에 접속한다. 기본 관리자 계정 정보는 로컬 클러스터의 `obs-grafana` Secret에 있다. Explore에서 차트가 등록한
@@ -171,9 +162,9 @@ histogram_quantile(
 )
 ```
 
-다음 단계에서 같은 메트릭으로 장애 조건을 평가하고 로그·트레이스를 확인한다. [Grafana 알림과 장애 대응](08_alerting_and_responding_to_incidents_with_grafana.md)
+다음 단계에서 같은 메트릭으로 장애 조건을 평가하고 로그·트레이스를 확인한다.
 
 ![같은 라우트의 카운터와 히스토그램 버킷을 쿼리해 Grafana에 요청률, 5xx 비율과 p95를 표시하는 흐름](image/05_plot_request_rate_error_ratio_and_p95.png)
 
-**공식
-문서** [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/) · [Grafana 대시보드 만들기](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/) · [PromQL 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/) · [Prometheus 히스토그램](https://prometheus.io/docs/practices/histograms/)
+> **공식
+> 문서** [Spring Boot 3.5 Actuator Metrics](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html) · [Prometheus 데이터 모델](https://prometheus.io/docs/concepts/data_model/) · [Prometheus 구성 개요](https://prometheus.io/docs/introduction/overview/) · [Spring Boot 3.5 Actuator Endpoints](https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html) · [Spring Boot 히스토그램 설정](https://docs.spring.io/spring-boot/3.5/reference/actuator/metrics.html#actuator.metrics.customizing.per-meter-properties) · [Spring Boot Actuator 보안](https://docs.spring.io/spring-boot/3.5/reference/actuator/endpoints.html#actuator.endpoints.security) · [kube-prometheus-stack 92.10.0](https://github.com/prometheus-community/helm-charts/releases/tag/kube-prometheus-stack-92.10.0) · [차트 설정](https://github.com/prometheus-community/helm-charts/blob/kube-prometheus-stack-92.10.0/charts/kube-prometheus-stack/values.yaml) · [Prometheus 차트 리소스 템플릿](https://github.com/prometheus-community/helm-charts/blob/kube-prometheus-stack-92.10.0/charts/kube-prometheus-stack/templates/prometheus/prometheus.yaml) · [ServiceMonitor API](https://prometheus-operator.dev/docs/api-reference/api/#monitoring.coreos.com/v1.ServiceMonitor) · [Prometheus Operator의 ServiceMonitor](https://prometheus-operator.dev/docs/getting-started/design/) · [PromQL 히스토그램 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) · [Prometheus Operator 문제 해결](https://prometheus-operator.dev/docs/platform/troubleshooting/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/) · [Grafana 대시보드 만들기](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/) · [PromQL 함수](https://prometheus.io/docs/prometheus/latest/querying/functions/) · [Prometheus 히스토그램](https://prometheus.io/docs/practices/histograms/)

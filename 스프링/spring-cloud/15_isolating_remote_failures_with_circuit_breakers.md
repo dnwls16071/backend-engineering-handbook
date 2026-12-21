@@ -11,9 +11,6 @@ Gateway가 Orders 응답을 기다리고, Orders가 Catalogs 조회를 기다린
 
 호출자는 OPEN 상태에서 원격 호출을 빠르게 거절하고, HALF_OPEN에서는 일부 시험 호출의 결과를 보고 정상 호출을 재개할지 판단한다.
 
-**공식
-문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [Circuit Breaker 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
-
 ## 2. 차단 기준과 복구 기준을 실제 호출 결과로 정한다
 
 Resilience4j는 CLOSED에서 최근 호출을 횟수 또는 시간 윈도로 집계한다. 최소 표본 수에 도달하면 실패율과 느린 호출 비율을 비교하고, 둘 중 하나가 설정한 임계값에 도달하면 OPEN으로 전환한다.
@@ -23,9 +20,6 @@ OPEN은 새 호출을 거절한다. 대기 시간이 지난 뒤 자동 전환을
 다시 OPEN으로, 둘 다 기준 미만이면 CLOSED로 돌아간다.
 
 ![최소 표본과 실패율 또는 느린 호출 비율을 기준으로 차단한 뒤 HALF_OPEN 시험 결과에 따라 상태를 전환하는 흐름](image/15_circuit_breaker_thresholds_and_probe_calls.png)
-
-**공식
-문서** [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [Circuit Breaker 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
 
 ## 3. 개별 대기와 동시 실행 수를 따로 제한한다
 
@@ -40,9 +34,6 @@ Bulkhead는 동시에 실행하는 호출 수를 제한하고, Circuit Breaker�
 
 ![Catalogs 호출의 동시 실행 수와 개별 대기 시간을 따로 제한해 Orders의 독립 호출 경로를 보호하는 예시](image/15_time_limiter_and_bulkhead.png)
 
-**공식
-문서** [AWS 호출 시간 제한과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [Resilience4j TimeLimiter](https://resilience4j.readme.io/docs/timeout) · [HTTP 멱등 요청](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [Resilience4j Bulkhead](https://resilience4j.readme.io/docs/bulkhead) · [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [Circuit Breaker 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker)
-
 ## 4. 폴백이 조회와 주문의 결과를 정확히 전달하게 한다
 
 상품 목록 화면은 제품 정책이 허용할 경우 마지막으로 확인한 목록의 시각을 표시하거나 실패한 영역만 숨길 수 있다. 주문 생성에서는 원격 결과 없이 성공 응답을 합성하면 사용자가 실제 주문 상태를 오해한다. 원인을
@@ -53,5 +44,5 @@ Bulkhead는 동시에 실행하는 호출 수를 제한하고, Circuit Breaker�
 
 ![상품 조회는 정책상 허용한 오래된 결과를 표시할 수 있고 결과가 불명확한 주문은 성공 대신 상태 확인을 안내하는 예시](image/15_fallback_read_and_write_outcomes.png)
 
-**공식
-문서** [Circuit Breaker 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) · [HTTP 멱등 요청](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [Asynchronous Request-Reply](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [CircuitBreaker 지표 수집](https://docs.spring.io/spring-cloud-circuitbreaker/reference/spring-cloud-circuitbreaker-resilience4j/collecting-metrics.html) · [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [Resilience4j Bulkhead](https://resilience4j.readme.io/docs/bulkhead)
+> **공식
+> 문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [Circuit Breaker 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) · [AWS 호출 시간 제한과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [Resilience4j TimeLimiter](https://resilience4j.readme.io/docs/timeout) · [HTTP 멱등 요청](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [Resilience4j Bulkhead](https://resilience4j.readme.io/docs/bulkhead) · [Asynchronous Request-Reply](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [CircuitBreaker 지표 수집](https://docs.spring.io/spring-cloud-circuitbreaker/reference/spring-cloud-circuitbreaker-resilience4j/collecting-metrics.html)

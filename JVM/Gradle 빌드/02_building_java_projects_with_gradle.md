@@ -21,9 +21,6 @@ gradle init --type java-application --dsl groovy --test-framework junit-jupiter 
 
 ![gradle init이 루트 설정과 Wrapper를 만들고 settings.gradle에서 :app을 포함한다. app의 소스와 테스트가 분리되고 :app:run은 진입점을, :app:build는 검증과 산출물 작업을 실행한다.](image/02_gradle_build_init_files_projects_and_task_paths.png)
 
-**공식
-문서** [Gradle · Build Init Plugin](https://docs.gradle.org/current/userguide/build_init_plugin.html) · [Gradle · Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · Application Plugin](https://docs.gradle.org/current/userguide/application_plugin.html)
-
 ## 2. 외부 라이브러리를 추가하고 실제 버전 확인하기
 
 의존성 저장소와 라이브러리는 빌드 모델에 선언한다. 아래는 저장소를 프로젝트 단위로 선언하는 빌드의 예다. 기존 프로젝트가 `settings.gradle`의 `dependencyResolutionManagement`
@@ -49,9 +46,6 @@ dependencies {
 
 ![implementation의 commons-lang3 요청이 컴파일·실행 클래스패스 해석에 참여한다. 저장소의 메타데이터로 전이 의존성과 버전을 해석하고 dependencyInsight에서 선택 이유를 확인한다.](image/02_gradle_requested_dependencies_to_resolved_classpaths.png)
 
-**공식
-문서** [Gradle · Declaring Dependencies](https://docs.gradle.org/current/userguide/declaring_dependencies.html) · [Gradle · Declaring Repositories Basics](https://docs.gradle.org/current/userguide/declaring_repositories_basics.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · Viewing Dependencies](https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html)
-
 ## 3. 초기화, 구성, 실행에서 일어나는 일
 
 1. 초기화(Initialization)에서는 설정을 읽어 빌드에 어떤 프로젝트가 포함되는지 판단한다.
@@ -61,9 +55,6 @@ dependencies {
 ![Gradle이 초기화에서 빌드 구조를 정하고, 구성에서 Task 그래프를 만든 다음 실행에서 필요한 작업을 처리한다.](image/02_gradle_build_lifecycle.png)
 
 빌드 단계별로 읽는 입력과 재사용할 수 있는 결과를 표시했다.
-
-**공식
-문서** [Gradle · Build Lifecycle](https://docs.gradle.org/current/userguide/build_lifecycle.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Avoiding Unnecessary Task Configuration](https://docs.gradle.org/current/userguide/task_configuration_avoidance.html) · [Gradle · Incremental Build](https://docs.gradle.org/current/userguide/incremental_build.html) · [Gradle · Build Cache](https://docs.gradle.org/current/userguide/build_cache.html) · [Gradle · Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html)
 
 ## 4. Daemon, 구성 캐시, 빌드 캐시의 역할
 
@@ -75,5 +66,5 @@ Daemon 재사용은 JVM과 실행 환경의 기동 비용을 줄인다. 구성 �
 
 ![Daemon은 JVM 프로세스를 재사용한다. 구성 캐시는 작업 그래프를 비롯한 구성 결과를 재사용하고 빌드 캐시는 캐시 가능한 태스크의 산출물을 재사용한다.](image/02_gradle_daemon_configuration_and_build_cache.png)
 
-**공식
-문서** [Gradle · Gradle Daemon](https://docs.gradle.org/current/userguide/gradle_daemon.html) · [Gradle · Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html) · [Gradle · Build Cache](https://docs.gradle.org/current/userguide/build_cache.html)
+> **공식
+> 문서** [Gradle · Build Init Plugin](https://docs.gradle.org/current/userguide/build_init_plugin.html) · [Gradle · Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · Application Plugin](https://docs.gradle.org/current/userguide/application_plugin.html) · [Gradle · Declaring Dependencies](https://docs.gradle.org/current/userguide/declaring_dependencies.html) · [Gradle · Declaring Repositories Basics](https://docs.gradle.org/current/userguide/declaring_repositories_basics.html) · [Gradle · Viewing Dependencies](https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html) · [Gradle · Build Lifecycle](https://docs.gradle.org/current/userguide/build_lifecycle.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Avoiding Unnecessary Task Configuration](https://docs.gradle.org/current/userguide/task_configuration_avoidance.html) · [Gradle · Incremental Build](https://docs.gradle.org/current/userguide/incremental_build.html) · [Gradle · Build Cache](https://docs.gradle.org/current/userguide/build_cache.html) · [Gradle · Configuration Cache](https://docs.gradle.org/current/userguide/configuration_cache.html) · [Gradle · Gradle Daemon](https://docs.gradle.org/current/userguide/gradle_daemon.html)

@@ -1,7 +1,7 @@
 # Spring Data JPA Querydsl Repositories and Pagination
 
 Spring Data JPA의 `JpaRepository`로 기본 저장·조회를 처리하고, DTO 검색처럼 별도 쿼리가 필요한 기능은 리포지토리 프래그먼트로 추가한다. 아래
-예제는 [03번 문서](03_querydsl_repositories_with_plain_jpa.md)의 `TaskRow`, `TaskSearchCondition`, `TaskFilters`를 사용한다.
+예제는 `TaskRow`, `TaskSearchCondition`, `TaskFilters`를 사용한다.
 
 ## 1. 프래그먼트 인터페이스와 구현 클래스
 
@@ -21,9 +21,6 @@ public interface TaskRepository extends JpaRepository<Task, Long>, TaskSearchRep
 `TaskRepository`로 기본 CRUD와 `searchPage()`를 함께 사용할 수 있다.
 
 ![Spring Data가 TaskRepository에 기본 JpaRepository와 TaskSearchRepositoryImpl을 조합하고 각 호출을 해당 구현으로 보내는 흐름](image/04_compose_crud_base_and_search_fragment.png)
-
-**공식
-문서** [Spring Data JPA 3.5 · 리포지토리 프래그먼트](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html)
 
 ## 2. 내용과 카운트 쿼리 나누기
 
@@ -92,9 +89,6 @@ public class TaskSearchRepositoryImpl implements TaskSearchRepository {
 
 ![같은 필터로 데이터와 카운트를 구성하고 페이지 내용만으로 전체 건수를 확정할 수 있는지에 따라 카운트를 실행하는 흐름](image/04_page_content_and_lazy_count_query.png)
 
-**공식
-문서** [Spring Data Commons 3.5 · PageableExecutionUtils](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/support/PageableExecutionUtils.html) · [Spring Data Commons 3.5 · 카운트 생략 조건](https://github.com/spring-projects/spring-data-commons/blob/3.5.4/src/main/java/org/springframework/data/support/PageableExecutionUtils.java)
-
 ## 3. 요청의 페이징과 정렬
 
 `GET /tasks?page=0&size=20&sort=priority,desc`는 첫 페이지에 최대 20개 결과를 요청한다. Spring MVC에서 받은 `Pageable`을 전달하면 예제의 정렬 허용 목록이
@@ -105,5 +99,5 @@ public class TaskSearchRepositoryImpl implements TaskSearchRepository {
 
 ![MVC가 페이징 요청을 Pageable로 만든 뒤 리포지토리가 허용된 정렬 필드만 조회 경로로 변환하고 ID를 동점 기준으로 넣는 흐름](image/04_bind_pageable_and_map_allowed_sort_paths.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 웹에서 Pageable과 Sort 바인딩](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.basic.paging-and-sorting) · [Querydsl 5.0 · 정렬 메타데이터](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java)
+> **공식
+> 문서** [Spring Data JPA 3.5 · 리포지토리 프래그먼트](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Data Commons 3.5 · PageableExecutionUtils](https://docs.spring.io/spring-data/jpa/reference/data-commons/3.5/api/java/org/springframework/data/support/PageableExecutionUtils.html) · [Spring Data Commons 3.5 · 카운트 생략 조건](https://github.com/spring-projects/spring-data-commons/blob/3.5.4/src/main/java/org/springframework/data/support/PageableExecutionUtils.java) · [Spring Data JPA 3.5 · 웹에서 Pageable과 Sort 바인딩](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/core-extensions.html#core.web.basic.paging-and-sorting) · [Querydsl 5.0 · 정렬 메타데이터](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-core/src/main/java/com/querydsl/core/DefaultQueryMetadata.java)

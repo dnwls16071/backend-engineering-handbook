@@ -1,13 +1,13 @@
 # Implementing Prisma Blog Resolvers and Avoiding N+1
 
 게시글을 조회한 뒤 각 작성자를 독립 쿼리로 가져오면 목록 크기에 따라 DB 호출이 늘어난다. 필드 요구가 고정이면 include, 선택에 따라 달라지면 요청별 로더를
-고려한다. [Prisma ORM 6 · Relations](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries) · [Prisma ORM 6 · Query Optimization](https://www.prisma.io/docs/orm/v6/prisma-client/queries/query-optimization-performance) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3)
+고려한다.
 
 ## 1. 블로그 CRUD resolver에서 조회 범위와 쓰기 주체를 고정한다
 
-아래를 blog-resolvers.mjs로 저장한다. 인증 컨텍스트와 DataLoader, 커서 함수는 뒤 문서에서 정의한다. 읽기는 공개 글과 현재 작성자의 글만 대상으로 한다. 수정·삭제는 소유자가 일치하는
+아래를 blog-resolvers.mjs로 저장한다. 인증 컨텍스트와 DataLoader, 커서 함수는 별도로 구현해 두어야 한다. 읽기는 공개 글과 현재 작성자의 글만 대상으로 한다. 수정·삭제는 소유자가 일치하는
 행에만 적용하고, 없는 ID와 다른 사람의 ID는 같은 코드로
-처리한다. [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [Prisma ORM 6 · Transactions](https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions)
+처리한다.
 
 ```javascript
 // blog-resolvers.mjs
@@ -84,4 +84,7 @@ export const resolvers = {
 
 읽기 경로가 작성자를 항상 필요로 한다면 findMany에 include: { author: true }를 넣고 Post.author가 읽을 값을 먼저 가져올 수 있다. include의 SQL 실행 모양은
 데이터베이스와 로딩 전략에 따라 달라질 수 있다. author를 자주 생략하는 경로는 요청별 로더로 필요한 경우에만 가져오고, 두 방식 모두 쿼리 로그로 호출 수를
-확인한다. [Prisma ORM 6 · Relations](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries) · [Prisma ORM 6 · Query Optimization](https://www.prisma.io/docs/orm/v6/prisma-client/queries/query-optimization-performance) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3)
+확인한다.
+
+> **공식
+> 문서** [Prisma ORM 6 · Relations](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries) · [Prisma ORM 6 · Query Optimization](https://www.prisma.io/docs/orm/v6/prisma-client/queries/query-optimization-performance) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [Prisma ORM 6 · Transactions](https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions)

@@ -86,3 +86,6 @@
 
 - [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html): 아키텍트의 과제와 책임, 이해관계자와의 협업 및 구현 참여를 설명한다.
 - [John Klein — Three Roles and Three Failure Patterns of Software Architects](https://www.sei.cmu.edu/blog/three-roles-and-three-failure-patterns-of-software-architects/): 생명주기에 따른 역할과 필요한 역량, 역할 불일치에서 발생하는 문제를 설명한다.
+
+> **공식
+> 문서** [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html)

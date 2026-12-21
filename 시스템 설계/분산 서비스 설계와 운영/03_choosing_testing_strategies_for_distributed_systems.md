@@ -13,8 +13,13 @@
 
 ## 2. 실패 시나리오는 관찰 가능한 결과로 표현한다
 
-타임아웃은 1회 실패 뒤 정상 응답과 지속 실패를 각각 검사한다. 중복 메시지는 같은 키로 재전달한 뒤 저장된 예약 건수와 최종 상태를 확인한다. 여러 서비스가 필요한 시나리오에는 완료 조건과 최대 대기 시간을 정한다. [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS Lambda · Using Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [Ham Vocke · The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
+타임아웃은 1회 실패 뒤 정상 응답과 지속 실패를 각각 검사한다. 중복 메시지는 같은 키로 재전달한 뒤 저장된 예약 건수와 최종 상태를 확인한다. 여러 서비스가 필요한 시나리오에는 완료 조건과 최대 대기 시간을
+정한다. [Ham Vocke · The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
 
 ## 3. 실습으로 이어가기
 
-테스트 경계를 [Jest 단위 테스트](04_writing_unit_tests_with_jest.md), [통합·종단 간 테스트](05_exercising_integration_and_end_to_end_tests.md), [Pact 계약 테스트](06_verifying_service_contracts_with_pact.md) 순서로 비교한다. [Ham Vocke · The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) · [Pact JS · Consumer Tests](https://docs.pact.io/implementation_guides/javascript/docs/consumer)
+테스트 경계를 Jest 단위 테스트, 통합·종단 간 테스트, Pact 계약 테스트 순서로
+비교한다. [Ham Vocke · The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
+
+> **공식
+> 문서** [Testcontainers for Node.js · PostgreSQL](https://node.testcontainers.org/modules/postgresql/) · [Pact JS · Consumer Tests](https://docs.pact.io/implementation_guides/javascript/docs/consumer) · [Pact JS · Provider Verification](https://docs.pact.io/implementation_guides/javascript/docs/provider) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS Lambda · Using Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)

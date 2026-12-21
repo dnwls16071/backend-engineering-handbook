@@ -40,9 +40,6 @@ public class PricingPostProcessorConfig {
 
 ![후처리기가 초기화된 빈의 이름과 타입을 검사하고 선택한 priceLookup만 ProxyFactory로 감싸는 흐름](image/06_post_processor_replaces_selected_bean.png)
 
-**공식
-문서** [Spring Framework 6.2 · 컨테이너 확장 지점](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-extension.html) · [Spring Framework 6.2 · BeanPostProcessor 등록](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-extension.html) · [Spring Framework 6.2 · BeanPostProcessor API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/config/BeanPostProcessor.html)
-
 ## 2. 어드바이저를 찾는 자동 프록시 생성기
 
 `DefaultAdvisorAutoProxyCreator`는 등록된 어드바이저의 포인트컷을 평가해 적용할 빈을 결정한다. 같은 빈에 맞는 어드바이저가 여러 개면 적합한 어드바이스를 하나의 프록시 체인에 구성할 수
@@ -52,5 +49,5 @@ public class PricingPostProcessorConfig {
 
 예제처럼 직접 감싸는 후처리기와 자동 프록시 생성을 같은 대상에 동시에 적용하면 호출 경로에 여러 프록시가 생길 수 있다. 적용 방식을 정한 뒤 컨테이너에서 조회한 객체의 타입과 호출 순서를 검증한다.
 
-**공식
-문서** [Spring Framework 6.2 · 자동 프록시 생성](https://docs.spring.io/spring-framework/reference/6.2/core/aop-api/autoproxy.html) · [AbstractAutoProxyCreator 초기화 후 처리](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAutoProxyCreator.java#L286-L355) · [AbstractAdvisorAutoProxyCreator 후보 선택](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAdvisorAutoProxyCreator.java#L69-L127) · [ReflectiveMethodInvocation 호출 인자 검사](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/ReflectiveMethodInvocation.java#L151-L174)
+> **공식
+> 문서** [Spring Framework 6.2 · 컨테이너 확장 지점](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-extension.html) · [Spring Framework 6.2 · BeanPostProcessor 등록](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-extension.html) · [Spring Framework 6.2 · BeanPostProcessor API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/config/BeanPostProcessor.html) · [Spring Framework 6.2 · 자동 프록시 생성](https://docs.spring.io/spring-framework/reference/6.2/core/aop-api/autoproxy.html) · [AbstractAutoProxyCreator 초기화 후 처리](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAutoProxyCreator.java#L286-L355) · [AbstractAdvisorAutoProxyCreator 후보 선택](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/autoproxy/AbstractAdvisorAutoProxyCreator.java#L69-L127) · [ReflectiveMethodInvocation 호출 인자 검사](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-aop/src/main/java/org/springframework/aop/framework/ReflectiveMethodInvocation.java#L151-L174)

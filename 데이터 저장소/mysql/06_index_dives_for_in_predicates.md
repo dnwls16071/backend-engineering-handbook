@@ -11,12 +11,40 @@
 
 ![비유일 인덱스의 IN 조건이 세 개의 동등 범위로 바뀌고 양 끝 탐색 또는 저장 통계로 행 수를 추정하는 흐름](image/06_index_dives_for_in_predicates.png)
 
-**공식
-문서** [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [Server System Variables](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_eq_range_index_dive_limit)
-
 ## 실습 · 세션에서 추정치 비교
 
-실습 환경은 MySQL 8.4(InnoDB)다. [01번의 출고 테이블](01_composite_indexes_and_access_types.md)을 사용한다. 세션 값만 변경하고 비교가 끝나면 복원한다.
+실습 환경은 MySQL 8.4(InnoDB)다. `mysql_lab_dispatches` 출고 테이블을 사용한다. 세션 값만 변경하고 비교가 끝나면 복원한다.
+
+<details markdown="1">
+<summary>빈 실습 스키마에서 테이블과 예제 데이터 준비</summary>
+
+```sql
+CREATE TABLE mysql_lab_dispatches (
+    dispatch_id BIGINT PRIMARY KEY,
+    hub_id INT NOT NULL,
+    status VARCHAR(12) NOT NULL,
+    dispatched_at DATETIME NOT NULL,
+    notes VARCHAR(255) NOT NULL,
+    INDEX idx_hub_status_time (hub_id, status, dispatched_at)
+) ENGINE = InnoDB;
+
+INSERT INTO mysql_lab_dispatches (dispatch_id, hub_id, status, dispatched_at, notes)
+WITH RECURSIVE digit(n) AS (
+    SELECT 0 UNION ALL SELECT n + 1 FROM digit WHERE n < 9
+),
+ids AS (
+    SELECT 1 + a.n + 10 * b.n + 100 * c.n AS id
+    FROM digit a CROSS JOIN digit b CROSS JOIN digit c
+)
+SELECT id, 1 + MOD(id, 20),
+       IF(MOD(id DIV 20, 4) = 0, 'RETRY', 'SENT'),
+       TIMESTAMPADD(HOUR, id, '2025-01-01 00:00:00'), CONCAT('Dispatch ', id)
+FROM ids;
+
+ANALYZE TABLE mysql_lab_dispatches;
+```
+
+</details>
 
 ```sql
 SET @saved_dive_limit = @@SESSION.eq_range_index_dive_limit;
@@ -33,9 +61,9 @@ SET SESSION eq_range_index_dive_limit = @saved_dive_limit;
 ```
 
 `rows_examined_per_scan`과 선택한 접근 경로를 비교한다. 균등 분포에서는 두 추정이 비슷할 수 있다. 값의 빈도가 치우친 데이터에서도 비교하고, 계획 비용과 결과 행
-수는 [EXPLAIN ANALYZE](<../../컴퓨터 공학/데이터베이스/성능과 쿼리 최적화/03_measuring_query_execution_with_explain_analyze.md>)로 대조한다.
+수는 EXPLAIN ANALYZE로 대조한다.
 
 ![실습 · 세션에서 추정치 비교 · 동일한 IN 조건으로 기존 실행 계획의 예상 행 수 기록. 예상 rows를 비교하고 세션 설정을 원래대로 돌림.](image/06_compare_index_dive_estimates_per_session.png)
 
-**공식
-문서** [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [Server System Variables](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_eq_range_index_dive_limit)
+> **공식
+> 문서** [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [Server System Variables](https://dev.mysql.com/doc/refman/8.4/en/server-system-variables.html#sysvar_eq_range_index_dive_limit)

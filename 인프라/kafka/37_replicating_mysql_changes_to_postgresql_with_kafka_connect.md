@@ -2,21 +2,21 @@
 
 Debezium이 MySQL `shop.orders`의 스냅샷과 binlog 변경을 `mysql-cdc.shop.orders`로 보낸다. Confluent JDBC Sink는 이 토픽만 구독하고
 `ExtractNewRecordState`로 행 데이터를 꺼내 PostgreSQL `public.orders_replica`에 반영한다. Kafka에 Debezium의 원본 이벤트가 남아 다른 소비자는 변경 전후
-값과 메타데이터도 읽을 수 있다. [33번 MySQL binlog CDC](33_capturing_mysql_binlog_changes_with_debezium.md)
+값과 메타데이터도 읽을 수 있다.
 
 ## 1. PostgreSQL과 싱크 플러그인 준비하기
 
-33번의 `compose.yaml`, `compose.mysql-cdc.yaml`을 사용한다. `shop-mysql-source`가 `connect-cdc` 워커에서 실행되고
+MySQL CDC용 `compose.yaml`, `compose.mysql-cdc.yaml`을 사용한다. `shop-mysql-source`가 `connect-cdc` 워커에서 실행되고
 `mysql-cdc.shop.orders`에 schemaful JSON으로 발행하는 상태에서 시작한다. 원본 레코드의 값에 Debezium envelope가 있고 삭제 시 tombstone이 발행되어야 한다.
-36번에서 Avro로 바꾼 토픽은 싱크의 Converter도 그 형식에 맞춰야 한다. 로컬 실습에서는 33번 JSON 토픽을
-사용한다. [33번 MySQL CDC 실습](33_capturing_mysql_binlog_changes_with_debezium.md) · [36번 Avro와 Schema Registry](36_integrating_kafka_connect_with_avro_and_schema_registry.md)
+Avro로 바꾼 토픽은 싱크의 Converter도 그 형식에 맞춰야 한다. 로컬 실습에서는 MySQL CDC의 JSON 토픽을
+사용한다.
 
-31번에서 확보한 Confluent JDBC 플러그인의 `connect-plugins/jdbc/lib`에 JDBC 커넥터 JAR와 PostgreSQL JDBC 드라이버가 있는지 확인한다. Confluent JDBC
+Confluent JDBC 플러그인의 `connect-plugins/jdbc/lib`에 JDBC 커넥터 JAR와 PostgreSQL JDBC 드라이버가 있는지 확인한다. Confluent JDBC
 플러그인 번들에 PostgreSQL 드라이버가 포함돼 있다. `ExtractNewRecordState`도 싱크 작업을 맡을 수 있는 모든 워커의 플러그인 경로에서 로드돼야 한다. 이 실습은 Debezium
 Connect 이미지에 포함된 변환을 사용하고, JDBC 플러그인 디렉터리만
-추가한다. [31번 JDBC 플러그인 설치](31_ingesting_mysql_changes_with_kafka_connect_jdbc_source.md#1-mysql과-jdbc-플러그인-준비하기)
+추가한다.
 
-아래를 `compose.postgres-cdc.yaml`로 저장한다. PostgreSQL은 Compose 네트워크의 `postgres-cdc:5432`로 접근하고, Connect REST 주소는 33번에서 사용한
+아래를 `compose.postgres-cdc.yaml`로 저장한다. PostgreSQL은 Compose 네트워크의 `postgres-cdc:5432`로 접근하고, Connect REST 주소는
 `127.0.0.1:18083`이다. 실습 DB 계정의 비밀번호는 아래 값으로 고정한다.
 
 ```yaml
@@ -63,9 +63,6 @@ SQL
 ```
 
 ![PostgreSQL과 싱크 플러그인 준비하기 · 대상 테이블과 쓰기 권한 설정. 싱크 태스크의 대상 DB 접속 검증.](image/37_postgres_sink_prerequisites.png)
-
-**공식
-문서** [Debezium · New Record State Extraction](https://debezium.io/documentation/reference/stable/transformations/event-flattening.html) · [Confluent · JDBC 드라이버](https://docs.confluent.io/kafka-connectors/jdbc/current/jdbc-drivers.html) · [Debezium · Kafka Connect 설치](https://debezium.io/documentation/reference/3.7/install-kafka-connect.html) · [Docker 공식 PostgreSQL 이미지](https://hub.docker.com/_/postgres)
 
 ## 2. Debezium 이벤트를 PostgreSQL 행에 매핑하기
 
@@ -140,9 +137,6 @@ wait_pg_order() {
 
 ![Debezium 이벤트를 PostgreSQL 행에 매핑하기 · 이벤트에서 행 값과 키 추출. 대상 행의 최종 상태 확인.](image/37_map_cdc_to_postgres_upsert.png)
 
-**공식
-문서** [Debezium · 삭제 이벤트 변환](https://debezium.io/documentation/reference/stable/transformations/event-flattening.html) · [Confluent · JDBC Sink Delete mode](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#delete-mode) · [Confluent · Idempotent writes](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#idempotent-writes) · [PostgreSQL · INSERT](https://www.postgresql.org/docs/17/sql-insert.html)
-
 ## 3. MySQL과 PostgreSQL의 타입 차이 확인하기
 
 JDBC Sink는 MySQL DDL 대신 변환 후의 Connect 스키마를 보고 PostgreSQL에 값을 바인딩한다. 대상 컬럼의 범위와 정밀도는 미리 정하고, 시간과 이진 데이터는 대표 경곗값을 테스트한다.
@@ -157,9 +151,6 @@ JDBC Sink는 MySQL DDL 대신 변환 후의 Connect 스키마를 보고 PostgreS
 | `BINARY`, `VARBINARY` | `BYTEA`                       | Connect `BYTES`로 전달되도록 `binary.handling.mode=bytes`를 사용하고, 0바이트를 포함한 값을 확인한다.                                                               |
 
 ![MySQL과 PostgreSQL의 타입 차이 확인하기 · 원본 정밀도·시간 표현을 캡처. 경계값과 시간대의 차이를 조회로 검증.](image/37_mysql_to_postgres_type_check.png)
-
-**공식
-문서** [Debezium · MySQL 타입 매핑](https://debezium.io/documentation/reference/stable/connectors/mysql.html#mysql-data-types) · [Confluent · JDBC Sink 타입 매핑](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [PostgreSQL · Data Types](https://www.postgresql.org/docs/17/datatype.html)
 
 ## 4. 새 컬럼을 안전하게 추가하기
 
@@ -197,5 +188,5 @@ pg_cdc_sql -c 'SELECT id, shipping_note FROM public.orders_replica WHERE id=1'
 
 ![새 컬럼을 안전하게 추가하기 · 기존 값도 읽을 수 있게 대상 열 준비. 이전·새 이벤트가 모두 저장되는지 확인.](image/37_safe_additive_column_rollout.png)
 
-**공식
-문서** [Confluent · DbStructure](https://github.com/confluentinc/kafka-connect-jdbc/blob/v10.9.10/src/main/java/io/confluent/connect/jdbc/sink/DbStructure.java#L128) · [Confluent · Auto-creation and Auto-evolution](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [PostgreSQL · ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html) · [Confluent · JDBC Sink DDL 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html#ddl-support)
+> **공식
+> 문서** [Debezium · New Record State Extraction](https://debezium.io/documentation/reference/stable/transformations/event-flattening.html) · [Confluent · JDBC 드라이버](https://docs.confluent.io/kafka-connectors/jdbc/current/jdbc-drivers.html) · [Debezium · Kafka Connect 설치](https://debezium.io/documentation/reference/3.7/install-kafka-connect.html) · [Docker 공식 PostgreSQL 이미지](https://hub.docker.com/_/postgres) · [Debezium · 삭제 이벤트 변환](https://debezium.io/documentation/reference/stable/transformations/event-flattening.html) · [Confluent · JDBC Sink Delete mode](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#delete-mode) · [Confluent · Idempotent writes](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#idempotent-writes) · [PostgreSQL · INSERT](https://www.postgresql.org/docs/17/sql-insert.html) · [Debezium · MySQL 타입 매핑](https://debezium.io/documentation/reference/stable/connectors/mysql.html#mysql-data-types) · [Confluent · JDBC Sink 타입 매핑](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [PostgreSQL · Data Types](https://www.postgresql.org/docs/17/datatype.html) · [Confluent · DbStructure](https://github.com/confluentinc/kafka-connect-jdbc/blob/v10.9.10/src/main/java/io/confluent/connect/jdbc/sink/DbStructure.java#L128) · [Confluent · Auto-creation and Auto-evolution](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [PostgreSQL · ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html) · [Confluent · JDBC Sink DDL 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html#ddl-support)

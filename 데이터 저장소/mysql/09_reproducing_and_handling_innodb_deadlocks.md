@@ -5,9 +5,6 @@
 
 ![서로 반대 순서로 PK 101과 102를 잠그는 두 InnoDB 세션의 교착 순서와 1213 및 1205의 롤백 범위](image/09_reproducing_and_handling_innodb_deadlocks.png)
 
-**공식
-문서** [Deadlocks in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [고유 키 레코드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
-
 ## 실습 · 두 행을 반대 순서로 갱신
 
 실습 환경은 MySQL 8.4(InnoDB)다. 같은 실습 스키마에 연결된 세션 두 개를 준비한다. 초기화는 한 세션에서 실행한다.
@@ -35,9 +32,6 @@ COMMIT;
 
 ![실습 · 두 행을 반대 순서로 갱신 · A가 PK 101을 갱신해 잠금. 탐지 시 피해 트랜잭션 전체 롤백 · 해당 세션은 1213 수신.](image/09_create_two_row_deadlock_in_lab.png)
 
-**공식
-문서** [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
-
 ## 발생 가능성을 줄이는 방법
 
 같은 종류의 작업은 같은 순서로 키를 처리한다. 조건에 맞는 인덱스로 탐색 범위를 줄이고 트랜잭션을 짧게 유지한다. 재시도는 횟수를 제한하고 잠깐 간격을 둔다. 트랜잭션 안에서 외부 요청이나 메시지 발행이 함께
@@ -45,5 +39,5 @@ COMMIT;
 
 ![발생 가능성을 줄이는 방법 · 같은 작업이 같은 키 순서로 접근하도록 정함. 1213이 발생하면 이전 읽기부터 새 트랜잭션으로 제한 재시도.](image/09_align_lock_order_and_retry_transactions.png)
 
-**공식
-문서** [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
+> **공식
+> 문서** [Deadlocks in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [고유 키 레코드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html)

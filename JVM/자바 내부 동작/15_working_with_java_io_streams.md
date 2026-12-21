@@ -14,9 +14,6 @@
 스트림은 try-with-resources로 닫는다. 내용을 통째로 메모리에 올려도 되는 입력이라면 `readAllBytes()`가 편리하다. 크기를 예측하기 어려운 입력은 일정 크기의 배열로 반복해 읽고, 처리량
 제한이 필요하면 누적 바이트 수도 추적한다.
 
-**공식
-문서** [JDK 21 InputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html) · [JDK 21 BufferedOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedOutputStream.html) · [JDK 21 InputStreamReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html) · [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read(byte%5B%5D)) · [JDK 21 DataInput](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInput.html) · [JLS 21 §14.20.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.3) · [JDK 21 InputStream.readAllBytes](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#readAllBytes())
-
 ## 2. InputStream과 OutputStream
 
 `InputStream.read()`는 0~255의 바이트 값 또는 EOF를 나타내는 `-1`을 반환한다. 배열을 받는 `read(byte[])`는 실제로 읽은 길이를 반환하므로 배열 전체를 내보내면 이전 반복에서
@@ -46,9 +43,6 @@ public class CopyBytes {
     }
 }
 ```
-
-**공식
-문서** [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read()) · [JDK 21 OutputStream.write](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#write(int)) · [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read(byte%5B%5D)) · [JDK 21 OutputStream.write](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#write(byte%5B%5D,int,int)) · [JDK 21 StandardOpenOption.CREATE_NEW](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/StandardOpenOption.html#CREATE_NEW)
 
 ## 3. BufferedOutputStream으로 작은 쓰기 묶기
 
@@ -104,9 +98,6 @@ public class BufferedWrites {
 }
 ```
 
-**공식
-문서** [JDK 21 BufferedOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedOutputStream.html) · [JDK 21 OutputStream.flush](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#flush())
-
 ## 4. Reader와 Writer로 문자 처리하기
 
 `InputStreamReader`는 바이트를 지정한 문자셋으로 디코딩하고, `OutputStreamWriter`는 문자를 바이트로 인코딩한다. 멀티바이트 문자의 경계가 한 번의 바이트 읽기에 맞춰지지 않아도
@@ -119,5 +110,5 @@ UTF-8 로그를 줄 단위로 읽을 때는 `Files.newBufferedReader(path, UTF_8
 
 디코더는 여러 읽기가 나눈 UTF-8 문자를 이어 해석하며, readLine()은 줄 끝 문자를 제외한다.
 
-**공식
-문서** [JDK 21 InputStreamReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html) · [JDK 21 OutputStreamWriter](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStreamWriter.html) · [JDK 21 Files.newBufferedReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#newBufferedReader(java.nio.file.Path,java.nio.charset.Charset)) · [JDK 21 BufferedReader.readLine](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html#readLine())
+> **공식
+> 문서** [JDK 21 InputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html) · [JDK 21 BufferedOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedOutputStream.html) · [JDK 21 InputStreamReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStreamReader.html) · [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read(byte%5B%5D)) · [JDK 21 DataInput](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInput.html) · [JLS 21 §14.20.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.3) · [JDK 21 InputStream.readAllBytes](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#readAllBytes()) · [JDK 21 InputStream.read](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/InputStream.html#read()) · [JDK 21 OutputStream.write](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#write(int)) · [JDK 21 OutputStream.write](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#write(byte%5B%5D,int,int)) · [JDK 21 StandardOpenOption.CREATE_NEW](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/StandardOpenOption.html#CREATE_NEW) · [JDK 21 OutputStream.flush](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#flush()) · [JDK 21 OutputStreamWriter](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStreamWriter.html) · [JDK 21 Files.newBufferedReader](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#newBufferedReader(java.nio.file.Path,java.nio.charset.Charset)) · [JDK 21 BufferedReader.readLine](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedReader.html#readLine())

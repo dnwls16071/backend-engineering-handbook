@@ -13,9 +13,6 @@ PostgreSQL 19.0을 기준으로 같은 데이터베이스의 세션 사이에서
 
 ![같은 DB에서 LISTEN을 커밋하고 발행된 키 알림을 받은 뒤 UNLISTEN으로 구독을 해제하는 흐름](image/13_listen_notify_and_unlisten_a_channel.png)
 
-**공식
-문서** [PostgreSQL 릴리스 현황](https://www.postgresql.org/support/versioning/) · [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html) · [NOTIFY](https://www.postgresql.org/docs/19/sql-notify.html)
-
 ## 2. 양쪽 세션의 트랜잭션 경계
 
 - 구독 등록과 해제는 커밋할 때 적용된다. `LISTEN` 또는 `UNLISTEN`을 실행한 트랜잭션을 롤백하면 기존 구독이 유지된다.
@@ -25,9 +22,6 @@ PostgreSQL 19.0을 기준으로 같은 데이터베이스의 세션 사이에서
   같아도 각각 전달된다.
 
 ![수신 세션 A가 LISTEN을 커밋하고 새 트랜잭션을 시작한다. 발행 세션 B가 NOTIFY를 커밋하면 알림은 A의 트랜잭션이 끝난 뒤 전달된다. B가 롤백하면 알림도 취소된다.](image/13_listen_notify_transaction_boundaries.png)
-
-**공식
-문서** [LISTEN의 Notes](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY의 Description](https://www.postgresql.org/docs/19/sql-notify.html) · [PostgreSQL 공식 로고](https://www.postgresql.org/about/press/presskit19/base/)
 
 ## 3. psql 세션 두 개로 확인하기
 
@@ -58,9 +52,6 @@ A에서 `BEGIN;`을 실행한 뒤 B에서 `NOTIFY catalog_changed, '45';`를 자
 
 ![A가 구독한 뒤 B가 같은 42와 다른 43을 커밋하고 44를 롤백하면 A가 42와 43만 순서대로 받는 실습](image/13_psql_two_session_notify_transactions.png)
 
-**공식
-문서** [LISTEN의 Notes 및 Examples](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY의 Description 및 Examples](https://www.postgresql.org/docs/19/sql-notify.html) · [libpq 비동기 알림](https://www.postgresql.org/docs/19/libpq-notify.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html)
-
 ## 4. 구독 시작과 재연결에서 상태 맞추기
 
 새로 연결하면 먼저 `LISTEN`을 커밋하고, 그다음 새 트랜잭션에서 현재 상태를 읽는다. 이후 알림이 오면 해당 상태를 다시 읽는다. 상태를 먼저 읽으면 조회와 구독 사이에 커밋된 변경을 놓칠 수 있다. 구독을
@@ -73,9 +64,6 @@ A에서 `BEGIN;`을 실행한 뒤 B에서 `NOTIFY catalog_changed, '45';`를 자
 
 리스너는 구독을 등록한 연결을 유지한다. PgBouncer의 트랜잭션 풀링에서는 `NOTIFY` 발행은 지원하지만 `LISTEN` 구독은 지원하지 않으므로, 리스너에는 세션 풀링 또는 직접 연결을 사용한다.
 PostgreSQL 핫 스탠바이에서는 `LISTEN`과 `NOTIFY`를 실행할 수 없으므로 기본 서버에 연결한다.
-
-**공식
-문서** [LISTEN의 초기 구독 경합 설명](https://www.postgresql.org/docs/19/sql-listen.html) · [AWS Transactional outbox 패턴](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [NOTIFY 전달 조건](https://www.postgresql.org/docs/19/sql-notify.html) · [PgBouncer 풀링 기능표](https://www.pgbouncer.org/features.html) · [PostgreSQL Hot Standby](https://www.postgresql.org/docs/19/hot-standby.html)
 
 ## 5. 큐 사용률과 커밋 실패 진단
 
@@ -99,5 +87,5 @@ PostgreSQL 19부터 `NOTIFY`는 해당 알림을 구독하는 백엔드만 깨�
 
 ![구독 세션이 트랜잭션을 오래 열어 알림 큐가 쌓일 때 사용률과 로그를 확인하고 큐 포화 시 발행 커밋이 실패하는 흐름](image/13_diagnose_full_notification_queue_and_commit_failure.png)
 
-**공식
-문서** [PostgreSQL 세션 정보 함수](https://www.postgresql.org/docs/19/functions-info.html) · [NOTIFY의 Notes](https://www.postgresql.org/docs/19/sql-notify.html) · [PostgreSQL max_notify_queue_pages](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-MAX-NOTIFY-QUEUE-PAGES) · [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html) · [PostgreSQL 19 릴리스 노트](https://www.postgresql.org/docs/19/release-19.html)
+> **공식
+> 문서** [PostgreSQL 릴리스 현황](https://www.postgresql.org/support/versioning/) · [LISTEN](https://www.postgresql.org/docs/19/sql-listen.html) · [UNLISTEN](https://www.postgresql.org/docs/19/sql-unlisten.html) · [NOTIFY](https://www.postgresql.org/docs/19/sql-notify.html) · [LISTEN의 Notes](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY의 Description](https://www.postgresql.org/docs/19/sql-notify.html) · [PostgreSQL 공식 로고](https://www.postgresql.org/about/press/presskit19/base/) · [LISTEN의 Notes 및 Examples](https://www.postgresql.org/docs/19/sql-listen.html) · [NOTIFY의 Description 및 Examples](https://www.postgresql.org/docs/19/sql-notify.html) · [libpq 비동기 알림](https://www.postgresql.org/docs/19/libpq-notify.html) · [LISTEN의 초기 구독 경합 설명](https://www.postgresql.org/docs/19/sql-listen.html) · [AWS Transactional outbox 패턴](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [NOTIFY 전달 조건](https://www.postgresql.org/docs/19/sql-notify.html) · [PgBouncer 풀링 기능표](https://www.pgbouncer.org/features.html) · [PostgreSQL Hot Standby](https://www.postgresql.org/docs/19/hot-standby.html) · [PostgreSQL 세션 정보 함수](https://www.postgresql.org/docs/19/functions-info.html) · [NOTIFY의 Notes](https://www.postgresql.org/docs/19/sql-notify.html) · [PostgreSQL max_notify_queue_pages](https://www.postgresql.org/docs/19/runtime-config-resource.html#GUC-MAX-NOTIFY-QUEUE-PAGES) · [PostgreSQL 19 릴리스 노트](https://www.postgresql.org/docs/19/release-19.html)

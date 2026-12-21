@@ -8,9 +8,6 @@
 
 ![서로 다른 네트워크의 호스트 사이에서 IP 목적지에 따라 다음 홉을 선택하고 링크마다 프레임을 전달하는 흐름](image/05_forward_between_two_network_links.png)
 
-**공식
-문서** [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2)
-
 ## 2. 계층을 나누면 어떤 문제가 분리되는가
 
 계층의 경계에서 위쪽은 아래쪽이 제공하는 서비스를 사용한다. 같은 계층의 송신 측과 수신 측은 서로 해석할 수 있는 프로토콜을 사용한다. 예를 들어 HTTP는 요청과 응답의 의미를 정하고, TCP는 애플리케이션에
@@ -18,9 +15,6 @@
 경로 문제, HTTP 응답 오류를 각각 확인할 수 있다.
 
 ![다른 네트워크의 웹 서비스에 연결할 때 링크 전달과 IP 경로, TCP 연결, HTTP 응답을 순서대로 확인하는 흐름](image/05_locate_failures_at_link_ip_tcp_and_http_layers.png)
-
-**공식
-문서** [ITU-T X.200 §7 · OSI 참조 모델](https://www.itu.int/rec/T-REC-X.200-199407-I/en) · [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 9110 §3.4 · HTTP 메시지](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4)
 
 ## 3. 사용자 모드에서 소켓을 쓰면 커널이 하는 일
 
@@ -34,5 +28,5 @@
 
 소켓 송신이 실행 권한의 경계를 지나는 지점이다.
 
-**공식
-문서** [Linux send(2) · 소켓 송신](https://man7.org/linux/man-pages/man2/send.2.html#DESCRIPTION) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION) · [Linux syscalls(2) · 시스템 호출 인터페이스](https://man7.org/linux/man-pages/man2/syscalls.2.html#DESCRIPTION) · [Linux 커널 · NAPI 수신 경로](https://docs.kernel.org/networking/napi.html) · [RFC 9110 §3.4 · HTTP 메시지](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4)
+> **공식
+> 문서** [RFC 1122 §1.1.3 · 인터넷 프로토콜 계층](https://www.rfc-editor.org/rfc/rfc1122.html#section-1.1.3) · [RFC 1812 §5.2 · IPv4 패킷 전달](https://www.rfc-editor.org/rfc/rfc1812.html#section-5.2) · [ITU-T X.200 §7 · OSI 참조 모델](https://www.itu.int/rec/T-REC-X.200-199407-I/en) · [RFC 9293 §2.2 · TCP 연결과 전송 특성](https://www.rfc-editor.org/rfc/rfc9293.html#section-2.2) · [RFC 9110 §3.4 · HTTP 메시지](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.4) · [Linux send(2) · 소켓 송신](https://man7.org/linux/man-pages/man2/send.2.html#DESCRIPTION) · [Linux recv(2) · 소켓 수신](https://man7.org/linux/man-pages/man2/recv.2.html#DESCRIPTION) · [Linux syscalls(2) · 시스템 호출 인터페이스](https://man7.org/linux/man-pages/man2/syscalls.2.html#DESCRIPTION) · [Linux 커널 · NAPI 수신 경로](https://docs.kernel.org/networking/napi.html)

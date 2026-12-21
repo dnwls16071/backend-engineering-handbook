@@ -12,18 +12,16 @@ Datagen 소스 커넥터가 테스트용 클릭 이벤트를 Kafka에 발행하�
 
 내장 워커 설정 파일에는 `bootstrap.servers`, `group.id`, 키와 값의 converter, 설정·오프셋·상태 저장 토픽, `plugin.path`를 지정한다. Confluent Docker
 이미지는 `KSQL_CONNECT_GROUP_ID`, `KSQL_CONNECT_PLUGIN_PATH` 같은 워커 환경 변수로 설정 파일을 생성할 수도 있다. 단일 브로커에서는 세 내부 토픽의 복제 계수를 각각 `1`
-로 설정한다. 외부 모드에서는 `ksql.connect.worker.config`를 비워 두고 Connect를 독립적으로 배포한다. 다음 실습은 외부 모드를 사용한다.
+로 설정한다. 외부 모드에서는 `ksql.connect.worker.config`를 비워 두고 Connect를 독립적으로 배포한다. 이 예제는 외부 모드를 사용한다.
 
 ![Connect 워커의 실행 위치를 정한다 · 필요한 플러그인과 실행 위치 결정. 워커가 실제로 데이터 이동을 수행.](image/47_embedded_or_external_connect_worker.png)
 
-**공식
-문서** [Confluent · Connectors in ksqlDB](https://docs.confluent.io/platform/7.9/ksqldb/concepts/connectors.html) · [Confluent · Kafka Connect Datagen](https://docs.confluent.io/kafka-connectors/datagen/current/overview.html) · [Confluent · Manage Connectors](https://docs.confluent.io/platform/7.9/ksqldb/how-to-guides/use-connector-management.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html)
-
 ## 2. Datagen 플러그인이 있는 외부 워커를 추가한다
 
-39번의 Kafka 네트워크와 `compose.ksqldb.yaml`을 사용한다. 같은 디렉터리에 `Dockerfile.ksql-connect`와 `compose.ksql-connect.yaml`을 저장한다.
+ksqlDB와 연결한 Kafka 네트워크와 `compose.ksqldb.yaml`을 사용한다. 같은 디렉터리에 `Dockerfile.ksql-connect`와 `compose.ksql-connect.yaml`을
+저장한다.
 Connect 워커가 Marketplace에서 받은 Datagen 패키지를 찾도록 설치 디렉터리를 워커의 플러그인 경로에 포함한다. 플러그인 버전을 바꿀 때는 워커 이미지를 다시 빌드하고 컨테이너를
-교체한다. [39번 ksqlDB 실습](39_understanding_ksqldb_architecture_and_parallelism.md)
+교체한다.
 
 ```dockerfile
 FROM confluentinc/cp-kafka-connect:7.9.11
@@ -98,9 +96,6 @@ ksql_connect_compose run --rm ksql-cli
 
 ![Datagen 플러그인이 있는 외부 워커를 추가한다 · Datagen 플러그인을 설치한 워커 시작. REST에서 플러그인 로드 확인.](image/47_external_datagen_worker.png)
 
-**공식
-문서** [Confluent · Connect 이미지 확장](https://docs.confluent.io/platform/7.9/connect/extending.html) · [Confluent · Docker 환경 변수](https://docs.confluent.io/platform/7.9/installation/docker/config-reference.html) · [Confluent · Connect REST Interface](https://docs.confluent.io/platform/7.9/connect/references/restapi.html)
-
 ## 3. JSON 클릭 이벤트를 만들고 키 타입을 맞춘다
 
 Datagen 0.6.4의 `clickstream` 템플릿은 `ip`를 문자열 키로 선택한다. 같은 `ip` 필드가 값에도 들어 있다. `StringConverter`는 키를 UTF-8 텍스트로 쓰므로 스트림은
@@ -150,14 +145,11 @@ Kafka 레코드를 보여 주고 `SELECT`는 스트림 스키마로 해석한 �
 
 ![JSON 클릭 이벤트를 만들고 키 타입을 맞춘다 · 설정한 키와 JSON 값으로 이벤트 생성. 키·값 형식과 조회 결과 일치를 점검.](image/47_json_click_events_and_key_type.png)
 
-**공식
-문서** [Confluent · Datagen 0.6.4 키 설정](https://github.com/confluentinc/kafka-connect-datagen/blob/v0.6.4/src/main/java/io/confluent/kafka/connect/datagen/Quickstart.java) · [Confluent · Clickstream 스키마](https://github.com/confluentinc/kafka-connect-datagen/blob/v0.6.4/src/main/resources/clickstream_schema.avro) · [Confluent · ksqlDB Serialization Formats](https://docs.confluent.io/platform/7.9/ksqldb/reference/serialization.html) · [Confluent · CREATE CONNECTOR](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-connector.html) · [Confluent · Clickstream 튜토리얼](https://docs.confluent.io/platform/7.9/ksqldb/tutorials/clickstream.html)
-
 ## 4. Avro 값과 Registry subject를 확인한다
 
 Datagen은 생성 규칙을 Avro 스키마로 표현한다. Kafka에 실제로 기록되는 형식은 converter가 결정한다. 다음 설정에서는 기존과 같은 문자열 키와 별도 Avro 값 토픽을 사용한다. 커넥터의
 `value.converter.schema.registry.url`은 값을 직렬화할 때 쓸 Registry 주소다. ksqlDB 서버의 `ksql.schema.registry.url`은 스트림을 선언하고 값을 읽을
-때 쓸 주소다. [36번 Connect와 Avro](36_integrating_kafka_connect_with_avro_and_schema_registry.md)
+때 쓸 주소다.
 
 ```sql
 CREATE SOURCE CONNECTOR IF NOT EXISTS clickstream_avro_47 WITH (
@@ -199,16 +191,13 @@ EMIT CHANGES LIMIT 3;
 
 ![Avro 값과 Registry subject를 확인한다 · Converter가 subject와 writer schema 확인. subject 버전과 실제 소비 결과 대조.](image/47_avro_clicks_and_registry_subject.png)
 
-**공식
-문서** [Confluent · Kafka Connect Datagen](https://github.com/confluentinc/kafka-connect-datagen#confusion-about-schemas-and-avro) · [Confluent · ksqlDB의 Schema Registry 설정](https://docs.confluent.io/platform/current/ksqldb/operate-and-deploy/installation/avro-schema.html) · [Confluent · Schema Registry API](https://docs.confluent.io/platform/7.9/schema-registry/develop/api.html) · [Confluent · Subject Name Strategy](https://docs.confluent.io/platform/7.9/schema-registry/fundamentals/serdes-develop/index.html) · [Confluent · Schema Inference](https://docs.confluent.io/platform/current/ksqldb/operate-and-deploy/schema-registry-integration.html#with-partial-schema-inference) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/7.9/ksqldb/reference/serialization.html)
-
 ## 5. 등록 상태와 데이터 흐름을 점검한다
 
 `SHOW CONNECTORS`에 이름이 있어도 Task가 실패할 수 있다. `DESCRIBE CONNECTOR` 또는 Connect REST의 `/connectors/<이름>/status`에서 각 Task의 상태와
 오류를 확인한다. 플러그인이 목록에 빠졌다면 워커 이미지와 `plugin.path`를 확인한다. Task는 정상인데 SQL에서 값이 나오지 않으면 토픽의 실제 converter, 선언한 키·값 형식, Registry
 subject와 소비 시작 위치를 확인한다.
 
-실습 후 아래 명령으로 Datagen의 추가 발행을 멈춘다. 이미 기록된 Avro 토픽의 데이터는 48번의 색인 예제에서 읽을 수 있다.
+실습 후 아래 명령으로 Datagen의 추가 발행을 멈춘다.
 
 ```sql
 DROP CONNECTOR clickstream_json_47;
@@ -217,5 +206,5 @@ DROP CONNECTOR clickstream_avro_47;
 
 ![등록 상태와 데이터 흐름을 점검한다 · 커넥터와 태스크 상태 확인. SQL 스트림이 읽은 데이터를 조회.](image/47_diagnose_connector_to_sql_flow.png)
 
-**공식
-문서** [Confluent · DESCRIBE CONNECTOR](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/describe-connector.html) · [Confluent · Connect REST Interface](https://docs.confluent.io/platform/7.9/connect/references/restapi.html) · [Confluent · DROP CONNECTOR](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/drop-connector.html)
+> **공식
+> 문서** [Confluent · Connectors in ksqlDB](https://docs.confluent.io/platform/7.9/ksqldb/concepts/connectors.html) · [Confluent · Kafka Connect Datagen](https://docs.confluent.io/kafka-connectors/datagen/current/overview.html) · [Confluent · Manage Connectors](https://docs.confluent.io/platform/7.9/ksqldb/how-to-guides/use-connector-management.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html) · [Confluent · Connect 이미지 확장](https://docs.confluent.io/platform/7.9/connect/extending.html) · [Confluent · Docker 환경 변수](https://docs.confluent.io/platform/7.9/installation/docker/config-reference.html) · [Confluent · Connect REST Interface](https://docs.confluent.io/platform/7.9/connect/references/restapi.html) · [Confluent · Datagen 0.6.4 키 설정](https://github.com/confluentinc/kafka-connect-datagen/blob/v0.6.4/src/main/java/io/confluent/kafka/connect/datagen/Quickstart.java) · [Confluent · Clickstream 스키마](https://github.com/confluentinc/kafka-connect-datagen/blob/v0.6.4/src/main/resources/clickstream_schema.avro) · [Confluent · ksqlDB Serialization Formats](https://docs.confluent.io/platform/7.9/ksqldb/reference/serialization.html) · [Confluent · CREATE CONNECTOR](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-connector.html) · [Confluent · Clickstream 튜토리얼](https://docs.confluent.io/platform/7.9/ksqldb/tutorials/clickstream.html) · [Confluent · Kafka Connect Datagen](https://github.com/confluentinc/kafka-connect-datagen#confusion-about-schemas-and-avro) · [Confluent · ksqlDB의 Schema Registry 설정](https://docs.confluent.io/platform/current/ksqldb/operate-and-deploy/installation/avro-schema.html) · [Confluent · Schema Registry API](https://docs.confluent.io/platform/7.9/schema-registry/develop/api.html) · [Confluent · Subject Name Strategy](https://docs.confluent.io/platform/7.9/schema-registry/fundamentals/serdes-develop/index.html) · [Confluent · Schema Inference](https://docs.confluent.io/platform/current/ksqldb/operate-and-deploy/schema-registry-integration.html#with-partial-schema-inference) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/7.9/ksqldb/reference/serialization.html) · [Confluent · DESCRIBE CONNECTOR](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/describe-connector.html) · [Confluent · DROP CONNECTOR](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/drop-connector.html)

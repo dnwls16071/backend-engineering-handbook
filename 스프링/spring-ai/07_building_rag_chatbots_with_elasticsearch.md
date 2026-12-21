@@ -13,7 +13,7 @@ RAG는 질문과 관련된 문서를 검색해 모델에 전달한다. 배송 �
 
 ![배송 정책을 읽어 분할하고 VectorStore에 임베딩을 적재한다. 질문 시 QuestionAnswerAdvisor가 검색 조건에 맞는 청크를 찾고 모델의 입력에 넣는다. 같은 흐름에서 인메모리 저장소와 Elasticsearch를 사용할 수 있다.](image/07_elasticsearch_rag_ingestion_and_query.png)
 
-[채팅 API 예제](04_building_chat_apis_with_openai_and_ollama.md)에 다음 의존성을 추가한다. 먼저 인메모리 저장소로 같은 흐름을 실행한다.
+Java 17, Spring Boot 4.1.0, Spring AI 2.0.2 기반 채팅 앱에 다음 의존성을 추가한다. 먼저 인메모리 저장소로 같은 흐름을 실행한다.
 
 ```groovy
 implementation 'org.springframework.ai:spring-ai-vector-store-advisor'
@@ -37,9 +37,6 @@ spring.ai.ollama.embedding.model=nomic-embed-text-v2-moe
 결제가 완료되면 영업일 기준 2일 이내에 상품을 발송합니다.
 단순 변심에 의한 반품은 상품을 받은 날부터 7일 이내에 신청할 수 있습니다.
 ```
-
-**공식
-문서** [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html)
 
 ## 2. ETL과 벡터 저장소
 
@@ -102,9 +99,6 @@ class RagIndexConfiguration {
 프로파일을 활성화한다.
 
 ![문서를 다시 분할할 때 안정된 청크 ID를 사용하고 사라진 청크를 삭제하거나 새 인덱스로 교체하는 예시](image/07_deterministic_chunk_ids_and_reindex.png)
-
-**공식
-문서** [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI · Vector Store API](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc)
 
 ## 3. RAG 서비스와 CLI·REST 호출
 
@@ -211,8 +205,6 @@ curl http://localhost:8080/api/policy \
 
 ![반품 질문에는 관련 청크를 찾는지 확인하고 근거가 없는 수리비 질문은 앱 계약에 따라 답을 보류하는 예시](image/07_rag_retrieval_and_abstention_checks.png)
 
-**공식 문서** [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html)
-
 ## 4. Elasticsearch로 전환
 
 ```groovy
@@ -251,5 +243,5 @@ spring.ai.vectorstore.elasticsearch.dimensions=768
 
 ![Elasticsearch 프로파일을 켜고 호환되는 임베딩으로 적재한 문서가 새로고침 후 검색되는지 확인하는 흐름](image/07_elasticsearch_profile_and_reindex.png)
 
-**공식
-문서** [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html) · [Ollama nomic-embed-text-v2-moe](https://www.ollama.com/library/nomic-embed-text-v2-moe) · [Elastic Docker 이미지](https://www.docker.elastic.co/r/elasticsearch/elasticsearch) · [Elastic · 인덱스 새로고침](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-refresh)
+> **공식
+> 문서** [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Elasticsearch Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs/elasticsearch.html) · [Spring AI · Vector Store API](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/vectordbs.adoc) · [Ollama nomic-embed-text-v2-moe](https://www.ollama.com/library/nomic-embed-text-v2-moe) · [Elastic Docker 이미지](https://www.docker.elastic.co/r/elasticsearch/elasticsearch) · [Elastic · 인덱스 새로고침](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-refresh)

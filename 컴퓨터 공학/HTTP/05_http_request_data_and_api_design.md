@@ -18,9 +18,6 @@
 
 ![경로는 자원, 쿼리는 조회 조건, 본문은 폼·JSON 등 처리할 데이터를 담을 수 있다. 본문 형식은 Content-Type을 함께 읽는다.](image/05_http_path_query_and_body_fields.png)
 
-**공식
-문서** [RFC 3986 §3.3 · 경로와 쿼리](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.3) · [RFC 3986 §3.4 · 쿼리 구성 요소](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.4) · [RFC 9110 §8.3 · Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3) · [WHATWG HTML · 폼 제출](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm)
-
 ## 2. 폼 인코딩과 파일 업로드
 
 기본 `POST` 폼은 텍스트 값을 `name=value&name=value` 형태로 인코딩한다. 예를 들어 제목이 `Read notes`이고 분류가 `study`라면 본문은
@@ -36,9 +33,6 @@
 ```
 
 ![일반 폼은 공백을 +로 바꾸어 name=value로 이어 붙인다. multipart는 요청 헤더의 boundary로 텍스트 파트와 파일 파트, 닫는 경계를 구별한다.](image/05_http_form_encoding_and_multipart_boundary.png)
-
-**공식
-문서** [WHATWG URL · 폼 URL 인코딩 직렬화](https://url.spec.whatwg.org/#concept-urlencoded-serializer) · [WHATWG HTML · 폼 제출](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm) · [RFC 7578 §4 · boundary와 Content-Disposition](https://www.rfc-editor.org/rfc/rfc7578.html#section-4)
 
 ## 3. 누가 새 자원의 URI를 정하는가
 
@@ -56,5 +50,5 @@ HTML 폼의 네트워크 제출에는 `GET`과 `POST`를 사용할 수 있다. �
 
 ![POST /tasks는 서버가 새 작업 URI를 정해 201과 Location으로 알릴 수 있다. PUT은 클라이언트가 지정한 URI에 저장하며, 생성과 교체 결과를 응답 코드로 구분한다.](image/05_http_created_uri_server_vs_client_selection.png)
 
-**공식
-문서** [RFC 9110 §9.3.3 · POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) · [RFC 9110 §9.3.4 · PUT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4) · [RFC 9110 §10.2.2 · Location](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2) · [RFC 9110 §15.3.2 · 201 Created](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2)
+> **공식
+> 문서** [RFC 3986 §3.3 · 경로와 쿼리](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.3) · [RFC 3986 §3.4 · 쿼리 구성 요소](https://www.rfc-editor.org/rfc/rfc3986.html#section-3.4) · [RFC 9110 §8.3 · Content-Type](https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3) · [WHATWG HTML · 폼 제출](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm) · [WHATWG URL · 폼 URL 인코딩 직렬화](https://url.spec.whatwg.org/#concept-urlencoded-serializer) · [RFC 7578 §4 · boundary와 Content-Disposition](https://www.rfc-editor.org/rfc/rfc7578.html#section-4) · [RFC 9110 §9.3.3 · POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) · [RFC 9110 §9.3.4 · PUT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.4) · [RFC 9110 §10.2.2 · Location](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2) · [RFC 9110 §15.3.2 · 201 Created](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.2)

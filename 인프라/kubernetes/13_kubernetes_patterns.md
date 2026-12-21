@@ -14,15 +14,12 @@
 | 정해진 시각마다 백업이나 집계를 실행한다.        | CronJob       | 스케줄에 맞춰 Job을 만들고, Job이 Pod를 관리한다.            |
 
 - Service·EndpointSlice는 접속 지점과 대상을 연결하고 Ingress·IngressClass는 HTTP 라우팅을 구성한다. StatefulSet과 Headless Service를 조합하면 개별 DB
-  Pod를 DNS로 찾을 수 있다. [Service](10_service.md), [Ingress](11_ingress.md)
+  Pod를 DNS로 찾을 수 있다. Service, Ingress
 - ConfigMap·Secret은 설정을 공급한다. ServiceAccount·RoleBinding·Role은 앱의 API 접근 주체와 권한을 연결하고, PVC·PV·StorageClass는 저장소를 요청하고
   연결한다. HPA는 지원되는 워크로드의 복제본 수를 지표에 따라
-  조정한다. [ConfigMap·Secret](05_understanding_k8s_via_app_features_configmap_secret.md), [Pod의 API 접근](09_pod.md), [저장소](12_pv_and_pvc.md), [HPA](06_understanding_k8s_via_app_features_core_resources.md)
+  조정한다. ConfigMap·Secret, Pod의 API 접근, 저장소, HPA
 
 ![어떤 단위로 작업을 관리할지 먼저 정한다 · 계속 실행·노드별 실행·정기 실행을 구분. 조건에 맞는 컨트롤러가 작업 단위 관리.](image/13_pick_workload_controller_by_job.png)
-
-**공식
-문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes DaemonSet 문서](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) · [Kubernetes CronJob 문서](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/)
 
 ## 2. DaemonSet으로 노드마다 필요한 작업을 실행한다
 
@@ -34,8 +31,6 @@
   마운트하고, 호스트 네트워크를 사용한다면 노드의 포트 충돌과 노출 범위를 확인한다.
 
 ![DaemonSet으로 노드마다 필요한 작업을 실행한다 · 조건을 만족하는 노드에 Pod 배치. 노드 추가·제거에 맞춰 필요한 Pod 재조정.](image/13_daemonset_on_eligible_node.png)
-
-**공식 문서** [Kubernetes DaemonSet 문서](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/)
 
 ## 3. CronJob의 실행 시각과 Job의 완료 조건을 구분한다
 
@@ -85,9 +80,6 @@ spec:
 
 ![CronJob의 실행 시각과 Job의 완료 조건을 구분한다 · 스케줄에 맞춰 Job 생성. 성공 또는 실패 상태 반영.](image/13_cronjob_schedule_and_job_completion.png)
 
-**공식
-문서** [Kubernetes CronJob 문서](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) · [Kubernetes Job 문서](https://kubernetes.io/docs/concepts/workloads/controllers/job/)
-
 ## 4. 일반 Init Container는 앱 기동에 필요한 준비 작업을 끝낸다
 
 - 일반 `initContainers`는 선언 순서대로 실행한다. 각 작업이 성공해야 다음 초기화 단계와 앱 컨테이너 기동이 진행된다. 실패한 초기화 컨테이너는 일반적으로 kubelet이 재시도하며 Pod의
@@ -104,9 +96,6 @@ spec:
 
 ![일반 Init Container는 앱 기동에 필요한 준비 작업을 끝낸다 · 초기화 작업 실행. 초기화 완료 뒤 앱 실행.](image/13_init_container_then_app_start.png)
 
-**공식
-문서** [Kubernetes Init Containers 문서](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/) · [Kubernetes Pods 문서](https://kubernetes.io/docs/concepts/workloads/pods/)
-
 ## 5. Sidecar는 앱과 함께 실행하며 보조 작업을 수행한다
 
 | 패턴       | 분리하는 역할                                   | 예                                                                                                                              |
@@ -122,8 +111,6 @@ spec:
   초기화 단계의 진행을 제어할 수 있다. Job에서는 메인 작업이 끝나면 이 Sidecar가 Job 완료를 막지 않는다. 이 기능은 Kubernetes v1.33에서 안정화되었다.
 
 ![Sidecar는 앱과 함께 실행하며 보조 작업을 수행한다 · 보조 컨테이너 기동. 보조 컨테이너로 로깅·프록시 같은 역할 수행.](image/13_sidecar_and_application_lifecycle.png)
-
-**공식 문서** [Kubernetes Sidecar Containers 문서](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/)
 
 ## 6. CRD는 선언 형식을 등록하고 컨트롤러가 동작을 구현한다
 
@@ -157,9 +144,6 @@ spec:
 
 ![CRD가 MyDatabase API 타입과 스키마를 등록한다. MyDatabase 인스턴스가 저장되면 컨트롤러가 이를 읽어 StatefulSet 복제 수를 조정하는 예시다. DB 멤버십과 복제 정상 여부는 별도로 확인한다.](image/13_crd_and_operator_reconciliation.png)
 
-**공식
-문서** [Kubernetes CRD 문서](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/) · [Kubernetes Operator 패턴](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/) · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/)
-
 ## 7. 재조정은 선언한 상태에 실제 상태를 계속 맞추는 동작이다
 
 - **컨트롤러는 목표 상태와 실제 상태를 비교하고 필요한 변경을 반복 적용한다.** 예를 들어 `MyDatabase.spec.replicas`가 `2`에서 `3`으로 바뀌면 컨트롤러는 StatefulSet의 복제본
@@ -174,9 +158,6 @@ spec:
   바탕으로 StatefulSet을 관리하는 구성도 가능하다.
 
 ![재조정은 선언한 상태에 실제 상태를 계속 맞추는 동작이다 · 리소스에 선언한 상태 읽기. 실제 상태를 다시 관찰.](image/13_controller_reconciliation_loop.png)
-
-**공식
-문서** [Kubernetes Controllers 문서](https://kubernetes.io/docs/concepts/architecture/controller/) · [Operator 패턴 문서](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/) · [Prometheus Operator API 문서](https://prometheus-operator.dev/docs/api-reference/api/) · [Argo CD 자동 동기화 문서](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 
 ## 8. 원하는 상태가 실제로 반영되는지 확인한다
 
@@ -204,5 +185,5 @@ kubectl get mydb dev-redis -n default -o yaml
 
 ![원하는 상태가 실제로 반영되는지 확인한다 · 컨트롤러의 상태·이벤트 확인. 실제 실행 결과와 선언한 목표를 대조.](image/13_verify_controller_reconciliation.png)
 
-**공식
-문서** [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
+> **공식
+> 문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes DaemonSet 문서](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) · [Kubernetes CronJob 문서](https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/) · [Kubernetes Job 문서](https://kubernetes.io/docs/concepts/workloads/controllers/job/) · [Kubernetes Init Containers 문서](https://kubernetes.io/docs/concepts/workloads/pods/init-containers/) · [Kubernetes Pods 문서](https://kubernetes.io/docs/concepts/workloads/pods/) · [Kubernetes Sidecar Containers 문서](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/) · [Kubernetes CRD 문서](https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/) · [Kubernetes Operator 패턴](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/) · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/) · [Kubernetes Controllers 문서](https://kubernetes.io/docs/concepts/architecture/controller/) · [Operator 패턴 문서](https://kubernetes.io/docs/concepts/extend-kubernetes/operator/) · [Prometheus Operator API 문서](https://prometheus-operator.dev/docs/api-reference/api/) · [Argo CD 자동 동기화 문서](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)

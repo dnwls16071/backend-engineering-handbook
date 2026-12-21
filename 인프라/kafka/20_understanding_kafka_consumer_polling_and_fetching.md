@@ -1,7 +1,7 @@
 # Understanding Kafka Consumer Polling and Fetching
 
 Kafka 4.3.2 Java 컨슈머에서 `poll(Duration)`은 그룹 할당과 읽기 위치를 갱신하고, 가져온 데이터를 애플리케이션에 넘긴다. `group.protocol=classic`을
-사용한 [05번의 Java 컨슈머](05_developing_reliable_kafka_consumer_applications.md)를 기준으로 호출 경로를 따라간다.
+사용한 Java 컨슈머를 기준으로 호출 경로를 따라간다.
 
 ## 1. `poll()`에서 역직렬화까지
 
@@ -14,9 +14,6 @@ Kafka 4.3.2 Java 컨슈머에서 `poll(Duration)`은 그룹 할당과 읽기 위
    `RecordDeserializationException`에서 파티션과 오프셋을 확인할 수 있다.
 
 ![poll()에서 역직렬화까지 · 읽을 오프셋에서 Fetch. 키·값을 해석해 poll 결과로 반환.](image/20_poll_fetch_deserialization.png)
-
-**공식
-문서** [Apache Kafka 4.3.2 · ClassicKafkaConsumer](https://github.com/apache/kafka/blob/4.3.2/clients/src/main/java/org/apache/kafka/clients/consumer/internals/ClassicKafkaConsumer.java) · [FetchCollector](https://github.com/apache/kafka/blob/4.3.2/clients/src/main/java/org/apache/kafka/clients/consumer/internals/FetchCollector.java) · [CompletedFetch](https://github.com/apache/kafka/blob/4.3.2/clients/src/main/java/org/apache/kafka/clients/consumer/internals/CompletedFetch.java) · [RecordDeserializationException](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/errors/RecordDeserializationException.html)
 
 ## 2. Fetch 응답 크기와 `poll()` 반환량
 
@@ -34,9 +31,6 @@ Fetch 응답에 읽을 수 있는 레코드가 250건 들어왔고 `max.poll.rec
 
 ![Fetch 응답 크기와 poll() 반환량 · 바이트 기준 Fetch 응답 전달. 나머지 가져온 레코드는 이후 호출에서 사용.](image/20_fetch_limits_vs_poll_records.png)
 
-**공식
-문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
-
 ## 3. 디버거에서 확인할 위치
 
 IDE에 `kafka-clients` 4.3.2 소스를 연결하고 로컬 테스트 토픽과 전용 그룹으로 실행한다. 첫 `poll()`과 이후 `poll()`에서
@@ -46,9 +40,6 @@ IDE에 `kafka-clients` 4.3.2 소스를 연결하고 로컬 테스트 토픽과 �
 
 ![디버거에서 확인할 위치 · poll 진입과 실제 소비자 구현을 확인. 버퍼에서 꺼낸 레코드와 역직렬화 결과 확인.](image/20_trace_consumer_in_debugger.png)
 
-**공식
-문서** [Apache Kafka 4.3.2 · ClassicKafkaConsumer](https://github.com/apache/kafka/blob/4.3.2/clients/src/main/java/org/apache/kafka/clients/consumer/internals/ClassicKafkaConsumer.java) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
-
 ## 4. `wakeup()`과 종료
 
 `KafkaConsumer` 인스턴스는 소비 스레드가 소유한다. 종료를 요청하는 다른 스레드는 종료 플래그를 먼저 설정하고 스레드 안전한 `wakeup()`을 호출한다. 대기 중인 `poll()`이나
@@ -56,9 +47,6 @@ IDE에 `kafka-clients` 4.3.2 소스를 연결하고 로컬 테스트 토픽과 �
 `finally`에서 `close(CloseOptions.timeout(...))`를 호출한다. `close()`의 대기 시간은 종료 옵션으로 정한다.
 
 ![wakeup()과 종료 · 다른 스레드에서 wakeup 호출. 소비자 소유 스레드에서 close.](image/20_wake_up_blocked_consumer.png)
-
-**공식
-문서** [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · CloseOptions](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/CloseOptions.html)
 
 ## 5. 커밋 위치와 `auto.offset.reset`
 
@@ -70,5 +58,5 @@ IDE에 `kafka-clients` 4.3.2 소스를 연결하고 로컬 테스트 토픽과 �
 
 ![커밋 위치와 auto.offset.reset · 그룹의 커밋 위치 요청. 없거나 범위를 벗어나면 reset 설정에 따라 시작 위치 선택.](image/20_committed_offset_before_reset.png)
 
-**공식
-문서** [Apache Kafka · Distribution](https://kafka.apache.org/43/implementation/distribution/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
+> **공식
+> 문서** [Apache Kafka 4.3.2 · ClassicKafkaConsumer](https://github.com/apache/kafka/blob/4.3.2/clients/src/main/java/org/apache/kafka/clients/consumer/internals/ClassicKafkaConsumer.java) · [FetchCollector](https://github.com/apache/kafka/blob/4.3.2/clients/src/main/java/org/apache/kafka/clients/consumer/internals/FetchCollector.java) · [CompletedFetch](https://github.com/apache/kafka/blob/4.3.2/clients/src/main/java/org/apache/kafka/clients/consumer/internals/CompletedFetch.java) · [RecordDeserializationException](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/errors/RecordDeserializationException.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · CloseOptions](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/CloseOptions.html) · [Apache Kafka · Distribution](https://kafka.apache.org/43/implementation/distribution/)

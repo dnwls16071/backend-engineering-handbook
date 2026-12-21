@@ -7,7 +7,7 @@ Kotlin/JVM 파일로 실행할 수 있다.
 
 `if`를 표현식으로 사용하면 조건이 참일 때와 거짓일 때의 값을 모두 제공한다. `when`은 위에서부터 처음 일치하는 분기 하나를 실행한다. `when`의 값을 사용하려면 모든 가능성을 처리해야 한다. 예를 들어
 enum의 항목을 모두 명시하면 `else`를 생략할 수 있다. 대상 없는 `when`은 각 분기에 불리언 조건을 직접 적을 때
-사용한다. [Kotlin · 조건과 반복](https://kotlinlang.org/docs/control-flow.html)
+사용한다.
 
 ```kotlin
 enum class Delivery { STANDARD, EXPRESS }
@@ -36,8 +36,6 @@ fun main() {
 | `while (condition)`            | 본문 실행 전에 조건을 검사하므로 처음부터 조건이 거짓이면 실행 횟수는 0이다.                                          |
 | `do { ... } while (condition)` | 본문을 한 번 실행한 뒤 반복을 계속할지 판단한다.                                                                      |
 | `break` / `continue`           | `break`는 반복문을 끝내고 `continue`는 이번 반복의 나머지를 건너뛴다. 중첩 반복문에서는 라벨로 대상을 지정할 수 있다. |
-
-[Kotlin · 조건과 반복](https://kotlinlang.org/docs/control-flow.html) · [Kotlin · 반환과 점프](https://kotlinlang.org/docs/returns.html)
 
 ```kotlin
 fun main() {
@@ -68,7 +66,7 @@ fun main() {
 `try`를 표현식으로 쓰면 정상 경로에서는 `try` 블록의 마지막 표현식을, 예외가 처리된 경로에서는 해당 `catch` 블록의 마지막 표현식을 반환한다. 여러 예외를 처리할 때는 구체적인 타입을 먼저 잡는다.
 `finally`는 정리에 사용하고 표현식의 결과값에는 기여하지 않는다. Kotlin에서는 Java 메서드가 검사 예외를 선언해도 호출부에서 `catch`나 예외 선언이 강제되지 않는다. Java 호출자에게
 Kotlin 함수의 검사 예외를 알려야 할 때는 `@Throws`를
-사용한다. [Kotlin · 예외 처리](https://kotlinlang.org/docs/exceptions.html) · [Kotlin · Java 호출자의 검사 예외](https://kotlinlang.org/docs/java-to-kotlin-interop.html#checked-exceptions)
+사용한다.
 
 ```kotlin
 import java.io.StringReader
@@ -91,9 +89,7 @@ fun main() {
 }
 ```
 
-숫자 변환 실패를 `null`로 표현하려면 `raw.trim().toIntOrNull()`로도 쓸 수 있다. `use`는 블록이 끝나거나 도중에 예외가 발생해도 리더를 닫는다. [Kotlin ·
-`toIntOrNull`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int-or-null.html) · [Kotlin ·
-`use`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/use.html)
+숫자 변환 실패를 `null`로 표현하려면 `raw.trim().toIntOrNull()`로도 쓸 수 있다. `use`는 블록이 끝나거나 도중에 예외가 발생해도 리더를 닫는다.
 
 ![parseQuantity에서 변환에 성공하면 Int 값이 나오고 NumberFormatException을 처리한 경로에서는 null을 반환한다. finally는 표현식 결과에 기여하지 않으며 별도 use 예제는 예외가 발생해도 리더를 닫는다.](image/02_try_expression_result_paths.png)
 
@@ -103,10 +99,10 @@ fun main() {
 ## 4. 함수의 반환값과 인자 설계하기
 
 표현식 본문은 `fun double(value: Int) = value * 2`처럼 쓰고 반환 타입을 추론할 수 있다. 블록 본문이 값을 반환할 때는 반환 타입과 `return`을 명시한다. 반환할 값이 없는 블록
-본문의 `Unit` 표기는 생략할 수 있다. [Kotlin · 함수](https://kotlinlang.org/docs/functions.html)
+본문의 `Unit` 표기는 생략할 수 있다.
 
 기본 인자는 흔한 호출을 짧게 만들고 이름 있는 인자는 값의 역할을 드러낸다. 여러 값을 받는 매개변수에는 `vararg`를 붙인다. 배열을 펼쳐 전달하려면 `*`를 사용한다. 아래에서
-`vararg amounts: Int`는 `IntArray`를 펼쳐 받을 수 있다. [Kotlin · 기본 인자와 가변 인자](https://kotlinlang.org/docs/functions.html)
+`vararg amounts: Int`는 `IntArray`를 펼쳐 받을 수 있다.
 
 ```kotlin
 fun formatPrice(amount: Int, currency: String = "KRW"): String =
@@ -123,3 +119,8 @@ fun main() {
     check(formatPrice(amount = 15, currency = "USD") == "15 USD")
 }
 ```
+
+> **공식
+> 문서** [Kotlin · 조건과 반복](https://kotlinlang.org/docs/control-flow.html) · [Kotlin · 반환과 점프](https://kotlinlang.org/docs/returns.html) · [Kotlin · 예외 처리](https://kotlinlang.org/docs/exceptions.html) · [Kotlin · Java 호출자의 검사 예외](https://kotlinlang.org/docs/java-to-kotlin-interop.html#checked-exceptions) · [Kotlin ·
+> `toIntOrNull`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/to-int-or-null.html) · [Kotlin ·
+> `use`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/use.html) · [Kotlin · use](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/use.html) · [Kotlin · 함수](https://kotlinlang.org/docs/functions.html) · [Kotlin · 기본 인자와 가변 인자](https://kotlinlang.org/docs/functions.html)

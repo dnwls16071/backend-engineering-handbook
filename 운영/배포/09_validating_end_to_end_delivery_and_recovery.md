@@ -8,21 +8,14 @@ digest와 배포 리비전이다.
 
 ![앱 및 매니페스트 저장소, 이미지 레지스트리, 환경별 kubeconfig와 권한을 준비한다. 현재 정상 digest와 배포 리비전은 복구 기준으로 기록한다. Production 역할을 하는 독립된 검증 환경에서 Rollout을 시험한다.](image/09_delivery_e2e_test_inputs_and_environment_boundaries.png)
 
-**공식
-문서** [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Argo CD · 배포 구성 저장소 분리](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/#separating-config-vs-source-code-repositories) · [Argo CD · Application Specification](https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Argo Rollouts · Installation](https://argo-rollouts.readthedocs.io/en/stable/installation/)
-
 ## 2. 네 단계로 확인하는 배포 흐름
 
 1. CI가 배포할 산출물 만들기. 커밋과 테스트 결과가 이미지 digest로 이어지고, 테스트가 실패하면 다음 환경에 새 이미지를 적용하지 않는지 확인한다.
 2. Dev·staging Push와 승인. Jenkins가 허용된 컨텍스트와 네임스페이스에 같은 digest를 적용하고, staging 승인과 롤아웃·API 확인 결과를 남기는지 확인한다.
 3. Production Pull과 점진 배포. 리뷰한 Git 변경을 Argo CD가 의도한 환경에 동기화하고, Rollout이 설정한 단계와 일시 정지·승격 조건에 따라 진행하는지 확인한다.
-4. 배포 관측과 복구 이력. 사용자 요청, 동기화 리비전, Health, 배포 알림이 같은 변경을 가리키는지 확인하고 이전 정상 리비전으로 복원할 수 있는지 확인한다. 실패 지점의 확인
-   순서는 [배포 장애 진단](08_operating_delivery_alerts_rbac_and_audit_trails.md)을 따른다.
+4. 배포 관측과 복구 이력. 사용자 요청, 동기화 리비전, Health, 배포 알림이 같은 변경을 가리키는지 확인하고 이전 정상 리비전으로 복원할 수 있는지 확인한다.
 
 ![CI의 커밋과 테스트 결과로 이미지 digest를 확인하고, dev 및 staging에서 같은 digest와 승인을 대조한다. Production 역할의 환경에서 리뷰한 Git 변경과 Rollout 진행을 확인한다. 마지막으로 요청, Health, 알림과 복구 이력을 같은 릴리스로 대조한다.](image/09_delivery_e2e_verification_checkpoints.png)
-
-**공식
-문서** [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Jenkins · Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Argo CD · Application Specification](https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Argo Rollouts · Canary](https://argo-rollouts.readthedocs.io/en/stable/features/canary/) · [Argo Rollouts · BlueGreen](https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/) · [Argo CD · Resource Health](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/) · [Argo CD · Notification Triggers](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/triggers/) · [Argo CD · argocd app history](https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_history/) · [Git · git revert](https://git-scm.com/docs/git-revert)
 
 ## 3. 제한된 환경에서 장애와 정상 복구 확인
 
@@ -39,9 +32,6 @@ digest와 배포 리비전이다.
 
 **참고 자료** [Principles of Chaos Engineering · 장애 검증 원칙](https://principlesofchaos.org/)
 
-**공식
-문서** [Kubernetes · Readiness, liveness 및 startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) · [Argo Rollouts · Basic Usage](https://argo-rollouts.readthedocs.io/en/stable/getting-started/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Git · git revert](https://git-scm.com/docs/git-revert) · [Argo CD · Resource Health](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/)
-
 ## 4. 완료 기준
 
 - 재현 가능성. 처음부터 끝까지 소스 커밋, 이미지 digest, 배포 선언과 실행 중인 버전을 연결할 수 있다.
@@ -50,5 +40,5 @@ digest와 배포 리비전이다.
 
 ![완료 판단에는 운영 버전 재현, 승인과 환경별 권한 통제, 실패 감지 이후 이전 리비전 및 응답 회복 검증이 필요하다. 각 판정에는 릴리스를 추적할 수 있는 기록이 연결된다.](image/09_delivery_release_acceptance_evidence_crosscheck.png)
 
-**공식
-문서** [OpenGitOps · GitOps 원칙](https://opengitops.dev/#principles) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Argo CD · argocd app history](https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_history/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Argo CD · Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Kubernetes · Kubernetes Auditing](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) · [Argo Rollouts · Basic Usage](https://argo-rollouts.readthedocs.io/en/stable/getting-started/) · [Git · git revert](https://git-scm.com/docs/git-revert) · [Argo CD · Resource Health](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/)
+> **공식
+> 문서** [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Argo CD · 배포 구성 저장소 분리](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/#separating-config-vs-source-code-repositories) · [Argo CD · Application Specification](https://argo-cd.readthedocs.io/en/stable/user-guide/application-specification/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Argo Rollouts · Installation](https://argo-rollouts.readthedocs.io/en/stable/installation/) · [Jenkins · Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Argo Rollouts · Canary](https://argo-rollouts.readthedocs.io/en/stable/features/canary/) · [Argo Rollouts · BlueGreen](https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/) · [Argo CD · Resource Health](https://argo-cd.readthedocs.io/en/stable/operator-manual/health/) · [Argo CD · Notification Triggers](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/triggers/) · [Argo CD · argocd app history](https://argo-cd.readthedocs.io/en/stable/user-guide/commands/argocd_app_history/) · [Git · git revert](https://git-scm.com/docs/git-revert) · [Kubernetes · Readiness, liveness 및 startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) · [Argo Rollouts · Basic Usage](https://argo-rollouts.readthedocs.io/en/stable/getting-started/) · [OpenGitOps · GitOps 원칙](https://opengitops.dev/#principles) · [Argo CD · Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/) · [Kubernetes · Kubernetes Auditing](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/)

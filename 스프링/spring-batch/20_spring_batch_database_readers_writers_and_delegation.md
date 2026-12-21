@@ -14,12 +14,9 @@
 
 청크 크기는 커밋 단위이고 페이지 크기는 조회 단위다. 예를 들어 `id`가 증가하는 입력에서 시작 시점의 최대 ID를 저장한 뒤 그 범위만 읽으면, 실행 도중 추가되는 데이터가 작업에 섞이는 것을 줄일 수 있다.
 기존 행의 수정·삭제까지 격리해야 한다면 입력 스냅샷이나 변경 이력도
-필요하다. [DB Paging Reader와 Scheduling](14_spring_batch_database_pipelines_and_scheduling.md)
+필요하다.
 
 ![원본 조회 상한과 정렬 키로 입력을 제한하고 조회 페이지와 다른 커밋 간격으로 출력하는 예시](image/20_relational_read_window_and_write_chunk.png)
-
-**공식
-문서** [Spring Batch 5.2 · Database Readers and Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html)
 
 ## 2. MongoDB와 Redis는 재처리 기준이 다르다
 
@@ -35,9 +32,6 @@ MongoDB Writer는 활성 트랜잭션이 있으면 쓰기를 커밋 직전까지
 시 동일 키로 다시 기록할 수 있게 하고, PostgreSQL 커밋 직전에 외부 쓰기가 반영된 뒤 실패하는 경우도 검증한다.
 
 ![MongoDB는 같은 문서 ID로 다시 쓰고 Redis는 새 스캔의 중복과 변경 가능성을 고려해 키 단위 복구를 설계하는 흐름](image/20_mongodb_and_redis_replay_keys.png)
-
-**공식
-문서** [Spring Batch 5.2.2 · RedisItemReader](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/redis/RedisItemReader.java) · [Redis · SCAN](https://redis.io/docs/latest/commands/scan/) · [Spring Batch 5.2.2 · MongoItemWriter](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/data/MongoItemWriter.html) · [Spring Data MongoDB · Transactions](https://docs.spring.io/spring-data/mongodb/reference/mongodb/client-session-transactions.html)
 
 ## 3. 기존 메서드를 위임 Reader와 Writer에 연결하기
 
@@ -86,22 +80,16 @@ public class CatalogProjectionWriter {
 직접 연결한 `ItemStream`은 Step에 자동 등록된다. 커스텀 위임 객체가 수명주기를 전달하지 않으면 내부 Stream을 `.stream(...)`으로 등록한다. `CompositeItemWriter`는
 기본적으로 Stream 콜백을 전달하므로 같은 대상을 중복 등록할 필요가 없다. 여러 대상에 쓸 때는 각 대상이 같은 트랜잭션 자원에 참여하는지도 확인한다.
 
-**공식
-문서** [Spring Batch 5.2 · Reader and Writer Implementations](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-reader-writer-implementations.html) · [Spring Batch 5.2.2 · ItemWriterAdapter](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/adapter/ItemWriterAdapter.html) · [PostgreSQL · INSERT](https://www.postgresql.org/docs/17/sql-insert.html) · [5.2.2 ItemWriterAdapter API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/adapter/ItemWriterAdapter.html) · [5.2.2 RedisItemReader 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/redis/RedisItemReader.java) · [DB Reader와 Writer](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [Spring Batch 5.2 · Registering ItemStream](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/registering-item-streams.html) · [Spring Batch 5.2.2 · CompositeItemWriter](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/support/CompositeItemWriter.html)
-
 ## 4. Docker의 PostgreSQL에서 동기화 검증하기
 
-[13번 Docker 환경](13_spring_batch_execution_metadata_and_transaction_boundaries.md#3-docker의-postgresql에서-실행-기록-읽기)에서 고정한
+Docker의 PostgreSQL에 준비한
 원본 행을 두 건씩 처리한다. 마지막 청크에 일부러 오류를 내 앞서 커밋한 상품만 남는지 확인한다. 같은 입력으로 재시작해 누락 없이 끝났는지 확인하고, 새 인스턴스에서 같은 SKU에 수정한 이름과 가격을 넣어 기존
 행이 갱신되는지 확인한다.
 
 Spring Batch 5.2.2와 PostgreSQL 17에서 두 번째 청크를 쓴 직후 오류를 발생시켰다. 위임 Writer가 실행한 두 번째 청크의 SQL은 롤백됐고, 재시작 후 고유 SKU 네 건이 남았다.
 입력 버전을 올려 다시 실행하자 행 수는 네 건으로 유지되면서 기존 SKU의 가격이 갱신됐다.
 
-관련
-문서 [Spring Batch Parallelism and Transaction Boundaries](16_spring_batch_parallelism_and_transaction_boundaries.md) · [Processing CSV and JSON Files with Spring Batch](19_processing_csv_and_json_files_with_spring_batch.md)
-
 ![같은 트랜잭션의 위임 Writer가 두 번째 청크 실패에서 롤백되고 이후 같은 SKU는 중복 삽입 없이 갱신되는 예시](image/20_postgres_delegate_restart_and_upsert.png)
 
-**공식
-문서** [Spring Batch 5.2 · Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [PostgreSQL · INSERT](https://www.postgresql.org/docs/17/sql-insert.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Database Readers and Writers](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [Spring Batch 5.2.2 · RedisItemReader](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/redis/RedisItemReader.java) · [Redis · SCAN](https://redis.io/docs/latest/commands/scan/) · [Spring Batch 5.2.2 · MongoItemWriter](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/data/MongoItemWriter.html) · [Spring Data MongoDB · Transactions](https://docs.spring.io/spring-data/mongodb/reference/mongodb/client-session-transactions.html) · [Spring Batch 5.2 · Reader and Writer Implementations](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-reader-writer-implementations.html) · [Spring Batch 5.2.2 · ItemWriterAdapter](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/adapter/ItemWriterAdapter.html) · [PostgreSQL · INSERT](https://www.postgresql.org/docs/17/sql-insert.html) · [5.2.2 ItemWriterAdapter API](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/adapter/ItemWriterAdapter.html) · [5.2.2 RedisItemReader 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-infrastructure/src/main/java/org/springframework/batch/item/redis/RedisItemReader.java) · [DB Reader와 Writer](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/database.html) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [Spring Batch 5.2 · Registering ItemStream](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/registering-item-streams.html) · [Spring Batch 5.2.2 · CompositeItemWriter](https://docs.spring.io/spring-batch/docs/5.2.2/api/org/springframework/batch/item/support/CompositeItemWriter.html) · [Spring Batch 5.2 · Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)

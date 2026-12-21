@@ -15,12 +15,9 @@ Spring Batch는 배치 작업의 정의, 입력으로 구별한 작업 단위, �
 | `StepExecution` | 한 단계의 실행 시도다. 결과 상태와 읽기·쓰기·스킵 건수 등을 기록한다. |
 
 기준일과 입력 파일 경로를 식별 파라미터로 두고, 요청자 ID는 운영 기록용 비식별 파라미터로 둘 수 있다. 실패한 작업을 재시작할 때는 같은 식별 값을 사용하고, 체크포인트에 대응하는 입력의 내용과 순서를
-유지한다. [재시작과 Job 실행](02_spring_batch_job_configuration_and_execution.md)
+유지한다.
 
 ![Job 이름과 식별 파라미터로 JobInstance를 구별한다. 첫 시도와 실패 후 재시작은 같은 인스턴스에 서로 다른 JobExecution을 만들며, 단계마다 StepExecution과 체크포인트를 관리한다.](image/01_job_instance_and_execution_hierarchy.png)
-
-**공식
-문서** [Spring Batch 5.2 · Domain Language](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · JobParameters와 JobInstance](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [JDBC 메타데이터 스키마](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html)
 
 ## 2. 실행 컨텍스트와 저장소
 
@@ -33,5 +30,5 @@ Spring Batch는 배치 작업의 정의, 입력으로 구별한 작업 단위, �
 
 ![카탈로그 Step의 읽기 위치는 청크 커밋 경계에 저장하고 다음 Step에 넘길 값은 Job 컨텍스트에 저장하는 흐름](image/01_step_and_job_context_persistence.png)
 
-**공식
-문서** [Spring Batch 5.2 · ExecutionContext](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · JobRepository](https://docs.spring.io/spring-batch/reference/5.2/job/configuring-repository.html) · [Spring Batch 5.2 · Metadata Schema](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Domain Language](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · JobParameters와 JobInstance](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [JDBC 메타데이터 스키마](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html) · [Spring Batch 5.2 · ExecutionContext](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · JobRepository](https://docs.spring.io/spring-batch/reference/5.2/job/configuring-repository.html) · [Spring Batch 5.2 · Metadata Schema](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html)

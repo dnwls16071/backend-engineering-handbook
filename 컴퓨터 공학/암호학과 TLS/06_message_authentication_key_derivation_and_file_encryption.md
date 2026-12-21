@@ -13,9 +13,6 @@
 **AES-GCM**은 파일을 암호화하면서 인증 태그를 만든다. 평문으로 전송할 헤더도 연관 데이터(AAD)에 넣으면 그 바이트가 바뀌었는지 검증할 수 있다. 같은 키에서는 암호화할 때마다 고유한 논스(IV)를
 사용한다. 수신자는 인증 복호화가 성공해야 파일을 열고, 실패하면 평문을 사용하지 않는다.
 
-**공식
-문서** [RFC 5116 §1.1 · 기밀성과 메시지 인증](https://www.rfc-editor.org/rfc/rfc5116.html#section-1.1) · [RFC 2104 §2 · HMAC의 구성](https://www.rfc-editor.org/rfc/rfc2104.html#section-2) · [RFC 5116 §5.1 · AES-GCM과 논스 재사용](https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1) · [RFC 5116 §2.2 · 인증 복호화의 결과](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.2) · [RFC 5116 §2.1 · 연관 데이터를 포함한 인증 암호화](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.1)
-
 ## 2. PBKDF2와 scrypt로 암호 문구에서 키 파생하기
 
 사용자가 기억하는 암호 문구로 파일을 다시 열려면 두 기기에서 같은 키를 얻어야 한다. **PBKDF2**는 암호 문구, 솔트, 반복 횟수, 의사난수 함수와 출력 길이가 같으면 같은 키를 만든다. 이 예에서 솔트는
@@ -28,9 +25,6 @@ PBKDF2는 보통 HMAC을 반복해 암호 문구 후보 하나를 확인하는 �
 
 강의 제목의 ‘1.2초’는 모든 기기에 적용할 설정값으로 쓸 수 없다. 처리 시간은 기기와 파라미터에 따라 달라지므로 지원할 기기에서 파일을 열 때 허용할 지연을 정하고 측정한다. KDF는 문구 하나를 시험하는
 비용을 높인다. 흔한 문구에서 256비트 키를 뽑아도 원래 문구를 추측하기 쉬운 문제는 남는다.
-
-**공식
-문서** [RFC 8018 §5.2 · PBKDF2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [RFC 8018 §4.1 · 솔트](https://www.rfc-editor.org/rfc/rfc8018.html#section-4.1) · [RFC 7914 §2 · scrypt의 비용 매개변수](https://www.rfc-editor.org/rfc/rfc7914.html#section-2) · [RFC 7914 §5 · 메모리를 사용하는 ROMix](https://www.rfc-editor.org/rfc/rfc7914.html#section-5) · [RFC 8018 §4.2 · 반복 횟수와 허용 지연](https://www.rfc-editor.org/rfc/rfc8018.html#section-4.2) · [RFC 7518 §8.8 · 암호 문구의 강도](https://www.rfc-editor.org/rfc/rfc7518.html#section-8.8)
 
 ## 3. 두 기기 사이에서 보고서 파일을 암호화해 전달하기
 
@@ -48,5 +42,5 @@ JWE(JSON Web Encryption) 형식을 사용한다. 보고서에 쓰는 무작위 �
 3. **수신 기기에서 연다.** 앱이 허용한 알고리즘인지 확인한 뒤 암호 문구와 헤더의 설정으로 키 암호화 키를 다시 파생한다. 파일 키를 풀고, 그 키로 보호 헤더와 암호문에 대한 인증 태그를 검증해 보고서를
    복원한다. 문구가 틀려 키를 풀지 못하거나 인증에 실패하면 파일 열기를 중단한다.
 
-**공식
-문서** [RFC 7518 §4.8 · PBES2로 파일 키 감싸기](https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8) · [RFC 7516 §5.1 · JWE 암호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.1) · [RFC 7518 §8.8 · 암호 문구의 강도](https://www.rfc-editor.org/rfc/rfc7518.html#section-8.8) · [RFC 7518 §5.3 · JWE의 AES-GCM](https://www.rfc-editor.org/rfc/rfc7518.html#section-5.3) · [RFC 7516 §3.1 · JWE Compact의 다섯 필드](https://www.rfc-editor.org/rfc/rfc7516.html#section-3.1) · [RFC 7516 §5.2 · JWE 검증·복호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.2)
+> **공식
+> 문서** [RFC 5116 §1.1 · 기밀성과 메시지 인증](https://www.rfc-editor.org/rfc/rfc5116.html#section-1.1) · [RFC 2104 §2 · HMAC의 구성](https://www.rfc-editor.org/rfc/rfc2104.html#section-2) · [RFC 5116 §5.1 · AES-GCM과 논스 재사용](https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1) · [RFC 5116 §2.2 · 인증 복호화의 결과](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.2) · [RFC 5116 §2.1 · 연관 데이터를 포함한 인증 암호화](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.1) · [RFC 8018 §5.2 · PBKDF2](https://www.rfc-editor.org/rfc/rfc8018.html#section-5.2) · [RFC 8018 §4.1 · 솔트](https://www.rfc-editor.org/rfc/rfc8018.html#section-4.1) · [RFC 7914 §2 · scrypt의 비용 매개변수](https://www.rfc-editor.org/rfc/rfc7914.html#section-2) · [RFC 7914 §5 · 메모리를 사용하는 ROMix](https://www.rfc-editor.org/rfc/rfc7914.html#section-5) · [RFC 8018 §4.2 · 반복 횟수와 허용 지연](https://www.rfc-editor.org/rfc/rfc8018.html#section-4.2) · [RFC 7518 §8.8 · 암호 문구의 강도](https://www.rfc-editor.org/rfc/rfc7518.html#section-8.8) · [RFC 7518 §4.8 · PBES2로 파일 키 감싸기](https://www.rfc-editor.org/rfc/rfc7518.html#section-4.8) · [RFC 7516 §5.1 · JWE 암호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.1) · [RFC 7518 §5.3 · JWE의 AES-GCM](https://www.rfc-editor.org/rfc/rfc7518.html#section-5.3) · [RFC 7516 §3.1 · JWE Compact의 다섯 필드](https://www.rfc-editor.org/rfc/rfc7516.html#section-3.1) · [RFC 7516 §5.2 · JWE 검증·복호화 절차](https://www.rfc-editor.org/rfc/rfc7516.html#section-5.2)

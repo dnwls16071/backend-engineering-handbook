@@ -1,10 +1,12 @@
 # Automating MySQL Slow Query Detection with a CMDB
 
-MySQL 8.4의 지문 집계에서 일정 구간의 총 실행 시간을 계산하고, CMDB의 서비스·담당 팀 정보로 탐지 결과를 전달한다. 실습에서는 티켓 후보와 대시보드의 입력값까지만 조회한다. [MySQL 문장 집계 테이블](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-summary-tables.html)
+MySQL 8.4의 지문 집계에서 일정 구간의 총 실행 시간을 계산하고, CMDB의 서비스·담당 팀 정보로 탐지 결과를 전달한다. 실습에서는 티켓 후보와 대시보드의 입력값까지만 조회한다.
 
 ## 1. 슬로 로그와 지문 집계를 매일 수집하기
 
-슬로 로그는 개별 실행의 시각과 처리량을 분석하는 데 쓰고, 지문 스냅샷은 일정 구간의 실행 수와 누적 실행 시간을 비교하는 데 쓴다. 두 소스의 관측 범위가 겹치므로 실행 횟수를 서로 더하지 않는다. 슬로 로그 수집기는 파일 식별자와 읽은 위치를 저장한다. 파일이 회전하면 이전 파일의 남은 레코드를 처리하고 새 파일로 넘어간다. 저장에 성공한 뒤 읽은 위치를 갱신하고, 재시도에서 같은 레코드가 들어오면 파일 식별자와 레코드 시작 위치로 중복을 막는다. [MySQL 슬로 로그](https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html) · [MySQL 로그 유지 관리](https://dev.mysql.com/doc/refman/8.4/en/log-file-maintenance.html)
+슬로 로그는 개별 실행의 시각과 처리량을 분석하는 데 쓰고, 지문 스냅샷은 일정 구간의 실행 수와 누적 실행 시간을 비교하는 데 쓴다. 두 소스의 관측 범위가 겹치므로 실행 횟수를 서로 더하지 않는다. 슬로 로그
+수집기는 파일 식별자와 읽은 위치를 저장한다. 파일이 회전하면 이전 파일의 남은 레코드를 처리하고 새 파일로 넘어간다. 저장에 성공한 뒤 읽은 위치를 갱신하고, 재시도에서 같은 레코드가 들어오면 파일 식별자와 레코드
+시작 위치로 중복을 막는다.
 
 ```sql
 SELECT COALESCE(SCHEMA_NAME, '') AS schema_key,
@@ -13,11 +15,13 @@ FROM performance_schema.events_statements_summary_by_digest
 WHERE DIGEST IS NOT NULL;
 ```
 
-빈 문자열은 기본 스키마가 지정되지 않은 문장의 키로 예약한다. 지문이 NULL인 초과 집계 행은 개별 지문 순위에서 제외하고, 전체 실행 수에 대한 비율을 수집 상태로 확인한다. 이 행은 지문 집계 테이블이 가득 찬 뒤 기존 항목과 일치하지 않는 실행을 모은다. [MySQL 지문 집계의 크기와 초과 행](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-digests.html)
+빈 문자열은 기본 스키마가 지정되지 않은 문장의 키로 예약한다. 지문이 NULL인 초과 집계 행은 개별 지문 순위에서 제외하고, 전체 실행 수에 대한 비율을 수집 상태로 확인한다. 이 행은 지문 집계 테이블이 가득
+찬 뒤 기존 항목과 일치하지 않는 실행을 모은다.
 
 ## 2. 구간 부하로 탐지 규칙 만들기
 
-같은 서버의 같은 지문에 대해 시작과 끝 스냅샷의 차이를 계산한다. 실행 수 차이, `SUM_TIMER_WAIT` 차이, 검사 행 수 차이를 구한다. 평균 실행 시간은 구간 총 시간을 구간 실행 수로 나눈다. 실습 기준은 하루 동안 20회 이상 실행됐고 총 실행 시간이 5초 이상인 지문이다. 운영 임계값은 서비스 기준선과 업무 중요도에 맞춰 정한다. [MySQL 집계 컬럼과 시간 단위](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-summary-tables.html) · [Performance Schema Event Timing](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-timing.html)
+같은 서버의 같은 지문에 대해 시작과 끝 스냅샷의 차이를 계산한다. 실행 수 차이, `SUM_TIMER_WAIT` 차이, 검사 행 수 차이를 구한다. 평균 실행 시간은 구간 총 시간을 구간 실행 수로 나눈다. 실습
+기준은 하루 동안 20회 이상 실행됐고 총 실행 시간이 5초 이상인 지문이다. 운영 임계값은 서비스 기준선과 업무 중요도에 맞춰 정한다.
 
 이전 스냅샷이 없거나 카운터가 감소한 경우에는 비교 불가로 기록한다. 재시작, 집계 초기화, 인스턴스 교체도 수집 세대를 새로 만드는 조건이다. 카운터 감소만으로 모든 초기화를 잡을 수는 없으므로 서버 가동 정보와 운영 이벤트를 함께 사용한다. 긴 구간에 수집이 빠졌으면 일별 규칙에 그대로 넣지 않는다. 신규 지문이나 수집 실패 건수는 별도 지표로 남긴다.
 
@@ -29,7 +33,9 @@ WHERE DIGEST IS NOT NULL;
 
 ## 4. 개인정보와 SQL 리터럴 마스킹
 
-슬로 로그와 `QUERY_SAMPLE_TEXT`에는 이메일, 고객 ID, 자유 입력 데이터가 들어갈 수 있다. 아래 실습의 적재 스키마는 이 필드를 받지 않는다. 원문으로 분석이 필요한 로그는 접근을 제한한 저장소에 짧게 보관하고, 공유 데이터는 SQL 파서로 리터럴을 정규화한 뒤 민감한 식별자·주석·오류 문구까지 검사한다. 구문 분석에 실패한 이벤트는 공개 경로로 내보내지 않는다. `DIGEST_TEXT`에도 테이블·스키마 이름이 남을 수 있으므로 저장 대상은 필요에 따라 승인한 템플릿 또는 지문 해시로 제한한다. [MySQL 지문 정규화와 원문 샘플](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-digests.html)
+슬로 로그와 `QUERY_SAMPLE_TEXT`에는 이메일, 고객 ID, 자유 입력 데이터가 들어갈 수 있다. 아래 실습의 적재 스키마는 이 필드를 받지 않는다. 원문으로 분석이 필요한 로그는 접근을 제한한 저장소에
+짧게 보관하고, 공유 데이터는 SQL 파서로 리터럴을 정규화한 뒤 민감한 식별자·주석·오류 문구까지 검사한다. 구문 분석에 실패한 이벤트는 공개 경로로 내보내지 않는다. `DIGEST_TEXT`에도 테이블·스키마
+이름이 남을 수 있으므로 저장 대상은 필요에 따라 승인한 템플릿 또는 지문 해시로 제한한다.
 
 ## 5. CMDB에서 수집 대상과 소유권 관리하기
 
@@ -122,3 +128,6 @@ ORDER BY d.elapsed_ps DESC, d.target_id, d.schema_key, d.digest;
 ## 9. 실습 · 대상의 수집 상태와 담당 큐 검증하기
 
 `target_id = 1`의 `owner_team`과 `ticket_queue`를 바꾼 뒤 탐지 SELECT를 다시 실행한다. 카운터 차이는 같고 담당자와 큐는 새 설정을 따른다. 다음으로 `collection_enabled`를 끄고 후보가 사라지는지 확인한다. 수집기가 이 필터를 적용하는지도 별도로 점검한다. 이 테스트를 통해 수집, 라우팅, 대시보드가 같은 대상 키로 연결되는지 확인할 수 있다.
+
+> **공식
+> 문서** [MySQL 문장 집계 테이블](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-summary-tables.html) · [MySQL 슬로 로그](https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html) · [MySQL 로그 유지 관리](https://dev.mysql.com/doc/refman/8.4/en/log-file-maintenance.html) · [MySQL 지문 집계의 크기와 초과 행](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-digests.html) · [MySQL 집계 컬럼과 시간 단위](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-summary-tables.html) · [Performance Schema Event Timing](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-timing.html) · [MySQL 지문 정규화와 원문 샘플](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-digests.html) · [문장 집계 테이블](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-summary-tables.html) · [지문 정규화](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-statement-digests.html) · [슬로 쿼리 로그](https://dev.mysql.com/doc/refman/8.4/en/slow-query-log.html)

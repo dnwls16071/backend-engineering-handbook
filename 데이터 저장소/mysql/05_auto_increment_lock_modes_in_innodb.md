@@ -14,9 +14,6 @@ InnoDB의 `AUTO_INCREMENT`는 삽입 시 자동으로 번호를 할당한다. `i
 
 ![InnoDB AUTO_INCREMENT의 세 잠금 모드와 번호를 할당한 뒤 롤백해 공백이 생기는 예](image/05_auto_increment_lock_modes_in_innodb.png)
 
-**공식
-문서** [AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
-
 ## 실습 · 현재 모드와 번호 공백 확인
 
 실습 환경은 MySQL 8.4(InnoDB)다. 현재 설정을 조회하고 롤백 이후 새 행에 부여되는 번호를 관찰한다.
@@ -40,5 +37,5 @@ SELECT receipt_id, description FROM mysql_lab_receipts;
 
 ![실습 · 현재 모드와 번호 공백 확인 · 현재 innodb_autoinc_lock_mode를 조회하고 INSERT 실행. 번호 공백은 허용되며 롤백으로 할당 번호가 재사용되지 않음을 확인.](image/05_observe_auto_increment_gaps_after_rollback.png)
 
-**공식
-문서** [AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html)
+> **공식
+> 문서** [AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)

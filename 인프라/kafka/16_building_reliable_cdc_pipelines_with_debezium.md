@@ -15,14 +15,12 @@ Sequence Number)에서 재개한다.
 
 ![재시작에 필요한 상태 · 처리한 원본 위치와 복구용 상태 저장. 저장 위치에서 로그 읽기 재개.](image/16_cdc_restart_state.png)
 
-**공식
-문서** [Debezium · PostgreSQL Connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html) · [PostgreSQL · Logical Decoding](https://www.postgresql.org/docs/17/logicaldecoding-explanation.html) · [Debezium · Behavior When Things Go Wrong](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-when-things-go-wrong) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [PostgreSQL · pg_replication_slots](https://www.postgresql.org/docs/17/view-pg-replication-slots.html)
-
 ## 2. 로컬 커넥터 등록
 
-01번 실습의 `compose.yaml`과 같은 디렉터리에 `compose.cdc.yaml`을 저장한다. PostgreSQL은 `wal_level=logical`로 시작한다. 아래 계정은 로컬 실습용이며 운영에서는
+Kafka 브로커용 `compose.yaml`과 같은 디렉터리에 `compose.cdc.yaml`을 저장한다. PostgreSQL은 `wal_level=logical`로 시작한다. 아래 계정은 로컬 실습용이며
+운영에서는
 복제 권한과 대상 테이블 조회 권한을 부여한 전용 계정을
-사용한다. [01번 Docker Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
+사용한다.
 
 ```yaml
 services:
@@ -93,9 +91,6 @@ curl -fsS "$connect/connectors/orders-cdc/status" | jq '{connector, tasks}'
 
 ![로컬 커넥터 등록 · 플러그인 확인과 소스 커넥터 등록. 태스크 상태 및 오류 조회.](image/16_register_cdc_connector_locally.png)
 
-**공식
-문서** [Debezium · PostgreSQL Connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html) · [Debezium · Kafka Connect Tutorial](https://debezium.io/documentation/reference/stable/kc-tutorial.html) · [Debezium · PostgreSQL Connector Properties](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-connector-properties) · [Debezium · Container Entry Point](https://github.com/debezium/container-images/blob/main/connect-base/3.7/docker-entrypoint.sh) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api)
-
 ## 3. 스냅샷과 INSERT·UPDATE·DELETE 검증
 
 커넥터와 작업이 모두 `RUNNING`이면 같은 셸에서 실행한다. 새 토픽에서 `op=r`인 스냅샷 레코드를 먼저 확인하고 다른 키로 변경을 일으킨다. `REPLICA IDENTITY FULL`은
@@ -130,5 +125,5 @@ SQL
 
 ![스냅샷과 INSERT·UPDATE·DELETE 검증 · 초기 데이터와 INSERT·UPDATE·DELETE 준비. 토픽에서 순서와 이벤트 유형 확인.](image/16_validate_snapshot_and_dml_events.png)
 
-**공식
-문서** [Debezium · PostgreSQL Change Event Values](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-change-event-values) · [Debezium · Behavior When Things Go Wrong](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-when-things-go-wrong)
+> **공식
+> 문서** [Debezium · PostgreSQL Connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html) · [PostgreSQL · Logical Decoding](https://www.postgresql.org/docs/17/logicaldecoding-explanation.html) · [Debezium · Behavior When Things Go Wrong](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-when-things-go-wrong) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [PostgreSQL · pg_replication_slots](https://www.postgresql.org/docs/17/view-pg-replication-slots.html) · [Debezium · Kafka Connect Tutorial](https://debezium.io/documentation/reference/stable/kc-tutorial.html) · [Debezium · PostgreSQL Connector Properties](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-connector-properties) · [Debezium · Container Entry Point](https://github.com/debezium/container-images/blob/main/connect-base/3.7/docker-entrypoint.sh) · [Debezium · PostgreSQL Change Event Values](https://debezium.io/documentation/reference/stable/connectors/postgresql.html#postgresql-change-event-values)

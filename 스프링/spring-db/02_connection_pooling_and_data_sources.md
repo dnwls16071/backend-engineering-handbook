@@ -15,9 +15,6 @@
 
 `DataSource`는 연결을 얻는 표준 인터페이스다. 저장소가 생성자로 `DataSource`를 받으면 연결 URL이나 풀 설정을 구성 코드에서 관리할 수 있다. 실제 풀링 여부는 주입한 구현체가 결정한다.
 
-**공식
-문서** [Java 17 · DataSource](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/javax/sql/DataSource.html) · [HikariCP · 설정](https://github.com/brettwooldridge/HikariCP#configuration) · [Spring Framework 6.2 · JDBC 연결 관리](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html)
-
 ## 2. HikariCP 설정 읽기
 
 | 설정                | 의미                                                                    |
@@ -49,9 +46,9 @@ public class JdbcPoolFactory {
 ```
 
 위 숫자는 설정 예시다. Spring Boot에서 자동 구성한 HikariCP를 사용한다면 `spring.datasource.url`과 `spring.datasource.hikari.maximum-pool-size`
-처럼 속성으로 설정할 수 있다. Spring 관리 트랜잭션 안에서 연결을 얻는 방식은 [트랜잭션 동기화 문서](04_spring_jdbc_transaction_management.md)에서 다룬다.
+처럼 속성으로 설정할 수 있다.
 
 ![HikariCP에서 연결 대여 대기와 연결을 받은 뒤의 SQL 실행에 서로 다른 제한과 측정 지점이 있는 흐름](image/02_pool_wait_and_query_timeout.png)
 
-**공식
-문서** [HikariCP · 설정과 풀 크기](https://github.com/brettwooldridge/HikariCP#configuration) · [Java 17 · Statement](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Statement.html) · [Spring Boot 3.5 · DataSource 구성](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html)
+> **공식
+> 문서** [Java 17 · DataSource](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/javax/sql/DataSource.html) · [HikariCP · 설정](https://github.com/brettwooldridge/HikariCP#configuration) · [Spring Framework 6.2 · JDBC 연결 관리](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html) · [HikariCP · 설정과 풀 크기](https://github.com/brettwooldridge/HikariCP#configuration) · [Java 17 · Statement](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Statement.html) · [Spring Boot 3.5 · DataSource 구성](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html)

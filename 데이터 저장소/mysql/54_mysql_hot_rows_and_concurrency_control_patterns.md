@@ -9,9 +9,6 @@ MySQL 8.4 InnoDB에서 한 행에 쓰기가 집중되는 상황을 측정하고,
 
 ![한 행에 쓰기가 몰릴 때 관찰할 지표 · 같은 기본 키의 동시 UPDATE를 관측. 커밋 수, 실패율 및 지연 변화를 대조.](image/54_correlate_hot_row_waits_with_commit_throughput.png)
 
-**공식
-문서** [InnoDB 락 대기](https://dev.mysql.com/doc/refman/8.4/en/sys-innodb-lock-waits.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
-
 ## 2. 단일 행의 조건과 차감을 한 UPDATE로 표현하기
 
 잔여량이 양수인 경우에만 같은 문장에서 차감한다. 잔여량이 1인 상태에서 두 요청이 접근해도 먼저 커밋한 차감 뒤에는 다른 요청의 조건이 맞지 않는다. 조건 불충족과 대상 부재는 모두 0행일 수 있다. 커밋 실패나
@@ -24,9 +21,6 @@ WHERE coupon_id = 7 AND remaining > 0;
 ```
 
 ![잔여량 1인 같은 카운터에 두 조건부 UPDATE가 들어오면 먼저 락을 얻은 요청이 차감과 발급을 커밋한다. 뒤의 요청은 같은 행의 락을 기다린 뒤 남은 값 0에서 조건을 만족하지 못해 0행을 변경한다.](image/54_hot_row_conditional_update_for_last_coupon.png)
-
-**공식
-문서** [SQL 문장별 InnoDB 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [UPDATE의 변경 결과](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [차감과 발급 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)
 
 ## 3. 비관적·낙관적·원자적 갱신 실측 계획
 
@@ -41,9 +35,6 @@ WHERE coupon_id = 7 AND remaining > 0;
 
 ![비관적·낙관적·원자적 갱신 실측 계획 · 같은 재고·요청·풀 크기로 세 방식의 경합을 재현. 성공 발급 수와 재고 차이가 일치하는지 확인 후 비용 비교.](image/54_benchmark_three_concurrency_control_strategies.png)
 
-**공식
-문서** [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [UPDATE 대상과 변경 건수](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [InnoDB 락 대기 뷰](https://dev.mysql.com/doc/refman/8.4/en/sys-innodb-lock-waits.html)
-
 ## 4. 카운터를 여러 행으로 나누기
 
 통계 카운터는 `(counter_id, shard_id)`로 나누고 같은 규칙으로 샤드를 선택하면 쓰기가 여러 행으로 분산된다. 읽을 때는 합계를 구한다. 쿠폰처럼 총량 제한이 필요한 경우에는 샤드별로 예산을
@@ -51,18 +42,12 @@ WHERE coupon_id = 7 AND remaining > 0;
 
 ![카운터를 여러 행으로 나누기 · 카운터와 샤드 조합을 키로 두고 쓰기 대상을 선택. 읽을 때 합산하고 샤드별 조기 고갈과 예산 이전을 따로 확인.](image/54_spread_counter_updates_across_budget_shards.png)
 
-**공식
-문서** [MySQL 8.4 · Create Table](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [UPDATE 대상과 변경 건수](https://dev.mysql.com/doc/refman/8.4/en/update.html)
-
 ## 5. 분산 락을 검토할 상황
 
 같은 DB의 한 행이나 UNIQUE 제약으로 지킬 수 있는 규칙은 해당 DB 트랜잭션에서 처리한다. DB 경계를 넘어 공유 자원에 접근하는 작업은 키를 공유하는 모든 실행 경로와 장애 시 소유권을 정의해야 한다.
 리스의 유효 기간이 끝난 뒤 기존 작업자가 쓰기를 이어갈 수 있으므로, 필요하다면 저장소가 오래된 작업자의 쓰기를 거부할 수 있는 순서 토큰이나 버전 조건을 사용한다. 외부 부수 효과에는 별도 멱등성을 적용한다.
 
 ![분산 락을 검토할 상황 · 리스 획득 시 증가하는 버전 받기. 저장소가 이미 관측한 버전보다 오래된 쓰기는 거부.](image/54_reject_stale_lease_owner_using_fencing_version.png)
-
-**공식
-문서** [Chubby 논문 · Locks and Sequencers](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows.pdf#page=4) · [UPDATE 대상과 변경 건수](https://dev.mysql.com/doc/refman/8.4/en/update.html)
 
 ## 6. 실습 · 선착순 쿠폰 세 가지 방식 비교하기
 
@@ -95,5 +80,5 @@ DB에서 차감하고 커밋한 순서다. 요청 도착 순서를 보장하려�
 
 ![실습 · 선착순 쿠폰 세 가지 방식 비교하기 · 세 방식을 같은 초기 데이터에서 각각 실행. 한 장만 발급되고 같은 사용자는 한 번만 발급되는지 검증.](image/54_validate_last_coupon_and_duplicate_user_invariants.png)
 
-**공식
-문서** [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [UPDATE 대상과 변경 건수](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)
+> **공식
+> 문서** [InnoDB 락 대기](https://dev.mysql.com/doc/refman/8.4/en/sys-innodb-lock-waits.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [SQL 문장별 InnoDB 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [UPDATE의 변경 결과](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [차감과 발급 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [UPDATE 대상과 변경 건수](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [InnoDB 락 대기 뷰](https://dev.mysql.com/doc/refman/8.4/en/sys-innodb-lock-waits.html) · [MySQL 8.4 · Create Table](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [Chubby 논문 · Locks and Sequencers](https://www.usenix.org/legacy/event/osdi06/tech/full_papers/burrows/burrows.pdf#page=4) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)

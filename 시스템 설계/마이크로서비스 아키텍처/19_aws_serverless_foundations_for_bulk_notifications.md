@@ -1,7 +1,7 @@
 # AWS Serverless Foundations for Bulk Notification Workflows
 
 대량 발송의 핵심 질문은 몇 개의 함수를 실행할지보다 **어떤 발송을 접수했고, 어디까지 처리했으며, 무엇을 안전하게 다시 처리할 수 있는지**
-다. [서버리스의 도메인 경계](18_serverless_microservices_with_domain_boundaries.md)에 이어, AWS 계정 없이도 검토할 수 있는 발송 사례로 포트와 어댑터의 책임을
+다. AWS 계정 없이도 검토할 수 있는 발송 사례로 포트와 어댑터의 책임을
 살펴본다. [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
 
 ## 1. 캠페인과 개별 발송의 경계
@@ -17,11 +17,11 @@
 
 Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 적용할 수 있다. Spring MVC 컨트롤러와 Lambda 핸들러는 서로 다른 환경에서 같은 유스케이스 계약을 호출할 수 있다. 호출 계약과 도메인
 규칙을 명확히 하면 로컬 대역으로 검증한 뒤 AWS 어댑터를 연결할 수
-있다. [애그리거트와 일관성 경계](<../../소프트웨어 설계/도메인 주도 설계/05_designing_aggregates_and_consistency_boundaries.md>)
+있다.
 
 이 예시의 발행 앱과 발송 워커는 Spring Boot를 사용한다. Lambda의 Spring Cloud Function AWS 어댑터는 SQS 배치를 발송 함수에 전달한다. 부분 배치 실패를 보고하려면 이벤트 소스
 매핑에서 해당 기능을 활성화하고 함수 응답에 실패 항목을
-넣는다. [Spring Cloud Function AWS 어댑터](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [AWS Lambda 부분 배치 실패](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
+넣는다.
 
 ## 2. Lambda, SQS, DLQ, S3, DynamoDB의 역할
 
@@ -40,7 +40,7 @@ Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 �
 
 조건부 쓰기는 DynamoDB에서 같은 작업을 동시에 선점하는 경우를 다룬다. 외부 제공자가 발송을 접수한 직후 상태 기록 전에 작업자가 멈출 수도 있다. 외부 부작용까지 보호하려면 제공자의 멱등 키나 결과 조회를
 활용하고, 둘 다 어려우면 결과가 불명확한 작업을 별도 복구 대상으로
-남긴다. [DynamoDB Condition Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+남긴다.
 
 ## 3. 발행에서 실패와 정리까지
 
@@ -51,7 +51,7 @@ Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 �
 4. **정리**. 완료 상태, 큐의 삭제, 객체와 멱등 기록의 보존을 각각 판단한다. 재시도나 DLQ 재투입에 필요한 템플릿·대상 목록 버전과 멱등 기록은 그 복구 기간까지 유지한다.
 
 SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda의 SQS 소비에서는 중복 처리가 발생할 수 있으므로, 대기열의 처리 결과와 도메인의 최종 상태를 따로
-확인한다. [Lambda와 SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 배치 실패](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [Transactional Outbox](11_distributed_transactions_sagas_and_outbox.md)
+확인한다.
 
 ## 4. AWS 계정 없이 검증하고 클라우드로 옮기기
 
@@ -61,7 +61,7 @@ SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda�
 
 **10만 건 검증**에서는 큐에 넣은 건수와 업무상 처리를 끝낸 건수를 나눠 센다. 목표가 10분 이내 처리라면 초당 약 167건의 최종 처리량이 필요하다. 중복 전달, 재시도, 느린 제공자를 섞고 완료 시간,
 대기 건수와 가장 오래 기다린 시간, 중복 발송 수, 실패와 DLQ 잔량을 확인한다. 큐가 비는 것과 모든 발송이 성공하는 것은 별개의
-결과다. [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html)
+결과다.
 
 **설계 준비도 확인**
 
@@ -72,3 +72,6 @@ SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda�
 5. 어떤 실패를 재시도하고, DLQ 메시지는 어떤 근거로 다시 넣는가?
 6. 입력 객체와 멱등 기록은 복구 가능 기간에 맞춰 보존되는가?
 7. 10만 건의 완료율과 중복 발송 수를 어떤 상태 기록에서 확인하는가?
+
+> **공식
+> 문서** [Spring Cloud Function AWS 어댑터](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [AWS Lambda 부분 배치 실패](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [Spring Cloud Function의 Lambda 핸들러](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [DynamoDB 조건부 쓰기](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 객체 버전](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [DynamoDB Condition Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [Lambda와 SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 배치 실패](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html)

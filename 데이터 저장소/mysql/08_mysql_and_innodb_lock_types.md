@@ -17,9 +17,6 @@ MySQL에서는 잠금이 보호하는 대상을 먼저 구분한다. SQL 서버�
 
 ![SQL 서버 메타데이터 잠금과 InnoDB 테이블 의도 잠금 및 B-tree 레코드·갭·넥스트 키 잠금의 보호 범위](image/08_mysql_and_innodb_lock_types.png)
 
-**공식
-문서** [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [InnoDB Locking](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [Locks Set by SQL Statements](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [잠금 확인 테이블](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html)
-
 ## 대기 원인 조회
 
 실습 환경은 MySQL 8.4(InnoDB)다. Performance Schema 조회 권한이 있는 세션에서 다음 테이블을 확인한다.
@@ -36,5 +33,5 @@ WHERE LOCK_STATUS = 'PENDING';
 
 ![대기 원인 조회 · data_lock_waits에서 대기 요청과 차단 잠금 ID 조회. 대기하는 세션과 이미 잠금을 보유한 세션을 연결.](image/08_identify_requested_and_blocking_locks.png)
 
-**공식
-문서** [Performance Schema Lock Tables](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html) · [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)
+> **공식
+> 문서** [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [InnoDB Locking](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [Locks Set by SQL Statements](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [잠금 확인 테이블](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html) · [Performance Schema Lock Tables](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html)

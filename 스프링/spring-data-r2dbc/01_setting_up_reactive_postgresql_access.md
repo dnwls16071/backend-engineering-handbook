@@ -9,9 +9,6 @@ WebFlux 핸들러가 반환한 리액티브 파이프라인에서 리포지토�
 
 ![WebFlux가 리액티브 파이프라인을 구독한다. Spring Data R2DBC가 엔티티 매핑이 있는 작업을 만들고, PostgreSQL R2DBC 드라이버가 ConnectionFactory에서 얻은 연결로 PostgreSQL에 SQL을 보낸다.](image/01_webflux_to_postgresql.png)
 
-**공식
-문서** [Spring Data 3.5 R2DBC](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc.html) · [Spring Boot 3.5 R2DBC 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.r2dbc) · [Spring Framework 6.2 WebFlux](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/new-framework.html) · [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html)
-
 ## 2. PostgreSQL 드라이버와 연결 설정
 
 Spring Boot가 의존성 버전을 관리하는 Gradle 프로젝트에 Spring Data R2DBC 스타터와 PostgreSQL R2DBC 드라이버를 추가한다.
@@ -36,15 +33,11 @@ spring:
 
 ![Spring Boot가 spring.r2dbc 속성과 JDBC가 아닌 R2DBC URL에 맞는 드라이버를 사용해 ConnectionFactory를 구성하는 흐름](image/01_r2dbc_connection_factory_configuration.png)
 
-**공식
-문서** [Spring Boot 3.5 Starters](https://docs.spring.io/spring-boot/3.5/reference/using/build-systems.html#using.build-systems.starters) · [PostgreSQL R2DBC Driver](https://github.com/pgjdbc/r2dbc-postgresql) · [Spring Boot 3.5 R2DBC 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.r2dbc)
-
 ## 3. WebFlux 요청에서 구독 경계를 유지하기
 
-핸들러와 서비스는 `Mono` 또는 `Flux`를 연결해 응답 경로에 반환한다. 서비스에서 직접 `subscribe()`를 호출하거나 I/O 결과를 얻기 위해 `block()`으로 기다리는 코드는 피한다. 조회에
-사용할 API는 [02번 문서](02_choosing_r2dbc_query_apis.md)에서 비교한다.
+핸들러와 서비스는 `Mono` 또는 `Flux`를 연결해 응답 경로에 반환한다. 서비스에서 직접 `subscribe()`를 호출하거나 I/O 결과를 얻기 위해 `block()`으로 기다리는 코드는 피한다.
 
 ![WebFlux 핸들러와 서비스는 연결한 Publisher를 반환하고 응답 처리의 구독으로 DB 조회와 결과 전달이 진행되는 흐름](image/01_webflux_subscription_boundary_sequence.png)
 
-**공식
-문서** [Spring Framework 6.2 WebFlux](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/new-framework.html) · [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html) · [Project Reactor Mono API](https://projectreactor.io/docs/core/3.7.x/api/reactor/core/publisher/Mono.html)
+> **공식
+> 문서** [Spring Data 3.5 R2DBC](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc.html) · [Spring Boot 3.5 R2DBC 설정](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.r2dbc) · [Spring Framework 6.2 WebFlux](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/new-framework.html) · [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html) · [Spring Boot 3.5 Starters](https://docs.spring.io/spring-boot/3.5/reference/using/build-systems.html#using.build-systems.starters) · [PostgreSQL R2DBC Driver](https://github.com/pgjdbc/r2dbc-postgresql) · [Project Reactor Mono API](https://projectreactor.io/docs/core/3.7.x/api/reactor/core/publisher/Mono.html)

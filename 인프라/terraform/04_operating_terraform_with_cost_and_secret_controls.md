@@ -15,9 +15,6 @@
 
 ![변경 계획, 사용량 기반 비용 추정, 적용 후 AWS Budgets 확인, 환경 삭제 계획과 잔여 자원 점검 순서](image/04_aws_cost_change_sequence.png)
 
-**공식
-문서** [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) · [Amazon VPC Pricing](https://aws.amazon.com/vpc/pricing/)
-
 **참고** [AWS Pricing Calculator](https://calculator.aws/)
 
 ## 2. Terraform과 OpenTofu의 사용 조건
@@ -28,9 +25,6 @@ HashiCorp Terraform 1.6.0 이상 소스에 적용되는 BSL은 사용 방식에 
 도구를 바꿀 때는 HCL 파싱뿐 아니라 공급자·모듈 버전, 백엔드 설정과 상태 읽기, CI에서 실행하는 명령까지 확인한다. 동일한 상태에 여러 엔진을 번갈아 적용하기 전에 테스트 환경의 백업과 계획으로 검증한다.
 
 ![라이선스 확인과 백업 후 테스트 환경에서 OpenTofu의 초기화와 상태 읽기, 계획 및 CI 호환성을 점검하는 순서](image/04_opentofu_evaluation_sequence.png)
-
-**공식
-문서** [Terraform 라이선스](https://github.com/hashicorp/terraform/blob/main/LICENSE) · [HashiCorp Licensing FAQ](https://www.hashicorp.com/en/license-faq) · [OpenTofu 라이선스](https://github.com/opentofu/opentofu/blob/main/LICENSE) · [OpenTofu 마이그레이션 개요](https://opentofu.org/docs/intro/migration/)
 
 ## 3. SOPS로 암호화된 구성 관리
 
@@ -48,5 +42,5 @@ Terraform·공급자 기능이 지원하는 ephemeral 값과 write-only 인수�
 
 ![SOPS가 파일별 키 규칙으로 구성을 암호화하고 Git에는 암호문을 저장하며 CI에서 권한을 가진 실행만 복호화하는 흐름](image/04_sops_secret_sequence.png)
 
-**공식
-문서** [SOPS Reference](https://getsops.io/docs/reference/) · [Terraform · Manage Sensitive Data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
+> **공식
+> 문서** [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) · [Amazon VPC Pricing](https://aws.amazon.com/vpc/pricing/) · [Terraform 라이선스](https://github.com/hashicorp/terraform/blob/main/LICENSE) · [HashiCorp Licensing FAQ](https://www.hashicorp.com/en/license-faq) · [OpenTofu 라이선스](https://github.com/opentofu/opentofu/blob/main/LICENSE) · [OpenTofu 마이그레이션 개요](https://opentofu.org/docs/intro/migration/) · [SOPS Reference](https://getsops.io/docs/reference/) · [Terraform · Manage Sensitive Data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)

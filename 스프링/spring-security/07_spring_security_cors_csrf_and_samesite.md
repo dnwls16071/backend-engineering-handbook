@@ -33,9 +33,6 @@ public class CatalogCors {
 }
 ```
 
-**공식
-문서** [Spring Security 6.5 · CORS](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/cors.html) · [Spring Framework 6.2 · CORS](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc-cors.html)
-
 ## 2. 쿠키를 사용하는 상태 변경에 CSRF 토큰 적용하기
 
 브라우저는 범위에 맞는 쿠키를 요청에 자동으로 첨부할 수 있다. CSRF 보호를 사용하면 상태 변경 요청에 서버가 예상하는 별도 토큰이 있어야 요청을 처리한다. Spring Security는 기본적으로 이 보호를
@@ -45,9 +42,6 @@ SPA에서 토큰을 쿠키로 전달한다면 `CookieCsrfTokenRepository`와 맞
 있으므로 클라이언트가 다음 쓰기 요청 전에 새 토큰을 받을 수 있게 한다. `GET` 같은 안전한 메서드에는 상태 변경을 배치하지 않는다.
 
 ![브라우저가 폼의 CSRF 토큰을 세션 쿠키와 함께 제출하면 필터가 기대 토큰을 확인하고 상태 변경을 전달하는 흐름](image/07_csrf_form_submission_check.png)
-
-**공식
-문서** [Spring Security 6.5 · CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [Spring Security 6.5 · JavaScript Applications](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html)
 
 ## 3. SameSite로 쿠키 전송 범위 줄이기
 
@@ -62,5 +56,5 @@ SPA에서 토큰을 쿠키로 전달한다면 `CookieCsrfTokenRepository`와 맞
 
 ![같은 사이트 요청과 교차 사이트 최상위 GET 탐색에서 Strict와 Lax 쿠키의 전송 범위를 비교한 예시](image/07_samesite_cookie_selection.png)
 
-**공식
-문서** [HTTP State Management Mechanism · SameSite](https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html) · [Spring Security 6.5 · CSRF와 SameSite](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html)
+> **공식
+> 문서** [Spring Security 6.5 · CORS](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/cors.html) · [Spring Framework 6.2 · CORS](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc-cors.html) · [Spring Security 6.5 · CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [Spring Security 6.5 · JavaScript Applications](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [HTTP State Management Mechanism · SameSite](https://httpwg.org/http-extensions/draft-ietf-httpbis-rfc6265bis.html) · [Spring Security 6.5 · CSRF와 SameSite](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html)

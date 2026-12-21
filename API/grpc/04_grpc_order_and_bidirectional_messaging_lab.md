@@ -73,9 +73,6 @@ message ChatEvent {
 
 ![CreateOrder는 request_id, sku, quantity를 받아 order_id와 remaining_stock을 반환한다. Chat에서 join과 joined는 room_id, send와 accepted는 client_message_id로 연결할 수 있다.](image/04_grpc_order_and_chat_oneof_contract.png)
 
-**공식
-문서** [gRPC 서비스 정의](https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition) · [Proto3 oneof](https://protobuf.dev/programming-guides/proto3/#oneof)
-
 ## 2. Protocol Buffers와 gRPC 코드 생성
 
 Python 3.9 이상이 설치된 환경에서 `commerce.proto`가 있는 디렉터리에서 실행한다.
@@ -99,9 +96,6 @@ Python에서는 `commerce_pb2.CreateOrderRequest`로 메시지를 만든다. `co
 `channel.stream_stream`으로 `/commerce.v1.MessagingService/Chat`에 연결된다. 각 연결에는 요청 직렬화와 응답 역직렬화 함수도 지정되어 있다.
 
 ![commerce.proto에서 Python과 Go의 메시지 파일과 gRPC 서비스 파일을 각각 생성하고, Python 스텁이 CreateOrder와 Chat을 호출 유형에 맞게 바인딩하는 그림](image/04_grpc_proto_codegen_and_method_bindings.png)
-
-**공식
-문서** [Python 생성 코드](https://grpc.io/docs/languages/python/generated-code/) · [Go Protobuf 생성 코드](https://protobuf.dev/reference/go/go-generated/) · [Go gRPC 생성 코드](https://grpc.io/docs/languages/go/generated-code/)
 
 ## 3. 서버 구현 · 주문 정책과 스트림 상태
 
@@ -201,12 +195,9 @@ if __name__ == "__main__":
 ```
 
 메시징 서버는 입장을 확인한 뒤 접수 이벤트를 같은 스트림에 보낸다. 방 참가자에게 메시지를 전달하는 계약이 필요하면 서버 이벤트에 메시지 전달 유형을 정의하고, 참가자의 수신 속도를 고려해 각 스트림에 송신
-대기열과 한도를 둔다. [양방향 스트리밍의 흐름 제어](02_grpc_unary_and_streaming_rpc_patterns.md)
+대기열과 한도를 둔다.
 
 ![CreateOrder의 첫 요청에서 재고가 3에서 1이 되고, 같은 식별자와 같은 내용이면 응답을 재사용하며 같은 식별자로 다른 내용을 보내면 ALREADY_EXISTS를 반환하는 예시](image/04_grpc_create_order_idempotent_state.png)
-
-**공식
-문서** [gRPC 상태 코드](https://grpc.io/docs/guides/status-codes/) · [gRPC Python AsyncIO 서버와 호출](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC 재시도](https://grpc.io/docs/guides/retry/)
 
 ## 4. 클라이언트 구성과 통신 테스트
 
@@ -309,5 +300,5 @@ if __name__ == "__main__":
 
 ![Python Chat에서 입장 확인이 송신 태스크를 깨우고, 두 메시지를 보낸 뒤 done_writing으로 송신을 닫아도 두 접수 이벤트와 최종 OK 상태를 확인하는 순서](image/04_grpc_async_chat_join_ack_and_shutdown.png)
 
-**공식
-문서** [gRPC Python 기본 실습](https://grpc.io/docs/languages/python/basics/) · [gRPC Python AsyncIO 스트림 API](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC Python 1.80.1 구현](https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py) · [Proto3 oneof](https://protobuf.dev/programming-guides/proto3/#oneof)
+> **공식
+> 문서** [gRPC 서비스 정의](https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition) · [Proto3 oneof](https://protobuf.dev/programming-guides/proto3/#oneof) · [Python 생성 코드](https://grpc.io/docs/languages/python/generated-code/) · [Go Protobuf 생성 코드](https://protobuf.dev/reference/go/go-generated/) · [Go gRPC 생성 코드](https://grpc.io/docs/languages/go/generated-code/) · [gRPC 상태 코드](https://grpc.io/docs/guides/status-codes/) · [gRPC Python AsyncIO 서버와 호출](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC 재시도](https://grpc.io/docs/guides/retry/) · [gRPC Python 기본 실습](https://grpc.io/docs/languages/python/basics/) · [gRPC Python AsyncIO 스트림 API](https://grpc.github.io/grpc/python/grpc_asyncio.html) · [gRPC Python 1.80.1 구현](https://github.com/grpc/grpc/blob/v1.80.1/src/python/grpcio/grpc/aio/_call.py)

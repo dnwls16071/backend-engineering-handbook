@@ -4,8 +4,51 @@
 
 ## 1. 근접 검색과 오타 허용
 
-[카탈로그](03_elasticsearch_text_analysis_and_field_mapping.md)의 상품명이 `Compact mechanical keyboard`일 때 `compact keyboard`는
+`es-catalog`의 상품명이 `Compact mechanical keyboard`일 때 `compact keyboard`는
 기본 구문 검색으로 일치하지 않는다. `slop:1`은 두 검색어 사이에 토큰 하나가 있는 경우를 허용한다. `keybord`처럼 글자가 하나 빠진 입력은 `match`의 `fuzziness`로 허용할 수 있다.
+
+<details markdown="1">
+<summary>빈 실습 클러스터에서 상품 매핑과 샘플 데이터 준비</summary>
+
+```http
+PUT /_index_template/es-catalog-lab
+{
+  "index_patterns":["es-catalog-v*"],
+  "template":{
+    "settings":{"number_of_shards":1,"number_of_replicas":0},
+    "mappings":{
+      "dynamic":"strict",
+      "properties":{
+        "productId":{"type":"keyword"},
+        "title":{"type":"text","fields":{"raw":{"type":"keyword","ignore_above":256}}},
+        "description":{"type":"text"},
+        "category":{"type":"keyword"},
+        "price":{"type":"integer"},
+        "stock":{"type":"long"},
+        "releasedAt":{"type":"date","format":"strict_date_optional_time||epoch_millis"},
+        "sku":{"type":"keyword"},
+        "offers":{
+          "type":"nested",
+          "properties":{"seller":{"type":"keyword"},"price":{"type":"integer"}}
+        }
+      }
+    }
+  }
+}
+
+PUT /es-catalog-v1
+{"aliases":{"es-catalog":{"is_write_index":true}}}
+
+POST /es-catalog/_bulk?refresh=wait_for
+{"index":{"_id":"p1"}}
+{"productId":"p1","title":"Compact mechanical keyboard","description":"Quiet keys and wired connectivity","category":"accessories","price":80,"stock":12,"releasedAt":"2026-01-03T09:00:00Z","sku":"key-100","offers":[{"seller":"store-a","price":80},{"seller":"store-b","price":70}]}
+{"index":{"_id":"p2"}}
+{"productId":"p2","title":"Wireless mouse","description":"Compact mouse with silent switches","category":"accessories","price":35,"stock":18,"releasedAt":"2026-02-10","sku":"mouse-200","offers":[{"seller":"store-a","price":35}]}
+{"index":{"_id":"p3"}}
+{"productId":"p3","title":"Monitor stand","description":"Aluminum stand for compact desks","category":"furniture","price":35,"stock":4,"releasedAt":"2026-03-05"}
+```
+
+</details>
 
 ```http
 GET /es-catalog/_search
@@ -19,9 +62,6 @@ GET /es-catalog/_search
 있다.
 
 ![토큰 위치 0의 compact와 2의 keyboard 사이에는 mechanical이 한 개 있어 slop 0은 실패하고 slop 1은 일치한다. keybord는 a 한 글자를 추가하면 keyboard가 되어 퍼지 검색에서 p1에 일치할 수 있다.](image/08_elasticsearch_phrase_positions_and_fuzzy_edits.png)
-
-**공식
-문서** [Match phrase query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase) · [Match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query)
 
 ## 2. 검색 시점 동의어
 
@@ -69,9 +109,6 @@ GET /es-synonym-lab/_search
 
 ![기존 역색인에서 검색 시점의 다중 단어 동의어가 일치하는 흐름](image/08_elasticsearch_search_time_synonym_expansion.png)
 
-**공식
-문서** [Synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) · [동의어 검색](https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms)
-
 ## 3. 결과 하이라이트
 
 하이라이트는 문서의 `highlight`에 반환된다. 예제의 `encoder:html`은 원문의 특수 문자를 HTML 엔티티로 변환하고 설정한 강조 태그를 적용한다.
@@ -93,4 +130,5 @@ GET /es-catalog/_search
 
 ![검색이 p1을 찾으면 하이라이터가 title의 일치 구간에 mark 태그를 적용한다. number_of_fragments 0으로 전체 상품명이 highlight.title에 반환되고 _source.title은 원문 그대로다.](image/08_elasticsearch_highlight_response_fragment.png)
 
-**공식 문서** [Highlighting](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/highlighting)
+> **공식
+> 문서** [Match phrase query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase) · [Match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query) · [Synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) · [동의어 검색](https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms) · [Highlighting](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/highlighting)

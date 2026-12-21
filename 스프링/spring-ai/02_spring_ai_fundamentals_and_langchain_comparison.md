@@ -10,9 +10,6 @@ Spring AI 1.0은 2025년 5월 GA로 공개됐다. 첫 정식 릴리스는 모델
 
 ![실습에서 Spring Boot 4.1.0과 Spring AI 2.0.2를 맞춘 뒤 선택한 모델 스타터를 확인하는 순서](image/02_spring_ai_bom_and_boot_compatibility.png)
 
-**공식
-문서** [Spring AI · 프로젝트 개요](https://spring.io/projects/spring-ai) · [Spring AI 1.0 GA 발표](https://spring.io/blog/2025/05/20/spring-ai-1-0-GA-released/) · [Spring AI 2.0 GA 발표](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/) · [Spring AI · 의존성 관리](https://docs.spring.io/spring-ai/reference/2.0/getting-started.html)
-
 ## 2. Spring AI와 LangChain의 선택 기준
 
 | 기준      | Spring AI                                                                     | LangChain Python                                                     |
@@ -26,9 +23,6 @@ Spring AI 1.0은 2025년 5월 GA로 공개됐다. 첫 정식 릴리스는 모델
 
 ![Java 서비스에서는 Spring AI를 연결하고 Python 서비스에서는 LangChain 호출과 검색 통합을 연결하는 비교](image/02_spring_ai_and_langchain_runtime_choices.png)
 
-**공식
-문서** [LangChain · Models](https://docs.langchain.com/oss/python/langchain/models) · [LangChain · Vector stores](https://docs.langchain.com/oss/python/integrations/vectorstores) · [Spring AI · Chat Client](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html)
-
 ## 3. ChatModel과 VectorStore의 경계
 
 - `ChatModel`은 메시지를 담은 `Prompt`를 받아 모델을 호출한다. 텍스트 외에 생성 결과와 메타데이터를 처리해야 하면 `ChatResponse`를 확인한다. 모델을 바꿀 때는 도구 호출, 스트리밍,
@@ -39,5 +33,5 @@ Spring AI 1.0은 2025년 5월 GA로 공개됐다. 첫 정식 릴리스는 모델
 
 ![배송 FAQ를 구현하는 Java Spring AI와 Python LangChain 서비스가 각자의 벡터 검색과 채팅 모델 API를 연결한다. 검색 결과를 모델의 맥락에 넣고 근거가 부족할 때의 처리는 각 앱에서 정한다.](image/02_spring_ai_and_langchain_boundaries.png)
 
-**공식
-문서** [Spring AI · Chat Model](https://docs.spring.io/spring-ai/reference/2.0/api/chatmodel.html) · [Spring AI · Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [LangChain Models](https://docs.langchain.com/oss/python/langchain/models) · [LangChain Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores)
+> **공식
+> 문서** [Spring AI · 프로젝트 개요](https://spring.io/projects/spring-ai) · [Spring AI 1.0 GA 발표](https://spring.io/blog/2025/05/20/spring-ai-1-0-GA-released/) · [Spring AI 2.0 GA 발표](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/) · [Spring AI · 의존성 관리](https://docs.spring.io/spring-ai/reference/2.0/getting-started.html) · [LangChain · Models](https://docs.langchain.com/oss/python/langchain/models) · [LangChain · Vector stores](https://docs.langchain.com/oss/python/integrations/vectorstores) · [Spring AI · Chat Client](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI · Chat Model](https://docs.spring.io/spring-ai/reference/2.0/api/chatmodel.html) · [Spring AI · Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [LangChain Models](https://docs.langchain.com/oss/python/langchain/models) · [LangChain Vector Stores](https://docs.langchain.com/oss/python/integrations/vectorstores)

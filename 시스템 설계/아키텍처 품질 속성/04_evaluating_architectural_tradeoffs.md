@@ -83,3 +83,6 @@
 ## 6. 레퍼런스
 
 - [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html): 품질 간 상호 영향, 제약조건 아래의 설계 대안과 트레이드오프 판단을 설명한다.
+
+> **공식
+> 문서** [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html)

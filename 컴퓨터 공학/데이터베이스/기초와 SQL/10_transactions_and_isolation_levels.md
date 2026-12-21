@@ -29,8 +29,6 @@ SELECT account_id, balance FROM db11_accounts ORDER BY account_id;
 
 롤백 뒤 잔액은 `100, 60`, 커밋 뒤에는 `80, 80`이다. 실제 이체에서는 계좌가 존재하는지 확인하고, 출금 조건을 만족하는 행이 갱신됐는지 검사한 뒤 입금을 진행한다. 문장 하나가 실패했을 때 전체 트랜잭션이 항상 롤백된다고 가정하면 앞서 성공한 변경이 남을 수 있다. 애플리케이션은 실패 시 트랜잭션을 명시적으로 종료한다.
 
-**공식 문서** [START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [Statements That Cause an Implicit Commit](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
-
 ## 2. ACID와 읽기 현상
 
 | 속성 | 의미 |
@@ -51,11 +49,9 @@ SQL 표준의 격리 수준은 동시 실행에서 허용할 수 있는 현상�
 | `REPEATABLE READ` | 팬텀 읽기 | InnoDB 기본값이다. 일반 읽기는 첫 읽기가 만든 스냅샷을 이어서 사용한다. 잠금 읽기와 DML은 이 스냅샷 읽기와 동작이 다르며, 인덱스 범위에 넥스트 키 락을 사용할 수 있다. |
 | `SERIALIZABLE` | 세 현상 모두 금지 | `autocommit`이 비활성인 경우 일반 `SELECT`를 공유 잠금 읽기로 처리한다. 읽기와 쓰기의 경합이 늘어날 수 있다. |
 
-**공식 문서** [SQL 표준과 격리 수준 · PostgreSQL](https://www.postgresql.org/docs/current/transaction-iso.html) · [InnoDB and the ACID Model](https://dev.mysql.com/doc/refman/8.4/en/mysql-acid.html) · [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [Consistent Nonlocking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html)
-
 ## 3. 두 연결에서 같은 행 읽기
 
-앞 실습을 마친 스키마에 연결 A와 B를 연다. A에서 첫 조회까지 실행한다.
+예제 테이블이 있는 스키마에 연결 A와 B를 연다. A에서 첫 조회까지 실행한다.
 
 ```sql
 SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
@@ -78,8 +74,12 @@ SELECT balance FROM db11_accounts WHERE account_id = 1;
 COMMIT;
 ```
 
-A는 첫 조회에서 80, 두 번째에서 90을 본다. A의 격리 수준을 `REPEATABLE READ`로 바꾸고 순서를 반복하면 A의 두 조회가 모두 90을 반환한다. B가 커밋한 100은 A의 다음 트랜잭션에서 보인다. 범위나 행을 잠가 다음 쓰기까지 보호해야 할 때는 `SELECT ... FOR UPDATE` 같은 잠금 읽기와 트랜잭션 범위를 함께 검토한다. [SET TRANSACTION](https://dev.mysql.com/doc/refman/8.4/en/set-transaction.html) · [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
+A는 첫 조회에서 80, 두 번째에서 90을 본다. A의 격리 수준을 `REPEATABLE READ`로 바꾸고 순서를 반복하면 A의 두 조회가 모두 90을 반환한다. B가 커밋한 100은 A의 다음 트랜잭션에서
+보인다. 범위나 행을 잠가 다음 쓰기까지 보호해야 할 때는 `SELECT ... FOR UPDATE` 같은 잠금 읽기와 트랜잭션 범위를 함께 검토한다.
 
 ![두 세션에서 READ COMMITTED와 REPEATABLE READ의 일반 SELECT 값 비교](image/10_sql_innodb_consistent_read_timeline.png)
 
 그림의 근거 · [InnoDB 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
+
+> **공식
+> 문서** [START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [Statements That Cause an Implicit Commit](https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [SQL 표준과 격리 수준 · PostgreSQL](https://www.postgresql.org/docs/current/transaction-iso.html) · [InnoDB and the ACID Model](https://dev.mysql.com/doc/refman/8.4/en/mysql-acid.html) · [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [Consistent Nonlocking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [SET TRANSACTION](https://dev.mysql.com/doc/refman/8.4/en/set-transaction.html) · [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)

@@ -40,7 +40,8 @@
 ## 3. 주문 변경과 발행 대상을 같은 DB에 기록한다
 
 - Transactional Outbox는 주문 상태 변경과 발행할 이벤트 기록을 같은 DB 트랜잭션에서 커밋한다. 트랜잭션이 실패하면 둘 다 반영되지 않는다.
-- `OrderPaid` 같은 이벤트에는 고유 `event_id`, 주문 ID, 이벤트 종류와 후속 처리에 필요한 데이터·스키마 버전을 기록한다. 어떤 결제 상태를 `PAID`로 인정하는지는 [05번 문서](05_designing_payment_consistency_and_failure_recovery.md)의 결제 결과 기준을 따른다.
+- `OrderPaid` 같은 이벤트에는 고유 `event_id`, 주문 ID, 이벤트 종류와 후속 처리에 필요한 데이터·스키마 버전을 기록한다. 이벤트를 기록하기 전에 어떤 결제 결과를 `PAID`로 인정할지
+  정한다.
 - 커밋 후에는 별도의 Outbox Relay가 이벤트를 브로커에 발행한다. 이 문서의 최종 구성은 미발행 기록을 주기적으로 조회하는 폴링 방식이다. CDC로 커밋된 변경을 전달할 수도 있지만, 진행 위치와 재시작을 관리하는 방식은 별도로 확인해야 한다.
 
 | 구성요소 | 책임과 확인할 경계 |
@@ -95,11 +96,11 @@
 - 주문 API의 빠른 응답만으로 후속 작업의 신뢰성을 판단하지 않는다. 주문 완료율, 이벤트 누락·중복 효과, 후속 작업 완료 지연을 함께 본다.
 - 실험 환경과 운영의 브로커 보장·재시도 설정 차이를 기록한다. 필수 후속 작업 기한을 충족하지 못하면 동기 처리 범위, Relay 용량과 운영 정책을 재검토한다.
 
-## 8. 관련 문서
+## 8. 설계 검토 항목
 
-- [문제와 트레이드오프로 이해하는 설계 해법](../아키텍처%20패턴/01_design_solutions_through_problems_and_tradeoffs.md): Dual Write와
-  Transactional Outbox의 보장 범위를 비교한다.
-- [Load Leveling: 폭주하는 요청을 큐로 완충하는 방법](../아키텍처%20패턴/10_buffering_traffic_spikes_with_queues.md): 비동기 작업의 적체와 처리 용량을 관리하는
-  방법을 설명한다.
-- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../아키텍처%20품질%20속성/03_defining_measurable_quality_goals_and_scenarios.md): 후속 작업 완료
-  기한과 장애 복구 조건을 검증 가능하게 정하는 방법을 설명한다.
+- Dual Write와 Transactional Outbox가 각각 어디까지 보장하는지 비교한다.
+- 비동기 작업의 적체와 큐를 비우는 데 필요한 처리 용량을 확인한다.
+- 후속 작업 완료 기한과 장애 복구 조건을 검증할 기준을 정한다.
+
+> **공식
+> 문서** [이중 쓰기의 실패 구간](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [중복 전달과 멱등 소비자](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [외부 호출 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

@@ -4,7 +4,8 @@
 
 ## 1. 연결에 사용할 키 이해하기
 
-회원 이름은 회원 테이블에, 예약 상태는 예매 테이블에 저장한다. 예매에는 회원의 식별자를 기록해 필요한 시점에 두 정보를 결합한다. 아래 예제의 `lab02_reservations.member_id`는 회원의 기본 키인 `lab02_members.member_id`를 가리킨다. 외래 키 제약을 선언하면 데이터베이스가 참조할 키의 존재를 검사한다. [MySQL 외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+회원 이름은 회원 테이블에, 예약 상태는 예매 테이블에 저장한다. 예매에는 회원의 식별자를 기록해 필요한 시점에 두 정보를 결합한다. 아래 예제의 `lab02_reservations.member_id`는 회원의 기본
+키인 `lab02_members.member_id`를 가리킨다. 외래 키 제약을 선언하면 데이터베이스가 참조할 키의 존재를 검사한다.
 
 ```sql
 CREATE TEMPORARY TABLE lab02_members (
@@ -42,7 +43,8 @@ INSERT INTO lab02_reservation_items VALUES
 
 ## 2. INNER JOIN과 행 수
 
-`INNER JOIN ... ON`은 연결 조건이 참인 행 쌍을 결과에 포함한다. 실습에서는 `INNER`가 생략된 `JOIN ... ON`을 사용한다. 별칭을 붙이고 `m.member_id`처럼 테이블을 지정하면 이름이 같은 열을 명확히 구분할 수 있다. [MySQL JOIN 구문](https://dev.mysql.com/doc/refman/8.4/en/join.html)
+`INNER JOIN ... ON`은 연결 조건이 참인 행 쌍을 결과에 포함한다. 실습에서는 `INNER`가 생략된 `JOIN ... ON`을 사용한다. 별칭을 붙이고 `m.member_id`처럼 테이블을 지정하면
+이름이 같은 열을 명확히 구분할 수 있다.
 
 ```sql
 SELECT r.reservation_id, m.member_id, m.member_name, r.status
@@ -59,7 +61,8 @@ ORDER BY r.reservation_id;
 
 ## 3. 여러 테이블을 연결하고 집계하기
 
-예매와 티켓 종류는 N:M 관계다. 연결 테이블 `lab02_reservation_items`가 각 예매에 포함된 티켓 종류, 수량, 결제 시점의 단가를 기록한다. 집계 전 결과의 한 행은 예매 한 건에 들어 있는 티켓 종류 하나를 뜻한다. `ON`은 행의 연결 조건을, `WHERE`는 집계에 남길 행의 범위를 나타낸다. [MySQL SELECT 구문](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
+예매와 티켓 종류는 N:M 관계다. 연결 테이블 `lab02_reservation_items`가 각 예매에 포함된 티켓 종류, 수량, 결제 시점의 단가를 기록한다. 집계 전 결과의 한 행은 예매 한 건에 들어 있는
+티켓 종류 하나를 뜻한다. `ON`은 행의 연결 조건을, `WHERE`는 집계에 남길 행의 범위를 나타낸다.
 
 ```sql
 SELECT r.reservation_id, m.member_name, t.type_name, i.quantity
@@ -82,4 +85,5 @@ ORDER BY m.member_id;
 
 첫 조회에서는 예약 `100`의 두 종류와 예약 `101`의 한 종류가 나온다. 두 번째 조회에서는 `Ara`의 결제 총액 `100000`이 나온다. 회원 ID를 그룹 기준에 포함하면 이름이 같은 회원의 결제액도 분리된다. 예약과 품목을 붙인 결과에서 `COUNT(*)`는 품목 행을 센다. 이 결과에서 예약 건수를 구하려면 `COUNT(DISTINCT r.reservation_id)`로 예약 식별자를 센다.
 
-예약이 없는 회원까지 포함하는 방법은 다음 문서에서 다룬다. [Outer, Self, and Cross Joins](02_outer_self_and_cross_joins.md)
+> **공식
+> 문서** [MySQL 외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL JOIN 구문](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [JOIN](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [MySQL SELECT 구문](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)

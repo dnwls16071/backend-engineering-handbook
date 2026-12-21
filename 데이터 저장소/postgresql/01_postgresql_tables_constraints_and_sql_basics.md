@@ -19,9 +19,6 @@
 
 ![가격과 추가 속성을 각각 numeric과 jsonb로 저장하고 같은 절대 시각을 세션 시간대에 맞춰 표시하는 흐름](image/01_choose_column_types_and_render_timestamps.png)
 
-**공식
-문서** [PostgreSQL 데이터 타입](https://www.postgresql.org/docs/current/datatype.html) · [날짜와 시간 타입](https://www.postgresql.org/docs/current/datatype-datetime.html)
-
 ## 2. 테이블과 관계를 제약 조건으로 선언하기
 
 카테고리 하나에 여러 상품이 속하는 1:N 관계다. 각 상품의 `category_id`가 기존 카테고리의 `id`를 참조하도록 외래 키를 둔다.
@@ -54,9 +51,6 @@ CREATE TABLE products (
 
 ![상품의 ID 기본 생성과 SKU 고유성, 카테고리 존재 여부, 가격과 수량 제약을 검사하는 개념 흐름](image/01_validate_new_product_against_constraints.png)
 
-**공식
-문서** [Identity Columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html) · [PostgreSQL 제약 조건](https://www.postgresql.org/docs/current/ddl-constraints.html)
-
 ## 3. INSERT로 추가하고 SELECT로 조회하기
 
 `INSERT`에는 값을 넣을 열의 이름을 명시한다. `RETURNING`을 붙이면 생성된 ID나 기본값을 추가 조회 없이 받을 수 있다. `SELECT`에서는 필요한 열을 고르고, `JOIN`으로 참조하는 테이블의
@@ -85,9 +79,6 @@ LIMIT 10;
 
 ![생성된 상품 ID와 시각을 INSERT RETURNING으로 받고 카테고리와 조인한 활성 상품 목록을 조회하는 흐름](image/01_insert_returning_then_joined_product_read.png)
 
-**공식
-문서** [PostgreSQL INSERT](https://www.postgresql.org/docs/current/sql-insert.html) · [PostgreSQL SELECT](https://www.postgresql.org/docs/current/sql-select.html)
-
 ## 4. UPDATE와 DELETE의 대상 행 확인하기
 
 수정하거나 삭제하기 전에 같은 `WHERE` 조건으로 조회해 대상을 확인한다. 조건을 생략하면 테이블의 모든 행이 작업 대상이 된다. 재고를 바꾸고 실습용 상품을 지울 때는 `RETURNING`으로 실제 반영된 행을
@@ -113,9 +104,6 @@ COMMIT;
 
 ![같은 WHERE로 대상을 먼저 살펴보고 트랜잭션에서 수정·삭제한 결과를 확인하는 순서](image/01_validate_target_rows_and_finish_transaction.png)
 
-**공식
-문서** [PostgreSQL UPDATE](https://www.postgresql.org/docs/current/sql-update.html) · [PostgreSQL DELETE](https://www.postgresql.org/docs/current/sql-delete.html) · [트랜잭션](https://www.postgresql.org/docs/current/tutorial-transactions.html)
-
 ## 5. WHERE에서 업무 조건 표현하기
 
 | 조건      | 예시                                                  | 의미                                                                                               |
@@ -140,9 +128,6 @@ ORDER BY price, id;
 `description IS NULL`을 사용한다. `NOT IN`의 목록이나 하위 쿼리에 `NULL`이 있으면, 일치하지 않는 값도 조건에서 빠질 수 있다.
 
 ![상품의 활성 조건과 설명 유무 및 가격 범위를 평가하고 NULL이 있는 NOT IN의 결과를 확인하는 흐름](image/01_select_rows_with_where_and_null_tests.png)
-
-**공식
-문서** [비교 연산자](https://www.postgresql.org/docs/current/functions-comparison.html) · [패턴 매칭](https://www.postgresql.org/docs/current/functions-matching.html) · [NOT IN과 하위 쿼리](https://www.postgresql.org/docs/current/functions-subquery.html)
 
 ## 6. UPSERT로 같은 상품 코드 처리하기
 
@@ -172,5 +157,5 @@ ON CONFLICT (code) DO NOTHING;
 
 ![상품 DESK-001을 제안하면 ON CONFLICT (sku)가 고유 SKU를 기준으로 삽입과 갱신을 가른다. 신규 SKU는 새 ID를 생성해 삽입한다. 이미 존재하는 실습 행에서는 EXCLUDED의 가격과 재고, 새 수정 시각을 저장하고 기존 ID와 갱신된 값을 반환한다.](image/01_product_upsert_by_unique_sku.png)
 
-**공식
-문서** [PostgreSQL 18 · ON CONFLICT](https://www.postgresql.org/docs/18/sql-insert.html#SQL-ON-CONFLICT) · [IDENTITY가 생성하는 값](https://www.postgresql.org/docs/18/ddl-identity-columns.html) · [INSERT와 RETURNING](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL INSERT의 ON CONFLICT 절](https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT)
+> **공식
+> 문서** [PostgreSQL 데이터 타입](https://www.postgresql.org/docs/current/datatype.html) · [날짜와 시간 타입](https://www.postgresql.org/docs/current/datatype-datetime.html) · [Identity Columns](https://www.postgresql.org/docs/current/ddl-identity-columns.html) · [PostgreSQL 제약 조건](https://www.postgresql.org/docs/current/ddl-constraints.html) · [PostgreSQL INSERT](https://www.postgresql.org/docs/current/sql-insert.html) · [PostgreSQL SELECT](https://www.postgresql.org/docs/current/sql-select.html) · [PostgreSQL UPDATE](https://www.postgresql.org/docs/current/sql-update.html) · [PostgreSQL DELETE](https://www.postgresql.org/docs/current/sql-delete.html) · [트랜잭션](https://www.postgresql.org/docs/current/tutorial-transactions.html) · [비교 연산자](https://www.postgresql.org/docs/current/functions-comparison.html) · [패턴 매칭](https://www.postgresql.org/docs/current/functions-matching.html) · [NOT IN과 하위 쿼리](https://www.postgresql.org/docs/current/functions-subquery.html) · [PostgreSQL 18 · ON CONFLICT](https://www.postgresql.org/docs/18/sql-insert.html#SQL-ON-CONFLICT) · [IDENTITY가 생성하는 값](https://www.postgresql.org/docs/18/ddl-identity-columns.html) · [INSERT와 RETURNING](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL INSERT의 ON CONFLICT 절](https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT)

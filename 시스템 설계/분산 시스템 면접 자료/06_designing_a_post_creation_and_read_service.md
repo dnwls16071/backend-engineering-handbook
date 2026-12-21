@@ -15,7 +15,7 @@
 
 작성자별 목록에는 `(author_id, created_at DESC, post_id DESC)` 인덱스를 둔다. 작성자당 글 수와 읽기 대 쓰기 비율, 목표 p99 지연과 허용 복제 지연을 확인한다. 예를 들어
 평균 쓰기 100건/s에 글 본문과 메타데이터가 1 KB라면 하루에 약 8.64 GB의 원본 데이터가 생긴다. 실제 용량에는 인덱스, 복제본, 저장 수명과 피크 부하를
-반영한다. [RFC 9110 · 201 Created](https://www.rfc-editor.org/rfc/rfc9110.html#name-201-created) · [PostgreSQL · Indexes and ORDER BY](https://www.postgresql.org/docs/17/indexes-ordering.html)
+반영한다.
 
 ## 2. 글 작성 요청이 타임아웃되면 어떻게 재시도하는가?
 
@@ -40,9 +40,9 @@ sequenceDiagram
 - **동시 요청은 어떻게 처리하나?** `(author_id, idempotency_key)`에 유일 제약을 둔다. 키를 선점한 트랜잭션만 글을 생성한다. PostgreSQL의 Read Committed에서
   `INSERT ... ON CONFLICT DO NOTHING`에 충돌했다면, 별도 `SELECT` 문으로 커밋된 결과를 읽는다. 대기 시간은 요청 기한 안에서 제한한다. 첫 트랜잭션이 롤백되면 새 시도가 키를
   선점할 수
-  있다. [PostgreSQL · Read Committed Isolation](https://www.postgresql.org/docs/17/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL · INSERT](https://www.postgresql.org/docs/17/sql-insert.html)
+  있다.
 - **같은 키로 다른 본문이 오면?** 저장한 요청 지문과 비교해 충돌로 처리한다. 키의 보관 기간은 허용하는 재시도 기간을 포함한다. 기간이 지난 재시도까지 중복 방지가 필요하면 게시글에 영속적인 요청 식별자를
-  유지한다. [AWS Builders' Library · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [01번 결제 타임아웃과 멱등성](01_understanding_distributed_systems_and_partial_failures.md)
+  유지한다.
 
 ## 3. 늘어난 앱 서버에 요청을 어떻게 분산하는가?
 
@@ -51,7 +51,7 @@ sequenceDiagram
 
 장애 인스턴스는 헬스 체크로 제외하고, 계획된 종료 시 새 요청을 중단한 뒤 기존 요청을 마칠 시간을 준다. 앱을 늘린 뒤에도 처리량이 늘지 않으면, 앱 수부터 다시 늘리기 전에 풀 대기, 쿼리 실행 시간, DB의
 CPU·I/O·잠금 대기를 분리한다. 인스턴스당 커넥션 한도와 전체 인스턴스 수의 곱도
-확인한다. [02번 부하 분산과 세션](02_scaling_services_with_load_balancing_and_session_management.md)
+확인한다.
 
 ## 4. 쓰기 부하가 단일 DB의 처리량을 넘으면 어떻게 확장하는가?
 
@@ -60,7 +60,7 @@ CPU·I/O·잠금 대기를 분리한다. 인스턴스당 커넥션 한도와 전
 
 작성자 ID를 해시한 논리 버킷과 물리 샤드 매핑을 두면 장비를 추가할 때 버킷 단위로 옮길 수 있다. 한 작성자에게 부하가 몰릴 때는 샤드별 지표와 작성자별 상위 부하를 함께 본다. 전체 글을 날짜 범위로 찾기
 시작하면 샤드별 결과를 병합하거나 별도 조회 모델을 둔다. 작성자 정보가 없는 `GET /posts/{postId}`가 필요해지면 ID에 안정적인 라우팅 정보를 포함하거나, ID로 작성자 또는 샤드를 찾는 인덱스를
-유지한다. [MongoDB · Targeted and Broadcast Operations](https://www.mongodb.com/docs/manual/sharding/#targeted-operations-vs-broadcast-operations) · [03번 파티셔닝과 샤딩](03_partitioning_and_sharding_order_data.md)
+유지한다.
 
 ## 5. 읽기 복제본을 추가하면 새 글은 어디에 쓰는가?
 
@@ -69,7 +69,7 @@ CPU·I/O·잠금 대기를 분리한다. 인스턴스당 커넥션 한도와 전
 
 승격으로 쓰기 담당이 바뀌면 라우터가 새 주 DB를 참조하게 하고 이전 주 DB의 쓰기 권한을 차단한다. 비동기 복제에서 이미 성공 응답한 쓰기가 새 주 DB에 빠질 수 있는지는 커밋 정책과 승격 조건에 달려 있다.
 성공 응답의 내구성 요구가 높다면 동기 복제나 합의 기반 저장소를
-비교한다. [PostgreSQL · Streaming and Synchronous Replication](https://www.postgresql.org/docs/17/warm-standby.html#SYNCHRONOUS-REPLICATION) · [04번 복제와 합의](04_replicating_data_and_reaching_consensus.md)
+비교한다.
 
 ## 6. 작성자가 바로 조회했는데 새 글이 보이지 않으면 어떻게 하는가?
 
@@ -79,7 +79,7 @@ CPU·I/O·잠금 대기를 분리한다. 인스턴스당 커넥션 한도와 전
 토큰은 해당 샤드와 복제 이력에서 비교할 수 있는 위치를 가리켜야 한다. 그 위치가 반영된 복제본에서 새 스냅샷으로 읽고, 해당 쓰기보다 오래된 캐시 응답도 건너뛴다. 승격으로 이전 이력과 비교할 수 없으면 새 권한
 노드에서 커밋이 유지됐는지 확인한다. 이미 승인한 쓰기가 장애 전환으로 유실됐다면 읽기 경로를 바꾸는 것만으로 복구할 수 없다. 작성자에게 적용한 보장은 그 세션의 read-your-writes이며, 다른 사용자의
 일반 조회에는 합의한 복제 지연을 허용할 수
-있다. [PostgreSQL · Hot Standby](https://www.postgresql.org/docs/17/hot-standby.html#HOT-STANDBY-USERS) · [05번 일관성과 지역 간 단절](05_consistency_models_and_regional_network_partitions.md)
+있다.
 
 ## 면접 끝에 설계를 검증하는 방법
 
@@ -89,3 +89,6 @@ CPU·I/O·잠금 대기를 분리한다. 인스턴스당 커넥션 한도와 전
 | 앱 인스턴스를 늘려도 처리량이 그대로임         | 앱의 풀 대기와 DB 실행 시간을 분리해 병목을 찾는다. p99와 전체 열린 연결도 비교한다.                |
 | 특정 작성자에게 쓰기가 집중됨                  | 전체 평균과 샤드별 p99를 함께 비교한다. 해당 작성자의 트래픽과 버킷 이동 중 오류율을 본다.          |
 | 복제 재생을 늦춘 직후 작성자가 조회            | 작성자의 읽기는 방금 쓴 글을 포함한다. 주 DB 우회 비율과 복제본 적용 위치, 응답 기한 초과율을 본다. |
+
+> **공식
+> 문서** [RFC 9110 · 201 Created](https://www.rfc-editor.org/rfc/rfc9110.html#name-201-created) · [PostgreSQL · Indexes and ORDER BY](https://www.postgresql.org/docs/17/indexes-ordering.html) · [PostgreSQL · Read Committed Isolation](https://www.postgresql.org/docs/17/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL · INSERT](https://www.postgresql.org/docs/17/sql-insert.html) · [AWS Builders' Library · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MongoDB · Targeted and Broadcast Operations](https://www.mongodb.com/docs/manual/sharding/#targeted-operations-vs-broadcast-operations) · [PostgreSQL · Streaming and Synchronous Replication](https://www.postgresql.org/docs/17/warm-standby.html#SYNCHRONOUS-REPLICATION) · [PostgreSQL · Hot Standby](https://www.postgresql.org/docs/17/hot-standby.html#HOT-STANDBY-USERS)

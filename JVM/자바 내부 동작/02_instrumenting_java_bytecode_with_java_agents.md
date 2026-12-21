@@ -20,11 +20,6 @@ JaCoCo는 원본 `.class`의 바이트코드로 제어 흐름을 분석한다. �
 
 ![JaCoCo가 원본 Rabbit 바이트코드를 분석해 프로브를 삽입하고, 실행 데이터와 같은 원본 바이트코드를 결합해 명령·분기·소스 줄 커버리지를 계산하는 흐름](image/02_java_jacoco_probe_to_coverage_report.png)
 
-**공식 문서** [JDK 21
-`java.lang.instrument`](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html) · [JaCoCo Java Agent](https://www.jacoco.org/jacoco/trunk/doc/agent.html) · [JaCoCo 제어 흐름 분석](https://www.jacoco.org/jacoco/trunk/doc/flow.html) · [JaCoCo 클래스 ID](https://www.jacoco.org/jacoco/trunk/doc/classids.html) · [JVM 명세
-`LineNumberTable`](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.12) · [JaCoCo 커버리지 지표](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [JDK 21
-`javac`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html)
-
 ## 2. `Rabbit`의 바이트코드 읽기
 
 JDK 21이 활성화된 빈 작업 디렉터리에서 아래 경로대로 파일을 만든다. 실습 애플리케이션은 `Rabbit.hop`에 전달한 값에 따라 `hide` 또는 `hop`을 출력한다.
@@ -71,9 +66,6 @@ javap -classpath build/app -c -l demo.Rabbit
 명령으로 진행해 `"hide"`를 반환한다. `javap -l`은 줄 번호와 지역 변수 표를 보여준다. `javap -v`로 상수 풀과 클래스 파일 속성까지 볼 수 있다.
 
 ![iload_1은 슬롯 1의 값을 스택에 올리고 ifeq는 그 값을 꺼낸다. 0이면 PC 7에서 hop, 1이면 PC 4에서 hide를 스택에 올려 반환한다.](image/02_java_rabbit_bytecode_pc_and_operand_stack.png)
-
-**공식 문서** [JDK 21 `javap`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html) · [JVM 명세
-`ifeq`](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html#jvms-6.5.ifeq) · [JVM 명세 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JVMS 21 · JVM instruction set](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html)
 
 ## 3. `-javaagent`로 메서드 진입 로그 삽입하기
 
@@ -149,9 +141,6 @@ find build/dump -name 'demo.Rabbit.[0-9]*.class' -exec javap -c -l {} \;
 
 ![시작 에이전트의 premain이 Instrumentation에 Byte Buddy 변환기를 등록하고, JVM이 Rabbit을 정의하기 전에 변환 바이트를 받아 사용하는 순서](image/02_java_agent_registration_and_class_transform.png)
 
-**공식
-문서** [JDK 21 Java 에이전트 시작](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html) · [Byte Buddy](https://bytebuddy.net/) · [JaCoCo 제어 흐름 분석](https://www.jacoco.org/jacoco/trunk/doc/flow.html) · [JDK 21 변환 콜백](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/ClassFileTransformer.html) · [Byte Buddy 1.17.7 AgentBuilder](https://github.com/raphw/byte-buddy/blob/byte-buddy-1.17.7/byte-buddy-dep/src/main/java/net/bytebuddy/agent/builder/AgentBuilder.java)
-
 ## 4. `javap`, `Instrumentation`, 에이전트 시작 시점 정리
 
 `javap`은 지정한 클래스 파일의 바이트코드를 읽는다. 로딩 중 JVM에 전달한 바이트코드를 보려면 실습의 덤프처럼 변환 결과를 별도로 저장해 읽을 수 있다. JVM이 변환을 요청하는 지점은
@@ -172,7 +161,12 @@ JEP 451에 따라 JDK 21의 HotSpot은 실행 중 에이전트가 로딩되면 �
 
 ![javap은 지정 파일을 읽는다. 등록된 변환기는 JVM의 클래스 정의·재변환 입력을 받고, 이미 실행 중인 프레임은 기존 메서드 본문을 실행한다.](image/02_java_agent_file_bytes_and_active_frames.png)
 
-**공식 문서** [JDK 21 `javap`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html) · [JDK 21
-`ClassFileTransformer`](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/ClassFileTransformer.html) · [JDK 21
-`Instrumentation`](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/Instrumentation.html) · [JVM TI
-`RetransformClasses`](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html#RetransformClasses) · [OpenJDK JEP 451](https://openjdk.org/jeps/451) · [JDK 21 릴리스 노트](https://www.oracle.com/java/technologies/javase/21-relnote-issues.html)
+> **공식 문서** [JDK 21
+> `java.lang.instrument`](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html) · [JaCoCo Java Agent](https://www.jacoco.org/jacoco/trunk/doc/agent.html) · [JaCoCo 제어 흐름 분석](https://www.jacoco.org/jacoco/trunk/doc/flow.html) · [JaCoCo 클래스 ID](https://www.jacoco.org/jacoco/trunk/doc/classids.html) · [JVM 명세
+> `LineNumberTable`](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.12) · [JaCoCo 커버리지 지표](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [JDK 21
+> `javac`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [JDK 21
+> `javap`](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javap.html) · [JVM 명세
+> `ifeq`](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html#jvms-6.5.ifeq) · [JVM 명세 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JVMS 21 · JVM instruction set](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-6.html) · [JDK 21 Java 에이전트 시작](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/package-summary.html) · [Byte Buddy](https://bytebuddy.net/) · [JDK 21 변환 콜백](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/ClassFileTransformer.html) · [Byte Buddy 1.17.7 AgentBuilder](https://github.com/raphw/byte-buddy/blob/byte-buddy-1.17.7/byte-buddy-dep/src/main/java/net/bytebuddy/agent/builder/AgentBuilder.java) · [JDK 21
+> `ClassFileTransformer`](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/ClassFileTransformer.html) · [JDK 21
+> `Instrumentation`](https://docs.oracle.com/en/java/javase/21/docs/api/java.instrument/java/lang/instrument/Instrumentation.html) · [JVM TI
+> `RetransformClasses`](https://docs.oracle.com/en/java/javase/21/docs/specs/jvmti.html#RetransformClasses) · [OpenJDK JEP 451](https://openjdk.org/jeps/451) · [JDK 21 릴리스 노트](https://www.oracle.com/java/technologies/javase/21-relnote-issues.html)

@@ -6,8 +6,8 @@
 ## 1. 파일 한 줄을 Kafka 레코드로 바꾼다
 
 한 줄은 `eventId|orderId|status`다. `eventId`는 재발행 때도 유지할 불변 식별자다. 프로듀서는 `orderId`를 키로 써 같은 파티셔닝 조건에서 한 주문의 상태 변경을 같은 파티션으로
-보낸다. Kafka 값에는 원래 한 줄을 넣어 24번의 소비자에서도 `eventId`를 사용할 수 있게
-한다. [Kafka Producer의 키와 파티션](04_developing_reliable_kafka_producer_applications.md) · [PostgreSQL로 이벤트 저장하기](24_consuming_kafka_events_into_postgresql.md)
+보낸다. Kafka 값에는 원래 한 줄을 넣어 파일 주문 소비자에서도 `eventId`를 사용할 수 있게
+한다.
 
 | 읽는 방식      | 파일 처리                                                                                 |
 |----------------|-------------------------------------------------------------------------------------------|
@@ -19,14 +19,11 @@
 
 ![파일 한 줄을 Kafka 레코드로 바꾼다 · 한 줄의 이벤트 읽기. 전송 결과와 원본 줄의 진행 위치 대조.](image/23_file_line_to_keyed_record.png)
 
-**공식
-문서** [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [JDK 17 · RandomAccessFile](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/RandomAccessFile.html)
-
 ## 2. Java에서 파일 읽기와 전송을 연결한다
 
 다음을 `FileOrderProducer.java`로 저장한다. `send().get()`은 한 줄의 전송 결과를 확인한 뒤 다음 줄을 읽게 한다. 읽기와 전송을 병렬화하려면 콜백을 사용하는 동안 미확인 요청 수를
 제한하고, 체크포인트는 연속해서 확인된 위치까지만 전진시킨다. 이 예제는 파일 위치를 저장하지 않아 재시작 시 처음부터 읽는다. 재발행을 구분할 수 있도록 원본 `eventId`를
-보존한다. [Kafka 멱등성과 트랜잭션](06_kafka_producer_idempotence_and_transactions.md)
+보존한다.
 
 ```java
 import java.io.IOException;
@@ -108,13 +105,10 @@ record PizzaOrderEvent(String eventId, String orderId, String status) {
 
 ![Java에서 파일 읽기와 전송을 연결한다 · 파일 읽기와 새 줄 감지. 전송 콜백에서 오류와 메타데이터 확인.](image/23_file_reader_and_async_send.png)
 
-**공식
-문서** [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
-
 ## 3. 이미 있는 줄과 나중에 추가한 줄을 확인한다
 
-01번의 Kafka 컨테이너에서 클라이언트 라이브러리를 받아 JDK 17 이상으로 컴파일한다. 새 토픽과 파일로 실습을
-시작한다. [01번 Docker Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
+Docker의 Kafka 컨테이너에서 클라이언트 라이브러리를 받아 JDK 17 이상으로 컴파일한다. 새 토픽과 파일로 실습을
+시작한다.
 
 ```bash
 docker compose exec -T kafka /opt/kafka/bin/kafka-topics.sh \
@@ -131,7 +125,7 @@ java -cp '.:lib/*' FileOrderProducer pizza-orders.txt --follow
 ```
 
 첫 `sent` 로그를 확인한 뒤 같은 디렉터리의 다른 터미널에서 아래 줄을 추가한다. 두 이벤트가 같은 파티션으로 전송되는지 확인한다. `--follow` 없이 실행하면 기존 줄만 읽고 종료한다. 파일을 다시
-읽으면 이미 확인한 레코드도 새 전송이 될 수 있으므로, 24번에서는 DB에서 `eventId`의 중복 반영을 막는다.
+읽으면 이미 확인한 레코드도 새 전송이 될 수 있으므로, 소비자는 DB에서 `eventId`의 중복 반영을 막는다.
 
 ```bash
 printf '%s\n' 'evt-2|order-901|PAID' >> pizza-orders.txt
@@ -144,5 +138,5 @@ Kafka 4.3.2에서 기존 줄과 나중에 추가한 줄이 같은 파티션에 �
 
 ![이미 있는 줄과 나중에 추가한 줄을 확인한다 · 기존 줄이 있는 파일에서 발행 시작. 소비 CLI 출력에서 발행 범위 확인.](image/23_existing_lines_and_appended_events.png)
 
-**공식
-문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)
+> **공식
+> 문서** [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [JDK 17 · RandomAccessFile](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/RandomAccessFile.html) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)

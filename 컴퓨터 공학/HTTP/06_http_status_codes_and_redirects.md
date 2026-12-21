@@ -14,9 +14,6 @@
 
 ![100 Continue는 본문을 이어 보내기 전에 받을 수 있는 중간 응답이다. 2xx부터 5xx는 최종 상태의 계열이며 알려지지 않은 코드는 해당 x00 계열처럼 판단한다.](image/06_http_status_class_and_final_response.png)
 
-**공식
-문서** [RFC 9110 §15 · 상태 코드의 의미와 인식하지 못한 코드](https://www.rfc-editor.org/rfc/rfc9110.html#section-15) · [RFC 9110 §15.2 · 정보 응답과 100 Continue](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.2) · [RFC 9110 §10.1.1 · Expect 100-continue](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.1.1)
-
 ## 2. 결과에 맞는 2xx 선택
 
 | 코드             | 의미                                           | 사용 예                                                         |
@@ -30,9 +27,6 @@
 
 ![200은 성공 결과, 201은 생성한 자원, 204는 응답 콘텐츠 없는 성공을 뜻한다. 202는 접수만 알려 주므로 별도 상태 조회로 완료를 확인한다.](image/06_http_2xx_result_and_async_job_state.png)
 
-**공식
-문서** [RFC 9110 §15.3 · 성공 응답 200–204](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3) · [RFC 9110 §15.3.3 · 202 Accepted와 상태 조회 안내](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)
-
 ## 3. 리다이렉트와 메서드
 
 | 코드                     | 의미                                | 기존 요청이 `POST`인 경우                        |
@@ -43,16 +37,12 @@
 | `307 Temporary Redirect` | 임시 이동                           | 자동 이동 시 메서드를 유지한다.                  |
 | `308 Permanent Redirect` | 영구 이동                           | 자동 이동 시 메서드를 유지한다.                  |
 
-`300 Multiple Choices`는 여러 선택지를 제공할 수 있다. `304 Not Modified`는 조건부 `GET`·`HEAD`의 결과로 기존 캐시 표현을 재사용할 수 있음을 알린다. 재검증
-흐름은 [08번 캐시 문서](08_http_caching_and_conditional_requests.md)에서 다룬다.
+`300 Multiple Choices`는 여러 선택지를 제공할 수 있다. `304 Not Modified`는 조건부 `GET`·`HEAD`의 결과로 기존 캐시 표현을 재사용할 수 있음을 알린다.
 
 **Post/Redirect/Get** 흐름에서는 폼의 `POST /orders`를 처리한 뒤 `303`과 `Location: /orders/42`를 돌려준다. 브라우저는 `GET /orders/42`를 보내 결과를
 표시한다. 결과 화면에서 새로 고침하면 이 `GET`이 반복된다. 네트워크 재시도나 중복 제출에 따른 중복 생성은 서버가 별도로 제어한다.
 
 ![301과 302는 POST를 GET으로 바꿀 수 있고, 303은 결과 조회를 안내한다. 307과 308은 자동 이동할 때 메서드를 유지한다.](image/06_http_redirect_method_rules_and_prg.png)
-
-**공식
-문서** [RFC 9110 §15.4 · 리다이렉트 상태와 메서드](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4) · [RFC 9110 §15.4.4 · 303 See Other](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.4) · [WHATWG Fetch · HTTP 리다이렉트](https://fetch.spec.whatwg.org/#http-redirect-fetch)
 
 ## 4. 4xx와 5xx 구분
 
@@ -70,5 +60,5 @@
 
 ![400은 요청 구조, 401은 WWW-Authenticate의 인증 과제, 405는 Allow, 503은 Retry-After를 확인한다. 403, 404, 500의 확인 근거도 구분한다.](image/06_http_error_status_diagnosis_fields.png)
 
-**공식
-문서** [RFC 9110 §15.5 · 클라이언트 오류](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5) · [RFC 9110 §15.6 · 서버 오류](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6) · [RFC 9110 §10.2.1 · Allow](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.1) · [RFC 9110 §10.2.3 · Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) · [RFC 9110 §11.6.1 · WWW-Authenticate](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1)
+> **공식
+> 문서** [RFC 9110 §15 · 상태 코드의 의미와 인식하지 못한 코드](https://www.rfc-editor.org/rfc/rfc9110.html#section-15) · [RFC 9110 §15.2 · 정보 응답과 100 Continue](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.2) · [RFC 9110 §10.1.1 · Expect 100-continue](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.1.1) · [RFC 9110 §15.3 · 성공 응답 200–204](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3) · [RFC 9110 §15.3.3 · 202 Accepted와 상태 조회 안내](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [RFC 9110 §15.4 · 리다이렉트 상태와 메서드](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4) · [RFC 9110 §15.4.4 · 303 See Other](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.4) · [WHATWG Fetch · HTTP 리다이렉트](https://fetch.spec.whatwg.org/#http-redirect-fetch) · [RFC 9110 §15.5 · 클라이언트 오류](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5) · [RFC 9110 §15.6 · 서버 오류](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6) · [RFC 9110 §10.2.1 · Allow](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.1) · [RFC 9110 §10.2.3 · Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) · [RFC 9110 §11.6.1 · WWW-Authenticate](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1)

@@ -10,9 +10,6 @@
 
 ![Prometheus는 메트릭을 시계열로 수집하고 조회한다 · 지표 엔드포인트 주기적 스크레이프. PromQL로 선택한 시계열 조회.](image/15_metrics_scrape_and_query.png)
 
-**공식
-문서** [Prometheus 개요](https://prometheus.io/docs/introduction/overview/) · [Prometheus 메트릭과 라벨 명명 가이드](https://prometheus.io/docs/practices/naming/)
-
 ## 2. 수집·운영·시각화·알림을 담당하는 구성요소를 구분한다
 
 | 구성요소              | 맡는 역할                                                                          | 얻을 수 있는 정보나 결과                                                        |
@@ -29,14 +26,11 @@
 - `kube-prometheus-stack`은 Prometheus Operator와 관련 구성요소, 규칙 및 Grafana 대시보드를 함께 제공하는 Helm 차트이다. Operator가 만든 수집 설정은
   Secret에 저장되며, Prometheus Pod의 설정 리로더가 변경을 감지해 Prometheus에 재로딩을 요청한다.
 - kube-state-metrics의 requests·limits는 **선언된 값**이다. 소비 중인 양은 kubelet·cAdvisor의 메트릭으로 확인한다. Metrics Server는 CPU·메모리의 리소스
-  메트릭 API를 제공하며 HPA의 리소스 기반 스케일링 등에 사용된다. [HPA](06_understanding_k8s_via_app_features_core_resources.md)
+  메트릭 API를 제공하며 HPA의 리소스 기반 스케일링 등에 사용된다.
 - Prometheus의 로컬 TSDB를 PVC에 보존한다면 스토리지의 파일시스템 호환성과 보존 기간을 확인한다. Prometheus 공식 문서는 로컬 TSDB에 NFS를 지원하지 않는다고 명시한다. 여러
-  Prometheus를 통합 조회하거나 객체 저장소에 장기 보관하려면 Thanos를 연계할 수 있다. [PV·PVC](12_pv_and_pvc.md)
+  Prometheus를 통합 조회하거나 객체 저장소에 장기 보관하려면 Thanos를 연계할 수 있다.
 
 ![수집·운영·시각화·알림을 담당하는 구성요소를 구분한다 · 구성된 대상을 스크레이프. 알림 규칙 결과를 Alertmanager 경로로 전달.](image/15_monitoring_component_flow.png)
-
-**공식
-문서** [kube-prometheus-stack 차트](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) · [Prometheus Operator 설계](https://prometheus-operator.dev/docs/getting-started/design/) · [Prometheus Operator API](https://prometheus-operator.dev/docs/api-reference/api/) · [Alertmanager 문서](https://prometheus.io/docs/alerting/latest/alertmanager/) · [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) · [Kubernetes 리소스 메트릭 파이프라인](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/) · [Prometheus 저장소 문서](https://prometheus.io/docs/prometheus/latest/storage/) · [Thanos 문서](https://thanos.io/tip/thanos/quick-tutorial.md/) · [Grafana · Introduction](https://grafana.com/docs/grafana/latest/fundamentals/)
 
 ## 3. ServiceMonitor는 Service를 기준으로 스크레이프 대상을 찾는다
 
@@ -48,14 +42,11 @@
 | ServiceMonitor → 메트릭 포트·경로 | `endpoints[].port`는 Service의 포트 이름을 참조한다. 메트릭 경로와 HTTP·HTTPS 설정은 대상이 실제로 노출한 값과 맞춘다.                                       |
 
 - **ServiceMonitor의 Service 선택은 Service 객체의 라벨을 기준으로 한다.** Service가 Pod를 선택하는 라벨과 별도로 확인한다. Operator는 선택된
-  ServiceMonitor에서 수집 설정을 생성하고, 설정 리로더가 이를 Prometheus에 반영한다. [Service와 EndpointSlice](10_service.md)
+  ServiceMonitor에서 수집 설정을 생성하고, 설정 리로더가 이를 Prometheus에 반영한다.
 - ingress-nginx에서는 사용자 요청을 받는 포트와 컨트롤러 메트릭을 제공하는 포트를 구분한다. Grafana에 들어가는 사용자 트래픽, Grafana가 Prometheus를 조회하는 트래픽,
-  Prometheus가 컨트롤러의 메트릭을 수집하는 트래픽은 각각 연결 대상이 다르다. [Ingress 요청 경로](11_ingress.md)
+  Prometheus가 컨트롤러의 메트릭을 수집하는 트래픽은 각각 연결 대상이 다르다.
 
 ![Prometheus 리소스가 선택한 ServiceMonitor는 Service 라벨과 포트 이름을 사용한다. EndpointSlice에서 찾은 Pod 엔드포인트를 Prometheus가 HTTP로 수집하고 Grafana는 PromQL로 Prometheus를 조회한다.](image/15_prometheus_service_monitor_and_scrape_paths.png)
-
-**공식
-문서** [Prometheus Operator 문제 해결 가이드](https://prometheus-operator.dev/docs/platform/troubleshooting/) · [ingress-nginx 메트릭 문서](https://kubernetes.github.io/ingress-nginx/user-guide/monitoring/) · [Prometheus Operator 설계](https://prometheus-operator.dev/docs/getting-started/design/) · [Prometheus Operator API](https://prometheus-operator.dev/docs/api-reference/api/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/)
 
 ## 4. CPU·메모리의 요청량·상한·실측값을 함께 본다
 
@@ -68,11 +59,9 @@
 - CPU의 `1000m`은 1코어이다. 메모리의 `1Gi`는 `1024Mi`이고, `1G`는 `1000M`이다. 대시보드에 비율을 표시할 때는 사용량을 requests·limits·Allocatable 중 무엇으로
   나눴는지 명시한다. 예를 들어 CPU를 `400m` 쓰고 요청량이 `250m`, 상한이 `500m`이면 요청량 기준 160%, 상한 기준 80%이다.
 - **노드에 실제 유휴 자원이 있어도 기존 Pod의 requests를 합산한 뒤 새 Pod의 요청을 수용할 수 없다면 배치가 어려울 수 있다.** CPU 사용률 기반 HPA는 requests를 기준으로 사용률을
-  계산하므로 요청량을 바꾸면 같은 사용량에도 스케일링 판단이 달라질 수 있다. [HPA](06_understanding_k8s_via_app_features_core_resources.md)
+  계산하므로 요청량을 바꾸면 같은 사용량에도 스케일링 판단이 달라질 수 있다.
 
 ![CPU·메모리의 요청량·상한·실측값을 함께 본다 · requests로 배치 판단, limits로 실행 시 제어. 실측 CPU·메모리를 요청량·상한과 대조.](image/15_requests_limits_and_observed_usage.png)
-
-**공식 문서** [Kubernetes 리소스 관리 문서](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 
 ## 5. QoS와 노드 압박에 따른 퇴거를 함께 해석한다
 
@@ -84,12 +73,9 @@
 
 - 표는 컨테이너 수준의 자원 설정을 기준으로 한다. Pod 수준의 자원 설정을 사용하는 경우에는 해당 기준도 적용된다. 특정 QoS 클래스를 모든 앱에 일괄 적용하기보다 앱의 자원 변화와 배치 여유를 함께 본다.
 - 노드 압박 시 kubelet은 요청량 초과 여부, Pod Priority, 요청량 대비 사용량을 고려해 퇴거 순서를 정한다. `OOMKilled`는 프로세스가 메모리 부족으로 종료된 단서이고, kubelet의
-  노드 압박 퇴거는 Pod 이벤트와 노드 상태에서 확인한다. [Pod 상태와 종료 원인](09_pod.md)
+  노드 압박 퇴거는 Pod 이벤트와 노드 상태에서 확인한다.
 
 ![QoS와 노드 압박에 따른 퇴거를 함께 해석한다 · 자원 설정에 따라 Pod의 QoS 분류. 노드 압박 시 자원 요청 대비 사용과 우선순위 등을 고려해 퇴거.](image/15_qos_and_node_pressure_eviction.png)
-
-**공식
-문서** [Kubernetes Pod QoS 문서](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) · [Kubernetes 노드 압박 퇴거 문서](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)
 
 ## 6. Grafana에서는 노드 여유와 워크로드 상태를 연결한다
 
@@ -103,12 +89,9 @@
 - `Capacity`는 노드가 보고하는 전체 자원이고, `Allocatable`은 시스템 예약분 등을 고려해 Pod가 사용할 수 있는 자원이다. 배치 여유를 판단할 때는 노드별 `Allocatable`과 그 노드에
   배치된 Pod의 requests를 비교한다. limits 합계가 `Allocatable`보다 클 수 있으므로 실제 사용량과 함께 해석한다.
 - 패널의 단위·조회 구간·집계 기준을 맞춘다. 노드나 Pod를 여러 그룹으로 나누어 비교할 때는 같은 시간대에 자원 사용과 요청 결과가 어떻게 변했는지
-  확인한다. [서비스와 인프라 모니터링 지표](<../../시스템 설계/운영을 위한 아키텍처 설계/03_monitoring_infrastructure_and_services_with_use_and_red.md>)
+  확인한다.
 
 ![Grafana에서는 노드 여유와 워크로드 상태를 연결한다 · 노드 여유와 준비 상태 패널 열기. 문제 노드와 관련 워크로드를 연결해 표시.](image/15_grafana_node_headroom_to_workload.png)
-
-**공식
-문서** [Kubernetes 노드 자원 예약 문서](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/) · [Grafana 대시보드 문서](https://grafana.com/docs/grafana/latest/visualizations/dashboards/)
 
 ## 7. PromQL 벡터 매칭으로 다른 시계열의 라벨을 연결한다
 
@@ -130,9 +113,6 @@
 
 ![PromQL 벡터 매칭으로 다른 시계열의 라벨을 연결한다 · 비교할 사용량 벡터를 제공. 매칭 키와 그룹 수정자로 결과 라벨을 정함.](image/15_promql_vector_matching.png)
 
-**공식 문서** [Prometheus
-`rate()` 문서](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate) · [node-exporter](https://github.com/prometheus/node_exporter) · [PromQL 벡터 매칭 문서](https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching) · [kube-state-metrics 노드 메트릭](https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/cluster/node-metrics.md) · [Pod 메트릭](https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/workload/pod-metrics.md)
-
 ## 8. 지표가 보이지 않으면 수집부터 조회까지 순서대로 확인한다
 
 | 증상                                               | 먼저 확인할 내용                                                                                             |
@@ -145,5 +125,6 @@
 
 ![지표가 보이지 않으면 수집부터 조회까지 순서대로 확인한다 · 대상 발견과 스크레이프 상태 확인. 시간 범위·데이터 소스·패널 쿼리 대조.](image/15_diagnose_missing_metrics.png)
 
-**공식
-문서** [Prometheus · Jobs and Instances](https://prometheus.io/docs/concepts/jobs_instances/) · [Prometheus · Scrape Configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config)
+> **공식
+> 문서** [Prometheus 개요](https://prometheus.io/docs/introduction/overview/) · [Prometheus 메트릭과 라벨 명명 가이드](https://prometheus.io/docs/practices/naming/) · [kube-prometheus-stack 차트](https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-prometheus-stack) · [Prometheus Operator 설계](https://prometheus-operator.dev/docs/getting-started/design/) · [Prometheus Operator API](https://prometheus-operator.dev/docs/api-reference/api/) · [Alertmanager 문서](https://prometheus.io/docs/alerting/latest/alertmanager/) · [kube-state-metrics](https://github.com/kubernetes/kube-state-metrics) · [Kubernetes 리소스 메트릭 파이프라인](https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/) · [Prometheus 저장소 문서](https://prometheus.io/docs/prometheus/latest/storage/) · [Thanos 문서](https://thanos.io/tip/thanos/quick-tutorial.md/) · [Grafana · Introduction](https://grafana.com/docs/grafana/latest/fundamentals/) · [Prometheus Operator 문제 해결 가이드](https://prometheus-operator.dev/docs/platform/troubleshooting/) · [ingress-nginx 메트릭 문서](https://kubernetes.github.io/ingress-nginx/user-guide/monitoring/) · [Grafana Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/) · [Kubernetes 리소스 관리 문서](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) · [Kubernetes Pod QoS 문서](https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/) · [Kubernetes 노드 압박 퇴거 문서](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/) · [Kubernetes 노드 자원 예약 문서](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/) · [Grafana 대시보드 문서](https://grafana.com/docs/grafana/latest/visualizations/dashboards/) · [Prometheus
+> `rate()` 문서](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate) · [node-exporter](https://github.com/prometheus/node_exporter) · [PromQL 벡터 매칭 문서](https://prometheus.io/docs/prometheus/latest/querying/operators/#vector-matching) · [kube-state-metrics 노드 메트릭](https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/cluster/node-metrics.md) · [Pod 메트릭](https://github.com/kubernetes/kube-state-metrics/blob/main/docs/metrics/workload/pod-metrics.md) · [Prometheus · Jobs and Instances](https://prometheus.io/docs/concepts/jobs_instances/) · [Prometheus · Scrape Configuration](https://prometheus.io/docs/prometheus/latest/configuration/configuration/#scrape_config)

@@ -14,4 +14,7 @@
 ## 2. 경계를 호출 결과에 드러낸다
 
 호출자는 주문 ID나 업무 오류를 받는다. 유스케이스의 완료는 어떤 변경까지 저장했는지 설명할 수 있어야 하고, 트랜잭션 경계는 클라이언트 조작보다 서비스 단위로
-잡는다. [Martin Fowler · Service Layer](https://martinfowler.com/eaaCatalog/serviceLayer.html) · [Spring 6.2 Transaction Strategies](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/strategies.html)
+잡는다. [Martin Fowler · Service Layer](https://martinfowler.com/eaaCatalog/serviceLayer.html)
+
+> **공식
+> 문서** [Spring 6.2 Transaction Strategies](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/strategies.html)

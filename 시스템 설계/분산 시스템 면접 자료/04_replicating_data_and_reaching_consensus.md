@@ -6,18 +6,18 @@
 
 > 같은 데이터를 여러 노드에 유지하면 한 노드가 멈춰도 복제본으로 서비스를 이어갈 수 있습니다. 읽기 복제본을 쓰면 조회 부하도 분산할 수 있습니다. 장애 전환에서 잃어도 되는 데이터 범위와 읽기에서 허용할 지연을
 > 먼저 정하고 복제 구성을
-> 선택하겠습니다. [PostgreSQL · Log-Shipping Standby Servers](https://www.postgresql.org/docs/18/warm-standby.html) · [MySQL · Replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html)
+> 선택하겠습니다.
 
 - **복제 노드를 어디에 배치하나요?** 같은 전원이나 가용 영역에 몰아 두면 공통 장애에 함께 영향을 받습니다. 견뎌야 하는 장애 범위에 맞춰 복제본을 배치하고, 영역 간 왕복 시간이 동기 쓰기에 미치는 영향을
-  봅니다. [Dynamo §4.6](https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html) · [PostgreSQL · Synchronous Replication](https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION)
+  봅니다. [Dynamo §4.6](https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html)
 - **운영자가 주문을 실수로 삭제한 경우는요?** 정상적으로 전달된 삭제는 복제본에도 적용됩니다. 삭제 이전 상태가 필요하면 별도로 보관한 백업과 아카이브 로그로 삭제 직전까지
-  복구합니다. [MySQL · Replication Implementation](https://dev.mysql.com/doc/refman/8.4/en/replication-implementation.html) · [PostgreSQL · Point-in-Time Recovery](https://www.postgresql.org/docs/18/continuous-archiving.html)
+  복구합니다.
 
 ## 2. 로그 복제와 동기·비동기 복제는 어떻게 동작하는가?
 
 > 프라이머리가 변경을 로그에 기록하면 복제본이 그 로그를 받아 자기 상태에 적용합니다. 비동기는 복제본의 확인을 기다리지 않고 성공을 응답할 수 있습니다. 동기는 지정한 복제본의 확인을 기다립니다. 제품마다 확인
 > 시점이 다르므로 로그 수신, 디스크 반영, 조회 가능한 상태로 적용 중 어느 단계까지 기다리는지
-> 확인합니다. [PostgreSQL · WAL 설정](https://www.postgresql.org/docs/18/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT) · [MySQL · Replication Implementation](https://dev.mysql.com/doc/refman/8.4/en/replication-implementation.html)
+> 확인합니다.
 
 | 구성                          | 복제 로그와 성공 응답 시점                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |-------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -26,7 +26,7 @@
 
 - **동기 복제면 어느 복제본에서나 방금 쓴 주문을 읽을 수 있나요?** 읽을 복제본이 해당 주문의 커밋을 적용했는지 확인해야 합니다. PostgreSQL의 `remote_apply`도 확인 응답을 보내는 동기
   대기 서버에 대한 보장입니다. 프라이머리에서 읽거나 해당 로그 위치가 재생된 복제본으로 읽기를
-  보내겠습니다. [PostgreSQL · Synchronous Replication](https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION)
+  보내겠습니다.
 
 ## 3. 합의는 무엇이며 Raft는 어떻게 리더를 선출하는가?
 
@@ -46,14 +46,14 @@
 
 > 주문 42를 프라이머리에 커밋하고 고객에게 성공을 응답했는데, 그 로그가 대기 서버에 저장되기 전에 프라이머리를 잃었다고 가정하겠습니다. 그 대기 서버를 승격하면 주문 42가 새 프라이머리에 없을 수 있습니다.
 > 데이터 손실 허용 범위에 맞춰 응답 조건을 정하고, 전환할 때는 이전 프라이머리가 다시 쓰는 것도 차단해야
-> 합니다. [PostgreSQL · Log-Shipping Standby Servers](https://www.postgresql.org/docs/18/warm-standby.html) · [MySQL · Semisynchronous Replication](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html)
+> 합니다.
 
 - **성공 응답은 어떤 상황에서 살아남나요?** 커밋 로그가 어느 노드에 영속화됐는지와 전환에서 어느 노드를 승격하는지에 달려 있습니다. 동기 확인을 받았더라도 그 로그가 없는 노드를 승격하거나 확인한 복제본을
   함께 잃으면 손실이 발생할 수 있습니다. 장애 시 허용할 손실 범위인 RPO와 서비스 복구 목표 시간인 RTO를 기준으로 응답 정책과 승격 조건을
-  정합니다. [PostgreSQL · Synchronous Replication](https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION) · [MySQL · Semisynchronous Replication](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html)
+  정합니다.
 - **펜싱(fencing)이 왜 필요한가요?** 네트워크가 끊긴 이전 프라이머리가 살아 있을 수 있습니다. 새 프라이머리를 활성화할 때 이전 프라이머리의 쓰기 권한이 사라졌음을 보장해야 합니다. 저장 경로에서 단조
   증가하는 권한 토큰을 검증해 이전 토큰의 쓰기를 거절하거나, 이전 서버의 저장소 접근을 차단하는 방법을
-  씁니다. [PostgreSQL · Failover](https://www.postgresql.org/docs/18/warm-standby-failover.html) · [Chubby §2.4](https://research.google.com/archive/chubby-osdi06.pdf)
+  씁니다. [Chubby §2.4](https://research.google.com/archive/chubby-osdi06.pdf)
 
 ## 5. 리더리스 복제의 `N`, `R`, `W`는 무엇인가?
 
@@ -88,4 +88,7 @@
   씁니다. [Dynamo §4.4–4.5](https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html)
 - **Last Write Wins를 쓰면 어떻게 되나요?** 가장 큰 타임스탬프를 가진 버전을 선택하고 동률 처리 규칙까지 정하면 복제본이 같은 값으로 수렴하기 쉽습니다. 시계 오차로 실제 나중에 발생한 쓰기가
   밀릴 수 있고, 선택되지 않은 동시 갱신은 사라질 수 있습니다. 덮어쓰기를 허용하는 주문 메모에는 고려할 수 있습니다. 재고나 결제 상태는 불변식을 지킬 수 있는 조건부 갱신이나 상태 전이 검증이
-  필요합니다. [Apache Cassandra · Dynamo](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html)
+  필요합니다.
+
+> **공식
+> 문서** [PostgreSQL · Log-Shipping Standby Servers](https://www.postgresql.org/docs/18/warm-standby.html) · [MySQL · Replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html) · [PostgreSQL · Synchronous Replication](https://www.postgresql.org/docs/18/warm-standby.html#SYNCHRONOUS-REPLICATION) · [MySQL · Replication Implementation](https://dev.mysql.com/doc/refman/8.4/en/replication-implementation.html) · [PostgreSQL · Point-in-Time Recovery](https://www.postgresql.org/docs/18/continuous-archiving.html) · [PostgreSQL · WAL 설정](https://www.postgresql.org/docs/18/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT) · [MySQL · Semisynchronous Replication](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html) · [PostgreSQL · Failover](https://www.postgresql.org/docs/18/warm-standby-failover.html) · [Apache Cassandra · Dynamo](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html)

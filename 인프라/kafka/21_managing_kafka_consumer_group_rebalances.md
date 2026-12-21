@@ -12,9 +12,6 @@
 
 ![classic 그룹의 참여와 할당 · JoinGroup으로 구독 참여. SyncGroup 결과에 따라 할당 적용.](image/21_classic_group_join_and_assignment.png)
 
-**공식
-문서** [Apache Kafka · Distribution](https://kafka.apache.org/43/implementation/distribution/) · [Apache Kafka · Protocol](https://kafka.apache.org/43/design/protocol/) · [Apache Kafka · ConsumerRebalanceListener](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRebalanceListener.html)
-
 ## 2. 하트비트, 세션, `poll()` 간격
 
 | 설정                    | 확인하는 동작                                                                                                                                                                       |
@@ -28,9 +25,6 @@ classic 컨슈머의 하트비트는 백그라운드 스레드가 전송한다. 
 `max.poll.interval.ms`를 넘기면 하트비트 전송이 중단되고 세션 만료 후 파티션이 재할당된다.
 
 ![하트비트, 세션, poll() 간격 · poll을 주기적으로 호출. 세션 만료와 poll 간격 초과 원인을 따로 확인.](image/21_session_heartbeat_and_poll_interval.png)
-
-**공식
-문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KIP-62](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/63406974/KIP-62+Allow+consumer+to+send+heartbeats+from+a+background+thread) · [Apache Kafka · KIP-345](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/87300241/KIP-345+Introduce+static+membership+protocol+to+reduce+consumer+rebalances)
 
 ## 3. 다중 토픽 할당과 파티션 회수
 
@@ -53,9 +47,6 @@ Robin은 구독하지 않은 멤버를 건너뛰므로 결과가 달라질 수 �
 
 ![다중 토픽 할당과 파티션 회수 · 할당 변경으로 일부 파티션 회수. 재할당 이후 새 소유자가 읽기 시작.](image/21_revoke_and_reassign_partitions.png)
 
-**공식
-문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · StickyAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/StickyAssignor.html) · [Apache Kafka · CooperativeStickyAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/CooperativeStickyAssignor.html) · [Apache Kafka · RangeAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/RangeAssignor.html) · [Apache Kafka · RoundRobinAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/RoundRobinAssignor.html) · [Apache Kafka · ConsumerRebalanceListener](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRebalanceListener.html)
-
 ## 4. 새 consumer 그룹 프로토콜
 
 `group.protocol=consumer`는 KIP-848의 프로토콜을 선택한다. 코디네이터가 `ConsumerGroupHeartbeat` 요청과 응답으로 멤버 상태와 할당을 동기화하고, 클라이언트는 증분 변경을
@@ -65,5 +56,5 @@ Robin은 구독하지 않은 멤버를 건너뛰므로 결과가 달라질 수 �
 
 ![새 consumer 그룹 프로토콜 · 하트비트에 구독과 멤버 상태 전달. 다음 할당을 전달받아 파티션을 조정.](image/21_consumer_protocol_assignment.png)
 
-**공식
-문서** [Apache Kafka · Consumer Rebalance Protocol](https://kafka.apache.org/43/operations/consumer-rebalance-protocol/) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
+> **공식
+> 문서** [Apache Kafka · Distribution](https://kafka.apache.org/43/implementation/distribution/) · [Apache Kafka · Protocol](https://kafka.apache.org/43/design/protocol/) · [Apache Kafka · ConsumerRebalanceListener](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRebalanceListener.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KIP-62](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/63406974/KIP-62+Allow+consumer+to+send+heartbeats+from+a+background+thread) · [Apache Kafka · KIP-345](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/87300241/KIP-345+Introduce+static+membership+protocol+to+reduce+consumer+rebalances) · [Apache Kafka · StickyAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/StickyAssignor.html) · [Apache Kafka · CooperativeStickyAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/CooperativeStickyAssignor.html) · [Apache Kafka · RangeAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/RangeAssignor.html) · [Apache Kafka · RoundRobinAssignor](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/RoundRobinAssignor.html) · [Apache Kafka · Consumer Rebalance Protocol](https://kafka.apache.org/43/operations/consumer-rebalance-protocol/)

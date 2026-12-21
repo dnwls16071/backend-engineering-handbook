@@ -52,7 +52,7 @@
 
 - 컨테이너도에는 주요 통신 관계를, 동적 다이어그램에는 시나리오별 호출 순서를 담는다.
 - 복제, 장애 전환과 로드밸런싱처럼 환경마다 달라지는 배치 정보는 해당 환경의 배포도에 담는다.
-- 구조가 선택된 이유와 감수한 비용은 [ADR](03_recording_architectural_decisions_with_adrs.md)에 연결한다.
+- 구조가 선택된 이유와 감수한 비용은 ADR에 연결한다.
 
 ## 5. 설명 없이 읽을 수 있는지 점검한다
 
@@ -69,3 +69,6 @@
 - [C4 Model — Container](https://c4model.com/abstractions/container), [Component](https://c4model.com/abstractions/component): 각 추상화의 의미와 경계를 설명한다.
 - [C4 Model — Container Diagram](https://c4model.com/diagrams/container), [Deployment Diagram](https://c4model.com/diagrams/deployment): 구조와 환경별 배치의 구분을 설명한다.
 - [C4 Model — Review Checklist](https://c4model.com/diagrams/checklist): 다이어그램의 범위·요소·관계를 읽을 수 있는지 확인하는 기준이다.
+
+> **공식
+> 문서** [C4 Model — Diagrams](https://c4model.com/diagrams) · [C4 Model — Container](https://c4model.com/abstractions/container) · [Component](https://c4model.com/abstractions/component) · [C4 Model — Container Diagram](https://c4model.com/diagrams/container) · [Deployment Diagram](https://c4model.com/diagrams/deployment) · [C4 Model — Review Checklist](https://c4model.com/diagrams/checklist)

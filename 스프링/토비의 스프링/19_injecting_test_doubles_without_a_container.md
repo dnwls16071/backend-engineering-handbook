@@ -15,4 +15,7 @@
 ## 2. 대역이 검증할 수 있는 범위를 정한다
 
 인메모리 저장소로는 DB 잠금·유일 제약·커밋 시점 보장을 검증할 수 없다. 같은 유스케이스의 결과와 실제 인프라가 지키는 계약을 다른 테스트에서
-다룬다. [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
+다룬다. [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html)
+
+> **공식
+> 문서** [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)

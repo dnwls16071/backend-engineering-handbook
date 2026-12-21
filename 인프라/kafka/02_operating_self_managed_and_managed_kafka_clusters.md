@@ -16,9 +16,6 @@ Kafka 운영 방식을 고를 때는 클러스터를 누가 유지보수하는�
 
 ![운영 방식과 책임 · 용량·가용성·접근 요구 전달. 서비스 팀이 토픽, 접근 권한과 애플리케이션 설정을 확인.](image/02_cluster_operating_responsibilities.png)
 
-**공식
-문서** [Apache Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Kafka 4.3 Upgrade](https://kafka.apache.org/43/getting-started/upgrade/) · [Strimzi · Overview](https://strimzi.io/docs/operators/latest/overview.html)
-
 ## 2. 관리형 Kafka 서비스에서 확인할 것
 
 - **Amazon MSK**. Provisioned에서는 브로커 유형과 용량 등을 선택한다. Standard와 Express의 저장소 관리 범위가 다르다. MSK Serverless는 클러스터 용량 조정을 서비스에
@@ -29,9 +26,6 @@ Kafka 운영 방식을 고를 때는 클러스터를 누가 유지보수하는�
 설정, 관리 API와 모니터링 지표를 실제로 사용할 수 있는지 확인한다.
 
 ![관리형 Kafka 서비스에서 확인할 것 · 지원 버전·인증·연결 방식과 할당량 확인. 결과를 운영 제약과 비교.](image/02_verify_managed_kafka_constraints.png)
-
-**공식
-문서** [AWS · MSK Provisioned](https://docs.aws.amazon.com/msk/latest/developerguide/msk-provisioned.html) · [MSK Broker Types](https://docs.aws.amazon.com/msk/latest/developerguide/broker-instance-types.html) · [MSK Serverless](https://docs.aws.amazon.com/msk/latest/developerguide/serverless.html) · [Confluent Cloud · Cluster Types](https://docs.confluent.io/cloud/current/clusters/cluster-types.html) · [Confluent Cloud · Client Compatibility](https://docs.confluent.io/cloud/current/faq.html) · [AWS · Security in Amazon MSK](https://docs.aws.amazon.com/msk/latest/developerguide/security.html)
 
 ## 3. 관리형 서비스의 장단점 비교
 
@@ -48,9 +42,6 @@ Kafka 운영 방식을 고를 때는 클러스터를 누가 유지보수하는�
 
 ![관리형 서비스의 장단점 비교 · 운영 부담·비용·지원 요구사항 대조. 서비스별 설정 제어 범위와 네트워크 제약을 비교.](image/02_compare_managed_tradeoffs.png)
 
-**공식
-문서** [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Confluent Cloud · Cluster Provisioning](https://docs.confluent.io/cloud/current/clusters/cluster-types.html)
-
 ## 4. 장애 징후를 구분한다
 
 | 지표 또는 상태              | 해석                                                                                                 |
@@ -61,7 +52,7 @@ Kafka 운영 방식을 고를 때는 클러스터를 누가 유지보수하는�
 | Consumer Lag                | 소비자가 읽을 데이터가 얼마나 밀렸는지 보여 준다. 생산 속도, 처리 오류, 소비자 처리량을 추가로 본다. |
 | KRaft 쿼럼 상태             | 메타데이터 리더와 컨트롤러 상태를 확인한다. 토픽의 데이터 파티션 ISR은 별도로 확인한다.              |
 
-[01번의 Docker 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)에서 토픽을 만든 뒤 다음 조회로 메타데이터 리더와
+Docker로 실행한 Kafka에서 토픽을 만든 뒤 다음 조회로 메타데이터 리더와
 파티션 배치를 확인한다.
 
 ```bash
@@ -78,5 +69,5 @@ Kafka 4.3.2에서 두 명령을 실행해 메타데이터 리더가 노드 1이�
 
 ![장애 징후를 구분한다 · ISR·오류·디스크와 네트워크 확인. 문제가 시작된 시각과 영향을 받은 파티션을 대조.](image/02_separate_broker_and_consumer_symptoms.png)
 
-**공식
-문서** [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Metadata Quorum Tool](https://kafka.apache.org/43/operations/kraft/)
+> **공식
+> 문서** [Apache Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Kafka 4.3 Upgrade](https://kafka.apache.org/43/getting-started/upgrade/) · [Strimzi · Overview](https://strimzi.io/docs/operators/latest/overview.html) · [AWS · MSK Provisioned](https://docs.aws.amazon.com/msk/latest/developerguide/msk-provisioned.html) · [MSK Broker Types](https://docs.aws.amazon.com/msk/latest/developerguide/broker-instance-types.html) · [MSK Serverless](https://docs.aws.amazon.com/msk/latest/developerguide/serverless.html) · [Confluent Cloud · Cluster Types](https://docs.confluent.io/cloud/current/clusters/cluster-types.html) · [Confluent Cloud · Client Compatibility](https://docs.confluent.io/cloud/current/faq.html) · [AWS · Security in Amazon MSK](https://docs.aws.amazon.com/msk/latest/developerguide/security.html) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Confluent Cloud · Cluster Provisioning](https://docs.confluent.io/cloud/current/clusters/cluster-types.html) · [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/) · [Apache Kafka · Metadata Quorum Tool](https://kafka.apache.org/43/operations/kraft/)

@@ -5,7 +5,7 @@
 
 ## 1. 외래 키를 관리하는 방향
 
-먼저 [WorkItem 매핑](03_jpa_entity_mapping_and_identifier_strategies.md)에 다음 속성을 추가한다.
+먼저 WorkItem 매핑에 다음 속성을 추가한다.
 
 ```java
 @ManyToOne(fetch = FetchType.LAZY)
@@ -17,12 +17,9 @@ private Workspace workspace;
 
 ![WorkItem.workspace가 가리키는 Workspace의 ID 7이 flush에서 work_items.workspace_id에 저장되고 workspaces.id를 참조한다.](image/04_jpa_reference_to_foreign_key.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · 연관관계 주인과 mappedBy](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a516) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)
-
 ## 2. 양방향 매핑과 mappedBy
 
-워크스페이스에서도 작업 목록을 탐색한다면 [Workspace](01_getting_started_with_jpa.md)에 반대 방향을 추가한다.
+워크스페이스에서도 작업 목록을 탐색한다면 Workspace에 반대 방향을 추가한다.
 
 ```java
 @OneToMany(mappedBy = "workspace")
@@ -40,9 +37,6 @@ void unlink(WorkItem workItem) {
 `mappedBy`에는 외래 키 컬럼명이 아니라 상대 엔티티의 **자바 속성명**인 `workspace`를 넣는다. 컬렉션은 반대쪽 참조를 읽는 데 사용되며, 외래 키를 갱신하려면 작업의 참조도 바꿔야 한다.
 
 ![작업을 워크스페이스 7에서 8로 옮길 때 자바 컬렉션과 WorkItem.workspace를 함께 맞추고 플러시에서 주인 쪽 참조의 외래 키가 바뀌는 구조](image/04_jpa_association_owner_and_foreign_key.png)
-
-**공식
-문서** [Jakarta Persistence 3.1 · 연관관계 주인과 mappedBy](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a516) · [DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)
 
 ## 3. 객체의 두 참조를 함께 바꾸기
 
@@ -72,5 +66,5 @@ public void moveTo(Workspace destination) {
 
 ![WorkItem #31이 Workspace 7에서 8로 옮겨갈 때 이전 컬렉션에서 제거하고 새 컬렉션에 추가하며 소유 속성을 바꾼다. flush 후 FK 8을 다시 조회한다.](image/04_jpa_move_relationship_before_after.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · 연관관계와 DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)
+> **공식
+> 문서** [Jakarta Persistence 3.1 · 연관관계 주인과 mappedBy](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a516) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955) · [DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955) · [Jakarta Persistence 3.1 · 연관관계와 DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)

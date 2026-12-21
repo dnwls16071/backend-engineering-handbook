@@ -34,9 +34,6 @@ project(':pizza-producer') {
 
 ![Gradle 멀티 프로젝트를 구성한다 · 설정에서 하위 모듈을 포함. 생산자 실행 대상과 빌드 결과를 확인.](image/18_multi_project_producer_layout.png)
 
-**공식
-문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html) · [JetBrains · Gradle](https://www.jetbrains.com/help/idea/gradle.html)
-
 ## 2. 피자 주문의 생성과 조리를 발행한다
 
 `pizza-domain/src/main/java/pizza/PizzaOrder.java`에 주문 타입을 둔다.
@@ -106,16 +103,13 @@ public class PizzaProducer {
 }
 ```
 
-[01번 Docker Kafka](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)를
-실행하고 [03번의 토픽 생성 명령](03_managing_kafka_topics_records_and_consumer_groups_with_the_cli.md#2-토픽-생성과-설정-변경)으로
+Docker Kafka를
+실행하고 Kafka CLI의 토픽 생성 명령으로
 `pizza.orders.v1`을 파티션 세 개로 만든다. `./gradlew :pizza-producer:run --args=sync`는 매 레코드의 응답을 기다리고,
 `./gradlew :pizza-producer:run`은 모든 전송을 먼저 제출한다. 비동기 실행도 마지막에 `Future.get()`으로 결과를 확인하며, 실패하면 예외의 원인이
 `ExecutionException`에 담겨 호출자에게 전달된다. 두 방식에서 주문 ID별로 파티션이 같고 `BAKED`의 오프셋이 `CREATED`보다 큰지 확인한다.
 
 ![피자 주문의 생성과 조리를 발행한다 · 주문 생성과 조리 이벤트에 주문 키 부여. 파티션과 오프셋 확인.](image/18_publish_pizza_order_events.png)
-
-**공식
-문서** [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [LongSerializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/LongSerializer.html)
 
 ## 3. 제출 시점과 완료 시점을 디버깅한다
 
@@ -129,5 +123,5 @@ public class PizzaProducer {
 
 ![제출 시점과 완료 시점을 디버깅한다 · send 호출 직전 레코드 내용 확인. 콜백이나 Future에서 완료 결과 관찰.](image/18_debug_submit_and_completion.png)
 
-**공식
-문서** [JetBrains · Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
+> **공식
+> 문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html) · [JetBrains · Gradle](https://www.jetbrains.com/help/idea/gradle.html) · [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [LongSerializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/LongSerializer.html) · [JetBrains · Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html)

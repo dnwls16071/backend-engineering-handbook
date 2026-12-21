@@ -64,9 +64,6 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {}
 
 ![TicketRepository 인터페이스가 등록되면 JpaRepositoryFactoryBean이 JpaRepositoryFactory를 구성한다. 팩토리가 인터페이스를 구현하는 프록시와 기본 구현을 준비한다. 서비스의 기본 CRUD 호출은 프록시를 통해 EntityManager를 사용하는 SimpleJpaRepository로 전달된다.](image/01_repository_factory_and_proxy.png)
 
-**공식
-문서** [Spring Data JPA · 리포지토리 인터페이스 정의](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/definition.html) · [Spring Boot 3.5 · JPA 리포지토리](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.jpa-and-spring-data.repositories) · [Spring Data JPA · 리포지토리 생성](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/create-instances.html) · [JpaRepositoryFactoryBean](https://raw.githubusercontent.com/spring-projects/spring-data-jpa/3.5.x/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/JpaRepositoryFactoryBean.java) · [JpaRepositoryFactory](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/JpaRepositoryFactory.java) · [RepositoryFactorySupport](https://raw.githubusercontent.com/spring-projects/spring-data-commons/3.5.x/src/main/java/org/springframework/data/repository/core/support/RepositoryFactorySupport.java)
-
 ## 2. 직접 구현하는 경우와 비교
 
 | 작업                | EntityManager             | JpaRepository                                     |
@@ -83,9 +80,6 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {}
 
 ![Ticket 기본 키 조회를 EntityManager에 직접 요청하는 방식과 JpaRepository의 findById를 호출하는 방식의 비교](image/01_entity_manager_and_repository_lookup.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · JpaRepository API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/JpaRepository.html) · [Spring Data JPA 3.5 · 엔티티 저장](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html) · [Jakarta Persistence 3.1 · EntityManager.find](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1)
-
 ## 3. 공통 인터페이스가 제공하는 범위
 
 `Repository`는 엔티티 타입을 지정하는 기반 인터페이스다. `CrudRepository`는 공통 CRUD를, `ListCrudRepository`는 일부 결과를 `List`로 받는 CRUD를 제공한다.
@@ -96,5 +90,5 @@ public interface TicketRepository extends JpaRepository<Ticket, Long> {}
 
 ![하나의 쓰기 트랜잭션에서 조회한 영속 엔티티의 제목을 바꾸면 플러시에서 해당 변경을 DB에 동기화하는 흐름](image/01_managed_entity_update_and_flush.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 리포지토리 인터페이스 선택](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/definition.html) · [Spring Data JPA 3.5 · 트랜잭션](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/transactions.html) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)
+> **공식
+> 문서** [Spring Data JPA · 리포지토리 인터페이스 정의](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/definition.html) · [Spring Boot 3.5 · JPA 리포지토리](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html#data.sql.jpa-and-spring-data.repositories) · [Spring Data JPA · 리포지토리 생성](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/create-instances.html) · [JpaRepositoryFactoryBean](https://raw.githubusercontent.com/spring-projects/spring-data-jpa/3.5.x/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/JpaRepositoryFactoryBean.java) · [JpaRepositoryFactory](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/support/JpaRepositoryFactory.java) · [RepositoryFactorySupport](https://raw.githubusercontent.com/spring-projects/spring-data-commons/3.5.x/src/main/java/org/springframework/data/repository/core/support/RepositoryFactorySupport.java) · [Spring Data JPA 3.5 · JpaRepository API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/JpaRepository.html) · [Spring Data JPA 3.5 · 엔티티 저장](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html) · [Jakarta Persistence 3.1 · EntityManager.find](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Spring Data JPA 3.5 · 리포지토리 인터페이스 선택](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/definition.html) · [Spring Data JPA 3.5 · 트랜잭션](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/transactions.html) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)

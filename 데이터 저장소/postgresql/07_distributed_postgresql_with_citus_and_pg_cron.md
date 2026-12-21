@@ -26,9 +26,6 @@ SELECT * FROM citus_get_active_worker_nodes();
 
 ![읽기는 대기 서버, 분산 쿼리는 코디네이터와 워커, 예약 작업은 pg_cron에 연결하는 세 경로](image/07_choose_replica_shards_or_scheduled_sql.png)
 
-**공식
-문서** [PostgreSQL 대기 서버와 읽기 복제](https://www.postgresql.org/docs/current/hot-standby.html) · [Citus 멀티노드 설치](https://docs.citusdata.com/en/stable/installation/multi_node_debian.html) · [Citus 노드 등록 함수](https://docs.citusdata.com/en/stable/develop/api_udf.html#metadata-configuration-information) · [pg_cron 작업 실행 방식](https://github.com/citusdata/pg_cron#how-pg_cron-works)
-
 ## 2. Citus 분산 테이블과 분산 쿼리
 
 이벤트와 집계 결과를 주로 고객사 단위로 조회한다고 가정하고, `tenant_id`를 분산 키로 사용한다. Citus는 이 값의 해시를 기준으로 행을 샤드에 배치한다. 두 테이블을 같은 코로케이션 그룹에 넣으면
@@ -72,9 +69,6 @@ GROUP BY tenant_id;
 
 ![tenant_id를 지정한 단일 샤드 조회와 여러 샤드의 테넌트별 집계 처리 범위를 비교하는 흐름](image/07_route_distributed_query_by_tenant.png)
 
-**공식
-문서** [Citus 분산 테이블과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [Citus 분산 쿼리 처리](https://docs.citusdata.com/en/stable/develop/reference_processing.html)
-
 ## 3. pg_cron 설치와 작업 실행 방식
 
 코디네이터의 PostgreSQL 서버에 호환되는 `pg_cron` 패키지를 설치한다. 아래는 실습 데이터베이스로 `postgres`를 사용하는 설정 예시다. 기존에 불러오던 라이브러리가 더 있다면 목록에 함께
@@ -98,9 +92,6 @@ CREATE EXTENSION pg_cron;
 - 같은 작업의 이전 실행이 끝나지 않았다면 다음 실행은 대기한다. 서로 다른 작업은 동시에 실행될 수 있다.
 
 ![pg_cron에 등록한 SQL이 예약 시각에 실행되며 같은 작업의 이전 회차가 끝날 때까지 다음 회차가 대기하는 흐름](image/07_schedule_sql_and_wait_for_previous_run.png)
-
-**공식
-문서** [pg_cron 설치와 연결 설정](https://github.com/citusdata/pg_cron#setting-up-pg_cron) · [pg_cron 작업 실행 방식](https://github.com/citusdata/pg_cron#how-pg_cron-works)
 
 ## 4. 실습 · 매분 테넌트별 이벤트 집계하기
 
@@ -178,5 +169,5 @@ ORDER BY d.start_time DESC
 LIMIT 10;
 ```
 
-**공식
-문서** [Citus · 분산 롤업](https://docs.citusdata.com/en/stable/develop/reference_dml.html#from-select-clause-distributed-rollups) · [pg_cron 작업 실행](https://github.com/citusdata/pg_cron#how-pg_cron-works) · [Citus DDL과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [PostgreSQL UTC 분 경계](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC) · [PostgreSQL date_trunc](https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC) · [pg_cron 실행 이력](https://github.com/citusdata/pg_cron#monitoring-jobs)
+> **공식
+> 문서** [PostgreSQL 대기 서버와 읽기 복제](https://www.postgresql.org/docs/current/hot-standby.html) · [Citus 멀티노드 설치](https://docs.citusdata.com/en/stable/installation/multi_node_debian.html) · [Citus 노드 등록 함수](https://docs.citusdata.com/en/stable/develop/api_udf.html#metadata-configuration-information) · [pg_cron 작업 실행 방식](https://github.com/citusdata/pg_cron#how-pg_cron-works) · [Citus 분산 테이블과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [Citus 분산 쿼리 처리](https://docs.citusdata.com/en/stable/develop/reference_processing.html) · [pg_cron 설치와 연결 설정](https://github.com/citusdata/pg_cron#setting-up-pg_cron) · [Citus · 분산 롤업](https://docs.citusdata.com/en/stable/develop/reference_dml.html#from-select-clause-distributed-rollups) · [pg_cron 작업 실행](https://github.com/citusdata/pg_cron#how-pg_cron-works) · [Citus DDL과 코로케이션](https://docs.citusdata.com/en/stable/develop/reference_ddl.html) · [PostgreSQL UTC 분 경계](https://www.postgresql.org/docs/18/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC) · [PostgreSQL date_trunc](https://www.postgresql.org/docs/current/functions-datetime.html#FUNCTIONS-DATETIME-TRUNC) · [pg_cron 실행 이력](https://github.com/citusdata/pg_cron#monitoring-jobs)

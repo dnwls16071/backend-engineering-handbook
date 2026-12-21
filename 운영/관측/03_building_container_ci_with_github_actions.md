@@ -4,7 +4,7 @@
 
 Workflow는 저장소의 `.github/workflows/`에 두는 자동화 정의이다. 이벤트가 일어나면 runner가 Job을 실행하고, 각 Job 안에서 Step을 순서대로 실행한다. 이 예시에서 `main`에
 변경을 푸시하면 **Build**가 테스트를 실행하고 Jib으로 이미지를 GHCR에 게시한다. **Update Manifest**는 게시한 이미지의 digest를 배포용 브랜치에
-기록한다. [Jenkins 빌드·배포 흐름](../../인프라/kubernetes/07_jenkins_pipeline_from_basics_to_blue_green.md)
+기록한다.
 
 | 단계            | 입력                              | 검증할 결과                                   |
 |:----------------|:----------------------------------|:----------------------------------------------|
@@ -17,14 +17,11 @@ CD가 실제 롤아웃까지 이어진다.
 
 ![main 푸시로 Build가 시작된다. 테스트가 실패하면 이미지 게시와 후속 Job이 생략된다. 성공하면 Jib이 GHCR에 이미지를 게시하고, Update Manifest는 Build의 출력에서 받은 digest를 deploy-config에 기록한다.](image/03_github_actions_image_digest_handoff.png)
 
-**공식
-문서** [GitHub Actions Workflow 문법](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [GitHub Actions로 Docker 이미지 게시하기](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [GitHub Actions Job 출력](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [Workflow 의존성](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds) · [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry)
-
 ## 2. Build에서 테스트하고 이미지를 게시한다
 
 `main`에는 Gradle Wrapper와 Jib 설정을 두고, `deploy-config` 브랜치는 먼저 만든 다음 `k8s/sns-deployment.yaml`에 Deployment 한 개를 저장한다. 이
 Deployment의 컨테이너 이름은 `sns-api`이다. 아래 예시는 같은 저장소의 GHCR 패키지와 `deploy-config` 브랜치에 Job별 쓰기 권한을 부여할 수 있는 실습 환경을
-가정한다. [Jib 설정](01_containerizing_spring_boot_with_jib_and_docker_compose.md) · [SNS Deployment 예시](02_deploying_spring_boot_on_kind_with_gateway_api.md)
+가정한다.
 
 `jib`이 Linux의 amd64·arm64용 이미지를 한 이름으로 GHCR에 올린다. 커밋 SHA 태그로 이미지의 출처를 찾고, 매니페스트에는 업로드 결과에서 읽은 digest를 기록해 실제 내용을 고정한다.
 `build/jib-image.digest`는 예시처럼 루트 Gradle 프로젝트에 Jib 플러그인을 적용했을 때의 기본 경로이다.
@@ -125,9 +122,6 @@ output으로 전달된 이미지값은 별도 runner에서 `needs.build.outputs.
 
 ![Build가 테스트를 통과한 뒤 Jib으로 멀티플랫폼 이미지를 GHCR에 게시하고 digest를 다음 Job 출력으로 넘기는 흐름](image/03_github_actions_test_build_and_publish_digest.png)
 
-**공식
-문서** [GHCR 인증](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [Jib Gradle 문서](https://github.com/GoogleContainerTools/jib/blob/master/jib-gradle-plugin/README.md) · [Jib 플랫폼 설정](https://github.com/GoogleContainerTools/jib/blob/master/docs/faq.md#how-do-i-specify-a-platform-in-the-manifest-list-or-oci-index-of-a-base-image) · [GitHub Actions Workflow 문법](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [GitHub Actions 토큰 권한](https://docs.github.com/en/actions/concepts/security/github_token)
-
 ## 3. Update Manifest에서 배포 버전을 기록한다
 
 `kubectl set image --local`은 로컬 Deployment 파일을 읽어 대상 컨테이너의 이미지가 바뀐 YAML을 생성한다. 위 Workflow는 출력이 있는 경우에만 원본 파일을 교체하고 Git
@@ -138,9 +132,6 @@ diff를 검사한다. 같은 digest로 다시 실행할 때는 기존 파일과 
 단계의 자동 배포를 연결할 때 감시 방식이나 이벤트 조건을 확인한다.
 
 ![현재 소스 커밋을 확인하고 로컬 Deployment YAML에 새 digest를 적용한 뒤 diff가 있을 때만 배포 브랜치에 반영하는 흐름](image/03_record_image_digest_in_deployment_manifest.png)
-
-**공식
-문서** [kubectl set image](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_image/) · [Ubuntu runner 설치 도구](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md) · [동시 실행 제어](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency) · [GITHUB_TOKEN 이벤트 규칙](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs)
 
 ## 4. 이미지 게시, 명세 변경과 롤아웃을 확인한다
 
@@ -158,10 +149,10 @@ kubectl -n sns get pods -l app=sns-api
 curl -fsS -H 'Host: sns.localhost' http://127.0.0.1:8081/api/posts
 ```
 
-마지막 요청은 앞 편의 Traefik 포트 포워딩을 실행한 상태에서 사용한다. 새 버전에서 바꾼 SNS 동작을 직접 호출하고 결과까지 확인한다. 문제가 생기면 직전에 정상 동작한 digest로 배포 브랜치의
-매니페스트를 되돌린 뒤 같은 검증을 반복한다. [kind Gateway API 검증](02_deploying_spring_boot_on_kind_with_gateway_api.md)
+마지막 요청은 Traefik 포트 포워딩을 실행한 상태에서 사용한다. 새 버전에서 바꾼 SNS 동작을 직접 호출하고 결과까지 확인한다. 문제가 생기면 직전에 정상 동작한 digest로 배포 브랜치의
+매니페스트를 되돌린 뒤 같은 검증을 반복한다.
 
 ![GHCR의 digest와 배포 브랜치의 값이 같은지 확인하고 롤아웃 후 실제 SNS API 요청을 검증하는 순서](image/03_verify_registry_manifest_and_rollout.png)
 
-**공식
-문서** [GHCR 이미지 조회](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [Workflow의 Job 의존성](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds) · [Kubernetes 비공개 레지스트리 이미지](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/) · [kubectl rollout status](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/) · [Kubernetes Deployment 롤백](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment)
+> **공식
+> 문서** [GitHub Actions Workflow 문법](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) · [GitHub Actions로 Docker 이미지 게시하기](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [GitHub Actions Job 출력](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs) · [Workflow 의존성](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds) · [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [GHCR 인증](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [Jib Gradle 문서](https://github.com/GoogleContainerTools/jib/blob/master/jib-gradle-plugin/README.md) · [Jib 플랫폼 설정](https://github.com/GoogleContainerTools/jib/blob/master/docs/faq.md#how-do-i-specify-a-platform-in-the-manifest-list-or-oci-index-of-a-base-image) · [GitHub Actions 토큰 권한](https://docs.github.com/en/actions/concepts/security/github_token) · [kubectl set image](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_image/) · [Ubuntu runner 설치 도구](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md) · [동시 실행 제어](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#concurrency) · [GITHUB_TOKEN 이벤트 규칙](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs) · [GHCR 이미지 조회](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) · [Workflow의 Job 의존성](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds) · [Kubernetes 비공개 레지스트리 이미지](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/) · [kubectl rollout status](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/) · [Kubernetes Deployment 롤백](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment)

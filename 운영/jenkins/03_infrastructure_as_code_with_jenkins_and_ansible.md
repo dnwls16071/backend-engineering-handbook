@@ -17,9 +17,6 @@ Ansible은 인벤토리에서 대상을 선택하고 연결 방식에 따라 모
 
 ![인벤토리 deploy 그룹의 localhost를 고르면 Jenkins 안에서 모듈이 로컬로 실행된다. 모듈이 별도 Docker 엔진으로 API를 호출해 이미지와 컨테이너 상태를 맞춘다.](image/03_jenkins_ansible_inventory_to_module_boundary.png)
 
-**공식
-문서** [Ansible Getting Started](https://docs.ansible.com/ansible/latest/getting_started/get_started_ansible.html) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Ansible Inventory Guide](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html) · [Ansible Playbooks](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html)
-
 ## 2. Docker에서 Jenkins와 Ansible 실행
 
 새 실습 디렉터리의 `jenkins/Dockerfile`에 다음 내용을 저장한다. Ansible 실행 환경과 Docker 모듈을 Jenkins 이미지에 포함한다.
@@ -92,9 +89,6 @@ volumes:
 
 ![Docker 엔진이 인증서를 공유 볼륨에 생성하고 Jenkins가 클라이언트 인증서를 읽기 전용으로 마운트한다. jenkins_home, docker_data와 lab 읽기 전용 마운트의 보관 범위를 보여준다.](image/03_jenkins_ansible_compose_mount_boundaries.png)
 
-**공식
-문서** [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Installing Collections](https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html) · [Docker Daemon TLS](https://docs.docker.com/engine/security/protect-access/)
-
 ## 3. Ansible 설정과 기본 명령
 
 `lab/ansible.cfg`는 인벤토리 파일의 위치를 지정한다. 이어서 `lab/inventory.ini`에 `deploy` 그룹을 만들고 모듈이 가상 환경의 Python을 사용하도록 설정한다.
@@ -124,9 +118,6 @@ docker compose exec -T -w /lab jenkins ansible-doc community.docker.docker_conta
 ```
 
 ![/lab의 ansible.cfg가 inventory.ini를 가리키고 deploy의 localhost는 로컬 연결과 가상 환경 Python을 선택한다. builtin ping의 pong은 모듈이 해당 환경에서 실행됐음을 확인한다.](image/03_jenkins_ansible_config_interpreter_and_ping.png)
-
-**공식
-문서** [Ansible Configuration Settings](https://docs.ansible.com/ansible/latest/reference_appendices/config.html) · [Ansible Connection Details](https://docs.ansible.com/ansible/latest/inventory_guide/connection_details.html) · [Ansible Ad Hoc Commands](https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html) · [Ansible Ping Module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/ping_module.html)
 
 ## 4. 플레이북으로 이미지와 컨테이너 관리
 
@@ -178,12 +169,9 @@ curl -fsS http://127.0.0.1:18086/
 
 ![Jenkins 컨테이너 안의 Ansible이 localhost에 로컬 연결로 모듈을 실행하고 TLS로 별도 Docker 엔진에 요청해 Nginx를 띄운 뒤 HTTP 응답을 확인하는 구조](image/03_jenkins_ansible_and_docker_api.png)
 
-**공식
-문서** [Docker Image Pull Module](https://docs.ansible.com/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Docker Container Module](https://docs.ansible.com/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible 로컬 연결](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html) · [Docker API TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible 이미지 가져오기](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Ansible 컨테이너 상태](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible HTTP 확인](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html)
-
 ## 5. Jenkins에서 플레이북 실행
 
-`http://127.0.0.1:18085`에서 [기본 문서의 초기 설정 절차](01_devops_ci_cd_and_jenkins_fundamentals.md#4-docker에서-jenkins-시작하기)를 따라
+`http://127.0.0.1:18085`에서 Jenkins 초기 설정을 진행해
 관리자 계정을 만든다. **New Item**에서 `ansible-deploy`라는 **Pipeline**을 생성하고 **Pipeline script**에 다음 코드를 저장한다. 준비 단계는 읽기 전용 입력을
 Jenkins 작업 공간으로 복사한다. 검증 단계에서 문법 오류가 나면 배포 단계가 진행되지 않는다.
 
@@ -218,10 +206,10 @@ pipeline {
 
 **Build Now**로 실행한 뒤 Console Output의 `failed=0`과 마지막의 `Finished: SUCCESS`를 확인한다. Jenkins 작업을 한 번 더 실행해 변경이 없는지도 확인할 수
 있다. 팀에서 관리할 때는 인벤토리, 플레이북, Jenkinsfile을 Git에 함께
-두고 [앞 문서의 SCM 체크아웃 방식](02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md)으로 연결한다. 실습을 마치면 `docker compose down`으로
+두고 SCM 체크아웃 방식으로 연결한다. 실습을 마치면 `docker compose down`으로
 종료한다.
 
 ![Prepare에서 읽기 전용 /lab을 작업 공간으로 복사한다. deploy.yml 문법 검사에 성공하면 플레이북을 실행하고, 검사에 실패하면 배포 단계로 진행하지 않는다.](image/03_jenkins_playbook_syntax_failure_gate.png)
 
-**공식
-문서** [Jenkins Declarative Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Ansible · ansible-playbook --syntax-check](https://docs.ansible.com/ansible/latest/cli/ansible-playbook.html)
+> **공식
+> 문서** [Ansible Getting Started](https://docs.ansible.com/ansible/latest/getting_started/get_started_ansible.html) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Ansible Inventory Guide](https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html) · [Ansible Playbooks](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Installing Collections](https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html) · [Docker Daemon TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible Configuration Settings](https://docs.ansible.com/ansible/latest/reference_appendices/config.html) · [Ansible Connection Details](https://docs.ansible.com/ansible/latest/inventory_guide/connection_details.html) · [Ansible Ad Hoc Commands](https://docs.ansible.com/ansible/latest/command_guide/intro_adhoc.html) · [Ansible Ping Module](https://docs.ansible.com/ansible/latest/collections/ansible/builtin/ping_module.html) · [Docker Image Pull Module](https://docs.ansible.com/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Docker Container Module](https://docs.ansible.com/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible 로컬 연결](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/local_connection.html) · [Docker API TLS](https://docs.docker.com/engine/security/protect-access/) · [Ansible 이미지 가져오기](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_image_pull_module.html) · [Ansible 컨테이너 상태](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Ansible HTTP 확인](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/uri_module.html) · [Jenkins Declarative Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Ansible · ansible-playbook --syntax-check](https://docs.ansible.com/ansible/latest/cli/ansible-playbook.html)

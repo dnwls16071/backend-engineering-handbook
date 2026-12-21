@@ -22,9 +22,6 @@ NGINX의 마스터 프로세스는 설정을 읽고 워커를 관리한다. 실�
 
 ![NGINX 마스터는 설정을 읽고 워커를 관리한다. 워커의 이벤트 루프는 연결 A와 C처럼 읽기 또는 쓰기가 준비된 연결을 처리하고, 대기 중인 연결은 다음 통지를 기다린다.](image/01_master_workers_and_connection_event_loop.png)
 
-**공식
-문서** [Apache prefork](https://httpd.apache.org/docs/2.4/mod/prefork.html) · [Apache worker](https://httpd.apache.org/docs/2.4/mod/worker.html) · [Apache event](https://httpd.apache.org/docs/2.4/mod/event.html) · [NGINX 시작 가이드](https://nginx.org/en/docs/beginners_guide.html) · [NGINX 연결 처리 방식](https://nginx.org/en/docs/events.html) · [NGINX 코어 지시어](https://nginx.org/en/docs/ngx_core_module.html#worker_connections)
-
 ## 2. 설치와 로컬 실습 환경 구성
 
 Ubuntu 배포판 패키지는 `sudo apt update` 후 `sudo apt install nginx`로 설치한다. macOS에서는 `brew install nginx`를 사용할 수 있다. `nginx -v`로
@@ -95,5 +92,5 @@ nginx -p "$lab_dir/" -c nginx.conf -s quit
 Ubuntu에서 systemd로 관리하는 NGINX에는 `sudo nginx -t && sudo systemctl reload nginx`를 사용할 수 있다. 설정 리로드는 NGINX 워커를 교체한다. 프록시 뒤의
 애플리케이션도 함께 배포한다면 새 인스턴스가 요청을 받을 준비를 마쳤는지, 기존 인스턴스의 처리 중인 요청이 끝났는지 확인하는 절차가 별도로 필요하다.
 
-**공식
-문서** [Ubuntu NGINX 설치](https://documentation.ubuntu.com/server/how-to/web-services/install-nginx/) · [Homebrew NGINX 패키지](https://formulae.brew.sh/formula/nginx) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html) · [설정 리로드](https://nginx.org/en/docs/control.html#reconfiguration) · [Ubuntu NGINX 설정 반영](https://documentation.ubuntu.com/server/how-to/web-services/configure-nginx/) · [NGINX 시작 가이드](https://nginx.org/en/docs/beginners_guide.html)
+> **공식
+> 문서** [Apache prefork](https://httpd.apache.org/docs/2.4/mod/prefork.html) · [Apache worker](https://httpd.apache.org/docs/2.4/mod/worker.html) · [Apache event](https://httpd.apache.org/docs/2.4/mod/event.html) · [NGINX 시작 가이드](https://nginx.org/en/docs/beginners_guide.html) · [NGINX 연결 처리 방식](https://nginx.org/en/docs/events.html) · [NGINX 코어 지시어](https://nginx.org/en/docs/ngx_core_module.html#worker_connections) · [Ubuntu NGINX 설치](https://documentation.ubuntu.com/server/how-to/web-services/install-nginx/) · [Homebrew NGINX 패키지](https://formulae.brew.sh/formula/nginx) · [NGINX 명령줄 옵션](https://nginx.org/en/docs/switches.html) · [설정 리로드](https://nginx.org/en/docs/control.html#reconfiguration) · [Ubuntu NGINX 설정 반영](https://documentation.ubuntu.com/server/how-to/web-services/configure-nginx/)

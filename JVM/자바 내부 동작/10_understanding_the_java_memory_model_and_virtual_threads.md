@@ -12,9 +12,6 @@ JDK 21의 플랫폼 스레드는 수명 동안 기반 OS 스레드와 연결된�
 
 플랫폼 스레드에 연결된 OS 스레드는 실행 차례에 따라 서로 다른 CPU 코어에 배치될 수 있다.
 
-**공식
-문서** [JLS 21 §17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [JDK 21 가상 스레드 · 플랫폼 스레드](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 24 주요 변경](https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-24.html) · [JDK 21 Thread.threadId](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#threadId()) · [Linux sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html)
-
 ## 2. 객체 헤더와 잠금 상태 비트
 
 Java는 각 객체에 대응하는 모니터를 정의한다. HotSpot의 객체 헤더에는 객체 상태에 따라 식별 해시·나이·락 상태 등을 표현하는 Mark Word가 있다. OpenJDK 21 소스의 하위 두 비트 예에서
@@ -26,9 +23,6 @@ Java 코드는 같은 객체의 모니터로 동기화하고, HotSpot 분석에�
 
 헤더 비트는 JDK 버전과 JVM 구현에 따라 달라질 수 있다. Java 코드의 동기화는 모니터 계약을 기준으로 작성하고, 헤더 형식은 특정 HotSpot 버전을 분석할 때 참고한다.
 
-**공식
-문서** [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1) · [OpenJDK 21 Mark Word](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/hotspot/share/oops/markWord.hpp) · [JVMS 21 §2.7](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.7)
-
 ## 3. CPU 캐시 일관성과 메모리 접근 순서
 
 여러 코어가 캐시를 사용하면 하드웨어의 캐시 일관성 프로토콜이 같은 메모리 위치의 값 변경을 조율한다. 여러 위치에 대한 메모리 접근이 어떤 순서로 관찰되는지는 하드웨어의 메모리 순서 규칙과 명령, 컴파일러
@@ -37,9 +31,6 @@ Java 코드는 같은 객체의 모니터로 동기화하고, HotSpot 분석에�
 ![코어 A가 주소 X의 값을 쓰면 캐시 일관성 프로토콜이 같은 주소 X의 복사본을 조율한다. Java 생산자의 payload와 ready는 서로 다른 위치다. 일반 필드 ready에서 true를 읽는 것만으로 payload=42 관찰은 보장되지 않는다.](image/10_cache_coherence_memory_order.png)
 
 캐시 일관성은 같은 주소의 복사본을 조율한다. Java에서 서로 다른 필드 사이에 순서를 보장하려면 스레드 간 동기화가 필요하다.
-
-**공식
-문서** [Linux 커널 메모리 배리어 · CPU 캐시와 순서](https://docs.kernel.org/core-api/wrappers/memory-barriers.html) · [JLS 21 §17.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4)
 
 ## 4. 공유 변수와 스레드의 읽기·쓰기
 
@@ -53,9 +44,6 @@ Java 메모리 모델(JMM)은 스레드의 읽기와 쓰기가 어떤 값을 관
 메인 메모리와 작업 메모리는 공유 변수와 스레드가 관찰한 값을 떠올리기 위한 설명 모델이다. 특정 레지스터나 CPU 캐시를 가리킨다고 가정하면 Java 코드의 가시성을 판단하기 어렵다. JMM에서는 실행의
 읽기·쓰기·동기화 동작과 happens-before 관계를 추적한다.
 
-**공식
-문서** [JLS 21 §17.4.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.1) · [JVMS 21 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JLS 21 §17.4.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.2)
-
 ## 5. 스레드 사이에서 작업 순서를 보장하기
 
 한 스레드의 프로그램 순서와 스레드 간 동기화가 연결되면 happens-before 관계가 성립한다. 같은 모니터를 해제한 동작과 이후 그 모니터를 획득한 동작, 스레드를 `start()`하기 전의 동작과 시작된
@@ -67,9 +55,6 @@ Java 메모리 모델(JMM)은 스레드의 읽기와 쓰기가 어떤 값을 관
 
 생산자가 값을 써 놓고 소비자가 값을 읽을 때 어떤 동기화 지점이 두 작업을 연결하는지 표시한다. 동일 변수에 대한 접근이 충돌하고 하나 이상이 쓰기이며 두 접근이 happens-before로 정렬되지 않으면 데이터
 경쟁이 발생한다. 실행 순서를 맞추기 위한 `sleep()`은 그 연결을 만들지 않는다.
-
-**공식
-문서** [JLS 21 §17.4.4–17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JLS 21 §17.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3)
 
 ## 6. volatile과 메모리 가시성
 
@@ -96,8 +81,6 @@ final class OneShotPublication {
 
 한 번만 전달하는 예에서 ready의 true를 읽은 소비자는 플래그를 쓰기 전에 기록한 payload를 볼 수 있다.
 
-**공식 문서** [JLS 21 §17.4.4–17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
-
 ## 7. 경쟁 조건과 원자성
 
 `volatile int`에도 `count++`는 읽기·덧셈·쓰기의 복합 연산이다. 두 스레드가 0을 읽은 뒤 각각 1을 쓰면 두 번 증가했어도 최종 값은 1이다. 단일 카운터를 원자적으로 증가시키려면
@@ -106,9 +89,6 @@ final class OneShotPublication {
 ![volatile count가 0일 때 A와 B가 각각 0을 읽고, 각각 1을 계산한 뒤 차례로 1을 저장하면 최종값은 1이다. AtomicInteger.incrementAndGet을 두 번 호출하면 같은 초기값에서 최종값은 2다. 여러 필드의 검사와 갱신은 공통 락 같은 경계로 묶을 수 있다.](image/10_volatile_increment_lost_update.png)
 
 volatile은 개별 읽기와 쓰기에 적용된다. 읽기와 덧셈과 쓰기를 한 번에 처리하려면 원자적 증가 연산이 필요하다.
-
-**공식
-문서** [JLS 21 §15.14.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2) · [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1) · [JDK 21 AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html)
 
 ## 8. 가상 스레드와 캐리어
 
@@ -125,5 +105,5 @@ JDK 24의 JEP 491은 Java 모니터로 인한 고정을 해소해, 모니터 안
 요청마다 가상 스레드를 만드는 실행기는 `Executors.newVirtualThreadPerTaskExecutor()`로 얻는다. DB 연결이나 외부 요청의 동시 실행 한도는 연결 풀과 `Semaphore` 같은
 자원 제한 수단으로 별도로 관리할 수 있다.
 
-**공식
-문서** [JDK 21 가상 스레드 · 스케줄링](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 24 주요 변경 · JEP 491](https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-24.html) · [JDK 21 Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html#newVirtualThreadPerTaskExecutor())
+> **공식
+> 문서** [JLS 21 §17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [JDK 21 가상 스레드 · 플랫폼 스레드](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 24 주요 변경](https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-24.html) · [JDK 21 Thread.threadId](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.html#threadId()) · [Linux sched(7)](https://man7.org/linux/man-pages/man7/sched.7.html) · [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1) · [OpenJDK 21 Mark Word](https://github.com/openjdk/jdk/blob/jdk-21%2B35/src/hotspot/share/oops/markWord.hpp) · [JVMS 21 §2.7](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.7) · [Linux 커널 메모리 배리어 · CPU 캐시와 순서](https://docs.kernel.org/core-api/wrappers/memory-barriers.html) · [JLS 21 §17.4](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4) · [JLS 21 §17.4.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.1) · [JVMS 21 §2.6](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JLS 21 §17.4.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.2) · [JLS 21 §17.4.4–17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JLS 21 §17.3](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.3) · [JLS 21 §15.14.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2) · [JDK 21 AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) · [JDK 21 가상 스레드 · 스케줄링](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 24 주요 변경 · JEP 491](https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-24.html) · [JDK 21 Executors](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html#newVirtualThreadPerTaskExecutor())

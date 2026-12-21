@@ -17,13 +17,11 @@ RocksDB의 상태는 담당 태스크에 나뉘어 있다. `ksql.streams.state.d
 
 ![Kafka 토픽과 로컬 저장소 · 토픽의 키별 변경을 소비. 저장소의 원본 토픽과 내부 변경 로그 역할을 구분.](image/41_kafka_log_to_local_table_store.png)
 
-**공식
-문서** [Confluent · Materialized Views](https://docs.confluent.io/platform/current/ksqldb/concepts/materialized-views.html) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html#source-tables) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-state-dir) · [Confluent · Kafka Streams Processor API](https://docs.confluent.io/platform/7.9/streams/developer-guide/processor-api.html)
-
 ## 2. 소스 테이블 갱신과 삭제
 
-39번의 Kafka 네트워크에서 실습용 압축 토픽을 만든다. 아래 셸 블록은 기존 Kafka에 CLI로 연결한다. `KSQL_LAB_NETWORK`나 `KSQL_LAB_BOOTSTRAP`을 바꾼 경우 이 셸에서도
-같은 값을 사용한다. [39번 서버와 CLI 구성](39_understanding_ksqldb_architecture_and_parallelism.md#3-기존-kafka에-서버와-cli-연결)
+ksqlDB와 연결한 Kafka 네트워크에서 실습용 압축 토픽을 만든다. 아래 셸 블록은 기존 Kafka에 CLI로 연결한다. `KSQL_LAB_NETWORK`나 `KSQL_LAB_BOOTSTRAP`을 바꾼 경우 이
+셸에서도
+같은 값을 사용한다.
 
 ```bash
 kafka_ksql() {
@@ -72,14 +70,38 @@ tombstone으로 만들 수 없다.
 
 ![소스 테이블 갱신과 삭제 · 동일 키의 새 값으로 현재 행 갱신. 같은 키의 조회 결과 확인.](image/41_source_table_upsert_and_delete.png)
 
-**공식
-문서** [Confluent · Log Compaction](https://docs.confluent.io/kafka/design/log_compaction.html) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html) · [Confluent · SELECT Pull Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html) · [Apache Kafka 3.9 · Console Producer](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/199527475/KIP-810%2BAllow%2Bproducing%2Brecords%2Bwith%2Bnull%2Bvalues%2Bin%2BKafka%2BConsole%2BProducer) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html#primary-key) · [Confluent · INSERT VALUES](https://docs.confluent.io/platform/current/ksqldb/developer-guide/ksqldb-reference/insert-values.html)
-
 ## 3. 복합 기본 키로 집계 조회
 
-40번의 주문 스트림과 이벤트 네 건을 사용한다. 이 집계에서는 `(customer_id, product_id)`가 결과 테이블의 복합 기본 키다. `KEY_FORMAT='JSON'`은 키의 두 컬럼을 모두
+<details markdown="1">
+<summary>새 ksqlDB 실습 환경에서 주문 스트림 준비</summary>
+
+```sql
+CREATE STREAM orders_raw (
+    order_id VARCHAR KEY,
+    customer_id VARCHAR,
+    product_id VARCHAR,
+    amount DECIMAL(12, 2),
+    event_ts BIGINT,
+    status VARCHAR
+) WITH (
+    KAFKA_TOPIC='ksql.orders.v1', PARTITIONS=3, REPLICAS=1,
+    KEY_FORMAT='KAFKA', VALUE_FORMAT='JSON', TIMESTAMP='event_ts'
+);
+
+DESCRIBE EXTENDED orders_raw;
+
+INSERT INTO orders_raw VALUES ('o-101', 'c-1', 'p-1', 120.00, 1735689600000, 'CREATED');
+INSERT INTO orders_raw VALUES ('o-101', 'c-1', 'p-1', 120.00, 1735689601000, 'PAID');
+INSERT INTO orders_raw VALUES ('o-102', 'c-1', 'p-2', 45.50, 1735689602000, NULL);
+INSERT INTO orders_raw VALUES ('o-103', 'c-2', 'p-3', 85.00, 1735689603000, 'PAID');
+```
+
+</details>
+
+`orders_raw` 주문 스트림과 이벤트 네 건을 사용한다. 이 집계에서는 `(customer_id, product_id)`가 결과 테이블의 복합 기본 키다. `KEY_FORMAT='JSON'`은 키의 두 컬럼을
+모두
 인코딩한다. 주문 ID로 파티션된 입력을 고객과 상품으로 집계하므로 Kafka Streams가 집계 키로
-재분배한다. [40번 주문 스트림](40_creating_and_querying_ksqldb_streams.md#2-주문-스트림과-실습-데이터-만들기)
+재분배한다.
 
 ```sql
 SET 'auto.offset.reset'='earliest';
@@ -105,7 +127,7 @@ WHERE customer_id = 'c-1' AND product_id = 'p-1';
 값을 선택하며 기본적으로 `NULL` 필드를 건너뛴다. `LATEST_BY_OFFSET(status, false)`는 `NULL` 필드도 최신 값 후보에 포함한다. 소스 테이블의 키 삭제는 위에서 보낸
 tombstone으로 관찰한다.
 
-39번 Compose의 기본 저장 경로를 쓰고 있다면 쿼리가 상태를 만든 뒤 서버에서 태스크 디렉터리를 확인할 수 있다.
+ksqlDB Compose의 기본 저장 경로를 쓰고 있다면 쿼리가 상태를 만든 뒤 서버에서 태스크 디렉터리를 확인할 수 있다.
 
 ```bash
 docker compose -f compose.ksqldb.yaml exec -T ksqldb find /tmp/kafka-streams -maxdepth 4 -type d
@@ -113,5 +135,5 @@ docker compose -f compose.ksqldb.yaml exec -T ksqldb find /tmp/kafka-streams -ma
 
 ![복합 기본 키로 집계 조회 · 복합 키 구성 요소를 모두 지정. 일치한 집계값 반환.](image/41_lookup_by_composite_primary_key.png)
 
-**공식
-문서** [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/current/ksqldb/reference/serialization.html) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html#latest-by-offset) · [Confluent · SELECT Pull Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-state-dir)
+> **공식
+> 문서** [Confluent · Materialized Views](https://docs.confluent.io/platform/current/ksqldb/concepts/materialized-views.html) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html#source-tables) · [Confluent · Server Configuration](https://docs.confluent.io/platform/7.9/ksqldb/reference/server-configuration.html#ksql-streams-state-dir) · [Confluent · Kafka Streams Processor API](https://docs.confluent.io/platform/7.9/streams/developer-guide/processor-api.html) · [Confluent · Log Compaction](https://docs.confluent.io/kafka/design/log_compaction.html) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html) · [Confluent · SELECT Pull Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-pull-query.html) · [Apache Kafka 3.9 · Console Producer](https://cwiki.apache.org/confluence/spaces/KAFKA/pages/199527475/KIP-810%2BAllow%2Bproducing%2Brecords%2Bwith%2Bnull%2Bvalues%2Bin%2BKafka%2BConsole%2BProducer) · [Confluent · CREATE TABLE](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table.html#primary-key) · [Confluent · INSERT VALUES](https://docs.confluent.io/platform/current/ksqldb/developer-guide/ksqldb-reference/insert-values.html) · [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Serialization Formats](https://docs.confluent.io/platform/current/ksqldb/reference/serialization.html) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html#latest-by-offset)

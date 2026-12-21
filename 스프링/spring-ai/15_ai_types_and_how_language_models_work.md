@@ -14,9 +14,6 @@ AI를 분류할 때는 시스템이 무엇을 할 수 있는지와 어떤 방식
 
 ![문의 분류에는 모델을 쓰고 승인이나 권한 정책은 서버 규칙으로 검사하며 허용된 답변만 초안으로 만드는 예시](image/15_classifier_rules_and_draft_generation.png)
 
-**공식
-문서** [Spring AI · Structured Output](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output/converters.adoc) · [NIST · AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
-
 ## 2. LLM이 답변을 만드는 과정
 
 1. 토크나이저가 텍스트를 토큰으로 바꾼다.
@@ -29,17 +26,12 @@ AI를 분류할 때는 시스템이 무엇을 할 수 있는지와 어떤 방식
 
 ![GPT 계열 생성 모델의 개념도다. 텍스트를 토큰으로 바꾸고 트랜스포머가 맥락을 반영해 다음 토큰을 선택한다. 선택한 토큰을 앞의 토큰에 붙여 생성 과정을 반복한다.](image/15_autoregressive_next_token_loop.png)
 
-**공식
-문서** [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [Language Models Are Few-Shot Learners](https://arxiv.org/abs/2005.14165) · [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
-
 ## 3. 모델과 공급자 선택
 
 후보를 비교할 때는 한국어 품질, 최대 입력·출력, 구조화 출력과 도구 호출 지원, 지연, 토큰 비용, 데이터 처리 조건을 같은 요청 세트로 평가한다. OpenAI API에 지정하는 모델 ID와 애플리케이션이
 사용하는 Spring AI 인터페이스는 구성에서 각각 관리한다. 임베딩 모델을 교체하면 문서와 질의를 같은 모델로 임베딩할 수 있도록 재색인 계획을 세운다.
 
-관련 문서 [LLM Fundamentals for Backend Developers](01_llm_fundamentals_for_backend_developers.md)
-
 ![같은 요청 세트로 모델의 품질과 기능과 비용을 비교하고 임베딩이 바뀌면 문서와 질의의 모델을 맞추는 흐름](image/15_model_provider_evaluation_and_reindex.png)
 
-**공식
-문서** [OpenAI · Models](https://platform.openai.com/docs/models) · [Spring AI](https://spring.io/projects/spring-ai/) · [Spring AI · Embeddings](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings.adoc)
+> **공식
+> 문서** [Spring AI · Structured Output](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/structured-output/converters.adoc) · [NIST · AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) · [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [Language Models Are Few-Shot Learners](https://arxiv.org/abs/2005.14165) · [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) · [OpenAI · Models](https://platform.openai.com/docs/models) · [Spring AI](https://spring.io/projects/spring-ai/) · [Spring AI · Embeddings](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/embeddings.adoc)

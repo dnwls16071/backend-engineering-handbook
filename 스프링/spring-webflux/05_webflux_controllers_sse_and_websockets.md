@@ -51,9 +51,6 @@ public class CatalogHttpController {
 }
 ```
 
-**공식
-문서** [Spring Framework 6.2 · Return Values](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/return-types.html) · [Spring Framework 6.2 · ResponseEntity](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/responseentity.html)
-
 ## 2. Server-Sent Events로 서버 이벤트 전달하기
 
 SSE는 HTTP 응답을 `text/event-stream`으로 열어 놓고 서버에서 브라우저로 이벤트를 전달한다. 브라우저의 `EventSource`는 연결이 끊기면 다시 연결을 시도할 수 있다. 응용 이벤트에
@@ -61,9 +58,6 @@ SSE는 HTTP 응답을 `text/event-stream`으로 열어 놓고 서버에서 브�
 않는다.
 
 ![EventSource의 요청 뒤 하나의 SSE 응답에서 heartbeat 이벤트가 이어지고 연결이 끊기면 브라우저가 다시 접속하는 흐름](image/05_sse_heartbeat_sequence.png)
-
-**공식
-문서** [WHATWG HTML · Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [Spring Framework 6.2 · WebFlux Return Values](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/return-types.html)
 
 ## 3. WebSocket으로 양방향 메시지 교환하기
 
@@ -95,5 +89,5 @@ public class CatalogSocket implements WebSocketHandler {
 장시간 연결에서는 클라이언트가 느리거나 연결이 끊겼을 때 상류 발행자와 연결별 대기 데이터를 어떻게 정리할지 정한다. HTTP 응답으로 이미 본문을 전송하기 시작했다면 스트림 중간 오류는 상태 코드를 바꾸는 방식으로
 전달하기 어렵다.
 
-**공식
-문서** [RFC 6455 · Opening Handshake](https://www.rfc-editor.org/rfc/rfc6455.html#section-4) · [Spring Framework 6.2 · WebFlux WebSockets](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-websocket.html) · [Spring Framework 6.2 · WebSocketHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-websocket.html) · [Spring Framework 6.2 · WebFlux WebSocket Handling](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-websocket.html) · [Spring Framework 6.2 · WebFlux Return Values](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/return-types.html)
+> **공식
+> 문서** [Spring Framework 6.2 · Return Values](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/return-types.html) · [Spring Framework 6.2 · ResponseEntity](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/responseentity.html) · [WHATWG HTML · Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) · [Spring Framework 6.2 · WebFlux Return Values](https://docs.spring.io/spring-framework/reference/6.2/web/webflux/controller/ann-methods/return-types.html) · [RFC 6455 · Opening Handshake](https://www.rfc-editor.org/rfc/rfc6455.html#section-4) · [Spring Framework 6.2 · WebFlux WebSockets](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-websocket.html) · [Spring Framework 6.2 · WebSocketHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-websocket.html) · [Spring Framework 6.2 · WebFlux WebSocket Handling](https://docs.spring.io/spring-framework/reference/6.2/web/webflux-websocket.html)

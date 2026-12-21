@@ -53,9 +53,6 @@ public class CatalogSecurityChains {
 
 ![FilterChainProxy는 내부 API 경로가 첫 체인에 매치되면 Basic 체인을 사용한다. 이 체인은 권한을 가진 정확한 카탈로그 GET 요청만 허용한다. 첫 체인에 매치되지 않은 요청은 나머지 경로를 받는 폼 로그인 체인에서 정책을 평가한다.](image/11_catalog_filter_chain_selection.png)
 
-**공식
-문서** [Spring Security 6.5 · Multiple HttpSecurity Instances](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 · Servlet Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html) · [Spring Security 6.5 · SecurityFilterChain Endpoints](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html)
-
 ## 2. 공통 설정을 커스텀 DSL로 묶기
 
 여러 서비스가 같은 필터 설정을 적용해야 하면 `AbstractHttpConfigurer`를 구현하고 `http.with(...)`로 연결할 수 있다. `init(...)`에서는 필요한 다른 configurer를
@@ -64,9 +61,6 @@ public class CatalogSecurityChains {
 
 ![HttpSecurity.with로 연결한 configurer가 init에서 추가 설정을 등록하고 configure에서 필터를 조립하는 흐름](image/11_custom_dsl_lifecycle.png)
 
-**공식
-문서** [Spring Security 6.5 · Custom DSLs](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 API · HttpSecurity](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/config/annotation/web/builders/HttpSecurity.html)
-
 ## 3. 여러 인스턴스에서 세션 공유하기
 
 서버가 여러 대라면 Spring Session으로 HTTP 세션을 Redis 같은 공용 저장소에 둘 수 있다. 브라우저의 세션 쿠키를 받은 인스턴스는 공용 저장소에서 세션을 읽는다. 공유 세션의 TTL, 직렬화
@@ -74,5 +68,5 @@ public class CatalogSecurityChains {
 
 ![Spring Session이 공용 저장소에 기록한 HTTP 세션을 다른 애플리케이션 인스턴스가 쿠키로 조회하는 예시](image/11_shared_http_session_between_instances.png)
 
-**공식
-문서** [Spring Session · Redis 구성](https://docs.spring.io/spring-session/reference/guides/boot-redis.html) · [Spring Session · Spring Security 통합](https://docs.spring.io/spring-session/reference/spring-security.html)
+> **공식
+> 문서** [Spring Security 6.5 · Multiple HttpSecurity Instances](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 · Servlet Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/architecture.html) · [Spring Security 6.5 · SecurityFilterChain Endpoints](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 · Custom DSLs](https://docs.spring.io/spring-security/reference/6.5/servlet/configuration/java.html) · [Spring Security 6.5 API · HttpSecurity](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/config/annotation/web/builders/HttpSecurity.html) · [Spring Session · Redis 구성](https://docs.spring.io/spring-session/reference/guides/boot-redis.html) · [Spring Session · Spring Security 통합](https://docs.spring.io/spring-session/reference/spring-security.html)

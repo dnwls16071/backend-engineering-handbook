@@ -31,9 +31,6 @@ docker image ls --digests "$image"
 
 ![Docker Hub의 Overview에서 이미지 배포 정보와 사용법을 읽고 Tags에서 버전과 플랫폼을 확인한다. docker.io/library/alpine:3.23은 레지스트리, 네임스페이스, 저장소, 태그를 드러내며 alpine:3.23으로 줄여 쓸 수 있다.](image/01_docker_hub_image_reference_and_selection.png)
 
-**공식
-문서** [Docker 이미지 레이어](https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/) · [컨테이너 실행](https://docs.docker.com/engine/containers/run/) · [Alpine 공식 이미지](https://hub.docker.com/_/alpine) · [Alpine 태그](https://hub.docker.com/_/alpine/tags) · [이미지 참조와 태그](https://docs.docker.com/reference/cli/docker/image/tag/) · [이미지 내려받기](https://docs.docker.com/reference/cli/docker/image/pull/) · [Docker Hub 신뢰 콘텐츠](https://docs.docker.com/docker-hub/image-library/trusted-content/)
-
 ## 2. 다이제스트와 플랫폼 확인하기
 
 다이제스트는 매니페스트 또는 여러 플랫폼을 묶은 이미지 인덱스의 콘텐츠 해시다. `저장소@sha256:…` 형식으로 내려받으면 같은 레지스트리 콘텐츠를 지정할 수 있다. 아래 명령은 방금 내려받은 이미지에서 저장소
@@ -55,9 +52,6 @@ docker buildx imagetools inspect "$image"
 
 ![Docker Hub 태그에서 이미지 인덱스와 플랫폼별 매니페스트를 선택하는 구조](image/01_docker_tag_digest_and_platform_selection.png)
 
-**공식
-문서** [다이제스트로 내려받기](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier) · [멀티플랫폼 이미지](https://docs.docker.com/build/building/multi-platform/) · [레지스트리 이미지 정보 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Alpine 3.23 태그](https://raw.githubusercontent.com/docker-library/official-images/master/library/alpine)
-
 ## 3. 이미지 레이어, 캐시, 태그 정리
 
 Docker는 로컬에 있는 동일한 레이어를 재사용해 다운로드와 저장 공간을 줄인다. 빌드 캐시는 이전 빌드 단계의 입력과 결과를 재사용한다. 입력 변경으로 한 단계의 캐시가 무효화되면 그 결과에 의존하는 후속 단계도
@@ -77,9 +71,6 @@ docker image ls --filter dangling=true
 
 ![docker image tag 전후 로컬 이미지 ID와 저장 레이어는 같다. 실습용 태그를 지우면 alpine:3.23 참조는 남는다. 레이어 재사용과 빌드 단계별 캐시의 관계도 구분한다.](image/01_docker_image_tag_references_and_layer_reuse.png)
 
-**공식
-문서** [이미지 레이어와 빌드 캐시](https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/) · [캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [이미지 삭제](https://docs.docker.com/reference/cli/docker/image/rm/) · [이미지 목록 필터](https://docs.docker.com/reference/cli/docker/image/ls/) · [이미지 정리 범위](https://docs.docker.com/reference/cli/docker/image/prune/)
-
 ## 4. 포그라운드와 백그라운드 실행
 
 `docker run`은 새 컨테이너를 생성하고 시작한다. 기본 포그라운드 모드에서는 주 프로세스의 출력을 현재 터미널로 전달한다. `-d`를 붙이면 컨테이너 ID를 출력하고 터미널로 돌아온다. 두 모드 모두
@@ -98,9 +89,6 @@ docker container ls -a --filter "name=$short_run"
 `docker ps -a`를 사용한다.
 
 ![포그라운드는 현재 터미널에서 표준 출력을 보고 --rm이 종료된 컨테이너를 지운다. -d는 터미널에 컨테이너 ID를 먼저 돌려주며, 종료한 컨테이너의 종료 코드는 wait로, 표준 출력은 logs로 확인한다.](image/01_docker_foreground_detach_and_exit_timing.png)
-
-**공식
-문서** [컨테이너 실행 모드](https://docs.docker.com/engine/containers/run/) · [컨테이너 목록](https://docs.docker.com/reference/cli/docker/container/ls/) · [종료 대기](https://docs.docker.com/reference/cli/docker/container/wait/) · [로그 스트리밍](https://docs.docker.com/reference/cli/docker/container/logs/)
 
 ## 5. 생성, 시작, 로그, 중지, 재시작
 
@@ -130,9 +118,6 @@ docker container inspect --format '{{.State.Status}}' "$worker"
 `exited`, 마지막 `inspect`에서는 `running`을 확인할 수 있다. `start`와 `restart`는 기존 컨테이너 ID와 쓰기 레이어를 재사용한다.
 
 ![공유 이미지 레이어와 컨테이너별 쓰기 레이어, 생성·시작·종료·제거 상태 전이](image/01_docker_image_layers_and_container_lifecycle.png)
-
-**공식
-문서** [컨테이너 생성](https://docs.docker.com/reference/cli/docker/container/create/) · [컨테이너 시작](https://docs.docker.com/reference/cli/docker/container/start/) · [컨테이너 상태 조회](https://docs.docker.com/reference/cli/docker/container/inspect/) · [로그 스트리밍](https://docs.docker.com/reference/cli/docker/container/logs/) · [컨테이너 중지](https://docs.docker.com/reference/cli/docker/container/stop/) · [컨테이너 재시작](https://docs.docker.com/reference/cli/docker/container/restart/) · [이미지와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/) · [실행 및 자동 제거](https://docs.docker.com/engine/containers/run/)
 
 ## 6. 실행 중인 컨테이너 조사와 정리
 
@@ -164,5 +149,5 @@ rmdir "$lab_dir"
 
 ![docker exec는 worker에 새 프로세스를 시작하고 docker cp는 그 컨테이너의 파일을 호스트에 복사한다. docker attach는 shell_box의 기존 주 프로세스 입출력에 연결하고 분리해도 그 셸은 계속 실행된다.](image/01_docker_exec_attach_and_cp_boundaries.png)
 
-**공식
-문서** [컨테이너에서 명령 실행](https://docs.docker.com/reference/cli/docker/container/exec/) · [컨테이너 파일 복사](https://docs.docker.com/reference/cli/docker/container/cp/) · [컨테이너에 연결하고 분리하기](https://docs.docker.com/reference/cli/docker/container/attach/) · [컨테이너 삭제](https://docs.docker.com/reference/cli/docker/container/rm/)
+> **공식
+> 문서** [Docker 이미지 레이어](https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/) · [컨테이너 실행](https://docs.docker.com/engine/containers/run/) · [Alpine 공식 이미지](https://hub.docker.com/_/alpine) · [Alpine 태그](https://hub.docker.com/_/alpine/tags) · [이미지 참조와 태그](https://docs.docker.com/reference/cli/docker/image/tag/) · [이미지 내려받기](https://docs.docker.com/reference/cli/docker/image/pull/) · [Docker Hub 신뢰 콘텐츠](https://docs.docker.com/docker-hub/image-library/trusted-content/) · [다이제스트로 내려받기](https://docs.docker.com/reference/cli/docker/image/pull/#pull-an-image-by-digest-immutable-identifier) · [멀티플랫폼 이미지](https://docs.docker.com/build/building/multi-platform/) · [레지스트리 이미지 정보 조회](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/) · [Alpine 3.23 태그](https://raw.githubusercontent.com/docker-library/official-images/master/library/alpine) · [이미지 레이어와 빌드 캐시](https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/) · [캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [이미지 삭제](https://docs.docker.com/reference/cli/docker/image/rm/) · [이미지 목록 필터](https://docs.docker.com/reference/cli/docker/image/ls/) · [이미지 정리 범위](https://docs.docker.com/reference/cli/docker/image/prune/) · [컨테이너 실행 모드](https://docs.docker.com/engine/containers/run/) · [컨테이너 목록](https://docs.docker.com/reference/cli/docker/container/ls/) · [종료 대기](https://docs.docker.com/reference/cli/docker/container/wait/) · [로그 스트리밍](https://docs.docker.com/reference/cli/docker/container/logs/) · [컨테이너 생성](https://docs.docker.com/reference/cli/docker/container/create/) · [컨테이너 시작](https://docs.docker.com/reference/cli/docker/container/start/) · [컨테이너 상태 조회](https://docs.docker.com/reference/cli/docker/container/inspect/) · [컨테이너 중지](https://docs.docker.com/reference/cli/docker/container/stop/) · [컨테이너 재시작](https://docs.docker.com/reference/cli/docker/container/restart/) · [이미지와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/) · [실행 및 자동 제거](https://docs.docker.com/engine/containers/run/) · [컨테이너에서 명령 실행](https://docs.docker.com/reference/cli/docker/container/exec/) · [컨테이너 파일 복사](https://docs.docker.com/reference/cli/docker/container/cp/) · [컨테이너에 연결하고 분리하기](https://docs.docker.com/reference/cli/docker/container/attach/) · [컨테이너 삭제](https://docs.docker.com/reference/cli/docker/container/rm/)

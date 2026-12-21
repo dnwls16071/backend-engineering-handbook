@@ -23,9 +23,6 @@ Unicode 18.0은 현대 한글 11,172음절을 `U+AC00`부터 `U+D7A3`까지 배�
 있다. 두 표현은 정준 동등하며, 이 음절에 NFC를 적용하면 완성 음절 하나가 되고 NFD를 적용하면 세 자모가 된다. 이때 각 코드 포인트를 어떤 바이트로 저장할지는 UTF-8이나 UTF-16 같은 인코딩이
 정한다.
 
-**공식
-문서** [국립국어원 한글 코드의 역사 §7](https://www.korean.go.kr/nkview/nklife/2015_2/25_0205.pdf) · [공공 정보시스템 한글 처리 가이드라인의 EUC-KR 예제](https://m.korea.kr/expertWeb/resources/files/data/document_file/2010/%EA%B3%B5%EA%B3%B5%20%EC%A0%95%EB%B3%B4%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%95%9C%EA%B8%80%20%EC%B2%98%EB%A6%AC%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf) · [Oracle Solaris 공통 데스크탑 환경의 조합형 형식](https://docs.oracle.com/cd/E19620-01/805-5461/6j55ipssd/index.html) · [Microsoft CP949 매핑표 2.01](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP949.TXT) · [Unicode 18.0 §3.9·§3.12](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [Unicode 18.0 §18.6.5 Hangul Syllables](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/) · [Windows 코드 페이지 식별자](https://learn.microsoft.com/en-us/windows/win32/intl/code-page-identifiers) · [Unicode 기술위원회 문서 L2/17-081의 첫 번째 매핑 예](https://www.unicode.org/L2/L2017/17081-hangul-filler.pdf) · [IANA Character Sets](https://www.iana.org/assignments/character-sets/character-sets.xhtml) · [WHATWG 인코딩 이름과 라벨](https://encoding.spec.whatwg.org/#names-and-labels) · [WHATWG EUC-KR 디코더](https://encoding.spec.whatwg.org/#euc-kr-decoder) · [WHATWG EUC-KR 인덱스의 항목 0](https://encoding.spec.whatwg.org/index-euc-kr.txt) · [Unicode 18.0 UAX #15 정규화 형태](https://www.unicode.org/reports/tr15/tr15-58.html#Norm_Forms)
-
 ## 2. MBCS와 Windows C
 
 Microsoft C/C++ 문서에서 MBCS(Multibyte Character Set)는 레거시 멀티바이트 문자 처리를 가리킨다. CP949 같은 DBCS에서는 1바이트 문자와 2바이트 문자가 섞인다.
@@ -97,10 +94,10 @@ int main(void) {
 }
 ```
 
-**공식
-문서** [Microsoft C++ MBCS 지원](https://learn.microsoft.com/en-us/cpp/text/support-for-multibyte-character-sets-mbcss?view=msvc-170) · [Microsoft CP949 매핑표 2.01](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP949.TXT) · [Microsoft C 런타임
-`strlen`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strlen-wcslen-mbslen-mbslen-l-mbstrlen-mbstrlen-l?view=msvc-170) · [Microsoft
-`MultiByteToWideChar` 매개변수 및 반환값](https://learn.microsoft.com/en-us/windows/win32/api/stringapiset/nf-stringapiset-multibytetowidechar) · [Microsoft
-`MultiByteToWideChar`의 `cbMultiByte`와
-`cchWideChar`](https://learn.microsoft.com/en-us/windows/win32/api/stringapiset/nf-stringapiset-multibytetowidechar#parameters) · [Microsoft
-`GetACP`](https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-getacp) · [Microsoft Windows 앱의 UTF-8 코드 페이지와 Win32 A/W API](https://learn.microsoft.com/en-us/windows/apps/design/globalizing/use-utf8-code-page) · [Unicode 18.0 §3.9.2 UTF-16](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/)
+> **공식
+> 문서** [국립국어원 한글 코드의 역사 §7](https://www.korean.go.kr/nkview/nklife/2015_2/25_0205.pdf) · [공공 정보시스템 한글 처리 가이드라인의 EUC-KR 예제](https://m.korea.kr/expertWeb/resources/files/data/document_file/2010/%EA%B3%B5%EA%B3%B5%20%EC%A0%95%EB%B3%B4%EC%8B%9C%EC%8A%A4%ED%85%9C%20%ED%95%9C%EA%B8%80%20%EC%B2%98%EB%A6%AC%20%EA%B0%80%EC%9D%B4%EB%93%9C%EB%9D%BC%EC%9D%B8.pdf) · [Oracle Solaris 공통 데스크탑 환경의 조합형 형식](https://docs.oracle.com/cd/E19620-01/805-5461/6j55ipssd/index.html) · [Microsoft CP949 매핑표 2.01](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP949.TXT) · [Unicode 18.0 §3.9·§3.12](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [Unicode 18.0 §18.6.5 Hangul Syllables](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/) · [Windows 코드 페이지 식별자](https://learn.microsoft.com/en-us/windows/win32/intl/code-page-identifiers) · [Unicode 기술위원회 문서 L2/17-081의 첫 번째 매핑 예](https://www.unicode.org/L2/L2017/17081-hangul-filler.pdf) · [IANA Character Sets](https://www.iana.org/assignments/character-sets/character-sets.xhtml) · [WHATWG 인코딩 이름과 라벨](https://encoding.spec.whatwg.org/#names-and-labels) · [WHATWG EUC-KR 디코더](https://encoding.spec.whatwg.org/#euc-kr-decoder) · [WHATWG EUC-KR 인덱스의 항목 0](https://encoding.spec.whatwg.org/index-euc-kr.txt) · [Unicode 18.0 UAX #15 정규화 형태](https://www.unicode.org/reports/tr15/tr15-58.html#Norm_Forms) · [Microsoft C++ MBCS 지원](https://learn.microsoft.com/en-us/cpp/text/support-for-multibyte-character-sets-mbcss?view=msvc-170) · [Microsoft C 런타임
+> `strlen`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/strlen-wcslen-mbslen-mbslen-l-mbstrlen-mbstrlen-l?view=msvc-170) · [Microsoft
+> `MultiByteToWideChar` 매개변수 및 반환값](https://learn.microsoft.com/en-us/windows/win32/api/stringapiset/nf-stringapiset-multibytetowidechar) · [Microsoft
+> `MultiByteToWideChar`의 `cbMultiByte`와
+> `cchWideChar`](https://learn.microsoft.com/en-us/windows/win32/api/stringapiset/nf-stringapiset-multibytetowidechar#parameters) · [Microsoft
+> `GetACP`](https://learn.microsoft.com/en-us/windows/win32/api/winnls/nf-winnls-getacp) · [Microsoft Windows 앱의 UTF-8 코드 페이지와 Win32 A/W API](https://learn.microsoft.com/en-us/windows/apps/design/globalizing/use-utf8-code-page) · [Unicode 18.0 §3.9.2 UTF-16](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/)

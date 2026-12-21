@@ -18,8 +18,6 @@
 - 컨테이너는 VM 안에서도 실행할 수 있다. 클라우드 VM을 쿠버네티스 노드로 사용하는 구성이 가능하다.
 - macOS에서 Linux 컨테이너를 실행하는 경우에는 일반적으로 Linux VM을 통해 필요한 커널 환경을 제공한다.
 
-**공식 문서** [Docker 컨테이너 개념](https://docs.docker.com/learn/content/what-is-a-container/)
-
 ## 2. 격리와 자원 제어는 Linux 커널 기능을 이용한다
 
 | 기능                          | 역할                                                            | 백엔드 개발자가 이해할 점                                                     |
@@ -33,9 +31,6 @@
 - Kubernetes의 `Namespace`는 API 리소스를 논리적으로 구분하는 단위이며, Linux namespace와 다른 개념이다.
 
 ![격리와 자원 제어는 Linux 커널 기능을 이용한다 · namespace와 cgroup에 실행 프로세스 연결. namespace는 보이는 범위, cgroup은 자원 사용을 관리.](image/01_kernel_isolation_and_limits.png)
-
-**공식
-문서** [Linux man-pages · namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) · [Linux 커널 · Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
 ## 3. 이미지, 컨테이너와 레지스트리를 구분한다
 
@@ -58,9 +53,6 @@
 
 ![이미지, 컨테이너와 레지스트리를 구분한다 · 태그 또는 다이제스트로 이미지 게시. 런타임이 이미지에서 실행 가능한 컨테이너를 시작.](image/01_image_registry_and_container.png)
 
-**공식
-문서** [Kubernetes 이미지](https://kubernetes.io/docs/concepts/containers/images/) · [OCI Distribution Specification · Pull](https://github.com/opencontainers/distribution-spec/blob/main/spec.md#pull)
-
 ## 4. Docker와 컨테이너 런타임, 쿠버네티스는 역할이 다르다
 
 | 구성요소         | 역할                                                                      |
@@ -81,9 +73,6 @@
 - Kubernetes 1.24에서 제거된 dockershim은 kubelet과 Docker Engine을 연결하던 내장 연동 계층이다.
 - Docker로 빌드한 표준 이미지는 containerd나 CRI-O에서도 실행할 수 있다. 이미지 빌드 도구와 노드의 실행 런타임을 구분한다.
 - 노드가 containerd를 사용한다면 `docker ps`만으로 쿠버네티스 컨테이너를 확인하려 하지 않는다. 애플리케이션 상태는 우선 `kubectl`로 확인한다.
-
-**공식
-문서** [Docker 런타임](https://docs.docker.com/engine/daemon/alternative-runtimes/) · [Kubernetes CRI](https://kubernetes.io/docs/concepts/containers/cri/)
 
 ## 5. 쿠버네티스는 컨테이너를 Pod 단위로 실행한다
 
@@ -111,9 +100,6 @@
 
 ![Deployment 선언에 맞춰 컨트롤러가 Pod를 만들고 스케줄러가 노드를 배정한다. 배정된 노드의 kubelet은 CRI로 런타임에 이미지 준비와 컨테이너 시작을 요청한다.](image/01_deployment_to_container_process.png)
 
-**공식
-문서** [Pod 네트워크](https://kubernetes.io/docs/concepts/workloads/pods/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes 클러스터 구성요소](https://kubernetes.io/docs/concepts/architecture/) · [Kubernetes CRI](https://kubernetes.io/docs/concepts/containers/cri/) · [Kubernetes 이미지](https://kubernetes.io/docs/concepts/containers/images/)
-
 ## 6. 쿠버네티스는 원하는 상태를 유지하도록 운영 작업을 자동화한다
 
 - 컨테이너를 직접 운영하면 새 버전 생성, 기동 확인, 트래픽 전환과 이전 버전 삭제를 별도로 처리해야 한다.
@@ -133,9 +119,6 @@
 - 노드 장애 시 컨트롤러가 대체 Pod를 생성하는 일과, 같은 Pod 안에서 kubelet이 컨테이너를 재시작하는 일은 구분한다. 컨트롤러 없이 단독으로 만든 Pod는 자동 대체 생성이 보장되지 않는다.
 
 ![쿠버네티스는 원하는 상태를 유지하도록 운영 작업을 자동화한다 · Deployment로 원하는 상태 선언. 변경된 실행 상태 관찰.](image/01_desired_state_reconciliation.png)
-
-**공식
-문서** [Kubernetes · Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/) · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/)
 
 ## 7. 백엔드 애플리케이션이 제공해야 할 실행 조건을 정한다
 
@@ -157,9 +140,6 @@
 - 컨테이너의 쓰기 가능 계층에 저장한 데이터는 컨테이너가 재생성되면 유지되지 않는다. 파일이 지속되어야 한다면 저장 위치와 볼륨의 생명주기를 정한다.
 
 ![백엔드 애플리케이션이 제공해야 할 실행 조건을 정한다 · 설정과 자원을 주입해 기동. 앱이 새 요청과 진행 중인 작업을 정리.](image/01_application_runtime_contract.png)
-
-**공식
-문서** [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
 
 ## 8. 문제가 생기면 배치, 이미지, 프로세스와 요청 경로를 나눠 확인한다
 
@@ -186,5 +166,5 @@ kubectl rollout status deployment/<deployment> -n <namespace>
 
 ![문제가 생기면 배치, 이미지, 프로세스와 요청 경로를 나눠 확인한다 · 배치, 이벤트와 이미지 확인. Pod 내부부터 Service와 외부 진입 순서로 요청 경로를 확인.](image/01_runtime_and_request_diagnostics.png)
 
-**공식
-문서** [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
+> **공식
+> 문서** [Docker 컨테이너 개념](https://docs.docker.com/learn/content/what-is-a-container/) · [Linux man-pages · namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) · [Linux 커널 · Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html) · [Kubernetes 이미지](https://kubernetes.io/docs/concepts/containers/images/) · [OCI Distribution Specification · Pull](https://github.com/opencontainers/distribution-spec/blob/main/spec.md#pull) · [Docker 런타임](https://docs.docker.com/engine/daemon/alternative-runtimes/) · [Kubernetes CRI](https://kubernetes.io/docs/concepts/containers/cri/) · [Pod 네트워크](https://kubernetes.io/docs/concepts/workloads/pods/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes 클러스터 구성요소](https://kubernetes.io/docs/concepts/architecture/) · [Kubernetes · Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/) · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/) · [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Kubernetes Probe 설정](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)

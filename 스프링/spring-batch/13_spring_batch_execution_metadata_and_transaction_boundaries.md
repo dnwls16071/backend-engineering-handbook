@@ -12,9 +12,6 @@
 
 ![JDBC 저장소는 JobInstance에서 실행 시도를 연결하고, 각 JobExecution에는 파라미터, Job 컨텍스트와 StepExecution이 연결된다. Step 컨텍스트에는 청크 위치를 저장한다.](image/13_jdbc_metadata_tables_and_context_boundaries.png)
 
-**공식
-문서** [Spring Batch 5.2 · Domain Language](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · Configuring a JobRepository](https://docs.spring.io/spring-batch/reference/5.2/job/configuring-repository.html) · [Spring Batch 5.2 · Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html) · [JDBC 메타데이터 스키마](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html)
-
 ## 2. Tasklet 호출과 청크 커밋의 차이
 
 | 실행 방식     | 트랜잭션 단위                                                                                                       | 카탈로그 예                                                           |
@@ -54,9 +51,6 @@ public class CatalogAuditStep {
 ```
 
 ![Tasklet은 호출마다 트랜잭션을 사용하고 청크 Step은 읽기 변환 쓰기 단위마다 커밋하는 카탈로그 예시](image/13_tasklet_call_and_chunk_commit_boundaries.png)
-
-**공식
-문서** [Spring Batch 5.2 · TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html) · [Spring Batch 5.2 · Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html)
 
 ## 3. Docker의 PostgreSQL에서 실행 기록 읽기
 
@@ -98,9 +92,7 @@ DB의 트랜잭션이 분리된 구성에서는 재실행 시 업무 데이터 �
 Spring Batch 5.2.2와 PostgreSQL 17에서 기준일에 해당하는 상품 102개를 청크 크기 2로 실행했다. 두 번째 청크에서 실패한 실행은 `read_count=4`, `write_count=2`,
 `rollback_count=1`이었고 업무 테이블에는 2개만 남았다. 같은 기준일로 재시작하자 준비 Step을 건너뛰고 나머지 100개를 처리했다.
 
-관련
-문서 [Spring Batch Job Configuration and Execution](02_spring_batch_job_configuration_and_execution.md) · [Spring Batch Chunk Processing and Transactions](05_spring_batch_chunk_processing_and_transactions.md)
-
 ![두 번째 청크 실패 전후의 메타데이터와 업무 행을 확인하고 같은 기준일의 재시작이 새 실행 ID를 갖는지 확인하는 흐름](image/13_postgres_job_metadata_and_rows.png)
 
-**공식 문서** [Spring Batch 5.2 · Metadata Schema](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Domain Language](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · Configuring a JobRepository](https://docs.spring.io/spring-batch/reference/5.2/job/configuring-repository.html) · [Spring Batch 5.2 · Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html) · [JDBC 메타데이터 스키마](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html) · [Spring Batch 5.2 · TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html) · [Spring Batch 5.2 · Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [Spring Batch 5.2 · Metadata Schema](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html)

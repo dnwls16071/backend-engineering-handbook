@@ -28,9 +28,6 @@ UDP        192.168.1.10:50000     198.51.100.7:62001
 
 공유기가 요청과 허용된 응답에서 각각 어느 주소와 포트를 바꾸는지 그렸다.
 
-**공식
-문서** [RFC 3022 §1, §2.2](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) · [RFC 3022 §3.1](https://www.rfc-editor.org/rfc/rfc3022.html#section-3.1) · [RFC 3022 §4.1](https://www.rfc-editor.org/rfc/rfc3022.html#section-4.1) · [RFC 5737 §3](https://www.rfc-editor.org/rfc/rfc5737.html#section-3) · [RFC 4787 §4.1](https://datatracker.ietf.org/doc/html/rfc4787#section-4.1) · [RFC 4787 §5](https://datatracker.ietf.org/doc/html/rfc4787#section-5) · [RFC 4787 §4.3](https://datatracker.ietf.org/doc/html/rfc4787#section-4.3) · [RFC 7857 §5–6](https://www.rfc-editor.org/rfc/rfc7857.html#section-5)
-
 ## 2. 대칭 NAT
 
 대칭 NAT(Symmetric NAT)는 초기 STUN 규격 RFC 3489가 정의한 UDP 동작이다. 내부 IP·포트와 외부 목적지 IP·포트가 모두 같은 동안 매핑을 재사용한다. 같은 내부 소켓에서 다른 목적지로
@@ -48,9 +45,6 @@ IP·포트 확인과 연결 가능성 확인 등에 STUN을 사용한다.
 
 ![대칭 NAT 예에서 내부 UDP 소켓은 같지만 외부 A와 B에 전송하면 각각 다른 WAN 매핑을 쓰는 흐름](image/02_map_same_udp_socket_to_two_destinations.png)
 
-**공식
-문서** [RFC 3489 §5](https://www.rfc-editor.org/rfc/rfc3489.html#section-5) · [RFC 4787 §4.1](https://datatracker.ietf.org/doc/html/rfc4787#section-4.1) · [RFC 5389 §19](https://www.rfc-editor.org/rfc/rfc5389.html#section-19) · [RFC 8489 §1](https://www.rfc-editor.org/rfc/rfc8489.html#section-1)
-
 ## 3. 풀 콘 NAT와 내부에서의 접속
 
 풀 콘 NAT(Full Cone NAT)는 엔드포인트 독립 매핑과 엔드포인트 독립 필터링(Endpoint-Independent Filtering)을 함께 적용하는 동작이다. `192.168.1.10:50000`이
@@ -66,9 +60,6 @@ RFC 4787과 RFC 5382는 각각 UDP와 TCP에 헤어핀을 요구하며, 헤어�
 
 외부용 매핑을 같은 LAN의 단말이 사용할 때 공유기를 거쳐 돌아오는 경로다.
 
-**공식
-문서** [RFC 3489 §5](https://www.rfc-editor.org/rfc/rfc3489.html#section-5) · [RFC 4787 §5](https://datatracker.ietf.org/doc/html/rfc4787#section-5) · [RFC 4787 §6](https://datatracker.ietf.org/doc/html/rfc4787#section-6) · [RFC 5382 §7.2](https://datatracker.ietf.org/doc/html/rfc5382#section-7.2) · [RFC 3022 §2.2](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2)
-
 ## 4. 주소 제한 콘 NAT
 
 주소 제한 콘 NAT(Restricted Cone NAT)는 엔드포인트 독립 매핑을 사용하며, 수신 패킷에 **주소 종속 필터링**(Address-Dependent Filtering)을 적용한다. 내부 소켓이 이전에
@@ -79,9 +70,6 @@ RFC 4787과 RFC 5382는 각각 UDP와 TCP에 헤어핀을 요구하며, 헤어�
 
 ![유효한 매핑에서 앞서 보낸 외부 IP의 응답은 포트가 달라도 전달되고 다른 IP의 패킷은 제외되는 예](image/02_filter_udp_by_peer_address.png)
 
-**공식
-문서** [RFC 3489 §5](https://www.rfc-editor.org/rfc/rfc3489.html#section-5) · [RFC 4787 §5](https://datatracker.ietf.org/doc/html/rfc4787#section-5)
-
 ## 5. 포트 제한 콘 NAT
 
 포트 제한 콘 NAT(Port Restricted Cone NAT)도 엔드포인트 독립 매핑을 사용한다. 수신 패킷에는 **주소·포트 종속 필터링**(Address and Port-Dependent Filtering)
@@ -91,9 +79,6 @@ RFC 4787과 RFC 5382는 각각 UDP와 TCP에 헤어핀을 요구하며, 헤어�
 `203.0.113.10:4000`과 B `203.0.113.20:3478`은 각각 포트와 IP가 달라 차단된다.
 
 ![외부 A의 IP와 3478번 포트에 먼저 보낸 뒤 유효한 매핑에서 같은 쌍의 응답만 허용하는 예](image/02_filter_udp_by_peer_address_and_port.png)
-
-**공식
-문서** [RFC 3489 §5](https://www.rfc-editor.org/rfc/rfc3489.html#section-5) · [RFC 4787 §5](https://datatracker.ietf.org/doc/html/rfc4787#section-5)
 
 ## 6. 정적 포트 포워딩
 
@@ -113,9 +98,6 @@ RFC 4787과 RFC 5382는 각각 UDP와 TCP에 헤어핀을 요구하며, 헤어�
 공유기 WAN 주소가 `100.64.0.0/10`에 속하면 CGNAT를 의심할 단서다. RFC 6598은 이 범위를 통신사 NAT와 가입자 장비 사이에 사용할 공유 주소 공간으로 지정한다. CGNAT의 가입자 측에는
 다른 주소 범위도 쓰일 수 있으므로 WAN 주소만으로 전체 경로를 단정하기 어렵다.
 
-**공식
-문서** [RFC 3022 §2.2](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) · [RFC 6269 §5.2.1](https://www.rfc-editor.org/rfc/rfc6269.html#section-5.2.1) · [RFC 6888 §1–2](https://www.rfc-editor.org/rfc/rfc6888.html#section-1) · [RFC 5382 §4.3](https://datatracker.ietf.org/doc/html/rfc5382#section-4.3) · [RFC 6598 §5.1–5.2](https://www.rfc-editor.org/rfc/rfc6598.html#section-5.1) · [RFC 6598 §7](https://www.rfc-editor.org/rfc/rfc6598.html#section-7)
-
 ## 7. UPnP IGD와 NAT
 
 UPnP IGD(Internet Gateway Device)는 LAN 쪽 애플리케이션이 지원되는 공유기에 포트 매핑을 요청할 수 있게 한다. IGD v2의 `WANIPConnection:2` 서비스는
@@ -126,5 +108,5 @@ IGD v2 게이트웨이는 포트 매핑 요청에 장비의 보안 정책을 적
 
 ![LAN 애플리케이션의 매핑 요청에 공유기가 승인 정책을 적용하고 승인된 매핑을 임대 기간 동안 사용하는 흐름](image/02_approve_and_expire_gateway_port_mapping.png)
 
-**공식
-문서** [UPnP WANIPConnection:2 §2.4.6](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=29) · [UPnP WANIPConnection:2 §2.5.16](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=49) · [UPnP WANIPConnection:2 §2.5.18](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=56) · [UPnP WANIPConnection:2 §2.5.16](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=50) · [RFC 6269 §5.2.1](https://www.rfc-editor.org/rfc/rfc6269.html#section-5.2.1)
+> **공식
+> 문서** [RFC 3022 §1, §2.2](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) · [RFC 3022 §3.1](https://www.rfc-editor.org/rfc/rfc3022.html#section-3.1) · [RFC 3022 §4.1](https://www.rfc-editor.org/rfc/rfc3022.html#section-4.1) · [RFC 5737 §3](https://www.rfc-editor.org/rfc/rfc5737.html#section-3) · [RFC 4787 §4.1](https://datatracker.ietf.org/doc/html/rfc4787#section-4.1) · [RFC 4787 §5](https://datatracker.ietf.org/doc/html/rfc4787#section-5) · [RFC 4787 §4.3](https://datatracker.ietf.org/doc/html/rfc4787#section-4.3) · [RFC 7857 §5–6](https://www.rfc-editor.org/rfc/rfc7857.html#section-5) · [RFC 3489 §5](https://www.rfc-editor.org/rfc/rfc3489.html#section-5) · [RFC 5389 §19](https://www.rfc-editor.org/rfc/rfc5389.html#section-19) · [RFC 8489 §1](https://www.rfc-editor.org/rfc/rfc8489.html#section-1) · [RFC 4787 §6](https://datatracker.ietf.org/doc/html/rfc4787#section-6) · [RFC 5382 §7.2](https://datatracker.ietf.org/doc/html/rfc5382#section-7.2) · [RFC 3022 §2.2](https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2) · [RFC 6269 §5.2.1](https://www.rfc-editor.org/rfc/rfc6269.html#section-5.2.1) · [RFC 6888 §1–2](https://www.rfc-editor.org/rfc/rfc6888.html#section-1) · [RFC 5382 §4.3](https://datatracker.ietf.org/doc/html/rfc5382#section-4.3) · [RFC 6598 §5.1–5.2](https://www.rfc-editor.org/rfc/rfc6598.html#section-5.1) · [RFC 6598 §7](https://www.rfc-editor.org/rfc/rfc6598.html#section-7) · [UPnP WANIPConnection:2 §2.4.6](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=29) · [UPnP WANIPConnection:2 §2.5.16](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=49) · [UPnP WANIPConnection:2 §2.5.18](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=56) · [UPnP WANIPConnection:2 §2.5.16](https://upnp.org/specs/gw/UPnP-gw-WANIPConnection-v2-Service.pdf#page=50)

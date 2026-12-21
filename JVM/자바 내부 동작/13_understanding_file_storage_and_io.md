@@ -14,9 +14,6 @@ Linux의 절대 경로는 프로세스가 보는 루트에서 해석하고, 상�
 
 마운트 지점에서 파일을 찾은 뒤 파일 오프셋을 저장 위치로 해석한다.
 
-**공식
-문서** [Linux 경로 해석 · Mount points](https://man7.org/linux/man-pages/man7/path_resolution.7.html) · [Linux VFS](https://docs.kernel.org/filesystems/vfs.html) · [JDK 21 Path](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html) · [Linux 블록 장치 큐 속성](https://docs.kernel.org/block/queue-sysfs.html) · [JDK 21 Path.toRealPath](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html#toRealPath(java.nio.file.LinkOption...))
-
 ## 2. 파일로 보조 기억 장치 사용하기
 
 일반 파일은 바이트와 메타데이터를 보존하는 단위다. Linux에서 `open()`에 성공하면 파일 디스크립터를 얻는다. 열린 파일의 현재 위치를 사용하는 `read()`는 그 위치에서 읽기 시작해 읽은 바이트 수만큼
@@ -28,9 +25,6 @@ Linux의 절대 경로는 프로세스가 보는 루트에서 해석하고, 상�
 
 파일에서 오프셋을 끝 너머로 이동한 뒤 데이터를 쓰면 그 사이가 희소 구간으로 남을 수 있다. 그 구간을 읽으면 값이 0인 바이트를 얻는다. 파일시스템이 실제 장치 공간을 얼마나 사용하는지는 파일의 논리 길이와 다를
 수 있다.
-
-**공식
-문서** [Linux open(2)](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2)](https://man7.org/linux/man-pages/man2/read.2.html) · [Linux lseek(2)](https://man7.org/linux/man-pages/man2/lseek.2.html)
 
 ## 3. 버퍼링 I/O와 버퍼를 우회하는 I/O
 
@@ -44,9 +38,6 @@ Linux의 `O_DIRECT`는 파일 I/O의 캐시 효과를 줄이려는 별도 옵션
 Java 스트림의 `flush()`는 그 스트림에 남은 바이트를 하위 대상으로 밀어낸다. 전원 장애 후에도 데이터가 남아야 한다면 파일에 대해 `FileChannel.force()`나 OS의 `fsync()`가
 제공하는 보장을 따로 확인한다. Linux에서는 새 파일 이름이나 이름 변경 자체의 내구성까지 필요할 때 디렉터리 동기화도 고려한다.
 
-**공식
-문서** [JDK 21 BufferedOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedOutputStream.html) · [Linux VFS · Address Space Object](https://docs.kernel.org/filesystems/vfs.html) · [Linux open(2) · O_DIRECT](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html) · [JDK 21 FileChannel.force](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/FileChannel.html#force(boolean)) · [JDK 21 OutputStream.flush](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#flush())
-
 ## 4. Non-blocking I/O와 읽기 준비
 
 블로킹 I/O는 진행 가능한 시점까지 호출자가 대기할 수 있다. Linux에서 비블로킹으로 연 소켓이나 파이프에 당장 읽을 데이터가 없지만 입력이 끝나지도 않았다면 `read()`가 실패하고 `errno`에
@@ -58,9 +49,6 @@ Java 스트림의 `flush()`는 그 스트림에 남은 바이트를 하위 대�
 
 Linux에서 `O_NONBLOCK`은 일반 파일과 블록 장치 I/O에 현재 영향을 주지 않으며, 장치 활동이 필요하면 대기할 수 있다. Java에서는 `SelectableChannel`이 블로킹 모드를 제공하고,
 별도의 비동기 파일 채널은 이미 제출한 작업의 완료 결과를 전달할 수 있다.
-
-**공식
-문서** [Linux read(2)](https://man7.org/linux/man-pages/man2/read.2.html) · [Linux epoll(7)](https://man7.org/linux/man-pages/man7/epoll.7.html) · [Linux open(2) · O_NONBLOCK](https://man7.org/linux/man-pages/man2/open.2.html) · [JDK 21 AsynchronousFileChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/AsynchronousFileChannel.html) · [JDK 21 SelectableChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/SelectableChannel.html)
 
 ## 5. 장치 파일과 파일 인터페이스
 
@@ -76,5 +64,5 @@ printf 'discard this\n' > /dev/null
 od -An -tx1 -N4 /dev/zero
 ```
 
-**공식
-문서** [Linux VFS · File Operations](https://docs.kernel.org/filesystems/vfs.html) · [Linux null(4)와 zero(4)](https://man7.org/linux/man-pages/man4/null.4.html) · [Linux lseek(2)](https://man7.org/linux/man-pages/man2/lseek.2.html)
+> **공식
+> 문서** [Linux 경로 해석 · Mount points](https://man7.org/linux/man-pages/man7/path_resolution.7.html) · [Linux VFS](https://docs.kernel.org/filesystems/vfs.html) · [JDK 21 Path](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html) · [Linux 블록 장치 큐 속성](https://docs.kernel.org/block/queue-sysfs.html) · [JDK 21 Path.toRealPath](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html#toRealPath(java.nio.file.LinkOption...)) · [Linux open(2)](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux read(2)](https://man7.org/linux/man-pages/man2/read.2.html) · [Linux lseek(2)](https://man7.org/linux/man-pages/man2/lseek.2.html) · [JDK 21 BufferedOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedOutputStream.html) · [Linux VFS · Address Space Object](https://docs.kernel.org/filesystems/vfs.html) · [Linux open(2) · O_DIRECT](https://man7.org/linux/man-pages/man2/open.2.html) · [Linux fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html) · [JDK 21 FileChannel.force](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/FileChannel.html#force(boolean)) · [JDK 21 OutputStream.flush](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/OutputStream.html#flush()) · [Linux epoll(7)](https://man7.org/linux/man-pages/man7/epoll.7.html) · [Linux open(2) · O_NONBLOCK](https://man7.org/linux/man-pages/man2/open.2.html) · [JDK 21 AsynchronousFileChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/AsynchronousFileChannel.html) · [JDK 21 SelectableChannel](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/channels/SelectableChannel.html) · [Linux VFS · File Operations](https://docs.kernel.org/filesystems/vfs.html) · [Linux null(4)와 zero(4)](https://man7.org/linux/man-pages/man4/null.4.html)

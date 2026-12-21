@@ -113,13 +113,12 @@
 
 그림의 근거 · [큐를 통한 유입과 처리 분리](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
 
-## 7. 관련 문서
+## 7. 설계 검토 항목
 
-- [품질 요구사항: 구조를 바꾸는 조건과 숨은 기대 찾기](../아키텍처%20품질%20속성/01_identifying_quality_requirements.md): 필수 조건과 미확인 요구를 찾고 설계 판단의
-  근거로 구체화하는 방법을 설명한다.
-- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../아키텍처%20품질%20속성/03_defining_measurable_quality_goals_and_scenarios.md): 부하 조건,
-  기대 동작과 측정 기준을 검증 가능한 형태로 정하는 방법을 설명한다.
-- [트레이드오프: 품질과 비용을 함께 비교해 결정하기](../아키텍처%20품질%20속성/04_evaluating_architectural_tradeoffs.md): 같은 기준으로 대안을 비교하고 선택의 근거와
-  재검토 조건을 남기는 방법을 설명한다.
-- [Load Leveling: 폭주하는 요청을 큐로 완충하는 방법](../아키텍처%20패턴/10_buffering_traffic_spikes_with_queues.md): 접수와 처리를 나눈 뒤 대기와 후속 처리
-  용량을 관리하는 방법을 설명한다.
+- 필수 조건과 아직 확인하지 못한 요구사항을 구분하고 설계 판단의 근거를 남긴다.
+- 부하 조건, 기대 동작과 측정 기준을 검증 가능한 형태로 정한다.
+- 같은 기준으로 대안을 비교하고 선택 근거와 재검토 조건을 기록한다.
+- 접수와 처리를 큐로 분리할 때 대기 시간과 후속 처리 용량을 확인한다.
+
+> **공식
+> 문서** [멱등 처리](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [작업 큐](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [캐시](https://aws.amazon.com/builders-library/caching-challenges-and-strategies/) · [큐를 통한 유입과 처리 분리](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)

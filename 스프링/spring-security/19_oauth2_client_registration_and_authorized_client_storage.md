@@ -29,9 +29,6 @@ ID가 사용된다.
 
 ![Spring Boot가 등록 및 공급자 속성을 읽고 ClientRegistrationRepository에서 catalog-ui 등록을 조회할 수 있도록 구성하는 흐름](image/19_boot_oauth_client_registration.png)
 
-**공식
-문서** [Spring Security 6.5 · ClientRegistration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html) · [Spring Boot 3.5 · OAuth2 Client](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html)
-
 ## 2. 등록 정보와 실행 중 상태 구분하기
 
 | 모델                               | 저장하거나 조회하는 값                                  |
@@ -46,5 +43,5 @@ ID가 사용된다.
 
 ![ClientRegistrationRepository는 등록 설정을, AuthorizationRequestRepository는 콜백에 필요한 인가 요청 상태를 관리한다. OAuth2AuthorizedClient는 등록과 주체에 발급된 토큰을 연결하며, 서비스는 등록 ID와 주체 이름으로 이를 조회한다.](image/19_registration_authorized_client.png)
 
-**공식
-문서** [Spring Security 6.5 · Core Interfaces and Classes](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html) · [Spring Security 6.5 · Authorization Request Repository](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorization-grants.html)
+> **공식
+> 문서** [Spring Security 6.5 · ClientRegistration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html) · [Spring Boot 3.5 · OAuth2 Client](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html) · [Spring Security 6.5 · Core Interfaces and Classes](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html) · [Spring Security 6.5 · Authorization Request Repository](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorization-grants.html)

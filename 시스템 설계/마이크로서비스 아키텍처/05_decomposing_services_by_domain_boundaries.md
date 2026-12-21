@@ -26,5 +26,5 @@
 3. **어떤 호출이 반복적으로 경계를 왕복하는가.** 주문 한 건마다 상대 서비스에 여러 세부 API를 부르면 데이터 소유권이나 계약 단위를 다시 검토한다.
 
 분해 이후에는 각 Context의 데이터 출처, API·이벤트 방향, 허용 지연을 Context Map에 기록한다. 다른 시스템의 용어를 그대로 들이기 어려우면 Anti-Corruption Layer에서 자기 모델의
-의미로 번역한다. 경계가 불분명한 영역은 [모듈 계약](03_modular_monoliths_with_hexagonal_boundaries.md)으로 먼저 검증할 수
+의미로 번역한다. 경계가 불분명한 영역은 모듈 계약으로 먼저 검증할 수
 있다. [Eric Evans · Context Map과 Anti-Corruption Layer](https://www.domainlanguage.com/ddd/reference/)

@@ -14,10 +14,6 @@ Kotlin/JVM에서 별도 파일로 실행할 수 있다.
 | `windowed(size)`                          | 기본 간격 1로 이동하면서 연속된 구간을 만든다. 인접한 값의 관계를 볼 때 쓴다.                                                                        |
 | `require(condition)` / `check(condition)` | 입력이나 호출 전제는 `require`, 현재 상태는 `check`로 확인한다. 조건이 거짓이면 각각 `IllegalArgumentException`, `IllegalStateException`이 발생한다. |
 
-[Kotlin ·
-`buildList`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/build-list.html) · [Kotlin · 그룹별 집계](https://kotlinlang.org/docs/collection-grouping.html) · [Kotlin ·
-`getOrPut`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/get-or-put.html) · [Kotlin · 컬렉션 구간](https://kotlinlang.org/docs/collection-parts.html) · [Kotlin · 사전 조건 검사](https://kotlinlang.org/docs/exceptions.html)
-
 ```kotlin
 fun main() {
     val restockNeeded = true
@@ -45,7 +41,7 @@ fun main() {
 
 재귀 호출의 결과가 해당 실행 경로의 최종 결과라면 꼬리 위치에 있다. `tailrec` 조건을 충족하면 Kotlin 컴파일러가 자체 호출을 반복문으로 바꿔 스택 프레임을 쌓지 않는다.
 `n + sumTo(n - 1)`은 호출이 끝난 뒤 덧셈이 남으므로, 아래와 같이 누적값을 다음 호출에 넘긴다. `open` 함수나 `try`·`catch`·`finally` 안의 재귀 호출에는 이 최적화를 적용할
-수 없다. [Kotlin · 꼬리 재귀 함수](https://kotlinlang.org/docs/functions.html#tail-recursive-functions)
+수 없다.
 
 ```kotlin
 tailrec fun sumTo(n: Long, accumulated: Long = 0): Long =
@@ -62,7 +58,7 @@ fun main() {
 
 `@JvmInline value class`는 기반 값을 감싸는 별도 Kotlin 타입을 정의한다. `ProductId`와 `WarehouseId`가 모두 `String`에 기반해도 컴파일러는 두 타입을 구분한다.
 `typealias ProductId = String`의 별칭은 그대로 `String`으로 취급된다. JVM은 가능하면 기반 값으로 표현하며, 제네릭이나 인터페이스 등 다른 타입으로 사용할 때는 래퍼가 필요할 수
-있다. [Kotlin · 인라인 값 클래스](https://kotlinlang.org/docs/inline-classes.html) · [Kotlin · 타입 별칭](https://kotlinlang.org/docs/type-aliases.html)
+있다.
 
 ```kotlin
 @JvmInline
@@ -92,7 +88,7 @@ fun main() {
 ### 여러 예외를 각각 처리하기
 
 Kotlin에서는 Java의 `catch (A | B e)`에 해당하는 타입을 `catch` 블록별로 적는다. 처음 일치하는 블록이 실행되므로 상위 타입보다 구체적인 예외를 먼저 처리한다. 여러 실패가 같은 맥락에서
-처리되더라도, 입력 오류만 복구해야 한다면 잡을 예외의 범위를 입력 오류로 제한한다. [Kotlin · 여러 `catch` 블록](https://kotlinlang.org/docs/exceptions.html)
+처리되더라도, 입력 오류만 복구해야 한다면 잡을 예외의 범위를 입력 오류로 제한한다.
 
 ```kotlin
 import java.time.LocalDate
@@ -123,3 +119,8 @@ fun main() {
 | detekt | 복잡한 함수나 문제가 될 수 있는 패턴을 정적 분석 규칙으로 찾는다. [detekt · 공식 문서](https://detekt.dev/docs/intro/)                      |
 | Kotest | Kotlin 테스트 명세와 단언을 작성하고, 여러 입력에서 성립해야 하는 속성을 검증한다. [Kotest · 공식 문서](https://kotest.io/docs/quickstart/) |
 | MockK  | 테스트 대역의 반환값을 지정하고, 의존성에 의도한 호출이 전달됐는지 검증한다. [MockK · 공식 문서](https://mockk.io/)                         |
+
+> **공식 문서** [Kotlin ·
+> `buildList`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/build-list.html) · [Kotlin · 그룹별 집계](https://kotlinlang.org/docs/collection-grouping.html) · [Kotlin ·
+> `getOrPut`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/get-or-put.html) · [Kotlin · 컬렉션 구간](https://kotlinlang.org/docs/collection-parts.html) · [Kotlin · 사전 조건 검사](https://kotlinlang.org/docs/exceptions.html) · [Kotlin · 꼬리 재귀 함수](https://kotlinlang.org/docs/functions.html#tail-recursive-functions) · [Kotlin · 인라인 값 클래스](https://kotlinlang.org/docs/inline-classes.html) · [Kotlin · 타입 별칭](https://kotlinlang.org/docs/type-aliases.html) · [Kotlin · 여러
+> `catch` 블록](https://kotlinlang.org/docs/exceptions.html) · [ktlint · 공식 저장소](https://github.com/ktlint/ktlint) · [detekt · 공식 문서](https://detekt.dev/docs/intro/) · [Kotest · 공식 문서](https://kotest.io/docs/quickstart/) · [MockK · 공식 문서](https://mockk.io/)

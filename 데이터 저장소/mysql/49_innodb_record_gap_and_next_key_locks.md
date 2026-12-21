@@ -9,18 +9,12 @@ InnoDB는 인덱스 레코드에 레코드 락을 건다. 존재하는 행을 �
 
 ![UPDATE가 획득하는 레코드 락 · 완전한 기본 키 동등 조건으로 존재하는 행을 UPDATE. 같은 레코드를 변경하는 다음 요청은 잠금이 해제될 때까지 대기.](image/49_lock_existing_primary_key_record_for_update.png)
 
-**공식
-문서** [InnoDB 잠금 유형](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [SQL 문장별 InnoDB 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
-
 ## 2. 인덱스가 없을 때 잠금 범위가 넓어지는 이유
 
 잠금이 필요한 문장은 접근 경로를 따라 검사한 인덱스 레코드에 잠금을 설정한다. 조건에 쓸 인덱스가 없어 넓게 스캔하면 REPEATABLE READ에서 결과에 포함되지 않은 레코드도 잠금의 영향을 받을 수 있다.
 UPDATE에 `EXPLAIN`을 적용해 선택한 키와 예상 접근 범위를 보고, 실행 중 잠금은 `performance_schema.data_locks`에서 확인한다.
 
 ![인덱스가 없을 때 잠금 범위가 넓어지는 이유 · 같은 조건의 UPDATE에서 선택한 인덱스를 EXPLAIN으로 확인. 인덱스 변경 전후 접근 범위와 동시 쓰기의 대기를 비교.](image/49_compare_update_lock_ranges_with_and_without_index.png)
-
-**공식
-문서** [InnoDB 잠금과 접근 경로](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [실행 계획과 실측](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
 
 ## 3. 갭 락과 넥스트키 락
 
@@ -29,17 +23,12 @@ UPDATE에 `EXPLAIN`을 적용해 선택한 키와 예상 접근 범위를 보고
 
 ![인덱스 키 10, 20, 30에서 키 20을 보호하는 레코드 락과 사이 구간 (10, 20)의 갭 락을 구별한다. 둘을 합친 20의 넥스트키 락은 10 초과부터 20 이하를 보호한다.](image/49_innodb_key_gap_and_next_key_boundaries.png)
 
-**공식
-문서** [InnoDB 갭과 넥스트키 락](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [격리 수준별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
-
 ## 4. 격리 수준에 따라 달라지는 잠금 범위
 
 InnoDB REPEATABLE READ에서 범위 잠금 읽기는 범위에 대한 새 삽입을 막을 수 있다. READ COMMITTED에서는 검색과 인덱스 스캔에 갭 락을 일반적으로 쓰지 않으며, 외래 키 검사와 중복 키
 검사는 예외다. READ COMMITTED에서 조건을 만족하지 않는 레코드 락은 WHERE 평가 후 풀릴 수 있다. 같은 변경을 여러 격리 수준에서 실행해 조회 결과와 대기를 함께 비교한다.
 
 ![격리 수준에 따라 달라지는 잠금 범위 · REPEATABLE READ 실험. 외래 키 검사와 중복 키 검사의 갭 잠금은 예외.](image/49_compare_range_insert_waits_under_two_isolations.png)
-
-**공식 문서** [InnoDB 트랜잭션 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
 
 ## 5. 일관 읽기와 잠금 읽기
 
@@ -48,9 +37,6 @@ COMMITTED는 문장마다 새 스냅샷을 사용한다. `FOR SHARE`와 `FOR UPD
 버전이 다를 수 있다.
 
 ![일관 읽기와 잠금 읽기 · 일반 SELECT로 현재 격리 수준의 스냅샷을 읽음. 다른 연결이 기록했을 때 보이는 값과 대기를 비교.](image/49_compare_snapshot_reads_and_current_locked_records.png)
-
-**공식
-문서** [일관된 비잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
 
 ## 6. 실습 · 네 가지 잠금 상황 재현하기
 
@@ -84,5 +70,5 @@ WHERE OBJECT_SCHEMA = DATABASE() AND OBJECT_NAME = 'innodb_lock_lab';
 
 ![실습 · 네 가지 잠금 상황 재현하기 · 두 테스트 세션의 격리 수준과 대기 제한을 동일하게 설정. 관찰 연결에서 키·락 범위·대기 여부를 기록하고 두 트랜잭션 종료.](image/49_inspect_record_and_range_locks_in_two_session_lab.png)
 
-**공식
-문서** [Performance Schema data_locks](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-locks-table.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
+> **공식
+> 문서** [InnoDB 잠금 유형](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [SQL 문장별 InnoDB 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [InnoDB 잠금과 접근 경로](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [실행 계획과 실측](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [InnoDB 갭과 넥스트키 락](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [격리 수준별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [InnoDB 트랜잭션 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [일관된 비잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [Performance Schema data_locks](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-locks-table.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)

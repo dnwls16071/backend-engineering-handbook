@@ -32,18 +32,15 @@ WHERE tenant_id = 42
 
 ![11월 날짜 범위 조건은 예제의 RANGE COLUMNS 파티션에서 p_202611을 대상으로 삼는다. EXPLAIN의 partitions와 key로 선택된 파티션과 그 안의 접근 인덱스를 각각 확인한다.](image/47_date_partition_pruning_and_local_index_access.png)
 
-**공식
-문서** [MySQL 파티셔닝 개요](https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html) · [파티션 프루닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [RANGE COLUMNS 파티셔닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html) · [MySQL EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html)
-
 ## 제약과 보관 운영
 
 - MySQL에서는 기본 키를 포함한 모든 유일 키에 파티셔닝 표현식이 사용하는 열이 있어야 한다. 예제의 `(event_date, event_id)`는 두 열의 조합을 유일하게 만든다. 이벤트 ID가 날짜와
   무관하게 유일해야 하는 시스템이라면 이 제약을 별도로 설계한다.
 - MySQL 8.4의 사용자 정의 파티셔닝을 적용한 InnoDB 테이블에는 외래 키를 두거나 다른 테이블의 외래 키가 해당 테이블을 참조하게 할 수 없다. 기존 관계를 먼저 확인한다.
 - `p_future`의 데이터를 새 월별 파티션으로 옮길 때는 범위 재구성을 검토한다. 파티션을 삭제하면 해당 범위의 데이터도 삭제된다. 작업 전 실제 경계, 보관 기간, 백업과 잠금 영향을
-  확인한다. [Scaling MySQL with Replication, Partitioning, and Sharding](16_scaling_mysql_with_replication_partitioning_and_sharding.md)
+  확인한다.
 
 ![제약과 보관 운영 · 모든 유일 키가 파티션 키 열을 포함하는지 검토. 파티션 관리 DDL 적용 전에 범위와 복구 계획을 확인.](image/47_check_partition_key_constraints_before_retention_ddl.png)
 
-**공식
-문서** [파티션 키와 유일 키 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-partitioning-keys-unique-keys.html) · [파티셔닝과 스토리지 엔진 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-storage-engines.html) · [MySQL 파티션 관리](https://dev.mysql.com/doc/refman/8.4/en/partitioning-management-range-list.html)
+> **공식
+> 문서** [MySQL 파티셔닝 개요](https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html) · [파티션 프루닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [RANGE COLUMNS 파티셔닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html) · [MySQL EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [파티션 키와 유일 키 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-partitioning-keys-unique-keys.html) · [파티셔닝과 스토리지 엔진 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-storage-engines.html) · [MySQL 파티션 관리](https://dev.mysql.com/doc/refman/8.4/en/partitioning-management-range-list.html)

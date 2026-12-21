@@ -15,9 +15,6 @@ Plugin으로 정의하고 필요한 모듈이 명시적으로 적용하면 공�
 
 ![settings.gradle이 :app과 :domain을 포함한다. allprojects는 루트까지, subprojects는 하위 프로젝트에 적용한다. Convention Plugin은 명시해 적용한 모듈에만 공통 정책을 연결한다.](image/05_gradle_multiproject_scope_and_opt_in_matrix.png)
 
-**공식
-문서** [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle DSL · Project](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html) · [Gradle · Sharing Build Logic using buildSrc](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html) · [Gradle · Pre-compiled Script Plugins](https://docs.gradle.org/current/userguide/implementing_gradle_plugins_precompiled.html)
-
 ## 2. Application과 Library의 의존성 경계
 
 `:app`은 Application 플러그인으로 진입점과 실행 Task를 정한다. `:domain`은 Java Library 플러그인으로 다른 프로젝트가 소비할 라이브러리를 구성한다.
@@ -30,9 +27,6 @@ variant와 산출물을 연결한다.
 ![app이 domain을 소비할 때 domain의 api 의존성은 app 컴파일 클래스패스에 노출된다. implementation은 런타임에 필요할 수 있다.](image/05_java_library_api_and_implementation_classpaths.png)
 
 두 클래스패스에서 생산자의 의존성이 어떻게 보이는지 비교했다.
-
-**공식
-문서** [Gradle · Application Plugin](https://docs.gradle.org/current/userguide/application_plugin.html) · [Gradle · Java Library Plugin](https://docs.gradle.org/current/userguide/java_library_plugin.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Variant Selection and Attribute Matching](https://docs.gradle.org/current/userguide/variant_aware_resolution.html)
 
 ## 3. Groovy DSL Convention Plugin으로 Java 정책 공유하기
 
@@ -109,9 +103,6 @@ public class Main {
 
 ![buildSrc의 groovy-gradle-plugin이 catalog.java-conventions.gradle을 사전 컴파일한다. :app과 :domain이 같은 ID를 적용해 Java 17 도구 체인과 테스트 정책을 공유하고 각자 플러그인을 추가한다.](image/05_gradle_buildsrc_convention_plugin_to_module_tasks.png)
 
-**공식
-문서** [Gradle · Sharing Build Logic using buildSrc](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html) · [Gradle · Pre-compiled Script Plugins](https://docs.gradle.org/current/userguide/implementing_gradle_plugins_precompiled.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html) · [Gradle · Testing in Java and JVM Projects](https://docs.gradle.org/current/userguide/java_testing.html) · [Gradle · Application Plugin](https://docs.gradle.org/current/userguide/application_plugin.html) · [Gradle · Java Library Plugin](https://docs.gradle.org/current/userguide/java_library_plugin.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html)
-
 ## 4. 단위 테스트, 커버리지 리포트와 검증 기준
 
 예를 들어 `:domain`의 분기 로직은 정상 입력과 경계 입력을 별도의 JUnit 테스트로 검증한다. JaCoCo는 실행된 코드의 범위를 측정한다. 라인 커버리지는 실행된 소스 줄을, 분기 커버리지는 조건
@@ -180,5 +171,5 @@ tasks.named('check') {
 
 테스트 실행 결과를 보는 리포트와 하한을 적용하는 검증을 각각 표시했다.
 
-**공식
-문서** [JUnit Jupiter 5.12.2 · Writing Tests](https://docs.junit.org/5.12.2/user-guide/#writing-tests) · [Gradle · Testing in Java and JVM Projects](https://docs.gradle.org/current/userguide/java_testing.html) · [JaCoCo · Coverage Counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · JaCoCo Plugin](https://docs.gradle.org/current/userguide/jacoco_plugin.html)
+> **공식
+> 문서** [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle DSL · Project](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html) · [Gradle · Sharing Build Logic using buildSrc](https://docs.gradle.org/current/userguide/sharing_build_logic_between_subprojects.html) · [Gradle · Pre-compiled Script Plugins](https://docs.gradle.org/current/userguide/implementing_gradle_plugins_precompiled.html) · [Gradle · Application Plugin](https://docs.gradle.org/current/userguide/application_plugin.html) · [Gradle · Java Library Plugin](https://docs.gradle.org/current/userguide/java_library_plugin.html) · [Gradle · Variant Selection and Attribute Matching](https://docs.gradle.org/current/userguide/variant_aware_resolution.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html) · [Gradle · Testing in Java and JVM Projects](https://docs.gradle.org/current/userguide/java_testing.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [JUnit Jupiter 5.12.2 · Writing Tests](https://docs.junit.org/5.12.2/user-guide/#writing-tests) · [JaCoCo · Coverage Counters](https://www.jacoco.org/jacoco/trunk/doc/counters.html) · [Gradle · JaCoCo Plugin](https://docs.gradle.org/current/userguide/jacoco_plugin.html)

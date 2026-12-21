@@ -8,9 +8,6 @@ Argo CD는 Git의 배포 선언을 Kubernetes에 동기화하고, Argo Rollouts 
 
 ![Argo CD가 Git의 Rollout 선언을 Kubernetes에 적용한다. Argo Rollouts 컨트롤러가 선언을 관찰해 ReplicaSet과 Service 또는 라우트를 조정한다. 운영자의 kubectl argo rollouts는 Kubernetes API를 통해 상태를 관찰하고 승격·중단을 요청한다.](image/07_delivery_argocd_rollouts_and_cli_control_paths.png)
 
-**공식
-문서** [Argo CD · GitOps CD](https://argo-cd.readthedocs.io/en/stable/) · [Argo Rollouts · Installation](https://argo-rollouts.readthedocs.io/en/stable/installation/) · [Argo Rollouts · Basic Usage](https://argo-rollouts.readthedocs.io/en/stable/getting-started/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/)
-
 ## 2. Canary 가중치, 일시 정지와 분석
 
 Canary에서는 안정 버전과 새 버전이 공존한다. `setWeight`와 `pause`로 트래픽 확대 시점과 관찰 구간을 정할 수 있다. 트래픽 라우터가 없는 기본 전략은 ReplicaSet의 Pod 수를 조정해
@@ -20,9 +17,6 @@ AnalysisTemplate은 측정할 지표, 조건, 허용 실패 등을 정의한다.
 지연을 조회하되, 표본이 작거나 수집 실패로 결과가 비어 있을 때의 정책을 따로 정한다.
 
 ![라우터가 안정 버전과 후보 버전의 요청 비율을 나눈다. 예시로 후보 비율을 10%에서 25%로 늘려 AnalysisRun을 평가하며, 통과하면 50%로 확대할 수 있다. 실패하면 설정에 따라 중단한다. 라우터가 없으면 Pod 비율로 가중치를 근사한다.](image/07_delivery_canary_traffic_weights_and_analysis_gate.png)
-
-**공식
-문서** [Argo Rollouts · Canary](https://argo-rollouts.readthedocs.io/en/stable/features/canary/) · [Argo Rollouts · Istio Traffic Management](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) · [Prometheus · Alerting practices](https://prometheus.io/docs/practices/alerting/)
 
 ## 3. Blue-Green의 Preview와 Active Service
 
@@ -36,9 +30,6 @@ Canary는 일부 운영 요청에서 후보 버전을 관찰하는 경로이고,
 
 두 전략에서 후보를 검증하는 위치와 운영 전환 시점을 표시했다.
 
-**공식
-문서** [Argo Rollouts · BlueGreen](https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/) · [Argo Rollouts · Canary](https://argo-rollouts.readthedocs.io/en/stable/features/canary/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) · [Argo Rollouts · Basic Usage](https://argo-rollouts.readthedocs.io/en/stable/getting-started/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
-
 ## 4. 승격, 중단, Git으로 복구
 
 일시 정지한 배포는 승인 조건을 확인한 뒤 `promote`로 진행할 수 있다. 진행 중 문제가 발생하면 `abort`로 안정 버전이 서비스하도록 되돌릴 수 있다. 이때 Rollout의 원하는 버전은 여전히 실패한
@@ -49,5 +40,5 @@ Argo CD와 Rollouts, Istio를 함께 운영하는 경우 Git은 Rollout과 라�
 
 ![후보 B를 중단하면 안정 버전 A가 서비스하도록 되돌릴 수 있다. 그때 Git과 Rollout의 원하는 버전은 B일 수 있다. Git을 A로 복원해 재동기화한 뒤 이미지, 설정과 서비스 응답을 함께 검증한다.](image/07_delivery_rollout_abort_vs_git_recovery_timeline.png)
 
-**공식
-문서** [Argo Rollouts · Basic Usage](https://argo-rollouts.readthedocs.io/en/stable/getting-started/) · [Argo Rollouts · Rollback Window](https://argo-rollouts.readthedocs.io/en/stable/features/rollback/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Git · git revert](https://git-scm.com/docs/git-revert) · [Argo Rollouts · GitOps 연동](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/#integrating-with-gitops) · [Argo CD · Diff Customization](https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/) · [Argo CD · RespectIgnoreDifferences](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#respect-ignore-differences-configs) · [Microsoft Learn · Continuous Delivery](https://learn.microsoft.com/en-us/devops/deliver/what-is-continuous-delivery)
+> **공식
+> 문서** [Argo CD · GitOps CD](https://argo-cd.readthedocs.io/en/stable/) · [Argo Rollouts · Installation](https://argo-rollouts.readthedocs.io/en/stable/installation/) · [Argo Rollouts · Basic Usage](https://argo-rollouts.readthedocs.io/en/stable/getting-started/) · [Kubernetes · kubeconfig와 컨텍스트](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [Argo Rollouts · Canary](https://argo-rollouts.readthedocs.io/en/stable/features/canary/) · [Argo Rollouts · Istio Traffic Management](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/) · [Argo Rollouts · Analysis](https://argo-rollouts.readthedocs.io/en/stable/features/analysis/) · [Prometheus · Alerting practices](https://prometheus.io/docs/practices/alerting/) · [Argo Rollouts · BlueGreen](https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Argo Rollouts · Rollback Window](https://argo-rollouts.readthedocs.io/en/stable/features/rollback/) · [Git · git revert](https://git-scm.com/docs/git-revert) · [Argo Rollouts · GitOps 연동](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/#integrating-with-gitops) · [Argo CD · Diff Customization](https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/) · [Argo CD · RespectIgnoreDifferences](https://argo-cd.readthedocs.io/en/stable/user-guide/sync-options/#respect-ignore-differences-configs) · [Microsoft Learn · Continuous Delivery](https://learn.microsoft.com/en-us/devops/deliver/what-is-continuous-delivery)

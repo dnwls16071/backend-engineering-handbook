@@ -18,12 +18,9 @@
 
 ![복합 세컨더리 B-tree가 허브와 상태, 출고 시각 순으로 키를 배치해 조건별 탐색 범위를 좁히는 예](image/01_composite_indexes_and_access_types.png)
 
-**공식
-문서** [선행 키](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [B-tree 리프](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [세컨더리 키 구성](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
-
 ## 실습 · 접근 유형 비교
 
-실습 환경은 MySQL 8.4(InnoDB)다. 아래 테이블은 02·03번 문서에서도 사용한다. 계획 선택은 데이터의 크기와 분포에 따라 달라진다.
+실습 환경은 MySQL 8.4(InnoDB)다. 계획 선택은 데이터의 크기와 분포에 따라 달라진다.
 
 ```sql
 CREATE TABLE mysql_lab_dispatches (
@@ -61,11 +58,9 @@ FROM mysql_lab_dispatches
 WHERE hub_id = 2 AND status = 'SENT' AND dispatched_at >= '2025-02-10';
 ```
 
-두 계획의 `type`과 `key_len`을 비교한다. 복합 인덱스로 스캔 범위를 줄이는
-실습은 [Tuning Full Table Scans with Composite Indexes](<../../컴퓨터 공학/데이터베이스/성능과 쿼리 최적화/04_tuning_full_table_scans_with_composite_indexes.md>)
-에 있다.
+두 계획의 `type`과 `key_len`을 비교한다.
 
 ![실습 · 접근 유형 비교 · 복합 키에 두 가지 WHERE 조건을 적용해 EXPLAIN 실행. type·key·key_len·예상 rows를 함께 확인.](image/01_compare_index_access_types.png)
 
-**공식
-문서** [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)
+> **공식
+> 문서** [선행 키](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [B-tree 리프](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [세컨더리 키 구성](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)

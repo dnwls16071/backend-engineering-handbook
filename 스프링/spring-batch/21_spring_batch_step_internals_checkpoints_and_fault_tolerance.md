@@ -14,12 +14,9 @@ Spring Batch 5.2의 청크 Step을 따라가며 **어느 항목까지 커밋됐�
 
 정상 청크에서 쓰기가 끝나면 `TaskletStep`이 Stream의 상태를 갱신하고 실행 메타데이터를 저장한 뒤 트랜잭션이 커밋된다. `afterWrite`는 커밋 전이고, 성공한 청크의 `afterChunk`는
 커밋 뒤다. 업무 데이터와 메타데이터가 같은 트랜잭션에 참여하도록 구성하면 마지막 체크포인트와 DB 결과를 일치시킬 수
-있다. [리스너 호출 시점](15_spring_batch_flow_listeners_and_fault_tolerance.md#2-리스너의-호출-시점과-기록-범위)
+있다.
 
 ![TaskletStep이 트랜잭션 안에서 ChunkOrientedTasklet을 실행한다. ChunkProvider가 읽은 입력은 ChunkProcessor에서 변환하고 Writer로 전달된다. Stream과 저장소를 갱신해 커밋하면 체크포인트가 확정된다.](image/21_taskletstep_internal_chunk_checkpoint_commit.png)
-
-**공식
-문서** [Spring Batch 5.2.2 · TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java) · [ChunkOrientedTasklet 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/item/ChunkOrientedTasklet.java) · [5.2.2 TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java) · [5.2.2 ChunkOrientedTasklet 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/item/ChunkOrientedTasklet.java) · [Step 리스너](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html)
 
 ## 2. ItemStream으로 체크포인트를 저장한다
 
@@ -33,9 +30,6 @@ Spring Batch 5.2의 청크 Step을 따라가며 **어느 항목까지 커밋됐�
 타입을 반환해 프록시가 수명주기 인터페이스를 노출하게 한다. 커스텀 래퍼가 수명주기를 내부 Stream에 전달하지 않으면 `.stream(...)`으로 등록한다.
 
 ![수명주기를 등록한 Reader와 Writer가 각자의 위치를 별도 키로 갱신하고 재시작의 open에서 그 값을 복원하는 흐름](image/21_multiple_item_stream_checkpoint_keys.png)
-
-**공식
-문서** [Spring Batch 5.2 · ItemStream](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html) · [Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [Registering ItemStream with a Step](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/registering-item-streams.html)
 
 ## 3. ItemProcessor의 필터링과 오류를 구분한다
 
@@ -95,12 +89,9 @@ public class CatalogChunkStep {
 
 ![무료 상품 필터와 잘못된 상품 스킵과 DB 잠금 재시도를 다른 결과로 관측하는 흐름](image/21_processor_filter_skip_or_retry_outcome.png)
 
-**공식
-문서** [Spring Batch 5.2 · Item Processing](https://docs.spring.io/spring-batch/reference/5.2/processor.html) · [Skip Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/configuring-skip.html) · [Retry Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/retry-logic.html) · [Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)
-
 ## 4. Retry와 재시작을 따로 검증한다
 
-[Docker의 PostgreSQL](13_spring_batch_execution_metadata_and_transaction_boundaries.md#3-docker의-postgresql에서-실행-기록-읽기)에서
+Docker의 PostgreSQL에서
 정상 상품, 무료 상품, 검증 실패 상품을 포함한 순서가 고정된 입력을 사용한다. Writer에서 한 번만 잠금 예외를 발생시킨 뒤 같은 실행에서 복구하는지 확인한다. 다음 청크는 스킵·재시도 정책에 포함되지 않은
 오류로 실패시켜, 같은 JobInstance를 재시작할 때 이전에 커밋한 상품을 다시 쓰지 않는지 확인한다.
 
@@ -110,10 +101,7 @@ public class CatalogChunkStep {
 Spring Batch 5.2.2와 PostgreSQL 17에서 입력 여섯 건으로 검증했다. 한 건은 필터링했고 한 건은 변환 단계에서 스킵했다. 잠금 예외가 발생한 쓰기는 두 번째 시도에서 성공했다. 마지막 청크
 실패 후 같은 인스턴스를 재시작했을 때 남은 두 건만 기록해, 최종 테이블에 고유 상품 네 건이 남았다.
 
-관련
-문서 [Spring Batch Chunk Processing and Transactions](05_spring_batch_chunk_processing_and_transactions.md) · [Spring Batch Repeat, Retry, and Skip](09_spring_batch_repeat_retry_and_skip.md)
-
 ![잠금 오류 재시도는 같은 실행에서 복구하고 마지막 청크 실패 뒤 다시 시작하면 같은 인스턴스의 새 실행에서 남은 행만 저장하는 검증](image/21_retry_same_execution_vs_restart_new_execution.png)
 
-**공식
-문서** [Spring Batch 5.2 · Metadata Schema](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html) · [Batch Processing and Transactions](https://docs.spring.io/spring-batch/reference/5.2/transaction-appendix.html)
+> **공식
+> 문서** [Spring Batch 5.2.2 · TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java) · [ChunkOrientedTasklet 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/item/ChunkOrientedTasklet.java) · [5.2.2 TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java) · [5.2.2 ChunkOrientedTasklet 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/item/ChunkOrientedTasklet.java) · [Step 리스너](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html) · [Spring Batch 5.2 · ItemStream](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html) · [Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [Registering ItemStream with a Step](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/registering-item-streams.html) · [Spring Batch 5.2 · Item Processing](https://docs.spring.io/spring-batch/reference/5.2/processor.html) · [Skip Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/configuring-skip.html) · [Retry Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/retry-logic.html) · [Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [Spring Batch 5.2 · Metadata Schema](https://docs.spring.io/spring-batch/reference/5.2/schema-appendix.html) · [Batch Processing and Transactions](https://docs.spring.io/spring-batch/reference/5.2/transaction-appendix.html)

@@ -10,9 +10,6 @@ Groovy DSL의 `build.gradle`과 Kotlin DSL의 `build.gradle.kts`는 같은 Gradl
 
 ![build.gradle과 build.gradle.kts는 각각 선택 가능한 DSL이다. Java 플러그인을 적용하면 Gradle 프로젝트 모델에 컴파일·테스트·JAR Task가 추가되고 정해진 입력과 설정에 따라 실행된다.](image/01_gradle_java_plugin_model_and_task_outputs.png)
 
-**공식
-문서** [Gradle · Gradle Core Concepts](https://docs.gradle.org/current/userguide/gradle_basics.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle 9.9.2 Release Notes](https://docs.gradle.org/9.9.2/release-notes.html) · [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html)
-
 ## 2. 같은 Gradle 버전으로 실행하기
 
 Wrapper의 `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar`, `gradle/wrapper/gradle-wrapper.properties`는
@@ -28,9 +25,6 @@ Wrapper의 `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.jar`, `gradl
 
 개발 환경과 CI가 빌드에 사용할 Gradle 버전을 같은 설정에서 선택한다.
 
-**공식
-문서** [Gradle · Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html) · [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html)
-
 ## 3. Gradle 실행 JDK와 프로젝트 Java 버전 구분하기
 
 Gradle을 실행하는 JVM은 Wrapper 버전의 호환 범위를 충족해야 한다. Java toolchain은 컴파일이나 테스트처럼 JVM 도구를 사용하는 Task의 Java 버전을 프로젝트에서 정하는 데 쓴다.
@@ -39,5 +33,5 @@ toolchain 선언을 각각 확인한다.
 
 ![Wrapper가 선택한 Gradle을 실행하는 JVM은 호환 범위를 충족해야 한다. 컴파일과 테스트는 프로젝트 Java toolchain을 사용하며, 예시에서는 Gradle 실행 JVM 17과 Task용 JDK 21을 구별한다.](image/01_gradle_launcher_daemon_and_java_toolchain.png)
 
-**공식
-문서** [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html)
+> **공식
+> 문서** [Gradle · Gradle Core Concepts](https://docs.gradle.org/current/userguide/gradle_basics.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle 9.9.2 Release Notes](https://docs.gradle.org/9.9.2/release-notes.html) · [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html) · [Gradle · Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html)

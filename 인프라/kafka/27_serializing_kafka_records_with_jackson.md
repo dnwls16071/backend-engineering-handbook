@@ -20,12 +20,9 @@ Kafka의 값 `null`과 JSON 문자열에 기록된 `null`은 서로 다른 입�
 
 ![고객 ID와 JSON 값의 계약을 정한다 · 고객 ID와 JSON 값 필드 정의. 같은 고객 키가 어떻게 파티션에 배치되는지 확인.](image/27_customer_key_and_json_contract.png)
 
-**공식
-문서** [Kafka · Serializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/Serializer.html) · [Kafka · Deserializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/Deserializer.html) · [FasterXML · Jackson Databind 2.21.7](https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.21.7) · [FasterXML · Jackson Databind 2.x](https://github.com/FasterXML/jackson-databind/tree/2.21) · [Kafka · Log Compaction](https://kafka.apache.org/43/design/design/#log-compaction) · [Kafka · RecordDeserializationException](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/errors/RecordDeserializationException.html)
-
 ## 2. JSON Lines 파일을 읽어 고객 레코드를 발행한다
 
-[18번 Gradle 실습](18_building_and_debugging_java_kafka_producers.md#1-gradle-멀티-프로젝트를-구성한다)의 `pizza-producer` 의존성에
+Gradle 프로젝트의 `pizza-producer` 의존성에
 `implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.7'`을 추가한다. 아래 코드를 같은 모듈의
 `src/main/java/pizza/CustomerFilePublisher.java`에 저장한다.
 
@@ -134,26 +131,22 @@ public class CustomerFilePublisher {
 ```
 
 `customers.jsonl`에 `{"id":"c-101","name":"Kim"}`처럼 한 줄에 고객 JSON 객체 하나를
-넣고, [03번의 토픽 생성 명령](03_managing_kafka_topics_records_and_consumer_groups_with_the_cli.md#2-토픽-생성과-설정-변경)으로
+넣고, Kafka CLI의 토픽 생성 명령으로
 `customers.json.v1`을 만든다. `application.mainClass`를 `pizza.CustomerFilePublisher`로 지정한 뒤
 `./gradlew :pizza-producer:run --args=/절대경로/customers.jsonl`을 실행한다. 컨슈머의 `key.deserializer`는 `StringDeserializer`,
 `value.deserializer`는 `CustomerFilePublisher.CustomerDeserializer.class.getName()`으로 설정한다.
 
 파일 발행기는 각 전송의 결과를 기다리고, 파일 형식 오류를 만나면 경로와 줄 번호를 남기고 멈춘다. 먼저 성공한 줄은 이미 Kafka에 기록돼 있으므로, 같은 파일을 처음부터 다시 발행할 때는 중복 반영 가능성을
-고려한다. [06번 · 멱등 전송의 보장 범위](06_kafka_producer_idempotence_and_transactions.md#1-멱등-프로듀서의-보장-범위)
+고려한다.
 
 ![JSON Lines 파일을 읽어 고객 레코드를 발행한다 · 한 줄씩 역직렬화하고 고객 ID 추출. 전송 결과 확인.](image/27_json_lines_to_customer_records.png)
-
-**공식
-문서** [Jackson 2.21 · ObjectMapper](https://javadoc.io/doc/com.fasterxml.jackson.core/jackson-databind/2.21.7/com/fasterxml/jackson/databind/ObjectMapper.html) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
 
 ## 3. 저장된 JSON을 읽을 수 있게 스키마를 바꾼다
 
 예제의 `@JsonIgnoreProperties(ignoreUnknown = true)`는 새 필드를 추가한 값을 기존 컨슈머가 읽도록 허용한다. 새 컨슈머도 기존 레코드를 읽어야 하므로 새 필드는 선택 사항으로
-두거나 누락 시 기본값을 정한다. 필수 필드명이나 타입을 바꾸는 경우에는 기존·신규 데이터를 읽는 경로를 준비하고, 보관 중인 레코드로 두 버전의 읽기 방향을 검증한다. 스키마 호환성을 관리하는
-예는 [14번 Avro 실습](14_evolving_kafka_event_schemas_with_avro.md#2-호환성-방향과-배포-순서)에 있다.
+두거나 누락 시 기본값을 정한다. 필수 필드명이나 타입을 바꾸는 경우에는 기존·신규 데이터를 읽는 경로를 준비하고, 보관 중인 레코드로 두 버전의 읽기 방향을 검증한다.
 
 ![저장된 JSON을 읽을 수 있게 스키마를 바꾼다 · 추가된 필드를 기존 코드가 읽도록 설정. 토픽에 보관된 데이터로 두 읽기 방향 시험.](image/27_check_json_read_compatibility.png)
 
-**공식
-문서** [FasterXML · Jackson Annotations](https://github.com/FasterXML/jackson-annotations) · [Jackson 2.21 · ObjectMapper](https://javadoc.io/doc/com.fasterxml.jackson.core/jackson-databind/2.21.7/com/fasterxml/jackson/databind/ObjectMapper.html)
+> **공식
+> 문서** [Kafka · Serializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/Serializer.html) · [Kafka · Deserializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/Deserializer.html) · [FasterXML · Jackson Databind 2.21.7](https://github.com/FasterXML/jackson-databind/releases/tag/jackson-databind-2.21.7) · [FasterXML · Jackson Databind 2.x](https://github.com/FasterXML/jackson-databind/tree/2.21) · [Kafka · Log Compaction](https://kafka.apache.org/43/design/design/#log-compaction) · [Kafka · RecordDeserializationException](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/errors/RecordDeserializationException.html) · [Jackson 2.21 · ObjectMapper](https://javadoc.io/doc/com.fasterxml.jackson.core/jackson-databind/2.21.7/com/fasterxml/jackson/databind/ObjectMapper.html) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [FasterXML · Jackson Annotations](https://github.com/FasterXML/jackson-annotations)

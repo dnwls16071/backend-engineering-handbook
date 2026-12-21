@@ -49,10 +49,13 @@ Look-Aside에서는 애플리케이션이 Redis를 먼저 확인하고, 캐시 �
 - `KEYS *`는 실습에서 전체 키를 확인하는 데 사용한다. 운영 환경에서 키를 탐색해야 할 때는 서버 부하를 고려해 `SCAN`을 사용한다.
 - 없는 키를 반복 조회하는 Cache Penetration, 동시 캐시 미스로 원본 접근이 몰리는 Cache Stampede, 특정 키에 트래픽이 몰리는 Hot Key에는 각각 별도의 전략을 검토한다.
 
-## 공식 문서
+**출처별 확인 항목**
 
-- `@Cacheable`, `@CachePut`, `@CacheEvict`의 실행 시점과 설정을
-  설명한다. [Spring Framework 6.2 캐싱 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/integration/cache/annotations.html)
-- Redis를 캐시 저장소로 연결하는 `RedisCacheManager` 설정을 확인할 수
-  있다. [Spring Data Redis 3.5 캐시](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html)
-- 백그라운드 실행과 호스트 포트 매핑 옵션을 설명한다. [Docker container run](https://docs.docker.com/reference/cli/docker/container/run)
+- **Spring Framework 6.2 캐싱 애노테이션** `@Cacheable`, `@CachePut`, `@CacheEvict`의 실행 시점과 설정을
+  설명한다.
+- **Spring Data Redis 3.5 캐시** Redis를 캐시 저장소로 연결하는 `RedisCacheManager` 설정을 확인할 수
+  있다.
+- **Docker container run** 백그라운드 실행과 호스트 포트 매핑 옵션을 설명한다.
+
+> **공식
+> 문서** [Spring Framework 6.2 캐싱 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/integration/cache/annotations.html) · [Spring Data Redis 3.5 캐시](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Docker container run](https://docs.docker.com/reference/cli/docker/container/run)

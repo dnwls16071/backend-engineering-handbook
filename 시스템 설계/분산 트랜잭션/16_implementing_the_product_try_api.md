@@ -1,10 +1,12 @@
 # Implementing the Product Try API
 
-Try API는 주문 서비스가 저장한 분기 키와 상품 ID, 수량을 받아 예약한다. 성공 결과와 재고 변경을 같은 트랜잭션에서 커밋한다. [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+Try API는 주문 서비스가 저장한 분기 키와 상품 ID, 수량을 받아 예약한다. 성공 결과와 재고 변경을 같은 트랜잭션에서
+커밋한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 1. 상품 카운터와 분기 테이블을 만든다
 
-빈 MySQL 8.4 실습 스키마에서 아래 SQL을 실행한다. 분기 키는 주문 조정자가 상품 작업마다 고유하게 발급한다. 분기 행은 상품이 없거나 Try보다 Cancel이 먼저 온 경우에도 남길 수 있게 독립적으로 저장한다. [MySQL 8.4 · CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+빈 MySQL 8.4 실습 스키마에서 아래 SQL을 실행한다. 분기 키는 주문 조정자가 상품 작업마다 고유하게 발급한다. 분기 행은 상품이 없거나 Try보다 Cancel이 먼저 온 경우에도 남길 수 있게 독립적으로
+저장한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ```sql
 CREATE TABLE product_stock (
@@ -23,7 +25,8 @@ CREATE TABLE product_branch (
 
 ## 2. 분기 키를 잠근 뒤 가용 수량을 조건부 갱신한다
 
-아래 실습 프로시저가 트랜잭션 경계를 소유한다. 열린 애플리케이션 트랜잭션 밖에서 호출한다. NEW는 같은 트랜잭션 안에서만 쓰는 상태이고, 커밋 결과는 TRIED 또는 REJECTED다. 같은 키를 다시 받으면 현재 상태를 돌려준다. CANCELED는 예약 거절로 해석한다. [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · DECLARE HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)
+아래 실습 프로시저가 트랜잭션 경계를 소유한다. 열린 애플리케이션 트랜잭션 밖에서 호출한다. NEW는 같은 트랜잭션 안에서만 쓰는 상태이고, 커밋 결과는 TRIED 또는 REJECTED다. 같은 키를 다시 받으면
+현재 상태를 돌려준다. CANCELED는 예약 거절로 해석한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ```sql
 DELIMITER //
@@ -78,4 +81,8 @@ END//
 DELIMITER ;
 ```
 
-이 예에서는 상품 없음과 재고 부족을 같은 REJECTED로 저장한다. 두 이유를 구별하는 API라면 참가자 결과에 사유를 같이 저장한다. 같은 분기 키에 상품이나 수량이 달라지면 상태를 덮어쓰지 않고 충돌로 응답한다. [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
+이 예에서는 상품 없음과 재고 부족을 같은 REJECTED로 저장한다. 두 이유를 구별하는 API라면 참가자 결과에 사유를 같이 저장한다. 같은 분기 키에 상품이나 수량이 달라지면 상태를 덮어쓰지 않고 충돌로
+응답한다.
+
+> **공식
+> 문서** [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · DECLARE HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)

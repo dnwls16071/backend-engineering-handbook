@@ -5,9 +5,6 @@ Persistence 3.1, Hibernate ORM 6.6, H2**를 기준으로 한다.
 
 ![persistence.xml의 영속성 유닛으로 EntityManagerFactory를 준비한 뒤 작업마다 EntityManager를 열고, Hibernate가 트랜잭션에서 JDBC로 H2에 SQL을 실행하는 흐름](image/01_jpa_bootstrap_and_sql_path.png)
 
-**공식
-문서** [영속성 유닛 설정](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#persistence-xml-file) · [EntityManager와 트랜잭션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#resource-local-entitymanagers) · [Hibernate 플러시](https://docs.hibernate.org/orm/6.6/userguide/html_single/#flushing)
-
 ## 1. 엔티티 선언과 영속성 유닛
 
 ```java
@@ -63,9 +60,6 @@ public class Workspace {
 
 ![Workspace의 @Id와 @Table, persistence.xml의 클래스와 JDBC 설정이 초기화 시 함께 읽히고 workspaces 행의 id와 name으로 이어진다.](image/01_jpa_persistence_unit_metadata.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · persistence.xml](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#persistence-xml-file) · [Jakarta Persistence 3.1 · 스키마 생성](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a12917)
-
 ## 2. EntityManager와 트랜잭션
 
 ```java
@@ -107,9 +101,6 @@ public class JpaDemo {
 
 ![하나의 EntityManagerFactory에서 EntityManager A와 B를 열고 각 컨텍스트와 트랜잭션을 따로 사용한다. A의 트랜잭션을 커밋하거나 롤백한 뒤 A를 닫는다.](image/01_jpa_factory_manager_transaction_boundaries.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · EntityManager 관리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a11431) · [Jakarta Persistence 3.1 · 리소스 로컬 트랜잭션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#resource-local-entitymanagers)
-
 ## 3. 기본 키 조회와 JPQL
 
 기본 키를 알고 있다면 `em.find(Workspace.class, id)`를 사용한다. 이름처럼 기본 키 이외의 조건으로 여러 엔티티를 찾을 때는 JPQL을 사용한다.
@@ -123,10 +114,9 @@ List<Workspace> matches = em.createQuery(
     .getResultList();
 ```
 
-JPQL의 `Workspace`와 `name`은 엔티티 이름과 자바 속성이다. 트랜잭션 안에서 저장한 객체가 관리되는
-과정은 [02번 문서](02_jpa_persistence_context_and_entity_lifecycle.md)에서 이어진다.
+JPQL의 `Workspace`와 `name`은 엔티티 이름과 자바 속성이다.
 
 ![find는 이미 관리 중인 Workspace #7을 반환한다. JPQL은 이름 조건으로 SQL을 실행하고 엔티티 결과에서 같은 ID의 관리 인스턴스를 재사용한다.](image/01_jpa_find_vs_jpql_identity_resolution.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · EntityManager API](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1066) · [Jakarta Persistence 3.1 · 영속성 컨텍스트](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a11432) · [Jakarta Persistence 3.1 · JPQL 쿼리 대상](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#abstract-schema-types-and-query-domains)
+> **공식
+> 문서** [영속성 유닛 설정](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#persistence-xml-file) · [EntityManager와 트랜잭션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#resource-local-entitymanagers) · [Hibernate 플러시](https://docs.hibernate.org/orm/6.6/userguide/html_single/#flushing) · [Jakarta Persistence 3.1 · persistence.xml](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#persistence-xml-file) · [Jakarta Persistence 3.1 · 스키마 생성](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a12917) · [Jakarta Persistence 3.1 · EntityManager 관리](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a11431) · [Jakarta Persistence 3.1 · 리소스 로컬 트랜잭션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#resource-local-entitymanagers) · [Jakarta Persistence 3.1 · EntityManager API](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1066) · [Jakarta Persistence 3.1 · 영속성 컨텍스트](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a11432) · [Jakarta Persistence 3.1 · JPQL 쿼리 대상](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#abstract-schema-types-and-query-domains)

@@ -17,9 +17,6 @@
 
 ![빌드부터 배포 검증까지 하나의 흐름으로 관리한다 · 체크아웃·빌드·이미지 게시 단계 실행. 롤아웃과 실제 요청 결과 확인.](image/07_pipeline_build_publish_and_verify.png)
 
-**공식
-문서** [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-
 ## 2. agent, stage와 steps로 실행 위치와 작업을 구분한다
 
 | 구성              | 역할                                                    | 주의할 점                                          |
@@ -76,8 +73,6 @@ pipeline {
 
 ![agent, stage와 steps로 실행 위치와 작업을 구분한다 · agent와 stage로 실행 위치·단계 지정. 결과와 다음 단계에 전달할 산출물 반환.](image/07_jenkins_agent_stage_steps.png)
 
-**공식 문서** [Jenkins · Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
-
 ## 3. 소스 버전, 릴리스 정의와 이미지 버전을 연결한다
 
 ![Jenkins가 소스와 릴리스 정의를 가져와 빌드 및 테스트, 이미지 빌드와 업로드를 거친 뒤 Green 배포와 검증, 운영 Service 전환을 수행하는 단계](image/jenkins_pipeline_build_to_deploy.png)
@@ -96,9 +91,6 @@ pipeline {
 - 빌드할 때마다 이미지 태그를 구분하고, 같은 결과물을 검증·운영에 전달한다. 운영 전환 단계에서 다시 빌드하면 검증한 이미지와 달라질 수 있다.
 - `BUILD_NUMBER`는 Job별 번호이므로 여러 Job이 같은 이미지 저장소를 사용한다면 충돌을 피할 식별 규칙이 필요하다. 커밋 식별자나 이미지 다이제스트를 배포 이력과 연결할 수 있다.
 - 저장소, 레지스트리와 클러스터 인증 정보는 Jenkins Credentials 등으로 제공한다. 실행 환경별로 필요한 접근 권한을 갖추고 Jenkinsfile에 실제 비밀번호·토큰을 고정하지 않는다.
-
-**공식
-문서** [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/)
 
 ## 4. Blue/Green은 신규 환경 준비와 운영 트래픽 전환을 분리한다
 
@@ -119,9 +111,6 @@ pipeline {
 - Blue/Green은 Deployment의 `strategy.type` 값이 아니다. 별도 Deployment, 선택자와 배포 절차를 조합해 구현하며 각 Deployment 내부에는 RollingUpdate
   전략을 사용할 수도 있다.
 - Service 선택자 변경은 EndpointSlice와 네트워크 구성에 전파된다. 모든 요청과 기존 연결이 한순간에 원자적으로 이동하는 것은 아니며, keep-alive나 장기 연결의 처리도 고려한다.
-
-**공식
-문서** [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 ## 5. Deployment별 관리 범위와 Service의 선택 범위를 맞춘다
 
@@ -160,9 +149,6 @@ spec:
 
 ![Deployment별 관리 범위와 Service의 선택 범위를 맞춘다 · 현재 슬롯 라벨과 일치하는 Pod로 요청. 운영 selector 전환 후 Green으로 요청.](image/07_blue_green_selectors.png)
 
-**공식
-문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [라벨과 선택자](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
-
 ## 6. 수동 전환에서 확인한 조건을 자동화 단계에 옮긴다
 
 | 순서                | 수행할 작업                                                  | 실패 시 처리                                             |
@@ -182,9 +168,6 @@ spec:
 
 ![Jenkins가 검증한 이미지 digest로 Green 환경을 준비한 뒤 운영 Service selector를 전환한다. Blue 환경을 유지했다면 selector를 되돌릴 수 있고, 이전 앱과 공유 DB 상태의 호환 여부는 별도로 확인한다.](image/07_blue_green_traffic_rollback_boundary.png)
 
-**공식
-문서** [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Kubernetes 이미지 digest](https://kubernetes.io/docs/concepts/containers/images/) · [Kubernetes Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/)
-
 ## 7. 빠른 롤백에는 앱 밖의 상태도 되돌릴 수 있어야 한다
 
 | 고려할 요소         | 문제가 생기는 이유                                                                | 준비할 내용                                              |
@@ -203,5 +186,5 @@ spec:
 
 ![빠른 롤백에는 앱 밖의 상태도 되돌릴 수 있어야 한다 · 이전 슬롯의 가용성과 롤백 조건 확인. 운영 selector 복구 후 요청 확인.](image/07_rollback_app_and_shared_state.png)
 
-**공식
-문서** [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+> **공식
+> 문서** [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Jenkins · Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [라벨과 선택자](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes 이미지 digest](https://kubernetes.io/docs/concepts/containers/images/) · [Kubernetes Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes Pod 생명주기](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)

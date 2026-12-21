@@ -16,13 +16,10 @@
 
 ![매칭 범위와 지연 허용 기간 · 키와 두 이벤트의 시각 차이 검사. 허용 조건에 맞는 조인 결과 출력.](image/46_join_time_bounds_and_grace.png)
 
-**공식
-문서** [Confluent · Stream-Stream Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#stream-stream-joins) · [Confluent · CREATE STREAM AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream-as-select.html) · [Apache Kafka · JoinWindows](https://kafka.apache.org/39/javadoc/org/apache/kafka/streams/kstream/JoinWindows.html)
-
 ## 2. 주문 하나와 여러 배송 매칭하기
 
-39번의 로컬 클러스터에서 두 입력 스트림을 만든다. 양쪽 모두 문자열 `order_id`가 Kafka 키이고 토픽은 한 파티션을 쓴다. 각 스트림의 `TIMESTAMP`를 값의 `event_ts`에 맞춰, 발행
-시각과 별도로 주문 및 배송의 이벤트 시각을 제어한다. [39번 로컬 실습 환경](39_understanding_ksqldb_architecture_and_parallelism.md)
+로컬 ksqlDB 클러스터에서 두 입력 스트림을 만든다. 양쪽 모두 문자열 `order_id`가 Kafka 키이고 토픽은 한 파티션을 쓴다. 각 스트림의 `TIMESTAMP`를 값의 `event_ts`에 맞춰, 발행
+시각과 별도로 주문 및 배송의 이벤트 시각을 제어한다.
 
 ```sql
 SET 'auto.offset.reset' = 'earliest';
@@ -71,9 +68,6 @@ FROM order_shipments_46 EMIT CHANGES LIMIT 2;
 
 ![주문 하나와 여러 배송 매칭하기 · 주문을 키와 시간 조건으로 유지. 일치하는 배송마다 별도의 매칭 결과를 만듦.](image/46_match_one_order_to_multiple_shipments.png)
 
-**공식
-문서** [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html) · [Confluent · Stream-Stream Join Semantics](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#semantics-of-stream-stream-joins)
-
 ## 3. 미매칭 주문이 나오는 시점 확인하기
 
 두 행을 확인한 뒤 아래 배송을 추가한다. `s-46-outside`는 첫 주문과 키가 같지만 허용 범위를 초과한다. 마지막 배송은 다른 주문 ID로 스트림 시간을 `00:01:05`까지 진행시킨다. 두 번째 주문
@@ -93,9 +87,6 @@ FROM order_shipments_46 EMIT CHANGES LIMIT 3;
 
 ![미매칭 주문이 나오는 시점 확인하기 · 매칭 배송이 없는 주문 입력. 설정된 외부 조인의 미매칭 결과 확인.](image/46_unmatched_order_result_timing.png)
 
-**공식
-문서** [Confluent · Stream-Stream Join Semantics](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#semantics-of-stream-stream-joins) · [Confluent · Upgrade Notes](https://docs.confluent.io/platform/7.9/ksqldb/upgrading.html)
-
 ## 4. 조인 결과의 `ROWTIME`
 
 양쪽이 매칭된 스트림 조인의 결과 시각은 `max(왼쪽 ROWTIME, 오른쪽 ROWTIME)`이다. 예제에서 `s-46-2`가 붙은 행의 결과 시각은 주문 시각인 `00:00:10`이다. 미매칭 행은 존재하는
@@ -104,5 +95,5 @@ FROM order_shipments_46 EMIT CHANGES LIMIT 3;
 
 ![조인 결과의 ROWTIME · 왼쪽 이벤트의 ROWTIME 입력. 매칭 결과에는 두 ROWTIME 중 늦은 시각을 적용.](image/46_join_result_rowtime.png)
 
-**공식
-문서** [Confluent · Timestamps for Aggregations and Joins](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#timestamps-for-aggregations-and-joins) · [Confluent · N-Way Joins](https://docs.confluent.io/platform/current/ksqldb/developer-guide/joins/join-streams-and-tables.html#n-way-joins)
+> **공식
+> 문서** [Confluent · Stream-Stream Joins](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#stream-stream-joins) · [Confluent · CREATE STREAM AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-stream-as-select.html) · [Apache Kafka · JoinWindows](https://kafka.apache.org/39/javadoc/org/apache/kafka/streams/kstream/JoinWindows.html) · [Confluent · Partition Data](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/partition-data.html) · [Confluent · Stream-Stream Join Semantics](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/joins/join-streams-and-tables.html#semantics-of-stream-stream-joins) · [Confluent · Upgrade Notes](https://docs.confluent.io/platform/7.9/ksqldb/upgrading.html) · [Confluent · Timestamps for Aggregations and Joins](https://docs.confluent.io/platform/7.9/ksqldb/concepts/time-and-windows-in-ksqldb-queries.html#timestamps-for-aggregations-and-joins) · [Confluent · N-Way Joins](https://docs.confluent.io/platform/current/ksqldb/developer-guide/joins/join-streams-and-tables.html#n-way-joins)

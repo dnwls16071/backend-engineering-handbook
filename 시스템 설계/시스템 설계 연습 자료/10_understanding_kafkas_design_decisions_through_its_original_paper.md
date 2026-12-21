@@ -71,3 +71,6 @@
 - [Apache Kafka — Distribution](https://kafka.apache.org/41/implementation/distribution/): 소비자 그룹 오프셋과 `__consumer_offsets`의 역할을 설명한다.
 - [Apache Kafka — Upgrading to 4.0](https://kafka.apache.org/40/getting-started/upgrade/): ZooKeeper 모드 제거와 KRaft 전환 조건을 설명한다.
 - [Apache Kafka — Topic Configs](https://kafka.apache.org/41/configuration/topic-configs/): 복제와 확인에 영향을 주는 `min.insync.replicas` 설정을 설명한다.
+
+> **공식
+> 문서** [KRaft 메타데이터](https://kafka.apache.org/41/operations/kraft/) · [파티션 로그와 복제](https://kafka.apache.org/41/design/design/) · [그룹 오프셋 저장](https://kafka.apache.org/41/implementation/distribution/) · [KafkaConsumer의 현재 위치와 커밋 위치](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [로그 보관과 독립 소비](https://kafka.apache.org/41/design/design/) · [Apache Kafka — Design](https://kafka.apache.org/41/design/design/) · [Apache Kafka — KRaft](https://kafka.apache.org/41/operations/kraft/) · [Apache Kafka — Distribution](https://kafka.apache.org/41/implementation/distribution/) · [Apache Kafka — Upgrading to 4.0](https://kafka.apache.org/40/getting-started/upgrade/) · [Apache Kafka — Topic Configs](https://kafka.apache.org/41/configuration/topic-configs/)

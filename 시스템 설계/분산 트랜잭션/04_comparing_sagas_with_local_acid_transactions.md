@@ -1,6 +1,7 @@
 # Comparing Sagas with Local ACID Transactions
 
-비교 단위는 로컬 DB 트랜잭션과 여러 서비스에 걸친 Saga 전체다. Saga의 각 단계에는 로컬 ACID 트랜잭션을 사용할 수 있다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+비교 단위는 로컬 DB 트랜잭션과 여러 서비스에 걸친 Saga 전체다. Saga의 각 단계에는 로컬 ACID 트랜잭션을 사용할 수
+있다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
 
 ## 1. 업무 전체와 한 DB에서의 보장을 비교한다
 
@@ -13,4 +14,7 @@
 
 ## 2. 사용자가 보는 결과를 명시한다
 
-주문 요청을 접수한 응답과 주문 자체가 확정된 응답을 구분한다. 진행 중과 보상 중 상태를 제공하고, 서비스 간 불변식은 중간 상태와 완료 상태를 별도로 검증한다. [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+주문 요청을 접수한 응답과 주문 자체가 확정된 응답을 구분한다. 진행 중과 보상 중 상태를 제공하고, 서비스 간 불변식은 중간 상태와 완료 상태를 별도로 검증한다.
+
+> **공식
+> 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)

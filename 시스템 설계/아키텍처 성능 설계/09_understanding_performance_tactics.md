@@ -10,7 +10,7 @@
 이벤트에는 사용자의 조회 요청, 시스템 간 메시지, 인터럽트, 타이머 만료 등이 있다. 어떤 이벤트가 어떤 조건에서 발생하며 언제까지 어떤 응답을 내야 하는지 정하면 전술의 효과를 판정할 수 있다.
 
 예를 들어 할인 행사 때 상품 조회가 초당 2,000건 들어오는 상황에서 정상 응답 p99는 1초 이하, 오류율은 1% 이하를 목표로 둘 수
-있다. [성능 목표를 판정하는 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing)
+있다.
 
 ## 2. 처리 시간과 대기 시간을 나눠 본다
 
@@ -22,7 +22,7 @@
 | 대기 시간 | 여러 작업이 같은 워커나 연결을 두고 경합하거나, 자원을 사용할 수 없거나, 선행 작업의 결과를 기다린다. |
 
 상품 조회가 늦다면 쿼리 실행 시간과 DB 연결을 얻기까지의 대기 시간을 같은 요청에서 확인한다. 지연이 늘어난 구간을 찾은 뒤 자원 수요를 줄일지, 자원 배분을 바꿀지, 두 방향을 함께 적용할지
-결정한다. [SEI · 지연의 구성 요소와 성능 전술](https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59)
+결정한다.
 
 ## 3. 자원 수요 통제로 들어오는 일과 처리 비용을 조절한다
 
@@ -56,6 +56,9 @@
 
 1. 같은 부하에서 쿼리 실행이 길어졌다면 인덱스나 쿼리를 개선해 요청 한 건의 처리 비용을 줄인다. 연결 획득 대기가 늘어났다면 연결 점유 시간과 DB의 처리 여유를 확인한다.
 2. 같은 데이터를 반복 조회한다면 허용 가능한 데이터 지연 범위 안에서 캐시를 검토한다. 과부하 때 대기열이 계속 쌓이면 큐 크기 제한과 초과 요청 처리 방식을 함께
-   검토한다. [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)
+   검토한다.
 3. 같은 조건으로 부하를 다시 주고 정상 응답 p99, 오류율, 정상 처리량을 함께 비교한다. 거절된 요청도 오류율에 포함해 시간 목표와 오류 목표를 모두
-   판정한다. [Google SRE · 지연과 오류 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
+   판정한다.
+
+> **공식
+> 문서** [성능 목표를 판정하는 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [SEI · 지연의 구성 요소와 성능 전술](https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59) · [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management) · [Google SRE · 지연과 오류 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)

@@ -10,9 +10,6 @@ Web MVC는 `lb://` 대상을 LoadBalancer 필터로 해석한다. 두 구현에�
 
 ![Gateway 안의 Spring Cloud LoadBalancer가 Eureka에서 조회한 Orders A와 Orders B를 후보로 받아 이번 요청을 보낼 Orders 인스턴스를 고른다.](image/04_client_side_load_balancing.png)
 
-**공식
-문서** [Spring Cloud Commons · LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Gateway WebFlux · ReactiveLoadBalancerClientFilter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Spring Cloud Gateway Web MVC · LoadBalancer Filter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc/filters/loadbalancer.html)
-
 ## 2. 선택 정책과 목록의 신선도
 
 기본 선택 정책은 라운드 로빈이다. Orders 복제본의 처리 능력이 비슷한 실습에서는 이 정책으로 시작한다. 처리 용량이 다르면 가중치를, 같은 가용 영역을 우선해야 하면 영역 선호를 검토한다. 영역 선호 정책은
@@ -21,9 +18,6 @@ Web MVC는 `lb://` 대상을 LoadBalancer 필터로 해석한다. 두 구현에�
 Eureka 클라이언트가 이미 인스턴스 목록을 캐시하므로 LoadBalancer 쪽 캐시는 끄는 구성을 택한다. 목록을 두 번 캐시하면 레지스트리에서 사라진 주소를 호출자가 더 오래 후보로 유지할 수 있다.
 
 ![Eureka 캐시에서 얻은 Orders 후보를 영역 정책으로 좁히고 같은 영역이 비면 전체 후보를 사용해 한 인스턴스를 선택하는 예시](image/04_load_balancer_candidates_and_policy.png)
-
-**공식
-문서** [Spring Cloud Commons · LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Commons · Weighted and Zone-Based Load-Balancing](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Commons · LoadBalancer Caching](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)
 
 ## 3. 후보가 없는 실패와 연결 실패
 
@@ -34,5 +28,5 @@ Orders A와 B를 함께 실행해 요청이 어디로 가는지 확인한 뒤 B�
 
 ![후보 부재에서는 Gateway가 503으로 응답하고 오래된 후보가 선택되면 그 주소의 HTTP 연결에서 실패하는 비교](image/04_empty_candidates_and_connection_failure.png)
 
-**공식
-문서** [Spring Cloud Gateway WebFlux · ReactiveLoadBalancerClientFilter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Spring Cloud Gateway Web MVC · LoadBalancer Filter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc/filters/loadbalancer.html) · [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Commons · LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html)
+> **공식
+> 문서** [Spring Cloud Commons · LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Gateway WebFlux · ReactiveLoadBalancerClientFilter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Spring Cloud Gateway Web MVC · LoadBalancer Filter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webmvc/filters/loadbalancer.html) · [Spring Cloud Commons · Weighted and Zone-Based Load-Balancing](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Commons · LoadBalancer Caching](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) · [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)

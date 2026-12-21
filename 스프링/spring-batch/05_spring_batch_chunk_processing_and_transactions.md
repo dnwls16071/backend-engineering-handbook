@@ -10,14 +10,10 @@
 청크 크기는 읽는 입력 항목을 기준으로 한다. 변환 중 일부가 필터링되면 Writer가 받는 항목 수는 줄어든다. 입력의 마지막 청크도 설정값보다 작을 수 있다. 쓰기에 실패해 트랜잭션이 롤백되면 해당 청크의 DB
 변경은 되돌아가고, 이전에 커밋한 청크는 남는다. 재시도 설정에 따라 동일한 항목을 다시 처리할 수 있다.
 
-**공식
-문서** [Spring Batch 5.2 · Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [청크 처리](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [5.2.2 TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [Spring Batch 5.2 · Chunk Step Configuration](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/configuring.html) · [Spring Batch 5.2 · Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html)
-
 ## 2. 카탈로그 CSV를 정규화해서 저장하기
 
 다음
-Step은 [CSV 리더](06_spring_batch_item_readers_and_checkpoints.md), [프로세서](08_spring_batch_item_processing_and_filtering.md), [JDBC Writer](07_spring_batch_item_writers_and_output.md)
-를 연결한다. 예제의 청크 크기 `100`은 입력 항목 수와 트랜잭션 비용을 측정하며 조정할 수 있다.
+Step은 CSV 리더, 프로세서, JDBC Writer를 연결한다. 예제의 청크 크기 `100`은 입력 항목 수와 트랜잭션 비용을 측정하며 조정할 수 있다.
 
 ```java
 import org.springframework.batch.core.Step;
@@ -51,9 +47,6 @@ public class CatalogChunk {
 
 ![loadCatalog Step이 CSV 입력을 최대 100건 읽고 변환한 유효 출력만 JDBC Writer에 넘기는 예시](image/05_catalog_csv_normalization_chunk.png)
 
-**공식
-문서** [Spring Batch 5.2 · Chunk Step Configuration](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/configuring.html) · [Spring Batch 5.2 · Item Processing](https://docs.spring.io/spring-batch/reference/5.2/processor.html)
-
 ## 3. 재시작할 위치 기록하기
 
 `ItemStream.open(...)`은 이전 컨텍스트를 읽고, `update(...)`는 프레임워크가 저장할 현재 위치를 기록한다. `close()`는 파일이나 커서를 정리한다. 재시작 가능한 읽기·쓰기에서는
@@ -61,5 +54,5 @@ public class CatalogChunk {
 
 ![ItemStream이 성공 청크에서 위치를 기록하고 다음 청크 실패 이후 재실행의 open에서 이전 커밋 위치를 복원하는 흐름](image/05_item_stream_restore_after_chunk_failure.png)
 
-**공식
-문서** [Spring Batch 5.2 · ItemStream](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html) · [Spring Batch 5.2 · Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [청크 처리](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [5.2.2 TaskletStep 소스](https://github.com/spring-projects/spring-batch/blob/v5.2.2/spring-batch-core/src/main/java/org/springframework/batch/core/step/tasklet/TaskletStep.java) · [롤백 제어](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [Spring Batch 5.2 · Chunk Step Configuration](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/configuring.html) · [Spring Batch 5.2 · Controlling Rollback](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/controlling-rollback.html) · [Spring Batch 5.2 · Item Processing](https://docs.spring.io/spring-batch/reference/5.2/processor.html) · [Spring Batch 5.2 · ItemStream](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html) · [Spring Batch 5.2 · Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html)

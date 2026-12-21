@@ -75,7 +75,7 @@
 ### Error Budget과 연결한다
 
 - SLO의 대상 요청과 실패 조건에 맞춰 집계한 오류율로 허용 예산이 얼마나 빠르게 소진되는지 판단한다.
-- 예산 계산과 Burn Rate는 [SLI·SLO·Error Budget 문서](01_managing_reliability_with_slis_slos_and_error_budgets.md)의 정의를 따른다.
+- 오류 예산과 소진 속도(Burn Rate)를 계산할 때 적용한 SLO와 관측 구간을 명시한다.
 
 ## 5. Saturation은 가장 제약이 큰 자원의 여유를 확인한다
 
@@ -140,3 +140,5 @@ Traffic 증가 → Saturation 증가 → Latency 증가 → Errors 증가
 | HTTP `5xx`만 오류로 본다. | 잘못된 결과나 합의한 기준을 초과한 응답을 놓친다. | 애플리케이션의 성공 조건을 측정에 반영한다. |
 | 자원 사용률 100%까지 기다린다. | 한계 도달 전에 시작되는 지연과 대기를 놓친다. | 목표 사용률과 대기 지표로 여유를 확인한다. |
 | 지표를 계속 추가하기만 한다. | 중요한 변화를 찾기 어렵고 수집·관리 비용이 늘어난다. | 상태 판단과 원인 분석에 쓰이는 지표를 선택하고 사용하지 않는 항목을 검토한다. |
+
+> **공식 문서** [Google SRE Book의 모니터링 장](https://sre.google/sre-book/monitoring-distributed-systems/)

@@ -43,11 +43,14 @@ Bloom Filter는 비트 배열과 해시로 키의 집합 포함 여부를 판정
 - 유효 키 집합을 구축하고 변경을 제때 반영할 수 있으며 미등록 키의 조회가 많을 때 적합하다. 처음 구축하는 동안이나 갱신 지연으로 필터의 완전성을 보장하기 어려운 동안에는 원본 저장소 조회를 허용한다.
 - 예상 등록량을 넘으면 `1` 비트가 늘고 False Positive Rate도 상승한다. 비트 배열이 포화되면 미존재 키도 모두 원본 저장소까지 도달하며 필터 조회 비용이 추가된다.
 - 비트 배열의 길이는 해시 위치를 결정한다. 기존 Bitmap에 비트를 덧붙이는 방식으로는 확장할 수 없으므로, 데이터 증가 여유와 Redis 키 한도를 함께 고려해 초기 크기를 정한다. 한도를 넘는
-  경우 [분할과 확장 전략](05_scaling_bloom_filters_with_splitting_sharding_and_sub_filters.md)을 살펴본다.
+  경우 분할과 확장 전략을 살펴본다.
 
-## 공식 문서
+**출처별 확인 항목**
 
-- 집합 포함 여부, False Positive, 예상 원소 수에 따른 필터 크기 산정을
-  설명한다. [Redis Bloom Filter](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)
-- `SETBIT`과 `GETBIT`으로 비트를 설정하고 읽는 예제를
-  제공한다. [Redis Bitmap](https://redis.io/docs/latest/develop/data-types/strings/bitmaps/)
+- **Redis Bloom Filter** 집합 포함 여부, False Positive, 예상 원소 수에 따른 필터 크기 산정을
+  설명한다.
+- **Redis Bitmap** `SETBIT`과 `GETBIT`으로 비트를 설정하고 읽는 예제를
+  제공한다.
+
+> **공식
+> 문서** [Redis Bloom Filter](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/) · [Redis Bitmap](https://redis.io/docs/latest/develop/data-types/strings/bitmaps/)

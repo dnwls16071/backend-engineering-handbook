@@ -101,9 +101,6 @@ resource "aws_route_table_association" "private" {
 }
 ```
 
-**공식
-문서** [AWS VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) · [VPC 라우팅 예제](https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html) · [AWS NAT Gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html)
-
 ## 2. S3와 애플리케이션의 IAM 역할
 
 아래 블록을 같은 구성에 더한다. 버킷 이름은 AWS 파티션 내에서 고유한 값을 선택한다. 예제는 퍼블릭 액세스 차단과 버전 관리를 지정한다. EC2 역할의 신뢰 정책은 누가 역할을 맡을 수 있는지, 권한 정책은
@@ -168,9 +165,7 @@ resource "aws_iam_instance_profile" "application" {
 }
 ```
 
-EC2에 이 역할을 연결하려면 인스턴스 또는 시작 템플릿에 인스턴스 프로파일을 지정한다. 실제 계획에서는 생성할 NAT·EIP, 선택한 리전과 가용 영역, IAM 권한 범위를 확인한다. 실습 상태와 팀
-협업은 [03번](03_terraform_state_variables_and_team_workflows.md), 여러 가용 영역과 애플리케이션 계층
-배치는 [06번](06_three_tier_aws_infrastructure_and_terraform_import.md)에서 다룬다.
+EC2에 이 역할을 연결하려면 인스턴스 또는 시작 템플릿에 인스턴스 프로파일을 지정한다. 실제 계획에서는 생성할 NAT·EIP, 선택한 리전과 가용 영역, IAM 권한 범위를 확인한다.
 
-**공식
-문서** [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) · [IAM Roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) · [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) · [EC2 역할 자격 증명 조회](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html)
+> **공식
+> 문서** [AWS VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) · [VPC 라우팅 예제](https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html) · [AWS NAT Gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) · [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) · [IAM Roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) · [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) · [EC2 역할 자격 증명 조회](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html)

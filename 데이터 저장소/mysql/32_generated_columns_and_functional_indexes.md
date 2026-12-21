@@ -5,9 +5,6 @@
 
 ![계산식에서 이름 있는 가상 생성 컬럼 또는 함수 기반 키의 숨겨진 가상 컬럼을 거쳐 InnoDB 보조 인덱스에 계산된 키가 저장되는 구조](image/32_generated_columns_and_functional_indexes.png)
 
-**공식
-문서** [MySQL 생성 컬럼](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html) · [InnoDB 가상 컬럼 보조 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-table-secondary-indexes.html) · [함수 기반 키의 숨겨진 가상 생성 컬럼](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#create-index-functional-key-parts) · [옵티마이저의 인덱스 표현식 일치](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html)
-
 ## 계산 결과가 조회에 필요할 때
 
 ```sql
@@ -27,9 +24,6 @@ WHERE subtotal >= 100.00;
 
 ![계산 결과가 조회에 필요할 때 · 계산 결과를 조회할 이름 있는 생성 열 정의. 계산 결과와 실행 계획에서 조회 경로 확인.](image/32_expose_typed_value_with_named_generated_column.png)
 
-**공식
-문서** [생성 컬럼 표현식 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html) · [InnoDB 가상 컬럼 보조 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-table-secondary-indexes.html)
-
 ## 조회 조건에만 표현식을 사용할 때
 
 스키마에 이름 있는 컬럼을 추가할 필요가 없다면, 예를 들어 `orders(created_at)`의 날짜 표현식에 직접 인덱스를 둘 수 있다.
@@ -48,5 +42,5 @@ WHERE DATE(created_at) = DATE '2026-11-20';
 
 ![조회 조건에만 표현식을 사용할 때 · 날짜 검색에 필요한 표현식과 반환 타입을 정함. EXPLAIN으로 키 선택 여부와 읽은 범위를 확인.](image/32_match_predicate_with_functional_index_expression.png)
 
-**공식
-문서** [MySQL 함수 기반 키](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [생성 컬럼 인덱스의 표현식 일치 조건](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html)
+> **공식
+> 문서** [MySQL 생성 컬럼](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html) · [InnoDB 가상 컬럼 보조 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-table-secondary-indexes.html) · [함수 기반 키의 숨겨진 가상 생성 컬럼](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#create-index-functional-key-parts) · [옵티마이저의 인덱스 표현식 일치](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html) · [생성 컬럼 표현식 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html) · [MySQL 함수 기반 키](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [생성 컬럼 인덱스의 표현식 일치 조건](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html)

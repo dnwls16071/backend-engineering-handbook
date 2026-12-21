@@ -12,7 +12,7 @@
 일반적인 RDB 백그라운드 저장은 fork와 Copy-on-Write로 메모리와 지연에 영향을 줄 수 있다. Valkey 9.2에는 별도로 설정할 수 있는 forkless 스냅샷 방식이 있다. AOF의
 `everysec`은 약 1초 주기의 동기화 정책이며, 예상치 못한 장애에서 직전 변경이 빠질 수 있다. RDB와 AOF가 함께 활성화되어 있으면 재시작 시 AOF를 사용한다. 복구 가능성을 확인하려면 파일 보유
 여부와 함께 복원 후 실제 키와 TTL을
-검증한다. [Persistence](https://valkey.io/topics/persistence/) · [Valkey 9.2](https://valkey.io/download/9.2/)
+검증한다.
 
 아래는 실습용 이름 있는 볼륨에 각각 저장한 뒤 재시작하는 예제다. `SAVE`는 데이터가 작은 실습에서만 사용한다. 일반 운영에서 스냅샷을 생성할 때는 `BGSAVE`와 `INFO persistence`를 사용해
 작업 완료를 확인한다.
@@ -44,7 +44,7 @@ docker exec valkey-aof-lab valkey-cli GET lab:aof
 
 `maxmemory` 한도에 도달할 때 `allkeys-lru`·`allkeys-lfu`는 모든 키를 후보로 고르고, `volatile-*` 정책은 TTL이 있는 키를 후보로 고른다. `volatile-*`에 퇴출
 후보가 없거나 `noeviction`을 쓰면 메모리를 더 쓰는 명령이 거절될 수 있다. 원본이 있는 캐시와 지속 보관할 데이터에 같은 퇴출 정책을 적용할지는 별도로
-판단한다. [Key eviction](https://valkey.io/topics/lru-cache/)
+판단한다.
 
 ```bash
 vk CONFIG GET maxmemory maxmemory-policy
@@ -57,7 +57,7 @@ docker exec valkey-lab valkey-cli --bigkeys -i 0.1
 Big Key는 값의 크기나 원소 개수가 커서 메모리·전송·명령 시간을 많이 쓰는 키다. `--bigkeys`는 타입별 큰 후보를 찾고 `MEMORY USAGE`는 해당 키의 메모리 비용을 확인하는 데 쓴다. Hot
 Key는 값이 작아도 요청이 집중되는 키다. Valkey 9.2에서 `hotkeys-top-k`가 기본값 0이면 서버 추적이 꺼져 있다. 샘플링을 켠 뒤 여러 보고 구간에 걸쳐 실제 요청을 관찰하면
 `HOTKEYS GET`에서 마지막으로 완료한 구간의 근사 후보를 볼 수 있다. 아래 명령은 실습 노드에서
-실행한다. [Valkey CLI](https://valkey.io/topics/cli/) · [Hot key tracking](https://valkey.io/topics/hotkeys/)
+실행한다.
 
 ```bash
 vk CONFIG GET 'hotkeys-*'
@@ -76,7 +76,7 @@ vk CONFIG SET hotkeys-top-k 0 hotkeys-sampling-percentage 1
 
 프라이머리·레플리카 복제는 기본적으로 비동기다. 레플리카가 아직 받지 못한 쓰기가 있으면 장애 조치 후 최신 데이터가 빠질 수 있다. Sentinel은 프라이머리 장애 판단, 레플리카 승격, 클라이언트의 새
 프라이머리 발견을 담당한다. 아래 실습은 같은 Docker 네트워크에 데이터 노드 2개와 Sentinel 3개를 둔다. 운영에서는 장애 도메인도
-분리한다. [Replication](https://valkey.io/topics/replication/) · [Sentinel](https://valkey.io/topics/sentinel/)
+분리한다.
 
 ```bash
 docker network create valkey-ha-lab
@@ -127,9 +127,12 @@ docker exec valkey-ha-replica valkey-cli GET lab:failover
 
 몇 초 간격으로 다시 조회하면 프라이머리 주소가 `valkey-ha-replica`로 바뀌고 그 노드가 쓰기를 받을 수 있다. 운영 클라이언트는 Sentinel 이름과 주소 목록으로 접속하고, 재연결 시 새
 프라이머리를 다시 발견한다. `WAIT` 성공도 영속화나 장애 후 무손실을 보장하지
-않는다. [WAIT](https://valkey.io/commands/wait/) · [Sentinel 클라이언트 사양](https://valkey.io/topics/sentinel-clients/)
+않는다.
 
 ![세 Sentinel 중 quorum 2로 장애를 판정한 뒤 과반 승인을 거쳐 레플리카를 올리고 클라이언트가 다시 연결하는 흐름](image/06_valkey_sentinel_failover_sequence.png)
 
 그림의
 근거 · [Valkey Sentinel](https://valkey.io/topics/sentinel/) · [Valkey Sentinel client spec](https://valkey.io/topics/sentinel-clients/) · [Valkey Replication](https://valkey.io/topics/replication/) · [Valkey WAIT](https://valkey.io/commands/wait/)
+
+> **공식
+> 문서** [Persistence](https://valkey.io/topics/persistence/) · [Valkey 9.2](https://valkey.io/download/9.2/) · [Valkey Persistence](https://valkey.io/topics/persistence/) · [Valkey 9.2 릴리스](https://valkey.io/download/9.2/) · [Key eviction](https://valkey.io/topics/lru-cache/) · [Valkey CLI](https://valkey.io/topics/cli/) · [Hot key tracking](https://valkey.io/topics/hotkeys/) · [Valkey Key eviction](https://valkey.io/topics/lru-cache/) · [Valkey MEMORY USAGE](https://valkey.io/commands/memory-usage/) · [Valkey Hot key tracking](https://valkey.io/topics/hotkeys/) · [Replication](https://valkey.io/topics/replication/) · [Sentinel](https://valkey.io/topics/sentinel/) · [WAIT](https://valkey.io/commands/wait/) · [Sentinel 클라이언트 사양](https://valkey.io/topics/sentinel-clients/) · [Valkey Sentinel](https://valkey.io/topics/sentinel/) · [Valkey Sentinel client spec](https://valkey.io/topics/sentinel-clients/) · [Valkey Replication](https://valkey.io/topics/replication/) · [Valkey WAIT](https://valkey.io/commands/wait/)

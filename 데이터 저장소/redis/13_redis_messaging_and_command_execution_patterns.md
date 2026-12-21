@@ -21,12 +21,9 @@ PUBLISH lab:exec:order-notifications order-101
 ```
 
 접속 중인 구독자에게 `order-101`이 전달된다. 화면 새로고침 신호처럼 잠시 놓쳐도 최신 상태를 다시 조회할 수 있는 알림에 적합하다. Redis Pub/Sub은 at-most-once로 동작하므로 연결이
-끊긴 사이의 메시지는 접속이 복구돼도 다시 전달되지 않는다. [Pub/Sub과 Streams 비교](02_redis_pub_sub_and_streams_messaging_patterns.md)
+끊긴 사이의 메시지는 접속이 복구돼도 다시 전달되지 않는다.
 
 ![주문 발행자가 공통 채널에 주문 ID를 발행하면 관리 화면과 알림 서비스가 각각 수신하는 흐름](image/13_publish_order_notifications_to_multiple_subscribers.png)
-
-**공식
-문서** [Redis Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) · [PUBLISH](https://redis.io/docs/latest/commands/publish/)
 
 ## 2. MULTI/EXEC가 제공하는 실행 보장
 
@@ -55,9 +52,6 @@ GET lab:exec:tx:marker
 
 ![MULTI 이후 등록된 LPUSH가 실행 시 WRONGTYPE을 내도 SET은 실행되고 오류와 성공 응답이 함께 반환되는 흐름](image/13_exec_queue_and_runtime_type_error.png)
 
-**공식
-문서** [Redis 트랜잭션의 오류 처리와 WATCH](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Redis 영속화](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
-
 ## 3. Pipeline으로 네트워크 왕복 줄이기
 
 RTT(Round-Trip Time)는 요청을 보내고 응답을 받는 데 걸리는 왕복 시간이다. 명령마다 응답을 기다리면 서버에서 실행할 일이 작아도 왕복 대기가 누적된다. Pipeline은 여러 명령을 응답 대기 없이
@@ -85,9 +79,6 @@ finally:
 Pipeline에 격리를 적용할지는 별도로 결정하고, 한 번에 너무 많은 명령을 보내면 Redis가 응답을 쌓아야 하므로 묶음 크기를 조절한다.
 
 ![단건 왕복과 달리 redis-py가 transaction=False로 명령을 모아 보내고 응답을 순서대로 읽는 흐름](image/13_pipeline_sends_batch_before_reading_replies.png)
-
-**공식
-문서** [Redis Pipelining과 RTT](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [redis-py의 Pipeline과 트랜잭션](https://redis.io/docs/latest/develop/clients/redis-py/transpipe/)
 
 ## 4. Pipeline, 트랜잭션, Lua 선택하기
 
@@ -122,9 +113,6 @@ done
 
 ![Pipeline은 개별 응답을 기다리지 않고 명령을 전송해 네트워크 왕복 대기를 줄인다. MULTI/EXEC는 대기열의 명령을 다른 클라이언트 명령이 끼어들지 않게 실행한다. Lua는 조건을 읽고 쓰기를 결정하는 로직을 서버에서 통째로 실행한다.](image/13_pipeline_transaction_lua_execution_boundaries.png)
 
-**공식
-문서** [Redis 공식 문서](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis 트랜잭션 · 실행 순서와 격리](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Redis Lua · 조건부 쓰기와 실행 경계](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [redis-py · 동시 사용 설정](https://redis.io/docs/latest/develop/clients/redis-py/transpipe/) · [Pipeline과 Lua의 차이](https://redis.io/docs/latest/develop/using-commands/pipelining/#pipelining-vs-scripting)
-
 ## 5. Streams로 메시지를 남기고 재처리하기
 
 결제 작업처럼 구독자가 잠시 끊겨도 주문 이벤트를 처리해야 한다면 Stream에 기록한다. 아래에서는 `billing` 그룹이 주문을 가져온 시점까지를 재현한다.
@@ -145,9 +133,9 @@ XRANGE lab:exec:orders - +
 ```
 
 `XACK` 이후에도 Stream에 보관된 원본 엔트리는 `XRANGE`에 나온다. 보관 중인 이벤트를 다시 읽을 수 있으며, Redis 프로세스가 재시작된 뒤의 복구 범위는 영속화 설정에 따라
-달라진다. [Streams 작업 회수](02_redis_pub_sub_and_streams_messaging_patterns.md) · [RDB와 AOF 복구](12_redis_key_management_and_data_persistence.md)
+달라진다.
 
 ![worker-1이 재접속한 뒤 0으로 자신이 읽은 미확인 주문을 다시 받아 처리하고 확인하는 흐름](image/13_stream_resume_pending_with_same_consumer.png)
 
-**공식
-문서** [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) · [XREADGROUP](https://redis.io/docs/latest/commands/xreadgroup/) · [XACK](https://redis.io/docs/latest/commands/xack/)
+> **공식
+> 문서** [Redis Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) · [PUBLISH](https://redis.io/docs/latest/commands/publish/) · [Redis 트랜잭션의 오류 처리와 WATCH](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Redis 영속화](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [Redis Pipelining과 RTT](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [redis-py의 Pipeline과 트랜잭션](https://redis.io/docs/latest/develop/clients/redis-py/transpipe/) · [Redis 공식 문서](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis 트랜잭션 · 실행 순서와 격리](https://redis.io/docs/latest/develop/using-commands/transactions/) · [Redis Lua · 조건부 쓰기와 실행 경계](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [redis-py · 동시 사용 설정](https://redis.io/docs/latest/develop/clients/redis-py/transpipe/) · [Pipeline과 Lua의 차이](https://redis.io/docs/latest/develop/using-commands/pipelining/#pipelining-vs-scripting) · [Redis Streams](https://redis.io/docs/latest/develop/data-types/streams/) · [XREADGROUP](https://redis.io/docs/latest/commands/xreadgroup/) · [XACK](https://redis.io/docs/latest/commands/xack/)

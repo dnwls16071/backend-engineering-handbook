@@ -13,13 +13,15 @@
 | 보조 테이블의 기본 키를 외래 키로 공유 | 보조 행이 주 행의 식별자를 그대로 상속한다. 기본 키가 유일성도 보장한다. |
 | 주 테이블에 유일 외래 키 | 주 행을 만들기 전에 보조 행이 존재해야 하거나 주 행의 참조가 필수다. `NOT NULL`은 그 방향의 최소 참여만 강제한다. |
 
-결제를 여러 건 저장하게 된다면 결제 쪽의 유일성 제약을 완화하고, 결제 이력과 대표 결제를 조회하는 규칙을 다시 정한다. MySQL InnoDB에서 그 유일 인덱스가 외래 키를 지원하는 유일한 인덱스라면, 유일 제약을 제거하기 전에 외래 키 열로 시작하는 인덱스를 준비해야 한다. [MySQL CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [MySQL FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+결제를 여러 건 저장하게 된다면 결제 쪽의 유일성 제약을 완화하고, 결제 이력과 대표 결제를 조회하는 규칙을 다시 정한다. MySQL InnoDB에서 그 유일 인덱스가 외래 키를 지원하는 유일한 인덱스라면, 유일
+제약을 제거하기 전에 외래 키 열로 시작하는 인덱스를 준비해야 한다.
 
 ## 2. 다대다 관계에서 연결 행에 속성 두기
 
 주문에는 여러 상품이 들어가고, 상품은 여러 주문에 등장할 수 있다. 주문 항목을 추가하면 `주문 1:N 주문 항목`과 `상품 1:N 주문 항목`으로 표현할 수 있다. 주문 항목은 양쪽 식별자와 함께 해당 주문에서 그 상품을 구매한 수량과 주문 시점 단가를 가진다.
 
-같은 주문의 같은 상품을 한 행으로 합치는 정책에서는 `(order_id, product_id)`로 유일성을 강제할 수 있다. 같은 상품을 옵션이나 단가별로 여러 줄에 담아야 한다면 줄 번호를 포함한 `(order_id, line_no)` 등으로 행의 단위를 바꾼다. 결제가 아직 없는 주문이나 아직 주문되지 않은 상품도 기록할 수 있도록 부모와 연결 행의 참여도를 각각 정한다. [MySQL FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [Relational Keys](04_relational_keys.md)
+같은 주문의 같은 상품을 한 행으로 합치는 정책에서는 `(order_id, product_id)`로 유일성을 강제할 수 있다. 같은 상품을 옵션이나 단가별로 여러 줄에 담아야 한다면 줄 번호를 포함한
+`(order_id, line_no)` 등으로 행의 단위를 바꾼다. 결제가 아직 없는 주문이나 아직 주문되지 않은 상품도 기록할 수 있도록 부모와 연결 행의 참여도를 각각 정한다.
 
 ![결제의 선택적 일대일과 주문 항목으로 푼 다대다 관계](image/06_database_one_to_one_and_junction_rows.png)
 
@@ -72,4 +74,8 @@ WHERE i.order_id = 101
 ORDER BY i.product_id;
 ```
 
-첫 결과는 `(101, 501)`, `(102, NULL)`이다. 두 번째 결과는 `Desk Mat` 30.00, `Cable Clip` 4.00이다. 주문 101에 두 번째 결제를 붙이면 `UNIQUE`에, 101에 상품 1의 항목을 하나 더 넣으면 복합 기본 키에 걸린다. 주문 102는 결제 및 항목을 추가하기 전 상태이고, 확정 주문에 항목이 하나 이상 있어야 하는 규칙은 확정 처리에서 검사한다. [Relationship Participation and One-to-Many Relationships](05_relationship_participation_and_one_to_many.md)
+첫 결과는 `(101, 501)`, `(102, NULL)`이다. 두 번째 결과는 `Desk Mat` 30.00, `Cable Clip` 4.00이다. 주문 101에 두 번째 결제를 붙이면 `UNIQUE`에,
+101에 상품 1의 항목을 하나 더 넣으면 복합 기본 키에 걸린다. 주문 102는 결제 및 항목을 추가하기 전 상태이고, 확정 주문에 항목이 하나 이상 있어야 하는 규칙은 확정 처리에서 검사한다.
+
+> **공식
+> 문서** [MySQL CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [MySQL FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [테이블과 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)

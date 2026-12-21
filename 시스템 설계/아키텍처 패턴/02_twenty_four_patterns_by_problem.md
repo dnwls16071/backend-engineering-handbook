@@ -128,3 +128,6 @@
 - 코드 설계 수준의 패턴은 디자인 패턴과 경계가 겹칠 수 있다.
 - Sharding은 패턴이면서 데이터 분할 기법으로도 다룬다.
 - **적용 범위는 달라도 반복되는 문제에 대한 해법이라는 공통점이 있다.**
+
+> **공식
+> 문서** [Microsoft Cloud Design Patterns](https://learn.microsoft.com/en-us/azure/architecture/patterns/) · [Microsoft CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

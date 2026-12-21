@@ -1,7 +1,7 @@
 # Modular Monoliths with Hexagonal Boundaries
 
 모듈러 모놀리스는 단일 배포 단위 안에서 업무 모듈이 공개 계약을 통해 협력하도록 설계한다. 모듈 사이에는 공개 API와 허용 의존성을 두고, 각 모듈 안에서는 포트와 어댑터로 업무 규칙과 기술을 연결할 수
-있다. [Spring Modulith · Fundamentals](https://docs.spring.io/spring-modulith/reference/fundamentals.html) · [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
+있다. [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
 
 ## 상점의 모듈 계약
 
@@ -36,8 +36,11 @@ flowchart LR
 근거 · [Spring Modulith · Fundamentals](https://docs.spring.io/spring-modulith/reference/fundamentals.html) · [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
 
 - 순환 의존과 내부 패키지 참조를 구조 테스트에서 검사한다. Spring Modulith의 `ApplicationModules.verify()`와 `allowedDependencies`는 모듈 규칙을 명시하는
-  도구다. [Spring Modulith · Verification](https://docs.spring.io/spring-modulith/reference/verification.html)
+  도구다.
 
 같은 프로세스의 포트를 원격 어댑터로 교체할 때는 응답 지연, 실패, 업무 결과가 불명확한 경우가 새로 생긴다. 입력·출력 타입을 유지하더라도 서비스로 경계를 옮기는
-결정은 [독립 배포와 운영 비용](04_microservice_boundaries_and_operational_tradeoffs.md)까지 함께
-평가한다. [DDD 컴포넌트 협력](<../../소프트웨어 설계/도메인 주도 설계/08_connecting_aggregates_through_application_components.md>)
+결정은 독립 배포와 운영 비용까지 함께
+평가한다.
+
+> **공식
+> 문서** [Spring Modulith · Fundamentals](https://docs.spring.io/spring-modulith/reference/fundamentals.html) · [Spring Modulith · Verification](https://docs.spring.io/spring-modulith/reference/verification.html)

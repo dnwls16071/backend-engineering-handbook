@@ -3,16 +3,13 @@
 ## 1. 서로 비밀 키를 공유하지 않은 두 사람이 파일 키를 전달하기
 
 민지가 준호에게 보고서를 보낸다고 하자. 민지는 먼저 준호의 것으로 확인한 공개키를
-준비한다. [앞 문서](06_message_authentication_key_derivation_and_file_encryption.md)에서는 두 사람이 공유한 암호 문구로 파일 키를 보호했다. 여기서는 민지가
+준비한다. 여기서는 민지가
 무작위 파일 키를 만들고 **RSA-OAEP**로 그 키를 암호화한다. 준호는 자신의 RSA 개인키로 파일 키를 복원한다. 보고서 본문은 파일 키를 사용하는 AES-GCM으로 보호할 수 있다.
 
 공개키 파일을 읽을 수 있다는 사실만으로 그 키가 준호의 것인지 판단할 수는 없다. 웹에서는 인증서의 신뢰 경로와 접속할 서비스 이름을 확인한다. 공개키는 누구나 사용할 수 있으므로, 준호가 RSA-OAEP 복호화에
 성공했다는 사실만으로 송신자를 민지라고 식별할 수도 없다.
 
 ![RSA 키 전달에서는 송신자가 정한 파일 키가 암호화되어 이동한다. ECDHE를 쓰는 TLS 1.3에서는 양쪽이 임시 공개 값을 교환하고 공유 비밀을 계산한다.](image/07_rsa_transport_and_tls13_agreement.png)
-
-**공식
-문서** [RFC 7516 §3.3 · RSA-OAEP와 AES-GCM 조합](https://www.rfc-editor.org/rfc/rfc7516.html#section-3.3) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6)
 
 ## 2. OpenSSL 실습 폴더와 공개키 준비하기
 
@@ -32,9 +29,6 @@ openssl pkey -pubin -in recipient.pub.pem -text_pub -noout
 
 뒤의 TLS 실습에서 TCP 연결 주소는 `127.0.0.1:18443`, 인증서에서 확인할 서비스 이름은 `localhost`다. 주소와 포트는 서버에 연결하는 데 쓰고, 이름은 연결한 상대가 의도한 서버인지
 확인하는 데 쓴다. 두 번째 터미널도 위에서 출력한 폴더로 이동하면 같은 테스트 인증서를 읽을 수 있다.
-
-**공식
-문서** [OpenSSL 3.6 · pkey](https://docs.openssl.org/3.6/man1/openssl-pkey/) · [OpenSSL 3.6 · genpkey](https://docs.openssl.org/3.6/man1/openssl-genpkey/) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6)
 
 ## 3. 파일 키 암·복호화와 TLS 1.3 핸드셰이크 재현하기
 
@@ -79,11 +73,7 @@ openssl s_client -connect 127.0.0.1:18443 -servername localhost \
 ```
 
 실행 결과에서 `Verification: OK`와 `Verified peername: localhost`를 먼저 본다. `Peer Temp Key: X25519`는 공유 비밀을 계산한 임시 키를,
-`Signature type: rsa_pss_rsae_sha256`은 서버가 핸드셰이크 기록에 서명한 방식을 가리킨다. 양쪽은 `Finished`로 핸드셰이크 기록과 파생한 키를 확인한다. 메시지
-순서는 [TLS 1.3 흐름도](03_understanding_web_pki_and_tls.md#2-tls-13에서-키-합의-서명과-대칭키를-함께-쓰기)에서 볼 수 있다.
-
-**공식
-문서** [OpenSSL 3.6 · pkeyutl](https://docs.openssl.org/3.6/man1/openssl-pkeyutl/) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1) · [OpenSSL 3.6 · s_server](https://docs.openssl.org/3.6/man1/openssl-s_server/) · [OpenSSL 3.6 · req](https://docs.openssl.org/3.6/man1/openssl-req/) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/) · [RFC 9846 §2 · TLS 1.3 핸드셰이크](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3) · [RFC 9846 §4.4.4 · Finished](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.4)
+`Signature type: rsa_pss_rsae_sha256`은 서버가 핸드셰이크 기록에 서명한 방식을 가리킨다. 양쪽은 `Finished`로 핸드셰이크 기록과 파생한 키를 확인한다.
 
 ## 4. 작은 수로 RSA의 거듭제곱 따라가기
 
@@ -96,5 +86,5 @@ openssl s_client -connect 127.0.0.1:18443 -servername localhost \
 `13⁷ mod 55 = (16 × 4 × 13) mod 55 = 7`이다. 여기서 `mod`는 나눈 나머지를 뜻한다. 손계산은 RSA의 정수 연산만 보여 준다. 3절에서 쓴 OAEP는 임의의 시드를 넣어 메시지를
 인코딩한 뒤 이 연산을 적용한다.
 
-**공식
-문서** [RFC 8017 §3 · 공개키와 개인키의 조건](https://www.rfc-editor.org/rfc/rfc8017.html#section-3) · [OpenSSL 3.6 · pkey](https://docs.openssl.org/3.6/man1/openssl-pkey/) · [RFC 8017 §5.1 · RSA의 모듈러 거듭제곱](https://www.rfc-editor.org/rfc/rfc8017.html#section-5.1) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1)
+> **공식
+> 문서** [RFC 7516 §3.3 · RSA-OAEP와 AES-GCM 조합](https://www.rfc-editor.org/rfc/rfc7516.html#section-3.3) · [RFC 8017 §7.1 · RSAES-OAEP](https://www.rfc-editor.org/rfc/rfc8017.html#section-7.1) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6) · [OpenSSL 3.6 · pkey](https://docs.openssl.org/3.6/man1/openssl-pkey/) · [OpenSSL 3.6 · genpkey](https://docs.openssl.org/3.6/man1/openssl-genpkey/) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/) · [OpenSSL 3.6 · pkeyutl](https://docs.openssl.org/3.6/man1/openssl-pkeyutl/) · [OpenSSL 3.6 · s_server](https://docs.openssl.org/3.6/man1/openssl-s_server/) · [OpenSSL 3.6 · req](https://docs.openssl.org/3.6/man1/openssl-req/) · [RFC 9846 §2 · TLS 1.3 핸드셰이크](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §4.4.3 · CertificateVerify](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.3) · [RFC 9846 §4.4.4 · Finished](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.4) · [RFC 8017 §3 · 공개키와 개인키의 조건](https://www.rfc-editor.org/rfc/rfc8017.html#section-3) · [RFC 8017 §5.1 · RSA의 모듈러 거듭제곱](https://www.rfc-editor.org/rfc/rfc8017.html#section-5.1)

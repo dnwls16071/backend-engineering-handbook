@@ -14,9 +14,6 @@ Orders는 현재 응답에 필요한 조회만 요청 경로에 둔다. 호출�
 동기 HTTP 계약에서는 호출자가 현재 업무 응답에 필요한 결과를 기다린다. `WebClient`처럼 논블로킹 I/O를 사용하더라도 현재 응답을 만들려면 원격 결과가 필요한 의존 관계는 남는다. 비동기 업무
 처리에서는 작업 수락 시점과 완료 시점의 계약을 각각 정의한다.
 
-**공식
-문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Spring Framework REST Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html) · [Spring Boot 관리 의존성](https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html) · [Asynchronous Request-Reply](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [AWS 호출 시간 제한과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
-
 ## 2. 동기 클라이언트의 구현 선택을 업무 계약과 분리한다
 
 새 동기 호출에는 fluent API인 `RestClient`를 사용하거나, 공통 HTTP 계약을 인터페이스로 표현하고 싶다면 `@HttpExchange` 기반 HTTP Service Client를
@@ -26,9 +23,6 @@ Spring Cloud OpenFeign은 공식 문서에서 기능 완성 상태(feature-compl
 재시도 설정까지 비교해 호출자와의 계약을 확인한다.
 
 ![Orders가 공통 Catalogs 계약을 호출하고 HTTP Service Client 또는 기존 OpenFeign 구현을 연결해 계약을 대조하는 예시](image/12_http_service_contract_and_client_adapter.png)
-
-**공식
-문서** [Spring Framework REST Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html) · [Spring HTTP Service Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-http-service-client) · [OpenFeign 프로젝트 상태](https://docs.spring.io/spring-cloud-openfeign/reference/index.html) · [OpenFeign 클라이언트 구성](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html#spring-cloud-feign-overriding-defaults)
 
 ## 3. HTTP 상태를 업무 결과와 원격 실패로 매핑한다
 
@@ -40,9 +34,6 @@ OpenFeign의 기본 `Retryer.NEVER_RETRY`는 재시도를 끄므로 오류 분�
 
 ![상품 조회의 404와 권한 실패 403 및 원격 장애 503을 서로 다른 업무 결과로 해석하는 예시](image/12_catalog_http_status_to_domain_outcome.png)
 
-**공식
-문서** [HTTP 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html#section-15) · [OpenFeign 클라이언트 구성](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html#spring-cloud-feign-overriding-defaults)
-
 ## 4. 남은 요청 시간과 호출 결과 불명을 처리한다
 
 Gateway에서 받은 요청의 응답 시간 안에 Orders 자체 처리와 Users·Catalogs 연결 및 응답 대기, 허용된 재시도 시간을 배분한다. 연결 제한과 응답 제한을 각각 검토하고, 재시도와
@@ -53,5 +44,5 @@ backoff를 합친 시간이 남은 한도를 넘으면 바로 종료한다.
 
 ![호출자가 남은 요청 시간을 제한하고 주문 쓰기의 타임아웃을 미확정 결과로 처리한 뒤 상태를 조회하는 예시](image/12_timeout_budget_and_unknown_write.png)
 
-**공식
-문서** [AWS 호출 시간 제한과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [OpenFeign 클라이언트 구성](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html#spring-cloud-feign-overriding-defaults) · [HTTP 멱등 요청](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [Asynchronous Request-Reply](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)
+> **공식
+> 문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Spring Framework REST Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html) · [Spring Boot 관리 의존성](https://docs.spring.io/spring-boot/appendix/dependency-versions/coordinates.html) · [Asynchronous Request-Reply](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [AWS 호출 시간 제한과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [Spring HTTP Service Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-http-service-client) · [OpenFeign 프로젝트 상태](https://docs.spring.io/spring-cloud-openfeign/reference/index.html) · [OpenFeign 클라이언트 구성](https://docs.spring.io/spring-cloud-openfeign/reference/spring-cloud-openfeign.html#spring-cloud-feign-overriding-defaults) · [HTTP 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html#section-15) · [HTTP 멱등 요청](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)

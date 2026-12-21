@@ -1,7 +1,7 @@
 # Comparing Chroma with Other Vector Stores
 
 벡터 저장소는 유사도 검색 기능 외에 정본과의 거리, 필터·검색 방식, 운영 비용이 다르다. 같은 벡터·필터·질의로
-비교한다. [Chroma · Architecture](https://docs.trychroma.com/reference/architecture/overview) · [pgvector · Indexing and Distances](https://github.com/pgvector/pgvector) · [Qdrant · Collections](https://qdrant.tech/documentation/manage-data/collections/) · [Elastic · kNN Search](https://www.elastic.co/docs/solutions/search/vector/knn)
+비교한다.
 
 ## 1. 후보마다 운영 모델을 확인한다
 
@@ -15,4 +15,7 @@
 ## 2. 비교 목표와 검증 데이터를 고정한다
 
 관련성 Recall@k, 상위 지연, 업데이트 반영 시간, 삭제 조건, 백업·복구를 같이 비교한다. 요약표의 기능은 제품의 모드와 적용 버전에 맞춰 확인하며, 벡터 수와 조회 패턴에 맞춘 실측으로
-결정한다. [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [pgvector · Indexing and Distances](https://github.com/pgvector/pgvector) · [Qdrant · Collections](https://qdrant.tech/documentation/manage-data/collections/) · [Elastic · kNN Search](https://www.elastic.co/docs/solutions/search/vector/knn)
+결정한다.
+
+> **공식
+> 문서** [Chroma · Architecture](https://docs.trychroma.com/reference/architecture/overview) · [pgvector · Indexing and Distances](https://github.com/pgvector/pgvector) · [Qdrant · Collections](https://qdrant.tech/documentation/manage-data/collections/) · [Elastic · kNN Search](https://www.elastic.co/docs/solutions/search/vector/knn) · [Chroma · Clients](https://cookbook.chromadb.dev/core/clients/) · [Chroma · Client-Server Mode](https://docs.trychroma.com/docs/run-chroma/client-server) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure)

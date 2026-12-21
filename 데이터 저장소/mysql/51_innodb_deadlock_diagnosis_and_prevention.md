@@ -9,9 +9,6 @@ InnoDB가 기록한 대기 관계를 읽고, 여러 경로에서 같은 자원�
 
 ![데드락을 설계 문제의 단서로 보기 · 락 대기에서 각 세션이 점유한 키와 기다리는 키를 모음. 탐지가 켜진 경우 피해 트랜잭션 롤백 · 반복되는 패턴은 접근 순서를 수정.](image/51_distinguish_lock_wait_from_deadlock_cycle.png)
 
-**공식
-문서** [InnoDB 데드락](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [InnoDB 데드락 감지](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-detection.html)
-
 ## 2. 데드락 로그 원문에서 대기 관계 읽기
 
 ```sql
@@ -24,18 +21,12 @@ SHOW ENGINE INNODB STATUS;
 
 ![데드락 로그 원문에서 대기 관계 읽기 · LATEST DETECTED DEADLOCK에서 경쟁한 SQL과 락 수집. 순환을 재구성하고 추가 SQL 기록으로 초기 락 획득 순서 확인.](image/51_map_deadlock_report_to_wait_for_edges.png)
 
-**공식
-문서** [InnoDB 데드락 대응](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL SHOW ENGINE](https://dev.mysql.com/doc/refman/8.4/en/show-engine.html)
-
 ## 3. 유형 1 · 여러 행을 고정된 ID 순서로 잠그기
 
 한 경로가 10번, 20번 순으로 갱신하고 다른 경로가 20번, 10번 순으로 갱신하면 순환할 수 있다. 같은 테이블의 여러 행을 갱신하는 모든 경로에서 ID를 정렬하고, 실제로 해당 순서대로 한 행씩 갱신하거나
 잠근다. IN 목록의 작성 순서만으로 엔진의 락 획득 순서를 보장할 수는 없다.
 
 ![A가 10을 가진 채 20을, B가 20을 가진 채 10을 기다리면 순환이 생긴다. 두 경로가 실제로 10부터 잠그도록 맞추면 예제의 역순 대기를 피할 수 있다.](image/51_deadlock_wait_cycle_and_consistent_key_order.png)
-
-**공식
-문서** [InnoDB 데드락 최소화](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [데드락 감지](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-detection.html)
 
 ## 4. 유형 2 · 존재 확인과 INSERT를 유일 키로 묶기
 
@@ -52,18 +43,12 @@ ON DUPLICATE KEY UPDATE note = incoming.note;
 
 ![유형 2 · 존재 확인과 INSERT를 유일 키로 묶기 · 존재 여부를 따로 읽는 대신 업무 키에 UNIQUE를 구성. 중복 요청에서 이미 기록된 결과를 유지할지 갱신할지 확인.](image/51_enforce_unique_business_key_on_insert.png)
 
-**공식
-문서** [InnoDB INSERT 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 업서트](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes)
-
 ## 5. 유형 3 · 배치와 단건 처리의 접근 순서 맞추기
 
 일괄 배치가 여러 키를 오래 잠그는 동안 단건 요청도 여러 행을 갱신하면 겹치는 키에서 대기할 수 있다. 배치와 온라인 경로에서 같은 키 순서를 따르고, 업무적으로 중간 커밋이 가능한 경우에만 청크를 줄여 잠금 보유
-시간을 제한한다. 청크 단위 재개 위치와 중복 판정을 함께 저장한다. [MySQL 배치 트랜잭션 크기](48_batch_processing_and_transaction_sizing.md)
+시간을 제한한다. 청크 단위 재개 위치와 중복 판정을 함께 저장한다.
 
 ![유형 3 · 배치와 단건 처리의 접근 순서 맞추기 · 겹치는 키를 배치와 온라인 작업에서 확인. 재개 위치와 중복 판정으로 남은 배치를 검증.](image/51_align_online_and_batch_lock_order.png)
-
-**공식
-문서** [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html)
 
 ## 6. 유형 4 · 외래 키 검사의 숨은 공유 락 찾기
 
@@ -72,19 +57,13 @@ ON DUPLICATE KEY UPDATE note = incoming.note;
 
 ![유형 4 · 외래 키 검사의 숨은 공유 락 찾기 · 부모 갱신의 배타 락과 자식 INSERT의 FK 검사용 공유 락을 기록. 실제 부모 키를 공통 순서로 처리해 순환 가능성 줄임.](image/51_identify_shared_fk_check_in_deadlock_cycle.png)
 
-**공식
-문서** [InnoDB 외래 키 검사 락](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [외래 키 규칙](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
-
 ## 7. 피해 트랜잭션을 짧게 재시도하기
 
 MySQL 데드락 오류 `1213`과 SQLSTATE `40001`을 받으면 피해 트랜잭션 전체가 롤백된다. 새 트랜잭션에서 입력과 조건을 다시 읽고 제한된 횟수만 재시도한다. 동시 재시도 집중을 완화하려면 짧은
 지수 백오프에 지터를 줄 수 있다. 외부 결제나 알림은 멱등 키로 중복 실행을 제어한다. 락 대기 타임아웃 `1205`의 기본 롤백 범위는 별도로
-확인한다. [데드락 관찰과 재시도](44_diagnosing_and_retrying_mysql_deadlocks.md)
+확인한다.
 
 ![피해 트랜잭션을 짧게 재시도하기 · 1213 또는 SQLSTATE 40001로 현재 시도 실패 확인. 횟수를 제한해 재시도하고 외부 효과는 별도 멱등 키 확인.](image/51_retry_deadlock_victim_with_fresh_reads.png)
-
-**공식
-문서** [InnoDB 오류별 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html)
 
 ## 8. 실습 · 네 가지 대기 순환과 수정 방향 비교하기
 
@@ -124,5 +103,5 @@ INSERT INTO dl_requests VALUES (10, 'existing'), (20, 'existing');
 
 ![실습 · 네 가지 대기 순환과 수정 방향 비교하기 · 서로 독립된 두 테스트 연결로 각 유형의 초기 데이터를 준비. 트랜잭션을 닫고 공통 키 순서·유일 제약 등 수정한 조건과 비교.](image/51_compare_four_wait_cycles_in_independent_labs.png)
 
-**공식
-문서** [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
+> **공식
+> 문서** [InnoDB 데드락](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [InnoDB 데드락 감지](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-detection.html) · [InnoDB 데드락 대응](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL SHOW ENGINE](https://dev.mysql.com/doc/refman/8.4/en/show-engine.html) · [InnoDB 데드락 최소화](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [데드락 감지](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-detection.html) · [InnoDB INSERT 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 업서트](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [InnoDB 외래 키 검사 락](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [외래 키 규칙](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [InnoDB 오류별 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html)

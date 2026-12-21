@@ -2,7 +2,7 @@
 
 윈도우 함수는 개별 행을 유지하면서 같은 그룹의 다른 행을 참조한다. PostgreSQL 18에서 `PARTITION BY`는 계산 그룹을 나누고, `OVER` 안의 `ORDER BY`는 그룹 안에서 계산에 쓸
 순서를 정한다. 결과를 표시할 순서는 쿼리 맨 끝의 `ORDER BY`로
-정한다. [PostgreSQL 18 윈도우 함수 튜토리얼](https://www.postgresql.org/docs/18/tutorial-window.html)
+정한다.
 
 ## 1. 계좌별 파티션과 프레임으로 누적 잔액 계산하기
 
@@ -38,7 +38,7 @@ ORDER BY account_id, booked_at, entry_id;
 
 `MAX(delta) OVER (PARTITION BY account_id)`는 정렬이 없어 계좌 전체에서 최댓값을 구한다. 정렬이 필요한 윈도우에서도
 `ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING`을 지정하면 전체 파티션이 프레임에 포함된다. `MAX`에 기본 `RANGE`를 쓰면 현재 시각까지의 최댓값이
-된다. [PostgreSQL 18 윈도우 프레임 문법](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS)
+된다.
 
 ## 2. 순번, 공동 순위, 앞뒤 행, 첫·마지막 값 구하기
 
@@ -63,13 +63,13 @@ ORDER BY account_id, booked_at, entry_id;
   `delta`만 사용한다.
 - `LAG`와 `LEAD`는 정렬 순서상 앞·뒤 행을 각각 읽는다. 예제처럼 거리와 기본값을 생략하면 한 행 떨어진 값을 읽고, 범위를 벗어날 때 `NULL`을 반환한다.
 - `FIRST_VALUE`와 `LAST_VALUE`는 프레임 양 끝의 값을 읽는다. 위 기본 프레임의 마지막은 거래 순서가 유일하므로 현재 행이다. 전체 프레임을 지정한 `last_delta`는 계좌 `1`의 모든
-  행에서 `20`이다. [PostgreSQL 18 윈도우 함수](https://www.postgresql.org/docs/18/functions-window.html)
+  행에서 `20`이다.
 
 ## 3. 백분위수, 누적 분포, 분위 그룹 계산하기
 
 `PERCENTILE_CONT`는 정렬된 입력 사이를 보간하고, `PERCENTILE_DISC`는 누적 비율이 지정한 비율 이상인 첫 관측값을 반환한다. 두 함수 모두 정렬 입력의 `NULL`을 제외한다.
 PostgreSQL 18에서는 `WITHIN GROUP`을 쓰는 순서 집합 집계 함수이므로, 계좌별로 집계한 뒤 개별 거래 행에 조인한다. 계좌 `1`의 중앙값은 연속 방식 `-5`, 이산 방식 `-30`
-이다. [PostgreSQL 18 집계 함수](https://www.postgresql.org/docs/18/functions-aggregate.html#FUNCTIONS-ORDEREDSET-TABLE) · [PostgreSQL 18 윈도우에서 사용할 수 있는 집계](https://www.postgresql.org/docs/18/functions-window.html)
+이다.
 
 ```sql
 WITH percentiles AS (
@@ -89,4 +89,7 @@ ORDER BY a.account_id, a.delta, a.entry_id;
 
 오름차순 `CUME_DIST()`는 현재 값 이하인 행의 비율을 반환해 동점 행을 같은 누적 비율에 둔다. `NTILE(4)`는 정렬된 행을 개수가 비슷한 최대 네 버킷으로 나눈다. 계좌에 거래가 한 건이면 첫
 버킷만 생긴다. 동점 행도 다른 버킷으로 갈 수 있으므로 행별 할당을 재현할 수 있도록 `entry_id`를 보조 정렬 키로
-추가했다. [PostgreSQL 18 윈도우 함수](https://www.postgresql.org/docs/18/functions-window.html)
+추가했다.
+
+> **공식
+> 문서** [PostgreSQL 18 윈도우 함수 튜토리얼](https://www.postgresql.org/docs/18/tutorial-window.html) · [PostgreSQL 18 윈도우 프레임 문법](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS) · [PostgreSQL 18 윈도우 함수](https://www.postgresql.org/docs/18/functions-window.html) · [PostgreSQL 18 집계 함수](https://www.postgresql.org/docs/18/functions-aggregate.html#FUNCTIONS-ORDEREDSET-TABLE) · [PostgreSQL 18 윈도우에서 사용할 수 있는 집계](https://www.postgresql.org/docs/18/functions-window.html)

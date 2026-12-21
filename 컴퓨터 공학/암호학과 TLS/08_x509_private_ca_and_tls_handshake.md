@@ -11,9 +11,6 @@ X.509 인증서에는 주체의 공개키, 발급자, 유효 기간, 확장 필�
 
 ![서버와 중간 CA 인증서는 클라이언트가 이미 신뢰하는 루트로 이어진다. 경로를 확인한 뒤 서버 인증서의 SAN이 기대한 서비스 이름과 일치하는지 확인한다.](image/03_certificate_path_validation_and_san_match.png)
 
-**공식
-문서** [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6) · [RFC 5280 §6 · 인증 경로 검증](https://www.rfc-editor.org/rfc/rfc5280.html#section-6) · [RFC 9846 §4.4 · 인증 메시지](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4) · [RFC 5280 §4.1 · 인증서의 필드와 서명 대상](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1) · [RFC 9846 §4.4.2 · 인증서 목록](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.2)
-
 ## 2. 발급자 서명과 접속 이름을 따로 검증하기
 
 3절에서 발급할 `server.pem`은 루트가 직접 서명한 리프 인증서다. 아래 검증기는 두 파일을 읽고 **루트 공개키로 리프의 서명 하나**를 검사한다. 발급자 인증서는 첫 번째 인자, 검증할 리프는 두 번째
@@ -39,9 +36,6 @@ openssl verify -CAfile root.pem -purpose sslserver \
 ```
 
 ![사설 루트가 서명한 동일한 서버 인증서도 기대 이름이 localhost이면 성공하고 other.example이면 이름 검증에 실패한다.](image/08_chain_and_hostname_verification.png)
-
-**공식
-문서** [Ruby OpenSSL · Certificate#verify](https://docs.ruby-lang.org/en/2.6.0/OpenSSL/X509/Certificate.html#method-i-verify) · [RFC 5280 §4.1 · 인증서의 필드와 서명 대상](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1) · [OpenSSL 3.6 · verify](https://docs.openssl.org/3.6/man1/openssl-verify/) · [RFC 5280 §6 · 인증 경로 검증](https://www.rfc-editor.org/rfc/rfc5280.html#section-6) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6)
 
 ## 3. 사설 루트 CA에서 localhost 인증서를 발급하고 HTTPS 요청 보내기
 
@@ -92,9 +86,6 @@ printf 'GET / HTTP/1.0\r\nHost: localhost\r\n\r\n' | \
     -CAfile root.pem -verify_hostname localhost -verify_return_error -tls1_3 -quiet
 ```
 
-**공식
-문서** [OpenSSL 3.6 · req](https://docs.openssl.org/3.6/man1/openssl-req/) · [RFC 5280 §4.2 · CA 제약 및 키 용도](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2) · [OpenSSL 3.6 · x509](https://docs.openssl.org/3.6/man1/openssl-x509/) · [OpenSSL 3.6 · s_server](https://docs.openssl.org/3.6/man1/openssl-s_server/) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/)
-
 ## 4. TLS 1.3 최초 핸드셰이크를 네 단계로 읽기
 
 아래 그림은 임시 (EC)DHE 키 합의와 서버 인증서를 쓰는 최초 연결을 네 단계로 묶은 것이다. 세션 재개, 0-RTT, 재시도, 클라이언트 인증은 생략했다. 그림의 한 화살표에는 여러 TLS 메시지가 들어갈 수
@@ -114,5 +105,5 @@ printf 'GET / HTTP/1.0\r\nHost: localhost\r\n\r\n' | \
 4. **클라이언트가 확인을 마친다.** 클라이언트도 자신의 `Finished`를 보낸 뒤 애플리케이션 트래픽 키로 보호한 HTTP 요청을 보낸다. TLS 레코드는 방향별 키와 AEAD를 사용한다. 이 단계에서
    서버의 인증서 개인키로 HTTP 본문을 복호화하는 과정은 없다.
 
-**공식
-문서** [RFC 9846 §2 · 프로토콜 개요](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §4.1.2 · ClientHello](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.1.2) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/) · [RFC 9846 §7.1 · 키 스케줄](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1) · [RFC 9846 §4.4 · 인증 메시지](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4) · [RFC 5280 §4.1 · 인증서의 필드와 서명 대상](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1) · [RFC 9846 §5.2 · TLS 레코드 보호](https://www.rfc-editor.org/rfc/rfc9846.html#section-5.2)
+> **공식
+> 문서** [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6) · [RFC 5280 §6 · 인증 경로 검증](https://www.rfc-editor.org/rfc/rfc5280.html#section-6) · [RFC 9846 §4.4 · 인증 메시지](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4) · [RFC 5280 §4.1 · 인증서의 필드와 서명 대상](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1) · [RFC 9846 §4.4.2 · 인증서 목록](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.4.2) · [Ruby OpenSSL · Certificate#verify](https://docs.ruby-lang.org/en/2.6.0/OpenSSL/X509/Certificate.html#method-i-verify) · [OpenSSL 3.6 · verify](https://docs.openssl.org/3.6/man1/openssl-verify/) · [OpenSSL 3.6 · req](https://docs.openssl.org/3.6/man1/openssl-req/) · [RFC 5280 §4.2 · CA 제약 및 키 용도](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2) · [OpenSSL 3.6 · x509](https://docs.openssl.org/3.6/man1/openssl-x509/) · [OpenSSL 3.6 · s_server](https://docs.openssl.org/3.6/man1/openssl-s_server/) · [OpenSSL 3.6 · s_client](https://docs.openssl.org/3.6/man1/openssl-s_client/) · [RFC 9846 §2 · 프로토콜 개요](https://www.rfc-editor.org/rfc/rfc9846.html#section-2) · [RFC 9846 §4.1.2 · ClientHello](https://www.rfc-editor.org/rfc/rfc9846.html#section-4.1.2) · [RFC 9846 §7.1 · 키 스케줄](https://www.rfc-editor.org/rfc/rfc9846.html#section-7.1) · [RFC 9846 §5.2 · TLS 레코드 보호](https://www.rfc-editor.org/rfc/rfc9846.html#section-5.2)

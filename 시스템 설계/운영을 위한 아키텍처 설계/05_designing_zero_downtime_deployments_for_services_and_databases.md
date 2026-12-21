@@ -149,7 +149,7 @@
 
 - 카나리의 오류가 보이지 않아도 요청 수나 관찰 시간이 부족하면 안전하다고 판단하기 어렵다. 주요 작업이 실제로 수행됐는지도 확인한다.
 - 비교할 지표, 관찰 구간과 중단 기준은 배포 전에 정한다. 고정된 카나리 비율이나 공통 임계값을 모든 서비스에 적용하지 않는다.
-- 사용자 여정의 성공 조건과 지표 정의는 [SLI·SLO·Error Budget 문서](01_managing_reliability_with_slis_slos_and_error_budgets.md)를, 서비스·자원 지표의 조합은 [모니터링 접근 비교 문서](04_comparing_monitoring_approaches_and_applying_them_in_practice.md)를 참고한다.
+- 사용자 여정의 성공 조건과 이를 확인할 서비스·자원 지표를 정한다.
 
 ### 기능 토글로 배포와 기능 공개를 나눈다
 

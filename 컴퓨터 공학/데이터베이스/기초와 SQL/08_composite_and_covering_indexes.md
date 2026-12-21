@@ -13,9 +13,11 @@
 | `warehouse_id IN (7, 8, 9) AND status = 'delayed'` | 정수 창고 번호 7~9는 위와 같은 집합이다. 창고별로 상태까지 고정한 세 구간을 탐색할 수 있다. |
 | `shipped_at >= ...` | 대상 시각의 키가 창고와 상태 구간마다 흩어진다. |
 
-앞 두 열을 동등 조건으로 고정하면 같은 인덱스의 시각 순서로 `ORDER BY shipped_at DESC`를 처리할 수 있다. 여러 창고가 대상이면 각 창고의 시각 순서를 전체 결과에 맞게 합치는 처리가 필요할 수 있다. [복합 인덱스와 왼쪽 접두어](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [ORDER BY와 인덱스 순서](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html)
+앞 두 열을 동등 조건으로 고정하면 같은 인덱스의 시각 순서로 `ORDER BY shipped_at DESC`를 처리할 수 있다. 여러 창고가 대상이면 각 창고의 시각 순서를 전체 결과에 맞게 합치는 처리가 필요할
+수 있다.
 
-MySQL 옵티마이저는 선행 열에 조건이 없을 때에도 요건과 비용에 따라 선행 키의 고유 값을 순회하며 범위를 읽는 Skip Scan을 선택할 수 있다. MySQL `EXPLAIN`의 `Extra`에서 `Using index for skip scan`은 이 접근을 나타낸다. [MySQL의 복합 범위와 Skip Scan](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)
+MySQL 옵티마이저는 선행 열에 조건이 없을 때에도 요건과 비용에 따라 선행 키의 고유 값을 순회하며 범위를 읽는 Skip Scan을 선택할 수 있다. MySQL `EXPLAIN`의 `Extra`에서
+`Using index for skip scan`은 이 접근을 나타낸다.
 
 ## 2. 실습 · 복합 인덱스 생성과 실행 계획
 
@@ -57,13 +59,15 @@ CREATE INDEX idx09_shipments_lookup
 ANALYZE TABLE db2_idx09_shipments;
 ```
 
-옵티마이저는 인덱스 탐색, 행 조회, 정렬 등의 예상 비용을 비교한다. 대상 행이 많거나 테이블이 작으면 테이블 전체 스캔이 더 저렴할 수 있다. 접근 방식은 데이터 분포, 필요한 열, 통계와 비용 모델에 따라 달라진다. MySQL의 `ANALYZE TABLE`로 키 분포 통계를 갱신하고, 다음 절에서 같은 조회의 `key`, `rows`, `Extra`를 다시 본다. [MySQL의 테이블 전체 스캔과 옵티마이저](https://dev.mysql.com/doc/refman/8.4/en/table-scan-avoidance.html) · [ANALYZE TABLE](https://dev.mysql.com/doc/refman/8.4/en/analyze-table.html)
+옵티마이저는 인덱스 탐색, 행 조회, 정렬 등의 예상 비용을 비교한다. 대상 행이 많거나 테이블이 작으면 테이블 전체 스캔이 더 저렴할 수 있다. 접근 방식은 데이터 분포, 필요한 열, 통계와 비용 모델에 따라
+달라진다. MySQL의 `ANALYZE TABLE`로 키 분포 통계를 갱신하고, 다음 절에서 같은 조회의 `key`, `rows`, `Extra`를 다시 본다.
 
 ## 3. 커버링 여부를 같은 조회로 비교하기
 
 조건을 검사하고 결과를 반환하는 데 필요한 값을 모두 인덱스에서 얻을 수 있으면 그 인덱스가 조회를 커버한다. 별도 행 조회를 줄이면 인덱스 순서와 행 저장 순서가 달라 여러 페이지에 접근하는 비용도 줄일 수 있다. 커버링 여부는 인덱스와 쿼리의 조합으로 결정되며, 실제 접근 방식은 실행 계획에서 확인한다.
 
-실습에서는 `warehouse_id`, `status`, `shipped_at`을 복합 인덱스에 명시했다. InnoDB는 보조 인덱스에 기본 키도 저장하므로 `shipment_id`도 여기서 읽을 수 있다. 이는 InnoDB의 저장 방식에 따른 결과다. [InnoDB 보조 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
+실습에서는 `warehouse_id`, `status`, `shipped_at`을 복합 인덱스에 명시했다. InnoDB는 보조 인덱스에 기본 키도 저장하므로 `shipment_id`도 여기서 읽을 수 있다. 이는
+InnoDB의 저장 방식에 따른 결과다.
 
 ```sql
 EXPLAIN FORMAT=TRADITIONAL
@@ -98,7 +102,7 @@ LIMIT 3;
 | `Using index condition` | 인덱스에서 검사할 수 있는 조건을 먼저 적용하고, 통과한 후보의 전체 행을 읽는다. |
 | `Using filesort` | 인덱스에서 읽은 순서와 별도로 정렬한다. |
 
-MySQL에서 실행 비용을 비교할 때는 `EXPLAIN ANALYZE`로 조회를 실제 실행해 예상 행 수와 실측 행 수를 함께 볼 수 있다. [EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [Index Condition Pushdown](https://dev.mysql.com/doc/refman/8.4/en/index-condition-pushdown-optimization.html) · [EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+MySQL에서 실행 비용을 비교할 때는 `EXPLAIN ANALYZE`로 조회를 실제 실행해 예상 행 수와 실측 행 수를 함께 볼 수 있다.
 
 ![복합 키의 왼쪽 접두어에 따른 범위 탐색과 커버링·ICP 비교](image/08_sql_composite_prefix_and_covering.png)
 
@@ -108,6 +112,11 @@ MySQL에서 실행 비용을 비교할 때는 `EXPLAIN ANALYZE`로 조회를 실
 
 반복되는 필터, 조인 키, 정렬 순서에서 후보를 고른다. 예제처럼 특정 창고와 상태를 고정하는 조회에서는 동등 조건의 열을 앞에, 시각 범위나 정렬에 쓰는 열을 뒤에 둔다. 창고 없이 상태만 자주 찾거나 창고 전체의 최신 출고가 중요하면 해당 조회 패턴을 별도로 검토한다.
 
-값 종류가 적은 상태 열은 단독 인덱스에서 많은 행이 같은 키로 모일 수 있다. 창고와 함께 조회하는 경우에는 복합 인덱스 안에서 상태 열이 읽는 범위를 줄일 수 있다. MySQL의 `SHOW INDEX`에서 `Cardinality`는 고유 값 수의 추정치다. [SHOW INDEX의 Cardinality](https://dev.mysql.com/doc/refman/8.4/en/show-index.html)
+값 종류가 적은 상태 열은 단독 인덱스에서 많은 행이 같은 키로 모일 수 있다. 창고와 함께 조회하는 경우에는 복합 인덱스 안에서 상태 열이 읽는 범위를 줄일 수 있다. MySQL의 `SHOW INDEX`에서
+`Cardinality`는 고유 값 수의 추정치다.
 
-반환 열을 추가하면 일부 조회가 커버링된다. 그만큼 인덱스 항목이 커져 더 많은 페이지를 쓰고, 인덱스에 반영해야 하는 쓰기 작업의 비용이 늘 수 있다. 인덱스를 정리할 때는 전체 조회 패턴과 제약 조건을 확인하고, 읽기 개선과 쓰기 비용을 함께 비교한다. [MySQL의 인덱스 사용 방식](https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html)
+반환 열을 추가하면 일부 조회가 커버링된다. 그만큼 인덱스 항목이 커져 더 많은 페이지를 쓰고, 인덱스에 반영해야 하는 쓰기 작업의 비용이 늘 수 있다. 인덱스를 정리할 때는 전체 조회 패턴과 제약 조건을 확인하고,
+읽기 개선과 쓰기 비용을 함께 비교한다.
+
+> **공식
+> 문서** [복합 인덱스와 왼쪽 접두어](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [ORDER BY와 인덱스 순서](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [MySQL의 복합 범위와 Skip Scan](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [MySQL의 테이블 전체 스캔과 옵티마이저](https://dev.mysql.com/doc/refman/8.4/en/table-scan-avoidance.html) · [ANALYZE TABLE](https://dev.mysql.com/doc/refman/8.4/en/analyze-table.html) · [InnoDB 보조 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [Index Condition Pushdown](https://dev.mysql.com/doc/refman/8.4/en/index-condition-pushdown-optimization.html) · [EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [범위 최적화](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [ICP](https://dev.mysql.com/doc/refman/8.4/en/index-condition-pushdown-optimization.html) · [SHOW INDEX의 Cardinality](https://dev.mysql.com/doc/refman/8.4/en/show-index.html) · [MySQL의 인덱스 사용 방식](https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html)

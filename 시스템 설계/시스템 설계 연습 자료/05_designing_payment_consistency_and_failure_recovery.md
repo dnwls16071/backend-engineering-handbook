@@ -75,9 +75,11 @@
 - PG 모의 환경이 실제 계약의 멱등·조회·콜백 동작을 재현하는지 확인하고 차이를 기록한다.
 - PG의 멱등·조회 보장이 필수 조건을 충족하는지 채택 전에 확인한다. 운영 중 합의한 복구 기준을 넘으면 재조회 용량과 사용자 안내·운영 절차를 재검토한다.
 
-## 7. 관련 문서
+## 7. 설계 검토 항목
 
-- [선착순 예매: 좌석 선점과 만료 경계 설계하기](04_designing_seat_holds_and_expiration_for_first_come_first_served_booking.md): 결제 시작과 좌석 만료가 경합할 때의 상태 전이를 설명한다.
-- [Saga: 긴 트랜잭션을 나누고 보상하는 방법](../아키텍처%20패턴/04_saga_pattern.md): 이미 확정된 단계의 효과를 취소·환불 같은 업무 작업으로 상쇄하는 방식을 설명한다.
-- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../아키텍처%20품질%20속성/03_defining_measurable_quality_goals_and_scenarios.md): 복구 시간과
-  정합성 조건을 검증 가능한 형태로 정하는 방법을 설명한다.
+- 결제 시작과 좌석 만료가 경합할 때의 상태 전이를 확인한다.
+- 이미 확정된 단계의 효과를 취소나 환불로 상쇄할 수 있는지 확인한다.
+- 복구 시간과 데이터 정합성 조건을 검증할 기준을 정한다.
+
+> **공식
+> 문서** [같은 의도를 식별하는 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [결제 상태 조회 API의 예](https://docs.stripe.com/api/payment_intents/retrieve)

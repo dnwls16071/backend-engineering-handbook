@@ -43,8 +43,6 @@ M/M/1에서 사용률 ρ는 워커가 처리에 쓰는 시간의 비율이다. �
 
 ![가상 부하 시험에서 두 목표를 충족한 최대 요청률은 초당 1,500건이다. 요청률을 초당 2,000건에서 2,500건으로 높이면 정상 처리량은 초당 1,800건으로 유지되고 p99는 2,000 ms에서 1,900 ms로 줄지만 오류율은 10%에서 28%로 오른다.](image/06_load_test_throughput_latency_errors.png)
 
-[Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [Google SRE · 지연·트래픽·오류·포화](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
-
 ## 4. 사용률, 포화, 병목을 구분한다
 
 | 용어   | 확인할 질문                                         | 지표 예시                                                             |
@@ -70,3 +68,6 @@ CPU 1분 평균은 짧은 급증을 가릴 수 있다. 스레드 풀의 작업 �
 ![요청당 연결을 한 번 쓰고 평균 점유 시간이 11 ms라고 가정하면 초당 1,500건에는 평균 16.5개, 초당 2,000건에는 평균 22개가 필요하다. 풀 크기가 20개일 때 초당 2,000건 단계의 획득 대기 p95는 280 ms였다.](image/06_connection_pool_capacity.png)
 
 [John D. C. Little · 리틀의 법칙 원문](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf) · [Brendan Gregg · USE Method](https://www.brendangregg.com/usemethod.html)
+
+> **공식
+> 문서** [Google Cloud · 백엔드 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [Google SRE · 지연·트래픽·오류·포화](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)

@@ -1,7 +1,7 @@
 # Operating a Multi-Broker Kafka Cluster
 
 Kafka 4.3.2의 3노드 KRaft 클러스터에서 컨트롤러 쿼럼과 파티션 복제를 각각 관찰한다. 브로커 한 대를 중지하고 리더가 바뀐 뒤에도 생산과 소비가 이어지는지
-확인한다. [01번 클러스터 기초](01_apache_kafka_cluster_and_log_fundamentals.md)
+확인한다.
 
 ## 1. 컨트롤러와 파티션 리더
 
@@ -17,9 +17,6 @@ Kafka 3.x의 ZooKeeper 모드를 점검하려면 `zookeeper-shell.sh <호스트>
 `kafka-metadata-quorum.sh`로 컨트롤러를, `kafka-topics.sh --describe`로 파티션 상태를 확인한다.
 
 ![컨트롤러와 파티션 리더 · 토픽과 파티션 구성 요청. 레코드의 쓰기·읽기는 브로커가 처리.](image/25_controller_metadata_and_partition_leader.png)
-
-**공식
-문서** [Apache Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/) · [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/#replication) · [Apache Kafka 3.9.2 · ZooKeeper 경로](https://github.com/apache/kafka/blob/3.9.2/core/src/main/scala/kafka/zk/ZkData.scala) · [Apache Kafka · 4.0 업그레이드](https://kafka.apache.org/40/getting-started/upgrade/)
 
 ## 2. 3노드 실습 환경 시작하기
 
@@ -107,9 +104,6 @@ kcli kafka-topics.sh --describe --topic orders.replicated.v1
 
 ![3노드 실습 환경 시작하기 · 같은 클러스터 ID로 실습 노드 시작. 복제된 토픽을 만들고 리더·ISR 조회.](image/25_bootstrap_three_broker_lab.png)
 
-**공식
-문서** [Apache Kafka 4.3.2 · 3노드 Docker 예제](https://github.com/apache/kafka/blob/4.3.2/docker/examples/docker-compose-files/cluster/combined/plaintext/docker-compose.yml) · [Apache Kafka · Listener Configuration](https://kafka.apache.org/43/security/listener-configuration/) · [Apache Kafka · Static versus Dynamic KRaft Quorums](https://kafka.apache.org/43/operations/kraft/#static-versus-dynamic-kraft-quorums) · [Apache Kafka · Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka 4.3.2 · TopicCommand](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/TopicCommand.java)
-
 ## 3. 브로커 중지 전후의 ISR 비교
 
 ISR은 리더와 복제를 따라가는 동기 복제본의 집합이다. `acks=all`은 현재 ISR 전체의 복제를 기다리고, `min.insync.replicas=2`는 쓰기를 받아들일 최소 ISR 수를 정한다. 이
@@ -144,9 +138,6 @@ kcli kafka-topics.sh --describe --topic orders.replicated.v1
 
 ![브로커 중지 전후의 ISR 비교 · 중지 전 리더·복제본·ISR 확인. 리더 변화와 ISR 축소를 다시 조회.](image/25_compare_isr_before_after_broker_stop.png)
 
-**공식
-문서** [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#min.insync.replicas) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#acks) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class) · [Apache Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/) · [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/#replication)
-
 ## 4. 리더 선출과 ELR
 
 - **선호 리더 선출**은 첫 번째로 배치된 복제본이 ISR에 복귀한 뒤 리더를 원래 배치로 되돌린다. 실습은 자동 리밸런싱을 꺼 두었으므로 파티션 0에서 수동 선출 전후를 비교할 수 있다.
@@ -169,5 +160,5 @@ Kafka 4.3.2에서 브로커 3을 중지하자 파티션 0의 리더가 브로커
 
 ![리더 선출과 ELR · 리더 변경이 필요한 상태 감지. ELR 사용 시 후보 자격과 복제 상태를 함께 확인.](image/25_eligible_leader_replicas.png)
 
-**공식
-문서** [Apache Kafka · Balancing Leadership](https://kafka.apache.org/43/operations/basic-kafka-operations/#balancing-leadership) · [Apache Kafka · Eligible Leader Replicas](https://kafka.apache.org/43/operations/eligible-leader-replicas/) · [Apache Kafka 4.3.2 · TopicCommand](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/TopicCommand.java) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#unclean.leader.election.enable) · [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/#replication)
+> **공식
+> 문서** [Apache Kafka · KRaft](https://kafka.apache.org/43/operations/kraft/) · [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/#replication) · [Apache Kafka 3.9.2 · ZooKeeper 경로](https://github.com/apache/kafka/blob/3.9.2/core/src/main/scala/kafka/zk/ZkData.scala) · [Apache Kafka · 4.0 업그레이드](https://kafka.apache.org/40/getting-started/upgrade/) · [Apache Kafka 4.3.2 · 3노드 Docker 예제](https://github.com/apache/kafka/blob/4.3.2/docker/examples/docker-compose-files/cluster/combined/plaintext/docker-compose.yml) · [Apache Kafka · Listener Configuration](https://kafka.apache.org/43/security/listener-configuration/) · [Apache Kafka · Static versus Dynamic KRaft Quorums](https://kafka.apache.org/43/operations/kraft/#static-versus-dynamic-kraft-quorums) · [Apache Kafka · Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka 4.3.2 · TopicCommand](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/TopicCommand.java) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#min.insync.replicas) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#acks) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class) · [Apache Kafka · Balancing Leadership](https://kafka.apache.org/43/operations/basic-kafka-operations/#balancing-leadership) · [Apache Kafka · Eligible Leader Replicas](https://kafka.apache.org/43/operations/eligible-leader-replicas/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#unclean.leader.election.enable)

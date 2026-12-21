@@ -15,9 +15,6 @@ Hash는 Redis 키 하나 아래에 필드와 값을 저장한다. 세션 ID를 �
 
 ![세션 ID로 Hash 키를 선택하고 사용자 ID와 권한을 기록한 뒤 단일 필드 조회와 전체 조회를 비교하는 흐름](image/10_session_hash_field_reads_and_updates.png)
 
-**공식
-문서** [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/) · [HSET](https://redis.io/docs/latest/commands/hset/) · [HGET](https://redis.io/docs/latest/commands/hget/) · [HGETALL](https://redis.io/docs/latest/commands/hgetall/)
-
 ## 2. 서버가 두 대일 때 로컬 세션에서 생기는 문제
 
 브라우저는 로그인 응답에서 받은 세션 ID를 쿠키에 담아 이후 요청에 보낸다. 같은 도메인에서 로드 밸런서가 요청을 분산한다고 가정한다.
@@ -31,9 +28,6 @@ Hash는 Redis 키 하나 아래에 필드와 값을 저장한다. 세션 ID를 �
 공유 Redis를 쓰는 서버들은 같은 저장소와 세션 네임스페이스를 사용한다. 브라우저가 같은 서비스의 요청에 쿠키를 보낼 수 있도록 쿠키 이름과 경로 정책도 맞춘다.
 
 ![서버 A에서 발급한 세션 쿠키를 서버 B로 보냈을 때 로컬 메모리와 Redis 공유 저장소의 응답 차이](image/10_local_vs_shared_session_between_servers.png)
-
-**공식
-문서** [Redis Session Store](https://redis.io/docs/latest/develop/use-cases/session-store/) · [Spring Session의 쿠키와 HttpSession](https://docs.spring.io/spring-session/reference/guides/boot-redis.html)
 
 ## 3. Redis CLI로 세션 생성, 조회, 로그아웃 재현하기
 
@@ -67,9 +61,6 @@ HGET lab:session:demo-42 user_id
 
 실제 로그인에서는 새로 발급한 예측하기 어려운 세션 ID를 사용한다. HTTPS 서비스는 쿠키의 `Secure`와 `HttpOnly`를 사용하고, 인증 흐름에 맞춰 `SameSite`를 정한다.
 
-**공식
-문서** [Redis 공식 문서](https://redis.io/docs/latest/develop/use-cases/session-store/) · [MULTI/EXEC](https://redis.io/docs/latest/develop/using-commands/transactions/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/) · [HGET](https://redis.io/docs/latest/commands/hget/) · [OWASP 세션 수명과 쿠키 속성](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
-
 ## 4. Spring Boot에서 Redis 세션 사용하기
 
 Spring Boot 4.x의 Servlet 웹 애플리케이션에 아래 의존성을 추가한다. Spring Session은 애플리케이션이 사용하는 `HttpSession`을 Redis에 저장하고, 자체 규칙에 따라 저장
@@ -96,5 +87,5 @@ spring.session.timeout=30m
 
 ![같은 Redis로 설정한 두 Spring Boot 서버에서 로그인 쿠키를 교차 사용하고 로그아웃 뒤 기존 세션이 무효화되는지 확인하는 흐름](image/10_spring_session_shared_login_and_logout.png)
 
-**공식
-문서** [Spring Boot의 Spring Session 자동 구성](https://docs.spring.io/spring-boot/reference/web/spring-session.html) · [Spring Boot 4.0 설정 속성](https://docs.spring.io/spring-boot/4.0/appendix/application-properties/) · [Spring Session의 쿠키와 HttpSession](https://docs.spring.io/spring-session/reference/guides/boot-redis.html)
+> **공식
+> 문서** [Redis Hashes](https://redis.io/docs/latest/develop/data-types/hashes/) · [HSET](https://redis.io/docs/latest/commands/hset/) · [HGET](https://redis.io/docs/latest/commands/hget/) · [HGETALL](https://redis.io/docs/latest/commands/hgetall/) · [Redis Session Store](https://redis.io/docs/latest/develop/use-cases/session-store/) · [Spring Session의 쿠키와 HttpSession](https://docs.spring.io/spring-session/reference/guides/boot-redis.html) · [Redis 공식 문서](https://redis.io/docs/latest/develop/use-cases/session-store/) · [MULTI/EXEC](https://redis.io/docs/latest/develop/using-commands/transactions/) · [EXPIRE](https://redis.io/docs/latest/commands/expire/) · [OWASP 세션 수명과 쿠키 속성](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) · [Spring Boot의 Spring Session 자동 구성](https://docs.spring.io/spring-boot/reference/web/spring-session.html) · [Spring Boot 4.0 설정 속성](https://docs.spring.io/spring-boot/4.0/appendix/application-properties/)

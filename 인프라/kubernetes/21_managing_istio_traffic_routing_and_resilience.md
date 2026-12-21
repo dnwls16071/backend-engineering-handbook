@@ -7,16 +7,13 @@
 해석되므로 서비스 FQDN을 확인한다. 외부 진입점과 메시 내부 요청 중 어디에 규칙을 적용할지도 `spec.gateways`에서 확인한다.
 
 Istio 설정을 승인된 사용자에게만 적용하려면 별도의 인증·인가 정책으로 접근을 제한한다. HTTP 헤더 매치는 요청의 라우팅 조건이며, 그 값을 보낸 사용자의 신원을 검증하는 역할은 인증 정책이
-맡는다. [Istio 보안](22_securing_istio_with_tls_mtls_and_jwt.md)에서 요청 인증과 인가를 이어서 본다.
+맡는다.
 
 요청 매치, 목적지 선택, 업스트림 정책 적용이 이어지는 순서다.
 
 ![일치 헤더가 있으면 VirtualService가 v2로 라우팅하고 다른 요청은 기본 라우트로 v1에 보낸다. DestinationRule은 각 서브셋을 구체화한다.](image/21_istio_route_match_subsets_and_upstream_policy.png)
 
 라우트 선택과 목적지 서브셋 정의가 연결되는 지점이다.
-
-**공식
-문서** [Istio · VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [Istio · DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [Istio · Traffic Management](https://istio.io/latest/docs/concepts/traffic-management/) · [Istio · Security](https://istio.io/latest/docs/concepts/security/)
 
 ## 2. Fault Injection과 프록시 로그로 장애 구간 확인하기
 
@@ -30,9 +27,6 @@ HTTP 응답 코드만으로 프록시가 만든 오류와 업스트림이 반환
 
 ![Fault Injection과 프록시 로그로 장애 구간 확인하기 · 실습 조건에 맞는 테스트 요청. 업스트림 호출 여부를 로그로 구분.](image/21_fault_injection_and_proxy_log.png)
 
-**공식
-문서** [Istio · VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [Istio · Fault Injection](https://istio.io/latest/docs/tasks/traffic-management/fault-injection/) · [Istio · Envoy Access Logs](https://istio.io/latest/docs/tasks/observability/logs/access-log/) · [Envoy 1.40 · Access log format](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/observability/access_log/usage) · [Istio · Debugging Envoy and Istiod](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/)
-
 ## 3. 가중치 기반 Traffic Shifting과 Argo Rollouts
 
 Istio의 가중 라우팅은 목적지마다 설정한 비율로 일치하는 요청을 분배한다. 예를 들어 stable에 90, canary에 10의 가중치를 둘 수 있다. ReplicaSet의 Pod 개수와 라우팅 가중치는 별도로
@@ -43,9 +37,6 @@ Service를 쓰고, Subset-level은 하나의 Service와 `DestinationRule`의 서
 필드를 동기화하는 구성이라면 컨트롤러 간 가중치 소유권을 명확히 한다.
 
 ![가중치 기반 Traffic Shifting과 Argo Rollouts · 배포 단계별 가중치 반영. 상태를 검증하고 다음 전환 단계 결정.](image/21_weighted_traffic_shift_with_rollouts.png)
-
-**공식
-문서** [Istio · VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [Istio · Traffic Shifting](https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/) · [Argo Rollouts · Istio traffic management](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/) · [Argo Rollouts · Integrating with GitOps](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/#integrating-with-gitops)
 
 ## 4. Circuit Breaking에서 연결 제한과 엔드포인트 퇴출 구분하기
 
@@ -59,5 +50,5 @@ Service를 쓰고, Subset-level은 하나의 Service와 `DestinationRule`의 서
 
 ![Circuit Breaking에서 연결 제한과 엔드포인트 퇴출 구분하기 · 동시 호출과 반복 오류를 각각 관찰. 연결 제한은 초과 호출을 제한하고 이상치 탐지는 대상을 일시 제외.](image/21_connection_limits_vs_endpoint_ejection.png)
 
-**공식
-문서** [Istio · DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [Envoy 1.40 · Circuit breaking](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/circuit_breaking) · [Istio · Circuit Breaking](https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/) · [Envoy 1.40 · Access log format](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/observability/access_log/usage)
+> **공식
+> 문서** [Istio · VirtualService](https://istio.io/latest/docs/reference/config/networking/virtual-service/) · [Istio · DestinationRule](https://istio.io/latest/docs/reference/config/networking/destination-rule/) · [Istio · Traffic Management](https://istio.io/latest/docs/concepts/traffic-management/) · [Istio · Security](https://istio.io/latest/docs/concepts/security/) · [Istio · Fault Injection](https://istio.io/latest/docs/tasks/traffic-management/fault-injection/) · [Istio · Envoy Access Logs](https://istio.io/latest/docs/tasks/observability/logs/access-log/) · [Envoy 1.40 · Access log format](https://www.envoyproxy.io/docs/envoy/v1.40.0/configuration/observability/access_log/usage) · [Istio · Debugging Envoy and Istiod](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/) · [Istio · Traffic Shifting](https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/) · [Argo Rollouts · Istio traffic management](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/) · [Argo Rollouts · Integrating with GitOps](https://argo-rollouts.readthedocs.io/en/stable/features/traffic-management/istio/#integrating-with-gitops) · [Envoy 1.40 · Circuit breaking](https://www.envoyproxy.io/docs/envoy/v1.40.0/intro/arch_overview/upstream/circuit_breaking) · [Istio · Circuit Breaking](https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/)

@@ -14,9 +14,6 @@
 
 ![상품과 필수 이력은 같은 트랜잭션으로 확정하고 실패해도 남길 시도 기록은 독립 트랜잭션으로 확정하는 비교](image/16_attempt_log_commit_policy.png)
 
-**공식
-문서** [Spring Framework 6.2 · REQUIRED와 REQUIRES_NEW](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html)
-
 ## 2. 별도 빈에 시도 기록 경계 두기
 
 아래 예제는 `catalog_registration_attempt`에 등록 시도를 한 번 기록한다. 해당 테이블에는 `request_id VARCHAR(64) PRIMARY KEY`와
@@ -51,16 +48,13 @@ public class CatalogAttemptWriter {
 
 ![상품 등록의 바깥 트랜잭션을 일시 중단하고 별도 빈의 REQUIRES_NEW 경계에서 시도 행을 저장해 커밋한다. 바깥을 재개한 뒤 상품 등록이 롤백돼도 독립 트랜잭션의 시도 기록은 남는다.](image/16_requires_new_attempt_commit.png)
 
-**공식
-문서** [Spring Framework 6.2 · 트랜잭션 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html)
-
 ## 3. 커밋 후에 실행할 작업 구분하기
 
 상품 등록이 커밋된 뒤에만 알림을 보내야 한다면 `@TransactionalEventListener`의 `AFTER_COMMIT` 단계에 처리기를 연결할 수 있다. 전송할 이벤트도 상품과 함께 영속 저장해야 한다면
 같은 트랜잭션에 아웃박스 행을 저장하고 별도 발행 작업에서
-처리한다. [트랜잭셔널 아웃박스](<../../시스템 설계/시스템 설계 연습 자료/06_publishing_events_reliably_with_the_transactional_outbox_pattern.md>)
+처리한다.
 
 ![상품 등록 트랜잭션에서 이벤트를 발행하면 AFTER_COMMIT 리스너가 성공적으로 커밋된 뒤 실행되는 흐름](image/16_transaction_after_commit_event.png)
 
-**공식
-문서** [Spring Framework 6.2 · 트랜잭션에 연결된 이벤트](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/event.html)
+> **공식
+> 문서** [Spring Framework 6.2 · REQUIRED와 REQUIRES_NEW](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 · 트랜잭션 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 · 트랜잭션에 연결된 이벤트](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/event.html)

@@ -1,7 +1,6 @@
 # Second Brain과 Codex
 
-[2번 문서](<../컨텍스트 엔지니어링/02_context_engineering_for_codex.md>)에서는 작업에 필요한 근거를 Codex의 컨텍스트에 넣는 시점을 다뤘다. 이 문서에서는 그
-근거를 여러 작업에서 다시 찾아 쓰도록
+Codex가 작업에 필요한 근거를 여러 작업에서 다시 찾아 쓰도록
 저장하고 갱신하는 방법을 다룬다.
 
 ## 1. Second Brain이란?
@@ -11,9 +10,6 @@ Second Brain은 배운 내용과 그 출처를 기록하고, 필요한 때에 �
 
 개발자의 Second Brain에는 결제 팀이 특정 재시도 정책을 선택한 이유, 장애 대응 과정에서 확인한 증상, 반복해서 쓰는 검증 절차처럼 나중에 판단을 돕는 내용을 남긴다. Codex에는 작업에 관련된 문서와
 원본의 위치를 알려 준다. 다음 세션에서 같은 질문이 나오면 이전 채팅을 뒤지는 대신 문서와 현재 코드에서 근거를 확인할 수 있다.
-
-**공식
-문서** [Tiago Forte · Building a Second Brain](https://fortelabs.com/blog/basboverview/) · [OpenAI · Codex-maxxing for long-running work, Memory](https://cdn.openai.com/pdf/8a9f00cf-d379-4e20-b06f-dd7ba5196a11/OAI_WhitePaper_Codex-maxxing26.pdf#page=11)
 
 ## 2. Andrej Karpathy가 공개한 LLM Wiki 구축법
 
@@ -26,9 +22,6 @@ Karpathy는 공개 Gist에서 원본이 추가될 때 LLM이 연결된 Markdown 
 
 Karpathy가 제안한 운영은 **Ingest → Query → Lint**다. Ingest에서는 원본을 읽어 관련 페이지와 색인을 갱신한다. Query에서는 필요한 페이지를 찾아 출처와 함께 답하고, 재사용할
 만한 분석은 원문을 연결해 위키에 남긴다. Lint에서는 오래된 주장, 출처 충돌, 끊긴 연결과 고립된 문서를 찾는다. 위키를 검색 결과의 요약으로 활용하고, 버전이나 적용 범위가 중요한 답은 원본까지 확인한다.
-
-**공식
-문서** [Andrej Karpathy · LLM Wiki 원문](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
 
 ## 3. 빅테크 기업들은 어떤 지식을 남기는가?
 
@@ -43,9 +36,6 @@ Karpathy가 제안한 운영은 **Ingest → Query → Lint**다. Ingest에서�
 백엔드 팀은 이 패턴을 요구사항과 결정 근거, API·데이터 계약, 런북, 회귀 테스트, 미결 과제로 옮길 수 있다. 예를 들어 장애 회고는 사건 기록으로 보존하고, 검증된 대응 절차의 변경은 담당 서비스의 런북에
 반영한다.
 
-**공식
-문서** [Amazon · 2024 Letter to Shareholders](https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2024-letter-to-shareholders) · [Google SRE · Postmortem Culture](https://sre.google/workbook/postmortem-culture/) · [Anthropic · How Anthropic teams use Claude Code, Security Engineering](https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf) · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [OpenAI · Codex-maxxing for long-running work, Memory](https://cdn.openai.com/pdf/8a9f00cf-d379-4e20-b06f-dd7ba5196a11/OAI_WhitePaper_Codex-maxxing26.pdf#page=11)
-
 ## 4. 필요한 정보가 자동으로 쌓이게 하려면?
 
 이미 결정을 기록하는 업무 흐름을 수집 시점으로 삼는다. 예를 들어 동작이나 운영 절차를 바꾼 PR이 병합됐을 때, 설계 결정이 승인됐을 때, 장애 회고가 확정됐을 때 문서 갱신 후보를 만든다.
@@ -57,12 +47,9 @@ Karpathy가 제안한 운영은 **Ingest → Query → Lint**다. Ingest에서�
 Codex에서는 같은 입력으로 문서 초안을 일관되게 만들 수 있게 `SKILL.md`에 수집 규칙을 적는다. 워크플로가 안정되면 ChatGPT 데스크톱 앱의 예약 작업으로 로컬 프로젝트나 전용 Git
 worktree에서 반복할 수 있다. 로컬 파일이 필요한 예약 작업은 컴퓨터와 앱이 실행 중이어야 한다. PR 병합 시점에 바로 수집해야 하는 팀은 GitHub Actions의 병합 이벤트 예시를 참고할 수 있다.
 
-**공식
-문서** [Andrej Karpathy · LLM Wiki, Operations](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw) · [Anthropic · Building always-on agents, Event inbox](https://claude.com/resources/articles/building-always-on-agents) · [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills) · [OpenAI · Scheduled tasks](https://learn.chatgpt.com/docs/automations) · [GitHub · Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#running-your-pull_request-workflow-when-a-pull-request-merges)
-
 ## 5. Second Brain을 잘못 쓰면 AI 품질이 떨어진다
 
-[Context Rot](<../컨텍스트 엔지니어링/02_context_engineering_for_codex.md>) 실험처럼 정답과 비슷한 방해 자료가 늘면 모델이 필요한 근거를 고르기 어려워질 수
+Context Rot 실험처럼 정답과 비슷한 방해 자료가 늘면 모델이 필요한 근거를 고르기 어려워질 수
 있다. Gloaguen 등의 코딩 에이전트
 평가에서도 저장소 지침 파일을 추가했을 때 실험 전반에서 작업 성공률 향상이 일반적으로 나타나지 않았고, 추론 비용은 평균 20% 넘게 증가했다. 이 수치는 해당 실험의 저장소 지침 파일 비교 결과다.
 
@@ -72,9 +59,6 @@ worktree에서 반복할 수 있다. 로컬 파일이 필요한 예약 작업은
 
 팀에서 반복하는 질문으로 위키 사용 전후를 비교한다. 근거가 실제 답을 지지하는지, 최신 규칙과 이전 규칙을 구별하는지, 자료가 부족할 때 판단을 보류하는지 확인한다. 자주 틀리는 질문은 검색 순위와 원문의 최신
 상태부터 점검한다.
-
-**공식
-문서** [Chroma · Context Rot](https://www.trychroma.com/research/context-rot) · [Gloaguen 외 · Evaluating AGENTS.md, v3](https://arxiv.org/abs/2602.11988v3) · [Wu 외 · LongMemEval](https://arxiv.org/abs/2410.10813) · [OpenAI · Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals)
 
 ## 6. Anthropic과 OpenAI의 사례로 보는 SSOT
 
@@ -89,9 +73,6 @@ worktree에서 반복할 수 있다. 로컬 파일이 필요한 예약 작업은
 예를 들어 결제 API의 멱등 계약은 승인된 설계 문서에 두고, 현재 배포에 적용됐는지는 배포 리비전과 테스트·관측 자료에서 확인한다. 위키 페이지에는 계약과 확인 위치를 연결하고, 검색 색인과 자동 메모리는 그
 근거를 다시 찾는 데 활용한다.
 
-**공식
-문서** [Anthropic · Building always-on agents](https://claude.com/resources/articles/building-always-on-agents) · [Anthropic · CLAUDE.md와 Auto memory](https://code.claude.com/docs/en/memory#claude-md-vs-auto-memory) · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [OpenAI · Memories](https://learn.chatgpt.com/docs/customization/memories)
-
 ## 7. 규모에 따른 Second Brain 확장법
 
 - **개인 또는 단일 저장소**. Markdown, 원본 링크, 주제 목록으로 시작한다. 파일명과 식별자를 아는 질문은 텍스트 검색으로 찾고, 자주 반복되는 질문부터 관련 문서를 연결한다.
@@ -102,9 +83,6 @@ worktree에서 반복할 수 있다. 로컬 파일이 필요한 예약 작업은
 
 확장 여부는 문서 개수보다 질문이 실패하는 이유로 판단한다. 현재 적용되는 근거가 검색되지 않으면 검색 방식을 바꾸고, 담당자 확인이 반복되면 소유권과 갱신 절차부터 정리한다. Karpathy는 소규모에서는 색인
 파일로 시작하고 위키가 커질 때 검색 도구를 붙이는 방식을 소개한다.
-
-**공식
-문서** [Andrej Karpathy · LLM Wiki, Indexing and Optional CLI tools](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw) · [GitHub · About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [OpenAI · Retrieval](https://developers.openai.com/api/docs/guides/retrieval) · [OpenAI · Company knowledge의 원본 접근 권한](https://help.openai.com/en/articles/12628342-company-knowledge-in-chatgpt)
 
 ## 8. 적용 예시 — Codex로 결정 기록 갱신하기
 
@@ -120,5 +98,5 @@ worktree에서 반복할 수 있다. 로컬 파일이 필요한 예약 작업은
 4. 결과는 문서 diff와 담당자가 확인할 질문으로 보여 줘.
 ```
 
-**공식
-문서** [OpenAI · Harness engineering, 문서 갱신 PR](https://openai.com/index/harness-engineering/) · [OpenAI · Codex-maxxing for long-running work, Memory](https://cdn.openai.com/pdf/8a9f00cf-d379-4e20-b06f-dd7ba5196a11/OAI_WhitePaper_Codex-maxxing26.pdf#page=11) · [Andrej Karpathy · LLM Wiki, Operations](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw)
+> **공식
+> 문서** [Tiago Forte · Building a Second Brain](https://fortelabs.com/blog/basboverview/) · [OpenAI · Codex-maxxing for long-running work, Memory](https://cdn.openai.com/pdf/8a9f00cf-d379-4e20-b06f-dd7ba5196a11/OAI_WhitePaper_Codex-maxxing26.pdf#page=11) · [Andrej Karpathy · LLM Wiki 원문](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Amazon · 2024 Letter to Shareholders](https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2024-letter-to-shareholders) · [Google SRE · Postmortem Culture](https://sre.google/workbook/postmortem-culture/) · [Anthropic · How Anthropic teams use Claude Code, Security Engineering](https://www-cdn.anthropic.com/58284b19e702b49db9302d5b6f135ad8871e7658.pdf) · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Andrej Karpathy · LLM Wiki, Operations](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw) · [Anthropic · Building always-on agents, Event inbox](https://claude.com/resources/articles/building-always-on-agents) · [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills) · [OpenAI · Scheduled tasks](https://learn.chatgpt.com/docs/automations) · [GitHub · Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#running-your-pull_request-workflow-when-a-pull-request-merges) · [Chroma · Context Rot](https://www.trychroma.com/research/context-rot) · [Gloaguen 외 · Evaluating AGENTS.md, v3](https://arxiv.org/abs/2602.11988v3) · [Wu 외 · LongMemEval](https://arxiv.org/abs/2410.10813) · [OpenAI · Guardrails and human review](https://developers.openai.com/api/docs/guides/agents/guardrails-approvals) · [Anthropic · Building always-on agents](https://claude.com/resources/articles/building-always-on-agents) · [Anthropic · CLAUDE.md와 Auto memory](https://code.claude.com/docs/en/memory#claude-md-vs-auto-memory) · [OpenAI · Memories](https://learn.chatgpt.com/docs/customization/memories) · [Andrej Karpathy · LLM Wiki, Indexing and Optional CLI tools](https://gist.githubusercontent.com/karpathy/442a6bf555914893e9891c11519de94f/raw) · [GitHub · About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) · [OpenAI · Retrieval](https://developers.openai.com/api/docs/guides/retrieval) · [OpenAI · Company knowledge의 원본 접근 권한](https://help.openai.com/en/articles/12628342-company-knowledge-in-chatgpt) · [OpenAI · Harness engineering, 문서 갱신 PR](https://openai.com/index/harness-engineering/)

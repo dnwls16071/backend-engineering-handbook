@@ -18,9 +18,6 @@
 HTTP Basic은 자격 증명을 Base64로 표현하므로 전송에는 HTTPS를 사용한다. 기억하기 쿠키로 접근한 사용자에게 결제나 비밀번호 변경 같은 기능을 열 때는 `fullyAuthenticated()` 조건
 등으로 재인증을 요구할 수 있다.
 
-**공식
-문서** [Spring Security 6.5 · Form Login](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/form.html) · [Spring Security 6.5 · HTTP Basic](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/basic.html) · [Spring Security 6.5 · Remember-Me](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/rememberme.html) · [Spring Security 6.5 · Anonymous Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/anonymous.html)
-
 ## 2. 로그인 전 요청 기억하기
 
 브라우저가 인증이 필요한 페이지에 접근하면 `ExceptionTranslationFilter`가 로그인 진입점을 호출하기 전에 `RequestCache`로 원래 요청을 저장할 수 있다. 폼 로그인에 성공하면
@@ -29,9 +26,6 @@ HTTP Basic은 자격 증명을 Base64로 표현하므로 전송에는 HTTPS를 �
 
 ![보호 페이지를 요청한 브라우저가 RequestCache에 저장된 URL로 로그인 후 다시 이동하는 흐름](image/02_saved_request_after_login.png)
 
-**공식
-문서** [Spring Security 6.5 · 인증 아키텍처와 SavedRequest](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html) · [Spring Security 6.5 API · RequestCacheAwareFilter](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/web/savedrequest/RequestCacheAwareFilter.html)
-
 ## 3. 로그아웃에서 정리하는 상태
 
 CSRF 보호를 사용하는 기본 구성에서는 `POST /logout`에 유효한 토큰을 보내 로그아웃을 실행한다. `LogoutFilter`는 로그아웃 핸들러를 호출해 세션과 보안 컨텍스트를 정리하고, 구성돼 있으면
@@ -39,5 +33,5 @@ CSRF 보호를 사용하는 기본 구성에서는 `POST /logout`에 유효한 �
 
 ![기본 로그아웃 흐름에서 CSRF 검증을 통과한 POST 요청이 세션과 컨텍스트 정리 후 성공 처리기로 이어지는 순서](image/02_logout_handler_sequence.png)
 
-**공식
-문서** [Spring Security 6.5 · Handling Logouts](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/logout.html)
+> **공식
+> 문서** [Spring Security 6.5 · Form Login](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/form.html) · [Spring Security 6.5 · HTTP Basic](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/basic.html) · [Spring Security 6.5 · Remember-Me](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/rememberme.html) · [Spring Security 6.5 · Anonymous Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/anonymous.html) · [Spring Security 6.5 · 인증 아키텍처와 SavedRequest](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html) · [Spring Security 6.5 API · RequestCacheAwareFilter](https://docs.spring.io/spring-security/reference/6.5/api/java/org/springframework/security/web/savedrequest/RequestCacheAwareFilter.html) · [Spring Security 6.5 · Handling Logouts](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/logout.html)

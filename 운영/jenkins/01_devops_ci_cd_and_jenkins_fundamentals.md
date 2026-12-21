@@ -15,9 +15,6 @@ Jenkins를 Docker로 실행하고 첫 Pipeline에서 파일을 만들고 검증�
 
 **참고 자료** [Managing the Development of Large Software Systems](https://doi.org/10.7551/mitpress/12274.003.0035)
 
-**공식
-문서** [DORA Continuous Integration](https://dora.dev/capabilities/continuous-integration/) · [DORA Continuous Delivery](https://dora.dev/capabilities/continuous-delivery/) · [Principles behind the Agile Manifesto](https://agilemanifesto.org/principles.html)
-
 ## 2. 클라우드 네이티브 애플리케이션의 구성
 
 | 구성                    | 역할                                                                                                   |
@@ -29,9 +26,6 @@ Jenkins를 Docker로 실행하고 첫 Pipeline에서 파일을 만들고 검증�
 | 자동화                  | 같은 절차로 변경을 검증하고, 버전이 추적되는 아티팩트를 대상 환경으로 승격한다.                        |
 
 ![CI에서 만든 버전 있는 이미지를 실행 환경의 배포 선언에 연결한다. 서비스 계약에 맞춰 요청을 처리하고 로그·메트릭·트레이스를 배포 전후 비교한다.](image/01_jenkins_cloud_native_deploy_and_observe.png)
-
-**공식
-문서** [CNCF Cloud Native Definition](https://github.com/cncf/toc/blob/main/DEFINITION.md) · [CNCF Observability Glossary](https://glossary.cncf.io/observability/)
 
 ## 3. CI/CD 자동화 도구와 워크플로
 
@@ -49,9 +43,6 @@ Jenkins 같은 자동화 서버는 도구를 호출할 순서와 실패 시 동�
 Pipeline은 이 작업을 단계로 묶고 각 실행의 로그와 결과를 보관한다.
 
 ![코드 변경을 빌드·테스트하고 성공한 버전의 아티팩트를 보관한다. Continuous Delivery에서는 운영 전 승인 단계를 둘 수 있으며 Continuous Deployment에서는 정책을 통과한 변경이 자동 배포된다.](image/01_jenkins_ci_cd_promotion_decisions.png)
-
-**공식
-문서** [DORA Continuous Integration](https://dora.dev/capabilities/continuous-integration/) · [DORA Continuous Delivery](https://dora.dev/capabilities/continuous-delivery/) · [DORA Deployment Automation](https://dora.dev/capabilities/deployment-automation/) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/)
 
 ## 4. Docker에서 Jenkins 시작하기
 
@@ -88,9 +79,6 @@ Jenkins 설정과 플러그인, 작업 데이터는 `jenkins_home` 볼륨에 저
 
 ![Jenkins 컨트롤러가 Build Now 요청을 받아 내장 노드에 할당하고 first-ci 작업 공간에서 파일 생성과 테스트를 실행한 뒤 성공한 파일을 아카이브하는 흐름](image/01_jenkins_controller_and_first_pipeline.png)
 
-**공식
-문서** [Jenkins Managing Nodes](https://www.jenkins.io/doc/book/managing/nodes/) · [Jenkins Docker Image](https://github.com/jenkinsci/docker) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Docker Compose Down](https://docs.docker.com/reference/cli/docker/compose/down/) · [Declarative Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)
-
 ## 5. 첫 번째 Item과 Pipeline
 
 대시보드에서 **New Item**을 고르고 이름에 `first-ci`를 입력한 뒤 **Pipeline** 유형을 선택한다. 설정의 **Pipeline** 항목에서 **Pipeline script**를 선택하고 아래
@@ -126,5 +114,5 @@ pipeline {
 
 ![first-ci Item의 Pipeline 정의로 한 실행을 만든다. Build가 작업 공간의 build/message.txt를 작성하면 Test가 확인하고, 성공한 실행에 파일이 아카이브된다.](image/01_jenkins_item_run_workspace_artifact.png)
 
-**공식
-문서** [Getting Started with Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins Pipeline Build Artifacts](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)
+> **공식
+> 문서** [DORA Continuous Integration](https://dora.dev/capabilities/continuous-integration/) · [DORA Continuous Delivery](https://dora.dev/capabilities/continuous-delivery/) · [Principles behind the Agile Manifesto](https://agilemanifesto.org/principles.html) · [CNCF Cloud Native Definition](https://github.com/cncf/toc/blob/main/DEFINITION.md) · [CNCF Observability Glossary](https://glossary.cncf.io/observability/) · [DORA Deployment Automation](https://dora.dev/capabilities/deployment-automation/) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Jenkins Managing Nodes](https://www.jenkins.io/doc/book/managing/nodes/) · [Jenkins Docker Image](https://github.com/jenkinsci/docker) · [Jenkins Docker Installation](https://www.jenkins.io/doc/book/installing/docker/) · [Docker Compose Down](https://docs.docker.com/reference/cli/docker/compose/down/) · [Declarative Pipeline](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins 아티팩트 보관](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts) · [Getting Started with Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/getting-started/) · [Declarative Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Jenkins Pipeline Build Artifacts](https://www.jenkins.io/doc/pipeline/steps/core/#archiveartifacts-archive-the-artifacts)

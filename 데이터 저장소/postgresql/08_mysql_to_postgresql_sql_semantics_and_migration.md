@@ -9,12 +9,9 @@ PostgreSQL은 일반적인 UPDATE에서 힙에 새 행 버전을 쓰고, 이전 
 같은 행 수를 같은 횟수로 갱신해도 테이블 본체의 크기는 다르게 증가할 수 있다. 증가율은 행 폭, 인덱스, 페이지 여유 공간, 동시 트랜잭션과 정리 작업에 따라 달라진다.
 
 PostgreSQL에서는 `pg_relation_size()`로 테이블의 기본 포크 크기를, `pg_total_relation_size()`로 인덱스와 TOAST를 포함한 전체 크기를 비교한다. 같은 측정 단위의
-전후 값을 기록하고, 오래된 행 버전이 실제로 제거 가능한 시점인지 확인한다. [MVCC와 VACUUM 실습](09_postgresql_mvcc_vacuum_and_bloat_management.md)
+전후 값을 기록하고, 오래된 행 버전이 실제로 제거 가능한 시점인지 확인한다.
 
 ![PostgreSQL의 힙 버전과 InnoDB의 undo를 구분하고 갱신 전후에 같은 기준으로 크기를 비교하는 흐름](image/08_compare_update_versions_and_allocated_size.png)
-
-**공식
-문서** [PostgreSQL MVCC와 정리](https://www.postgresql.org/docs/18/routine-vacuuming.html) · [InnoDB 다중 버전 관리](https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html) · [PostgreSQL 크기 함수](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-DBSIZE)
 
 ## 2. 데이터베이스, 스키마, 역할 연결하기
 
@@ -27,9 +24,6 @@ CREATE SCHEMA migration_demo;
 ```
 
 ![한 데이터베이스에 연결한 뒤 스키마를 지정하거나 search_path 순서로 테이블 이름을 해석하는 흐름](image/08_connect_database_and_resolve_schema_name.png)
-
-**공식
-문서** [PostgreSQL 스키마와 search_path](https://www.postgresql.org/docs/18/ddl-schemas.html) · [데이터베이스 역할](https://www.postgresql.org/docs/18/user-manag.html)
 
 ## 3. AUTO_INCREMENT를 IDENTITY로 이관하기
 
@@ -60,9 +54,6 @@ SELECT setval(
 
 ![빈 migration_demo.orders에 기존 ID 300·301을 명시해 넣으면 연결된 IDENTITY 시퀀스는 호출되지 않는다. 시퀀스를 max(id)인 301로 setval한 후 ID를 생략해 삽입하면 기본 증가폭 1에 따라 302가 생성된다.](image/08_identity_sequence_realign_after_import.png)
 
-**공식
-문서** [PostgreSQL IDENTITY](https://www.postgresql.org/docs/18/ddl-identity-columns.html) · [PostgreSQL 숫자 타입](https://www.postgresql.org/docs/18/datatype-numeric.html) · [MySQL 정수 범위](https://dev.mysql.com/doc/refman/8.4/en/integer-types.html) · [PostgreSQL 시퀀스 함수](https://www.postgresql.org/docs/18/functions-sequence.html) · [PostgreSQL 18 · 연결된 시퀀스 찾기](https://www.postgresql.org/docs/18/functions-info.html)
-
 ## 4. 대소문자, 콜레이션과 빈 문자열 비교하기
 
 MySQL의 기본 `utf8mb4_0900_ai_ci`처럼 대소문자와 악센트를 구분하지 않는 콜레이션을 쓰던 서비스라면 PostgreSQL에서 기존 문자 값의 비교 규칙을 별도로 정의한다. 식별자도 점검한다.
@@ -72,9 +63,6 @@ PostgreSQL은 따옴표 없는 SQL 식별자를 소문자로 접고 큰따옴표
 소문자로 변환했을 때 중복되는 데이터가 있는지도 확인한다.
 
 ![콜레이션과 식별자 규칙을 확인하고 업무에서 빈 문자열을 미입력으로 볼 때만 NULL로 변환하는 절차](image/08_choose_collation_and_normalize_blank_values.png)
-
-**공식
-문서** [MySQL 문자 집합 기본값](https://dev.mysql.com/doc/refman/8.4/en/charset-server.html) · [PostgreSQL 콜레이션](https://www.postgresql.org/docs/18/collation.html) · [PostgreSQL SQL 식별자](https://www.postgresql.org/docs/18/sql-syntax-lexical.html)
 
 ## 5. 업서트와 형 변환 다시 쓰기
 
@@ -90,9 +78,6 @@ ON CONFLICT (external_ref) DO UPDATE SET amount = EXCLUDED.amount;
 
 ![금액 문자열을 검증해 numeric으로 적재하고 external_ref가 중복인 경우 금액을 갱신하는 흐름](image/08_rewrite_upsert_with_explicit_conflict_key.png)
 
-**공식
-문서** [PostgreSQL INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [MySQL 중복 키 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
-
 ## 6. NULL의 정렬 위치와 페이지 경계 고정하기
 
 PostgreSQL은 기본적으로 오름차순에서 NULL을 뒤에, 내림차순에서 앞에 둔다. MySQL은 오름차순에서 NULL을 앞에, 내림차순에서 뒤에 둔다. 주문 목록의 계약을
@@ -100,9 +85,6 @@ PostgreSQL은 기본적으로 오름차순에서 NULL을 뒤에, 내림차순에
 조건을 따로 처리한다. 일반 행 비교에 NULL이 들어가면 결과가 미정일 수 있다.
 
 ![주문 시각은 내림차순 NULLS LAST로 정하고 시각 구간에서 NULL 구간으로 넘어갈 때 조건을 나누는 흐름](image/08_null_ordering_and_keyset_cursor_transition.png)
-
-**공식
-문서** [PostgreSQL 정렬](https://www.postgresql.org/docs/18/queries-order.html) · [MySQL의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html)
 
 ## 7. DATETIME과 timestamptz의 시간대 의미 정하기
 
@@ -116,5 +98,5 @@ SELECT TIMESTAMP '2025-01-01 10:30:00' AT TIME ZONE 'Asia/Seoul';
 
 ![MySQL DATETIME의 실제 업무 시간대를 정해 PostgreSQL timestamptz로 변환한 뒤 세션별 표시를 확인하는 순서](image/08_interpret_mysql_local_datetime_in_source_timezone.png)
 
-**공식
-문서** [PostgreSQL 날짜·시간 타입](https://www.postgresql.org/docs/18/datatype-datetime.html) · [MySQL DATETIME과 TIMESTAMP](https://dev.mysql.com/doc/refman/8.4/en/datetime.html)
+> **공식
+> 문서** [PostgreSQL MVCC와 정리](https://www.postgresql.org/docs/18/routine-vacuuming.html) · [InnoDB 다중 버전 관리](https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html) · [PostgreSQL 크기 함수](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-DBSIZE) · [PostgreSQL 스키마와 search_path](https://www.postgresql.org/docs/18/ddl-schemas.html) · [데이터베이스 역할](https://www.postgresql.org/docs/18/user-manag.html) · [PostgreSQL IDENTITY](https://www.postgresql.org/docs/18/ddl-identity-columns.html) · [PostgreSQL 숫자 타입](https://www.postgresql.org/docs/18/datatype-numeric.html) · [MySQL 정수 범위](https://dev.mysql.com/doc/refman/8.4/en/integer-types.html) · [PostgreSQL 시퀀스 함수](https://www.postgresql.org/docs/18/functions-sequence.html) · [PostgreSQL 18 · 연결된 시퀀스 찾기](https://www.postgresql.org/docs/18/functions-info.html) · [MySQL 문자 집합 기본값](https://dev.mysql.com/doc/refman/8.4/en/charset-server.html) · [PostgreSQL 콜레이션](https://www.postgresql.org/docs/18/collation.html) · [PostgreSQL SQL 식별자](https://www.postgresql.org/docs/18/sql-syntax-lexical.html) · [PostgreSQL INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [MySQL 중복 키 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [PostgreSQL 정렬](https://www.postgresql.org/docs/18/queries-order.html) · [MySQL의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/working-with-null.html) · [PostgreSQL 날짜·시간 타입](https://www.postgresql.org/docs/18/datatype-datetime.html) · [MySQL DATETIME과 TIMESTAMP](https://dev.mysql.com/doc/refman/8.4/en/datetime.html)

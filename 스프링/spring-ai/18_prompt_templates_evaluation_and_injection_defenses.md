@@ -18,9 +18,6 @@
 
 ![버전이 있는 프롬프트에 리뷰를 런타임에 바인딩하고 고정 질문에서 구조와 근거를 비교하는 흐름](image/18_prompt_version_runtime_data_and_evaluation.png)
 
-**공식
-문서** [Spring AI · Prompts](https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)
-
 ## 2. 프롬프트 인젝션 방어
 
 사용자 입력, 검색 문서와 도구 결과를 모두 외부 데이터로 취급한다. 메시지 역할 나누기와 데이터 구역 표시를 적용하고, 문서 접근 권한은 서버에서 필터링한다. 도구는 허용된 이름·인자·범위로 제한하고, 상태 변경은
@@ -30,8 +27,5 @@
 
 합성 문서에 지시문처럼 보이는 문장을 넣어도 앱의 도구 권한과 검색 범위가 유지되는지 회귀 테스트한다. 차단·승인 판단과 로그에는 원문을 줄이고 정책 ID와 결과를 기록한다.
 
-관련
-문서 [Operating AI Services with Observability and Guardrails](26_operating_ai_services_with_observability_and_guardrails.md)
-
-**공식
-문서** [OWASP · LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [OWASP 프롬프트 인젝션 방어](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [Spring AI Prompts](https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html)
+> **공식
+> 문서** [Spring AI · Prompts](https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc) · [OWASP · LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [OWASP 프롬프트 인젝션 방어](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [Spring AI Prompts](https://docs.spring.io/spring-ai/reference/2.0/api/prompt.html)

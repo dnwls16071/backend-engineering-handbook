@@ -13,9 +13,6 @@ Spring AI에서 `spring.ai.chat.client.observations.log-prompt`와 `spring.ai.ch
 
 ![프롬프트와 응답 원문 로깅을 기본값대로 비활성화하고 모델 및 작업별 입출력 토큰으로 비용을 추정하는 흐름](image/26_model_usage_without_prompt_logging.png)
 
-**공식
-문서** [Spring AI · Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring AI · Chat Client Observations](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html)
-
 ## 2. 가드레일을 세 단계에 배치하기
 
 | 단계 | 확인할 내용                                      | 검증 방법                                                            |
@@ -28,18 +25,12 @@ Spring AI에서 `spring.ai.chat.client.observations.log-prompt`와 `spring.ai.ch
 
 ![가드레일은 입력 권한과 형식, 호출 중 검색·도구·예산, 출력과 인용 검증에 배치한다. 관측에는 요청 ID와 결과를 기록하고 비용을 추적하며 원문 로깅은 기본적으로 끈다.](image/26_input_execution_output_guardrails.png)
 
-**공식
-문서** [OWASP · LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [OWASP 프롬프트 인젝션 방어](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
-
 ## 3. 배포 전 확인
 
 처리 데이터, 공급자에게 전달하는 항목, 보존 기간과 삭제 경로를 정리한다. 운영 로그와 추적 데이터에 대한 권한, 응답 오류 대응 절차와 롤백 버전을 확인한다. 비용 급등, 공급자 오류, 근거 없는 출력이 각각
 독립적으로 탐지되는지 검증한다.
 
-관련
-문서 [Measuring LLM Cost, Latency, Errors, and Quality](11_measuring_llm_cost_latency_errors_and_quality.md) · [Exposing Spring AI Metrics with Actuator](12_exposing_spring_ai_metrics_with_actuator.md)
-
 ![배포 검증에서 비용 급등과 공급자 실패와 근거가 없는 응답을 각각 다른 신호로 관측하는 흐름](image/26_predeployment_ai_guardrail_verification.png)
 
-**공식
-문서** [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [OWASP · LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [NIST · AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
+> **공식
+> 문서** [Spring AI · Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring AI · Chat Client Observations](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [OWASP · LLM Prompt Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [OWASP 프롬프트 인젝션 방어](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [NIST · AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)

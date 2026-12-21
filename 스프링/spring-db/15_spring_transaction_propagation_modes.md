@@ -19,9 +19,6 @@
 
 중첩 실행과 일시 중단은 사용하는 트랜잭션 매니저의 지원 범위를 확인한다.
 
-**공식
-문서** [Spring Framework 6.2 · 트랜잭션 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 API · Propagation](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/transaction/annotation/Propagation.html)
-
 ## 2. REQUIRED에서 내부 작업이 실패할 때
 
 `REQUIRED`로 참여한 내부 메서드가 롤백 대상 예외로 종료되면, 기본 동작에서는 공유 트랜잭션이 롤백 전용으로 표시된다. 바깥 메서드가 예외를 잡고 정상 반환하면 프록시는 커밋을 시도하지만, 실제로는 롤백되고
@@ -30,9 +27,6 @@
 독립 트랜잭션을 순서대로 두 번 시작하면 첫 번째 작업이 이미 커밋된 뒤 두 번째가 롤백되어도 첫 번째 변경은 유지된다. 두 작업을 같이 확정해야 한다면 하나의 바깥 경계 안에서 `REQUIRED`로 참여하게 한다.
 
 ![REQUIRED 내부 호출이 공유 트랜잭션을 롤백 전용으로 표시하면 바깥이 정상 반환해도 롤백되고 UnexpectedRollbackException이 전달되는 흐름](image/15_required_rollback_only_and_outer_commit.png)
-
-**공식
-문서** [Spring Framework 6.2 · REQUIRED와 UnexpectedRollbackException](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 · 트랜잭션 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html)
 
 ## 3. REQUIRES_NEW와 NESTED의 경계
 
@@ -44,5 +38,5 @@
 
 ![REQUIRES_NEW가 별도의 연결과 독립 종료를 사용하고 JDBC NESTED가 기존 물리 트랜잭션의 저장점을 사용하는 비교](image/15_requires_new_and_nested_boundaries.png)
 
-**공식
-문서** [Spring Framework 6.2 · REQUIRES_NEW와 커넥션 풀](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 · NESTED](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 API · JpaTransactionManager](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/orm/jpa/JpaTransactionManager.html)
+> **공식
+> 문서** [Spring Framework 6.2 · 트랜잭션 전파](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 API · Propagation](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/transaction/annotation/Propagation.html) · [Spring Framework 6.2 · REQUIRED와 UnexpectedRollbackException](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 · REQUIRES_NEW와 커넥션 풀](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 · NESTED](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/declarative/tx-propagation.html) · [Spring Framework 6.2 API · JpaTransactionManager](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/orm/jpa/JpaTransactionManager.html)

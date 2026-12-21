@@ -1,8 +1,6 @@
 # MySQL DML Fundamentals and Advanced Query Patterns
 
-INSERT, UPDATE, DELETE, SELECT를 사용할 때는 어떤 행을 읽거나 바꿀지 먼저 정한다. 이 문서의 모의 데이터는
-이어지는 [조인과 쿼리 변환](19_mysql_joins_subqueries_and_query_rewrites.md), [SQL 안티패턴](20_sql_antipatterns_and_query_refactoring.md)
-에서도 사용한다. 실습 환경은 MySQL 8.4(InnoDB)다.
+INSERT, UPDATE, DELETE, SELECT를 사용할 때는 어떤 행을 읽거나 바꿀지 먼저 정한다. 실습 환경은 MySQL 8.4(InnoDB)다.
 
 ## 1. 모의 데이터 스크립트
 
@@ -50,9 +48,6 @@ COMMIT;
 
 ![모의 데이터 스크립트 · 프로젝트와 작업 테이블 및 관계 정의. 후속 DML과 순위 예제의 입력 행을 확인.](image/18_create_demo_projects_and_tasks.png)
 
-**공식
-문서** [MySQL 8.4 · Create Table](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [INSERT Statement](https://dev.mysql.com/doc/refman/8.4/en/insert.html)
-
 ## 2. INSERT · 기본값과 업서트
 
 넣을 열을 명시하면 데이터와 열이 어떻게 대응하는지 드러난다. 여러 행은 하나의 VALUES 절로 넣을 수 있다. 고유 키 충돌이 입력을 갱신한다는 업무 의미라면 `ON DUPLICATE KEY UPDATE`로
@@ -70,9 +65,6 @@ ROLLBACK;
 ```
 
 ![INSERT · 기본값과 업서트 · 필요한 열을 지정해 INSERT 실행. 삽입과 갱신이 발생한 키의 최종 값을 확인.](image/18_apply_insert_defaults_and_upsert_on_unique_key.png)
-
-**공식
-문서** [INSERT Statement](https://dev.mysql.com/doc/refman/8.4/en/insert.html) · [INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
 
 ## 3. UPDATE와 DELETE · 행의 범위와 실행 순서
 
@@ -97,9 +89,6 @@ ROLLBACK;
 ```
 
 ![프로젝트 작업 실습에서 완료 상태를 그룹으로 집계하는 쿼리와 ROW_NUMBER로 최신 작업을 선택하는 쿼리의 결과](image/18_task_grouping_and_latest_row.png)
-
-**공식
-문서** [UPDATE Statement](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [DELETE Statement](https://dev.mysql.com/doc/refman/8.4/en/delete.html) · [MySQL SELECT의 WHERE와 HAVING](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 윈도 함수 개념](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL ROW_NUMBER](https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html)
 
 ## 4. SELECT · 행 필터, 그룹 필터, 순위
 
@@ -129,5 +118,5 @@ ORDER BY project_id;
 
 ![SELECT · 행 필터, 그룹 필터, 순위 · WHERE로 입력 작업 행을 먼저 제한. 최종 그룹 결과와 각 파티션의 순위를 확인.](image/18_separate_row_filter_group_filter_and_window_ranking.png)
 
-**공식
-문서** [SELECT Statement](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [Window Functions](https://dev.mysql.com/doc/refman/8.4/en/window-functions.html) · [순위와 파티션](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html)
+> **공식
+> 문서** [MySQL 8.4 · Create Table](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [INSERT Statement](https://dev.mysql.com/doc/refman/8.4/en/insert.html) · [INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [UPDATE Statement](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [DELETE Statement](https://dev.mysql.com/doc/refman/8.4/en/delete.html) · [MySQL SELECT의 WHERE와 HAVING](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 윈도 함수 개념](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL ROW_NUMBER](https://dev.mysql.com/doc/refman/8.4/en/window-function-descriptions.html) · [SELECT Statement](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [Window Functions](https://dev.mysql.com/doc/refman/8.4/en/window-functions.html) · [순위와 파티션](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html)

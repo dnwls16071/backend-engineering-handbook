@@ -14,9 +14,6 @@ InnoDB는 트랜잭션마다 보이는 행이 다를 수 있어 정확한 행 �
 
 ![NULL과 중복이 섞인 네 행에서 COUNT, COUNT(user_id), COUNT DISTINCT 결과와 두 가지 복합 인덱스 후보](image/27_count_semantics_and_index_choices.png)
 
-**공식
-문서** [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [MySQL GROUP BY 인덱스 최적화](https://dev.mysql.com/doc/refman/8.4/en/group-by-optimization.html) · [MySQL 인덱스 범위 접근](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)
-
 ## 조건과 인덱스를 맞춘다
 
 `visit_events`에 `(tenant_id, visited_at)`과 `(tenant_id, user_id)` 인덱스가 있다고 가정한다.
@@ -41,5 +38,5 @@ FROM visit_events;
 
 ![조건과 인덱스를 맞춘다 · 테넌트와 날짜를 고정해 COUNT의 접근 범위 확인. 조건에 맞는 경우 Using index for group-by 표시와 실제 읽기 비교.](image/27_compare_count_range_and_distinct_index_paths.png)
 
-**공식
-문서** [MySQL 그룹 집계 최적화](https://dev.mysql.com/doc/refman/8.4/en/group-by-optimization.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL COUNT 최적화와 카운터 테이블](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count)
+> **공식
+> 문서** [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [MySQL GROUP BY 인덱스 최적화](https://dev.mysql.com/doc/refman/8.4/en/group-by-optimization.html) · [MySQL 인덱스 범위 접근](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [MySQL 그룹 집계 최적화](https://dev.mysql.com/doc/refman/8.4/en/group-by-optimization.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL COUNT 최적화와 카운터 테이블](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count)

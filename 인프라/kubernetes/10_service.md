@@ -19,9 +19,6 @@
 - Readiness 실패는 Service의 일반 요청 대상에서 제외하는 동작이다. Pod IP 직접 접근이나 기존 연결까지 일괄 차단하는 네트워크 정책은 아니다.
 - Service의 대상 조회에는 기존 `Endpoints` 대신 EndpointSlice를 사용한다. Service 하나에 여러 Slice가 연결될 수 있으며 이름이 Service와 같을 필요도 없다.
 
-**공식
-문서** [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
-
 ## 2. DNS 조회와 패킷 전달은 서로 다른 구성 요소가 담당한다
 
 | 인프라 영역·구성 요소         | 역할                                                                                                         |
@@ -44,9 +41,6 @@
 - 실제 환경에서는 노드·Pod·Service·사내망 사이의 주소 충돌과 라우팅 조건을 확인한다.
 
 ![클라이언트가 DNS에서 orders Service의 ClusterIP를 얻는다. Service 구현이 EndpointSlice 등에서 전달 규칙을 갱신하고 패킷은 준비된 Pod IP와 포트로 전달된다.](image/10_service_dns_control_and_packets.png)
-
-**공식
-문서** [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 ## 3. Service 유형과 세 가지 포트를 구분한다
 
@@ -89,9 +83,6 @@ spec:
 - NodePort의 기본 범위는 `30000~32767`이며, 수동 지정도 클러스터의 설정 범위 안에서 해야 한다.
 - 요청이 Service라는 별도 서버를 순서대로 방문하는 것은 아니다. `NodePort → Service → Pod`는 노출 포트와 대상 선택 관계를 설명하는 논리적 경로이다.
 
-**공식
-문서** [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/) · [NodePort 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport)
-
 ## 4. LoadBalancer와 externalIPs는 외부 주소를 준비하는 방식이 다르다
 
 | 구분      | `LoadBalancer`                                                 | `externalIPs`                                                     |
@@ -111,9 +102,6 @@ spec:
   지원되는 로드밸런서 구현의 설정을 따른다.
 
 ![LoadBalancer와 externalIPs는 외부 주소를 준비하는 방식이 다르다 · 준비된 외부 IP로 연결. Service를 통해 준비된 백엔드로 전달.](image/10_load_balancer_and_external_ips.png)
-
-**공식
-문서** [LoadBalancer 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-loadbalancer) · [External IPs 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#external-ips)
 
 ## 5. ExternalName은 DNS 별칭이며 HTTP와 TLS를 변환하지 않는다
 
@@ -144,8 +132,6 @@ ext-github.shop-prod.svc.<cluster-domain>
 - 따라서 DNS 별칭만으로 HTTP·HTTPS 대상 변경이 항상 투명해지는 것은 아니다. 대상 이름으로 호출하거나 필요한 프록시·클라이언트 설정을 함께 설계한다.
 
 ![ExternalName은 DNS 별칭이며 HTTP와 TLS를 변환하지 않는다 · ExternalName의 이름 조회. HTTP Host와 TLS 서버 이름을 따로 확인.](image/10_external_name_dns_and_tls.png)
-
-**공식 문서** [ExternalName 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-externalname)
 
 ## 6. Headless Service는 Pod 목록을 찾고 직접 연결할 때 사용한다
 
@@ -186,9 +172,6 @@ spec:
 
 ![Headless Service는 Pod 목록을 찾고 직접 연결할 때 사용한다 · Headless Service 이름 조회. 선택한 Pod 주소로 직접 연결.](image/10_headless_dns_to_pod.png)
 
-**공식
-문서** [Service와 Pod의 DNS 공식 문서](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/)
-
 ## 7. sessionAffinity는 클라이언트 IP를 기준으로 연결 대상을 유지한다
 
 | 설정                        | 동작                                                                         |
@@ -212,8 +195,6 @@ sessionAffinityConfig:
 
 ![sessionAffinity는 클라이언트 IP를 기준으로 연결 대상을 유지한다 · 동일한 출발지 IP로 후속 연결. ClientIP 세션 고정은 앱의 세션 상태와 별도로 동작.](image/10_client_ip_session_affinity.png)
 
-**공식 문서** [Session affinity 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#session-affinity)
-
 ## 8. 트래픽 정책은 클러스터 전체와 현재 노드 중 대상 범위를 정한다
 
 | 필드·값                          | 적용되는 경로                                                             | 대상 범위                                                                                          |
@@ -233,8 +214,6 @@ sessionAffinityConfig:
 - 두 정책은 각각 설정할 수 있다. 대상의 위치를 제한하는 정책과 클라이언트별 대상을 유지하는 `sessionAffinity`는 서로 다른 기능이다.
 
 ![트래픽 정책은 클러스터 전체와 현재 노드 중 대상 범위를 정한다 · 내부 또는 외부 트래픽 진입. Cluster는 클러스터 전체, Local은 현재 노드의 엔드포인트 사용.](image/10_cluster_vs_local_traffic_policy.png)
-
-**공식 문서** [트래픽 정책 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies)
 
 ## 9. 장애를 찾을 때는 이름 조회부터 외부 진입 경로까지 나눠 확인한다
 
@@ -271,5 +250,5 @@ kubectl exec -n shop-prod test-client -- nslookup db-0.db
 
 ![장애를 찾을 때는 이름 조회부터 외부 진입 경로까지 나눠 확인한다 · DNS 이름과 Service IP·port 확인. Pod 직접 호출과 외부 진입점 호출을 각각 검증.](image/10_service_path_diagnostics.png)
 
-**공식
-문서** [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+> **공식
+> 문서** [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes Service DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [Kubernetes Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/) · [NodePort 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport) · [LoadBalancer 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-loadbalancer) · [External IPs 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#external-ips) · [ExternalName 공식 문서](https://kubernetes.io/docs/concepts/services-networking/service/#type-externalname) · [Service와 Pod의 DNS 공식 문서](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [Session affinity 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#session-affinity) · [트래픽 정책 공식 문서](https://kubernetes.io/docs/reference/networking/virtual-ips/#traffic-policies) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)

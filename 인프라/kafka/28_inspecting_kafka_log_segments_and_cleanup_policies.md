@@ -1,7 +1,7 @@
 # Inspecting Kafka Log Segments and Cleanup Policies
 
 Kafka 4.3.2의 파티션 로그에서 세그먼트 파일을 읽고, `delete`와 `compact`가 적용된 토픽의 오프셋 변화를 비교한다. 실습은 별도 단일 브로커에서
-진행한다. [01번 로그 기초](01_apache_kafka_cluster_and_log_fundamentals.md#3-로그-세그먼트와-보관-정책)
+진행한다.
 
 ## 1. 로그 파일의 구조와 롤링
 
@@ -19,12 +19,9 @@ Kafka 4.3.2의 파티션 로그에서 세그먼트 파일을 읽고, `delete`와
 
 ![로그 파일의 구조와 롤링 · 레코드와 오프셋을 활성 로그에 추가. 로그와 오프셋·시각 인덱스 파일을 구분.](image/28_log_segment_roll_and_indexes.png)
 
-**공식
-문서** [Apache Kafka · Log Implementation](https://kafka.apache.org/43/implementation/log/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#index.interval.bytes)
-
 ## 2. 롤링된 세그먼트 덤프하기
 
-빈 디렉터리에 [01번 Compose](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)를 `compose.yaml`로 저장한다.
+빈 디렉터리에 Kafka 브로커용 Compose 구성을 `compose.yaml`로 저장한다.
 이 복사본에서 `kafka` 서비스의 `ports` 블록과 `HOST` 리스너를 제거한다. `KAFKA_LISTENERS`는 `INTERNAL://:29092,CONTROLLER://:29093`,
 `KAFKA_ADVERTISED_LISTENERS`는 `INTERNAL://kafka:29092`, `KAFKA_LISTENER_SECURITY_PROTOCOL_MAP`은
 `INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT`로 바꾼다. 같은 서비스의 `environment`에 다음 설정을 추가한다. 조회 간격을 줄여 실습에서 정리 결과를 관찰하기 쉽게 한다.
@@ -86,9 +83,6 @@ kseg sh -ec '
 
 ![롤링된 세그먼트 덤프하기 · 세그먼트가 여러 개 생겼는지 확인. 기본 오프셋, 레코드 범위와 인덱스를 읽음.](image/28_dump_rolled_segments.png)
 
-**공식
-문서** [Apache Kafka · Broker Configs](https://kafka.apache.org/43/configuration/broker-configs/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka 4.3.2 · ConsoleProducer](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/ConsoleProducer.java) · [Apache Kafka 4.3.2 · DumpLogSegments](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/DumpLogSegments.java) · [Apache Kafka · Log Implementation](https://kafka.apache.org/43/implementation/log/)
-
 ## 3. `delete`와 시작 오프셋
 
 `cleanup.policy=delete`는 `retention.ms` 또는 파티션별 `retention.bytes` 조건에 따라 오래된 세그먼트를 제거한다. 시간 기준은 세그먼트 안의 가장 큰 레코드 타임스탬프를
@@ -101,7 +95,7 @@ kcli kafka-configs.sh --entity-type topics --entity-name orders.segments.v1 \
 ```
 
 아래 두 조회를 몇 초 간격으로 반복한다. `kafka-get-offsets.sh --time -2`는 가장 이른 오프셋을 보여 준다. 세그먼트가 만료되면 시작 오프셋이 전진하고 해당 파일은 지연 후
-사라진다. [03번 CLI 도구](03_managing_kafka_topics_records_and_consumer_groups_with_the_cli.md#5-다른-운영-도구와-버전-호환성)
+사라진다.
 
 ```bash
 kcli kafka-get-offsets.sh --topic orders.segments.v1 --time -2
@@ -109,9 +103,6 @@ kseg ls -l /tmp/kafka-segment-lab/orders.segments.v1-0
 ```
 
 ![delete와 시작 오프셋 · 보관 기간 또는 크기 조건 적용. 로그 시작 오프셋보다 앞의 위치는 다시 읽을 수 없음.](image/28_retention_and_log_start_offset.png)
-
-**공식
-문서** [Apache Kafka · Log Implementation](https://kafka.apache.org/43/implementation/log/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#retention.ms)
 
 ## 4. `compact`와 tombstone
 
@@ -153,5 +144,5 @@ Kafka 4.3.2에서 시간 기준으로 롤링된 세그먼트와 인덱스를 덤
 
 ![compact와 tombstone · 같은 키의 업데이트와 값이 null인 삭제 발행. 남아 있는 레코드로 키 상태 재구성.](image/28_compaction_and_tombstones.png)
 
-**공식
-문서** [Apache Kafka · Log Compaction](https://kafka.apache.org/43/design/design/#log-compaction) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#delete.retention.ms) · [Apache Kafka 4.3.2 · ConsoleProducer](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/ConsoleProducer.java)
+> **공식
+> 문서** [Apache Kafka · Log Implementation](https://kafka.apache.org/43/implementation/log/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#index.interval.bytes) · [Apache Kafka · Broker Configs](https://kafka.apache.org/43/configuration/broker-configs/) · [Apache Kafka 4.3.2 · ConsoleProducer](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/ConsoleProducer.java) · [Apache Kafka 4.3.2 · DumpLogSegments](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/DumpLogSegments.java) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#retention.ms) · [Apache Kafka · Log Compaction](https://kafka.apache.org/43/design/design/#log-compaction) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/#delete.retention.ms)

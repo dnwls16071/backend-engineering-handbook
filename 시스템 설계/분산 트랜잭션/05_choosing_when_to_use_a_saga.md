@@ -1,6 +1,7 @@
 # Choosing When to Use a Saga
 
-서비스별 변경을 독립적으로 커밋할 수 있고, 업무가 중간 상태와 실패 시 보상을 허용할 때 Saga를 고려한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+서비스별 변경을 독립적으로 커밋할 수 있고, 업무가 중간 상태와 실패 시 보상을 허용할 때 Saga를
+고려한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
 
 ## 1. 적합한 사례와 비용을 비교한다
 
@@ -12,4 +13,7 @@
 
 ## 2. 운영자가 실패한 건을 처리할 수 있어야 한다
 
-단계별 타임아웃, 재시도 한도, 해결되지 않은 보상의 조회 방법과 담당자를 함께 설계한다. 롤백에 대응하는 업무 동작이 없으면 해당 단계의 위치나 사용자 승인 절차를 재검토한다. [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+단계별 타임아웃, 재시도 한도, 해결되지 않은 보상의 조회 방법과 담당자를 함께 설계한다. 롤백에 대응하는 업무 동작이 없으면 해당 단계의 위치나 사용자 승인 절차를 재검토한다.
+
+> **공식
+> 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)

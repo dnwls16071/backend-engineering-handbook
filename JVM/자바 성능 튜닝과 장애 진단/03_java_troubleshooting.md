@@ -16,9 +16,6 @@ Java 장애를 진단할 때는 먼저 발생 시각과 영향 범위를 좁힌�
 | GC 후에도 힙 사용량이 계속 높아짐  | GC 로그나 JFR로 추세 확인 후 필요한 시점의 Heap Dump     |
 | JVM 프로세스가 갑자기 종료됨       | 종료 코드, OS·컨테이너 이벤트, 생성된 JVM 치명 오류 로그 |
 
-**공식
-문서** [Oracle Java 트러블슈팅 준비](https://docs.oracle.com/en/java/javase/21/troubleshoot/prepare-java-troubleshooting.html) · [Oracle Java 메모리 누수 진단](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html)
-
 ![요청 예외, JVM 응답 정지, GC 후 힙 증가, 프로세스 종료에 따라 Stack Trace, Thread Dump, Heap Dump, JVM 오류 로그와 플랫폼 이벤트를 먼저 확인하는 기준](image/03_java_triage_by_symptom_and_artifact.png)
 
 그림의
@@ -44,9 +41,6 @@ Caused by: java.nio.file.NoSuchFileException: /data/orders.csv
 - `... n more`는 바깥 예외와 공통인 스택 프레임을 생략한 표기다. 소스 줄 번호가 있다면 운영 중인 빌드와 같은 버전의 소스를 연다.
 - 수정 후 같은 입력으로 다시 실행해 실패가 해소됐는지 확인하고, 같은 조건을 회귀 검증에 사용한다.
 
-**공식
-문서** [Throwable과 printStackTrace](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html) · [StackTraceElement](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackTraceElement.html)
-
 ## 3. Thread Dump로 스레드 대기 분석하기
 
 Thread Dump는 수집 순간의 스레드 상태와 실행 스택을 보여준다. `pid`에 대상 JVM의 PID를 지정하고, JVM이 실행 중인 호스트에서 같은 유효 사용자와 그룹 권한으로 수집한다. 지연이 이어진다면
@@ -68,9 +62,6 @@ JDK 21에서 가상 스레드의 스택까지 보고 싶다면 아래 형식으�
 ```sh
 jcmd "$pid" Thread.dump_to_file -format=json "/var/lib/myapp/dumps/threads-$(date -u +%Y%m%dT%H%M%SZ).json"
 ```
-
-**공식
-문서** [JDK jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [Java Thread.State](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html) · [OpenJDK 가상 스레드 관측](https://openjdk.org/jeps/444#Observing-virtual-threads)
 
 ![같은 모니터를 기다리는 스레드와 락을 보유한 스레드를 덤프에서 연결하고, 여러 대기자가 모이는 경합과 두 스레드의 순환 대기를 비교한 그림](image/03_java_thread_dump_lock_wait_graph.png)
 
@@ -97,9 +88,6 @@ Eclipse MAT에서는 다음 순서로 읽는다.
 3. **Path to GC Roots**로 객체가 살아 있는 참조 경로를 추적한다. 예를 들어 정적 맵이 오래된 요청 데이터를 계속 붙잡고 있으면, 맵에 항목이 추가되고 제거되는 조건을 확인한다.
 
 객체가 크다는 사실만으로 누수를 확정하기 어렵다. GC 후 사용량의 변화, 객체의 예상 수명, 덤프에서 확인한 참조 경로를 함께 비교한다.
-
-**공식
-문서** [JDK jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [Eclipse MAT Shallow and Retained Heap](https://help.eclipse.org/latest/topic/org.eclipse.mat.ui.help/concepts/shallowretainedheap.html) · [Eclipse MAT Dominator Tree](https://help.eclipse.org/latest/topic/org.eclipse.mat.ui.help/concepts/dominatortree.html) · [Eclipse MAT Leak Suspects](https://help.eclipse.org/latest/topic/org.eclipse.mat.ui.help/tasks/runningleaksuspectreport.html)
 
 ![정적 맵을 통해서만 도달하는 주문 A와 별도의 강한 참조 경로도 가진 주문 B를 비교해 shallow heap, retained heap, GC Root까지의 경로를 읽는 예시](image/03_java_heap_dump_retained_references.png)
 
@@ -128,5 +116,5 @@ java \
 `%p`는 JVM이 PID로 바꾼다. 파일 이름 충돌 가능성, 디스크 용량과 보존 기간도 확인한다. 컨테이너가 강제 종료되면 JVM이 파일을 남길 시간 없이 종료될 수 있으므로, 종료 이유는 플랫폼 이벤트와 함께
 확인한다.
 
-**공식
-문서** [JDK java 실행 옵션](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [Oracle JVM 진단 옵션 준비](https://docs.oracle.com/en/java/javase/21/troubleshoot/prepare-java-troubleshooting.html) · [JDK jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html)
+> **공식
+> 문서** [Oracle Java 트러블슈팅 준비](https://docs.oracle.com/en/java/javase/21/troubleshoot/prepare-java-troubleshooting.html) · [Oracle Java 메모리 누수 진단](https://docs.oracle.com/en/java/javase/21/troubleshoot/troubleshooting-memory-leaks.html) · [Throwable과 printStackTrace](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html) · [StackTraceElement](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/StackTraceElement.html) · [JDK jcmd](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [Java Thread.State](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Thread.State.html) · [OpenJDK 가상 스레드 관측](https://openjdk.org/jeps/444#Observing-virtual-threads) · [Eclipse MAT Shallow and Retained Heap](https://help.eclipse.org/latest/topic/org.eclipse.mat.ui.help/concepts/shallowretainedheap.html) · [Eclipse MAT Dominator Tree](https://help.eclipse.org/latest/topic/org.eclipse.mat.ui.help/concepts/dominatortree.html) · [Eclipse MAT Leak Suspects](https://help.eclipse.org/latest/topic/org.eclipse.mat.ui.help/tasks/runningleaksuspectreport.html) · [JDK java 실행 옵션](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html) · [Oracle JVM 진단 옵션 준비](https://docs.oracle.com/en/java/javase/21/troubleshoot/prepare-java-troubleshooting.html)

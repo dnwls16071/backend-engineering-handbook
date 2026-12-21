@@ -1,7 +1,7 @@
 # Template Method Pattern
 
 템플릿 메서드는 알고리즘의 단계와 실행 순서를 상위 클래스에 두고, 달라지는 단계를 하위 클래스에 맡기는 행동 패턴이다. Java에서 전체 절차를 `final` 메서드로 정의하면 하위 클래스가 공통 순서를 그대로
-사용한다. [GoF의 Template Method](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610) · [Java 언어 명세의 final 메서드](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.3.3)
+사용한다. [GoF의 Template Method](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610)
 
 ## 어떤 문제를 푸는가
 
@@ -55,4 +55,6 @@ public class TemplateMethodExample {
 - 변형이 적고 단계의 실행 순서가 안정적이라면 공통 절차를 한곳에 둘 수 있다.
 - 하위 클래스는 상위 클래스가 메서드를 호출하는 시점과 조건에 의존한다. 단계 순서나 훅 계약을 바꾸면 하위 구현도 함께 검토한다.
 - 조합으로 절차 안의 일부 연산을 주입할 수도 있다. 상위 클래스가 변형 단계를 호출하게 하려면 템플릿 메서드가 맞고, 정책을 독립적으로 조합하거나 실행 중 선택해야 한다면 전략을
-  검토한다. [Strategy Pattern](02_strategy_pattern.md)
+  검토한다.
+
+> **공식 문서** [Java 언어 명세의 final 메서드](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.3.3)

@@ -5,9 +5,6 @@
 
 ![임베디드 Address는 소유 엔티티의 한 행에 컬럼으로 펼치고 WorkItem의 값 컬렉션은 소유자 외래 키가 있는 별도 테이블의 여러 행으로 저장하는 그림](image/08_jpa_embedded_values_and_collection_rows.png)
 
-**공식
-문서** [임베디드 값](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a487) · [값 컬렉션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a494)
-
 ## 1. 기본 값과 임베디드 타입
 
 정수, 문자열, 날짜처럼 하나의 값은 기본 속성으로 매핑한다. 여러 기본 값을 하나의 개념으로 묶을 때는 `@Embeddable`을 사용한다. `Address`의 각 필드는 이를 포함하는 엔티티의 테이블 컬럼으로
@@ -66,9 +63,6 @@ private Address billingAddress;
 
 ![소유 엔티티의 배송지와 청구지에 같은 Address를 재사용한다. 배송지와 청구지의 city와 postalCode가 AttributeOverride로 서로 다른 컬럼 두 쌍에 저장된다.](image/08_jpa_embedded_paths_to_flat_columns.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · 임베디드 타입](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a487) · [Jakarta Persistence 3.1 · AttributeOverride](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a14084) · [Jakarta Persistence 3.1 · AssociationOverride](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a13942)
-
 ## 2. 값 타입 컬렉션
 
 ```java
@@ -86,5 +80,5 @@ private final Set<String> labels = new HashSet<>();
 
 ![WorkItem #31의 urgent와 review는 work_item_labels에서 같은 소유자 FK를 가진 두 행이다. review를 지운 뒤 최종 DB 상태에는 urgent 행만 남으며 실행 SQL은 매핑에 따라 달라진다.](image/08_jpa_collection_table_owner_and_values.png)
 
-**공식
-문서** [Jakarta Persistence 3.1 · 기본 값과 임베디드 값의 컬렉션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a494)
+> **공식
+> 문서** [임베디드 값](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a487) · [값 컬렉션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a494) · [Jakarta Persistence 3.1 · 임베디드 타입](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a487) · [Jakarta Persistence 3.1 · AttributeOverride](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a14084) · [Jakarta Persistence 3.1 · AssociationOverride](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a13942) · [Jakarta Persistence 3.1 · 기본 값과 임베디드 값의 컬렉션](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a494)

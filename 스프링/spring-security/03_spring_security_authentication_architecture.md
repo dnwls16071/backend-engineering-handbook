@@ -18,9 +18,6 @@
 
 ![폼 필터가 인증 요청을 보내면 ProviderManager가 지원하는 AuthenticationProvider에 넘기고 성공 결과를 돌려받는 순서](image/03_authentication_provider_dispatch.png)
 
-**공식
-문서** [Spring Security 6.5 · Servlet Authentication Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html) · [Spring Security 6.5 · ProviderManager와 AuthenticationProvider](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html)
-
 ## 2. 사용자 이름과 비밀번호 검증하기
 
 `DaoAuthenticationProvider`는 `UserDetailsService`로 사용자 정보를 조회하고, `PasswordEncoder`로 제출한 비밀번호와 저장된 해시를 비교한다.
@@ -31,5 +28,5 @@
 비밀번호를 저장할 때는 `PasswordEncoder.encode(...)`로 단방향 해시를 생성한다. `DelegatingPasswordEncoder`의 `{id}...` 형식은 저장된 해시에 사용할 알고리즘을
 식별하게 해 준다. 인증 후에는 `ProviderManager`가 지원하는 결과 객체의 자격 증명을 기본적으로 지울 수 있으므로, 인증 결과나 감사 로그에 원래 비밀번호를 보관할 필요가 없다.
 
-**공식
-문서** [Spring Security 6.5 · DaoAuthenticationProvider](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/dao-authentication-provider.html) · [Spring Security 6.5 · Password Storage](https://docs.spring.io/spring-security/reference/6.5/features/authentication/password-storage.html) · [Spring Security 6.5 · ProviderManager](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html)
+> **공식
+> 문서** [Spring Security 6.5 · Servlet Authentication Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html) · [Spring Security 6.5 · ProviderManager와 AuthenticationProvider](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html) · [Spring Security 6.5 · DaoAuthenticationProvider](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/dao-authentication-provider.html) · [Spring Security 6.5 · Password Storage](https://docs.spring.io/spring-security/reference/6.5/features/authentication/password-storage.html) · [Spring Security 6.5 · ProviderManager](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/architecture.html)

@@ -99,10 +99,11 @@ UPDATE seat
 - 실험은 결제 연동 방식과 장애 주입 범위를 기록하고, 운영 환경과 다른 점을 명시한다. 필수 조건인 중복 판매 방지는 결제 지연·중단을 포함해 채택 전에 검증한다.
 - 선점 시간을 줄이면 좌석 회전은 빨라질 수 있지만 결제 중 만료가 늘 수 있다. 길게 잡으면 결제 기회는 늘지만 미결제 좌석의 재판매가 늦어진다. 이 결과를 제품·결제·운영 담당자와 함께 검토한다.
 
-## 7. 관련 문서
+## 7. 설계 검토 항목
 
-- [대규모 트래픽: 요구사항에서 대응 우선순위 찾기](01_identifying_architectural_priorities_for_high_traffic.md): 피크 시간에 보장할 업무 결과와 처리 기한을 정하는 방법을 설명한다.
-- [품질 목표와 시나리오: 설계부터 검증까지 같은 기준 사용하기](../아키텍처%20품질%20속성/03_defining_measurable_quality_goals_and_scenarios.md): 부하 조건,
-  측정 방법과 합격 기준을 구체화하는 방법을 설명한다.
-- [트레이드오프: 품질과 비용을 함께 비교해 결정하기](../아키텍처%20품질%20속성/04_evaluating_architectural_tradeoffs.md): 선점 시간과 결제 보류 정책의 효과·비용을
-  비교하는 기준을 설명한다.
+- 피크 시간에 보장할 업무 결과와 처리 기한을 정한다.
+- 부하 조건, 측정 방법과 합격 기준을 구체화한다.
+- 좌석 선점 시간과 결제 보류 정책에 따른 효과와 비용을 비교한다.
+
+> **공식
+> 문서** [조건부 UPDATE의 경합 처리](https://www.postgresql.org/docs/17/transaction-iso.html) · [동시 갱신과 조건 재평가](https://www.postgresql.org/docs/17/transaction-iso.html) · [원자적 상태 갱신의 예](https://www.postgresql.org/docs/17/transaction-iso.html) · [PG 상태 재조회 API의 예](https://docs.stripe.com/api/payment_intents/retrieve)

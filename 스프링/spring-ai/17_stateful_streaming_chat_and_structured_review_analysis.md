@@ -12,9 +12,6 @@
 
 ![영화 챗봇은 소유권을 확인한 대화 ID로 최근 대화를 불러오고 스트림이 중단되면 부분 응답을 구별한다. 리뷰 분석기는 구조화된 전체 결과에서 라벨과 근거를 확인한 후 상태를 저장한다.](image/17_conversation_stream_state_and_review_validation.png)
 
-**공식
-문서** [Spring AI · Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)
-
 ## 2. 리뷰를 구조화된 결정으로 바꾸기
 
 | 작업    | 리뷰 분석 예시                                             |
@@ -28,9 +25,7 @@ TypeSafe Jev는 이런 작업을 각각 `choice`, `score`, `noul` 타입으로 �
 
 분류를 스트리밍하는 경우 완성된 구조와 검증 결과를 얻고 나서 업무 상태를 저장한다. 테스트에는 빈 리뷰, 상충하는 리뷰, 허용 범위를 벗어난 점수, 존재하지 않는 근거 ID를 포함한다.
 
-관련 문서 [Building Chatbots with Memory and Structured Output](05_building_chatbots_with_memory_and_structured_output.md)
-
 ![리뷰의 라벨과 점수와 근거 ID를 구조화한 뒤 애플리케이션이 검증해 완료된 결과만 반영하는 흐름](image/17_review_classification_to_validated_decision.png)
 
-**공식
-문서** [TypeSafe · Jev Introduction](https://docs.typesafe.ai/introduction) · [Spring AI · Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)
+> **공식
+> 문서** [Spring AI · Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Chat Memory](https://docs.spring.io/spring-ai/reference/2.0/api/chat-memory.html) · [Spring AI Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html) · [TypeSafe · Jev Introduction](https://docs.typesafe.ai/introduction) · [Spring AI · Structured Output](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/converters.html)

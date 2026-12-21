@@ -1,7 +1,7 @@
 # Spring Container and Bean Definitions
 
 `ApplicationContext`는 빈을 등록하고 생성·조립하며, 초기화와 종료를 관리한다. Java 설정을
-사용하는 [03번 예제](03_dependency_injection_and_spring_configuration.md)는 `AnnotationConfigApplicationContext`에 구성 클래스를 전달하는
+사용하는 예제는 `AnnotationConfigApplicationContext`에 구성 클래스를 전달하는
 방식이다.
 
 ## 1. 등록 정보와 인스턴스
@@ -25,9 +25,6 @@ try (var context = new AnnotationConfigApplicationContext(OrderingConfig.class))
 
 `@Bean`의 기본 이름은 메서드명이다. `@Bean("pricingPolicy")`처럼 이름을 별도로 정할 수 있다. 정의의 역할은 애플리케이션 빈과 내부 인프라 빈을 출력에서 구분할 때 사용할 수 있다.
 
-**공식
-문서** [Spring Framework 6.2 · 컨테이너 개요](https://docs.spring.io/spring-framework/reference/6.2/core/beans/basics.html) · [Spring Framework 6.2 · 빈 정의](https://docs.spring.io/spring-framework/reference/6.2/core/beans/definition.html) · [Spring Framework 6.2 · 지연 초기화](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-lazy-init.html) · [빈 정의 저장소](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-beans/src/main/java/org/springframework/beans/factory/support/DefaultListableBeanFactory.java#L185-L198) · [싱글톤 객체 저장소](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-beans/src/main/java/org/springframework/beans/factory/support/DefaultSingletonBeanRegistry.java#L78-L95) · [컨텍스트 내부의 빈 팩토리](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-context/src/main/java/org/springframework/context/support/GenericApplicationContext.java#L103-L122) · [싱글톤 사전 생성](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-context/src/main/java/org/springframework/context/support/AbstractApplicationContext.java#L983-L992) · [Spring Framework 6.2 · Bean 선언과 이름](https://docs.spring.io/spring-framework/reference/6.2/core/beans/java/bean-annotation.html) · [Spring Framework 6.2 · BeanDefinition API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/config/BeanDefinition.html)
-
 ## 2. 이름과 타입으로 조회
 
 | 호출                                          | 찾는 방식                                           |
@@ -42,9 +39,6 @@ try (var context = new AnnotationConfigApplicationContext(OrderingConfig.class))
 
 ![BeanFactory에서 이름 또는 타입으로 하나의 빈을 조회하고 ListableBeanFactory에서 같은 타입의 빈들을 이름과 객체의 맵으로 조회하는 흐름](image/04_bean_lookup_by_name_or_type.png)
 
-**공식
-문서** [Spring Framework 6.2 · BeanFactory API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/BeanFactory.html) · [Spring Framework 6.2 · ListableBeanFactory API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/ListableBeanFactory.html)
-
 ## 3. BeanFactory와 ApplicationContext
 
 `BeanFactory`는 빈 조회와 의존관계 관리의 기초 API를 제공한다. `ApplicationContext`는 여기에 리소스 로딩, 메시지 국제화, 애플리케이션 이벤트 등을 더한다. Java 설정과 XML
@@ -52,5 +46,5 @@ try (var context = new AnnotationConfigApplicationContext(OrderingConfig.class))
 
 ![ApplicationContext가 설정 메타데이터에 따라 빈 팩토리를 준비하고 빈 조회는 내부 팩토리에 위임하며 이벤트와 리소스 기능을 제공하는 흐름](image/04_application_context_and_bean_factory.png)
 
-**공식
-문서** [Spring Framework 6.2 · BeanFactory API와 ApplicationContext](https://docs.spring.io/spring-framework/reference/6.2/core/beans/beanfactory.html) · [Spring Framework 6.2 · 설정 메타데이터](https://docs.spring.io/spring-framework/reference/6.2/core/beans/basics.html)
+> **공식
+> 문서** [Spring Framework 6.2 · 컨테이너 개요](https://docs.spring.io/spring-framework/reference/6.2/core/beans/basics.html) · [Spring Framework 6.2 · 빈 정의](https://docs.spring.io/spring-framework/reference/6.2/core/beans/definition.html) · [Spring Framework 6.2 · 지연 초기화](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-lazy-init.html) · [빈 정의 저장소](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-beans/src/main/java/org/springframework/beans/factory/support/DefaultListableBeanFactory.java#L185-L198) · [싱글톤 객체 저장소](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-beans/src/main/java/org/springframework/beans/factory/support/DefaultSingletonBeanRegistry.java#L78-L95) · [컨텍스트 내부의 빈 팩토리](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-context/src/main/java/org/springframework/context/support/GenericApplicationContext.java#L103-L122) · [싱글톤 사전 생성](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-context/src/main/java/org/springframework/context/support/AbstractApplicationContext.java#L983-L992) · [Spring Framework 6.2 · Bean 선언과 이름](https://docs.spring.io/spring-framework/reference/6.2/core/beans/java/bean-annotation.html) · [Spring Framework 6.2 · BeanDefinition API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/config/BeanDefinition.html) · [Spring Framework 6.2 · BeanFactory API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/BeanFactory.html) · [Spring Framework 6.2 · ListableBeanFactory API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/ListableBeanFactory.html) · [Spring Framework 6.2 · BeanFactory API와 ApplicationContext](https://docs.spring.io/spring-framework/reference/6.2/core/beans/beanfactory.html) · [Spring Framework 6.2 · 설정 메타데이터](https://docs.spring.io/spring-framework/reference/6.2/core/beans/basics.html)

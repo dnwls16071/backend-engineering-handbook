@@ -12,9 +12,6 @@
 예를 들어 요청 목록에서 `if (request.isReady())`가 거의 항상 참이라면, CPU는 실행 이력 등에 따라 참 경로의 명령을 미리 가져올 수 있다. 조건 평가가 끝나 예상이 맞으면 이어서 진행한다.
 빗나가면 잘못된 경로의 작업을 폐기하고 올바른 경로에서 다시 가져온다. 예측기 구조와 실패 비용은 프로세서 모델, 분기 형태, 주변 명령에 따라 달라진다.
 
-**공식
-문서** [Intel 64·IA-32 최적화 매뉴얼 §3.4 Front End Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)
-
 ## 2. 비순차 실행과 추측 실행으로 대기 시간 겹치기
 
 비순차 실행(out-of-order execution)을 지원하는 코어에서는 먼저 들어온 명령의 입력이 아직 준비되지 않았을 때, 입력과 실행 자원이 준비된 뒤쪽의 독립 명령을 먼저 실행할 수 있다. 예를 들어
@@ -29,9 +26,6 @@
 
 하드웨어 **프리페치**(prefetch)는 앞으로 읽을 가능성이 있는 데이터를 캐시에 미리 가져온다. 예를 들어 배열의 원소를 연속으로 순회하면 일부 프로세서는 일정한 접근 간격을 알아차려 다음 캐시 라인을 준비할
 수 있다. 분기 예측은 실행할 명령 경로를, 데이터 프리페치는 다음 메모리 접근을 예상한다.
-
-**공식
-문서** [Intel 64·IA-32 최적화 매뉴얼 §2 Microarchitecture, Out-of-Order Engine](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html)
 
 ## 3. 예측 실패가 성능과 격리에 주는 영향
 
@@ -49,5 +43,5 @@ CPU, 마이크로코드, 커널 및 가상화 환경에 따라 확인한다.
 
 ![잘못 예측한 명령의 결과를 폐기하고 올바른 경로를 다시 실행한 뒤 지원 환경에서 두 입력군의 분기 실패와 실행 시간을 비교하는 흐름](image/02_branch_miss_recovery_and_performance_counters.png)
 
-**공식
-문서** [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Linux perf stat · Events and examples](https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/perf-stat.txt) · [Linux perf 이벤트 보안과 권한](https://docs.kernel.org/admin-guide/perf-security.html) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Linux 커널 · Spectre sysfs 상태](https://docs.kernel.org/admin-guide/hw-vuln/spectre.html#spectre-system-information)
+> **공식
+> 문서** [Intel 64·IA-32 최적화 매뉴얼 §3.4 Front End Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel · Hardware Features and Behaviors Related to Speculative Execution](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/technical-documentation/hardware-behavior-related-to-speculative-execution.html) · [Intel 64·IA-32 최적화 매뉴얼 §2 Microarchitecture, Out-of-Order Engine](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Intel 64·IA-32 최적화 매뉴얼 §3.4.1 Branch Prediction Optimization](https://cdrdv2-public.intel.com/814198/248966-Optimization-Reference-Manual-V1-049.pdf) · [Linux perf stat · Events and examples](https://github.com/torvalds/linux/blob/master/tools/perf/Documentation/perf-stat.txt) · [Linux perf 이벤트 보안과 권한](https://docs.kernel.org/admin-guide/perf-security.html) · [Linux 커널 · Spectre sysfs 상태](https://docs.kernel.org/admin-guide/hw-vuln/spectre.html#spectre-system-information)

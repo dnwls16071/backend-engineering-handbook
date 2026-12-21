@@ -11,20 +11,13 @@ overlay의 digest 변경을 Git으로 검토한 뒤 Argo CD가 원하는 상태�
 
 환경별 배포 주체는 다르고 검증한 산출물은 같은 흐름이다.
 
-**공식
-문서** [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Argo CD · 배포 구성 저장소 분리](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/#separating-config-vs-source-code-repositories) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
-
 ## 2. 환경별 배포 주체와 권한
 
 Dev·staging Push 자격 증명은 해당 클러스터 또는 네임스페이스를 대상으로만 발급한다. Production에서는 Argo CD의 `AppProject`가 승인된 저장소, 대상, 리소스 종류를 제한한다.
 운영 저장소 쓰기·병합 권한, Argo CD의 저장소 읽기 권한, 대상 Kubernetes 변경 권한을 따로 확인한다. 운영 리소스별 배포 주체를 정해 Jenkins와 Argo CD가 같은 필드를 반복해서 덮어쓰는
-상황을 예방한다. 배포 단계는 [Jenkins Push](04_designing_jenkins_push_delivery_pipelines.md)
-와 [Argo CD Pull](05_operating_pull_based_delivery_with_argo_cd.md)에서 각각 확인할 수 있다.
+상황을 예방한다. Jenkins가 직접 배포하는 경우와 Argo CD가 변경을 가져와 배포하는 경우를 구분한다.
 
 ![Jenkins 에이전트는 dev 또는 staging 범위의 배포 권한만 가진다. Production의 Git 병합 권한, Argo CD의 저장소 읽기 권한, Kubernetes 변경 권한은 각각 확인한다.](image/06_delivery_hybrid_environment_authority_matrix.png)
-
-**공식
-문서** [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Argo CD · Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/) · [Argo CD · Security Considerations](https://argo-cd.readthedocs.io/en/stable/operator-manual/security/) · [Argo CD · Diff Customization](https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/) · [GitHub · Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 
 ## 3. 실패 지점별 중단과 복구
 
@@ -35,9 +28,6 @@ Dev·staging Push 자격 증명은 해당 클러스터 또는 네임스페이스
 
 ![테스트나 게시가 실패하면 운영 overlay 변경 전에 멈춘다. Staging 롤아웃 또는 검증이 실패하면 운영 승격을 보류한다. Production 실패는 Argo CD 리비전과 상태를 확인해 필요하면 Git 선언을 복구한다.](image/06_delivery_hybrid_failure_hold_and_recover_matrix.png)
 
-**공식
-문서** [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Argo CD · Notifications](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/) · [Argo CD · Notification Triggers](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/triggers/) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Git · git revert](https://git-scm.com/docs/git-revert)
-
 ## 4. 점진적 도입과 운영 전 확인
 
 기존 Jenkins Push 경로에서 운영 리소스의 선언을 Git에 정리하고, Argo CD에서 원하는 상태와 실제 상태를 비교한다. 테스트 환경에서 수동 동기화와 복구 방법을 확인한 뒤 운영 적용 주체를 Argo
@@ -45,5 +35,5 @@ CD로 넘긴다. 자동 동기화, self-heal, prune은 영향 범위와 복구 �
 
 ![운영 리소스를 Git에 기록하고 Argo CD의 비교 결과를 먼저 확인한다. 테스트 환경의 수동 동기화와 복구를 검증한 뒤 운영 적용 주체를 전환하고 자동 동기화, self-heal, prune 정책은 환경별로 결정한다.](image/06_delivery_gitops_cutover_migration_stages.png)
 
-**공식
-문서** [OpenGitOps · GitOps 원칙](https://opengitops.dev/#principles) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Argo CD · Diff Customization](https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/) · [Argo CD · Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/)
+> **공식
+> 문서** [Jenkins · Using a Jenkinsfile](https://www.jenkins.io/doc/book/pipeline/jenkinsfile/) · [Jenkins · Pipeline Input Step](https://www.jenkins.io/doc/pipeline/steps/pipeline-input-step/) · [Kubernetes · Images](https://kubernetes.io/docs/concepts/containers/images/) · [Argo CD · 배포 구성 저장소 분리](https://argo-cd.readthedocs.io/en/stable/user-guide/best_practices/#separating-config-vs-source-code-repositories) · [Argo CD · Automated Sync Policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/) · [Kubernetes · Using RBAC Authorization](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Argo CD · Projects](https://argo-cd.readthedocs.io/en/stable/user-guide/projects/) · [Argo CD · Security Considerations](https://argo-cd.readthedocs.io/en/stable/operator-manual/security/) · [Argo CD · Diff Customization](https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/) · [GitHub · Protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) · [Kubernetes · Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/) · [Argo CD · Notifications](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/) · [Argo CD · Notification Triggers](https://argo-cd.readthedocs.io/en/stable/operator-manual/notifications/triggers/) · [Git · git revert](https://git-scm.com/docs/git-revert) · [OpenGitOps · GitOps 원칙](https://opengitops.dev/#principles)

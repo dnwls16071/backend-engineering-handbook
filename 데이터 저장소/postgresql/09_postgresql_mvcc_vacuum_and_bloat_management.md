@@ -9,9 +9,6 @@ UPDATE와 테이블 재작성으로 바뀌므로 업무 식별자로 사용하�
 
 ![UPDATE가 새 행 버전을 쓰고 스냅샷마다 가시성이 달라지며 ctid는 진단에만 쓰는 흐름](image/09_update_creates_new_heap_tuple_version.png)
 
-**공식
-문서** [PostgreSQL 일상적 VACUUM](https://www.postgresql.org/docs/18/routine-vacuuming.html) · [PostgreSQL 시스템 컬럼](https://www.postgresql.org/docs/18/ddl-system-columns.html)
-
 ## 2. 죽은 튜플과 테이블 크기 측정하기
 
 `n_dead_tup`은 통계상 추정치다. 재사용 가능 공간도 이미 할당된 파일에 남아 있을 수 있으므로, 죽은 튜플 추정치와 디스크 크기를 함께 본다. 더 정확한 공간 분포가 필요하면 실습에서
@@ -41,9 +38,6 @@ WHERE relid = 'pg_vacuum_demo'::regclass;
 
 ![같은 테이블에서 갱신 전후 크기를 측정하고 통계 추정치와 실제 공간 분포를 구분하는 흐름](image/09_measure_dead_tuples_and_relation_size.png)
 
-**공식
-문서** [통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html) · [pgstattuple](https://www.postgresql.org/docs/18/pgstattuple.html) · [PostgreSQL 크기 함수](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-DBSIZE)
-
 ## 3. VACUUM과 VACUUM FULL 선택하기
 
 | 방식          | 공간 처리와 락                                                                                                                                                                                     |
@@ -61,8 +55,6 @@ SELECT pg_relation_size('pg_vacuum_demo');
 
 ![제거 가능한 공간을 테이블 내부에서 재사용하는 VACUUM과 파일을 다시 쓰는 VACUUM FULL을 비교하는 흐름](image/09_choose_vacuum_reuse_or_full_rewrite.png)
 
-**공식 문서** [PostgreSQL VACUUM](https://www.postgresql.org/docs/18/sql-vacuum.html)
-
 ## 4. 오래된 스냅샷으로 인해 늦어지는 정리
 
 열려 있는 트랜잭션이 이전 행 버전을 볼 수 있으면 VACUUM은 그 버전을 제거할 수 없다. `xact_start`는 트랜잭션이 열린 시간을, `backend_xmin`은 해당 세션이 보고하는 가시성 하한을
@@ -79,9 +71,6 @@ WHERE datname = current_database() AND xact_start IS NOT NULL
 ORDER BY xact_start;
 ```
 
-**공식
-문서** [PostgreSQL 통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html) · [복제 슬롯](https://www.postgresql.org/docs/18/view-pg-replication-slots.html) · [PostgreSQL 18 · VACUUM의 공간 회수](https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY) · [PostgreSQL 18 · REPEATABLE READ 스냅샷](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ)
-
 ## 5. autovacuum 실행 기록 읽기
 
 `pg_stat_user_tables`의 `last_autovacuum`과 `autovacuum_count`로 완료 이력을 보고, 진행 중인 일반 VACUUM은 `pg_stat_progress_vacuum`에서
@@ -90,9 +79,6 @@ ORDER BY xact_start;
 
 ![자동 VACUUM의 발생 조건을 살피고 진행 뷰와 완료 이력 및 로그를 연결하는 흐름](image/09_trace_autovacuum_progress_and_completion.png)
 
-**공식
-문서** [PostgreSQL autovacuum 설정](https://www.postgresql.org/docs/18/runtime-config-vacuum.html) · [VACUUM 진행 상태](https://www.postgresql.org/docs/18/progress-reporting.html) · [통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html)
-
 ## 6. HOT 업데이트와 fillfactor 조정하기
 
 새 버전이 같은 힙 페이지에 들어가고 요약 인덱스를 제외한 인덱스가 참조하는 컬럼이 바뀌지 않으면 HOT 업데이트가 가능하다. 새 버전을 위해 일반 인덱스 항목을 또 쓰는 비용을 줄인다. BRIN은 요약 인덱스의
@@ -100,9 +86,6 @@ ORDER BY xact_start;
 확인한다.
 
 ![새 버전이 같은 힙 페이지에 맞고 일반 인덱스 대상 열이 그대로일 때 HOT 경로를 사용할 수 있는 흐름](image/09_hot_update_checks_page_space_and_index_columns.png)
-
-**공식
-문서** [PostgreSQL HOT](https://www.postgresql.org/docs/18/storage-hot.html) · [통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html)
 
 ## 7. 인덱스 팽창과 REINDEX
 
@@ -115,8 +98,6 @@ REINDEX INDEX CONCURRENTLY pg_vacuum_demo_pkey;
 ```
 
 ![인덱스 공간을 진단한 뒤 REINDEX CONCURRENTLY를 실행하고 대기나 실패 시 무효 인덱스 상태를 확인하는 흐름](image/09_reindex_concurrently_and_check_state.png)
-
-**공식 문서** [PostgreSQL REINDEX](https://www.postgresql.org/docs/18/sql-reindex.html)
 
 ## 8. 트랜잭션 ID 나이와 랩어라운드 감시하기
 
@@ -132,4 +113,5 @@ ORDER BY xid_age DESC;
 
 ![데이터베이스와 테이블의 XID 나이를 기록하고 VACUUM 동결을 방해하는 대기나 스냅샷을 확인하는 순서](image/09_monitor_xid_age_and_freezing.png)
 
-**공식 문서** [PostgreSQL 트랜잭션 ID 랩어라운드 방지](https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND)
+> **공식
+> 문서** [PostgreSQL 일상적 VACUUM](https://www.postgresql.org/docs/18/routine-vacuuming.html) · [PostgreSQL 시스템 컬럼](https://www.postgresql.org/docs/18/ddl-system-columns.html) · [통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html) · [pgstattuple](https://www.postgresql.org/docs/18/pgstattuple.html) · [PostgreSQL 크기 함수](https://www.postgresql.org/docs/18/functions-admin.html#FUNCTIONS-ADMIN-DBSIZE) · [PostgreSQL VACUUM](https://www.postgresql.org/docs/18/sql-vacuum.html) · [PostgreSQL 통계 뷰](https://www.postgresql.org/docs/18/monitoring-stats.html) · [복제 슬롯](https://www.postgresql.org/docs/18/view-pg-replication-slots.html) · [PostgreSQL 18 · VACUUM의 공간 회수](https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-SPACE-RECOVERY) · [PostgreSQL 18 · REPEATABLE READ 스냅샷](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ) · [PostgreSQL autovacuum 설정](https://www.postgresql.org/docs/18/runtime-config-vacuum.html) · [VACUUM 진행 상태](https://www.postgresql.org/docs/18/progress-reporting.html) · [PostgreSQL HOT](https://www.postgresql.org/docs/18/storage-hot.html) · [PostgreSQL REINDEX](https://www.postgresql.org/docs/18/sql-reindex.html) · [PostgreSQL 트랜잭션 ID 랩어라운드 방지](https://www.postgresql.org/docs/18/routine-vacuuming.html#VACUUM-FOR-WRAPAROUND)

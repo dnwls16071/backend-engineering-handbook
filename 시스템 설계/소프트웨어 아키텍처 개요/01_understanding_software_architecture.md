@@ -77,3 +77,6 @@
 
 - [Martin Fowler — Software Architecture Guide](https://martinfowler.com/architecture/): 중요한 설계 요소, 팀의 공유된 이해와 아키텍처의 지속적인 관리를 설명한다.
 - [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html): 아키텍처의 공통 요소, 요구사항과 제약조건, 인터페이스와 결정의 문서화를 설명한다.
+
+> **공식
+> 문서** [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html)

@@ -17,9 +17,6 @@ Converter는 Kafka의 키·값 바이트와 Connect 내부의 값·스키마 사
 
 ![소스, 싱크, 워커의 역할 · 변경·데이터를 소스 태스크가 읽음. 싱크 태스크가 읽어 외부 대상으로 기록.](image/08_connect_source_worker_and_sink.png)
 
-**공식
-문서** [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Apache Kafka · Connector Development Guide](https://kafka.apache.org/43/kafka-connect/connector-development-guide/)
-
 ## 2. 단일 모드와 분산 모드
 
 | 항목      | 단일 모드                                                      | 분산 모드                                                                               |
@@ -34,9 +31,6 @@ Converter는 Kafka의 키·값 바이트와 Connect 내부의 값·스키마 사
 `offset.storage.topic`은 기본 소스 오프셋, `status.storage.topic`은 커넥터와 작업 상태를 저장한다. 싱크의 Kafka 소비 위치는 싱크 컨슈머 그룹 오프셋에 저장된다.
 
 ![단일 모드와 분산 모드 · 단일 또는 분산 모드로 실행. 단일 모드에서는 로컬 오프셋 저장 방식 확인.](image/08_standalone_and_distributed_connect.png)
-
-**공식
-문서** [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/)
 
 ## 3. 커스텀 커넥터 설계
 
@@ -69,14 +63,11 @@ return new ConfigDef()
 
 ![커스텀 커넥터 설계 · 커넥터에 설정 전달. 태스크가 데이터를 전송하고 원본 위치·오류 상태를 보고.](image/08_custom_connector_task_contract.png)
 
-**공식
-문서** [Apache Kafka · Connector Development Guide](https://kafka.apache.org/43/kafka-connect/connector-development-guide/) · [Apache Kafka · SinkTask API](https://kafka.apache.org/43/javadoc/org/apache/kafka/connect/sink/SinkTask.html) · [Apache Kafka · ConfigDef API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/config/ConfigDef.html) · [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/)
-
 ## 4. Docker에서 분산 워커 실행하기
 
-01번의 Kafka 4.3.2 `compose.yaml`과 같은 디렉터리에 `compose.connect.yaml`을 만든다. 워커는 Kafka에 `kafka:29092`로 접속하고, 호스트에서는
+Docker의 Kafka 4.3.2 `compose.yaml`과 같은 디렉터리에 `compose.connect.yaml`을 만든다. 워커는 Kafka에 `kafka:29092`로 접속하고, 호스트에서는
 `127.0.0.1:18083`의 REST API를 사용한다. 소스와 싱크는 Kafka 배포본의 FileStream 플러그인을
-사용한다. [01번 Docker Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
+사용한다.
 
 ```yaml
 services:
@@ -176,9 +167,6 @@ Kafka 4.3.2에서 소스와 싱크 커넥터 및 각 작업이 모두 `RUNNING`�
 
 ![Docker에서 분산 워커 실행하기 · 플러그인과 분산 워커 구성으로 시작. REST에서 워커와 커넥터 상태 확인.](image/08_start_distributed_connect_lab.png)
 
-**공식
-문서** [Apache Kafka · Connect Quick Start](https://kafka.apache.org/43/getting-started/quickstart/) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/)
-
 ## 5. REST API와 웹 화면으로 운영하기
 
 | 작업                      | REST API                                                            |
@@ -196,5 +184,5 @@ Kafka 4.3.2에서 소스와 싱크 커넥터 및 각 작업이 모두 `RUNNING`�
 
 ![REST API와 웹 화면으로 운영하기 · 커넥터 등록 또는 상태 조회. 실행 상태와 출력 토픽을 대조.](image/08_observe_connector_and_task_status.png)
 
-**공식
-문서** [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/) · [Kafbat UI · Configuration Properties](https://ui.docs.kafbat.io/configuration/misc-configuration-properties) · [Kafbat UI · Role-Based Access Control](https://ui.docs.kafbat.io/configuration/rbac-role-based-access-control)
+> **공식
+> 문서** [Apache Kafka · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Apache Kafka · Connector Development Guide](https://kafka.apache.org/43/kafka-connect/connector-development-guide/) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/) · [Apache Kafka · SinkTask API](https://kafka.apache.org/43/javadoc/org/apache/kafka/connect/sink/SinkTask.html) · [Apache Kafka · ConfigDef API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/config/ConfigDef.html) · [Apache Kafka · Connect Quick Start](https://kafka.apache.org/43/getting-started/quickstart/) · [Apache Kafka · Connect REST API](https://kafka.apache.org/43/kafka-connect/user-guide/#rest-api) · [Kafbat UI · Configuration Properties](https://ui.docs.kafbat.io/configuration/misc-configuration-properties) · [Kafbat UI · Role-Based Access Control](https://ui.docs.kafbat.io/configuration/rbac-role-based-access-control)

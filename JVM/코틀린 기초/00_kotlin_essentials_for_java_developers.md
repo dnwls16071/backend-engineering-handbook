@@ -18,9 +18,6 @@ Java 코드를 읽을 수 있다면 Kotlin/JVM의 변수, 함수, 클래스도 �
 | 9    | 범위와 소속 검사         | `1..3`은 1부터 3까지 포함하고 `1 until 3`은 3을 제외한다. 범위에 속하는지 `value in 1..3`으로 검사한다.                                                                           |
 | 10   | `for`와 인덱스           | `for (item in items)`는 Java의 향상된 `for`와 비슷하다. 인덱스와 값이 함께 필요하면 `for ((index, item) in items.withIndex())`로 순회한다.                                        |
 
-[기본 문법](https://kotlinlang.org/docs/basic-syntax.html) · [숫자 타입](https://kotlinlang.org/docs/numbers.html) · [동등성](https://kotlinlang.org/docs/equality.html) · [제어 흐름](https://kotlinlang.org/docs/control-flow.html) · [
-`until` API](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/until.html)
-
 ## 2. Null 안전성
 
 | 번호 | Kotlin               | Java 개발자가 볼 차이                                                                                                                              |
@@ -30,8 +27,6 @@ Java 코드를 읽을 수 있다면 Kotlin/JVM의 변수, 함수, 클래스도 �
 | 13   | 엘비스 연산자 `?:`   | `name ?: "Guest"`는 왼쪽이 `null`일 때만 오른쪽을 평가한다. `value ?: return`처럼 조기 반환에도 쓸 수 있다.                                        |
 | 14   | 널 아님 단언 `!!`    | `name!!.length`는 `name`이 `null`이면 `NullPointerException`을 던진다. 값이 없을 때 할 동작을 정할 수 있으면 `?.`나 `?:`로 표현할 수 있다.         |
 | 15   | 스마트 캐스트        | `value is String`이나 `name != null`을 검사한 뒤, 컴파일러가 값의 안정성을 확인할 수 있으면 해당 분기에서 별도 캐스트 없이 좁혀진 타입을 사용한다. |
-
-[Null 안전성](https://kotlinlang.org/docs/null-safety.html) · [스마트 캐스트](https://kotlinlang.org/docs/typecasts.html#smart-casts)
 
 ## 3. 함수 선언과 호출
 
@@ -45,8 +40,6 @@ Java 코드를 읽을 수 있다면 Kotlin/JVM의 변수, 함수, 클래스도 �
 | 21   | 함수 타입      | `(Int) -> String`처럼 매개변수와 반환 타입으로 함수의 타입을 적는다. Java에서는 `IntFunction<String>`과 같은 함수형 인터페이스를 이용할 수 있다.                                       |
 | 22   | 확장 함수      | `fun String.badge() = "[$this]"`처럼 기존 타입에 `.badge()` 호출 문법을 더할 수 있다. 최상위 확장 함수의 선택은 수신 객체의 선언 타입을 따른다.                                        |
 
-[함수](https://kotlinlang.org/docs/functions.html) · [함수 타입](https://kotlinlang.org/docs/lambdas.html#function-types) · [확장](https://kotlinlang.org/docs/extensions.html)
-
 ## 4. 클래스와 객체
 
 | 번호 | Kotlin                              | Java 개발자가 볼 차이                                                                                                                                                                                 |
@@ -58,8 +51,6 @@ Java 코드를 읽을 수 있다면 Kotlin/JVM의 변수, 함수, 클래스도 �
 | 27   | `sealed class`와 `sealed interface` | 직접 하위 타입을 제한한다. 가능한 타입을 모두 처리한 `when` 표현식은 `else` 없이 작성할 수 있다. Java 17에도 `sealed` 클래스와 인터페이스가 있다.                                                     |
 | 28   | `object`와 `companion object`       | 이름 있는 `object` 선언은 싱글턴을 만든다. `companion object`에 둔 팩터리는 Kotlin에서 `User.create()`처럼 클래스 이름으로 호출할 수 있다.                                                            |
 
-[클래스와 생성자](https://kotlinlang.org/docs/classes.html) · [프로퍼티](https://kotlinlang.org/docs/properties.html) · [상속](https://kotlinlang.org/docs/inheritance.html) · [데이터 클래스](https://kotlinlang.org/docs/data-classes.html) · [봉인 클래스](https://kotlinlang.org/docs/sealed-classes.html) · [객체 선언](https://kotlinlang.org/docs/object-declarations.html) · [Java 17 언어 명세의 클래스](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html)
-
 ## 5. 컬렉션과 Java 상호운용
 
 | 번호 | Kotlin                         | Java 개발자가 볼 차이                                                                                                                                                                         |
@@ -70,8 +61,6 @@ Java 코드를 읽을 수 있다면 Kotlin/JVM의 변수, 함수, 클래스도 �
 | 32   | JavaBeans 접근자               | 관례를 따르는 Java의 `getName()`과 `setName(...)`은 Kotlin에서 `person.name` 조회와 대입으로 표현할 수 있다.                                                                                  |
 | 33   | `@JvmStatic`과 `@JvmOverloads` | `@JvmStatic`은 companion의 함수를 둘러싼 클래스의 정적 메서드로도 노출한다. `@JvmOverloads`는 기본 인자를 활용하는 오버로드를 생성해 Java에서도 짧게 호출할 수 있게 한다.                     |
 | 34   | 검사 예외와 `@Throws`          | Kotlin 컴파일러는 검사 예외에 대해 `catch`나 선언을 강제하지 않는다. Kotlin 함수에 `@Throws(IOException::class)`를 붙이면 Java 호출자가 보는 메서드 시그니처에 `throws IOException`이 생긴다. |
-
-[컬렉션 개요](https://kotlinlang.org/docs/collections-overview.html) · [시퀀스](https://kotlinlang.org/docs/sequences.html) · [Kotlin에서 Java 호출](https://kotlinlang.org/docs/java-interop.html) · [Java에서 Kotlin 호출](https://kotlinlang.org/docs/java-to-kotlin-interop.html)
 
 ## 6. 같은 코드를 Kotlin과 Java에서 호출하기
 
@@ -122,3 +111,7 @@ class JavaClient {
 
 그림의
 근거 · [Kotlin · Java에서 Kotlin 호출](https://kotlinlang.org/docs/java-to-kotlin-interop.html) · [Kotlin · 기본 인자와 이름 있는 인자](https://kotlinlang.org/docs/functions.html)
+
+> **공식
+> 문서** [기본 문법](https://kotlinlang.org/docs/basic-syntax.html) · [숫자 타입](https://kotlinlang.org/docs/numbers.html) · [동등성](https://kotlinlang.org/docs/equality.html) · [제어 흐름](https://kotlinlang.org/docs/control-flow.html) · [
+> `until` API](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/until.html) · [Null 안전성](https://kotlinlang.org/docs/null-safety.html) · [스마트 캐스트](https://kotlinlang.org/docs/typecasts.html#smart-casts) · [함수](https://kotlinlang.org/docs/functions.html) · [함수 타입](https://kotlinlang.org/docs/lambdas.html#function-types) · [확장](https://kotlinlang.org/docs/extensions.html) · [클래스와 생성자](https://kotlinlang.org/docs/classes.html) · [프로퍼티](https://kotlinlang.org/docs/properties.html) · [상속](https://kotlinlang.org/docs/inheritance.html) · [데이터 클래스](https://kotlinlang.org/docs/data-classes.html) · [봉인 클래스](https://kotlinlang.org/docs/sealed-classes.html) · [객체 선언](https://kotlinlang.org/docs/object-declarations.html) · [Java 17 언어 명세의 클래스](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html) · [컬렉션 개요](https://kotlinlang.org/docs/collections-overview.html) · [시퀀스](https://kotlinlang.org/docs/sequences.html) · [Kotlin에서 Java 호출](https://kotlinlang.org/docs/java-interop.html) · [Java에서 Kotlin 호출](https://kotlinlang.org/docs/java-to-kotlin-interop.html) · [Kotlin · Java에서 Kotlin 호출](https://kotlinlang.org/docs/java-to-kotlin-interop.html) · [Kotlin · 기본 인자와 이름 있는 인자](https://kotlinlang.org/docs/functions.html)

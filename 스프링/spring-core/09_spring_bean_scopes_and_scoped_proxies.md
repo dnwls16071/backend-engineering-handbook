@@ -18,9 +18,6 @@
 
 ![같은 빈 정의로 싱글톤을 두 번 조회하면 같은 객체를 받고 프로토타입을 두 번 조회하면 각각 다른 객체를 받는 흐름](image/09_singleton_and_prototype_instances.png)
 
-**공식
-문서** [Spring Framework 6.2 · 빈 스코프](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html) · [Spring Framework 6.2 · 프로토타입과 웹 스코프](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html)
-
 ## 2. 싱글톤에서 호출마다 새 프로토타입 사용
 
 싱글톤의 생성자에 프로토타입 인스턴스를 직접 받으면 싱글톤을 만들 때 얻은 한 객체가 필드에 남는다. 실행마다 새 카운터가 필요하면 `ObjectProvider`를 받아 실행 시점에 `getObject()`를
@@ -70,9 +67,6 @@ public class RunConfig {
 
 ![싱글톤 TaskRunner가 실행할 때마다 ObjectProvider.getObject로 새 RunCounter를 받아 두 번 모두 1을 반환하는 흐름](image/09_object_provider_prototype_lookup.png)
 
-**공식
-문서** [Spring Framework 6.2 · 싱글톤과 프로토타입의 의존관계](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html#beans-factory-scopes-sing-prot-interaction) · [Spring Framework 6.2 · ObjectProvider API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/ObjectProvider.html) · [Spring Framework 6.2 · Jakarta 표준 애노테이션과 Provider](https://docs.spring.io/spring-framework/reference/6.2/core/beans/standard-annotations.html)
-
 ## 3. 요청 범위 빈과 프록시
 
 `@RequestScope`는 `org.springframework.web.context.annotation` 패키지에서 가져온다.
@@ -94,5 +88,5 @@ public class RequestStamp {
 
 ![싱글톤에 주입된 요청 스코프 프록시는 호출마다 SimpleBeanTargetSource를 통해 BeanFactory에서 대상 빈을 조회한다. 요청 스코프는 현재 요청 속성에서 이미 만든 대상을 재사용하거나 새로 만들어 저장한다.](image/09_request_scoped_proxy_target_lookup.png)
 
-**공식
-문서** [Spring Framework 6.2 · RequestScope API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/context/annotation/RequestScope.html) · [Spring Framework 6.2 · 스코프 빈의 의존관계와 프록시](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html#beans-factory-scopes-other-injection) · [ScopedProxyFactoryBean](https://raw.githubusercontent.com/spring-projects/spring-framework/v6.2.19/spring-aop/src/main/java/org/springframework/aop/scope/ScopedProxyFactoryBean.java) · [SimpleBeanTargetSource](https://raw.githubusercontent.com/spring-projects/spring-framework/v6.2.19/spring-aop/src/main/java/org/springframework/aop/target/SimpleBeanTargetSource.java) · [AbstractRequestAttributesScope](https://raw.githubusercontent.com/spring-projects/spring-framework/v6.2.19/spring-web/src/main/java/org/springframework/web/context/request/AbstractRequestAttributesScope.java)
+> **공식
+> 문서** [Spring Framework 6.2 · 빈 스코프](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html) · [Spring Framework 6.2 · 프로토타입과 웹 스코프](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html) · [Spring Framework 6.2 · 싱글톤과 프로토타입의 의존관계](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html#beans-factory-scopes-sing-prot-interaction) · [Spring Framework 6.2 · ObjectProvider API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/beans/factory/ObjectProvider.html) · [Spring Framework 6.2 · Jakarta 표준 애노테이션과 Provider](https://docs.spring.io/spring-framework/reference/6.2/core/beans/standard-annotations.html) · [Spring Framework 6.2 · RequestScope API](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/context/annotation/RequestScope.html) · [Spring Framework 6.2 · 스코프 빈의 의존관계와 프록시](https://docs.spring.io/spring-framework/reference/6.2/core/beans/factory-scopes.html#beans-factory-scopes-other-injection) · [ScopedProxyFactoryBean](https://raw.githubusercontent.com/spring-projects/spring-framework/v6.2.19/spring-aop/src/main/java/org/springframework/aop/scope/ScopedProxyFactoryBean.java) · [SimpleBeanTargetSource](https://raw.githubusercontent.com/spring-projects/spring-framework/v6.2.19/spring-aop/src/main/java/org/springframework/aop/target/SimpleBeanTargetSource.java) · [AbstractRequestAttributesScope](https://raw.githubusercontent.com/spring-projects/spring-framework/v6.2.19/spring-web/src/main/java/org/springframework/web/context/request/AbstractRequestAttributesScope.java)

@@ -16,9 +16,6 @@
 
 ![인가 상태와 사용자 동의 모델은 모두 registeredClientId로 RegisteredClient의 내부 id를 참조한다. 각 모델은 별도의 인가 서비스와 동의 서비스에서 관리된다.](image/29_authorization_server_stored_state.png)
 
-**공식
-문서** [Spring Authorization Server · Core Model](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html) · [Spring Security 6.5 · ClientRegistration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html)
-
 ## 2. 코드 흐름을 사용하는 카탈로그 포털 등록하기
 
 아래 팩터리의 `encodedSecret`은 서버가 사용하는 `PasswordEncoder` 형식으로 저장한 비밀 값이다. 브라우저가 돌아올 URI와 제공할 scope를 각 등록에 지정한다.
@@ -73,12 +70,9 @@ public class CatalogClientRegistration {
 `ClientAuthenticationMethod.NONE`과 PKCE를 사용하는 등록을 구성할 수 있다.
 
 `catalogAudience()`의 반환값을 기본 JWT 토큰 생성기에 사용할 `OAuth2TokenCustomizer<JwtEncodingContext>` 빈으로 등록하면, 승인된 카탈로그 조회 범위의 액세스
-토큰에 [API가 요구하는 audience](23_oauth2_resource_server_jwt_configuration.md)를 지정할 수 있다. ID 토큰의 audience에는 로그인 클라이언트가 사용된다.
+토큰에 API가 요구하는 audience를 지정할 수 있다. ID 토큰의 audience에는 로그인 클라이언트가 사용된다.
 
 ![인가 서버가 카탈로그 포털 등록의 콜백 URI와 허용 범위를 사용하고 PKCE를 요구해 코드를 교환하는 흐름](image/29_authorization_code_client_registration.png)
-
-**공식
-문서** [Spring Authorization Server · RegisteredClient](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html) · [Spring Authorization Server · PKCE 구성](https://docs.spring.io/spring-authorization-server/reference/guides/how-to-pkce.html) · [Spring Security 6.5 · Authorization Grant Support](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorization-grants.html) · [Spring Authorization Server · OAuth2TokenCustomizer](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html) · [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
 
 ## 3. 저장 방식을 인가 상태 수명에 맞추기
 
@@ -87,5 +81,5 @@ public class CatalogClientRegistration {
 
 ![JDBC 같은 공유 저장 방식을 쓰면 한 인가 서버 인스턴스가 저장한 승인 상태를 다른 인스턴스에서 읽을 수 있는 예시](image/29_stored_authorization_across_instances.png)
 
-**공식
-문서** [Spring Authorization Server · Core Model and Components](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html)
+> **공식
+> 문서** [Spring Authorization Server · Core Model](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html) · [Spring Security 6.5 · ClientRegistration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html) · [Spring Authorization Server · RegisteredClient](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html) · [Spring Authorization Server · PKCE 구성](https://docs.spring.io/spring-authorization-server/reference/guides/how-to-pkce.html) · [Spring Security 6.5 · Authorization Grant Support](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorization-grants.html) · [Spring Authorization Server · OAuth2TokenCustomizer](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html) · [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) · [Spring Authorization Server · Core Model and Components](https://docs.spring.io/spring-authorization-server/reference/core-model-components.html)

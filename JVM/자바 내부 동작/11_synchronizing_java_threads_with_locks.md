@@ -20,11 +20,6 @@ futex 연산과 관련해 원자적이다. 경합 없는 락 획득은 사용자
 Linux 커널 내부의 뮤텍스는 소유자와 대기열을 가진 `struct mutex`로 구현된다. Java 객체의 모니터는 명세가 정의한 동기화 단위이며, 이를 운영체제의 어떤 객체나 호출로 구현할지는 JVM과 플랫폼에
 달려 있다.
 
-**공식
-문서** [JLS 21 §17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [Linux futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html) · [POSIX
-`pthread_mutex_lock`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION) · [POSIX
-`pthread_cond_wait`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION) · [Linux sem_overview(7)](https://man7.org/linux/man-pages/man7/sem_overview.7.html#DESCRIPTION) · [Linux futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html#DESCRIPTION) · [Linux sem_wait(3)](https://man7.org/linux/man-pages/man3/sem_wait.3.html#DESCRIPTION) · [Linux sem_post(3)](https://man7.org/linux/man-pages/man3/sem_post.3.html#DESCRIPTION) · [Linux 커널 뮤텍스 설계](https://www.kernel.org/doc/html/latest/locking/mutex-design.html#implementation) · [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1)
-
 ## 2. synchronized 메서드와 모니터 락
 
 Java의 각 객체에는 모니터가 연결된다. 한 번에 한 스레드가 소유할 수 있고, 소유 스레드는 같은 모니터에 재진입할 수 있다. 인스턴스 `synchronized` 메서드는 `this`,
@@ -37,9 +32,6 @@ Java의 각 객체에는 모니터가 연결된다. 한 번에 한 스레드가 
 
 클래스 파일에서 `synchronized` 메서드는 `ACC_SYNCHRONIZED` 플래그로 표시된다. `synchronized` 블록은 `monitorenter`와 `monitorexit` 명령어로 모니터 진입과
 해제를 표현한다. 같은 모니터를 해제한 동작은 그 모니터를 이후 획득하는 동작에 happens-before 관계를 형성한다. 따라서 락 안에서 기록한 공유 상태를 같은 락 안의 후속 읽기에서 관찰할 수 있다.
-
-**공식
-문서** [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1) · [JVMS 21 §2.11.10](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.11.10) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
 
 ## 3. synchronized로 보호할 범위와 불변식
 
@@ -90,9 +82,6 @@ final class Inventory {
 락 경계는 불변식을 완성하는 데 필요한 범위로 잡는다. 예제에서는 입력값 검증을 락 밖에서 할 수 있고, 상태 변경이 끝난 뒤 스냅샷을 사용한 로깅도 락 밖에서 할 수 있다. 락을 보유한 상태로 원격 호출이나 외부
 콜백을 실행하면 호출이 돌아올 때까지 다른 스레드의 같은 모니터 획득이 지연될 수 있다.
 
-**공식
-문서** [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
-
 ## 4. 비블로킹 동기화와 원자 변수 연산
 
 `java.util.concurrent.atomic`은 단일 변수의 락 프리 갱신을 지원한다. 독립 카운터는 `incrementAndGet()`으로 읽기·증가·쓰기를 한 연산으로 처리한다. 조건부 갱신은
@@ -124,9 +113,6 @@ final class Quota {
     }
 }
 ```
-
-**공식
-문서** [JDK 21 원자 변수 패키지](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html) · [JDK 21 AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) · [JDK 21 AtomicInteger.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#compareAndSet(int,int)) · [JDK 21 AtomicReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html) · [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1)
 
 ## 5. ReentrantLock과 획득 대기 제어
 
@@ -171,9 +157,6 @@ final class Limit {
 }
 ```
 
-**공식
-문서** [JDK 21 Lock · Memory Synchronization](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html#memory-synchronization) · [JDK 21 ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [JDK 21 ReentrantLock.lockInterruptibly](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html#lockInterruptibly()) · [JDK 21 ReentrantLock.tryLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html#tryLock(long,java.util.concurrent.TimeUnit))
-
 ## 6. wait, notify, notifyAll과 조건 재검사
 
 `wait()`, `notify()`, `notifyAll()`은 대상 객체의 모니터를 가진 스레드가 호출한다. `wait()`는 대상 객체의 대기 집합에 등록한 뒤 그 객체에 대한 모니터 보유를 모두 해제한다.
@@ -215,9 +198,6 @@ final class BoundedBuffer {
 }
 ```
 
-**공식
-문서** [JLS 21 §17.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2) · [JDK 21 Object.wait](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait(long,int)) · [JDK 21 Object.notifyAll](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#notifyAll()) · [JDK 21 Condition · bounded buffer 예제](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Condition.html)
-
 ## 7. 교착상태 예방과 JDK 21 진단
 
 스레드 A가 락 1을 가진 채 락 2를, 스레드 B가 락 2를 가진 채 락 1을 기다리면 서로 진행할 수 없다. 두 락이 모두 필요한 경로에서 항상 같은 순서로 획득하면 이런 순환을 제거할 수 있다.
@@ -232,9 +212,6 @@ final class BoundedBuffer {
 
 가상 스레드의 스택은 `jcmd <pid> Thread.dump_to_file -format=json <file>`로 확인할 수 있다. 이 덤프는 플랫폼 스레드와 가상 스레드의 스택을 함께 보여 주며 락 소유 정보와
 객체 주소는 제공 범위에서 제외한다.
-
-**공식
-문서** [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1) · [JDK 21 ThreadMXBean.findMonitorDeadlockedThreads](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html#findMonitorDeadlockedThreads()) · [JDK 21 ThreadMXBean.findDeadlockedThreads](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html#findDeadlockedThreads()) · [JDK 21 jcmd · Thread.print](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [JDK 21 가상 스레드 가이드 · jcmd 스레드 덤프](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)
 
 ## 8. LockSupport의 퍼밋과 park 반환
 
@@ -273,5 +250,7 @@ final class OneShotSignal {
 }
 ```
 
-**공식
-문서** [JDK 21 LockSupport](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html) · [JDK 21 LockSupport.unpark](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html#unpark(java.lang.Thread)) · [JDK 21 LockSupport.park](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html#park(java.lang.Object)) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JDK 21 LockSupport.getBlocker](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html#getBlocker(java.lang.Thread))
+> **공식
+> 문서** [JLS 21 §17](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html) · [Linux futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html) · [POSIX
+> `pthread_mutex_lock`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION) · [POSIX
+> `pthread_cond_wait`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html#DESCRIPTION) · [Linux sem_overview(7)](https://man7.org/linux/man-pages/man7/sem_overview.7.html#DESCRIPTION) · [Linux futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html#DESCRIPTION) · [Linux sem_wait(3)](https://man7.org/linux/man-pages/man3/sem_wait.3.html#DESCRIPTION) · [Linux sem_post(3)](https://man7.org/linux/man-pages/man3/sem_post.3.html#DESCRIPTION) · [Linux 커널 뮤텍스 설계](https://www.kernel.org/doc/html/latest/locking/mutex-design.html#implementation) · [JLS 21 §17.1](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.1) · [JVMS 21 §2.11.10](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.11.10) · [JLS 21 §17.4.5](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5) · [JDK 21 원자 변수 패키지](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/package-summary.html) · [JDK 21 AtomicInteger](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html) · [JDK 21 AtomicInteger.compareAndSet](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#compareAndSet(int,int)) · [JDK 21 AtomicReference](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicReference.html) · [JDK 21 Lock · Memory Synchronization](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Lock.html#memory-synchronization) · [JDK 21 ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [JDK 21 ReentrantLock.lockInterruptibly](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html#lockInterruptibly()) · [JDK 21 ReentrantLock.tryLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html#tryLock(long,java.util.concurrent.TimeUnit)) · [JLS 21 §17.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.2) · [JDK 21 Object.wait](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait(long,int)) · [JDK 21 Object.notifyAll](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#notifyAll()) · [JDK 21 Condition · bounded buffer 예제](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/Condition.html) · [JDK 21 ThreadMXBean.findMonitorDeadlockedThreads](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html#findMonitorDeadlockedThreads()) · [JDK 21 ThreadMXBean.findDeadlockedThreads](https://docs.oracle.com/en/java/javase/21/docs/api/java.management/java/lang/management/ThreadMXBean.html#findDeadlockedThreads()) · [JDK 21 jcmd · Thread.print](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jcmd.html) · [JDK 21 가상 스레드 가이드 · jcmd 스레드 덤프](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html) · [JDK 21 LockSupport](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html) · [JDK 21 LockSupport.unpark](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html#unpark(java.lang.Thread)) · [JDK 21 LockSupport.park](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html#park(java.lang.Object)) · [JDK 21 LockSupport.getBlocker](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/LockSupport.html#getBlocker(java.lang.Thread))

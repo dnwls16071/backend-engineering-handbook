@@ -5,9 +5,6 @@
 
 ![같은 세션에서 SQL 문장을 준비하고 테넌트와 페이지 크기 값을 바인딩해 실행한 뒤 해제하는 시퀀스](image/35_prepared_statements_and_parameter_binding.png)
 
-**공식
-문서** [MySQL 준비된 문장](https://dev.mysql.com/doc/refman/8.4/en/sql-prepared-statements.html) · [매개변수와 세션 범위](https://dev.mysql.com/doc/refman/8.4/en/prepare.html) · [EXECUTE USING](https://dev.mysql.com/doc/refman/8.4/en/execute.html)
-
 ## `mysql` 클라이언트에서 값 바인딩
 
 ```sql
@@ -24,9 +21,6 @@ SQL 수준의 준비된 문장은 만든 세션에 속한다. 애플리케이션
 
 ![mysql 클라이언트에서 값 바인딩 · 현재 세션에서 자리 표시자가 있는 SQL을 PREPARE. 같은 세션에서 DEALLOCATE PREPARE로 자원 반환.](image/35_prepare_execute_and_release_session_statement.png)
 
-**공식
-문서** [MySQL PREPARE](https://dev.mysql.com/doc/refman/8.4/en/prepare.html) · [MySQL EXECUTE](https://dev.mysql.com/doc/refman/8.4/en/execute.html) · [MySQL 8.4 · Deallocate Prepare](https://dev.mysql.com/doc/refman/8.4/en/deallocate-prepare.html)
-
 ## 바인딩할 수 있는 범위
 
 `?`는 데이터 값 위치에 둔다. 테이블명, 열 이름, 정렬 방향처럼 SQL 구조를 고르는 UI는 허용된 선택을 고정 SQL 조각에 매핑한다. 예를 들어 화면의 `newest`를
@@ -34,4 +28,5 @@ SQL 수준의 준비된 문장은 만든 세션에 속한다. 애플리케이션
 
 ![바인딩할 수 있는 범위 · 입력 값을 타입에 맞춰 매개변수로 전달. 선택한 구조와 바인딩된 값으로 계획과 결과 확인.](image/35_bind_data_values_and_select_fixed_sort_clauses.png)
 
-**공식 문서** [MySQL PREPARE의 매개변수와 타입](https://dev.mysql.com/doc/refman/8.4/en/prepare.html)
+> **공식
+> 문서** [MySQL 준비된 문장](https://dev.mysql.com/doc/refman/8.4/en/sql-prepared-statements.html) · [매개변수와 세션 범위](https://dev.mysql.com/doc/refman/8.4/en/prepare.html) · [EXECUTE USING](https://dev.mysql.com/doc/refman/8.4/en/execute.html) · [MySQL PREPARE](https://dev.mysql.com/doc/refman/8.4/en/prepare.html) · [MySQL EXECUTE](https://dev.mysql.com/doc/refman/8.4/en/execute.html) · [MySQL 8.4 · Deallocate Prepare](https://dev.mysql.com/doc/refman/8.4/en/deallocate-prepare.html) · [MySQL PREPARE의 매개변수와 타입](https://dev.mysql.com/doc/refman/8.4/en/prepare.html)

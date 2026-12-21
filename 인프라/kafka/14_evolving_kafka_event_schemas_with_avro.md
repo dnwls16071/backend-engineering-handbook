@@ -23,9 +23,6 @@ schema를 찾는다. Java에서는 값 직렬화기에 `KafkaAvroSerializer`, �
 
 ![레코드에 사용한 스키마 찾기 · writer schema를 등록하거나 ID 조회. reader schema로 읽기 위한 스키마 반환.](image/14_schema_id_writer_and_reader.png)
 
-**공식
-문서** [Apache Avro · Specification](https://avro.apache.org/docs/1.12.0/specification/) · [Confluent · Schema Evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) · [Apache Avro · Schema Resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) · [Confluent · Wire Format](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#wire-format) · [Confluent · Avro SerDes](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html) · [Confluent · Subject Name Strategy](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#subject-name-strategy) · [Confluent · API Reference](https://docs.confluent.io/platform/current/schema-registry/develop/api.html) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class) · [Apache Kafka · Log Compaction](https://kafka.apache.org/43/design/design/#log_compaction)
-
 ## 2. 호환성 방향과 배포 순서
 
 | 정책       | 검사 방향                                  | 배포 순서                                    |
@@ -38,9 +35,6 @@ Confluent Registry 기본값은 `BACKWARD`이며 바로 이전 버전과 비교�
 재처리한다면 `BACKWARD_TRANSITIVE`로 확인한다. 호환성 검사에 더해 실제 소비자의 필드 해석도 테스트한다. 예를 들어 `currency`의 기본값이 기존 주문의 통화와 일치하는지 확인한다.
 
 ![호환성 방향과 배포 순서 · 변경한 스키마의 호환성 방향 확인. 읽기 호환 방향에 맞춰 애플리케이션 배포.](image/14_compatibility_and_deployment_order.png)
-
-**공식
-문서** [Confluent · Compatibility Types](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html)
 
 ## 3. 주문 스키마 등록과 호환성 확인
 
@@ -74,5 +68,5 @@ Confluent Registry 기본값은 `BACKWARD`이며 바로 이전 버전과 비교�
 
 ![주문 스키마 등록과 호환성 확인 · 기존 주문 스키마를 subject에 등록. 판정 결과와 등록된 버전 확인.](image/14_register_order_schema_and_test.png)
 
-**공식
-문서** [Confluent · Schema Registry API](https://docs.confluent.io/platform/current/schema-registry/develop/api.html) · [Apache Avro · Records](https://avro.apache.org/docs/1.12.0/specification/#records) · [Confluent · Serializer Configuration](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#handling-differences-between-preregistered-and-client-derived-schemas)
+> **공식
+> 문서** [Apache Avro · Specification](https://avro.apache.org/docs/1.12.0/specification/) · [Confluent · Schema Evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) · [Apache Avro · Schema Resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) · [Confluent · Wire Format](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#wire-format) · [Confluent · Avro SerDes](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/serdes-avro.html) · [Confluent · Subject Name Strategy](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#subject-name-strategy) · [Confluent · API Reference](https://docs.confluent.io/platform/current/schema-registry/develop/api.html) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class) · [Apache Kafka · Log Compaction](https://kafka.apache.org/43/design/design/#log_compaction) · [Confluent · Compatibility Types](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) · [Confluent · Schema Registry API](https://docs.confluent.io/platform/current/schema-registry/develop/api.html) · [Apache Avro · Records](https://avro.apache.org/docs/1.12.0/specification/#records) · [Confluent · Serializer Configuration](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#handling-differences-between-preregistered-and-client-derived-schemas)

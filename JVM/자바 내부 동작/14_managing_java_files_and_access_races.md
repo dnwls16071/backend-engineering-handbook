@@ -21,9 +21,6 @@ touch io-lab/orders.txt
 ls -l io-lab
 ```
 
-**공식
-문서** [JDK 21 File](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html) · [JDK 21 Path](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html) · [JDK 21 Files](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html) · [JDK 21 File.createNewFile](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html#createNewFile()) · [JDK 21 File.toPath](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html#toPath()) · [JDK 21 Path.toAbsolutePath](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html#toAbsolutePath()) · [GNU ls(1)](https://man7.org/linux/man-pages/man1/ls.1.html) · [GNU touch(1)](https://man7.org/linux/man-pages/man1/touch.1.html) · [Bash 매뉴얼 · pwd](https://man7.org/linux/man-pages/man1/bash.1.html)
-
 ## 2. 파일 생성과 디렉터리 목록 조회
 
 `Files.createDirectories()`로 빠진 상위 디렉터리를 만들고, `Files.createFile()`로 기존 파일과 충돌하면 실패하는 생성 작업을 수행한다. `Files.list()`는 바로 아래
@@ -80,9 +77,6 @@ javac --release 21 CreateOnce.java
 java CreateOnce "$(mktemp -d)"
 ```
 
-**공식
-문서** [JDK 21 Files.createDirectories](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#createDirectories(java.nio.file.Path,java.nio.file.attribute.FileAttribute...)) · [JDK 21 Files.createFile](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#createFile(java.nio.file.Path,java.nio.file.attribute.FileAttribute...)) · [JDK 21 Files.list](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#list(java.nio.file.Path)) · [JDK 21 ExecutorService.invokeAll](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html#invokeAll(java.util.Collection))
-
 ## 3. 파일 접근 오류와 검사·사용 사이의 경쟁
 
 `Files.exists(path)`가 반환한 뒤 다른 스레드나 프로세스가 경로를 만들거나 삭제할 수 있다. `exists()`에서 거짓을 받았어도 접근 오류 때문에 존재 여부를 판단하지 못했을 수 있다. 실제
@@ -95,5 +89,5 @@ java CreateOnce "$(mktemp -d)"
 
 원자적 생성의 보장은 열기 시점에 적용된다. 완성된 파일을 공개할 때는 파일을 닫고 이동한다.
 
-**공식
-문서** [JDK 21 Files.exists](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#exists(java.nio.file.Path,java.nio.file.LinkOption...)) · [JDK 21 StandardOpenOption.CREATE_NEW](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/StandardOpenOption.html#CREATE_NEW) · [JDK 21 Files.move](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#move(java.nio.file.Path,java.nio.file.Path,java.nio.file.CopyOption...)) · [JDK 21 StandardCopyOption](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/StandardCopyOption.html)
+> **공식
+> 문서** [JDK 21 File](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html) · [JDK 21 Path](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html) · [JDK 21 Files](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html) · [JDK 21 File.createNewFile](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html#createNewFile()) · [JDK 21 File.toPath](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html#toPath()) · [JDK 21 Path.toAbsolutePath](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html#toAbsolutePath()) · [GNU ls(1)](https://man7.org/linux/man-pages/man1/ls.1.html) · [GNU touch(1)](https://man7.org/linux/man-pages/man1/touch.1.html) · [Bash 매뉴얼 · pwd](https://man7.org/linux/man-pages/man1/bash.1.html) · [JDK 21 Files.createDirectories](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#createDirectories(java.nio.file.Path,java.nio.file.attribute.FileAttribute...)) · [JDK 21 Files.createFile](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#createFile(java.nio.file.Path,java.nio.file.attribute.FileAttribute...)) · [JDK 21 Files.list](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#list(java.nio.file.Path)) · [JDK 21 ExecutorService.invokeAll](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html#invokeAll(java.util.Collection)) · [JDK 21 Files.exists](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#exists(java.nio.file.Path,java.nio.file.LinkOption...)) · [JDK 21 StandardOpenOption.CREATE_NEW](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/StandardOpenOption.html#CREATE_NEW) · [JDK 21 Files.move](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Files.html#move(java.nio.file.Path,java.nio.file.Path,java.nio.file.CopyOption...)) · [JDK 21 StandardCopyOption](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/StandardCopyOption.html)

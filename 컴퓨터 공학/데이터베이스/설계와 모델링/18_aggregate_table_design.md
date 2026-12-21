@@ -12,7 +12,8 @@
 | 건당 평균 금액 | 일별 금액 합계의 합을 일별 건수의 합으로 나눈다. 건수가 0이면 평균의 표시 규칙을 별도로 정한다. |
 | 순구매자 수 | 같은 구매자가 다른 날짜에도 나타날 수 있다. 기간의 원본에서 다시 중복을 제거하거나 별도의 식별 단위로 집계한다. |
 
-금액이 과거에 어떻게 계산됐는지 확인할 수 있도록 결제나 주문 원본을 보존한다. 업무 날짜에는 서비스가 사용하는 시간대를 적용한다. 집계 범위는 시작을 포함하고 끝을 제외하면 일별 경계에서 같은 이벤트를 두 번 읽지 않는다. [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [MySQL 날짜와 시간 함수](https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html)
+금액이 과거에 어떻게 계산됐는지 확인할 수 있도록 결제나 주문 원본을 보존한다. 업무 날짜에는 서비스가 사용하는 시간대를 적용한다. 집계 범위는 시작을 포함하고 끝을 제외하면 일별 경계에서 같은 이벤트를 두 번 읽지
+않는다.
 
 ## 2. 같은 날짜를 다시 계산해 덮어쓰기
 
@@ -72,7 +73,9 @@ FROM dd18_daily_sales
 ORDER BY report_day, channel_code;
 ```
 
-2월 1일 `store`는 `1건 / 25.00`, `web`은 `2건 / 100.00`이다. 같은 원본 상태에서 두 번째 SQL 블록을 반복해도 결과는 동일하다. 이전 값에 더하는 방식은 재시도할 때 같은 결제를 중복 반영할 수 있다. 채널 목록을 기준으로 집계하므로 등록된 채널의 해당 날짜 원본이 0건이 되더라도 기존 값을 0으로 갱신한다. 집계 단위 자체가 바뀌거나 사라질 수 있다면 대상 범위를 트랜잭션 안에서 통째로 교체하거나 사라진 키를 명시적으로 제거한다. MySQL 예제는 삽입 후보의 값을 파생 테이블의 열로 참조한다. [MySQL INSERT … ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
+2월 1일 `store`는 `1건 / 25.00`, `web`은 `2건 / 100.00`이다. 같은 원본 상태에서 두 번째 SQL 블록을 반복해도 결과는 동일하다. 이전 값에 더하는 방식은 재시도할 때 같은 결제를
+중복 반영할 수 있다. 채널 목록을 기준으로 집계하므로 등록된 채널의 해당 날짜 원본이 0건이 되더라도 기존 값을 0으로 갱신한다. 집계 단위 자체가 바뀌거나 사라질 수 있다면 대상 범위를 트랜잭션 안에서 통째로
+교체하거나 사라진 키를 명시적으로 제거한다. MySQL 예제는 삽입 후보의 값을 파생 테이블의 열로 참조한다.
 
 ## 3. 과거 통계와 최신 원본을 경계에서 합치기
 
@@ -97,3 +100,6 @@ ORDER BY report_day, channel_code;
 ![같은 날짜와 채널의 집계를 덮어쓰고 완료 구간과 최신 원본을 합치는 방식](image/18_database_rollup_grain_and_recompute.png)
 
 그림의 근거 · [집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [중복 키 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
+
+> **공식
+> 문서** [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [MySQL 날짜와 시간 함수](https://dev.mysql.com/doc/refman/8.4/en/date-and-time-functions.html) · [MySQL INSERT … ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [중복 키 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html)

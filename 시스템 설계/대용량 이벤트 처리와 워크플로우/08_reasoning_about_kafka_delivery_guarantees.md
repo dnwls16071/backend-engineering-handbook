@@ -1,7 +1,7 @@
 # Reasoning About Kafka Delivery Guarantees
 
 전송 보장은 Kafka에 기록되는 시점, 소비 오프셋의 커밋 시점, 외부 저장소에 업무 효과가 반영되는 시점을 구분해서
-판단한다. [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
+판단한다.
 
 ## 1. 처리와 커밋 사이에서 유실과 중복을 비교한다
 
@@ -14,4 +14,7 @@
 ## 2. Temporal 및 외부 DB의 업무 효과를 구분한다
 
 Kafka 트랜잭션은 원격 Workflow 시작과 Activity의 MySQL 쓰기를 동시에 커밋하는 트랜잭션이 아니다. 시작 요청은 동일 Workflow ID로 재전송하고 최종 쓰기는 이벤트 키의 유니크 제약 등을
-사용한다. [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activities](https://docs.temporal.io/activities) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
+사용한다.
+
+> **공식
+> 문서** [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activities](https://docs.temporal.io/activities) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)

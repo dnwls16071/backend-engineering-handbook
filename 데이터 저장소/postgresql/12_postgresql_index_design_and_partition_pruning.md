@@ -39,8 +39,6 @@ ORDER BY occurred_at, id LIMIT 10;
 
 ![부분 인덱스의 READY 조건을 리터럴 WHERE는 증명할 수 있지만 모든 값에 재사용되는 일반 계획에서는 증명하기 어려운 흐름](image/12_planner_matches_ready_partial_index.png)
 
-**공식 문서** [PostgreSQL 부분 인덱스](https://www.postgresql.org/docs/18/indexes-partial.html)
-
 ## 2. 표현식 인덱스로 LOWER(email) 검색하기
 
 대소문자를 무시하도록 설계한 이메일 검색 키는 `lower(actor_email)` 표현식으로 인덱싱할 수 있다. 조회에도 같은 표현식을 사용한다. 인덱스에 쓰는 함수는 불변이어야 하고, 쓰기 시 표현식을 계산하고
@@ -54,9 +52,6 @@ WHERE lower(actor_email) = 'user-1200@example.invalid';
 ```
 
 ![lower(actor_email)로 인덱싱하고 조회에도 같은 표현식을 사용해 대소문자를 무시한 이메일 검색을 지원하는 흐름](image/12_index_and_query_matching_lower_expression.png)
-
-**공식
-문서** [PostgreSQL 표현식 인덱스](https://www.postgresql.org/docs/18/indexes-expressional.html) · [CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html)
 
 ## 3. 복합 키와 INCLUDE 설계하기
 
@@ -121,14 +116,11 @@ SELECT id, occurred_at, status FROM pg_index_demo WHERE tenant_id = 42
 ORDER BY occurred_at DESC, id DESC LIMIT 10;
 ```
 
-**공식
-문서** [PostgreSQL 복합 인덱스](https://www.postgresql.org/docs/18/indexes-multicolumn.html) · [Index Only Scan과 INCLUDE](https://www.postgresql.org/docs/18/indexes-index-only-scans.html) · [PostgreSQL 18.4 B-tree 구현](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/access/nbtree/README) · [PostgreSQL 18 · pageinspect의 B-tree 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-BTREE-FUNCS) · [일상적 VACUUM](https://www.postgresql.org/docs/18/routine-vacuuming.html)
-
 ## 4. JSONB 검색과 GIN 연산자 클래스
 
 기본 `jsonb_ops`는 포함 검색과 키 존재 검색을 지원한다. `jsonb_path_ops`는 `@>`, `@?`, `@@`를 지원하며 키 존재 연산자 `?`에는 사용할 수 없다. 아래 예제는 포함 검색
 `@>`를 사용한다. 특정 속성을 문자열로 추출해 등호 검색만 한다면 해당 표현식의 B-tree도
-비교한다. [JSONB 인덱스 실습](04_postgresql_jsonb_indexing_and_performance_tuning.md)
+비교한다.
 
 ```sql
 CREATE INDEX pg_index_demo_payload_idx
@@ -179,9 +171,6 @@ GROUP BY demo.payload->>'kind';
 `fastupdate`가 켜진 GIN에서는 새 쓰기를 먼저 **pending list**에 쌓을 수 있다. 조회는 본 인덱스와 이 목록을 모두 확인한다. VACUUM 또는 대기 목록 크기 한도에 따른 정리에서 항목을
 본 인덱스로 합치므로, 쓰기가 많은 환경에서는 쌓인 대기 페이지와 정리 시점도 함께 본다.
 
-**공식
-문서** [PostgreSQL JSONB 인덱싱](https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING) · [GIN 구현](https://www.postgresql.org/docs/18/gin.html#GIN-IMPLEMENTATION) · [포함 조건 재검사 구현](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/utils/adt/jsonb_gin.c#L1232-L1250) · [PostgreSQL 18 · pageinspect의 GIN 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-GIN-FUNCS) · [PostgreSQL 18 · GIN Fast Update](https://www.postgresql.org/docs/18/gin.html#GIN-FAST-UPDATE)
-
 ## 5. 시간순 대용량 로그를 위한 BRIN
 
 BRIN은 힙 블록 범위의 요약을 저장한다. 저장 순서와 시간 컬럼이 강하게 연관된 이벤트 데이터에서 범위를 빠르게 제외할 수 있다. 후보 블록에서는 실제 행에 조건을 다시 적용한다. `pages_per_range`
@@ -228,9 +217,6 @@ WHERE blknum IN (32, 64, 96)
 ORDER BY blknum;
 ```
 
-**공식
-문서** [PostgreSQL BRIN](https://www.postgresql.org/docs/18/brin.html) · [PostgreSQL 18 · 실행 계획 설정](https://www.postgresql.org/docs/18/runtime-config-query.html#GUC-ENABLE-INDEXONLYSCAN) · [SET LOCAL](https://www.postgresql.org/docs/18/sql-set.html) · [PostgreSQL 18.4 BRIN 저장 구조](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/access/brin/README#L72-L104) · [PostgreSQL 18 · pageinspect의 BRIN 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-BRIN-FUNCS) · [EXPLAIN과 Recheck](https://www.postgresql.org/docs/18/using-explain.html)
-
 ## 6. 선언적 파티셔닝과 파티션 제외
 
 시간 범위 파티션은 월별 보존 정책과 범위 조회를 함께 관리할 수 있다. PostgreSQL은 질의 조건과 파티션 경계로 불필요한 파티션을 제외한다. 파티션이 제외된 뒤 남은 파티션에서 어떤 접근 경로를 쓸지는
@@ -255,9 +241,6 @@ WHERE occurred_at >= TIMESTAMPTZ '2025-01-10 00:00:00+00'
   AND occurred_at <  TIMESTAMPTZ '2025-01-11 00:00:00+00';
 ```
 
-**공식
-문서** [PostgreSQL 선언적 파티셔닝과 pruning](https://www.postgresql.org/docs/18/ddl-partitioning.html) · [PostgreSQL 18 · 파티션 제외](https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING) · [Bitmap Index Scan과 Bitmap Heap Scan](https://www.postgresql.org/docs/18/using-explain.html)
-
 ## 7. CREATE INDEX CONCURRENTLY로 쓰기 중 인덱스 생성하기
 
 동시 인덱스 생성은 일반 쓰기를 허용하지만 여러 스캔을 수행하고 기존 트랜잭션이나 스냅샷을 기다릴 수 있다. 독립 문장으로 실행하며 진행 상태는 `pg_stat_progress_create_index`에서 확인한다.
@@ -270,5 +253,5 @@ CREATE INDEX CONCURRENTLY pg_index_demo_status_idx ON pg_index_demo (status);
 
 ![트랜잭션 블록 밖에서 CREATE INDEX CONCURRENTLY를 실행하고 스캔·트랜잭션 대기·실패 상태를 확인하는 순서](image/12_concurrent_index_build_wait_and_verify.png)
 
-**공식
-문서** [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html) · [CREATE INDEX 진행 상태](https://www.postgresql.org/docs/18/progress-reporting.html) · [파티션 인덱스 연결](https://www.postgresql.org/docs/18/ddl-partitioning.html)
+> **공식
+> 문서** [PostgreSQL 부분 인덱스](https://www.postgresql.org/docs/18/indexes-partial.html) · [PostgreSQL 표현식 인덱스](https://www.postgresql.org/docs/18/indexes-expressional.html) · [CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html) · [PostgreSQL 복합 인덱스](https://www.postgresql.org/docs/18/indexes-multicolumn.html) · [Index Only Scan과 INCLUDE](https://www.postgresql.org/docs/18/indexes-index-only-scans.html) · [PostgreSQL 18.4 B-tree 구현](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/access/nbtree/README) · [PostgreSQL 18 · pageinspect의 B-tree 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-BTREE-FUNCS) · [일상적 VACUUM](https://www.postgresql.org/docs/18/routine-vacuuming.html) · [PostgreSQL JSONB 인덱싱](https://www.postgresql.org/docs/18/datatype-json.html#JSON-INDEXING) · [GIN 구현](https://www.postgresql.org/docs/18/gin.html#GIN-IMPLEMENTATION) · [포함 조건 재검사 구현](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/utils/adt/jsonb_gin.c#L1232-L1250) · [PostgreSQL 18 · pageinspect의 GIN 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-GIN-FUNCS) · [PostgreSQL 18 · GIN Fast Update](https://www.postgresql.org/docs/18/gin.html#GIN-FAST-UPDATE) · [PostgreSQL BRIN](https://www.postgresql.org/docs/18/brin.html) · [PostgreSQL 18 · 실행 계획 설정](https://www.postgresql.org/docs/18/runtime-config-query.html#GUC-ENABLE-INDEXONLYSCAN) · [SET LOCAL](https://www.postgresql.org/docs/18/sql-set.html) · [PostgreSQL 18.4 BRIN 저장 구조](https://github.com/postgres/postgres/blob/REL_18_4/src/backend/access/brin/README#L72-L104) · [PostgreSQL 18 · pageinspect의 BRIN 함수](https://www.postgresql.org/docs/18/pageinspect.html#PAGEINSPECT-BRIN-FUNCS) · [EXPLAIN과 Recheck](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 선언적 파티셔닝과 pruning](https://www.postgresql.org/docs/18/ddl-partitioning.html) · [PostgreSQL 18 · 파티션 제외](https://www.postgresql.org/docs/18/ddl-partitioning.html#DDL-PARTITION-PRUNING) · [Bitmap Index Scan과 Bitmap Heap Scan](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html) · [CREATE INDEX 진행 상태](https://www.postgresql.org/docs/18/progress-reporting.html) · [파티션 인덱스 연결](https://www.postgresql.org/docs/18/ddl-partitioning.html)

@@ -11,4 +11,6 @@
 ## 2. 같은 테스트로 기존 결과를 확인한다
 
 리팩터링 전후 같은 입력·결과를 검사한다. 바뀐 요구를 추가하는 작업과 기존 코드의 책임을 나누는 작업을 구분하면 테스트 실패 원인을 좁힐 수
-있다. [Martin Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/)
+있다. [Martin Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html)
+
+> **공식 문서** [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/)

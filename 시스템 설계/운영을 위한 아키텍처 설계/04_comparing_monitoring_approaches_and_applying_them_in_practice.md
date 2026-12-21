@@ -13,7 +13,6 @@
 | USE | Utilization, Saturation, Errors이다. | 어떤 자원에 부하·대기·오류가 발생하는가? |
 | RED | Rate, Errors, Duration이다. | 어느 서비스에서 요청량·실패·응답 시간이 달라졌는가? |
 
-- 지표의 정의와 해석은 [Four Golden Signals 문서](02_monitoring_services_with_the_four_golden_signals.md)와 [USE·RED 문서](03_monitoring_infrastructure_and_services_with_use_and_red.md)를 참고한다.
 - 이 문서의 메트릭명, 쿼리와 알림 단계는 적용을 설명하기 위한 예시이다. 실제 계측 환경과 서비스의 목표에 맞춰 조정한다.
 
 ## 2. 적용할 상황은 시스템 구조와 조사 목적에 따라 정한다
@@ -142,7 +141,7 @@ histogram_quantile(
 ```
 
 - 이 흐름은 조사 순서의 예시이다. 애플리케이션 오류나 의존 서비스 지연이 원인이면 인프라 자원에서 이상을 찾지 못할 수 있다.
-- SLI의 분모·분자, 성공 조건과 관측 지점은 [SLI·SLO·Error Budget 문서](01_managing_reliability_with_slis_slos_and_error_budgets.md)의 기준으로 정한다.
+- SLI를 정의할 때 분모와 분자, 성공 조건과 관측 지점을 정한다.
 - 가입·결제 전환율 같은 퍼널 지표는 사용자 행동과 상품 조건에도 영향을 받는다. 기술적 실패를 측정하는 SLI와 구분해 함께 해석한다.
 
 ## 7. 시스템 특성에 맞는 지표를 점진적으로 추가한다
@@ -191,3 +190,6 @@ histogram_quantile(
 - 알림에는 영향, 관측값, 대시보드와 대응 절차를 연결한다. 반복 통지 간격과 상향 전달 기준도 함께 정한다.
 - 같은 장애의 중복 알림은 묶고, 짧은 변동에는 지속 시간이나 여러 관측 구간을 활용한다. 감지 지연이 커져 필요한 대응을 늦추지 않는지도 확인한다.
 - 불필요한 호출이 반복되면 중요한 알림까지 무시하는 Alert Fatigue가 생긴다. 발생 빈도와 실제 조치 결과를 검토해 조건을 고치거나 제거한다.
+
+> **공식 문서** [Prometheus의
+> `rate()` 정의](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate) · [Classic Histogram 집계](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) · [Linux I/O 통계의 가중 시간](https://docs.kernel.org/admin-guide/iostats.html) · [Google SRE Book의 모니터링 원칙](https://sre.google/sre-book/monitoring-distributed-systems/) · [Prometheus의 알림 원칙](https://prometheus.io/docs/practices/alerting/)

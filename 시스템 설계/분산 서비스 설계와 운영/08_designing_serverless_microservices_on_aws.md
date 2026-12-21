@@ -1,10 +1,11 @@
 # Designing Serverless Microservices on AWS
 
-주문 API가 주문 접수까지만 책임지고, 오래 걸리는 후속 예약 작업은 메시지로 전달해 별도 Lambda가 처리하는 설계를 예로 든다. 독립적인 서비스 경계는 데이터 소유권과 업무 책임을 기준으로 정한다. [AWS · Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [Microsoft · Microservice Data Considerations](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations) · [AWS Lambda · Using Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)
+주문 API가 주문 접수까지만 책임지고, 오래 걸리는 후속 예약 작업은 메시지로 전달해 별도 Lambda가 처리하는 설계를 예로 든다. 독립적인 서비스 경계는 데이터 소유권과 업무 책임을 기준으로 정한다.
 
 ## 1. 동기 접수와 비동기 완료의 계약을 정한다
 
-동기 경로에서는 주문 접수 여부와 주문 ID를 응답하고, 비동기 경로에서는 워커가 메시지를 받아 예약을 처리한다. 주문 상태 조회에서 접수와 예약 완료를 구분한다. 주문 저장과 메시지 발행을 별도 쓰기로 처리한다면 둘 사이 장애를 복구할 수 있도록 발행 기록과 재처리 절차를 설계한다. 트랜잭셔널 아웃박스를 적용한다면 주문과 발행할 이벤트를 한 저장소 트랜잭션에 기록하고 릴레이가 발행한다. [AWS · Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [AWS Lambda · Using Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+동기 경로에서는 주문 접수 여부와 주문 ID를 응답하고, 비동기 경로에서는 워커가 메시지를 받아 예약을 처리한다. 주문 상태 조회에서 접수와 예약 완료를 구분한다. 주문 저장과 메시지 발행을 별도 쓰기로 처리한다면
+둘 사이 장애를 복구할 수 있도록 발행 기록과 재처리 절차를 설계한다. 트랜잭셔널 아웃박스를 적용한다면 주문과 발행할 이벤트를 한 저장소 트랜잭션에 기록하고 릴레이가 발행한다.
 
 ![클라이언트가 주문을 제출하면 주문 API가 접수 여부와 주문 ID를 응답한다. 예약 작업은 SQS를 거쳐 별도 Lambda가 처리한다. 주문 상태 조회에는 주문 접수와 예약 완료가 별도로 나타난다.](image/08_serverless_order_acceptance_and_reservation.png)
 
@@ -21,4 +22,8 @@
 
 ## 3. Lambda와 하위 시스템의 처리량을 맞춘다
 
-함수 타임아웃은 SQS 가시성 타임아웃 이하로 설정한다. 실제 배치 처리 시간과 재시도 여유를 포함해 가시성 타임아웃을 잡는다. DB 연결 수가 병목이라면 이벤트 소스 매핑의 최대 동시성으로 유입을 제한하고, 큐의 대기 시간과 작업 성공률이 서비스 목표를 충족하는지 확인한다. [AWS Lambda · Configure SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html) · [AWS Lambda · SQS Scaling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html) · [AWS Lambda · Using Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html)
+함수 타임아웃은 SQS 가시성 타임아웃 이하로 설정한다. 실제 배치 처리 시간과 재시도 여유를 포함해 가시성 타임아웃을 잡는다. DB 연결 수가 병목이라면 이벤트 소스 매핑의 최대 동시성으로 유입을 제한하고, 큐의
+대기 시간과 작업 성공률이 서비스 목표를 충족하는지 확인한다.
+
+> **공식
+> 문서** [AWS · Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [Microsoft · Microservice Data Considerations](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations) · [AWS Lambda · Using Lambda with SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS Lambda · SQS Error Handling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [AWS Lambda · Configure SQS](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-configure.html) · [Amazon SQS · Dead-Letter Queues](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [AWS Lambda · SQS Scaling](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html)

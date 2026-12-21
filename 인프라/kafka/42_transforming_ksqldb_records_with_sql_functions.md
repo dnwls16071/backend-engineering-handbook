@@ -1,7 +1,33 @@
 # Transforming ksqlDB Records with SQL Functions
 
-주문 이벤트의 출력 컬럼을 고르고, 금액과 상태 조건으로 레코드를 거른다. 문자열과 시간을 화면용으로 변환한 뒤, 고객별로 주문 이벤트 수와 상품 종류 수를 계산한다. 40번의 `orders_raw`와 이벤트 네
-건을 사용한다. [40번 주문 스트림](40_creating_and_querying_ksqldb_streams.md#2-주문-스트림과-실습-데이터-만들기)
+<details markdown="1">
+<summary>새 ksqlDB 실습 환경에서 주문 스트림 준비</summary>
+
+```sql
+CREATE STREAM orders_raw (
+    order_id VARCHAR KEY,
+    customer_id VARCHAR,
+    product_id VARCHAR,
+    amount DECIMAL(12, 2),
+    event_ts BIGINT,
+    status VARCHAR
+) WITH (
+    KAFKA_TOPIC='ksql.orders.v1', PARTITIONS=3, REPLICAS=1,
+    KEY_FORMAT='KAFKA', VALUE_FORMAT='JSON', TIMESTAMP='event_ts'
+);
+
+DESCRIBE EXTENDED orders_raw;
+
+INSERT INTO orders_raw VALUES ('o-101', 'c-1', 'p-1', 120.00, 1735689600000, 'CREATED');
+INSERT INTO orders_raw VALUES ('o-101', 'c-1', 'p-1', 120.00, 1735689601000, 'PAID');
+INSERT INTO orders_raw VALUES ('o-102', 'c-1', 'p-2', 45.50, 1735689602000, NULL);
+INSERT INTO orders_raw VALUES ('o-103', 'c-2', 'p-3', 85.00, 1735689603000, 'PAID');
+```
+
+</details>
+
+주문 이벤트의 출력 컬럼을 고르고, 금액과 상태 조건으로 레코드를 거른다. 문자열과 시간을 화면용으로 변환한 뒤, 고객별로 주문 이벤트 수와 상품 종류 수를 계산한다. 주문 스트림 `orders_raw`와 이벤트 네
+건을 사용한다.
 
 ## 1. Projection, filter, limit
 
@@ -21,9 +47,6 @@ EMIT CHANGES LIMIT 1;
 로 종료할 수 있다. `NULL` 여부는 `= NULL` 대신 `IS NULL`로 검사한다.
 
 ![Projection, filter, limit · 입력 행을 SQL 실행 경로에 전달. LIMIT을 적용한 결과를 반환.](image/42_select_filter_and_limit.png)
-
-**공식
-문서** [Confluent · Scalar Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html) · [Confluent · SELECT Push Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-push-query.html) · [Confluent · Keywords and Operators](https://docs.confluent.io/platform/7.9/ksqldb/reference/sql/keywords-and-operators.html)
 
 ## 2. 문자열 조합과 빈 값 처리
 
@@ -48,9 +71,6 @@ EMIT CHANGES LIMIT 1;
 `CASE WHEN status IS NULL OR status = '' THEN 'UNKNOWN' ELSE status END`로 조건을 지정한다.
 
 ![문자열 조합과 빈 값 처리 · 두 문자열과 null 또는 빈 문자열 입력. 조건별 결과 문자열 확인.](image/42_derive_strings_and_handle_nulls.png)
-
-**공식
-문서** [Confluent · Scalar Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html) · [Confluent · CASE](https://docs.confluent.io/platform/7.9/ksqldb/reference/sql/keywords-and-operators.html)
 
 ## 3. 날짜, 시각, 타임스탬프
 
@@ -85,9 +105,6 @@ EMIT CHANGES LIMIT 1;
 
 ![날짜, 시각, 타임스탬프 · 문자열이나 epoch 값을 입력. DATE·TIME·TIMESTAMP 결과를 비교.](image/42_convert_dates_times_and_timestamps.png)
 
-**공식
-문서** [Confluent · Data Types](https://docs.confluent.io/platform/current/ksqldb/reference/sql/data-types.html) · [Confluent · Scalar Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html)
-
 ## 4. COUNT와 COUNT_DISTINCT
 
 `COUNT(*)`는 이벤트 수를 계산한다. `COUNT(status)`는 상태 값이 있는 이벤트만 센다. `COUNT_DISTINCT(product_id)`는 스트림에서 그룹별 상품 종류 수를
@@ -117,5 +134,5 @@ WHERE customer_id = 'c-1';
 
 ![COUNT와 COUNT_DISTINCT · 중복 값과 null을 포함한 테스트 이벤트 입력. 결과를 같은 입력에서 비교.](image/42_count_rows_vs_distinct_values.png)
 
-**공식
-문서** [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html) · [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Materialized Views](https://docs.confluent.io/platform/current/ksqldb/concepts/materialized-views.html)
+> **공식
+> 문서** [Confluent · Scalar Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/scalar-functions.html) · [Confluent · SELECT Push Query](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/select-push-query.html) · [Confluent · Keywords and Operators](https://docs.confluent.io/platform/7.9/ksqldb/reference/sql/keywords-and-operators.html) · [Confluent · CASE](https://docs.confluent.io/platform/7.9/ksqldb/reference/sql/keywords-and-operators.html) · [Confluent · Data Types](https://docs.confluent.io/platform/current/ksqldb/reference/sql/data-types.html) · [Confluent · Aggregate Functions](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/aggregate-functions.html) · [Confluent · CREATE TABLE AS SELECT](https://docs.confluent.io/platform/7.9/ksqldb/developer-guide/ksqldb-reference/create-table-as-select.html) · [Confluent · Materialized Views](https://docs.confluent.io/platform/current/ksqldb/concepts/materialized-views.html)

@@ -1,8 +1,9 @@
 # Running a Lightweight Local Kafka Environment
 
-로컬에서는 Kafka 브로커와 KRaft 컨트롤러를 한 프로세스로 실행하고, 애플리케이션이 사용하는 토픽과 의존성만 추가한다. 01번 실습의 `compose.yaml`은 Apache Kafka 4.3.2 공식 JVM
+로컬에서는 Kafka 브로커와 KRaft 컨트롤러를 한 프로세스로 실행하고, 애플리케이션이 사용하는 토픽과 의존성만 추가한다. Kafka 브로커용 `compose.yaml`은 Apache Kafka 4.3.2 공식
+JVM
 이미지 `apache/kafka:4.3.2`를 사용한다. Apache의 GraalVM 기반 `apache/kafka-native:4.3.2`는 로컬 개발과 테스트용 실험
-이미지다. [01번 Docker Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
+이미지다.
 
 ## 1. 애플리케이션의 접속 주소
 
@@ -20,17 +21,13 @@ export SPRING_KAFKA_BOOTSTRAPSERVERS=localhost:19092
 export SPRING_KAFKA_CONSUMER_GROUPID=local-orders
 ```
 
-애플리케이션에서 `application.properties`의 플레이스홀더로 접속 주소를 받는 방식은 11번의 Spring Boot 설정 예제를
-참고한다. [11번 Spring Boot Kafka 설정](11_configuring_spring_boot_for_kafka.md)
+Spring Boot 앱은 `application.properties`의 플레이스홀더로 접속 주소를 받도록 설정한다.
 
 ![애플리케이션의 접속 주소 · 호스트 또는 컨테이너에 맞는 초기 접속 주소 사용. 광고된 주소로 파티션 리더 연결.](image/15_local_listener_address_selection.png)
 
-**공식
-문서** [Apache Kafka · Docker](https://kafka.apache.org/43/getting-started/docker/) · [Apache Kafka · Listener Configuration](https://kafka.apache.org/43/security/listener-configuration/) · [Spring Boot · Kafka](https://docs.spring.io/spring-boot/reference/messaging/kafka.html) · [Spring Boot · Environment Variable Binding](https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties.relaxed-binding.environment-variables)
-
 ## 2. 메시지 왕복 확인
 
-01번의 `compose.yaml`이 있는 디렉터리에서 실행한다. `up --wait`가 브로커 상태를 확인한 뒤, 실행마다 별도 토픽을 생성하고 키와 값이 들어간 레코드 한 건을 왕복시킨다.
+Kafka 브로커용 `compose.yaml`이 있는 디렉터리에서 실행한다. `up --wait`가 브로커 상태를 확인한 뒤, 실행마다 별도 토픽을 생성하고 키와 값이 들어간 레코드 한 건을 왕복시킨다.
 
 ```bash
 (
@@ -61,9 +58,6 @@ Kafka 4.3.2 단일 브로커에서 키가 `smoke-key`이고 값이 `ready`인 �
 
 ![메시지 왕복 확인 · 키와 값을 가진 테스트 메시지 발행. 출력된 레코드를 입력값과 대조.](image/15_local_message_round_trip.png)
 
-**공식
-문서** [Docker · Compose Up](https://docs.docker.com/reference/cli/docker/compose/up/) · [Apache Kafka · Quickstart](https://kafka.apache.org/43/getting-started/quickstart/)
-
 ## 3. UI와 CLI로 상태 확인
 
 토픽의 키·값·오프셋을 화면에서 확인하려면 같은 디렉터리에 `compose.ui.yaml`을 추가하고
@@ -85,7 +79,7 @@ services:
 ```
 
 - **토픽**에서 파티션, 보관 설정, 레코드의 키와 값을 확인한다. CLI에서는 `kafka-topics.sh`로 토픽을 생성하고 `kafka-configs.sh`로 설정을
-  변경한다. [Kafka CLI 실습](03_managing_kafka_topics_records_and_consumer_groups_with_the_cli.md)
+  변경한다.
 - **소비자 그룹**에서 현재 오프셋, 로그 끝 오프셋, 파티션별 lag를 확인한다. CLI에서는
   `kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --group local-orders`로 같은 흐름을 확인할 수 있다.
 - **브로커** 연결이 실패하면 `docker compose ps`와 `docker compose logs --tail=100 kafka`를 확인한다. 초기 연결 뒤 메타데이터 요청이 실패하면 클라이언트 위치에서
@@ -93,5 +87,5 @@ services:
 
 ![UI와 CLI로 상태 확인 · UI에서 토픽·그룹 상태 조회. CLI 조회 결과와 비교.](image/15_compare_ui_and_cli_views.png)
 
-**공식
-문서** [Kafbat UI · Container Package](https://github.com/kafbat/kafka-ui/pkgs/container/kafka-ui) · [Kafbat UI · Configuration](https://ui.docs.kafbat.io/configuration/misc-configuration-properties) · [Kafbat UI · Features](https://ui.docs.kafbat.io/overview/features) · [Apache Kafka · Consumer Group Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Listener Configuration](https://kafka.apache.org/43/security/listener-configuration/)
+> **공식
+> 문서** [Apache Kafka · Docker](https://kafka.apache.org/43/getting-started/docker/) · [Apache Kafka · Listener Configuration](https://kafka.apache.org/43/security/listener-configuration/) · [Spring Boot · Kafka](https://docs.spring.io/spring-boot/reference/messaging/kafka.html) · [Spring Boot · Environment Variable Binding](https://docs.spring.io/spring-boot/reference/features/external-config.html#features.external-config.typesafe-configuration-properties.relaxed-binding.environment-variables) · [Docker · Compose Up](https://docs.docker.com/reference/cli/docker/compose/up/) · [Apache Kafka · Quickstart](https://kafka.apache.org/43/getting-started/quickstart/) · [Kafbat UI · Container Package](https://github.com/kafbat/kafka-ui/pkgs/container/kafka-ui) · [Kafbat UI · Configuration](https://ui.docs.kafbat.io/configuration/misc-configuration-properties) · [Kafbat UI · Features](https://ui.docs.kafbat.io/overview/features) · [Apache Kafka · Consumer Group Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)

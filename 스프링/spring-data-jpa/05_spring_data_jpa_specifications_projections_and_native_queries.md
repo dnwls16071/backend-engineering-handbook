@@ -24,9 +24,6 @@ List<Ticket> tickets = ticketRepository.findAll(
 
 ![열린 상태와 우선순위 5 이상 조건을 and로 결합해 JpaSpecificationExecutor로 정렬 조회하는 흐름](image/05_specification_predicate_composition.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · Specifications](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/specifications.html) · [Spring Data JPA 3.5 · JpaSpecificationExecutor](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/JpaSpecificationExecutor.html)
-
 ## 2. Query by Example
 
 검색할 값을 넣은 probe와 매칭 규칙을 정의한 `ExampleMatcher`로 `Example<Ticket>`을 만든다. 기본 설정에서는 null 속성을 건너뛰고, 값이 있는 속성을 조건으로 사용한다.
@@ -48,9 +45,6 @@ List<Ticket> results = ticketRepository.findAll(
 
 ![ExampleMatcher가 probe의 제목에 대소문자를 무시한 포함 조건을 적용하고 기본 설정에서 null인 속성을 건너뛰는 흐름](image/05_query_by_example_matcher_pipeline.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · Query by Example](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-by-example.html) · [Spring Data JPA 3.5 · ExampleMatcher와 지원 범위](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-by-example.html)
-
 ## 3. 인터페이스·DTO·동적 프로젝션
 
 ```java
@@ -63,14 +57,11 @@ public interface TicketTitleView {
 <T> List<T> findByState(TicketState state, Class<T> projection);
 ```
 
-메서드의 `Class<T>`에 `TicketTitleView.class` 또는 [02번 문서](02_spring_data_jpa_query_methods_and_pagination.md)의
-`TicketSummary.class`를 전달한다. 닫힌 인터페이스 프로젝션은 엔티티 속성과 일치하는 접근자를 선언한다. `@Value`로 표현식을 평가하는 열린 프로젝션은 어떤 속성이 필요한지 미리 좁히기 어렵다.
+메서드의 `Class<T>`에 `TicketTitleView.class` 또는 `TicketSummary.class`를 전달한다. 닫힌 인터페이스 프로젝션은 엔티티 속성과 일치하는 접근자를 선언한다. `@Value`
+로 표현식을 평가하는 열린 프로젝션은 어떤 속성이 필요한지 미리 좁히기 어렵다.
 DTO 프로젝션은 값을 받을 생성자가 필요하며, JPQL에서는 생성자 식으로 명시할 수 있다.
 
 ![Ticket 파생 쿼리는 호출 시 전달한 Class로 프로젝션 타입을 선택한다. 닫힌 인터페이스 예제는 필요한 속성을 Tuple로 조회해 인터페이스 프록시로 만들고, DTO 예제는 JPA의 생성자 선택으로 레코드 인스턴스를 만든다.](image/05_dynamic_projection_result_paths.png)
-
-**공식
-문서** [Spring Data JPA 3.5 · 프로젝션](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/projections.html) · [PartTreeJpaQuery](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/PartTreeJpaQuery.java) · [JpaQueryCreator](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/JpaQueryCreator.java) · [AbstractJpaQuery](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/AbstractJpaQuery.java)
 
 ## 4. 네이티브 SQL과 결과 매핑
 
@@ -83,7 +74,7 @@ Page<TicketTitleView> findNativePageByState(
     @Param("state") String state, Pageable pageable);
 ```
 
-JPQL과 달리 실제 테이블·컬럼 이름을 사용한다. 위 쿼리는 상태가 문자열로 저장된 [01번의 매핑](01_spring_data_jpa_repository_interfaces.md)에 맞춰
+JPQL과 달리 실제 테이블·컬럼 이름을 사용한다. 위 쿼리는 상태가 문자열로 저장된 매핑에 맞춰
 `TicketState.OPEN.name()` 같은 값을 바인딩한다. 인터페이스 접근자에 대응하는 SQL 별칭을 지정하고, 페이징 시 전체 개수를 세는 조건도 확인한다. DB 함수나 복잡한 SQL에 의존하는 쿼리는
 대상 DB에서 검증한다.
 
@@ -92,5 +83,5 @@ DTO의 생성자 순서와 타입에 결과가 맞으면 별도 결과 매핑 �
 
 ![NativeQuery로 상태를 바인딩하고 title 별칭을 인터페이스 프로젝션에 매핑하며 필요할 때 같은 조건의 카운트 쿼리로 Page를 만드는 흐름](image/05_native_projection_page_and_count.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 네이티브 쿼리](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.query-methods.at-query.native) · [Spring Data JPA 3.5 · 네이티브 DTO 프로젝션](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/projections.html) · [Spring Data JPA 3.5 · NativeQuery API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/NativeQuery.html) · [Spring Data JPA 3.5.13 · 네이티브 쿼리 결과 변환](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/AbstractJpaQuery.java)
+> **공식
+> 문서** [Spring Data JPA 3.5 · Specifications](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/specifications.html) · [Spring Data JPA 3.5 · JpaSpecificationExecutor](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/JpaSpecificationExecutor.html) · [Spring Data JPA 3.5 · Query by Example](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-by-example.html) · [Spring Data JPA 3.5 · ExampleMatcher와 지원 범위](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-by-example.html) · [Spring Data JPA 3.5 · 프로젝션](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/projections.html) · [PartTreeJpaQuery](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/PartTreeJpaQuery.java) · [JpaQueryCreator](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/JpaQueryCreator.java) · [AbstractJpaQuery](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/AbstractJpaQuery.java) · [Spring Data JPA 3.5 · 네이티브 쿼리](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.query-methods.at-query.native) · [Spring Data JPA 3.5 · 네이티브 DTO 프로젝션](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/projections.html) · [Spring Data JPA 3.5 · NativeQuery API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/NativeQuery.html) · [Spring Data JPA 3.5.13 · 네이티브 쿼리 결과 변환](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/AbstractJpaQuery.java)

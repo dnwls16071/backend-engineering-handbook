@@ -1,14 +1,15 @@
 # Writing Kafka Records with Kafka Connect JDBC Sink
 
-Confluent JDBC Sink는 Kafka 레코드의 키와 값 스키마를 사용해 대상 DB의 기본키와 쓸 컬럼을 정한다. 31번의 `jdbc.mysql.orders`를 읽어 MySQL의
+Confluent JDBC Sink는 Kafka 레코드의 키와 값 스키마를 사용해 대상 DB의 기본키와 쓸 컬럼을 정한다. JDBC Source가 발행한 `jdbc.mysql.orders`를 읽어 MySQL의
 `shop_sink.orders_copy`에 저장하고, 같은 주문이 다시 들어오거나 삭제될 때의 동작을
-확인한다. [31번 JDBC Source](31_ingesting_mysql_changes_with_kafka_connect_jdbc_source.md)
+확인한다.
 
 ## 1. 대상 테이블과 REST 헬퍼 준비하기
 
-31번의 Compose 환경과 같은 셸에서 실행한다. Connect는 `127.0.0.1:18083`에서 응답하고, `jdbc_compose`, `jdbc_mysql`, `jdbc_orders_read`를 사용할 수
+JDBC Source용 Compose 환경을 설정한 셸에서 실행한다. Connect는 `127.0.0.1:18083`에서 응답하고, `jdbc_compose`, `jdbc_mysql`,
+`jdbc_orders_read`를 사용할 수
 있어야 한다. `jdbc.mysql.orders`에는 키가 있는 실습 레코드가 있어야 한다. 같은 MySQL 서버에 목적지 전용 데이터베이스와 쓰기 계정을
-만든다. [08번 Connect REST API](08_building_and_operating_kafka_connect_pipelines.md#5-rest-api와-웹-화면으로-운영하기)
+만든다.
 
 ```bash
 jdbc_mysql <<'SQL'
@@ -35,11 +36,9 @@ connect_rest() {
 
 ![대상 테이블과 REST 헬퍼 준비하기 · 쓰기 계정과 목적지 테이블 준비. 태스크와 대상 테이블의 연결 확인.](image/32_jdbc_sink_table_and_rest.png)
 
-**공식 문서** [Confluent · JDBC Sink](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)
-
 ## 2. 키, 스키마, 쓰기 모드 맞추기
 
-31번에서 단일 키는 Connect `int64`이고 값은 주문 컬럼을 가진 Struct다. 예를 들어 키 `1`은
+입력 토픽에서 단일 키는 Connect `int64`이고 값은 주문 컬럼을 가진 Struct다. 예를 들어 키 `1`은
 `{"schema":{"type":"int64","optional":false},"payload":1}`로 전달된다. 양쪽에 `JsonConverter`와 `schemas.enable=true`를 설정해야 이
 JSON에서 키 타입과 값의 `Decimal`, `Date`, `Timestamp` 논리 타입을 복원한다. primitive 키를 `record_key`로 사용하면 `pk.fields`에 대상 컬럼 이름 하나를
 지정한다. 키가 Struct라면 `pk.fields=tenant_id,id`처럼 사용할 키 필드를 고른다. 값을 기준으로 키를 뽑는 `record_value` 모드에서는 값이 null인 삭제 레코드에서 키를 복원할
@@ -89,9 +88,6 @@ jdbc_mysql shop -e "UPDATE orders SET status='shipped' WHERE id=1"
 
 ![키, 스키마, 쓰기 모드 맞추기 · 키와 값 스키마를 Converter로 해석. 같은 키를 다시 넣어 기대한 갱신인지 확인.](image/32_jdbc_sink_key_schema_and_write_mode.png)
 
-**공식
-문서** [Confluent · 데이터 매핑과 키](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#data-mapping) · [Confluent · JDBC Sink 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [Confluent · JDBC Sink 전달과 upsert](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/)
-
 ## 3. tombstone으로 대상 행 삭제하기
 
 `delete.enabled=true`와 `pk.mode=record_key`를 함께 사용하면, 값이 Kafka 수준에서 null인 레코드를 받았을 때 키에 해당하는 행을 삭제한다. JDBC Source의 SQL
@@ -114,12 +110,9 @@ jdbc_mysql shop_sink -e 'SELECT id, status FROM orders_copy ORDER BY id'
 
 `null.marker`가 입력 토큰을 실제 null 값으로 보낸다. 싱크가 해당 레코드를 처리하면 대상에서 `id=1`이 사라지고 `id=2`만 남는다. 이후 소스의 `id=1`이 수정되거나 소스 커서를 초기화해
 다시 발행되면 대상에 재삽입된다. 소스의 실제 삭제까지 동기화하는 구성은 MySQL binlog를
-사용한다. [37번 MySQL에서 PostgreSQL로 CDC 복제](37_replicating_mysql_changes_to_postgresql_with_kafka_connect.md)
+사용한다.
 
 ![tombstone으로 대상 행 삭제하기 · 삭제를 나타내는 tombstone 읽기. 같은 키의 행이 사라졌는지 확인.](image/32_jdbc_sink_delete_on_tombstone.png)
-
-**공식
-문서** [Confluent · Delete mode](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#delete-mode) · [Apache Kafka · LineMessageReader](https://github.com/apache/kafka/blob/4.3.1/tools/src/main/java/org/apache/kafka/tools/LineMessageReader.java)
 
 ## 4. DATE, DATETIME, TIMESTAMP 비교하기
 
@@ -147,5 +140,5 @@ SQL
 
 ![DATE, DATETIME, TIMESTAMP 비교하기 · 스키마에서 날짜·시각 타입과 값 확인. 원본 값, DB 세션 시간대와 조회 결과를 대조.](image/32_jdbc_date_timestamp_mapping.png)
 
-**공식
-문서** [Confluent · 시간대 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [MySQL · DATE, DATETIME, TIMESTAMP](https://dev.mysql.com/doc/refman/8.4/en/datetime.html) · [MySQL · Connector/J 시간대 변환](https://dev.mysql.com/doc/connector-j/en/connector-j-time-instants.html)
+> **공식
+> 문서** [Confluent · JDBC Sink](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Confluent · 데이터 매핑과 키](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#data-mapping) · [Confluent · JDBC Sink 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [Confluent · JDBC Sink 전달과 upsert](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Apache Kafka · Connect Administration](https://kafka.apache.org/43/kafka-connect/administration/) · [Confluent · Delete mode](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#delete-mode) · [Apache Kafka · LineMessageReader](https://github.com/apache/kafka/blob/4.3.1/tools/src/main/java/org/apache/kafka/tools/LineMessageReader.java) · [Confluent · 시간대 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [MySQL · DATE, DATETIME, TIMESTAMP](https://dev.mysql.com/doc/refman/8.4/en/datetime.html) · [MySQL · Connector/J 시간대 변환](https://dev.mysql.com/doc/connector-j/en/connector-j-time-instants.html)

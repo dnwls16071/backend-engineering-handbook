@@ -21,9 +21,6 @@ SELECT @@GLOBAL.innodb_deadlock_detect,
 
 ![InnoDB는 데드락 1213의 희생 트랜잭션을 모두 롤백하고 기본 설정의 행 락 대기 1205에서는 기다리던 문장만 롤백한다. 후자의 업무 전체를 다시 실행하려면 이전 변경과 잠금을 정리하고 새 트랜잭션을 시작한다.](image/44_deadlock_and_timeout_rollback_boundaries.png)
 
-**공식
-문서** [MySQL 교착 상태](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [MySQL SHOW ENGINE](https://dev.mysql.com/doc/refman/8.4/en/show-engine.html) · [MySQL 교착 상태 대응](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html) · [MySQL data_lock_waits](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-lock-waits-table.html) · [InnoDB 오류별 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 서버 오류](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_deadlock)
-
 ## 오류에 따라 재시도 범위를 정한다
 
 | 오류                                      | InnoDB의 롤백 범위                                                                                    | 애플리케이션 처리                                                                                                        |
@@ -37,9 +34,9 @@ SELECT @@GLOBAL.innodb_deadlock_detect,
 롤백으로 되돌릴 수 없는 작업은 커밋 뒤에 실행하거나 같은 업무 키로 중복 처리를 막는다.
 
 반복되는 쿼리 조합에서는 트랜잭션들이 같은 순서로 테이블과 행에 접근하도록 맞춘다. 락을 잡는 쿼리의 실행 계획이 필요한 행만 좁혀 읽는지 확인하고, 트랜잭션 안에서 외부 호출을 기다리는 시간을
-줄인다. [교착 상태 재현](09_reproducing_and_handling_innodb_deadlocks.md) · [SELECT FOR UPDATE](31_locking_reads_with_select_for_update.md)
+줄인다.
 
 ![오류에 따라 재시도 범위를 정한다 · 오류 번호가 1213인지 1205인지 확인. 업무 단위가 실패하면 명시적으로 정리하고 새 트랜잭션에서 제한 재시도.](image/44_choose_retry_scope_for_deadlock_or_lock_timeout.png)
 
-**공식
-문서** [MySQL 서버 오류 번호](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_deadlock) · [MySQL InnoDB 오류 처리](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 교착 상태 대응](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html)
+> **공식
+> 문서** [MySQL 교착 상태](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [MySQL SHOW ENGINE](https://dev.mysql.com/doc/refman/8.4/en/show-engine.html) · [MySQL 교착 상태 대응](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html) · [MySQL data_lock_waits](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-lock-waits-table.html) · [InnoDB 오류별 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 서버 오류](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_deadlock) · [MySQL 서버 오류 번호](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_deadlock) · [MySQL InnoDB 오류 처리](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)

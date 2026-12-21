@@ -91,3 +91,6 @@
 
 - [Martin Fowler — Software Architecture Guide](https://martinfowler.com/architecture/): 맥락에 따른 설계의 중요성과 아키텍처·프로그래밍·변경의 관계를 설명한다.
 - [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html): 아키텍처 결정, 구현 피드백, 문서화와 평가 활동을 설명한다.
+
+> **공식
+> 문서** [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html)

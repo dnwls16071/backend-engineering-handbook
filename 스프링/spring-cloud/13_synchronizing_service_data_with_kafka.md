@@ -8,9 +8,6 @@ Catalogs의 상품별 주문 집계와 고객의 주문 목록은 같은 데이�
 
 ![여러 Orders 인스턴스가 주문 MariaDB에 주문과 아웃박스를 함께 커밋한 뒤 릴레이가 Kafka에 발행하고 Catalogs 소비자가 조회 DB에 반영하는 흐름](image/13_kafka_outbox_projections.png)
 
-**공식
-문서** [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Apache Kafka 4.2 · 주요 개념](https://kafka.apache.org/42/getting-started/introduction/#main-concepts-and-terminology)
-
 ## 2. 커밋된 주문을 토픽으로 전달하기
 
 Orders는 주문 행과 발행할 이벤트를 같은 DB 트랜잭션으로 기록한다. 커밋 후 릴레이가 아웃박스를 읽어 Kafka producer로 주문 이벤트 토픽에 발행한다. 커밋 전에 실패하면 둘 다 롤백되고, DB 커밋
@@ -20,9 +17,6 @@ Orders는 주문 행과 발행할 이벤트를 같은 DB 트랜잭션으로 기�
 순서를 유지하고 이벤트에 주문 버전을 넣는다. Catalogs 집계와 고객 조회가 다른 소비자 그룹이면 두 그룹이 각각 자기 위치에서 읽고, 같은 그룹 안의 여러 인스턴스는 파티션을 나누어 맡는다.
 
 ![Orders와 Outbox가 같은 트랜잭션으로 커밋되고 릴레이가 orderId 키로 Kafka 토픽에 발행하는 흐름](image/13_order_outbox_commit_and_publish.png)
-
-**공식
-문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Apache Kafka 4.2 · 주요 개념](https://kafka.apache.org/42/getting-started/introduction/#main-concepts-and-terminology) · [Apache Kafka 4.2 · 설계](https://kafka.apache.org/42/design/design/)
 
 ## 3. 중복과 갱신 지연을 복구하기
 
@@ -34,5 +28,5 @@ Orders는 주문 행과 발행할 이벤트를 같은 DB 트랜잭션으로 기�
 
 ![투영과 처리한 이벤트 ID를 함께 커밋한 뒤 오프셋 확정 전에 중단되어도 재수신 시 중복 반영을 건너뛰는 흐름](image/13_projection_commit_before_offset.png)
 
-**공식
-문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Apache Kafka 4.2 · 설계](https://kafka.apache.org/42/design/design/) · [Apache Kafka 4.2 · 주요 개념](https://kafka.apache.org/42/getting-started/introduction/#main-concepts-and-terminology) · [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+> **공식
+> 문서** [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Apache Kafka 4.2 · 주요 개념](https://kafka.apache.org/42/getting-started/introduction/#main-concepts-and-terminology) · [Apache Kafka 4.2 · 설계](https://kafka.apache.org/42/design/design/)

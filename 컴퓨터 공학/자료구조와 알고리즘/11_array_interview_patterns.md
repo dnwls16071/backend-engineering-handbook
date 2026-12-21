@@ -11,7 +11,7 @@
 최솟값과 최댓값을 첫 원소로 초기화하고 나머지 각 원소로 양쪽을 갱신한다. 0으로 시작하면 모두 음수이거나 모두 양수일 때 목록에 없는 답이 나올 수 있다. 가장 긴 문자열도 현재 답보다 길 때만 바꾸면 동률에서 첫
 항목을 보존한다. 빈 입력의 반환값이나 예외를 먼저 정한다. Java `String.length()`는 UTF-16 코드 유닛, Python `len(str)`는 코드 포인트 수이므로 같은 기준이 필요하면
 Java에서 `codePointCount`를
-쓴다. [Java 21 · String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html) · [Python · 내장 자료형](https://docs.python.org/3.15/library/stdtypes.html)
+쓴다.
 
 ## 3. 미래의 매도가에 과거의 최저가 대응시키기
 
@@ -24,7 +24,7 @@ Java에서 `codePointCount`를
 길이 n이 0이면 먼저 끝낸다. 오른쪽 회전 수를 `r = k mod n`으로 줄이고 전체를 뒤집은 뒤 앞 r개, 뒤 n−r개를 각각 뒤집는다. `[1,2,3,4,5]`를 두 칸 돌리면
 `[5,4,3,2,1] → [4,5,3,2,1] → [4,5,1,2,3]`이다. 각 구간의 양 끝을 교환해 안으로 좁히면 O(n) 시간, O(1) 추가 공간이다. Python 슬라이스 복사를 쓰면 같은 공간 분석이
 적용되지
-않는다. [Rotate Array](https://leetcode.com/problems/rotate-array/) · [Python · 자료구조](https://docs.python.org/3.15/tutorial/datastructures.html)
+않는다. [Rotate Array](https://leetcode.com/problems/rotate-array/)
 
 ![다섯 원소를 전체, 앞 두 칸, 뒤 세 칸 순으로 뒤집어 오른쪽으로 두 칸 회전한다.](image/11_array_rotation.png)
 
@@ -61,3 +61,6 @@ def max_subarray(values):
 assert max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
 assert max_subarray([-4, -2, -7]) == -2
 ```
+
+> **공식
+> 문서** [Java 21 · String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html) · [Python · 내장 자료형](https://docs.python.org/3.15/library/stdtypes.html) · [Python · 자료구조](https://docs.python.org/3.15/tutorial/datastructures.html)

@@ -25,9 +25,6 @@ pgvector가 설치된 데이터베이스에서 실행한다.
 
 ![여러 SQL을 한 트랜잭션으로 묶은 뒤 정상 커밋하거나 40001에서는 트랜잭션 전체를 재시도하는 흐름](image/05_transaction_commit_rollback_and_retry.png)
 
-**공식
-문서** [PostgreSQL 트랜잭션](https://www.postgresql.org/docs/current/tutorial-transactions.html) · [트랜잭션 격리 수준](https://www.postgresql.org/docs/current/transaction-iso.html) · [오류 코드](https://www.postgresql.org/docs/current/errcodes-appendix.html)
-
 ## 2. MVCC와 락으로 읽기·쓰기 흐름 이해하기
 
 MVCC는 같은 행의 여러 버전을 관리하고, 각 문장이나 트랜잭션의 스냅샷에 따라 어떤 버전을 읽을지 결정한다. 다른 트랜잭션이 행을 갱신 중일 때 일반 `SELECT`는 스냅샷에 보이는 커밋 버전을 읽을 수 있다.
@@ -78,9 +75,6 @@ COMMIT;
   PostgreSQL은 데드락을 감지해 한 트랜잭션을 `40P01` 오류로 중단한다. 여러 행을 잠글 때 모든 경로에서 같은 순서로 획득하고, 필요한 작업이 끝나면 트랜잭션을 닫는다.
 - **오래 열린 스냅샷**은 이전 행 버전이 계속 필요할 수 있어 `VACUUM`이 정리할 수 있는 시점을 늦춘다. 장기 트랜잭션이 보이면 어떤 작업을 기다리고 있는지 확인한다.
 
-**공식
-문서** [PostgreSQL 18 · READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 18 · REPEATABLE READ](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ) · [MVCC 소개](https://www.postgresql.org/docs/current/mvcc-intro.html) · [행 락과 데드락](https://www.postgresql.org/docs/current/explicit-locking.html) · [VACUUM과 이전 행 버전](https://www.postgresql.org/docs/current/routine-vacuuming.html)
-
 ## 3. pgvector로 임베딩 저장하고 유사 문서 검색하기
 
 pgvector를 설치한 서버에서는 데이터베이스마다 `CREATE EXTENSION vector`로 확장을 활성화할 수 있다. 일반 문서 데이터와 임베딩을 한 테이블에 두면, 검색 결과를 데이터베이스의 업무 조건과
@@ -121,8 +115,6 @@ LIMIT 3;
 `LIMIT`을 적용하면 벡터 인덱스 경로를 검토할 수 있다.
 
 ![vector(3)에 문서 임베딩을 저장하고 벡터 인덱스가 없는 예제에서 코사인 거리 상위 3건을 읽는 흐름](image/05_pgvector_exact_cosine_search.png)
-
-**공식 문서** [pgvector 설치, 거리 연산자와 정확 검색](https://github.com/pgvector/pgvector)
 
 ## 4. 벡터 인덱스와 전문 검색 결합하기
 
@@ -190,5 +182,5 @@ LIMIT 5;
 
 예제 데이터가 작으므로 인덱스를 생성했더라도 플래너가 순차 스캔을 선택할 수 있다. 실제 규모에서는 후보 수, 인덱스 설정, 검색 품질을 함께 비교한다.
 
-**공식
-문서** [pgvector · 하이브리드 검색](https://github.com/pgvector/pgvector#hybrid-search) · [PostgreSQL 전문 검색 순위](https://www.postgresql.org/docs/18/textsearch-controls.html#TEXTSEARCH-RANKING) · [PostgreSQL 조인](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [pgvector 근사 인덱스와 하이브리드 검색](https://github.com/pgvector/pgvector) · [PostgreSQL 전문 검색 인덱스](https://www.postgresql.org/docs/current/textsearch-tables.html) · [전문 검색 쿼리와 순위](https://www.postgresql.org/docs/current/textsearch-controls.html) · [RRF 공식](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
+> **공식
+> 문서** [PostgreSQL 트랜잭션](https://www.postgresql.org/docs/current/tutorial-transactions.html) · [트랜잭션 격리 수준](https://www.postgresql.org/docs/current/transaction-iso.html) · [오류 코드](https://www.postgresql.org/docs/current/errcodes-appendix.html) · [PostgreSQL 18 · READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 18 · REPEATABLE READ](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ) · [MVCC 소개](https://www.postgresql.org/docs/current/mvcc-intro.html) · [행 락과 데드락](https://www.postgresql.org/docs/current/explicit-locking.html) · [VACUUM과 이전 행 버전](https://www.postgresql.org/docs/current/routine-vacuuming.html) · [pgvector 설치, 거리 연산자와 정확 검색](https://github.com/pgvector/pgvector) · [pgvector · 하이브리드 검색](https://github.com/pgvector/pgvector#hybrid-search) · [PostgreSQL 전문 검색 순위](https://www.postgresql.org/docs/18/textsearch-controls.html#TEXTSEARCH-RANKING) · [PostgreSQL 조인](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [pgvector 근사 인덱스와 하이브리드 검색](https://github.com/pgvector/pgvector) · [PostgreSQL 전문 검색 인덱스](https://www.postgresql.org/docs/current/textsearch-tables.html) · [전문 검색 쿼리와 순위](https://www.postgresql.org/docs/current/textsearch-controls.html) · [RRF 공식](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)

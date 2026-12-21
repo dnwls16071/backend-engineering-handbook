@@ -24,7 +24,7 @@
 
 Java는 `LinkedList`의 정방향·역방향 반복자를, Python은 `deque`의 `iter`와 `reversed`를 사용해 양 끝 비교를 표현할 수 있다. 아래 코드는 컨테이너의 데이터와 순서를 유지하며
 절반의 쌍만
-확인한다. [LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html) · [Python · deque](https://docs.python.org/3.15/library/collections.html#collections.deque)
+확인한다.
 
 ### Java 21
 
@@ -54,3 +54,6 @@ def palindrome(values):
 assert palindrome(deque([1, 2, 2, 1]))
 assert not palindrome(deque([1, 2, 3]))
 ```
+
+> **공식
+> 문서** [LinkedList](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/LinkedList.html) · [Python · deque](https://docs.python.org/3.15/library/collections.html#collections.deque)

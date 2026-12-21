@@ -2,8 +2,7 @@
 
 카탈로그 적재를 예로, 입력을 확인하고 상품을 저장한 뒤 실행 결과를 기록하는 Job을 설계한다. Spring Batch 5.2를 기준으로 Step의 처리 단위, JobInstance의 식별 기준, 리스너가 관측하는
 시점을 연결한다. 실습
-환경은 [13번 문서의 Docker Compose와 PostgreSQL](13_spring_batch_execution_metadata_and_transaction_boundaries.md#3-docker의-postgresql에서-실행-기록-읽기)
-을 재사용한다.
+환경은 Docker Compose로 실행한 PostgreSQL이다.
 
 ## 1. 입력 검사와 행 적재에 맞는 Step 고르기
 
@@ -18,9 +17,6 @@ Tasklet의 트랜잭션은 `execute(...)` 호출 단위다. 청크 Step은 지�
 `allowStartIfComplete(true)`를 검토한다.
 
 ![카탈로그 입력과 결과 검증은 Tasklet으로 실행하고 행 적재는 청크 Step에서 커밋하는 예시](image/18_validate_load_reconcile_steps.png)
-
-**공식
-문서** [Spring Batch 5.2 · TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html) · [Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html)
 
 ## 2. 실행 파라미터와 Scope를 연결하기
 
@@ -43,9 +39,6 @@ Job 이름과 식별 파라미터를 합쳐 `JobInstance`를 구분한다. 실�
 5.2는 멀티스레드·파티션 Step에서 `@JobScope` 사용을 권장하지 않는다.
 
 ![기준일과 입력 버전은 같은 인스턴스를 찾는 값이며 요청자는 비식별 값이다. StepScope Reader에 실행 값을 연결하고 리스너에서는 실행 ID, 상태, 단계별 건수를 확인한다.](image/18_job_parameters_scope_and_execution_listeners.png)
-
-**공식
-문서** [Spring Batch 5.2 · Domain Language](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Step 리스너](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html)
 
 ## 3. 리스너로 실패 지점과 실행 결과를 확인하기
 
@@ -81,10 +74,7 @@ public class CatalogRunListener implements JobExecutionListener {
 Spring Batch 5.2.2와 Docker의 PostgreSQL로 검증할 때, 재시작 요청자의 `requestedBy` 값을 바꿨다. 리스너에는 동일한 인스턴스 ID로 `FAILED`와 `COMPLETED`가
 서로 다른 실행 ID에 기록됐으며, 최종 적재 결과는 중복 없이 102건이었다.
 
-관련
-문서 [Spring Batch Step Configuration and Restart](03_spring_batch_step_configuration_and_restart.md) · [Spring Batch Execution Listeners](11_spring_batch_execution_listeners.md) · [Getting Started with Reliable Spring Batch Jobs](17_getting_started_with_reliable_spring_batch_jobs.md)
-
 ![같은 JobInstance의 첫 실패 실행과 새 재시작 실행의 ID와 상태를 리스너 로그 및 적재 결과로 비교하는 흐름](image/18_listener_execution_ids_after_restart.png)
 
-**공식
-문서** [Spring Batch 5.2 · Configuring a Job](https://docs.spring.io/spring-batch/reference/5.2/job/configuring.html) · [Intercepting Step Execution](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html)
+> **공식
+> 문서** [Spring Batch 5.2 · TaskletStep](https://docs.spring.io/spring-batch/reference/5.2/step/tasklet.html) · [Chunk-oriented Processing](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing.html) · [Configuring a Step for Restart](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/restart.html) · [Spring Batch 5.2 · Domain Language](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Spring Batch 5.2 · Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [Late Binding](https://docs.spring.io/spring-batch/reference/5.2/step/late-binding.html) · [배치 도메인](https://docs.spring.io/spring-batch/reference/5.2/domain.html) · [Step 리스너](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html) · [Spring Batch 5.2 · Configuring a Job](https://docs.spring.io/spring-batch/reference/5.2/job/configuring.html) · [Intercepting Step Execution](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html)

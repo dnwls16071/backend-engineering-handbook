@@ -17,9 +17,6 @@ UTF-8의 길이 패턴과 U+AC00이 바이트 세 개로 만들어지는 과정�
 규격에 맞는 디코더는 필요한 바이트 수와 접두 패턴을 검사한다. 동일 값을 더 긴 형식으로 표현한 바이트열, 서러게이트 범위, `U+10FFFF`를 넘는 값, 중간에 끝난 바이트열은 정상 UTF-8로 해석할 수
 없다. 예를 들어 널 문자 `U+0000`은 `00`으로만 표현하며 `C0 80`은 표준 UTF-8에서 유효하지 않다.
 
-**공식
-문서** [Unicode 18 핵심 명세 §3.9](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [JDK 21 Charset](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html) · [RFC 3629 §3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) · [RFC 3629 §3–4](https://www.rfc-editor.org/rfc/rfc3629.html#section-4)
-
 ## 2. Java String과 UTF-8 변환
 
 Java `String`의 `length()`는 UTF-16 코드 단위 수를 반환하고, UTF-8 바이트 수는 `getBytes(StandardCharsets.UTF_8).length`로 구한다. JDK 21은 기본
@@ -31,7 +28,7 @@ Java `String`의 `length()`는 UTF-16 코드 단위 수를 반환하고, UTF-8 �
 
 입력에 잘못된 UTF-8이 있어도 `new String(bytes, UTF_8)`은 대체 문자를 사용한다. 형식 오류를 발견하면 처리 자체를 중단해야 하는 경계에는 `CharsetDecoder`의 `REPORT`를
 지정한다. Java 데이터 스트림의 `readUTF()`·`writeUTF()`는 본문 앞에 길이를 두고 수정 UTF-8을 읽고 쓰므로, 상대가 요구하는 형식을 먼저
-확인한다. [JDK 21 String(byte[], Charset)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#%3Cinit%3E(byte%5B%5D,java.nio.charset.Charset)) ·
+확인한다.
 
 다음 예제에서 같은 `A가😀`가 UTF-16 코드 단위 4개, 코드 포인트 3개, UTF-8 바이트 8개로 관측된다. 잘린 `EA B0`를 엄격한 디코더에 넘기면 실패를 확인할 수 있다.
 
@@ -70,9 +67,6 @@ javac --release 21 -encoding UTF-8 Utf8Inspection.java
 java Utf8Inspection
 ```
 
-**공식
-문서** [JDK 21 String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html) · [JDK 21 Charset.defaultCharset](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html#defaultCharset()) · [JDK 21 StandardCharsets](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/StandardCharsets.html) · [JDK 21 CharsetDecoder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/CharsetDecoder.html) · [JDK 21 DataInput · Modified UTF-8](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInput.html#modified-utf-8) · [RFC 3629 §4](https://www.rfc-editor.org/rfc/rfc3629.html#section-4)
-
 ## 3. 엔디안과 BOM
 
 16비트 값 `AC00`을 바이트로 옮길 때 빅 엔디안은 상위 바이트부터 `AC 00`으로, 리틀 엔디안은 하위 바이트부터 `00 AC`로 기록한다. UTF-8의 코드 단위는 1바이트라서 바이트 순서를 선택하는
@@ -88,9 +82,6 @@ BOM은 스트림 맨 앞에 놓인 `U+FEFF` 표현이다. UTF-16에서 `FE FF`�
 JDK 21에서 `UTF_16`은 디코딩할 때 맨 앞 BOM이 있으면 바이트 순서를 선택하고, 없으면 빅 엔디안으로 읽는다. 인코딩할 때는 빅 엔디안 BOM을 붙인다. `UTF_16BE`와 `UTF_16LE`는 이미
 바이트 순서를 정한 이름으로, 인코딩 시 BOM을 쓰지 않고 디코딩 시 맨 앞 표시를 바이트 순서 신호로 소비하지 않는다.
 
-**공식
-문서** [Unicode Consortium UTF·BOM FAQ](https://www.unicode.org/faq/utf_bom.html) · [JDK 21 Charset · Byte order marks](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html) · [RFC 8259 §8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1)
-
 ## 4. UTF-16과 UTF-32의 코드 단위
 
 UTF-16은 BMP의 스칼라 값을 16비트 코드 단위 하나로 표현하며, 보충 평면의 스칼라 값은 상위·하위 서러게이트 두 개로 표현한다. 예를 들어 `U+1F600`에서 `0x10000`을 뺀 값을 상위·하위
@@ -103,5 +94,5 @@ UTF-16은 BMP의 스칼라 값을 16비트 코드 단위 하나로 표현하며,
 UTF-32는 스칼라 값 하나를 32비트 코드 단위 하나로 표현한다. 같은 `😀`는 UTF-16BE에서 `D8 3D DE 00`, UTF-32BE에서 `00 01 F6 00`이다. 보이는 문자 하나가 여러 코드
 포인트로 구성될 수 있으므로 화면에서 인식하는 문자 수는 고정 길이 코드 단위만으로 구할 수 없다.
 
-**공식
-문서** [Unicode 18 핵심 명세 §3.9](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [Unicode Consortium UTF·BOM FAQ](https://www.unicode.org/faq/utf_bom.html) · [Unicode UAX #29 · Grapheme Cluster Boundaries](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)
+> **공식
+> 문서** [Unicode 18 핵심 명세 §3.9](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [JDK 21 Charset](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html) · [RFC 3629 §3](https://www.rfc-editor.org/rfc/rfc3629.html#section-3) · [RFC 3629 §3–4](https://www.rfc-editor.org/rfc/rfc3629.html#section-4) · [JDK 21 String(byte[], Charset)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#%3Cinit%3E(byte%5B%5D,java.nio.charset.Charset)) · [JDK 21 String](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html) · [JDK 21 Charset.defaultCharset](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html#defaultCharset()) · [JDK 21 StandardCharsets](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/StandardCharsets.html) · [JDK 21 CharsetDecoder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/CharsetDecoder.html) · [JDK 21 DataInput · Modified UTF-8](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInput.html#modified-utf-8) · [RFC 3629 §4](https://www.rfc-editor.org/rfc/rfc3629.html#section-4) · [Unicode Consortium UTF·BOM FAQ](https://www.unicode.org/faq/utf_bom.html) · [JDK 21 Charset · Byte order marks](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html) · [RFC 8259 §8.1](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.1) · [Unicode UAX #29 · Grapheme Cluster Boundaries](https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries)

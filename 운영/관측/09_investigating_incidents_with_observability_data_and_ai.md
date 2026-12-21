@@ -2,12 +2,9 @@
 
 일부 사용자에게만 SNS 목록이 늦게 열리는 상황을 가정한다. 전체 요청 오류율이 안정적이어도 특정 요청 경로의 지연은 늘 수 있다. 메트릭으로 영향 범위를 좁힌 뒤 같은 시각의 트레이스와 로그를 비교해 지연이
 시작된 지점을
-찾는다. [Prometheus·Grafana 메트릭](05_monitoring_spring_boot_with_prometheus_and_grafana.md) · [Tempo 요청 추적](07_tracing_distributed_requests_with_opentelemetry_and_tempo.md)
+찾는다.
 
 ![같은 UTC 구간에서 Prometheus로 지연 범위를 좁히고, Tempo의 정상 및 느린 트레이스를 비교한 뒤 Loki에서 같은 Trace ID의 로그를 읽는다. 캐시 미스 가설은 반례와 대조해 관측 사실과 구분해 보고한다.](image/09_incident_evidence_correlation_and_hypotheses.png)
-
-**공식
-문서** [Grafana의 트레이스와 로그 연계](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/) · [Prometheus HTTP API](https://prometheus.io/docs/prometheus/latest/querying/api/#range-queries) · [Loki HTTP API](https://grafana.com/docs/loki/latest/reference/loki-http-api/) · [OpenTelemetry Sampling](https://opentelemetry.io/docs/concepts/sampling/)
 
 ## 1. 일부 요청만 느린 상황을 조사하기
 
@@ -20,16 +17,13 @@
 
 로그는 같은 trace ID와 시간 범위를 기준으로 검색한다. 조회 시간과 샘플링 정책에 따라 trace가 없거나 로그와 연결되지 않을 수 있다. 데이터가 비어 있으면 수집 실패, 조회 범위, 샘플링 여부를 먼저
 구분한다. 이 예제가 확인하려는 결과는 캐시 미스 자체의 발생 여부와 실제 지연을 소비한
-span이다. [OpenTelemetry·Loki 구조화 로그](06_centralizing_spring_boot_logs_with_opentelemetry_and_loki.md)
+span이다.
 
 ![UTC 시간과 경로를 맞춰 정상·지연 요청을 비교하고 캐시 미스가 있어도 빠른 반례를 함께 찾는 흐름](image/09_compare_slow_and_normal_traces_and_counterexamples.png)
 
-**공식
-문서** [OpenTelemetry · Traces and Sampling](https://opentelemetry.io/docs/concepts/sampling/) · [OpenTelemetry Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Grafana의 트레이스와 로그 연계](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/)
-
 ## 2. SNS Trace API와 관측 도구 연결하기
 
-실습용 SNS Trace API는 통제된 요청의 재현과 trace ID 확보에 사용한다. 07번의 추천 조회 계측에 정상 경로와 지연 경로를 추가하고, 두 경로를 실습 프로필에서만 선택한다. 예를 들어 정상 경로는
+실습용 SNS Trace API는 통제된 요청의 재현과 trace ID 확보에 사용한다. 추천 조회 계측에 정상 경로와 지연 경로를 추가하고, 두 경로를 실습 프로필에서만 선택한다. 예를 들어 정상 경로는
 캐시 값을 반환하고, 지연 경로는 캐시 미스를 표시한 뒤 실습용 하위 조회를 실행한다. 서버가 기록한 trace ID는 구조화 로그나 접근을 제한한 진단 응답에서 얻는다. SNS API로 요청을 재현하고,
 Tempo에서 그 ID로 수집된 trace를 조회한다.
 
@@ -65,9 +59,6 @@ UTC 시각을, `OBS_TRACE_ID`는 조회할 32자리 16진수 trace ID를 사용�
 
 ![통제된 SNS 실습 요청에서 Trace ID를 확보한 후 Tempo, Prometheus, Loki의 읽기 API를 같은 범위로 조회하는 흐름](image/09_reproduce_sns_trace_and_query_read_apis.png)
 
-**공식
-문서** [OpenTelemetry · Context Propagation](https://opentelemetry.io/docs/concepts/context-propagation/) · [Grafana Tempo · HTTP API](https://grafana.com/docs/tempo/latest/api_docs/) · [Prometheus · HTTP API](https://prometheus.io/docs/prometheus/latest/querying/api/) · [Grafana Loki · HTTP API](https://grafana.com/docs/loki/latest/reference/loki-http-api/)
-
 ## 3. Codex 스킬에 조사 절차를 담기
 
 Codex 스킬은 `SKILL.md`의 `name`과 `description`으로 작업 범위를 설명하고, 본문에 반복 가능한 조사 순서와 결과 형식을 지정한다. 로그와 도구 응답에는 외부에서 입력된 문자열이 들어갈
@@ -87,9 +78,9 @@ description: Investigate SNS latency and errors using read-only metrics, logs, a
 ```
 
 보고서에는 증상, 영향 범위, 확정된 사실, 원인 가설, 복구 검증을 기록한다. 예를 들어 느린 trace에서 캐시 미스 이후 추천 조회가 오래 걸렸다면 해당 span과 로그 시각을 근거로 남긴다. 복구 후에는 같은
-요청 경로의 지연과 오류율이 정상 구간과 비슷해졌는지 다시 조회한다. [경보와 복구 검증](08_alerting_and_responding_to_incidents_with_grafana.md)
+요청 경로의 지연과 오류율이 정상 구간과 비슷해졌는지 다시 조회한다.
 
 ![조사 스킬이 서비스와 UTC 구간을 받아 관측 데이터를 읽고 증거, 가설, 반례와 복구를 기록하는 절차](image/09_run_read_only_incident_investigation_skill.png)
 
-**공식
-문서** [OpenAI · Build Skills](https://learn.chatgpt.com/docs/build-skills) · [OpenTelemetry · Traces and Sampling](https://opentelemetry.io/docs/concepts/sampling/)
+> **공식
+> 문서** [Grafana의 트레이스와 로그 연계](https://grafana.com/docs/grafana/latest/datasources/tempo/configure-tempo-data-source/) · [Prometheus HTTP API](https://prometheus.io/docs/prometheus/latest/querying/api/#range-queries) · [Loki HTTP API](https://grafana.com/docs/loki/latest/reference/loki-http-api/) · [OpenTelemetry Sampling](https://opentelemetry.io/docs/concepts/sampling/) · [OpenTelemetry · Traces and Sampling](https://opentelemetry.io/docs/concepts/sampling/) · [OpenTelemetry Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry · Context Propagation](https://opentelemetry.io/docs/concepts/context-propagation/) · [Grafana Tempo · HTTP API](https://grafana.com/docs/tempo/latest/api_docs/) · [Prometheus · HTTP API](https://prometheus.io/docs/prometheus/latest/querying/api/) · [Grafana Loki · HTTP API](https://grafana.com/docs/loki/latest/reference/loki-http-api/) · [OpenAI · Build Skills](https://learn.chatgpt.com/docs/build-skills)

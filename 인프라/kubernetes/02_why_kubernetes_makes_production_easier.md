@@ -9,9 +9,6 @@
 
 ![서버별 작업을 공통된 운영 방식으로 바꾼다 · 공통 배포 요구 사항을 리소스로 선언. 같은 배포 방식으로 여러 노드에서 앱 운영.](image/02_shared_operating_model.png)
 
-**공식
-문서** [Kubernetes · Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/) · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/)
-
 ## 2. 생태계 도구를 역할별로 연결할 수 있다
 
 | 영역             | 담당하는 일                                     | 도구·구성요소의 예                        |
@@ -29,9 +26,6 @@
 - 외부 DB나 메시징 서비스를 사용해도 된다. 생태계에 도구가 있다는 이유만으로 모든 구성요소를 클러스터 안에서 운영하지 않는다.
 
 ![생태계 도구를 역할별로 연결할 수 있다 · 코드와 배포 설정 전달. 메트릭과 로그를 수집해 운영 상태 확인.](image/02_delivery_observability_tool_roles.png)
-
-**공식
-문서** [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Helm 3 · Using Helm](https://helm.sh/docs/v3/intro/using_helm/) · [Kubernetes 로깅 아키텍처](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Prometheus · Jobs and Instances](https://prometheus.io/docs/concepts/jobs_instances/)
 
 ## 3. 모니터링과 로깅을 개발 초기부터 같은 기준으로 사용한다
 
@@ -51,9 +45,6 @@
 
 ![모니터링과 로깅을 개발 초기부터 같은 기준으로 사용한다 · 구조화 로그와 메트릭 제공. 동일한 필드로 요청과 오류를 확인.](image/02_early_metrics_and_logging.png)
 
-**공식
-문서** [Kubernetes 로깅 아키텍처](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Prometheus · Jobs and Instances](https://prometheus.io/docs/concepts/jobs_instances/)
-
 ## 4. 연결, 복구, 확장과 버전 교체를 자동화한다
 
 | 기능            | 줄여 주는 반복 작업                                                  | 함께 준비할 조건                                                   |
@@ -72,9 +63,6 @@
 
 ![목표 복제 수가 세 개인 Deployment에서 Pod 하나가 삭제되면 ReplicaSet이 새 Pod를 만든다. 새 Pod의 준비 조건이 반영되면 일반 Service 요청 대상이 될 수 있다.](image/02_reconcile_replicas_and_rejoin_service.png)
 
-**공식
-문서** [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/)
-
 ## 5. 서버 추가 시 따로 수정하던 설정을 줄인다
 
 | 작업           | 서버별 수작업으로 운영할 때                 | 쿠버네티스와 공통 도구를 구성했을 때                           |
@@ -89,9 +77,6 @@
 - 새 Pod가 요청을 받기 시작할 때 연결 풀과 DB 부하도 함께 늘어날 수 있으므로 애플리케이션 외부의 한계도 확인한다.
 
 ![서버 추가 시 따로 수정하던 설정을 줄인다 · 선언한 복제본 수를 늘림. 호출자는 기존 Service 주소를 사용.](image/02_scale_without_host_lists.png)
-
-**공식
-문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
 
 ## 6. 운영 설정을 코드로 남기고 환경별로 재사용한다
 
@@ -114,9 +99,6 @@
 - 설정을 이전 버전으로 되돌려도 다시 적용해야 실제 배포에 반영된다. DB 데이터 변경까지 자동으로 되돌아가지는 않는다.
 - 환경별 파일을 무작정 복사하면 설정이 어긋날 수 있다. 공통 부분과 환경별 변경값을 구분해 관리한다.
 
-**공식
-문서** [선언형 리소스 관리](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
-
 ## 7. 최소한의 도구로 전체 흐름을 먼저 경험한다
 
 1. API 서버를 빌드하고 실행 이미지를 만든다.
@@ -132,5 +114,5 @@
 
 ![최소한의 도구로 전체 흐름을 먼저 경험한다 · 이미지 빌드 및 게시. 상태, 접속과 로그 확인.](image/02_first_end_to_end_deployment.png)
 
-**공식
-문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
+> **공식
+> 문서** [Kubernetes · Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/) · [Kubernetes 컨트롤러](https://kubernetes.io/docs/concepts/architecture/controller/) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [Helm 3 · Using Helm](https://helm.sh/docs/v3/intro/using_helm/) · [Kubernetes 로깅 아키텍처](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Prometheus · Jobs and Instances](https://prometheus.io/docs/concepts/jobs_instances/) · [Service 선택자](https://kubernetes.io/docs/concepts/services-networking/service/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Service](https://kubernetes.io/docs/concepts/services-networking/service/) · [선언형 리소스 관리](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/) · [Kubernetes · Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)

@@ -15,9 +15,6 @@ RAG는 답변을 생성할 때 애플리케이션 데이터에서 관련 근거�
 
 ![원문 청크와 사용자 질의를 같은 임베딩 공간으로 옮긴다. 문서 ID·버전·권한이 맞는 검색 결과를 바탕으로 답을 구성하고 인용을 검증하거나 근거가 부족하면 보류한다.](image/19_rag_ingestion_query_and_evidence_gate.png)
 
-**공식
-문서** [Spring AI · Retrieval Augmented Generation](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI · ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)
-
 ## 2. 작은 데이터로 검색부터 검증하기
 
 반품, 교환, 배송의 짧은 가상 문서를 각각 적재한다. 반품 기간을 묻는 질의에서 반품 문서가 상위에 나오는지 먼저 확인한다. 이후 질의 표현을 바꾸거나 정책에 없는 항목을 묻고, 근거 ID와 답변 보류가 맞는지
@@ -26,9 +23,7 @@ RAG는 답변을 생성할 때 애플리케이션 데이터에서 관련 근거�
 `SimpleVectorStore`로 검색과 응답 흐름을 다듬고, 운영 데이터의 지속성이나 SQL 연계가 필요하면 `PgVectorStore`로 옮길 수 있다. 두 환경을 비교할 때 동일한 임베딩 모델과 테스트
 문서를 사용한다.
 
-관련
-문서 [Vector Databases and Similarity Search](06_vector_databases_and_similarity_search.md) · [Building Spring AI RAG with pgvector](20_building_spring_ai_rag_with_pgvector.md)
-
 ![반품 교환 배송 문서를 적재한 뒤 반품 질문에 맞는 청크가 먼저 검색되는지 확인하고 근거가 없는 요청의 보류를 검사하는 흐름](image/19_verify_retrieval_before_answer_generation.png)
 
-**공식 문서** [Spring AI · Vector Databases](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)
+> **공식
+> 문서** [Spring AI · Retrieval Augmented Generation](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI · ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Spring AI · Vector Databases](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)

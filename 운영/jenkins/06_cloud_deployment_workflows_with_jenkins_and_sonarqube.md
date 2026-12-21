@@ -18,13 +18,9 @@ EC2 인스턴스를 만들 때 AMI로 운영체제와 초기 소프트웨어 구
 
 ![AMI가 EC2의 운영체제와 초기 환경을 구성하고 VPC·서브넷·보안 그룹이 접속 경계를 정한다. 배포 시 WAR 또는 앱 이미지를 호스트에 전달한다.](image/06_jenkins_ec2_role_and_local_deployment_equivalents.png)
 
-**공식
-문서** [Amazon EC2 AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) · [Launch an EC2 Instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launching-instance.html)
-
 ## 2. Docker Compose에 SonarQube 추가
 
-[02번 실습](02_jenkins_ci_cd_with_git_maven_tomcat_and_docker.md)의 `compose.yaml`
-과 [05번 실습](05_advanced_jenkins_pipelines_with_maven_tomcat_and_docker.md)의 `sample-war/Jenkinsfile`을 이어서 사용한다. 같은 디렉터리에
+Jenkins와 Tomcat을 실행하는 `compose.yaml`과 WAR 빌드용 `sample-war/Jenkinsfile`을 준비한다. 같은 디렉터리에
 `compose.sonar.yaml`을 추가한다. Jenkins는 내부 네트워크 주소로 SonarQube에 접근하고, 브라우저에서는 호스트의 `19000`번 포트를 사용한다.
 
 ```yaml
@@ -107,12 +103,9 @@ curl -fsS http://127.0.0.1:19000/api/system/status
 
 ![Jenkins Scanner의 프로젝트 토큰은 SonarQube 분석 요청에 사용되고, SonarQube는 별도 DB 자격 증명으로 sonar-db에 접속한다. DB 준비 상태와 UI 포트를 구분한다.](image/06_jenkins_sonarqube_compose_tokens_and_storage.png)
 
-**공식
-문서** [Compose Merge](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/) · [SonarQube Docker Setup](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container) · [SonarQube Node.js Requirements](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/languages/javascript-typescript-css#nodejs) · [Installing Ansible Collections](https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html) · [Compose Variable Interpolation](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) · [SonarQube Host Requirements](https://docs.sonarsource.com/sonarqube-community-build/server-installation/pre-installation/linux) · [SonarQube Analysis Tokens](https://docs.sonarsource.com/sonarqube-community-build/user-guide/managing-tokens) · [Jenkins Credentials](https://www.jenkins.io/doc/book/using/using-credentials/)
-
 ## 3. 배포 전에 Quality Gate 통과 확인
 
-05번 `sample-war/Jenkinsfile`에서 `Maven Verify` 바로 뒤에 아래 단계를 추가한다. WAR 실습의 소스는 `src/main/webapp`에 있다. Scanner는 분석 결과의 판정을
+`sample-war/Jenkinsfile`에서 `Maven Verify` 바로 뒤에 아래 단계를 추가한다. WAR 실습의 소스는 `src/main/webapp`에 있다. Scanner는 분석 결과의 판정을
 기다리고, Quality Gate가 실패하거나 제한 시간 내에 결과를 받지 못하면 후속 배포 단계로 넘어가지 않는다.
 
 ```groovy
@@ -137,9 +130,6 @@ curl -fsS http://127.0.0.1:19000/api/system/status
 ```
 
 ![Maven 검증 뒤 Scanner가 보고서를 SonarQube에 제출하고 Quality Gate를 기다리며, 판정 실패나 300초 대기 초과에서는 배포 단계에 도달하지 않는 순서](image/06_jenkins_sonarqube_quality_gate_sequence.png)
-
-**공식
-문서** [SonarScanner for Maven](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven) · [SonarQube Analysis Parameters](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui) · [Jenkins Credentials Binding](https://www.jenkins.io/doc/pipeline/steps/credentials-binding/) · [SonarQube Docker와 데이터베이스](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container)
 
 ## 4. Jenkins에서 배포 경로 선택
 
@@ -217,12 +207,9 @@ Jenkinsfile의 `DEPLOY_TARGET` 선택지에 `ansible`을 추가해 `['build-only
 
 ![품질 기준을 통과한 실행에서 build-only는 WAR와 분석 결과를 보관하고, Tomcat은 WAR를 받으며, Docker CLI와 Ansible은 같은 방식으로 빌드한 이미지를 같은 엔진에 배포하는 분기](image/06_jenkins_deploy_paths_after_quality_gate.png)
 
-**공식
-문서** [Ansible docker_container](https://docs.ansible.com/ansible/latest/collections/community/docker/docker_container_module.html) · [Jenkins Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Ansible 컨테이너 배포](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)
-
 ## 5. 배포 결과 확인
 
-이미 만든 실습 Git 저장소에 변경 사항을 올린다. 처음부터 실행하는 경우에는 수정한 `Jenkinsfile`과 `deploy.yml`을 `sample-war/`에 둔 상태에서 02번의 Git 저장소 초기화 절차를
+이미 만든 실습 Git 저장소에 변경 사항을 올린다. 처음부터 실행하는 경우에는 수정한 `Jenkinsfile`과 `deploy.yml`을 `sample-war/`에 둔 상태에서 Git 저장소 초기화를
 진행한다.
 
 ```sh
@@ -250,5 +237,5 @@ SH
 
 ![Quality Gate를 통과한 뒤 선택한 경로의 콘솔과 HTTP를 확인한다. docker와 ansible은 같은 컨테이너와 포트를 사용해 마지막 배포가 현재 응답에 나타난다.](image/06_jenkins_quality_gate_results_and_shared_ports.png)
 
-**공식
-문서** [Git update-server-info](https://git-scm.com/docs/git-update-server-info) · [Jenkins · Pipeline Syntax when](https://www.jenkins.io/doc/book/pipeline/syntax/#when) · [SonarScanner for Maven](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven)
+> **공식
+> 문서** [Amazon EC2 AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AMIs.html) · [Launch an EC2 Instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/launching-instance.html) · [Compose Merge](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/) · [SonarQube Docker Setup](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container) · [SonarQube Node.js Requirements](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/languages/javascript-typescript-css#nodejs) · [Installing Ansible Collections](https://docs.ansible.com/ansible/latest/collections_guide/collections_installing.html) · [Compose Variable Interpolation](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/) · [SonarQube Host Requirements](https://docs.sonarsource.com/sonarqube-community-build/server-installation/pre-installation/linux) · [SonarQube Analysis Tokens](https://docs.sonarsource.com/sonarqube-community-build/user-guide/managing-tokens) · [Jenkins Credentials](https://www.jenkins.io/doc/book/using/using-credentials/) · [SonarScanner for Maven](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/scanners/sonarscanner-for-maven) · [SonarQube Analysis Parameters](https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/analysis-parameters/parameters-not-settable-in-ui) · [Jenkins Credentials Binding](https://www.jenkins.io/doc/pipeline/steps/credentials-binding/) · [SonarQube Docker와 데이터베이스](https://docs.sonarsource.com/sonarqube-community-build/server-installation/from-docker-image/set-up-and-start-container) · [Ansible docker_container](https://docs.ansible.com/ansible/latest/collections/community/docker/docker_container_module.html) · [Jenkins Pipeline Syntax](https://www.jenkins.io/doc/book/pipeline/syntax/) · [Ansible 컨테이너 배포](https://docs.ansible.com/projects/ansible/latest/collections/community/docker/docker_container_module.html) · [Docker 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/) · [Git update-server-info](https://git-scm.com/docs/git-update-server-info) · [Jenkins · Pipeline Syntax when](https://www.jenkins.io/doc/book/pipeline/syntax/#when)

@@ -20,9 +20,6 @@
 
 ![멱등 프로듀서의 보장 범위 · 프로듀서 ID와 시퀀스가 붙은 배치 전송. 같은 배치의 중복 저장 방지 결과 확인.](image/06_idempotent_producer_retry.png)
 
-**공식
-문서** [Apache Kafka · Message Delivery Semantics](https://kafka.apache.org/43/design/design/#message-delivery-semantics) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#enable.idempotence) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
-
 ## 2. 출력과 입력 오프셋을 한 트랜잭션에 묶기
 
 입력 레코드를 읽어 여러 Kafka 토픽이나 파티션에 결과를 쓰는 작업이라면, 출력과 입력 오프셋을 함께 커밋할 수 있다. 이 흐름에서는 입력 컨슈머의 `enable.auto.commit=false`를 설정하고,
@@ -39,9 +36,6 @@
 
 ![출력과 입력 오프셋을 한 트랜잭션에 묶기 · 입력 처리 결과를 트랜잭션 안에서 기록. 결과와 위치를 함께 커밋.](image/06_transactional_output_and_input_offsets.png)
 
-**공식
-문서** [Apache Kafka · Using Transactions](https://kafka.apache.org/43/design/design/#using-transactions) · [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
-
 ## 3. 트랜잭션 레코드의 가시성과 처리 범위
 
 | 컨슈머 설정                        | 반환하는 레코드                                                                      |
@@ -57,13 +51,10 @@ Kafka에서 입력을 읽고 Kafka에 결과를 쓰는 경우, 정확히 한 번
 
 ![트랜잭션 레코드의 가시성과 처리 범위 · 커밋 또는 중단 상태 반영. 완료된 커밋의 레코드만 노출.](image/06_committed_transaction_visibility.png)
 
-**공식
-문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/#isolation.level) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · Message Delivery Semantics](https://kafka.apache.org/43/design/design/#message-delivery-semantics)
-
 ## 4. Docker에서 중단과 커밋 비교하기
 
 기존 단일 브로커를 시작한 뒤 실습 디렉터리에서 입력·출력 토픽을 만들고 주문 레코드 한 건을 넣는다. 단일 브로커용 내부 트랜잭션 토픽 설정은 기존 Compose 파일에 포함돼
-있다. [01번 Docker Kafka 실습](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)
+있다.
 
 ```bash
 for topic in orders.tx.input.v1 orders.tx.output.v1; do
@@ -184,5 +175,5 @@ Kafka 4.3.2에서 두 실행 모두 입력 오프셋 0을 읽었다. 출력은 `
 
 ![Docker에서 중단과 커밋 비교하기 · 첫 트랜잭션에 출력 후 중단. 다음 시도에서 출력과 입력 위치를 함께 커밋 후 확인.](image/06_abort_and_commit_lab.png)
 
-**공식
-문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+> **공식
+> 문서** [Apache Kafka · Message Delivery Semantics](https://kafka.apache.org/43/design/design/#message-delivery-semantics) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#enable.idempotence) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Apache Kafka · Using Transactions](https://kafka.apache.org/43/design/design/#using-transactions) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/#isolation.level) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)

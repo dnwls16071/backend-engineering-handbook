@@ -9,18 +9,12 @@ MySQL 8.4 InnoDB에서 같은 행의 갱신을 덮어쓰는 경우와 서로 다
 
 ![잃어버린 갱신 · A가 잔량 10을 읽음. 갱신값을 SQL에서 현재 값 기준으로 차감하도록 바꾸고 최종 잔량 비교.](image/55_compare_lost_update_with_atomic_decrement.png)
 
-**공식
-문서** [InnoDB 트랜잭션 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [InnoDB 문장별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [UPDATE 대상과 변경 건수](https://dev.mysql.com/doc/refman/8.4/en/update.html)
-
 ## 2. 쓰기 왜곡
 
 당직자 두 명 중 최소 한 명이 남아야 하는 업무에서 A와 B가 모두 두 명을 읽은 뒤 각자 자신의 행을 비활성화하면, 같은 행에 대한 쓰기 충돌 없이 두 사람 모두 빠질 수 있다. 두 행의 변경이 각자 유효해
 보여도 두 결정이 의존한 조건을 합치면 불변식이 깨진다. 두 사람 모두 상대 트랜잭션이 커밋하기 전에 읽으면 READ COMMITTED로 바꿔도 이 순서는 가능하다.
 
 ![두 요청이 10을 읽고 같은 행에 9를 쓰면 차감 하나가 덮어써질 수 있다. 두 당직자가 각각 상대가 남는다고 보고 다른 행을 갱신하면 당직자가 0명이 될 수 있다. 여러 행의 조건은 공통 가드나 관련 행을 잠근 뒤 다시 읽어 판단한다.](image/55_lost_update_vs_write_skew.png)
-
-**공식
-문서** [일관 읽기의 스냅샷](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [트랜잭션 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [최신 상태를 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
 
 ## 3. 정합성 조건에 따라 제어 방법 고르기
 
@@ -36,18 +30,12 @@ SERIALIZABLE에서 명시적인 InnoDB 트랜잭션의 일반 SELECT는 공유 �
 
 ![정합성 조건에 따라 제어 방법 고르기 · 재고 하한·업무 키 유일성·여러 행에 걸친 규칙을 구분. 동시 실행 후 최종 데이터를 업무 불변 조건과 비교.](image/55_select_constraints_and_locks_for_each_invariant.png)
 
-**공식
-문서** [InnoDB 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB SERIALIZABLE](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [MySQL CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes)
-
 ## 4. READ COMMITTED로 바꿀 때 달라지는 동작
 
 READ COMMITTED의 일반 SELECT는 문장마다 새 스냅샷을 사용하므로 같은 트랜잭션 안에서 다음 조회가 다른 커밋 결과를 볼 수 있다. 검색 범위의 갭 락은 대체로 줄어들고 FK와 중복 키 검사는 예외다.
 갭 락이 줄면 삽입 대기가 줄 수 있지만, 범위에 새 행이 나타날 수 있다. 락 대기 개선과 업무 규칙 유지 여부를 각각 테스트한다.
 
 ![READ COMMITTED로 바꿀 때 달라지는 동작 · 두 연결에서 첫 일반 SELECT와 다른 연결의 변경 커밋을 실행. 갭 락 감소와 별개로 여러 행의 업무 규칙을 보호하는지 검증.](image/55_observe_new_snapshot_per_read_committed_statement.png)
-
-**공식
-문서** [InnoDB READ COMMITTED](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [일관된 읽기와 스냅샷](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html)
 
 ## 5. 실습 · 두 연결로 업무 규칙 검증하기
 
@@ -96,5 +84,5 @@ FOR UPDATE;
 
 ![실습 · 두 연결로 업무 규칙 검증하기 · 초기 데이터를 복구하고 두 연결이 첫 읽기를 마칠 때까지 맞춤. 두 요청의 성공과 최종 행 값·업무 조건을 함께 검증.](image/55_validate_integrity_in_two_connection_test.png)
 
-**공식
-문서** [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
+> **공식
+> 문서** [InnoDB 트랜잭션 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [InnoDB 문장별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [UPDATE 대상과 변경 건수](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [일관 읽기의 스냅샷](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [트랜잭션 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [최신 상태를 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB SERIALIZABLE](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [MySQL CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes) · [InnoDB READ COMMITTED](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [일관된 읽기와 스냅샷](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)

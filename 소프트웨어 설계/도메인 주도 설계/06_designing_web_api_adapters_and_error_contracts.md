@@ -19,7 +19,7 @@
 
 컨트롤러의 `@Valid`는 요청 객체의 필수 값과 형식을 검사하는 데 쓸 수 있다. 활성화 가능한 상태나 중복 가입 규칙은 도메인과 애플리케이션이 판단한다. 웹 어댑터는 결과를 HTTP 상태에 매핑한다. 표는 회원
 API 계약의
-예다. [Spring MVC Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html)
+예다.
 
 | 유스케이스 결과                   | HTTP 응답 예                                |
 |-----------------------------------|---------------------------------------------|
@@ -30,7 +30,7 @@ API 계약의
 
 Spring MVC에서는 `@ControllerAdvice`와 `ProblemDetail`로 오류 응답을 구성할 수 있다. `type`과 코드로 실패 종류를 안정적으로 약속하고, `detail`은 사람이 이해할
 설명으로 둔다. 응답에는 API 계약에서 공개하기로 한 정보만 담는다. 다음은 이메일 중복을 공개하도록 정한 가입 API의 응답
-예다. [Spring MVC Error Responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) · [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html)
+예다.
 
 ```json
 {
@@ -42,8 +42,7 @@ Spring MVC에서는 `@ControllerAdvice`와 `ProblemDetail`로 오류 응답을 �
 }
 ```
 
-`application/problem+json` 응답의 HTTP 상태와 `status` 필드는 일치시킨다. 로그인처럼 실패 상세를 공개하기 어려운
-계약은 [인증 포트 설계](07_designing_application_ports_for_member_authentication.md)에서 다룬다.
+`application/problem+json` 응답의 HTTP 상태와 `status` 필드는 일치시킨다.
 
 ![회원 가입의 요청 DTO·업무 결과·HTTP 오류 변환 지점](image/06_ddd_http_dto_and_error_contract.png)
 
@@ -54,4 +53,7 @@ Spring MVC에서는 `@ControllerAdvice`와 `ProblemDetail`로 오류 응답을 �
 
 웹 단위 테스트는 요청 변환, 검증, 상태 코드, 오류 본문을 확인한다. 애플리케이션 포트를 대역으로 둬 각 실패를 쉽게 재현할 수 있다. API 통합 테스트는 실제 요청 경로에서 직렬화, 설정, 예외 변환이 함께
 작동하는지 확인한다. 도메인 테스트는 회원 행동 자체에 집중한다. 아키텍처 테스트는 웹 어댑터가 저장소 구현을 직접 참조하는 구조처럼 동작 테스트만으로 드러나지 않는 의존성을
-검증한다. [Spring MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html) · [테스트와 아키텍처 규칙](09_verifying_hexagonal_architecture_boundaries.md)
+검증한다.
+
+> **공식
+> 문서** [Spring MVC Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) · [Spring MVC Error Responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) · [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring MVC 입력 검증](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) · [Spring MVC 오류 응답](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) · [Spring MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html)

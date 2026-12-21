@@ -5,16 +5,13 @@
 
 ![InnoDB 제목 인덱스, 기본 키가 가리키는 클러스터드 레코드, DYNAMIC에서 긴 본문을 담을 수 있는 외부 페이지](image/26_varchar_text_and_overflow_pages.png)
 
-**공식
-문서** [MySQL의 BLOB과 TEXT 타입](https://dev.mysql.com/doc/refman/8.4/en/blob.html) · [문자열 저장 요구량](https://dev.mysql.com/doc/refman/8.4/en/storage-requirements.html) · [InnoDB DYNAMIC 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [InnoDB 클러스터드·세컨더리 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
-
 ## 행 길이와 인덱스
 
 - MySQL의 최대 행 크기는 65,535바이트다. `VARCHAR`의 선언 크기는 다른 열과 이 한도를 공유한다. `TEXT` 열은 값 전체 대신 내부 참조 정보가 이 한도에 포함된다.
 - InnoDB의 `DYNAMIC` 행 형식에서는 긴 `VARCHAR`와 `TEXT` 모두 값의 길이와 행 크기에 따라 외부 페이지에 저장될 수 있다. 목록 API에서는 본문을 실제로 표시할 때만 조회해 전송량과
   페이지 접근을 줄인다.
 - 일반 B-tree 인덱스를 `TEXT`에 만들 때는 접두사 길이를 지정한다. 짧은 접두사는 값 구분 능력을 떨어뜨릴 수 있으므로 실제 데이터 분포를 확인한다. 본문에서 단어나 구문을 찾는 요구에는
-  `FULLTEXT`의 검색 의미와 제약을 따로 검토한다. [Prefix Index Trade-Offs](07_prefix_index_trade_offs.md)
+  `FULLTEXT`의 검색 의미와 제약을 따로 검토한다.
 
 ```sql
 CREATE TABLE article_example (
@@ -30,5 +27,5 @@ CREATE TABLE article_example (
 
 ![행 길이와 인덱스 · 문자 집합과 여러 열의 최대 바이트 수로 행 크기 점검. 실제 값 길이와 조회 조건으로 타입·인덱스 후보 검증.](image/26_check_inline_row_size_and_text_index_limits.png)
 
-**공식
-문서** [MySQL의 테이블과 행 크기 제한](https://dev.mysql.com/doc/refman/8.4/en/column-count-limit.html) · [InnoDB 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [문자열 접두사와 FULLTEXT 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [MySQL 문자열 함수](https://dev.mysql.com/doc/refman/8.4/en/string-functions.html)
+> **공식
+> 문서** [MySQL의 BLOB과 TEXT 타입](https://dev.mysql.com/doc/refman/8.4/en/blob.html) · [문자열 저장 요구량](https://dev.mysql.com/doc/refman/8.4/en/storage-requirements.html) · [InnoDB DYNAMIC 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [InnoDB 클러스터드·세컨더리 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [MySQL의 테이블과 행 크기 제한](https://dev.mysql.com/doc/refman/8.4/en/column-count-limit.html) · [InnoDB 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [문자열 접두사와 FULLTEXT 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [MySQL 문자열 함수](https://dev.mysql.com/doc/refman/8.4/en/string-functions.html)

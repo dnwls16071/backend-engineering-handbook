@@ -25,9 +25,6 @@ aws sts get-caller-identity
 EC2에 SSH로 연결하는 환경이라면 올바른 AMI 사용자, 사설 키와 파일 권한, 인스턴스까지 도달하는 경로를 확인한다. 퍼블릭 IPv4를 통한 직접 SSH는 키 페어와 제한된 출발지의 보안 그룹 인바운드가
 필요하다. 사설 서브넷에서는 Session Manager를 검토할 수 있다. 이 방식은 SSM Agent, 인스턴스 역할, Systems Manager 서비스에 대한 네트워크 경로가 필요하다.
 
-**공식
-문서** [Terraform 설치](https://developer.hashicorp.com/terraform/install) · [AWS CLI 설치](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) · [AWS CLI IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) · [EC2 SSH](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) · [Session Manager 사전 요건](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html)
-
 **참고** [Oh My Zsh](https://ohmyz.sh/)
 
 ## 2. AWS 계정 없이 CLI 흐름 익히기
@@ -65,5 +62,5 @@ terraform apply cleanup.tfplan
 `init`은 백엔드와 공급자 등을 초기화한다. `validate`는 구성의 형식과 내부 일관성을 검사하고, `plan`은 예상 변경을 표시한다. `apply`는 실제 변경과 상태 갱신을 수행한다. 위 삭제 계획은
 로컬 예제만 정리한다. AWS 작업에서는 계획에 나온 대상과 계정, 교체·삭제 여부를 적용 전에 각각 확인한다.
 
-**공식
-문서** [Terraform Core Workflow](https://developer.hashicorp.com/terraform/intro/core-workflow) · [Terraform Data Resource](https://developer.hashicorp.com/terraform/language/resources/terraform-data) · [Terraform CLI](https://developer.hashicorp.com/terraform/cli) · [저장된 생성·삭제 계획 적용](https://developer.hashicorp.com/terraform/tutorials/cli/plan)
+> **공식
+> 문서** [Terraform 설치](https://developer.hashicorp.com/terraform/install) · [AWS CLI 설치](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) · [AWS CLI IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) · [EC2 SSH](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) · [Session Manager 사전 요건](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-prerequisites.html) · [Terraform Core Workflow](https://developer.hashicorp.com/terraform/intro/core-workflow) · [Terraform Data Resource](https://developer.hashicorp.com/terraform/language/resources/terraform-data) · [Terraform CLI](https://developer.hashicorp.com/terraform/cli) · [저장된 생성·삭제 계획 적용](https://developer.hashicorp.com/terraform/tutorials/cli/plan)

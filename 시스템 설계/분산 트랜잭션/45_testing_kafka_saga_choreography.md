@@ -1,6 +1,6 @@
 # Testing Kafka Saga Choreography
 
-실습은 독립 Kafka와 참가자 DB에서 실제 이벤트를 발행하고 주문 상태와 각 서비스의 저장 결과를 확인하는 시나리오로 구성한다. [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/)
+실습은 독립 Kafka와 참가자 DB에서 실제 이벤트를 발행하고 주문 상태와 각 서비스의 저장 결과를 확인하는 시나리오로 구성한다.
 
 ## 1. 재전달과 장애 복구의 기대 결과를 정의한다
 
@@ -13,4 +13,7 @@
 
 ## 2. 일시적 지연과 확정 실패를 구분한다
 
-실행별 주문 키를 분리하고 기한이 있는 조회로 완료를 기다린다. 실패하면 마지막 주문 상태, 참가자 작업 상태와 부족한 이벤트를 남긴다. 지연 이벤트를 뒤늦게 전달해 종착 상태가 되돌아가지 않는지도 검증한다. [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/)
+실행별 주문 키를 분리하고 기한이 있는 조회로 완료를 기다린다. 실패하면 마지막 주문 상태, 참가자 작업 상태와 부족한 이벤트를 남긴다. 지연 이벤트를 뒤늦게 전달해 종착 상태가 되돌아가지 않는지도 검증한다.
+
+> **공식
+> 문서** [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

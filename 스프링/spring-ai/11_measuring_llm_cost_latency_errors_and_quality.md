@@ -14,12 +14,9 @@
 
 ![HTTP 요청 전체 시간과 모델 실행 시간은 서로 다른 구간이다. 스트리밍 첫 텍스트까지의 시간도 따로 기록하고, 비용·지연·오류·품질을 각각의 지표로 비교한다.](image/11_measuring_latency_cost_errors_and_quality.png)
 
-**공식
-문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html)
-
 ## 1. 실습 프로젝트 준비
 
-[채팅 API 프로젝트](04_building_chat_apis_with_openai_and_ollama.md)에서 OpenAI 또는 Ollama를 선택한다. 같은 모델로 일반 호출 `POST /api/chat`을
+채팅 API 프로젝트에서 OpenAI 또는 Ollama를 선택한다. 같은 모델로 일반 호출 `POST /api/chat`을
 몇 번 보내고 응답 본문과 HTTP 시간을 확인한다. 이후 Actuator를 붙여 같은 요청의 모델 관측값을 비교한다.
 
 ```bash
@@ -36,5 +33,5 @@ RAG를 평가할 때는 답이 원문에 있는 질문과 원문만으로 답할
 
 ![고정한 모델에 같은 질문을 보내 HTTP 전체 시간과 모델 관측값을 비교하고 RAG 질문은 근거 일치와 보류 여부를 평가하는 흐름](image/11_compare_http_observation_and_rag_quality.png)
 
-**공식
-문서** [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)
+> **공식
+> 문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)

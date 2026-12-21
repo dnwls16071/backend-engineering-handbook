@@ -19,9 +19,6 @@ Kafka 4.3 공식 문서와 소스로 확인했고, 구조를 고르는 기준은
 
 **참고 자료** [카프카 토픽 이름 짓는 법](https://data-engineer-tech.tistory.com/36)
 
-**공식
-문서** [Apache Kafka · Multi-Tenancy](https://kafka.apache.org/43/operations/multi-tenancy/) · [Apache Kafka · Basic Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka 소스 · Topic.java](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/common/internals/Topic.java) · [Apache Kafka 소스 · TopicCommand.java](https://github.com/apache/kafka/blob/trunk/tools/src/main/java/org/apache/kafka/tools/TopicCommand.java)
-
 ## 2. 바뀌지 않는 요소로 이름을 만든다
 
 토픽은 삭제할 수 있지만 이름을 직접 바꿀 수는 없다. 이름을 바꾸려면 새 토픽을 만들고 메시지를 옮긴 뒤 원래 토픽을 삭제해야 한다. 생산자와 소비자의 설정, 컨슈머 그룹의 오프셋, ACL, 대시보드도 함께 옮겨야
@@ -36,8 +33,6 @@ Kafka 4.3 공식 문서와 소스로 확인했고, 구조를 고르는 기준은
 ![바뀌지 않는 요소로 이름을 만든다 · 안정적인 데이터·이벤트 이름 결정. 서비스 교체가 이름 변경 요구로 이어지는지 점검.](image/51_stable_topic_and_ownership_metadata.png)
 
 **참고 자료** [카프카 토픽 이름 짓는 법](https://data-engineer-tech.tistory.com/36)
-
-**공식 문서** [Apache Kafka · Multi-Tenancy](https://kafka.apache.org/43/operations/multi-tenancy/)
 
 ## 3. 이름 구조 고르기
 
@@ -63,7 +58,7 @@ orders.lifecycle.dlq.v1      처리하지 못한 주문 이벤트
 - 모두 소문자로 쓰고 계층은 `.`, 단어 구분은 `-`로 한다. `_`는 사용하지 않는다.
 - `domain`은 서비스나 팀 대신 업무 영역으로 정한다. `qualifier`에는 `cdc`, `dlq`, `retry`처럼 처리 방식이 다른 토픽을 구분하는 값만 넣는다.
 - 버전은 기존 소비자가 읽을 수 없는 변경으로 새 토픽이 필요할 때만 올린다. 호환되는 스키마 변경은 같은 토픽에서 Schema Registry의 호환성 정책으로
-  관리한다. [Avro 스키마 진화](14_evolving_kafka_event_schemas_with_avro.md)
+  관리한다.
 
 Schema Registry의 기본 `TopicNameStrategy`는 토픽 이름에 `-key` 또는 `-value`를 붙여 subject를 만든다. 토픽을 새 이름으로 옮기면 subject와 스키마 버전 이력도
 새로 시작하므로 이전 호환성 기준을 확인한 뒤 등록한다.
@@ -72,9 +67,6 @@ Schema Registry의 기본 `TopicNameStrategy`는 토픽 이름에 `-key` 또는 
 
 **참고 자료** [카프카 토픽 이름 짓는 법](https://data-engineer-tech.tistory.com/36)
 
-**공식
-문서** [Apache Kafka · Multi-Tenancy](https://kafka.apache.org/43/operations/multi-tenancy/) · [Apache Kafka 소스 · Topic.java](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/common/internals/Topic.java) · [Confluent · Schema Registry Subject Name Strategy](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#subject-name-strategy)
-
 ## 4. 플랫폼이 만드는 이름도 확인한다
 
 MirrorMaker 2의 기본 `DefaultReplicationPolicy`는 대상 클러스터에 `{source}.{source_topic_name}` 형식으로 복제 토픽을 만든다. `us-west` 클러스터의
@@ -82,12 +74,9 @@ MirrorMaker 2의 기본 `DefaultReplicationPolicy`는 대상 클러스터에 `{s
 구분자가 `.`이 아니면 이 설정을 함께 맞춘다.
 
 Kafka Connect 분산 워커의 내부 토픽처럼 설정으로 이름을 정하는 토픽도 같은 규칙으로
-짓는다. [Kafka Connect 파이프라인](08_building_and_operating_kafka_connect_pipelines.md#2-단일-모드와-분산-모드)
+짓는다.
 
 ![플랫폼이 만드는 이름도 확인한다 · 복제·스트림 앱·스키마 전략에 쓰는 이름 확인. 파생 이름의 길이와 충돌 여부도 점검.](image/51_account_for_generated_names.png)
-
-**공식
-문서** [Apache Kafka · Geo-Replication](https://kafka.apache.org/43/operations/geo-replication-cross-cluster-data-mirroring/)
 
 ## 5. 규칙을 강제하는 방법
 
@@ -113,9 +102,6 @@ bin/kafka-acls.sh \
 
 **참고 자료** [카프카 토픽 이름 짓는 법](https://data-engineer-tech.tistory.com/36)
 
-**공식
-문서** [Apache Kafka · Multi-Tenancy](https://kafka.apache.org/43/operations/multi-tenancy/) · [Apache Kafka · Broker Configs](https://kafka.apache.org/43/configuration/broker-configs/)
-
 ## 6. 토픽을 만들기 전 점검 목록
 
 - 이름이 허용 문자와 249자 제한을 지키고, `.`과 `_`를 함께 쓰지 않는가?
@@ -129,4 +115,5 @@ bin/kafka-acls.sh \
 
 **참고 자료** [카프카 토픽 이름 짓는 법](https://data-engineer-tech.tistory.com/36)
 
-**공식 문서** [Apache Kafka · Multi-Tenancy](https://kafka.apache.org/43/operations/multi-tenancy/)
+> **공식
+> 문서** [Apache Kafka · Multi-Tenancy](https://kafka.apache.org/43/operations/multi-tenancy/) · [Apache Kafka · Basic Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka 소스 · Topic.java](https://github.com/apache/kafka/blob/trunk/clients/src/main/java/org/apache/kafka/common/internals/Topic.java) · [Apache Kafka 소스 · TopicCommand.java](https://github.com/apache/kafka/blob/trunk/tools/src/main/java/org/apache/kafka/tools/TopicCommand.java) · [Confluent · Schema Registry Subject Name Strategy](https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html#subject-name-strategy) · [Apache Kafka · Geo-Replication](https://kafka.apache.org/43/operations/geo-replication-cross-cluster-data-mirroring/) · [Apache Kafka · Broker Configs](https://kafka.apache.org/43/configuration/broker-configs/)

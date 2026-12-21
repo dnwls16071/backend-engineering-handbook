@@ -4,8 +4,51 @@
 
 ## 1. 숫자 통계
 
-[카탈로그 데이터](03_elasticsearch_text_analysis_and_field_mapping.md)의 액세서리만 골라 통계를 계산한다. `size:0`은 검색 히트를 반환하지 않도록 지정한다. 액세서리
+`es-catalog`에서 액세서리만 골라 통계를 계산한다. `size:0`은 검색 히트를 반환하지 않도록 지정한다. 액세서리
 상품 두 개의 평균 가격은 `57.5`이고 재고 합계는 `30`이다.
+
+<details markdown="1">
+<summary>빈 실습 클러스터에서 상품 매핑과 샘플 데이터 준비</summary>
+
+```http
+PUT /_index_template/es-catalog-lab
+{
+  "index_patterns":["es-catalog-v*"],
+  "template":{
+    "settings":{"number_of_shards":1,"number_of_replicas":0},
+    "mappings":{
+      "dynamic":"strict",
+      "properties":{
+        "productId":{"type":"keyword"},
+        "title":{"type":"text","fields":{"raw":{"type":"keyword","ignore_above":256}}},
+        "description":{"type":"text"},
+        "category":{"type":"keyword"},
+        "price":{"type":"integer"},
+        "stock":{"type":"long"},
+        "releasedAt":{"type":"date","format":"strict_date_optional_time||epoch_millis"},
+        "sku":{"type":"keyword"},
+        "offers":{
+          "type":"nested",
+          "properties":{"seller":{"type":"keyword"},"price":{"type":"integer"}}
+        }
+      }
+    }
+  }
+}
+
+PUT /es-catalog-v1
+{"aliases":{"es-catalog":{"is_write_index":true}}}
+
+POST /es-catalog/_bulk?refresh=wait_for
+{"index":{"_id":"p1"}}
+{"productId":"p1","title":"Compact mechanical keyboard","description":"Quiet keys and wired connectivity","category":"accessories","price":80,"stock":12,"releasedAt":"2026-01-03T09:00:00Z","sku":"key-100","offers":[{"seller":"store-a","price":80},{"seller":"store-b","price":70}]}
+{"index":{"_id":"p2"}}
+{"productId":"p2","title":"Wireless mouse","description":"Compact mouse with silent switches","category":"accessories","price":35,"stock":18,"releasedAt":"2026-02-10","sku":"mouse-200","offers":[{"seller":"store-a","price":35}]}
+{"index":{"_id":"p3"}}
+{"productId":"p3","title":"Monitor stand","description":"Aluminum stand for compact desks","category":"furniture","price":35,"stock":4,"releasedAt":"2026-03-05"}
+```
+
+</details>
 
 ```http
 GET /es-catalog/_search
@@ -24,9 +67,6 @@ GET /es-catalog/_search
 집계에 기여하지 않는다.
 
 ![category=accessories로 p1과 p2를 선택한다. 가격 80과 35의 평균은 57.5이고, 재고 12와 18의 합계는 30이다. size:0은 히트 목록만 비우고 집계 결과는 반환한다.](image/07_elasticsearch_metric_aggregation_inputs_and_results.png)
-
-**공식
-문서** [Aggregations](https://www.elastic.co/docs/explore-analyze/query-filter/aggregations) · [Metric aggregations](https://www.elastic.co/docs/reference/aggregations/metrics)
 
 ## 2. 범주별 버킷과 하위 집계
 
@@ -53,5 +93,5 @@ GET /es-catalog/_search
 
 ![샤드별 terms 후보가 조정 노드에서 합쳐져 버킷과 하위 집계가 되는 과정](image/07_elasticsearch_bucket_metric_shard_reduction.png)
 
-**공식
-문서** [Terms aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-terms-aggregation) · [Date histogram aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation) · [Composite aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-composite-aggregation) · [메트릭 집계](https://www.elastic.co/docs/reference/aggregations/metrics)
+> **공식
+> 문서** [Aggregations](https://www.elastic.co/docs/explore-analyze/query-filter/aggregations) · [Metric aggregations](https://www.elastic.co/docs/reference/aggregations/metrics) · [Terms aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-terms-aggregation) · [Date histogram aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation) · [Composite aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-composite-aggregation) · [메트릭 집계](https://www.elastic.co/docs/reference/aggregations/metrics)

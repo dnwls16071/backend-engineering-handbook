@@ -17,9 +17,6 @@
 
 ![요청 매처가 카탈로그 GET과 POST에 서로 다른 읽기·쓰기 권한을 연결하는 흐름](image/08_request_matcher_policy_sequence.png)
 
-**공식
-문서** [Spring Security 6.5 · Authorize HttpServletRequests](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/authorize-http-requests.html)
-
 ## 2. 서비스 메서드에 인가 적용하기
 
 `@EnableMethodSecurity`를 활성화하면 `@PreAuthorize`가 붙은 서비스 메서드는 프록시 진입 시 인가를 확인한다. 요청 경로와 별개로 호출 가능한 쓰기 서비스에 같은 권한 정책을 적용할 수
@@ -42,9 +39,6 @@ public class CatalogEditor {
 위 클래스를 Spring 빈으로 등록하고 프록시를 통해 호출한다. `@PostAuthorize`는 메서드 반환 이후에 결과에 대한 접근을 검사할 수 있다. 변경 작업을 막아야 하는 조건은 실행 전에 평가한다.
 `@PreFilter`와 `@PostFilter`는 컬렉션의 요소를 대상으로 필터링할 수 있다.
 
-**공식
-문서** [Spring Security 6.5 · Method Security](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/method-security.html) · [Spring Security 6.5 · 메서드 인가 애너테이션](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/method-security.html)
-
 ## 3. 역할 계층의 적용 범위 정하기
 
 `RoleHierarchy`로 `ROLE_ADMIN > ROLE_EDITOR`처럼 상위 역할에 도달 가능한 하위 역할을 선언할 수 있다. 계층을 보고 판정하는 인가 매니저나 표현식 처리기에 연결해야 하며, HTTP와
@@ -52,5 +46,5 @@ public class CatalogEditor {
 
 ![RoleHierarchy를 연결한 인가 구성에서 ROLE_ADMIN으로 도달할 수 있는 ROLE_EDITOR까지 포함해 접근을 판단하는 예시](image/08_role_hierarchy_check.png)
 
-**공식
-문서** [Spring Security 6.5 · Hierarchical Roles](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/architecture.html)
+> **공식
+> 문서** [Spring Security 6.5 · Authorize HttpServletRequests](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/authorize-http-requests.html) · [Spring Security 6.5 · Method Security](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/method-security.html) · [Spring Security 6.5 · 메서드 인가 애너테이션](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/method-security.html) · [Spring Security 6.5 · Hierarchical Roles](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/architecture.html)

@@ -14,9 +14,6 @@ Kafka에 커밋하는 오프셋은 같은 그룹이 재시작하거나 파티션
 
 ![자동 커밋과 장애 시점 · poll 결과를 작업에 전달. 장애 뒤 재시작 위치와 업무 완료 경계가 다를 수 있음.](image/22_auto_commit_failure_boundary.png)
 
-**공식
-문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
-
 ## 2. 수동 커밋의 범위와 순서
 
 `enable.auto.commit=false`로 설정하고 업무 처리를 끝낸 위치를 파티션별로 커밋한다. 배치를 모두 처리했다면 `records.nextOffsets()`를 사용한다. 일부만 완료했다면 아직 처리하지
@@ -32,13 +29,10 @@ epoch도 전달한다.
 수 있다. 앞선 비동기 커밋과 후속 동기 커밋을 함께 쓸 때, 4.3.2 Javadoc에서 `commitSync()`가 반환되기 전에 앞선 비동기 콜백까지 실행된다는 보장은 `consumer` 프로토콜에 명시되어
 있다.
 
-[05번의 수동 커밋과 재시작 예제](05_developing_reliable_kafka_consumer_applications.md#4-docker에서-수동-커밋과-재시작-확인하기)는 배치 전체를 처리한 뒤
+수동 커밋과 재시작 예제는 배치 전체를 처리한 뒤
 `commitSync(records.nextOffsets())`를 호출한다. 마지막 커밋과 재시작 직후의 첫 오프셋을 비교하면 커밋 경계를 확인할 수 있다.
 
 ![수동 커밋의 범위와 순서 · 읽은 레코드의 부작용 처리. 파티션별 다음 오프셋을 수동 커밋.](image/22_manual_commit_after_processing.png)
-
-**공식
-문서** [Apache Kafka · ConsumerRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
 
 ## 3. `assign()`과 `seek()`로 특정 범위 다시 읽기
 
@@ -57,5 +51,5 @@ epoch도 전달한다.
 
 ![assign()과 seek()로 특정 범위 다시 읽기 · 파티션을 직접 할당하고 시작 위치 지정. 정한 끝 위치까지만 재처리하고 운영 그룹 위치와 분리.](image/22_assign_seek_and_replay.png)
 
-**공식
-문서** [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
+> **공식
+> 문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · ConsumerRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html)

@@ -23,9 +23,6 @@ record PurchaseOrder(
 
 ![Spring Data R2DBC가 주문 레코드의 Table, Id, Column 매핑을 사용해 purchase_order와 order_status를 읽고 결과를 주문 엔티티로 만드는 흐름](image/03_r2dbc_order_entity_mapping_sequence.png)
 
-**공식
-문서** [Spring Data 3.5 R2DBC Mapping](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/mapping.html) · [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html) · [ReactiveCrudRepository.save](https://docs.spring.io/spring-data/commons/docs/3.5.x/api/org/springframework/data/repository/reactive/ReactiveCrudRepository.html)
-
 ## 2. 새 엔티티와 기존 엔티티 저장하기
 
 이 모델로 새 주문을 만들 때는 `id`와 `version`을 `null`로 두고 `save`한다. INSERT 뒤에는 생성된 ID와 초기화된 버전을 후속 작업에 전달할 수 있도록 `save`가 내보낸 엔티티를
@@ -43,9 +40,6 @@ Mono<PurchaseOrder> markPaid(OrderRepository orders, long id) {
 
 ![새 주문을 save하면 INSERT 후 생성 ID와 버전을 받고, 읽어 온 ID와 버전으로 다시 save하면 버전 조건을 포함한 UPDATE를 실행하는 비교](image/03_r2dbc_save_insert_or_update_sequence.png)
 
-**공식
-문서** [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html) · [Spring Data 3.5 Optimistic Locking](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html#r2dbc.entity-persistence.optimistic-locking) · [ReactiveCrudRepository.save](https://docs.spring.io/spring-data/commons/docs/3.5.x/api/org/springframework/data/repository/reactive/ReactiveCrudRepository.html)
-
 ## 3. 동시 갱신에서 버전 충돌 처리하기
 
 `@Version`이 있으면 갱신 조건에 읽어 온 버전이 들어간다. 같은 버전을 읽은 요청 두 개 중 하나가 먼저 저장하면 DB 버전이 증가한다. 뒤이은 저장은
@@ -53,5 +47,5 @@ Mono<PurchaseOrder> markPaid(OrderRepository orders, long id) {
 
 ![두 요청은 주문 버전 3을 읽는다. 요청 A는 버전 3인 행을 갱신해 버전을 4로 올린다. 요청 B가 같은 버전 3으로 갱신하면 대상 행이 0개여서 Spring Data가 OptimisticLockingFailureException을 전달한다.](image/03_optimistic_lock_version_conflict.png)
 
-**공식
-문서** [Spring Data 3.5 Optimistic Locking](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html#r2dbc.entity-persistence.optimistic-locking)
+> **공식
+> 문서** [Spring Data 3.5 R2DBC Mapping](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/mapping.html) · [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html) · [ReactiveCrudRepository.save](https://docs.spring.io/spring-data/commons/docs/3.5.x/api/org/springframework/data/repository/reactive/ReactiveCrudRepository.html) · [Spring Data 3.5 Optimistic Locking](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html#r2dbc.entity-persistence.optimistic-locking)

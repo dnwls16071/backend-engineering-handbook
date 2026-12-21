@@ -11,9 +11,6 @@
 
 기본형 인코딩과 버퍼링은 서로 다른 스트림이 맡으며, 바깥 스트림을 닫으면 래핑된 스트림도 닫힌다.
 
-**공식
-문서** [JDK 21 FilterOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/FilterOutputStream.html) · [JDK 21 직렬화 명세](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/index.html) · [JDK 21 System.out](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#out) · [JDK 21 DataOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html) · [JDK 21 BufferedOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedOutputStream.html)
-
 ## 2. DataInputStream과 DataOutputStream
 
 `writeInt()`는 4바이트를 상위 바이트부터 쓰고, `readInt()`는 같은 형식을 읽는다. 값의 타입과 순서는 읽고 쓰는 코드에서 맞춰야 한다. `readUTF()`와 `writeUTF()`는 2바이트
@@ -51,9 +48,6 @@ public class DataRecord {
 }
 ```
 
-**공식
-문서** [JDK 21 DataOutputStream.writeInt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html#writeInt(int)) · [JDK 21 DataOutputStream.writeUTF](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html#writeUTF(java.lang.String)) · [JDK 21 DataInput.readUTF](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInput.html#readUTF()) · [JDK 21 DataInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInputStream.html) · [JDK 21 DataOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html)
-
 ## 3. 객체를 직렬화하고 다시 읽기
 
 `ObjectOutputStream.writeObject()`는 기본 직렬화에서 객체의 저장 대상 필드와 그 필드가 참조하는 객체 그래프를 기록한다. `Serializable`은 직렬화를 허용하는 표시 인터페이스다.
@@ -65,9 +59,6 @@ public class DataRecord {
 
 외부 요청의 데이터 형식은 필요한 필드만 명시적으로 읽고 검증할 수 있게 설계한다. 기존 시스템에서 Java 역직렬화가 필요하다면 읽을 수 있는 클래스와 객체 그래프의 깊이·크기를 `ObjectInputFilter`
 로 제한한다. 필터는 기본값만으로 자동 활성화되지 않으므로 실제 스트림이나 프로세스에 적용된 설정을 확인한다.
-
-**공식
-문서** [JDK 21 Serializable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/Serializable.html) · [JDK 21 직렬화 명세 · Writing to an Object Stream](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/serial-arch.html) · [JDK 21 ObjectOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectOutputStream.html) · [JDK 21 ObjectInputFilter](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputFilter.html) · [JDK 21 ObjectInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html)
 
 ## 4. 버전 호환성과 저장에서 제외할 필드
 
@@ -127,9 +118,6 @@ public class SnapshotRoundTrip {
 
 ```
 
-**공식
-문서** [JDK 21 Serializable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/Serializable.html) · [JDK 21 직렬화 명세 · Serializable Fields](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/serial-arch.html) · [JDK 21 직렬화 버전 호환성](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/version.html) · [JDK 21 ObjectInputStream.setObjectInputFilter](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html#setObjectInputFilter(java.io.ObjectInputFilter))
-
 ## 5. System.out과 장치 파일
 
 `System.out`은 JVM이 이미 열어 둔 표준 출력 `PrintStream`이다. 실행 환경에 따라 터미널, 파일, 파이프로 이어질 수 있다. Unix 계열 셸에서 `>`는 기본적으로 표준 출력인 파일
@@ -148,5 +136,5 @@ java DataRecord > io.log 2> io.err
 java SnapshotRoundTrip
 ```
 
-**공식
-문서** [JDK 21 System.out](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#out) · [Bash 매뉴얼 · REDIRECTION](https://man7.org/linux/man-pages/man1/bash.1.html) · [Linux null(4)](https://man7.org/linux/man-pages/man4/null.4.html) · [JDK 21 PrintStream.checkError](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html#checkError()) · [JDK 21 PrintStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html)
+> **공식
+> 문서** [JDK 21 FilterOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/FilterOutputStream.html) · [JDK 21 직렬화 명세](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/index.html) · [JDK 21 System.out](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#out) · [JDK 21 DataOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html) · [JDK 21 BufferedOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/BufferedOutputStream.html) · [JDK 21 DataOutputStream.writeInt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html#writeInt(int)) · [JDK 21 DataOutputStream.writeUTF](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataOutputStream.html#writeUTF(java.lang.String)) · [JDK 21 DataInput.readUTF](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInput.html#readUTF()) · [JDK 21 DataInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/DataInputStream.html) · [JDK 21 Serializable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/Serializable.html) · [JDK 21 직렬화 명세 · Writing to an Object Stream](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/serial-arch.html) · [JDK 21 ObjectOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectOutputStream.html) · [JDK 21 ObjectInputFilter](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputFilter.html) · [JDK 21 ObjectInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html) · [JDK 21 직렬화 명세 · Serializable Fields](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/serial-arch.html) · [JDK 21 직렬화 버전 호환성](https://docs.oracle.com/en/java/javase/21/docs/specs/serialization/version.html) · [JDK 21 ObjectInputStream.setObjectInputFilter](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/ObjectInputStream.html#setObjectInputFilter(java.io.ObjectInputFilter)) · [Bash 매뉴얼 · REDIRECTION](https://man7.org/linux/man-pages/man1/bash.1.html) · [Linux null(4)](https://man7.org/linux/man-pages/man4/null.4.html) · [JDK 21 PrintStream.checkError](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html#checkError()) · [JDK 21 PrintStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html)

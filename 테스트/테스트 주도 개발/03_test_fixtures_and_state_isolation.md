@@ -14,8 +14,6 @@
 - `@BeforeEach`는 각 테스트 실행 전에 동작한다. 모든 테스트에 필요한 기계적인 준비에는 적합하고, 시나리오마다 다른 전제는 테스트 본문이나 본문에서 호출한 픽스처에 둔다. `@BeforeAll`로
   준비한 가변 상태는 테스트 간에 공유되는지 점검한다.
 
-**공식 문서** [JUnit 테스트 생명주기](https://docs.junit.org/5.14.4/writing-tests/test-instance-lifecycle.html)
-
 ## 2. 유효한 기본값과 통제된 테스트 데이터
 
 | 상황             | 데이터 준비 방식                                                                                                                                         |
@@ -28,9 +26,6 @@
 
 매개변수화 테스트 데이터가 여러 곳에 반복된다면 `@MethodSource`를 재사용할 수 있다. 여러 시나리오가 같은 유효성 규칙을 공유할 때만 데이터 소스나 합성 애노테이션으로 일반화한다. 테스트 요구사항이 검색
 한도나 시간 경계처럼 특정 값에 달려 있다면 테스트에서 직접 드러내는 편이 읽기 쉽다.
-
-**공식
-문서** [JUnit 테스트 데이터 소스](https://docs.junit.org/5.14.4/writing-tests/parameterized-classes-and-tests.html#tests-sources)
 
 ## 3. 격리할 상태의 경계
 
@@ -47,5 +42,5 @@ Spring의 기본 singleton 빈은 컨테이너 안에서 재사용된다. 픽스
 `@SpringBootTest(webEnvironment = RANDOM_PORT)`에서는 테스트 스레드와 HTTP 서버 스레드의 트랜잭션이 분리된다. 테스트 메서드의 `@Transactional` 롤백만으로 서버
 요청에서 커밋한 데이터가 사라진다고 가정하면 테스트 간 간섭이 생긴다.
 
-**공식
-문서** [Spring 빈 스코프](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html) · [Spring Boot 테스트 환경과 트랜잭션](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html)
+> **공식
+> 문서** [JUnit 테스트 생명주기](https://docs.junit.org/5.14.4/writing-tests/test-instance-lifecycle.html) · [JUnit 테스트 데이터 소스](https://docs.junit.org/5.14.4/writing-tests/parameterized-classes-and-tests.html#tests-sources) · [Spring 빈 스코프](https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html) · [Spring Boot 테스트 환경과 트랜잭션](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html)

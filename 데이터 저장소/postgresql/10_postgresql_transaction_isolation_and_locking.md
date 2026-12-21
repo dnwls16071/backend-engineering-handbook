@@ -11,9 +11,6 @@ PostgreSQL의 기본값은 READ COMMITTED이고, InnoDB의 기본값은 REPEATAB
 
 ![두 SELECT 사이에 다른 세션이 커밋했을 때 PostgreSQL 기본 읽기와 InnoDB 기본 일관 읽기의 차이](image/10_check_statement_and_transaction_snapshots.png)
 
-**공식
-문서** [PostgreSQL 격리 수준](https://www.postgresql.org/docs/18/transaction-iso.html) · [InnoDB 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
-
 ## 2. REPEATABLE READ 갱신 충돌과 SQLSTATE 40001
 
 PostgreSQL에서는 트랜잭션의 스냅샷이 만들어진 후 다른 트랜잭션이 대상 행을 갱신하고 커밋하면, 해당 행을 갱신하려는 트랜잭션이 SQLSTATE `40001`로 실패할 수 있다. 같은 격리 수준 이름만 보고
@@ -35,9 +32,6 @@ INSERT INTO pg_lock_demo VALUES (1, 10), (2, 10);
 
 ![세션 A는 Repeatable Read의 첫 조회에서 quantity 10을 읽는다. 같은 행을 B가 9로 갱신해 커밋하면 A의 UPDATE는 40001로 실패한다. A는 롤백한 뒤 새 트랜잭션에서 다시 읽고 조건을 계산할 수 있다.](image/10_repeatable_read_update_conflict.png)
 
-**공식
-문서** [PostgreSQL REPEATABLE READ](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ) · [직렬화 실패 처리](https://www.postgresql.org/docs/18/mvcc-serialization-failure-handling.html)
-
 ## 3. 범위의 불변식과 SERIALIZABLE
 
 PostgreSQL의 행 잠금으로 조회한 빈 범위에 다른 트랜잭션이 INSERT하는 것을 막을 수 없다. 한 개만 허용되는 키는 UNIQUE 제약으로 표현하고, 여러 행의 읽기와 쓰기가 함께 지켜야 하는 조건은
@@ -45,9 +39,6 @@ SERIALIZABLE과 재시도를 검토한다. PostgreSQL의 Serializable Snapshot I
 실패시킨다. 이때 사용하는 predicate lock은 INSERT를 해당 범위에서 직접 대기시키지 않는다.
 
 ![두 트랜잭션이 같은 범위의 조건을 읽고 쓰기를 시도할 때 SSI가 충돌을 탐지해 재시도를 요구할 수 있는 흐름](image/10_serializable_detects_write_skew_dependencies.png)
-
-**공식
-문서** [PostgreSQL SERIALIZABLE](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-SERIALIZABLE) · [InnoDB 잠금 유형](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html)
 
 ## 4. FOR UPDATE, NOWAIT, SKIP LOCKED
 
@@ -70,8 +61,6 @@ FOR UPDATE SKIP LOCKED;
 
 ![세션 A가 1번을 잡았을 때 세션 B의 기본 대기, NOWAIT 오류, SKIP LOCKED에서 2번 선택을 비교](image/10_compare_wait_nowait_and_skip_locked.png)
 
-**공식 문서** [PostgreSQL SELECT 잠금 절](https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE)
-
 ## 5. advisory lock으로 애플리케이션 작업 조율하기
 
 같은 업무 키의 작업을 동시에 실행하지 않으려면 모든 실행 경로가 같은 advisory lock 키를 사용하게 한다. 키는 업무의 고유 식별자와 작업 유형에 맞춰 정의한다. 트랜잭션 수준 잠금은 커밋이나 롤백으로
@@ -85,8 +74,6 @@ COMMIT;
 ```
 
 ![두 실행 경로가 같은 트랜잭션 수준 advisory lock 키를 사용하면 앞 작업의 트랜잭션 종료 뒤 다음 작업이 진행되는 흐름](image/10_advisory_transaction_lock_serializes_business_key.png)
-
-**공식 문서** [PostgreSQL advisory lock](https://www.postgresql.org/docs/18/explicit-locking.html#ADVISORY-LOCKS)
 
 ## 6. 트랜잭션 DDL과 잠금 대기 줄
 
@@ -104,9 +91,6 @@ WHERE datname = current_database() AND wait_event_type = 'Lock';
 ```
 
 ![기존 조회 트랜잭션의 잠금이 ALTER TABLE을 막고 대기 중인 DDL 뒤로 새 조회가 줄을 서는 흐름](image/10_ddl_access_exclusive_lock_wait_queue.png)
-
-**공식
-문서** [PostgreSQL 잠금 모드](https://www.postgresql.org/docs/18/explicit-locking.html) · [CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html)
 
 ## 7. 세 가지 타임아웃의 적용 범위
 
@@ -130,8 +114,6 @@ COMMIT;
 
 ![트랜잭션에서 세 타임아웃을 설정하고 각각 잠금 대기, 문장 실행, 유휴 상태에 적용되는 흐름](image/10_lock_statement_and_idle_timeout_boundaries.png)
 
-**공식 문서** [PostgreSQL 세션 타임아웃](https://www.postgresql.org/docs/18/runtime-config-client.html)
-
 ## 8. 데드락 메시지에서 순환 대기 찾기
 
 SQLSTATE `40P01`이면 서버 로그의 `DETAIL`에서 각 PID가 어떤 잠금을 기다리는지 연결한다. A가 1번을 잡고 2번을, B가 2번을 잡고 1번을 요구하면 순환이 생긴다. PostgreSQL은 한
@@ -139,5 +121,5 @@ SQLSTATE `40P01`이면 서버 로그의 `DETAIL`에서 각 PID가 어떤 잠금�
 
 ![A가 1번, B가 2번을 잠근 상태에서 상대 행을 요구하면 순환이 생겨 한 트랜잭션이 중단되는 흐름](image/10_deadlock_cycle_and_victim_retry.png)
 
-**공식
-문서** [PostgreSQL 데드락](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-DEADLOCKS) · [PostgreSQL 오류 코드](https://www.postgresql.org/docs/18/errcodes-appendix.html)
+> **공식
+> 문서** [PostgreSQL 격리 수준](https://www.postgresql.org/docs/18/transaction-iso.html) · [InnoDB 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [PostgreSQL REPEATABLE READ](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ) · [직렬화 실패 처리](https://www.postgresql.org/docs/18/mvcc-serialization-failure-handling.html) · [PostgreSQL SERIALIZABLE](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-SERIALIZABLE) · [InnoDB 잠금 유형](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [PostgreSQL SELECT 잠금 절](https://www.postgresql.org/docs/18/sql-select.html#SQL-FOR-UPDATE-SHARE) · [PostgreSQL advisory lock](https://www.postgresql.org/docs/18/explicit-locking.html#ADVISORY-LOCKS) · [PostgreSQL 잠금 모드](https://www.postgresql.org/docs/18/explicit-locking.html) · [CREATE INDEX](https://www.postgresql.org/docs/18/sql-createindex.html) · [PostgreSQL 세션 타임아웃](https://www.postgresql.org/docs/18/runtime-config-client.html) · [PostgreSQL 데드락](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-DEADLOCKS) · [PostgreSQL 오류 코드](https://www.postgresql.org/docs/18/errcodes-appendix.html)

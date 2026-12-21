@@ -17,9 +17,6 @@ Kafka Producer는 레코드를 직렬화하고 파티션을 선택한 뒤, 파�
 
 ![키와 파티션을 선택한다 · 키·값과 선택적 파티션 번호 지정. 명시 번호, 키, 키 없는 전송의 경로를 구분.](image/04_key_and_partition_selection.png)
 
-**공식
-문서** [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Partitioner API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/Partitioner.html)
-
 ## 2. 전송 옵션과 확인 수준을 정한다
 
 | 옵션                                                                     | 제어하는 동작                                                            |
@@ -41,19 +38,15 @@ Kafka Producer는 레코드를 직렬화하고 파티션을 선택한 뒤, 파�
 | `all`  | 리더 및 현재 ISR의 복제를 기다린다. ISR 수가 `min.insync.replicas`를 충족하지 못하면 쓰기가 실패할 수 있다.    |
 
 예를 들어 복제 계수 3과 `min.insync.replicas=2`를 적용한 토픽은 현재 ISR이 두 개일 때 `acks=all`의 최소 조건을 충족한다. 같은 토픽의 ISR이 하나로 줄면 가용성보다 최소 복제
-조건을 우선한다. [복제와 ISR](01_apache_kafka_cluster_and_log_fundamentals.md#4-복제-isr-생산자-확인)
+조건을 우선한다.
 
 ![전송 옵션과 확인 수준을 정한다 · 전송 확인 수준과 재시도 조건 설정. 확인 수준에 따라 결과 또는 전송 오류 관측.](image/04_choose_producer_acknowledgments.png)
 
-**공식
-문서** [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/)
-
 ## 3. Java로 키, 파티션 번호, 커스텀 파티셔너를 검증한다
 
-[01번의 Docker Kafka](01_apache_kafka_cluster_and_log_fundamentals.md#6-docker에서-레코드와-복제-상태-확인하기)를 실행한 뒤 파티션 세 개인
+Docker Kafka를 실행한 뒤 파티션 세 개인
 `orders.producer.default.v1`과 `orders.producer.custom.v1`을
-만든다. [03번의 토픽 생성 명령](03_managing_kafka_topics_records_and_consumer_groups_with_the_cli.md#2-토픽-생성과-설정-변경)에서 토픽 이름과 파티션
-수를 바꾸면 된다. 기본 실행은 첫 토픽을, `custom` 인자를 전달한 실행은 두 번째 토픽을 사용한다.
+만든다. 기본 실행은 첫 토픽을, `custom` 인자를 전달한 실행은 두 번째 토픽을 사용한다.
 
 ```java
 import java.time.Duration;
@@ -144,8 +137,6 @@ Future·Callback의 메타데이터와 Consumer가 읽은 위치가 일치했다
 
 ![Java로 키, 파티션 번호, 커스텀 파티셔너를 검증한다 · 키만 지정하거나 파티션을 지정해 발행. 전송 메타데이터에서 선택한 파티션 확인.](image/04_compare_partitioner_results.png)
 
-**공식 문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
-
 ## 4. 전송 결과를 확인하고 종료한다
 
 `send(...)`는 비동기로 전송하며, `Future.get()`으로 성공 메타데이터 또는 예외를 확인할 수 있다. Callback을 붙이면 전송이 완료될 때 결과를 받아 기록할 수 있다. Callback은 보통
@@ -156,4 +147,5 @@ Producer의 I/O 스레드에서 실행되므로 빠르게 반환하고, 무거�
 
 ![전송 결과를 확인하고 종료한다 · 비동기로 레코드 제출. 완료를 확인한 뒤 프로듀서 닫기.](image/04_producer_completion_and_close.png)
 
-**공식 문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
+> **공식
+> 문서** [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Partitioner API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/Partitioner.html) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/)

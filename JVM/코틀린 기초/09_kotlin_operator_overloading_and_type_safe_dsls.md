@@ -6,7 +6,7 @@ Kotlin의 연산자 오버로딩은 `a + b`나 `a[key]`를 정해진 이름의 �
 ## 1. 연산자 오버로딩
 
 Kotlin이 정한 이름과 시그니처에 맞춰 `operator` 함수를 정의하면 아래 문법을 사용할 수 있다. `compareTo`를 구현하는 경우처럼 상위 타입에서 이미 `operator`인 함수는
-`override`에 `operator`를 다시 붙일 필요가 없다. [Kotlin · 연산자 오버로딩](https://kotlinlang.org/docs/operator-overloading.html)
+`override`에 `operator`를 다시 붙일 필요가 없다.
 
 | 표현식                      | 연결되는 함수 또는 동작                                                                             |
 |-----------------------------|-----------------------------------------------------------------------------------------------------|
@@ -47,7 +47,7 @@ fun main() {
 
 `OrderBuilder.() -> Unit`을 받는 `order` 함수는 `OrderBuilder`에서 설정 블록을 실행하고 `Order`를 만든다. `line` 안에서는 수신 객체가 `LineBuilder`로
 바뀐다. `@DslMarker`를 두 빌더에 적용하면 내부 블록에서 바깥 빌더의 `line`을 암시적으로 호출하는 실수를 컴파일러가 막는다. 바깥 빌더를 의도적으로 가리켜야 할 때는 `this@order`처럼 수신
-객체를 명시할 수 있다. [Kotlin · 타입 안전한 빌더와 `@DslMarker`](https://kotlinlang.org/docs/type-safe-builders.html)
+객체를 명시할 수 있다.
 
 컴파일러가 각 블록에서 사용할 수 있는 함수와 타입을 검사한다. 수량이 1 이상이어야 하고 주문에 항목이 있어야 한다는 조건은 빌더가 실행 중에 검사한다. `build`는 항목 목록을 복사해 반환하므로 이후 빌더에
 항목을 추가해도 이미 만들어진 주문 목록에는 반영되지 않는다.
@@ -116,3 +116,6 @@ fun main() {
 | Kotlin HTML 빌더  | `html { body { p { ... } } }`처럼 호출 블록의 중첩 구조가 생성할 요소의 부모·자식 관계를 나타낸다. [Kotlin · 타입 안전한 HTML 빌더](https://kotlinlang.org/docs/type-safe-builders.html)                                                                                  |
 
 여러 곳에서 같은 계층의 설정을 반복하고, 각 단계에서 허용할 기능이 구분될 때 DSL의 블록 구조가 도움이 된다. 설정이 몇 개의 입력값으로 끝난다면 이름 있는 인자를 받는 함수로도 호출 의도를 드러낼 수 있다.
+
+> **공식 문서** [Kotlin · 연산자 오버로딩](https://kotlinlang.org/docs/operator-overloading.html) · [Kotlin · 타입 안전한 빌더와
+> `@DslMarker`](https://kotlinlang.org/docs/type-safe-builders.html) · [Kotlin · 타입 안전한 빌더](https://kotlinlang.org/docs/type-safe-builders.html) · [Kotlin · require](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/require.html) · [Gradle · Kotlin DSL](https://docs.gradle.org/current/userguide/kotlin_dsl.html) · [Ktor · Routing](https://ktor.io/docs/server-routing.html) · [Kotlin · 타입 안전한 HTML 빌더](https://kotlinlang.org/docs/type-safe-builders.html)

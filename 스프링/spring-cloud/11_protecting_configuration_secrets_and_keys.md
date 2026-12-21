@@ -13,9 +13,6 @@ Git 읽기 권한, Config Server의 키 사용 권한, 애플리케이션 설정
 
 Config Server 통신에는 TLS와 서비스별 인증·인가를 적용한다. 애플리케이션에 필요한 설정만 읽도록 권한을 제한하고, 평문 응답이나 설정 값이 로그·장애 보고서·관리 엔드포인트에 노출되는지도 확인한다.
 
-**공식
-문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Config 5.0.6 암호화·복호화](https://docs.spring.io/spring-cloud-config/reference/server/encryption-and-decryption.html) · [Config 5.0.6 키 교체](https://docs.spring.io/spring-cloud-config/reference/server/using-multiple-keys-and-key-rotation.html) · [Config 5.0.6 키 관리](https://docs.spring.io/spring-cloud-config/reference/server/key-management.html) · [Spring Cloud Vault ConfigData](https://docs.spring.io/spring-cloud-vault/reference/config-data.html) · [Config Server Security](https://docs.spring.io/spring-cloud-config/reference/server/security.html) · [Actuator Endpoint Security](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.security)
-
 ## 2. 암호화 작업과 복호화 권한의 소유자를 정한다
 
 대칭키 방식은 같은 키를 암호화와 복호화에 사용한다. `encrypt.key`를 쓰는 구성에서는 키를 Git 외부의 비밀 공급 경로로 Config Server에 전달한다. 암호화 담당자에게 키를 제공하면 해당
@@ -25,8 +22,6 @@ RSA 비대칭 방식은 공개키로 암호화하고 개인키로 복호화한�
 권한도 제한한다.
 
 ![대칭 구성은 같은 키를 사용하고 RSA 구성은 작업자가 공개키로 암호화하며 서버가 개인키로 복호화하는 비교](image/11_symmetric_and_asymmetric_config_keys.png)
-
-**공식 문서** [Config 5.0.6 키 관리](https://docs.spring.io/spring-cloud-config/reference/server/key-management.html)
 
 ## 3. 키 교체와 서비스 자격 증명 교체를 따로 검증한다
 
@@ -38,9 +33,6 @@ Secrets Engine은 역할별 동적 자격 증명 발급과 임대를 지원한�
 
 ![Config Server의 키 alias 교체와 Vault DB 자격 증명의 임대 및 폐기를 별도 절차로 확인하는 흐름](image/11_config_key_rotation_and_secret_leases.png)
 
-**공식
-문서** [Config 5.0.6 키 교체](https://docs.spring.io/spring-cloud-config/reference/server/using-multiple-keys-and-key-rotation.html) · [Spring Cloud Vault ConfigData](https://docs.spring.io/spring-cloud-vault/reference/config-data.html) · [Vault 데이터베이스 자격 증명](https://developer.hashicorp.com/vault/docs/secrets/databases) · [Vault 임대·갱신·폐기](https://developer.hashicorp.com/vault/docs/concepts/lease)
-
 ## 4. 필수 비밀을 읽지 못하면 정상 상태로 진입하는 것을 막는다
 
 Config Server가 값을 복호화하지 못하면 해당 값을 속성 소스에서 빼고 `invalid` 접두사가 붙은 속성을 추가할 수 있다. Orders는 필수 자격 증명이 유효할 때 준비 상태로 들어가도록 설계한다.
@@ -48,5 +40,5 @@ Config Server가 값을 복호화하지 못하면 해당 값을 속성 소스에
 
 ![Config Server가 복호화에 실패하면 값을 제외하고 Orders가 필수 자격 증명 검증에 실패해 준비 상태에 진입하지 않는 예시](image/11_invalid_required_secret_readiness.png)
 
-**공식
-문서** [Config 5.0.6 암호화·복호화](https://docs.spring.io/spring-cloud-config/reference/server/encryption-and-decryption.html) · [Config 5.0.6 키 교체](https://docs.spring.io/spring-cloud-config/reference/server/using-multiple-keys-and-key-rotation.html) · [Vault 임대·갱신·폐기](https://developer.hashicorp.com/vault/docs/concepts/lease)
+> **공식
+> 문서** [Spring Cloud 공식 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Config 5.0.6 암호화·복호화](https://docs.spring.io/spring-cloud-config/reference/server/encryption-and-decryption.html) · [Config 5.0.6 키 교체](https://docs.spring.io/spring-cloud-config/reference/server/using-multiple-keys-and-key-rotation.html) · [Config 5.0.6 키 관리](https://docs.spring.io/spring-cloud-config/reference/server/key-management.html) · [Spring Cloud Vault ConfigData](https://docs.spring.io/spring-cloud-vault/reference/config-data.html) · [Config Server Security](https://docs.spring.io/spring-cloud-config/reference/server/security.html) · [Actuator Endpoint Security](https://docs.spring.io/spring-boot/reference/actuator/endpoints.html#actuator.endpoints.security) · [Vault 데이터베이스 자격 증명](https://developer.hashicorp.com/vault/docs/secrets/databases) · [Vault 임대·갱신·폐기](https://developer.hashicorp.com/vault/docs/concepts/lease)

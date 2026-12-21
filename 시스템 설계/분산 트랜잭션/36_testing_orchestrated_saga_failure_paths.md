@@ -1,6 +1,6 @@
 # Testing Orchestrated Saga Failure Paths
 
-실패 테스트는 HTTP 응답뿐 아니라 재고 수량, 포인트 원장, 주문 상태, 재개 기록을 함께 확인한다. [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+실패 테스트는 HTTP 응답뿐 아니라 재고 수량, 포인트 원장, 주문 상태, 재개 기록을 함께 확인한다.
 
 ## 1. 실패 시점을 고정해 어떤 효과가 있어야 하는지 검증한다
 
@@ -13,4 +13,7 @@
 
 ## 2. 실패의 원인과 종료 조건을 노출한다
 
-장애 해소 후 완료 조건을 기한이 있는 폴링으로 기다린다. 기한을 넘기면 마지막 단계 상태, 참가자 기록과 요청 키를 내보내 어떤 경계에서 멈췄는지 찾는다. [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+장애 해소 후 완료 조건을 기한이 있는 폴링으로 기다린다. 기한을 넘기면 마지막 단계 상태, 참가자 기록과 요청 키를 내보내 어떤 경계에서 멈췄는지 찾는다.
+
+> **공식
+> 문서** [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)

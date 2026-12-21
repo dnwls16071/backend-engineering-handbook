@@ -10,9 +10,6 @@ v1.6.1이다. 설치나 업그레이드 시 지원표에서 사용할 릴리스�
 
 ![제어 평면과 데이터 평면 · 프록시에 라우팅·보안 구성 전달. 프록시 설정 동기화와 실제 응답은 별도로 확인.](image/20_istiod_configuration_and_proxy_traffic.png)
 
-**공식
-문서** [Istio · Architecture](https://istio.io/latest/docs/ops/deployment/architecture/) · [Istio · Debugging Envoy and Istiod](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/) · [Istio · 1.32 릴리스](https://istio.io/latest/news/releases/1.32.x/announcing-1.32/) · [Istio · Supported Releases](https://istio.io/latest/docs/releases/supported-releases/#support-status-of-istio-releases)
-
 ## 2. Ingress, Istio API, Kubernetes Gateway API
 
 - Kubernetes Ingress(`networking.k8s.io/v1`)는 인그레스 컨트롤러가 구현하는 HTTP(S) 외부 진입 규칙이다. 주로 호스트와 경로를 Service에 연결한다. Kubernetes는
@@ -24,9 +21,6 @@ v1.6.1이다. 설치나 업그레이드 시 지원표에서 사용할 릴리스�
   확인한다.
 
 ![Ingress, Istio API, Kubernetes Gateway API · 선택한 API로 Gateway와 라우팅 의도 선언. Gateway API는 GatewayClass·Gateway·Route의 관리 범위를 구분.](image/20_ingress_and_gateway_api_roles.png)
-
-**공식
-문서** [Kubernetes · Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Istio · Gateway](https://istio.io/latest/docs/reference/config/networking/gateway/) · [Istio · Traffic Management](https://istio.io/latest/docs/concepts/traffic-management/) · [Kubernetes Gateway API · 모델과 리소스](https://gateway-api.sigs.k8s.io/guides/getting-started/introduction/) · [Istio · Kubernetes Gateway API](https://istio.io/latest/docs/tasks/traffic-management/ingress/gateway-api/)
 
 ## 3. Sidecar 모드와 Ambient 모드
 
@@ -43,18 +37,12 @@ Ambient에서 `VirtualService` 지원은 Alpha이며 waypoint 설정에서 Gatew
 
 모드별로 트래픽을 넘기는 프록시와 정책 적용 위치를 표시했다.
 
-**공식
-문서** [Istio · Architecture](https://istio.io/latest/docs/ops/deployment/architecture/) · [Istio · Traffic Management](https://istio.io/latest/docs/concepts/traffic-management/) · [Istio · Ambient Overview](https://istio.io/latest/docs/ambient/overview/) · [Istio · Use Layer 7 features](https://istio.io/latest/docs/ambient/usage/l7-features/) · [Istio · Migrate policies](https://istio.io/latest/docs/ambient/migrate/migrate-policies/)
-
 ## 4. istio-init과 Istio CNI가 트래픽을 연결하는 방식
 
 Sidecar에서는 기본적으로 `istio-init` 컨테이너가 트래픽 가로채기 규칙을 설정한다. 선택적으로 Istio CNI를 쓰면 기본 CNI 뒤에 동작하는 체인 플러그인이 Pod 네트워크 설정 시점에
 리다이렉션을 관리한다. 이 구성에서는 리다이렉션에 필요한 권한을 Istio CNI 노드 에이전트에 둔다. Ambient에서는 Istio CNI가 필수 구성 요소다.
 
 ![istio-init과 Istio CNI가 트래픽을 연결하는 방식 · istio-init 또는 Istio CNI로 트래픽 연결 규칙 설정. 설치 모드에 따라 주입·네트워크 구성이 달라짐.](image/20_istio_init_and_cni_traffic_capture.png)
-
-**공식
-문서** [Istio · Istio CNI node agent](https://istio.io/latest/docs/setup/additional-setup/cni/) · [Istio · Ambient 설치 구성](https://istio.io/latest/docs/ambient/install/helm/)
 
 ## 5. 설치 방식을 선택하고 적용 상태 확인하기
 
@@ -67,5 +55,5 @@ Sidecar에서는 기본적으로 `istio-init` 컨테이너가 트래픽 가로�
 
 ![설치 방식을 선택하고 적용 상태 확인하기 · 선택한 도구와 모드로 구성 설치. 구성 분석과 프록시 상태·실제 요청 검증.](image/20_istio_install_and_verify_dataplane.png)
 
-**공식
-문서** [Istio · Install with Istioctl](https://istio.io/latest/docs/setup/install/istioctl/) · [Istio · Install with Helm](https://istio.io/latest/docs/setup/install/helm/) · [Istio · Installation Configuration Profiles](https://istio.io/latest/docs/setup/additional-setup/config-profiles/) · [Istio · Ambient 설치 구성](https://istio.io/latest/docs/ambient/install/helm/) · [Istio · Installing the Sidecar](https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/) · [Istio · Add workloads to the mesh](https://istio.io/latest/docs/ambient/usage/add-workloads/) · [Istio · Istioctl Analyze](https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/) · [Istio · Debugging Envoy and Istiod](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/)
+> **공식
+> 문서** [Istio · Architecture](https://istio.io/latest/docs/ops/deployment/architecture/) · [Istio · Debugging Envoy and Istiod](https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/) · [Istio · 1.32 릴리스](https://istio.io/latest/news/releases/1.32.x/announcing-1.32/) · [Istio · Supported Releases](https://istio.io/latest/docs/releases/supported-releases/#support-status-of-istio-releases) · [Kubernetes · Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) · [Istio · Gateway](https://istio.io/latest/docs/reference/config/networking/gateway/) · [Istio · Traffic Management](https://istio.io/latest/docs/concepts/traffic-management/) · [Kubernetes Gateway API · 모델과 리소스](https://gateway-api.sigs.k8s.io/guides/getting-started/introduction/) · [Istio · Kubernetes Gateway API](https://istio.io/latest/docs/tasks/traffic-management/ingress/gateway-api/) · [Istio · Ambient Overview](https://istio.io/latest/docs/ambient/overview/) · [Istio · Use Layer 7 features](https://istio.io/latest/docs/ambient/usage/l7-features/) · [Istio · Migrate policies](https://istio.io/latest/docs/ambient/migrate/migrate-policies/) · [Istio · Istio CNI node agent](https://istio.io/latest/docs/setup/additional-setup/cni/) · [Istio · Ambient 설치 구성](https://istio.io/latest/docs/ambient/install/helm/) · [Istio · Install with Istioctl](https://istio.io/latest/docs/setup/install/istioctl/) · [Istio · Install with Helm](https://istio.io/latest/docs/setup/install/helm/) · [Istio · Installation Configuration Profiles](https://istio.io/latest/docs/setup/additional-setup/config-profiles/) · [Istio · Installing the Sidecar](https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/) · [Istio · Add workloads to the mesh](https://istio.io/latest/docs/ambient/usage/add-workloads/) · [Istio · Istioctl Analyze](https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/)

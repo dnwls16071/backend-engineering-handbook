@@ -18,9 +18,6 @@ Buffers는 메시지 정의와 직렬화에 쓰인다. 같은 HTTP/2 위에서�
 
 ![HTTP API는 리소스 규칙과 JSON 표현을 HTTP/2 위에서 사용할 수 있다. gRPC는 서비스 메서드와 Protobuf 메시지를 같은 HTTP/2 위에서 사용할 수 있다. WebSocket의 앱 메시지 형식은 별도 계약으로 정한다. 필드 1의 값 150을 담은 Protobuf 메시지는 3바이트다.](image/01_grpc_api_encoding_transport_layers.png)
 
-**공식
-문서** [HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html) · [HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html) · [WebSocket](https://www.rfc-editor.org/rfc/rfc6455.html) · [Protocol Buffers 개요](https://protobuf.dev/overview/) · [gRPC HTTP/2 전송 규칙](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) · [Protocol Buffers · Wire Format과 varint](https://protobuf.dev/programming-guides/encoding/)
-
 ## 2. 분산 시스템의 문제와 RPC 패러다임
 
 | 문제               | 호출에서 드러나는 모습                                                                                                | 설계에서 결정할 사항                                                                                  |
@@ -37,9 +34,6 @@ RPC는 원격 서비스의 연산을 `GetStock` 같은 메서드로 표현한다
 사용하고, 서버가 이미 처리한 요청의 결과를 재사용할 수 있게 설계한다. gRPC는 기본적으로 deadline을 설정하지 않으므로 호출 목적에 맞게 지정하고, 재시도가 필요한 경우 횟수와 백오프를 정한다.
 
 ![ReserveStock의 서버 저장이 끝났어도 클라이언트가 기한 안에 응답을 못 받으면 DEADLINE_EXCEEDED를 보고, 재시도 시 동일 식별자로 처리 결과를 확인하는 예시](image/01_grpc_deadline_and_unknown_write_outcome.png)
-
-**공식
-문서** [gRPC 호출 수명과 종료](https://grpc.io/docs/what-is-grpc/core-concepts/#rpc-life-cycle) · [Deadline](https://grpc.io/docs/guides/deadlines/) · [Retry](https://grpc.io/docs/guides/retry/) · [상태 코드](https://grpc.io/docs/guides/status-codes/)
 
 ## 3. Google이 gRPC를 만든 배경
 
@@ -75,5 +69,5 @@ message GetStockResponse {
 
 ![inventory.proto로 생성한 코드의 스텁이 GetStock 요청을 직렬화해 HTTP/2 스트림으로 보내고 서버 핸들러가 응답 메시지와 최종 상태를 돌려주는 그림](image/01_grpc_proto_contract_and_http2_call.png)
 
-**공식
-문서** [gRPC 설계 동기와 원칙](https://grpc.io/blog/principles/) · [Google의 gRPC 공개 발표](https://opensource.googleblog.com/2015/02/introducing-grpc-new-open-source-http2.html) · [gRPC 서비스 정의와 스트리밍](https://grpc.io/docs/what-is-grpc/core-concepts/) · [Proto3 스키마 변경 규칙](https://protobuf.dev/programming-guides/proto3/#updating) · [gRPC-Web](https://grpc.io/docs/platforms/web/basics/) · [gRPC HTTP/2 전송 규칙](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)
+> **공식
+> 문서** [HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html) · [HTTP/2](https://www.rfc-editor.org/rfc/rfc9113.html) · [WebSocket](https://www.rfc-editor.org/rfc/rfc6455.html) · [Protocol Buffers 개요](https://protobuf.dev/overview/) · [gRPC HTTP/2 전송 규칙](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md) · [Protocol Buffers · Wire Format과 varint](https://protobuf.dev/programming-guides/encoding/) · [gRPC 호출 수명과 종료](https://grpc.io/docs/what-is-grpc/core-concepts/#rpc-life-cycle) · [Deadline](https://grpc.io/docs/guides/deadlines/) · [Retry](https://grpc.io/docs/guides/retry/) · [상태 코드](https://grpc.io/docs/guides/status-codes/) · [gRPC 설계 동기와 원칙](https://grpc.io/blog/principles/) · [Google의 gRPC 공개 발표](https://opensource.googleblog.com/2015/02/introducing-grpc-new-open-source-http2.html) · [gRPC 서비스 정의와 스트리밍](https://grpc.io/docs/what-is-grpc/core-concepts/) · [Proto3 스키마 변경 규칙](https://protobuf.dev/programming-guides/proto3/#updating) · [gRPC-Web](https://grpc.io/docs/platforms/web/basics/)

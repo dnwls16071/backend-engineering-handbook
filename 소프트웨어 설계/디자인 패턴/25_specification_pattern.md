@@ -49,5 +49,5 @@ class SpecificationExample {
 
 ## 적용 기준
 
-[Strategy](02_strategy_pattern.md)는 선택한 작업을 수행하는 방법을 교체하는 데 쓰고, Specification은 후보가 조건을 충족하는지 판정하는 책임에 초점을 둔다. Java 람다로
+Strategy는 선택한 작업을 수행하는 방법을 교체하는 데 쓰고, Specification은 후보가 조건을 충족하는지 판정하는 책임에 초점을 둔다. Java 람다로
 구현한 위 명세는 메모리에서 평가한다. 데이터베이스 필터로도 쓰려면 쿼리 조건으로 변환 가능한 표현을 정하고, 메모리 평가와 DB 평가의 의미가 맞는지 검증한다.

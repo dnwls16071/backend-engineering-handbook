@@ -63,3 +63,5 @@
 
 - [Michael Nygard — Documenting Architecture Decisions](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions): ADR의 목적, 기본 형식과 결정 이력 관리 방식을 제안한다.
 - [MADR — Markdown Architectural Decision Records](https://adr.github.io/madr/): 대안·선택 근거·결과·확인 방법을 기록하는 확장된 템플릿을 제공한다.
+
+> **공식 문서** [MADR — Markdown Architectural Decision Records](https://adr.github.io/madr/)

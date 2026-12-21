@@ -11,9 +11,6 @@
 
 원본의 전달 경로와 복제 경로, 프록시의 두 통신 구간을 비교했다.
 
-**공식
-문서** [Cisco Secure Firewall 7.4 · Inline Sets and Passive Interfaces](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/interfaces-settings-ifcs-ips.html) · [AWS VPC · How Traffic Mirroring Works](https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-how-it-works.html) · [RFC 9110 §3.7 · HTTP 중개자](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7)
-
 ## 2. 인라인에서 패킷에 정책 적용하기
 
 인라인 IPS는 대상 패킷을 목적지로 전달하기 전에 검사한다. 검사 규칙과 실제 트래픽 조합이 처리량과 지연에 영향을 주므로 운영에 사용할 정책을 적용한 상태에서 혼잡 시간대의 처리량, 패킷 손실, 응답 지연을
@@ -23,9 +20,6 @@
 Firewall 7.4의 인라인 구성에서는 Snort 처리 과부하와 중단을 다루는 설정이 있고, 일부 모듈에는 전원 장애 시 트래픽을 통과시키는 별도 기능이 있다.
 
 ![인라인 IPS가 패킷을 검사한 뒤 정책에 따라 전달하거나 폐기하고 장애 대응 설정이 적용되는 흐름](image/01_apply_inline_packet_policy.png)
-
-**공식
-문서** [Cisco Snort 3 · Intrusion Prevention Performance Tuning](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-performance.pdf) · [RFC 9411 §4 · 보안 장비 성능 시험 구성](https://www.rfc-editor.org/rfc/rfc9411.html#section-4) · [Cisco Secure Firewall 7.4 · Snort Fail Open vs. Hardware Bypass](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/interfaces-settings-ifcs-ips.html)
 
 ## 3. 아웃오브패스, DPI, 망 중립성
 
@@ -41,9 +35,6 @@ Firewall 7.4의 인라인 구성에서는 Snort 처리 과부하와 중단을 �
 **망 중립성** 논의에서는 인터넷 접속 사업자가 콘텐츠, 애플리케이션, 출발지나 목적지에 따라 트래픽을 어떻게 취급하는지를 살핀다. 기술적으로는 복제본 관찰, 트래픽 분류, 원본의 차단·속도 제한이 각각 다른
 동작이다. 실제 영향을 파악하려면 무엇을 분류했는지와 어떤 전달 정책을 적용했는지 함께 확인한다.
 
-**공식
-문서** [RFC 9505 §4.2.5 · DPI Identification](https://www.rfc-editor.org/rfc/rfc9505.html#section-4.2.5) · [AWS VPC · How Traffic Mirroring Works](https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-how-it-works.html) · [RFC 9846 §5.2 · TLS 레코드 보호](https://datatracker.ietf.org/doc/html/rfc9846#section-5.2) · [BEREC · Introduction to Open Internet](https://www.berec.europa.eu/en/all-topics/introduction-to-open-internet) · [RFC 9505 §5.2 · 전송 계층 제어 사례](https://www.rfc-editor.org/rfc/rfc9505.html#section-5.2)
-
 ## 4. 포워드 프록시와 외부 연결 경로
 
 **포워드 프록시**(forward proxy)는 클라이언트 쪽에 설정하는 중개자다. 명시적 HTTP 프록시를 사용하는 클라이언트는 요청을 프록시에 보내고, 프록시는 필요한 경우 목적지 서버나 다음 중개자에 별도로
@@ -54,9 +45,6 @@ Firewall 7.4의 인라인 구성에서는 Snort 처리 과부하와 중단을 �
 
 ![클라이언트가 명시적 포워드 프록시에 요청하고 프록시가 승인된 서비스에 별도 연결을 만드는 순서](image/01_forward_request_via_central_proxy.png)
 
-**공식
-문서** [RFC 9110 §3.7 · HTTP 중개자](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7) · [RFC 9110 §7.3.2 · 프록시로 요청 보내기](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.3.2) · [Google Cloud · Secure Web Proxy Overview](https://docs.cloud.google.com/secure-web-proxy/docs/overview)
-
 ## 5. 포워드 프록시에서 보호하고 관찰할 수 있는 범위
 
 HTTP 포워드 프록시는 클라이언트를 인증하고 목적지 등을 기준으로 요청을 허용하거나 거부할 수 있다. 접속 결과, 처리 시간, 전송량은 프록시가 제공하는 로그 항목에 따라 확인한다.
@@ -65,9 +53,6 @@ HTTPS용 HTTP `CONNECT` 요청에는 접속하려는 호스트와 포트가 들�
 프록시는 `CONNECT` 단계의 목적지와 응답을 볼 수 있다. 터널 안의 HTTP 경로, 헤더, 본문은 TLS 암호문으로 전달된다.
 
 ![포워드 프록시가 CONNECT 목적지를 확인하고 터널을 연 뒤 종단 간 TLS 바이트를 전달하는 흐름](image/01_inspect_connect_metadata_and_pass_tls.png)
-
-**공식
-문서** [RFC 9110 §11.7 · 프록시 인증](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.7) · [Squid · http_access](https://www.squid-cache.org/Doc/config/http_access/) · [Squid · logformat](https://www.squid-cache.org/Doc/config/logformat/) · [RFC 9110 §9.3.6 · CONNECT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.6) · [RFC 9846 §5.2 · TLS 레코드 보호](https://datatracker.ietf.org/doc/html/rfc9846#section-5.2)
 
 ## 6. 리버스 프록시에서 서비스 요청 받기
 
@@ -81,12 +66,6 @@ TLS를 종료하는 리버스 프록시 앞뒤의 통신 구간이다.
 리버스 프록시에서 HTTPS를 종료하면 프록시가 공개 서비스 이름에 맞는 인증서를 제시하고 클라이언트의 TLS 연결을 처리한다. 프록시에서 백엔드까지의 구간에는 별도 연결을 사용한다. NGINX에서는 이 구간에
 HTTP 또는 HTTPS를 선택할 수 있고, HTTPS를 사용하면 프록시가 TLS 클라이언트가 된다.
 
-관련
-문서 · [NGINX 리버스 프록시와 HTTPS](../../인프라/nginx/04_nginx_reverse_proxy_load_balancing_and_https.md) · [웹 PKI와 TLS](<../암호학과 TLS/03_understanding_web_pki_and_tls.md>)
-
-**공식
-문서** [RFC 9110 §3.7 · 게이트웨이](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7) · [RFC 9110 §7.2 · Host와 :authority](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.2) · [NGINX · HTTPS 서버 설정](https://nginx.org/en/docs/http/configuring_https_servers.html) · [NGINX · proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6)
-
 ## 7. 클라이언트 애플리케이션에서 로컬 프록시 사용하기
 
 로컬 프록시는 클라이언트와 같은 호스트에서 실행되는 중개 프로그램이다. 로컬 검사 범위를 한정하려면 프록시를 루프백 주소에서만 수신하게 하고, 프록시를 명시적으로 사용하는 테스트 앱과 승인된 테스트 목적지의 연결을
@@ -97,5 +76,5 @@ HTTP 또는 HTTPS를 선택할 수 있고, HTTPS를 사용하면 프록시가 TL
 
 ![같은 호스트에서 테스트 앱이 루프백 프록시에 연결하고 승인된 목적지의 터널·TLS·HTTP 결과를 차례로 확인하는 예](image/01_verify_loopback_proxy_and_tls_separately.png)
 
-**공식
-문서** [RFC 1122 §3.2.1.3 · IPv4 루프백](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.2.1.3) · [RFC 9110 §7.3.2 · 클라이언트 프록시 설정](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.3.2) · [RFC 9110 §9.3.6 · CONNECT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.6) · [RFC 9846 §4 · TLS 핸드셰이크](https://datatracker.ietf.org/doc/html/rfc9846#section-4)
+> **공식
+> 문서** [Cisco Secure Firewall 7.4 · Inline Sets and Passive Interfaces](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/interfaces-settings-ifcs-ips.html) · [AWS VPC · How Traffic Mirroring Works](https://docs.aws.amazon.com/vpc/latest/mirroring/traffic-mirroring-how-it-works.html) · [RFC 9110 §3.7 · HTTP 중개자](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7) · [Cisco Snort 3 · Intrusion Prevention Performance Tuning](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-performance.pdf) · [RFC 9411 §4 · 보안 장비 성능 시험 구성](https://www.rfc-editor.org/rfc/rfc9411.html#section-4) · [Cisco Secure Firewall 7.4 · Snort Fail Open vs. Hardware Bypass](https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/740/management-center-device-config-74/interfaces-settings-ifcs-ips.html) · [RFC 9505 §4.2.5 · DPI Identification](https://www.rfc-editor.org/rfc/rfc9505.html#section-4.2.5) · [RFC 9846 §5.2 · TLS 레코드 보호](https://datatracker.ietf.org/doc/html/rfc9846#section-5.2) · [BEREC · Introduction to Open Internet](https://www.berec.europa.eu/en/all-topics/introduction-to-open-internet) · [RFC 9505 §5.2 · 전송 계층 제어 사례](https://www.rfc-editor.org/rfc/rfc9505.html#section-5.2) · [RFC 9110 §7.3.2 · 프록시로 요청 보내기](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.3.2) · [Google Cloud · Secure Web Proxy Overview](https://docs.cloud.google.com/secure-web-proxy/docs/overview) · [RFC 9110 §11.7 · 프록시 인증](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.7) · [Squid · http_access](https://www.squid-cache.org/Doc/config/http_access/) · [Squid · logformat](https://www.squid-cache.org/Doc/config/logformat/) · [RFC 9110 §9.3.6 · CONNECT](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.6) · [RFC 9110 §3.7 · 게이트웨이](https://www.rfc-editor.org/rfc/rfc9110.html#section-3.7) · [RFC 9110 §7.2 · Host와 :authority](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.2) · [NGINX · HTTPS 서버 설정](https://nginx.org/en/docs/http/configuring_https_servers.html) · [NGINX · proxy_pass](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) · [RFC 9525 §6 · 서비스 식별자 검증](https://www.rfc-editor.org/rfc/rfc9525.html#section-6) · [RFC 1122 §3.2.1.3 · IPv4 루프백](https://www.rfc-editor.org/rfc/rfc1122.html#section-3.2.1.3) · [RFC 9110 §7.3.2 · 클라이언트 프록시 설정](https://www.rfc-editor.org/rfc/rfc9110.html#section-7.3.2) · [RFC 9846 §4 · TLS 핸드셰이크](https://datatracker.ietf.org/doc/html/rfc9846#section-4)

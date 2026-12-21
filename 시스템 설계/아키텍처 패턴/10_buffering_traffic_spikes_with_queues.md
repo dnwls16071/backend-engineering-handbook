@@ -200,3 +200,6 @@
 - [Microsoft — Competing Consumers pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers): 경쟁 소비자, 결과 전달과 중복·순서·실패 처리의 고려사항을 설명한다.
 - [Microsoft — Throttling pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling): 요청 제한, 기능 축소와 큐를 통한 부하 평준화의 관계를 설명한다.
 - [Apache Kafka — KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html): 컨슈머 그룹의 파티션 할당, 독립적인 구독과 재할당 동작을 설명한다.
+
+> **공식
+> 문서** [Microsoft Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Apache Kafka 4.3 KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka 메시지 순서](https://kafka.apache.org/43/getting-started/introduction/) · [Microsoft — Queue-Based Load Leveling pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Microsoft — Competing Consumers pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers) · [Microsoft — Throttling pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling) · [Apache Kafka — KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

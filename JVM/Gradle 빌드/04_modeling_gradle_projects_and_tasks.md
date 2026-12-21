@@ -7,9 +7,6 @@ Gradle은 각 프로젝트를 `Project` 객체로 표현한다. 루트 프로젝
 
 ![settings.gradle이 루트와 서브프로젝트 구조를 정하고 각 build.gradle이 해당 Project를 설정한다. :app:test에서 :app은 프로젝트 경로, test는 그 프로젝트의 Task 이름이다.](image/04_gradle_settings_project_objects_and_task_address.png)
 
-**공식
-문서** [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle DSL · Project](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html)
-
 ## 2. Task는 실행할 작업과 선행 조건을 표현한다
 
 Task는 컴파일이나 파일 복사처럼 실행할 작업 단위다. `dependsOn`은 선행 Task를 그래프에 포함한다. `mustRunAfter`는 두 Task가 모두 그래프에 들어왔을 때 순서를 정한다. 파일을
@@ -36,9 +33,6 @@ tasks.register('showGreeting') {
 
 같은 두 Task에 다른 관계를 선언했을 때 Gradle이 구성하는 실행 순서다.
 
-**공식
-문서** [Gradle · Writing Tasks](https://docs.gradle.org/current/userguide/writing_tasks.html) · [Gradle · Controlling Task Execution](https://docs.gradle.org/current/userguide/controlling_task_execution.html) · [Gradle · Incremental Build](https://docs.gradle.org/current/userguide/incremental_build.html) · [Gradle · Build Lifecycle](https://docs.gradle.org/current/userguide/build_lifecycle.html) · [Gradle · Avoiding Unnecessary Task Configuration](https://docs.gradle.org/current/userguide/task_configuration_avoidance.html)
-
 ## 3. Task를 지연 등록하고 입력과 출력을 선언하기
 
 `tasks.register`는 `TaskProvider`를 반환하며 필요할 때 Task를 생성·구성한다. 기존 이름을 알고 있다면 `tasks.named`로 참조해 지연 구성을 유지한다. 구성 블록에는 속성 연결을
@@ -49,5 +43,5 @@ tasks.register('showGreeting') {
 
 ![tasks.register와 tasks.named는 지연 참조를 유지한다. 필요한 태스크가 구성된 뒤 입력과 출력 상태를 비교해 최신이면 액션을 건너뛸 수 있다.](image/04_gradle_task_provider_realization_and_input_output_check.png)
 
-**공식
-문서** [Gradle · Avoiding Unnecessary Task Configuration](https://docs.gradle.org/current/userguide/task_configuration_avoidance.html) · [Gradle · Writing Tasks](https://docs.gradle.org/current/userguide/writing_tasks.html) · [Gradle · Command-Line Interface](https://docs.gradle.org/current/userguide/command_line_interface.html) · [Gradle · Incremental Build](https://docs.gradle.org/current/userguide/incremental_build.html) · [Gradle · Build Lifecycle](https://docs.gradle.org/current/userguide/build_lifecycle.html)
+> **공식
+> 문서** [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle DSL · Project](https://docs.gradle.org/current/dsl/org.gradle.api.Project.html) · [Gradle · Writing Tasks](https://docs.gradle.org/current/userguide/writing_tasks.html) · [Gradle · Controlling Task Execution](https://docs.gradle.org/current/userguide/controlling_task_execution.html) · [Gradle · Incremental Build](https://docs.gradle.org/current/userguide/incremental_build.html) · [Gradle · Build Lifecycle](https://docs.gradle.org/current/userguide/build_lifecycle.html) · [Gradle · Avoiding Unnecessary Task Configuration](https://docs.gradle.org/current/userguide/task_configuration_avoidance.html) · [Gradle · Command-Line Interface](https://docs.gradle.org/current/userguide/command_line_interface.html)

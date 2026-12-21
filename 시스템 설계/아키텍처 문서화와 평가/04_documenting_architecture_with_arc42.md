@@ -47,7 +47,7 @@
 ## 4. 목표·전략·결정·위험을 추적할 수 있게 한다
 
 - 핵심 품질 목표는 문서 앞에서 드러내고, 상세한 조건과 측정 기준은 품질 요구사항에서 관리한다.
-- 주요 설계 방향은 Solution Strategy에 요약하고, 구체적인 대안 비교와 결정 이력은 [ADR](03_recording_architectural_decisions_with_adrs.md)에 연결한다.
+- 주요 설계 방향은 Solution Strategy에 요약하고, 구체적인 대안 비교와 결정 이력은 ADR에 연결한다.
 - Architecture Decisions 절에 별도 ADR의 본문을 반복해서 복사할 필요는 없다. 결정 목록과 링크로 찾을 수 있게 한다.
 - 확인된 문제와 아직 검증하지 못한 가정을 구분하고, 영향을 받는 품질 요구사항을 연결한다.
 
@@ -72,3 +72,6 @@
 - [arc42 — Runtime View](https://docs.arc42.org/section-6/): 대표 실행 시나리오의 선택과 정적 구성요소와의 연결을 설명한다.
 - [arc42 — Architecture Decisions](https://docs.arc42.org/section-9/): 결정의 이유를 기록하고 다른 위치의 설명과 중복을 피하는 방법을 설명한다.
 - [arc42 — Quality Requirements](https://docs.arc42.org/section-10/): 품질 목표와 구체적이고 측정 가능한 시나리오를 연결한다.
+
+> **공식
+> 문서** [arc42 — Template Overview](https://arc42.org/overview/) · [arc42 — Runtime View](https://docs.arc42.org/section-6/) · [arc42 — Architecture Decisions](https://docs.arc42.org/section-9/) · [arc42 — Quality Requirements](https://docs.arc42.org/section-10/)

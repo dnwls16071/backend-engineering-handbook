@@ -16,9 +16,6 @@ Vision 요청은 실제 이미지와 요청의 목적을 같은 사용자 메시
 
 ![Vision은 이미지와 목적의 텍스트를 함께 보내고 STT는 음성에서 전사를, TTS는 텍스트에서 오디오를 얻는 비교](image/24_vision_stt_and_tts_response_contracts.png)
 
-**공식
-문서** [Spring AI · Multimodality](https://docs.spring.io/spring-ai/reference/2.0/api/multimodality.html) · [Spring AI · Audio Transcriptions](https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/openai-transcriptions.html) · [Spring AI · Text-to-Speech](https://docs.spring.io/spring-ai/reference/api/audio/speech/openai-speech.html)
-
 ## 2. 콜센터 녹취 분석
 
 ![Vision은 텍스트와 이미지로 설명을 얻고, STT는 음성을 전사하고, TTS는 검증된 텍스트를 음성으로 만든다. 콜센터 예제는 전사 후 민감정보를 마스킹하고 분류·요약 뒤 근거 구간을 확인한다.](image/24_vision_speech_transcription_and_synthesis.png)
@@ -28,8 +25,5 @@ Vision 요청은 실제 이미지와 요청의 목적을 같은 사용자 메시
 
 실습은 합성 음성·이미지로 검증한다. 전사와 요약의 오류를 따로 기록하고, 실제 녹취를 처리할 환경에서는 원본과 전사문 각각의 접근 권한과 보존 기간을 정한다.
 
-관련
-문서 [Stateful Streaming Chat and Structured Review Analysis](17_stateful_streaming_chat_and_structured_review_analysis.md) · [Operating AI Services with Observability and Guardrails](26_operating_ai_services_with_observability_and_guardrails.md)
-
-**공식
-문서** [Spring AI Multimodality](https://docs.spring.io/spring-ai/reference/2.0/api/multimodality.html) · [Spring AI Audio Transcriptions](https://docs.spring.io/spring-ai/reference/2.0/api/audio/transcriptions/openai-transcriptions.html) · [Spring AI Text-to-Speech](https://docs.spring.io/spring-ai/reference/2.0/api/audio/speech/openai-speech.html)
+> **공식
+> 문서** [Spring AI · Multimodality](https://docs.spring.io/spring-ai/reference/2.0/api/multimodality.html) · [Spring AI · Audio Transcriptions](https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/openai-transcriptions.html) · [Spring AI · Text-to-Speech](https://docs.spring.io/spring-ai/reference/api/audio/speech/openai-speech.html) · [Spring AI Multimodality](https://docs.spring.io/spring-ai/reference/2.0/api/multimodality.html) · [Spring AI Audio Transcriptions](https://docs.spring.io/spring-ai/reference/2.0/api/audio/transcriptions/openai-transcriptions.html) · [Spring AI Text-to-Speech](https://docs.spring.io/spring-ai/reference/2.0/api/audio/speech/openai-speech.html)

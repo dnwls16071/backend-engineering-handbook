@@ -7,11 +7,11 @@
 
 고차 함수는 함수를 받거나 반환한다. 함수 리터럴은 이름 없이 함수를 정의하는 표현식으로, `{ value -> ... }` 형태의 람다와 `fun(value: String): String { ... }` 형태의
 익명 함수가 있다. 람다는 마지막 표현식의 값을 반환한다. 익명 함수는 블록 본문에서 `return`으로 반환할 수 있으며, 그 `return`은 익명 함수 자체를
-끝낸다. [Kotlin · 고차 함수와 람다](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 익명 함수](https://kotlinlang.org/docs/lambdas.html#anonymous-functions)
+끝낸다.
 
 `StringBuilder.() -> Unit`처럼 수신 객체가 있는 함수 타입의 블록에서는 `this`로 수신 객체를 사용한다. 아래 `renderLabel`의 블록에서 `append`를 바로 호출할 수 있는
 이유는 이 블록을 `StringBuilder`에서 실행하기
-때문이다. [Kotlin · 수신 객체가 있는 함수 리터럴](https://kotlinlang.org/docs/lambdas.html#function-literals-with-receiver)
+때문이다.
 
 ```kotlin
 fun normalize(raw: String, transform: (String) -> String): String = transform(raw)
@@ -48,7 +48,7 @@ fun main() {
 
 반복해서 쓰는 함수 타입에는 `typealias StockRule = (Int) -> Boolean`처럼 이름을 붙일 수 있다. 아래 `minimumStock`이 반환한 람다는 바깥 매개변수 `minimum`을
 캡처하므로 호출 시점에도 그 값을 사용할 수
-있다. [Kotlin · 함수 타입과 클로저](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 타입 별칭](https://kotlinlang.org/docs/type-aliases.html)
+있다.
 
 ```kotlin
 typealias StockRule = (Int) -> Boolean
@@ -69,7 +69,7 @@ fun main() {
 
 JVM에서 인라인되지 않은 고차 함수는 함수 객체를 만들거나 간접 호출할 수 있다. 제네릭 `Function1`을 통해 기본형 값을 전달할 때 박싱이 발생할 수 있다. 실제 비용은 캡처 여부, 호출 빈도, 컴파일러와
 JVM 최적화에 따라 달라진다. 자주 호출하는 경로에서 비용이 문제라면 해당 입력으로
-측정한다. [Kotlin · 인라인 함수와 비용](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · JVM 숫자 박싱](https://kotlinlang.org/docs/numbers.html)
+측정한다.
 
 ## 3. `inline`, `noinline`, `crossinline`
 
@@ -82,7 +82,7 @@ JVM 최적화에 따라 달라진다. 자주 호출하는 경로에서 비용이
 `return@함수이름`은 람다에서만 빠져나올 때 쓴다. 아래 `stockStatus`의 `return "sold out"`은 `inspectStock`에 넘긴 람다에서 실행되지만 `stockStatus` 전체를
 끝낸다. `createJob`의 `work`는 생성한 `Runnable`에서 호출되고, `onComplete`는 `Job`에 함수 값으로 저장된다. `inline`은 큰 함수 본문이 여러 호출부에 복제될 수 있으므로
 적용 범위를 함께
-고려한다. [Kotlin · 인라인과 비지역 반환](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · 라벨 반환](https://kotlinlang.org/docs/returns.html#return-to-labels)
+고려한다.
 
 ```kotlin
 inline fun inspectStock(stock: Int, inspect: (Int) -> Unit) {
@@ -127,12 +127,11 @@ fun main() {
 
 SAM은 추상 메서드를 하나 가진 인터페이스다. Kotlin의 `fun interface`나 Java의 `IntPredicate`처럼 함수형 인터페이스가 필요한 곳에 시그니처가 맞는 람다 또는 함수 참조를 전달할 수
 있다. `fun interface`는 메서드 이름과 계약을 갖는 별도 타입이다. 함수 타입의 `typealias`는 기존 함수 타입에 이름만
-부여한다. [Kotlin · 함수형 인터페이스](https://kotlinlang.org/docs/fun-interfaces.html) · [Kotlin · Java SAM 변환](https://kotlinlang.org/docs/java-interop.html#sam-conversions) · [Java 17 ·
-`IntPredicate`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/IntPredicate.html)
+부여한다.
 
 `StockPolicy::allows`는 수신 객체를 아직 정하지 않아 호출할 때 객체와 수량을 모두 넘긴다. `policy::allows`는 `policy`에 바인딩되어 수량만 넘긴다. `::hasStock`처럼
 최상위 함수도 참조할 수 있으며, `StockPolicy::minimum`처럼 프로퍼티 참조도 전달할 수
-있다. [Kotlin · 호출 가능 참조](https://kotlinlang.org/docs/reflection.html#callable-references)
+있다.
 
 ```kotlin
 import java.util.function.IntPredicate
@@ -163,3 +162,7 @@ fun main() {
     check(javaRule.test(1) && !javaRule.test(0))
 }
 ```
+
+> **공식
+> 문서** [Kotlin · 고차 함수와 람다](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 익명 함수](https://kotlinlang.org/docs/lambdas.html#anonymous-functions) · [Kotlin · 수신 객체가 있는 함수 리터럴](https://kotlinlang.org/docs/lambdas.html#function-literals-with-receiver) · [Kotlin · 함수 타입과 클로저](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 타입 별칭](https://kotlinlang.org/docs/type-aliases.html) · [Kotlin · 인라인 함수와 비용](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · JVM 숫자 박싱](https://kotlinlang.org/docs/numbers.html) · [Kotlin · 인라인과 비지역 반환](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · 라벨 반환](https://kotlinlang.org/docs/returns.html#return-to-labels) · [Kotlin · 인라인 함수](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · 라벨 반환](https://kotlinlang.org/docs/returns.html) · [Kotlin · 함수형 인터페이스](https://kotlinlang.org/docs/fun-interfaces.html) · [Kotlin · Java SAM 변환](https://kotlinlang.org/docs/java-interop.html#sam-conversions) · [Java 17 ·
+> `IntPredicate`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/IntPredicate.html) · [Kotlin · 호출 가능 참조](https://kotlinlang.org/docs/reflection.html#callable-references)

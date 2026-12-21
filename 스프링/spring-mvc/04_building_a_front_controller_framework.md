@@ -15,13 +15,10 @@
 | 간단한 핸들러 계약  | 프런트 컨트롤러가 모델을 인자로 전달하고 핸들러는 뷰 이름을 반환한다.              |
 | 핸들러 어댑터       | 서로 다른 호출 규약을 가진 핸들러의 결과를 공통 형식으로 변환한다.                 |
 
-**공식
-문서** [Spring Framework 6.2 · DispatcherServlet](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet.html)
-
 ## 2. 경로를 모델과 뷰로 연결하기
 
 아래 예제는 서블릿 컨테이너에서 `GET /mini/notes`를 받는다. `PageHandler`는 서블릿 요청 객체 없이 호출되고, 프런트 컨트롤러가 모델과 뷰 이름을
-사용해 [메모 JSP](03_servlets_jsp_and_mvc_pattern.md)로 포워드한다. 뷰 이름은 등록된 핸들러가 반환한다.
+사용해 메모 JSP로 포워드한다. 뷰 이름은 등록된 핸들러가 반환한다.
 
 ```java
 import java.io.IOException;
@@ -68,9 +65,6 @@ public class MiniFrontController extends HttpServlet {
 
 ![MiniFrontController가 경로로 PageHandler를 호출해 모델과 뷰 이름을 받은 뒤 메모 JSP로 포워드하는 흐름](image/04_mini_front_controller_route.png)
 
-**공식
-문서** [Jakarta Servlet 6.0 · URL 매핑과 RequestDispatcher](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0)
-
 ## 3. 호출 규약이 늘어나면 어댑터 두기
 
 예제의 핸들러는 하나의 인터페이스를 사용한다. 기존 서블릿 인자를 받는 핸들러와 논리 뷰 이름만 반환하는 핸들러를 함께 지원해야 한다면 타입별 어댑터를 둘 수 있다. 각 어댑터는 `supports(handler)`로
@@ -78,5 +72,5 @@ public class MiniFrontController extends HttpServlet {
 
 ![공통 진입점이 핸들러를 지원하는 어댑터를 고르고 어댑터가 해당 규약으로 핸들러를 실행하는 흐름](image/04_front_controller_adapter_selection.png)
 
-**공식
-문서** [Spring Framework 6.2 · HandlerAdapter와 특수 빈](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html)
+> **공식
+> 문서** [Spring Framework 6.2 · DispatcherServlet](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet.html) · [Jakarta Servlet 6.0 · URL 매핑과 RequestDispatcher](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Spring Framework 6.2 · HandlerAdapter와 특수 빈](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/special-bean-types.html)

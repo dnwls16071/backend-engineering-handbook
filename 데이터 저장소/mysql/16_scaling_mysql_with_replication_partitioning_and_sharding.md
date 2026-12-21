@@ -5,9 +5,6 @@
 
 ![MySQL 소스와 레플리카의 이벤트 복제, 한 테이블의 2월 파티션 선택, 테넌트 키에 따른 샤드 라우팅을 비교](image/16_replication_partitioning_and_sharding.png)
 
-**공식
-문서** [Replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html) · [Partitioning Overview](https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html) · [Vitess Sharding](https://vitess.io/docs/reference/features/sharding/) · [MySQL 복제 구현](https://dev.mysql.com/doc/refman/8.4/en/replication-implementation.html) · [MySQL 파티션 프루닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [Vitess 샤드 라우팅](https://vitess.io/docs/24.0/reference/features/sharding/)
-
 ## 1. 복제와 읽기 트래픽 분산
 
 소스가 바이너리 로그에 변경을 기록하면 레플리카가 이벤트를 받아 적용한다. GTID는 트랜잭션을 고유하게 식별해 복제에서 어떤 트랜잭션이 적용됐는지 추적하는 데 쓰인다. 읽기를 레플리카로 보내면 소스의 부하를 줄일
@@ -17,9 +14,6 @@
 반영된 인스턴스를 승격하는지 확인한다.
 
 ![복제와 읽기 트래픽 분산 · 소스에 트랜잭션 커밋. 적용이 끝난 레플리카에서 해당 변경을 읽을 수 있는지 확인.](image/16_serve_replica_reads_with_lag_awareness.png)
-
-**공식
-문서** [Replication with GTIDs](https://dev.mysql.com/doc/refman/8.4/en/replication-gtids.html) · [Semisynchronous Replication](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html) · [MySQL 복제 구현](https://dev.mysql.com/doc/refman/8.4/en/replication-implementation.html)
 
 ## 2. 파티션 프루닝과 샤드 키
 
@@ -58,9 +52,6 @@ WHERE event_date >= '2025-02-01' AND event_date < '2025-03-01';
 
 ![파티션 프루닝과 샤드 키 · 날짜 조건을 포함한 조회를 단일 파티션 테이블에 보냄. 파티션 프루닝과 샤드 라우팅을 각각 확인.](image/16_select_partition_or_route_by_shard_key.png)
 
-**공식
-문서** [Partitioning Keys and Unique Keys](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-partitioning-keys-unique-keys.html) · [Partition Pruning](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [RANGE COLUMNS Partitioning](https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html) · [Vitess 샤드 라우팅](https://vitess.io/docs/24.0/reference/features/sharding/)
-
 ## 3. 압축과 아카이빙
 
 압축은 저장 용량과 I/O를 줄일 수 있고 압축·해제에 CPU를 사용한다. 실제 읽기·쓰기 부하에서 용량, 처리량, 지연을 비교한다. 아카이빙은 자주 쓰지 않는 데이터를 별도 저장소로 옮기는 수명 주기 정책이다.
@@ -68,5 +59,5 @@ WHERE event_date >= '2025-02-01' AND event_date < '2025-03-01';
 
 ![압축과 아카이빙 · 보관 정책에 따라 종료된 기간의 데이터를 결정. 복구 가능성과 대상 기간을 검증한 뒤 파티션 정리 여부 결정.](image/16_archive_closed_periods_and_measure_compression.png)
 
-**공식
-문서** [InnoDB Table and Page Compression](https://dev.mysql.com/doc/refman/8.4/en/innodb-compression.html) · [Maintenance of Partitions](https://dev.mysql.com/doc/refman/8.4/en/partitioning-maintenance.html)
+> **공식
+> 문서** [Replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html) · [Partitioning Overview](https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html) · [Vitess Sharding](https://vitess.io/docs/reference/features/sharding/) · [MySQL 복제 구현](https://dev.mysql.com/doc/refman/8.4/en/replication-implementation.html) · [MySQL 파티션 프루닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [Vitess 샤드 라우팅](https://vitess.io/docs/24.0/reference/features/sharding/) · [Replication with GTIDs](https://dev.mysql.com/doc/refman/8.4/en/replication-gtids.html) · [Semisynchronous Replication](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html) · [Partitioning Keys and Unique Keys](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-partitioning-keys-unique-keys.html) · [Partition Pruning](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [RANGE COLUMNS Partitioning](https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html) · [InnoDB Table and Page Compression](https://dev.mysql.com/doc/refman/8.4/en/innodb-compression.html) · [Maintenance of Partitions](https://dev.mysql.com/doc/refman/8.4/en/partitioning-maintenance.html)

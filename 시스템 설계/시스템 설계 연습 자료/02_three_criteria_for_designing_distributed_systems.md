@@ -13,7 +13,7 @@
 - 단일 서버에서 늘릴 수 있는 자원에는 상한이 있다.
 - 단일 서버에 의존하는 기능은 그 서버가 중단되면 사용할 수 없다.
 - 여러 서버에 작업과 데이터를 나누면 처리량·저장 용량을 확장하거나 장애에 대비할 수 있다.
-- 성능 향상, 가용성 개선과 비용 절감은 분산만으로 보장되지 않는다. 공유 자원의 병목, 장애 전환 구성과 운영 비용에 따라 달라진다. [Microsoft — 확장 전략](https://learn.microsoft.com/en-us/azure/well-architected/reliability/scaling)
+- 성능 향상, 가용성 개선과 비용 절감은 분산만으로 보장되지 않는다. 공유 자원의 병목, 장애 전환 구성과 운영 비용에 따라 달라진다.
 
 ## 2. 처리의 분산 — 누가 처리하는가
 
@@ -50,8 +50,8 @@
 
 - 동일한 데이터의 복사본을 여러 노드에 유지한다.
 - 읽기를 지원하는 복제본에 조회를 분배하면 읽기 처리량을 늘릴 수 있다.
-- 비동기 복제에서는 변경 반영이 늦어져 복제본이 이전 값을 반환할 수 있다. [PostgreSQL — 복제](https://www.postgresql.org/docs/17/warm-standby.html)
-- Primary 장애 시 복제본을 승격하는 구성에서는 장애 감지와 전환 절차가 필요하다. 자동 전환 여부는 제품과 구성에 따라 달라진다. [PostgreSQL — Failover](https://www.postgresql.org/docs/17/warm-standby-failover.html)
+- 비동기 복제에서는 변경 반영이 늦어져 복제본이 이전 값을 반환할 수 있다.
+- Primary 장애 시 복제본을 승격하는 구성에서는 장애 감지와 전환 절차가 필요하다. 자동 전환 여부는 제품과 구성에 따라 달라진다.
 
 ### 서로 다른 데이터를 나눈다 — 샤딩
 
@@ -59,7 +59,7 @@
 - 저장 용량을 확장하고, 쓰기 요청이 샤드에 분산되면 쓰기 부하도 나눌 수 있다.
 - 특정 샤드에 요청이 집중되는 핫스폿을 줄이려면 데이터량과 접근 패턴을 고려해 키를 정한다.
 - 샤드 간 조인·집계에는 추가 처리가 필요하며, 데이터를 재배치할 때 이동 비용이 든다.
-- 파티셔닝은 데이터를 나누는 더 넓은 개념이며, 모든 파티셔닝이 여러 노드로의 분산을 뜻하지는 않는다. [Microsoft — Sharding](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding)
+- 파티셔닝은 데이터를 나누는 더 넓은 개념이며, 모든 파티셔닝이 여러 노드로의 분산을 뜻하지는 않는다.
 
 ## 4. 시간의 분산 — 언제 처리하는가
 
@@ -71,5 +71,8 @@
 - 생산자는 소비자의 작업 완료를 기다리지 않을 수 있지만, 큐의 접수 성공과 작업 완료는 구분해야 한다.
 - 소비자의 처리 속도를 제한하면 일시적인 요청 집중을 큐로 완충할 수 있다.
 - 큐가 처리 용량을 늘리지는 않는다. 유입이 처리량을 계속 넘으면 적체와 대기 시간이 늘어난다.
-- 큐의 저장 용량·보관 기간과 작업의 완료 기한 안에서 처리할 수 있어야 한다. [Microsoft — Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
+- 큐의 저장 용량·보관 기간과 작업의 완료 기한 안에서 처리할 수 있어야 한다.
 - 비동기 처리는 반드시 피크 이후에 실행한다는 뜻은 아니다. 실제 실행 시점은 소비자의 동작과 처리 여력에 따라 달라진다.
+
+> **공식
+> 문서** [복제](https://www.postgresql.org/docs/17/warm-standby.html) · [샤딩](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding) · [대기열](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Microsoft — 확장 전략](https://learn.microsoft.com/en-us/azure/well-architected/reliability/scaling) · [PostgreSQL — 복제](https://www.postgresql.org/docs/17/warm-standby.html) · [PostgreSQL — Failover](https://www.postgresql.org/docs/17/warm-standby-failover.html) · [Microsoft — Sharding](https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding) · [Microsoft — Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)

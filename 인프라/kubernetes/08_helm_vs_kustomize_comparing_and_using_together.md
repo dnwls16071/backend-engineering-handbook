@@ -20,9 +20,6 @@
 - 앱 개수만으로 도구를 정하지 않는다. 패키지 배포·의존성 관리·릴리스 이력이 필요한지, 일반 YAML과 패치로 변경을 설명하기 쉬운지를 판단한다.
 - Helm을 사용해도 Kustomize가 필요한 경우가 있으며, Kustomize도 큰 프로젝트에서 사용할 수 있다. 팀의 배포 방식과 유지보수 비용을 함께 본다.
 
-**공식
-문서** [Helm Chart](https://helm.sh/docs/v3/topics/charts/) · [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
-
 ## 2. 배포 도구는 CI/CD 환경에서 Kubernetes API를 사용한다
 
 - Jenkins 같은 CI/CD 실행 환경에 필요한 CLI를 준비하고 대상 클러스터의 인증 정보와 권한을 제공한다. 빌드 agent와 클러스터 노드에 모든 도구를 똑같이 설치할 필요는 없다.
@@ -34,9 +31,6 @@
 - Chart를 가져오는 저장소와 앱 실행 이미지를 가져오는 컨테이너 레지스트리의 역할을 구분한다. 두 곳의 버전과 접근 권한을 각각 확인한다.
 
 ![배포 도구는 CI/CD 환경에서 Kubernetes API를 사용한다 · 클러스터 접속 정보와 자격 증명 사용. 인증·인가 결과와 리소스 상태 확인.](image/08_delivery_tool_api_access.png)
-
-**공식
-문서** [Helm 3 · Using Helm](https://helm.sh/docs/v3/intro/using_helm/) · [Kubernetes · Organizing Cluster Access Using kubeconfig Files](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 
 ## 3. Helm의 Chart와 Release를 구분한다
 
@@ -79,8 +73,6 @@ orders/
 - 같은 Chart로 여러 릴리스를 설치하려면 리소스 이름과 선택 범위가 충돌하지 않도록 설계한다. 릴리스 이름이 달라도 리소스 이름을 고정하면 충돌할 수 있다.
 
 ![Helm의 Chart와 Release를 구분한다 · 템플릿과 values로 리소스 렌더링. Release 상태와 이력 조회.](image/08_helm_chart_and_release.png)
-
-**공식 문서** [Helm 3 · Using Helm](https://helm.sh/docs/v3/intro/using_helm/)
 
 ## 4. Helm은 기본 values에 환경별 값을 덮어써 렌더링한다
 
@@ -143,8 +135,6 @@ helm history orders-prod -n shop-prod
 - Helm의 롤백은 이전 릴리스 정의를 복원하는 기능이다. 이미 변경된 DB 데이터까지 복구하지는 않는다.
 
 ![Helm은 기본 values에 환경별 값을 덮어써 렌더링한다 · 환경별 values로 기본값을 덮어씀. 병합한 설정으로 매니페스트 생성.](image/08_helm_values_precedence.png)
-
-**공식 문서** [Helm 3 · Values Files](https://helm.sh/docs/v3/chart_template_guide/values_files/)
 
 ## 5. Kustomize는 base에 환경별 overlay를 적용한다
 
@@ -225,8 +215,6 @@ kubectl apply -k ./app/overlays/prod
 
 ![Kustomize는 base에 환경별 overlay를 적용한다 · resources로 base 참조. 생성한 매니페스트 검토 후 적용.](image/08_kustomize_base_and_overlay.png)
 
-**공식 문서** [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
-
 ## 6. 함께 사용할 때는 같은 리소스의 관리 주체를 정한다
 
 | 사용 방식                         | 예시                                                          | 관리할 경계                                     |
@@ -241,9 +229,6 @@ kubectl apply -k ./app/overlays/prod
 - 두 도구를 연결하면 관리 단계도 늘어난다. values나 단일 overlay로 충분하다면 불필요하게 겹치지 않는다.
 
 ![Helm이 후처리한 매니페스트를 직접 설치하는 흐름과 helm template 출력에 Kustomize를 적용한 뒤 kubectl로 배포하는 흐름을 비교한다. 두 경로는 배포 이력의 관리 주체가 다르다.](image/08_helm_kustomize_apply_ownership.png)
-
-**공식
-문서** [Helm 3 Post Rendering](https://helm.sh/docs/v3/topics/advanced/) · [Helm 3 template](https://helm.sh/docs/v3/helm/helm_template/) · [Kubernetes Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)
 
 ## 7. 배포 명령 실행과 Pod 교체 조건을 구분한다
 
@@ -265,9 +250,6 @@ kubectl apply -k ./app/overlays/prod
 
 ![배포 명령 실행과 Pod 교체 조건을 구분한다 · 렌더링한 리소스 적용. 템플릿이 바뀌면 새 ReplicaSet으로 롤아웃.](image/08_apply_vs_pod_replacement.png)
 
-**공식
-문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)
-
 ## 8. 파이프라인에서는 생성 결과와 실제 배포 상태를 함께 검증한다
 
 ![Jenkins가 배포 버전과 환경을 선택하고 Helm 또는 Kustomize로 YAML을 생성한 뒤 차이를 검토하여 Kubernetes에 적용하고 Ready 상태와 앱 기능을 검증하는 흐름](image/helm_kustomize_delivery_pipeline.png)
@@ -286,5 +268,5 @@ kubectl apply -k ./app/overlays/prod
 - 노드의 미사용 이미지는 kubelet의 이미지 정리 정책 등에 따라 제거될 수 있다. 배포할 때마다 이전 이미지가 즉시 삭제되거나 레지스트리 이미지까지 함께 정리되는 것은 아니다.
 - 급한 장애 대응으로 `kubectl`에서 직접 수정했다면 변경을 원본 Chart·values·overlay에도 반영한다. 다음 자동 배포가 임시 수정을 덮어쓰지 않도록 선언과 실제 상태를 맞춘다.
 
-**공식
-문서** [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [helm template](https://helm.sh/docs/v3/helm/helm_template/) · [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) · [Deployment 검증](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+> **공식
+> 문서** [Helm Chart](https://helm.sh/docs/v3/topics/charts/) · [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) · [Helm 3 · Using Helm](https://helm.sh/docs/v3/intro/using_helm/) · [Kubernetes · Organizing Cluster Access Using kubeconfig Files](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) · [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) · [Helm 3 · Values Files](https://helm.sh/docs/v3/chart_template_guide/values_files/) · [Helm 3 Post Rendering](https://helm.sh/docs/v3/topics/advanced/) · [Helm 3 template](https://helm.sh/docs/v3/helm/helm_template/) · [Kubernetes Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) · [Jenkins Pipeline](https://www.jenkins.io/doc/book/pipeline/) · [helm template](https://helm.sh/docs/v3/helm/helm_template/) · [Deployment 검증](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)

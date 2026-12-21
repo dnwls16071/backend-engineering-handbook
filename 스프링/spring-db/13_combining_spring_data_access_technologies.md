@@ -12,13 +12,9 @@ MyBatis로 조회를 작성할 수 있다. 한 서비스에서 이런 작업을 
 | 구체적인 보고서 SQL     | JdbcTemplate 또는 MyBatis와 조회용 DTO           |
 
 서비스가 정해진 JPA 저장소에 바로 의존하면 위임 코드가 줄어든다. 다른 구현으로 교체하거나 외부에 별도 계약을 제공해야 할 때는 애플리케이션 인터페이스를 두고 JPA 저장소를 어댑터에서 호출할 수 있다. 예를
-들어 카탈로그 서비스를 그대로 유지하면서 검색 구현을 [JdbcTemplate](07_jdbc_template_named_parameters_and_dynamic_sql.md)
-에서 [Querydsl](12_querydsl_dynamic_jpa_queries.md)로 바꾸려면 검색 계약의 입력과 결과 타입을 먼저 고정한다.
+들어 카탈로그 서비스를 그대로 유지하면서 검색 구현을 JdbcTemplate에서 Querydsl로 바꾸려면 검색 계약의 입력과 결과 타입을 먼저 고정한다.
 
 ![일반 상품 변경, 동적 검색, 보고서 SQL을 각 저장소 계약에 맞는 구현으로 실행하는 예시](image/13_repository_technology_by_contract.png)
-
-**공식
-문서** [Spring Data JPA 3.5 · 저장소 확장](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Framework 6.2 · JDBC Core](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [MyBatis 3 · SQL 매핑](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [Spring Data JPA 3.5 · 저장소 프래그먼트](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html)
 
 ## 2. 같은 트랜잭션에서 JPA와 SQL 사용하기
 
@@ -34,5 +30,5 @@ MyBatis로 조회를 작성할 수 있다. 한 서비스에서 이런 작업을 
 
 플러시는 SQL 실행을 앞당긴다. 최종 커밋은 같은 트랜잭션의 종료 시점에 이루어진다. 여러 데이터 소스가 각각 트랜잭션을 열면 자원별 커밋 범위를 따로 확인한다.
 
-**공식
-문서** [Spring Framework 6.2 API · JpaTransactionManager](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/orm/jpa/JpaTransactionManager.html) · [Spring Framework 6.2 · JDBC 연결 관리](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html) · [MyBatis-Spring · 트랜잭션](https://mybatis.org/spring/transactions.html) · [Jakarta Persistence 3.1 · 플러시, refresh, clear](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Spring Framework 6.2 · JPA와 트랜잭션](https://docs.spring.io/spring-framework/reference/6.2/data-access/orm/jpa.html)
+> **공식
+> 문서** [Spring Data JPA 3.5 · 저장소 확장](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Framework 6.2 · JDBC Core](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [MyBatis 3 · SQL 매핑](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [Spring Data JPA 3.5 · 저장소 프래그먼트](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/custom-implementations.html) · [Spring Framework 6.2 API · JpaTransactionManager](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/orm/jpa/JpaTransactionManager.html) · [Spring Framework 6.2 · JDBC 연결 관리](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html) · [MyBatis-Spring · 트랜잭션](https://mybatis.org/spring/transactions.html) · [Jakarta Persistence 3.1 · 플러시, refresh, clear](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Spring Framework 6.2 · JPA와 트랜잭션](https://docs.spring.io/spring-framework/reference/6.2/data-access/orm/jpa.html)

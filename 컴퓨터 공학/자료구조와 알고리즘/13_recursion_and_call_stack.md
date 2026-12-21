@@ -10,7 +10,7 @@
 
 factorial(3)이 factorial(2)를 부르면 첫 번째 호출은 3을 곱할 일을 남겨 둔다. 각 호출은 자기 인수와 복귀할 위치를 가진다. 가장 작은 호출이 답을 내면 대기하던 곱셈이 역순으로 끝난다. 이
 구현의 곱셈 횟수는 n번이고 동시에 살아 있는 호출은 최대
-n+1개다. [JVM 명세 §2.6 · 프레임](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [Runestone · 재귀의 조건](https://runestone.academy/ns/books/published/pythonds3/Recursion/TheThreeLawsofRecursion.html)
+n+1개다. [Runestone · 재귀의 조건](https://runestone.academy/ns/books/published/pythonds3/Recursion/TheThreeLawsofRecursion.html)
 
 ![f(3)이 f(0)까지 내려간 뒤 각 호출이 기다리던 곱셈을 역순으로 마친다.](image/13_factorial_frames.png)
 
@@ -18,7 +18,7 @@ n+1개다. [JVM 명세 §2.6 · 프레임](https://docs.oracle.com/javase/specs/
 
 종료 조건을 1에만 두면 0에서 시작하는 테스트가 실패한다. 재귀 인수를 n으로 두면 양수가 줄지 않는다. 직접 무한 호출하는 대신 처음 세 번의 인수를 적어 감소 여부를 판별할 수 있다. 아래 예제는 같은 범위에서
 비교하기 위해 두 언어 모두 0~20만 받는다. Java long에는 20!까지
-들어간다. [Runestone · 재귀의 조건](https://runestone.academy/ns/books/published/pythonds3/Recursion/TheThreeLawsofRecursion.html) · [JVM 명세 §2.6 · 프레임](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [Python 3.15 · 재귀 한도](https://docs.python.org/3.15/library/sys.html#sys.getrecursionlimit)
+들어간다. [Runestone · 재귀의 조건](https://runestone.academy/ns/books/published/pythonds3/Recursion/TheThreeLawsofRecursion.html)
 
 ### Java 21
 
@@ -47,3 +47,6 @@ def factorial(n):
 
 assert (factorial(0), factorial(3)) == (1, 6)
 ```
+
+> **공식
+> 문서** [JVM 명세 §2.6 · 프레임](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-2.html#jvms-2.6) · [Python 3.15 · 재귀 한도](https://docs.python.org/3.15/library/sys.html#sys.getrecursionlimit)

@@ -179,3 +179,6 @@
 - [우아한형제들 — Spring Boot Kotlin Multi Module로 구성해보는 헥사고날 아키텍처](https://techblog.woowahan.com/12720/): Domain, Application, Framework와 Bootstrap으로 나눈 구현 사례를 설명한다.
 - [카카오뱅크 — 유일한 멀티모듈 헥사고날 아키텍처: 메시지 허브 적용기](https://tech.kakaobank.com/posts/2311-hexagonal-architecture-in-messaging-hub/): 코어와 어댑터를 공유하고 서비스별 구성을 조합한 사례를 설명한다.
 - [카카오페이 — Hexagonal Architecture, 진짜 하실 건가요?](https://tech.kakaopay.com/post/home-hexagonal-architecture/): 홈 서버에서 구조를 제거한 이유와 적용 조건을 설명한다.
+
+> **공식
+> 문서** [AWS Hexagonal Architecture](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html)

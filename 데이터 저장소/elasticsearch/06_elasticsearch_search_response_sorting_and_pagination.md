@@ -1,10 +1,53 @@
 # Elasticsearch Search Responses, Sorting, and Pagination
 
-검색 결과에서 보여 줄 필드와 페이지 순서를 정한다. 아래 예제는 [카탈로그 데이터](03_elasticsearch_text_analysis_and_field_mapping.md)를 사용한다.
+검색 결과에서 보여 줄 필드와 페이지 순서를 정한다. 아래 예제는 `es-catalog`의 상품 데이터를 사용한다.
 
 ## 1. YAML 출력과 필드 선택
 
 `format=yaml`로 응답 표현을 바꾼다. `filter_path`는 응답 JSON 구조에서 남길 경로를 선택하고, `_source`는 히트 안에서 반환할 원본 필드를 선택한다.
+
+<details markdown="1">
+<summary>빈 실습 클러스터에서 상품 매핑과 샘플 데이터 준비</summary>
+
+```http
+PUT /_index_template/es-catalog-lab
+{
+  "index_patterns":["es-catalog-v*"],
+  "template":{
+    "settings":{"number_of_shards":1,"number_of_replicas":0},
+    "mappings":{
+      "dynamic":"strict",
+      "properties":{
+        "productId":{"type":"keyword"},
+        "title":{"type":"text","fields":{"raw":{"type":"keyword","ignore_above":256}}},
+        "description":{"type":"text"},
+        "category":{"type":"keyword"},
+        "price":{"type":"integer"},
+        "stock":{"type":"long"},
+        "releasedAt":{"type":"date","format":"strict_date_optional_time||epoch_millis"},
+        "sku":{"type":"keyword"},
+        "offers":{
+          "type":"nested",
+          "properties":{"seller":{"type":"keyword"},"price":{"type":"integer"}}
+        }
+      }
+    }
+  }
+}
+
+PUT /es-catalog-v1
+{"aliases":{"es-catalog":{"is_write_index":true}}}
+
+POST /es-catalog/_bulk?refresh=wait_for
+{"index":{"_id":"p1"}}
+{"productId":"p1","title":"Compact mechanical keyboard","description":"Quiet keys and wired connectivity","category":"accessories","price":80,"stock":12,"releasedAt":"2026-01-03T09:00:00Z","sku":"key-100","offers":[{"seller":"store-a","price":80},{"seller":"store-b","price":70}]}
+{"index":{"_id":"p2"}}
+{"productId":"p2","title":"Wireless mouse","description":"Compact mouse with silent switches","category":"accessories","price":35,"stock":18,"releasedAt":"2026-02-10","sku":"mouse-200","offers":[{"seller":"store-a","price":35}]}
+{"index":{"_id":"p3"}}
+{"productId":"p3","title":"Monitor stand","description":"Aluminum stand for compact desks","category":"furniture","price":35,"stock":4,"releasedAt":"2026-03-05"}
+```
+
+</details>
 
 ```http
 GET /es-catalog/_search?format=yaml&filter_path=hits.hits._id,hits.hits._source
@@ -25,9 +68,6 @@ curl -fsS "$ES_URL/es-catalog/_search?format=yaml&size=1&_source=title,price"
 제외하는 설정은 필드 단위 권한 관리에 쓰지 않는다.
 
 ![_source 필터가 히트 안의 productId, title, price를 남긴다. filter_path가 응답 트리에서 hits.hits의 _id와 _source만 남기고, format=yaml이 남은 응답을 YAML로 표현한다.](image/06_elasticsearch_source_filter_path_and_yaml.png)
-
-**공식
-문서** [일반 REST 옵션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options) · [선택한 필드 조회](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields)
 
 ## 2. 정렬과 페이지 이동
 
@@ -60,5 +100,5 @@ GET /es-catalog/_search
 
 ![PIT의 최신 ID와 마지막 sort 배열 전체로 다음 페이지를 가져오는 흐름](image/06_elasticsearch_pit_and_search_after_cursor.png)
 
-**공식
-문서** [검색 결과 정렬](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/sort-search-results) · [검색 결과 페이지네이션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results)
+> **공식
+> 문서** [일반 REST 옵션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options) · [선택한 필드 조회](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields) · [검색 결과 정렬](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/sort-search-results) · [검색 결과 페이지네이션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results)

@@ -4,7 +4,7 @@
 
 앞서 kind에 배포한 `sns` 네임스페이스의 `sns-api`는 Spring Boot 로그를 표준 출력에 기록한다. 컨테이너 런타임은 이 출력을 노드의 Pod 로그 파일에 저장한다. OpenTelemetry
 Collector를 DaemonSet으로 실행하면 노드마다 Collector가 하나씩 그 파일을 읽고, Kubernetes 메타데이터를 붙여 같은 Loki로 전송한다. Pod가 교체된 뒤에도 Loki에 수집된 기록은
-Grafana에서 서비스와 시간 범위를 지정해 조회할 수 있다. [SNS의 kind 배포](02_deploying_spring_boot_on_kind_with_gateway_api.md)
+Grafana에서 서비스와 시간 범위를 지정해 조회할 수 있다.
 
 | 구성 요소               | 역할                                                                    |
 |:------------------------|:------------------------------------------------------------------------|
@@ -14,9 +14,6 @@ Grafana에서 서비스와 시간 범위를 지정해 조회할 수 있다. [SNS
 | Grafana Explore         | Loki 데이터 소스에 LogQL을 보내고 결과를 표시한다.                      |
 
 ![컨테이너 표준 출력이 노드 파일에 기록되고 노드별 Collector가 읽어 공유 Loki에 전달하는 흐름](image/06_collect_pod_stdout_across_nodes.png)
-
-**공식
-문서** [Kubernetes 로깅 구조](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Collector Kubernetes 구성](https://opentelemetry.io/docs/platforms/kubernetes/collector/components/) · [Loki OTLP 수집](https://grafana.com/docs/loki/latest/send-data/otel/)
 
 ## 2. Spring Boot 로그를 JSON으로 출력한다
 
@@ -40,14 +37,11 @@ Logstash 형식에서는 `level`, `message`, `logger_name`을 개별 필드로 �
 
 ![활성 span 안에서 발생한 로그에는 MDC의 Trace ID와 Span ID가 들어가고 시작 로그는 ID 없이 수집되는 흐름](image/06_write_json_log_fields_with_active_span_context.png)
 
-**공식
-문서** [Spring Boot 구조화 로깅](https://docs.spring.io/spring-boot/3.5/reference/features/logging.html#features.logging.structured) · [Spring Boot 로그 상관관계](https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html#actuator.micrometer-tracing.logging)
-
 ## 3. Loki에서 인덱스로 사용할 라벨을 고른다
 
 실습에는 앞서 구성한 kind 클러스터, Helm 3 이상, 클러스터에서 실행 중인 Grafana가 필요하다. 새 Loki를 설치할 때는 공식 Monolithic 가이드의 **Single Replica** 값을
 `loki-values.yaml`로 저장한다. 이 값은 단일 복제본, 파일시스템 스토리지, TSDB `v13` 스키마를 사용한다. Loki Gateway는 `ClusterIP`로 둔다.
-`loki-values.yaml`의 해당 항목에 아래 값을 병합한다. [SNS의 kind 배포](02_deploying_spring_boot_on_kind_with_gateway_api.md)
+`loki-values.yaml`의 해당 항목에 아래 값을 병합한다.
 
 ```yaml
 loki:
@@ -78,9 +72,6 @@ kubectl -n observability get svc loki-gateway
 ```
 
 ![서비스와 네임스페이스는 Loki 인덱스 라벨에 두고 Pod 이름과 요청별 Trace ID는 구조화 메타데이터와 JSON 본문으로 저장하는 흐름](image/06_split_loki_stream_labels_and_log_fields.png)
-
-**공식
-문서** [Loki Monolithic 설치](https://grafana.com/docs/loki/latest/setup/install/helm/install-monolithic/) · [Grafana Helm 설치](https://grafana.com/docs/grafana/latest/setup-grafana/installation/helm/) · [Loki OTLP 속성 매핑](https://grafana.com/docs/loki/latest/send-data/otel/) · [Loki 라벨 카디널리티](https://grafana.com/docs/loki/latest/get-started/labels/cardinality/)
 
 ## 4. Collector가 CRI 로그를 읽고 OTLP로 전송한다
 
@@ -160,9 +151,6 @@ helm upgrade --install otel-logs open-telemetry/opentelemetry-collector --versio
 kubectl -n observability rollout status daemonset/otel-logs --timeout=120s
 ```
 
-**공식
-문서** [Collector Helm 차트](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/) · [Collector 컨테이너 로그 파서](https://opentelemetry.io/blog/2024/otel-collector-container-log-parser/) · [Collector Helm 차트 설정](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/opentelemetry-collector-0.179.0/charts/opentelemetry-collector/values.yaml) · [Collector Resource Processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourceprocessor) · [Loki OTLP 수집](https://grafana.com/docs/loki/latest/send-data/otel/) · [Grafana Loki 데이터 소스 설정](https://grafana.com/docs/grafana/latest/datasources/loki/configure/)
-
 ## 5. 앱과 Loki에서 같은 로그를 확인한다
 
 `sns-api`에 JSON 콘솔 로그 설정을 적용해 새 Pod의 시작 로그를 만든다. `kubectl logs`에서 `Started …` 메시지와 `level`을 확인한다. 이미 같은 값으로 설정했다면
@@ -202,5 +190,5 @@ Grafana에서 Loki 데이터 소스를 저장하고 **Explore**의 **Code** 모�
 
 ![새 시작 로그를 kubectl에서 확인한 뒤 Loki의 같은 메시지와 상관관계 ID를 조회하고 결과가 없을 때 수집 경로를 점검하는 순서](image/06_verify_same_pod_log_in_loki_explore.png)
 
-**공식
-문서** [kubectl set env](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_env/) · [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/) · [Grafana Loki 쿼리 편집기](https://grafana.com/docs/grafana/latest/datasources/loki/query-editor/) · [LogQL 로그 쿼리](https://grafana.com/docs/loki/latest/query/log_queries/) · [Spring Boot 로그 상관관계](https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html#actuator.micrometer-tracing.logging) · [LogQL JSON 파서](https://grafana.com/docs/loki/latest/query/log_queries/#json) · [Loki OTLP 수집 설정](https://grafana.com/docs/loki/latest/send-data/otel/) · [Loki 수집 오류](https://grafana.com/docs/loki/latest/operations/troubleshooting/troubleshoot-ingest/)
+> **공식
+> 문서** [Kubernetes 로깅 구조](https://kubernetes.io/docs/concepts/cluster-administration/logging/) · [Collector Kubernetes 구성](https://opentelemetry.io/docs/platforms/kubernetes/collector/components/) · [Loki OTLP 수집](https://grafana.com/docs/loki/latest/send-data/otel/) · [Spring Boot 구조화 로깅](https://docs.spring.io/spring-boot/3.5/reference/features/logging.html#features.logging.structured) · [Spring Boot 로그 상관관계](https://docs.spring.io/spring-boot/3.5/reference/actuator/tracing.html#actuator.micrometer-tracing.logging) · [Loki Monolithic 설치](https://grafana.com/docs/loki/latest/setup/install/helm/install-monolithic/) · [Grafana Helm 설치](https://grafana.com/docs/grafana/latest/setup-grafana/installation/helm/) · [Loki OTLP 속성 매핑](https://grafana.com/docs/loki/latest/send-data/otel/) · [Loki 라벨 카디널리티](https://grafana.com/docs/loki/latest/get-started/labels/cardinality/) · [Collector Helm 차트](https://opentelemetry.io/docs/platforms/kubernetes/helm/collector/) · [Collector 컨테이너 로그 파서](https://opentelemetry.io/blog/2024/otel-collector-container-log-parser/) · [Collector Helm 차트 설정](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/opentelemetry-collector-0.179.0/charts/opentelemetry-collector/values.yaml) · [Collector Resource Processor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/processor/resourceprocessor) · [Grafana Loki 데이터 소스 설정](https://grafana.com/docs/grafana/latest/datasources/loki/configure/) · [kubectl set env](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_set/kubectl_set_env/) · [kubectl logs](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/) · [Grafana Loki 쿼리 편집기](https://grafana.com/docs/grafana/latest/datasources/loki/query-editor/) · [LogQL 로그 쿼리](https://grafana.com/docs/loki/latest/query/log_queries/) · [LogQL JSON 파서](https://grafana.com/docs/loki/latest/query/log_queries/#json) · [Loki OTLP 수집 설정](https://grafana.com/docs/loki/latest/send-data/otel/) · [Loki 수집 오류](https://grafana.com/docs/loki/latest/operations/troubleshooting/troubleshoot-ingest/)

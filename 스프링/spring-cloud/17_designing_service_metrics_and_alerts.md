@@ -8,9 +8,6 @@ Spring Boot 4.2.0 애플리케이션은 Micrometer Prometheus 레지스트리를
 
 ![Prometheus가 Gateway와 Orders의 Actuator 메트릭을 스크레이프하고 Grafana가 시계열을 조회하며 발화한 경보가 Alertmanager로 전달되는 흐름](image/17_prometheus_grafana_metrics.png)
 
-**공식
-문서** [Spring Boot 4.2 · Metrics](https://docs.spring.io/spring-boot/4.2/reference/actuator/metrics.html) · [Spring Boot 4.2 · Actuator Endpoints](https://docs.spring.io/spring-boot/4.2/reference/actuator/endpoints.html) · [Prometheus · Overview](https://prometheus.io/docs/introduction/overview/) · [Grafana · Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/) · [Prometheus · Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/)
-
 ## 2. 요청량, 오류, 지연 시간을 함께 보기
 
 주문 API 대시보드에는 요청량(Rate), 오류율(Errors), 지연 시간(Duration)을 같은 시간 범위로 놓는다. Gateway는 사용자에게 보인 응답을, Orders는 서버가 실제로 받은 요청을 보여
@@ -25,9 +22,6 @@ Spring Boot 4.2.0 애플리케이션은 Micrometer Prometheus 레지스트리를
 
 ![Gateway와 Orders RED 지표를 같은 시간창에서 대조해 라우팅 실패와 계측 누락을 구별하는 흐름](image/17_red_metrics_gateway_to_orders.png)
 
-**공식
-문서** [Grafana · RED Method](https://grafana.com/blog/the-red-method-how-to-instrument-your-services/) · [Prometheus · Alerting](https://prometheus.io/docs/practices/alerting/) · [Prometheus · Instrumentation](https://prometheus.io/docs/practices/instrumentation/) · [Prometheus · histogram_quantile](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) · [Prometheus · Jobs and instances](https://prometheus.io/docs/concepts/jobs_instances/#automatically-generated-labels-and-time-series) · [Spring Boot 4.2 · Metrics](https://docs.spring.io/spring-boot/4.2/reference/actuator/metrics.html)
-
 ## 3. 오류 예산을 쓰는 속도로 알리기
 
 예시로 주문 생성 성공률 목표를 30일간 99.9%로 정하면 오류 예산은 유효 요청의 0.1%다. 어떤 요청을 분모에 넣고 어떤 응답을 실패로 셀지 먼저 정한다. 짧은 창과 긴 창에서 오류 예산 소진율이 함께 높을
@@ -38,5 +32,5 @@ Prometheus의 알림 규칙이 발화하면 Alertmanager가 알림을 묶어 설
 
 ![주문 생성의 오류 예산 소진율을 짧은 창과 긴 창에서 함께 확인해 Alertmanager로 알림을 전달하는 흐름](image/17_error_budget_burn_rate_alerting.png)
 
-**공식
-문서** [Google SRE · Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) · [Prometheus · Alerting](https://prometheus.io/docs/practices/alerting/) · [Prometheus · Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) · [Prometheus · Jobs and instances](https://prometheus.io/docs/concepts/jobs_instances/#automatically-generated-labels-and-time-series)
+> **공식
+> 문서** [Spring Boot 4.2 · Metrics](https://docs.spring.io/spring-boot/4.2/reference/actuator/metrics.html) · [Spring Boot 4.2 · Actuator Endpoints](https://docs.spring.io/spring-boot/4.2/reference/actuator/endpoints.html) · [Prometheus · Overview](https://prometheus.io/docs/introduction/overview/) · [Grafana · Prometheus 데이터 소스](https://grafana.com/docs/grafana/latest/datasources/prometheus/) · [Prometheus · Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) · [Grafana · RED Method](https://grafana.com/blog/the-red-method-how-to-instrument-your-services/) · [Prometheus · Alerting](https://prometheus.io/docs/practices/alerting/) · [Prometheus · Instrumentation](https://prometheus.io/docs/practices/instrumentation/) · [Prometheus · histogram_quantile](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) · [Prometheus · Jobs and instances](https://prometheus.io/docs/concepts/jobs_instances/#automatically-generated-labels-and-time-series) · [Google SRE · Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)

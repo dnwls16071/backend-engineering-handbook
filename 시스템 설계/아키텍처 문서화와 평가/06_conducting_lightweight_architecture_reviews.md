@@ -4,7 +4,7 @@
 
 - **가벼운 아키텍처 리뷰는 특정 변경이 요구사항과 기존 구조에 미치는 영향을 함께 검토하는 방식으로 운영할 수 있다.**
 - iSAQB는 아키텍처 분석의 목적으로 위험 식별, 요구 충족 여부와 구현의 설계 준수 여부 확인을 제시한다.
-- 아래 절차와 체크리스트는 이 원칙과 C4·arc42의 지침을 바탕으로 구성한 팀 리뷰 예시이다. 공식 ATAM 절차는 [별도 문서](05_evaluating_architecture_with_atam.md)에서 다룬다.
+- 아래 절차와 체크리스트는 이 원칙과 C4·arc42의 지침을 바탕으로 구성한 팀 리뷰 예시이다.
 - 리뷰를 시작할 때 “이번에 어떤 결정을 내려야 하는가”와 “어떤 실패가 가장 큰 영향을 주는가”를 정한다.
 
 ## 2. 판단에 필요한 자료를 준비한다
@@ -74,3 +74,6 @@
 - [C4 Model — Review Checklist](https://c4model.com/diagrams/checklist): 다이어그램의 범위·요소·관계를 검토하는 기준이다.
 - [arc42 — Runtime View](https://docs.arc42.org/section-6/): 주요 기능과 외부 연동, 운영·오류 시나리오를 선택하는 기준이다.
 - [arc42 — Quality Requirements](https://docs.arc42.org/section-10/): 검증 가능한 품질 요구사항의 작성 기준이다.
+
+> **공식
+> 문서** [iSAQB — CPSA Foundation Level Curriculum](https://public.isaqb.org/curriculum-foundation/curriculum-foundation-en.html) · [C4 Model — Review Checklist](https://c4model.com/diagrams/checklist) · [arc42 — Runtime View](https://docs.arc42.org/section-6/) · [arc42 — Quality Requirements](https://docs.arc42.org/section-10/)

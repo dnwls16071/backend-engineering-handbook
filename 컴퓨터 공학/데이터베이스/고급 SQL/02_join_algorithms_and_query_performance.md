@@ -1,17 +1,17 @@
 # Join Algorithms and Query Performance
 
 SQL의 조인 유형은 결과에 포함할 행을 정한다. PostgreSQL 18 옵티마이저는 같은 결과를 만드는 접근 경로와 조인 순서를 검토하고, 통계와 비용 추정에 따라 실행 계획을
-선택한다. [PostgreSQL 18 옵티마이저](https://www.postgresql.org/docs/18/planner-optimizer.html)
+선택한다.
 
 ## 서브쿼리와 옵티마이저
 
 `FROM`의 단순한 서브쿼리는 상위 쿼리로 펼쳐질 수 있다. 아래의 두 쿼리는 동일한 주문을 반환하고 같은 계획을 사용할 수 있다. 서브쿼리가 `LIMIT`으로 행을 먼저 고르거나 외부 조인이 일치하지 않은 행을
 보존한다면, 조건의 위치나 조인 순서를 바꿨을 때 결과가 달라지는지
-확인한다. [PostgreSQL 18의 명시적 조인과 서브쿼리 펼치기](https://www.postgresql.org/docs/18/explicit-joins.html)
+확인한다.
 
 바깥 쿼리의 값을 참조하는 상관 서브쿼리도 형태에 따라 세미 조인이나 안티 조인으로 계획될 수 있다. 실행 계획에 반복하는 `SubPlan`이 있으면 실제 `loops`와 내부 접근 비용을 함께 확인한다. 외부
 참조가 없는 스칼라 서브쿼리는 `InitPlan`으로 한 번 평가될 수도
-있다. [PostgreSQL 18 실행 계획의 SubPlan과 InitPlan](https://www.postgresql.org/docs/18/using-explain.html)
+있다.
 
 ## 조인 알고리즘 세 가지
 
@@ -22,7 +22,7 @@ SQL의 조인 유형은 결과에 포함할 행을 정한다. PostgreSQL 18 옵�
 | Merge Join  | 병합 비교가 가능한 조인 키 순서로 두 입력을 읽으면서 일치하는 구간을 결합한다.                    | 양쪽이 이미 정렬된 순서를 제공하는지, 별도 정렬이 필요한지, 중복 키에서 얼마나 많은 행이 만들어지는지.          |
 
 필터가 통과시키는 행 수, 일치하는 키의 분포, 인덱스가 제공하는 순서, 메모리 설정에 따라 같은 조인도 다른 알고리즘을 사용할 수 있다. 어느 경우든 여러 행이 같은 키를 가지면 일치하는 조합을 출력하는 비용이
-생긴다. [PostgreSQL 18 계획 경로와 조인 전략](https://www.postgresql.org/docs/18/planner-optimizer.html#PLANNER-OPTIMIZER-GENERATING-POSSIBLE-PLANS)
+생긴다.
 
 ## 실행 계획으로 비교하기
 
@@ -62,4 +62,7 @@ JOIN plan_demo_orders AS o ON o.customer_id = c.customer_id;
    `external merge`로 표시되면 `temp read/written`에서 임시 파일 작업을 확인한다.
 4. 변경 전후 결과와 중복 수가 같은지 확인하고, 같은 데이터와 설정으로 캐시 상태를 맞춰 여러 번 실행해 실행 시간 및 버퍼 사용량을 비교한다. `ANALYZE` 옵션은 문장을 실제로 실행하므로 쓰기 문장을
    측정할 때는 데이터 변경도
-   발생한다. [PostgreSQL 18 EXPLAIN 사용법](https://www.postgresql.org/docs/18/using-explain.html) · [EXPLAIN 옵션](https://www.postgresql.org/docs/18/sql-explain.html)
+   발생한다.
+
+> **공식
+> 문서** [PostgreSQL 18 옵티마이저](https://www.postgresql.org/docs/18/planner-optimizer.html) · [PostgreSQL 18의 명시적 조인과 서브쿼리 펼치기](https://www.postgresql.org/docs/18/explicit-joins.html) · [PostgreSQL 18 실행 계획의 SubPlan과 InitPlan](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 18 계획 경로와 조인 전략](https://www.postgresql.org/docs/18/planner-optimizer.html#PLANNER-OPTIMIZER-GENERATING-POSSIBLE-PLANS) · [PostgreSQL 18 EXPLAIN 사용법](https://www.postgresql.org/docs/18/using-explain.html) · [EXPLAIN 옵션](https://www.postgresql.org/docs/18/sql-explain.html)

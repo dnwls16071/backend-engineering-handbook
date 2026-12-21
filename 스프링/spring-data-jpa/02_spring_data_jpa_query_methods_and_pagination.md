@@ -1,7 +1,7 @@
 # Spring Data JPA Query Methods and Pagination
 
 엔티티를 찾는 간단한 조건은 메서드 이름으로 표현할 수 있다. 조회 열이나 조인을 제어해야 하면 JPQL을 명시한다.
-예제는 [01번의 Ticket 모델](01_spring_data_jpa_repository_interfaces.md)을 사용한다.
+예제는 `Ticket` 엔티티를 사용한다.
 
 ## 1. 파생 쿼리, NamedQuery, @Query
 
@@ -12,6 +12,59 @@
 | `@Query`로 선언      | 리포지토리 메서드에 JPQL 명시            | 같은 메서드에 대응하는 NamedQuery보다 우선한다.             |
 
 이 문서의 `@Query`와 `@EntityGraph`는 `org.springframework.data.jpa.repository` 패키지에서 가져온다.
+
+<details markdown="1">
+<summary>Ticket 엔티티와 상태 정의</summary>
+
+```java
+@Entity
+@Table(name = "tickets")
+public class Ticket {
+    @Id
+    @GeneratedValue
+    private Long id;
+
+    @Column(nullable = false)
+    private String title;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TicketState state;
+
+    @Column(nullable = false)
+    private Integer priority;
+
+    protected Ticket() {}
+
+    public Ticket(String title, TicketState state, Integer priority) {
+        this.title = title;
+        this.state = state;
+        this.priority = priority;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public TicketState getState() {
+        return state;
+    }
+
+    public Integer getPriority() {
+        return priority;
+    }
+
+    public void rename(String title) {
+        this.title = title;
+    }
+}
+```
+
+</details>
 
 ```java
 List<Ticket> findTop10ByStateOrderByPriorityDescIdAsc(TicketState state);
@@ -30,9 +83,6 @@ List<TicketSummary> findSummaries(@Param("state") TicketState state);
 행이 일치하면 예외가 발생한다.
 
 ![메서드 이름에서 쿼리를 파생하거나 NamedQuery 또는 메서드의 Query 선언을 사용하며 Query 선언이 같은 메서드의 NamedQuery보다 우선하는 흐름](image/02_repository_query_resolution_choices.png)
-
-**공식
-문서** [Spring Data JPA 3.5 · 쿼리 메서드](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html) · [Spring Data JPA 3.5 · 반환 타입](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-return-types-reference.html)
 
 ## 2. Page, Slice, List 선택
 
@@ -55,9 +105,6 @@ Page<Ticket> findPageByState(@Param("state") TicketState state, Pageable pageabl
 
 ![페이징이 적용된 @Query의 PagedExecution은 내용을 먼저 조회하고 PageableExecutionUtils.getPage에 카운트 공급자를 넘긴다. 내용과 Pageable로 전체 건수를 계산할 수 있으면 카운트 쿼리를 생략한다. SlicedExecution은 최대 pageSize + 1건을 조회해 다음 페이지 여부를 판단하고 초과 한 건을 응답에서 뺀다.](image/02_page_and_slice_query_execution.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 페이징과 정렬](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-methods-details.html) · [Spring Data JPA 3.5 · countQuery](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/Query.html#countQuery()) · [Spring Data JPA 3.5.13 · PagedExecution과 SlicedExecution](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/JpaQueryExecution.java#L153-L202) · [Spring Data Commons 3.5.13 · Page의 카운트 생략 조건](https://github.com/spring-projects/spring-data-commons/blob/3.5.13/src/main/java/org/springframework/data/support/PageableExecutionUtils.java#L38-L74)
-
 ## 3. 벌크 변경
 
 ```java
@@ -72,9 +119,6 @@ int bulkTransition(@Param("source") TicketState source,
 경로를 사용한다.
 
 ![쓰기 트랜잭션 안에서 대기 중인 변경을 먼저 플러시하고 JPQL 벌크 갱신 뒤 영속성 컨텍스트를 비우는 순서](image/02_bulk_update_flush_and_clear.png)
-
-**공식
-문서** [Spring Data JPA 3.5 · 변경 쿼리](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.modifying-queries) · [Spring Data JPA 3.5 · Modifying API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/Modifying.html)
 
 ## 4. 로딩 범위, 힌트, 잠금
 
@@ -96,5 +140,5 @@ Optional<Ticket> findForUpdateById(Long id);
 
 ![EntityGraph로 연관 로딩 범위를 지정하고 별도 조회에 비관적 잠금이나 쿼리 힌트를 전달하는 흐름](image/02_query_fetch_hints_and_locking.png)
 
-**공식
-문서** [Spring Data JPA 3.5 · 엔티티 그래프](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.entity-graph) · [Jakarta Persistence 3.1 · 페치 조인](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a4931) · [Spring Data JPA 3.5 · 잠금](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/locking.html) · [Spring Data JPA 3.5 · 쿼리 힌트](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.query-hints)
+> **공식
+> 문서** [Spring Data JPA 3.5 · 쿼리 메서드](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html) · [Spring Data JPA 3.5 · 반환 타입](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-return-types-reference.html) · [Spring Data JPA 3.5 · 페이징과 정렬](https://docs.spring.io/spring-data/jpa/reference/3.5/repositories/query-methods-details.html) · [Spring Data JPA 3.5 · countQuery](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/Query.html#countQuery()) · [Spring Data JPA 3.5.13 · PagedExecution과 SlicedExecution](https://github.com/spring-projects/spring-data-jpa/blob/3.5.13/spring-data-jpa/src/main/java/org/springframework/data/jpa/repository/query/JpaQueryExecution.java#L153-L202) · [Spring Data Commons 3.5.13 · Page의 카운트 생략 조건](https://github.com/spring-projects/spring-data-commons/blob/3.5.13/src/main/java/org/springframework/data/support/PageableExecutionUtils.java#L38-L74) · [Spring Data JPA 3.5 · 변경 쿼리](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.modifying-queries) · [Spring Data JPA 3.5 · Modifying API](https://docs.spring.io/spring-data/jpa/reference/3.5/api/java/org/springframework/data/jpa/repository/Modifying.html) · [Spring Data JPA 3.5 · 엔티티 그래프](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.entity-graph) · [Jakarta Persistence 3.1 · 페치 조인](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a4931) · [Spring Data JPA 3.5 · 잠금](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/locking.html) · [Spring Data JPA 3.5 · 쿼리 힌트](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html#jpa.query-hints)

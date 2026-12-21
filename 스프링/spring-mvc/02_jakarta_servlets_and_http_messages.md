@@ -8,8 +8,6 @@
 
 ![컨테이너가 GET /echo 요청을 EchoServlet의 service와 doGet으로 처리하고 HTTP 응답을 반환하는 순서와 인스턴스의 init 및 destroy 호출 시점](image/02_servlet_http_lifecycle.png)
 
-**공식 문서** [Jakarta Servlet 6.0 · 서블릿 생명주기와 매핑](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0)
-
 ## 2. 요청 데이터 읽기
 
 | 요청 데이터             | 서블릿 API                                               |
@@ -26,14 +24,11 @@
 
 ![서블릿이 URL 인코딩 폼에서는 요청 파라미터를 읽고 JSON에서는 본문 스트림을 해석하는 비교](image/02_servlet_form_and_json_input.png)
 
-**공식
-문서** [Jakarta Servlet 6.0 · 요청 파라미터와 인코딩](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Apache Tomcat 10.1 · URIEncoding](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html)
-
 ## 3. 응답 작성하기
 
 상태 코드와 헤더는 응답이 커밋되기 전에 정한다. 텍스트나 HTML 응답에서는 `getWriter()`를 호출하기 전에 콘텐츠 타입과 문자 인코딩을 지정한다. JSON은 직렬화한 결과를
 `application/json`으로 전송한다. 요청을 다른 URL로 보낼 때 Jakarta Servlet 6.0의 `sendRedirect()`는 `302 Found`를
-사용한다. [HTTP 상태 코드와 리다이렉트](<../../컴퓨터 공학/HTTP/06_http_status_codes_and_redirects.md>)
+사용한다.
 
 아래 서블릿은 `GET /echo?name=Ada`를 처리한다. 경로는 애플리케이션의 컨텍스트 경로를 기준으로 한다.
 
@@ -65,4 +60,5 @@ public class EchoServlet extends HttpServlet {
 
 ![서블릿이 응답 커밋 전에 상태와 헤더를 정하고 Writer로 본문을 작성한 뒤 컨테이너가 클라이언트에 전송하는 순서](image/02_servlet_response_commit.png)
 
-**공식 문서** [Jakarta Servlet 6.0 · 응답과 리다이렉트](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0)
+> **공식
+> 문서** [Jakarta Servlet 6.0 · 서블릿 생명주기와 매핑](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Servlet 6.0 · 요청 파라미터와 인코딩](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Apache Tomcat 10.1 · URIEncoding](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html) · [Jakarta Servlet 6.0 · 응답과 리다이렉트](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0)

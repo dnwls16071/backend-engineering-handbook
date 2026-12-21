@@ -7,8 +7,6 @@
 
 ![외부 응답 대기에서는 동시 접근과 대기 시간을, 인코딩·압축에서는 바이트 수와 계산 시간을 관찰한다.](image/04_wait_and_compute.png)
 
-**공식 문서** [JEP 444 · Virtual Threads](https://openjdk.org/jeps/444)
-
 ## 2. 예측하기 어려운 표식 하나를 만드는 비용
 
 외부에 노출될 주문 표식이 필요하다면 `SecureRandom.nextBytes`로 난수 16바이트를 얻고 `HexFormat.of().formatHex(bytes)`로 32자리 문자열로 표현할 수 있다.
@@ -16,9 +14,6 @@
 제출·회수 비용도 포함한다.
 
 ![난수 생성기의 초기화와 16바이트 생성, 32자리 16진수 표현의 비용을 나눠 관찰하는 순서](image/04_produce_random_bytes_then_hex_encode_order_id.png)
-
-**공식
-문서** [SecureRandom](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html) · [HexFormat](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HexFormat.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 ## 3. 한글 주문을 압축하고 원래 바이트 확인하기
 
@@ -41,5 +36,5 @@ try (var gzip = new GZIPInputStream(new ByteArrayInputStream(compressed))) {
 
 ![문자열을 바이트로 인코딩한 뒤 압축 스트림을 닫아 크기를 재고 복원 바이트를 입력과 비교하는 흐름](image/04_compress_utf8_order_and_compare_restored_bytes.png)
 
-**공식
-문서** [GZIPOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/zip/GZIPOutputStream.html) · [StandardCharsets](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/StandardCharsets.html) · [GZIPInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/zip/GZIPInputStream.html) · [Arrays](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html)
+> **공식
+> 문서** [JEP 444 · Virtual Threads](https://openjdk.org/jeps/444) · [SecureRandom](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/SecureRandom.html) · [HexFormat](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HexFormat.html) · [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [GZIPOutputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/zip/GZIPOutputStream.html) · [StandardCharsets](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/StandardCharsets.html) · [GZIPInputStream](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/zip/GZIPInputStream.html) · [Arrays](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html)

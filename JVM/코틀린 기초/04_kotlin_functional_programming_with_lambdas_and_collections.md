@@ -15,7 +15,7 @@ Kotlin에서는 함수를 값으로 넘겨 컬렉션을 필터링하고 변환�
 
 `List`, `Set`, `Map`은 읽기 전용 인터페이스다. 같은 객체를 가변 참조와 공유하면 읽기 전용 참조를 통해서도 변경된 내용이 보인다. `map[key]`는 키가 없을 때 `null`을 반환한다. 값에도
 `null`을 허용하는 맵에서 키가 있는지 구분하려면 `containsKey(key)`를
-쓴다. [Kotlin · 배열](https://kotlinlang.org/docs/arrays.html) · [Kotlin · 컬렉션 개요](https://kotlinlang.org/docs/collections-overview.html) · [Kotlin · 맵 연산](https://kotlinlang.org/docs/map-operations.html)
+쓴다.
 
 ```kotlin
 fun main() {
@@ -46,8 +46,6 @@ fun main() {
 | 인라인 함수 `inline fun ...`                        | 고차 함수의 본문과 인라인 대상 람다를 호출 지점에 펼쳐 호출이나 람다 객체 생성 비용을 줄일 수 있다. 큰 본문을 여러 곳에서 인라인하면 컴파일 결과가 커질 수 있다. |
 | 지역 함수                                           | 다른 함수 안에서만 쓰는 동작을 안쪽에 정의한다. 바깥 함수의 지역 변수에 접근할 수 있다.                                                                          |
 
-[Kotlin · 확장](https://kotlinlang.org/docs/extensions.html) · [Kotlin · 중위 호출과 지역 함수](https://kotlinlang.org/docs/functions.html) · [Kotlin · 인라인 함수](https://kotlinlang.org/docs/inline-functions.html)
-
 ```kotlin
 fun String.normalizedSku(): String = trim().lowercase()
 
@@ -69,7 +67,7 @@ fun main() {
 `(Product) -> Boolean`은 `Product` 하나를 받아 `Boolean`을 반환하는 함수 타입이다. 함수 타입의 인자를 받거나 반환하는 함수를 고차 함수라고 한다. 마지막 인자가 람다라면 괄호 밖에
 적을 수 있다. 인자가 하나인 람다에서는 매개변수를 생략해 `it`으로 참조하고, 의미가 중요하면 `product -> ...`처럼 이름을 붙인다. 기존 함수는 `::hasStock`, 프로퍼티는
 `Product::sku`처럼 참조로 넘길 수
-있다. [Kotlin · 고차 함수와 람다](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 호출 가능 참조](https://kotlinlang.org/docs/reflection.html#callable-references)
+있다.
 
 ```kotlin
 data class Product(val sku: String, val stock: Int)
@@ -100,7 +98,7 @@ fun main() {
 
 `List`에 `filter`와 `map`을 연결하면 단계마다 중간 목록을 만든다. `asSequence()`를 사용하면 중간 연산을 지연하고 최종 연산이 소비할 때 필요한 요소를 처리한다. 아래에서는
 `firstOrNull`이 첫 재고 상품을 찾으면 이후 요소를 확인하지 않는다. 여러 단계를 거치거나 일찍 끝나는 처리에서 유용하며, 작은 목록에서는 시퀀스의 비용도
-고려한다. [Kotlin · 컬렉션 변환](https://kotlinlang.org/docs/collection-transformations.html) · [Kotlin · 필터링](https://kotlinlang.org/docs/collection-filtering.html) · [Kotlin · 집계](https://kotlinlang.org/docs/collection-aggregate.html) · [Kotlin · 시퀀스](https://kotlinlang.org/docs/sequences.html)
+고려한다.
 
 ```kotlin
 data class Product(val sku: String, val category: String, val stock: Int)
@@ -131,3 +129,6 @@ fun main() {
 
 그림의
 근거 · [Kotlin · 컬렉션 필터링](https://kotlinlang.org/docs/collection-filtering.html) · [Kotlin · 컬렉션 그룹화](https://kotlinlang.org/docs/collection-grouping.html) · [Kotlin · 컬렉션 변환](https://kotlinlang.org/docs/collection-transformations.html) · [Kotlin · 컬렉션 집계](https://kotlinlang.org/docs/collection-aggregate.html)
+
+> **공식
+> 문서** [Kotlin · 배열](https://kotlinlang.org/docs/arrays.html) · [Kotlin · 컬렉션 개요](https://kotlinlang.org/docs/collections-overview.html) · [Kotlin · 맵 연산](https://kotlinlang.org/docs/map-operations.html) · [Kotlin · 확장](https://kotlinlang.org/docs/extensions.html) · [Kotlin · 중위 호출과 지역 함수](https://kotlinlang.org/docs/functions.html) · [Kotlin · 인라인 함수](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · 고차 함수와 람다](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 호출 가능 참조](https://kotlinlang.org/docs/reflection.html#callable-references) · [Kotlin · 컬렉션 변환](https://kotlinlang.org/docs/collection-transformations.html) · [Kotlin · 필터링](https://kotlinlang.org/docs/collection-filtering.html) · [Kotlin · 집계](https://kotlinlang.org/docs/collection-aggregate.html) · [Kotlin · 시퀀스](https://kotlinlang.org/docs/sequences.html) · [Kotlin · 컬렉션 필터링](https://kotlinlang.org/docs/collection-filtering.html) · [Kotlin · 컬렉션 그룹화](https://kotlinlang.org/docs/collection-grouping.html) · [Kotlin · 컬렉션 집계](https://kotlinlang.org/docs/collection-aggregate.html)

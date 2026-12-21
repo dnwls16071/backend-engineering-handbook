@@ -1,6 +1,6 @@
 # Context Engineering과 Codex
 
-[1번 문서](<../프롬프트 엔지니어링/01_prompt_engineering_principles.md>)에서는 목표와 완료 기준을 프롬프트에 적었다. 이 문서에서는 Codex가 그 기준을 충족하는 데
+Codex가 프롬프트의 목표와 완료 기준을 충족하는 데
 필요한 코드, 검증 근거, 작업 상태를
 언제 읽고 어디에 남길지 다룬다.
 
@@ -12,9 +12,6 @@ Karpathy는 2025년 6월 공개 글에서 Context Engineering을 **다음 단계
 예를 들어 결제 재시도 오류를 고칠 때 처음부터 서비스 전체를 읽힐 필요는 없다. 실패한 테스트와 호출 진입점을 주고, Codex가 구현과 호출부를 따라가며 재시도 규칙이 명시된 설계 문서를 찾게 한다. 원인이
 확인되면 실패를 재현하는 테스트와 확인된 제약을 다음 단계로 가져간다.
 
-**공식
-문서** [Andrej Karpathy · 원 게시물](https://x.com/karpathy/status/1937902205765607626) · [Simon Willison · 원문 인용](https://simonwillison.net/2025/Jun/27/context-engineering/) · [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
-
 ## 2. Context Rot — Chroma의 실험과 Anthropic의 해석
 
 Chroma는 2025년 기술 보고서에서 18개 모델을 평가해 입력이 길어질수록 정보 활용이 불안정해질 수 있음을 보였다. 입력 길이뿐 아니라 찾으려는 정보와 질문의 의미 유사도, 정답과 비슷한 방해 정보도 성능에
@@ -22,9 +19,6 @@ Chroma는 2025년 기술 보고서에서 18개 모델을 평가해 입력이 길
 
 Codex가 이미 기각한 가설을 다시 꺼내거나 확인한 제약을 빠뜨리면, 먼저 해당 파일과 테스트를 다시 확인할 수 있게 한다. 이전 작업의 내용까지 섞여 있으면 새 스레드에서 현재 목표와 근거만 주고 다시 비교한다.
 컨텍스트 사용량은 남은 공간을 보여 주므로, 품질 판단에는 같은 재현 테스트나 검토 기준을 쓴다.
-
-**공식
-문서** [Chroma · Context Rot](https://www.trychroma.com/research/context-rot) · [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [OpenAI · Codex CLI 명령](https://learn.chatgpt.com/docs/developer-commands?surface=cli)
 
 ## 3. Anthropic과 LangWatch가 제시한 Clear·Compact 타이밍
 
@@ -44,9 +38,6 @@ LangWatch는 한 엔지니어의 Claude Code 사용 기록에서 287,748회의 A
 Codex는 자동 압축을 지원하며, 설정의 `model_auto_compact_token_limit`을 지정하지 않으면 모델 기본값을 사용한다. 임계값을 조정할 때는 비슷한 작업에서 압축 전후의 재탐색, 수정 반복,
 검증 결과를 비교한다. 위 CLI 명령은 OpenAI가 문서화한 터미널 동작을 기준으로 한다. IDE에서는 사용 중인 통합의 명령 메뉴에서 지원 여부를 확인한다.
 
-**공식
-문서** [Anthropic · Claude Code 세션 관리](https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context) · [LangWatch · Optimal Context Window, §7–9](https://langwatch.ai/research/finding-the-optimal-context-window) · [OpenAI · Codex CLI 명령](https://learn.chatgpt.com/docs/developer-commands?surface=cli) · [OpenAI · Codex 설정 레퍼런스](https://learn.chatgpt.com/docs/config-file/config-reference)
-
 ## 4. Context를 이루는 10가지 요소
 
 다음 목록은 Anthropic과 OpenAI 자료를 바탕으로 Codex에서 점검할 항목을 열 가지로 정리한 것이다. 실제 입력은 모델 호출 시점에 구성된다. 저장소와 외부 시스템의 자료는 에이전트가 읽거나 도구가
@@ -63,9 +54,6 @@ Codex는 자동 압축을 지원하며, 설정의 `model_auto_compact_token_limi
 9. **도구 실행 결과**. 검색 결과, 콘솔 출력, 테스트 실패, 조회 결과다. 다음 판단에 필요한 부분을 선별한다.
 10. **실행 환경과 작업 상태**. 작업 디렉터리, 체크아웃, diff, 진행 계획, 남은 검증처럼 현재 시점을 판단하는 정보다.
 
-**공식
-문서** [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [OpenAI · Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/) · [OpenAI · Prompting Codex](https://learn.chatgpt.com/docs/prompting) · [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills)
-
 ## 5. Uber와 Anthropic의 Context 최적화 사례
 
 **Uber**는 대규모 내부 MCP 도구 집합의 스키마를 세션 시작마다 넣는 비용을 줄이기 위해, 도구 검색으로 필요한 정의만 로드하고 CLI가 호출 시점에 도구를 찾도록 했다. 데이터웨어하우스 조회는 제출·상태
@@ -77,9 +65,6 @@ Codex는 자동 압축을 지원하며, 설정의 `model_auto_compact_token_limi
 **Codex 적용**. 문서 조회나 PR 검토처럼 반복하는 절차는 스킬로 두고, 로그와 테스트 출력은 실패한 케이스와 원문 위치를 먼저 전달한다. 예를 들어 CI 로그 전체 대신 실패한 테스트 이름, 첫 유효한
 오류, 로그 파일 위치를 남기면 Codex가 판단에 필요한 줄을 나중에 다시 열 수 있다.
 
-**공식
-문서** [Uber · Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/) · [Anthropic · Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [Anthropic · 장기 작업의 요약과 메모](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills)
-
 ## 6. Anthropic 가이드에서 짚는 CLAUDE.md 최적화의 착각 3가지
 
 1. **자세한 설명을 초기 지시 파일에 전부 담아야 한다.** 코드에서 쉽게 확인할 수 있는 구조나 의존성 목록보다 팀의 예외 규칙, 정확한 검증 명령, 반복된 실수를 남긴다. Anthropic의 파일당 200줄
@@ -89,9 +74,6 @@ Codex는 자동 압축을 지원하며, 설정의 `model_auto_compact_token_limi
 
 Codex에서는 공통 작업 규약을 `AGENTS.md`에, 반복 절차를 스킬에, 자동 검증할 수 있는 규칙을 테스트와 CI에 둔다. 긴 설계 설명은 원문 문서에 보관하고 `AGENTS.md`에는 어떤 작업에서 어느
 문서를 읽을지 적는다.
-
-**공식
-문서** [Anthropic · Write effective instructions](https://code.claude.com/docs/en/memory#write-effective-instructions) · [Anthropic · Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Anthropic · Steering Claude Code](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Best practices](https://learn.chatgpt.com/guides/best-practices)
 
 ## 7. OpenAI의 Codebase as Context
 
@@ -104,9 +86,6 @@ Codex를 시작해 읽은 지침을 확인한다.
 
 백엔드 저장소에서 루트 `AGENTS.md`에는 공통 빌드·검증 명령과 문서 위치를 남긴다. 결제처럼 자체 불변식이 있는 모듈은 해당 경로에 지침을 두고, 계약과 의사결정은 테스트와 설계 문서에서도 확인할 수 있게
 한다. 요청할 때는 관련 문서와 진입점 한두 곳을 알려 주고, Codex가 현재 코드와 테스트를 따라가며 새로 확인한 근거를 남기게 한다.
-
-**공식
-문서** [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Prompting Codex](https://learn.chatgpt.com/docs/prompting)
 
 ## 8. 적용 예시 — Codex에서 장애 수정 작업 이어가기
 
@@ -128,5 +107,5 @@ PaymentRetryService와 PaymentRetryServiceTest에서 진입점과 실패 조건�
 남은 검증    중복 요청 시 부작용 횟수와 기존 응답 형식을 검사하고 모듈 테스트 실행
 ```
 
-**공식
-문서** [OpenAI · Prompting Codex](https://learn.chatgpt.com/docs/prompting) · [OpenAI · Best practices](https://learn.chatgpt.com/guides/best-practices) · [Anthropic · Structured note-taking](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)
+> **공식
+> 문서** [Andrej Karpathy · 원 게시물](https://x.com/karpathy/status/1937902205765607626) · [Simon Willison · 원문 인용](https://simonwillison.net/2025/Jun/27/context-engineering/) · [Anthropic · Effective context engineering for AI agents](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Chroma · Context Rot](https://www.trychroma.com/research/context-rot) · [OpenAI · Codex CLI 명령](https://learn.chatgpt.com/docs/developer-commands?surface=cli) · [Anthropic · Claude Code 세션 관리](https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context) · [LangWatch · Optimal Context Window, §7–9](https://langwatch.ai/research/finding-the-optimal-context-window) · [OpenAI · Codex 설정 레퍼런스](https://learn.chatgpt.com/docs/config-file/config-reference) · [OpenAI · Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/) · [OpenAI · Prompting Codex](https://learn.chatgpt.com/docs/prompting) · [OpenAI · Build skills](https://learn.chatgpt.com/docs/build-skills) · [Uber · Running a Software Factory Efficiently at Uber Scale](https://www.uber.com/us/en/blog/efficient-software-factory/) · [Anthropic · Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp) · [Anthropic · 장기 작업의 요약과 메모](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) · [Anthropic · Write effective instructions](https://code.claude.com/docs/en/memory#write-effective-instructions) · [Anthropic · Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) · [Anthropic · Steering Claude Code](https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more) · [OpenAI · Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [OpenAI · Best practices](https://learn.chatgpt.com/guides/best-practices) · [OpenAI · Harness engineering](https://openai.com/index/harness-engineering/) · [Anthropic · Structured note-taking](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)

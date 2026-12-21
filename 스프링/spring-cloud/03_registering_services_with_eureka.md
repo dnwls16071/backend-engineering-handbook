@@ -10,9 +10,6 @@ Users, Catalogs, Orders는 각자의 서비스 ID 아래 호스트와 포트 등
 
 ![Users, Catalogs, Orders가 Eureka에 등록하고 하트비트를 보내면 Gateway는 레지스트리 정보를 받아 캐시한다. 클라이언트의 주문 요청은 Gateway에서 Orders 인스턴스로 전달된다.](image/03_eureka_registration_and_lookup.png)
 
-**공식
-문서** [Spring Cloud Netflix · Registering with Eureka](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka Metadata](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Standalone Mode](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)
-
 ## 2. 등록 전파와 상태
 
 Eureka 서버와 조회 클라이언트는 각각 등록 정보를 캐시한다. 새 Orders 인스턴스가 레지스트리에 보인 시점과 Gateway의 후보 목록에 나타난 시점을 따로 측정한다. 종료할 때도 Gateway의 목록에서
@@ -23,9 +20,6 @@ Eureka 서버와 조회 클라이언트는 각각 등록 정보를 캐시한다.
 
 ![새 Orders 등록과 Eureka의 조회 결과와 Gateway 캐시 반영이 같은 시점에 일어나지 않음을 확인하는 흐름](image/03_eureka_registration_cache_visibility.png)
 
-**공식
-문서** [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Standalone Mode](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Registering with Eureka](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka’s Health Checks](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)
-
 ## 3. 단일 서버 실습과 장애 검증
 
 실습에는 단일 Eureka 서버를 두고 서버 자신의 등록과 레지스트리 조회를 끈다. 운영에서 Eureka를 쓰기로 했다면 피어를 여러 서버에 두고, 한 피어가 중단되는 동안 등록과 조회가 어떻게 이어지는지 검증한다.
@@ -35,5 +29,5 @@ Gateway의 호출과 목록을 처음 받아야 하는 Gateway의 동작을 각�
 
 ![단일 Eureka 서버가 중단됐을 때 기존 목록을 가진 Gateway와 처음 조회하는 Gateway의 호출을 비교하는 실습](image/03_eureka_registry_outage_test.png)
 
-**공식
-문서** [Spring Cloud Netflix · Standalone Mode](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)
+> **공식
+> 문서** [Spring Cloud Netflix · Registering with Eureka](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka Metadata](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Standalone Mode](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka’s Health Checks](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)

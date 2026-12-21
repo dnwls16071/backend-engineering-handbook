@@ -18,9 +18,6 @@ Step에서 만든 결과는 DB나 파일로 기록하고 뒤 Step에는 키나 �
 
 ![Step 컨텍스트의 체크포인트는 해당 Step에 둔다. 다음 Step이 읽을 결과 경로나 키는 종료 상태 조건을 만족할 때 승격해 Job 컨텍스트로 전달한다.](image/15_step_context_promotion_for_following_steps.png)
 
-**공식
-문서** [Spring Batch 5.2 · Controlling Step Flow](https://docs.spring.io/spring-batch/reference/5.2/step/controlling-flow.html) · [Spring Batch 5.2 · Passing Data to Future Steps](https://docs.spring.io/spring-batch/reference/5.2/common-patterns.html) · [다음 Step에 데이터 전달](https://docs.spring.io/spring-batch/reference/5.2/common-patterns.html) · [ItemStream](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html)
-
 ## 2. 리스너의 호출 시점과 기록 범위
 
 | 관찰 대상  | 5.2에서 확인할 시점                                                                                                                        |
@@ -35,9 +32,6 @@ Job 실행 ID, Step 실행 ID, 항목의 업무 키를 로그에서 연결한다
 
 ![afterWrite에서 처리 시도를 남기고 트랜잭션 성공 후 afterChunk에서 커밋 결과를 확인하는 흐름](image/15_listener_logs_and_commit_confirmation.png)
 
-**공식
-문서** [Spring Batch 5.2 · Intercepting Step Execution](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html)
-
 ## 3. Skip, Retry, 실패의 기준
 
 | 상황                      | 정책                                     | 검증할 결과                               |
@@ -50,10 +44,7 @@ Job 실행 ID, Step 실행 ID, 항목의 업무 키를 로그에서 연결한다
 5.2에서는 `faultTolerant()` 설정에 예외 분류와 한도를 붙인다. `skipLimit`는 읽기·변환·쓰기 스킵의 합계에 적용된다. 실패가 발생하면 재시도 중인 항목, 실제 제외된 항목, 커밋된 항목을
 서로 다른 건수로 관찰한다. 포괄적인 예외를 모두 스킵하는 구성은 데이터 손실을 정상 종료처럼 보이게 할 수 있다.
 
-관련
-문서 [Spring Batch Flow and Conditional Transitions](04_spring_batch_flow_and_conditional_transitions.md) · [Spring Batch Execution Listeners](11_spring_batch_execution_listeners.md) · [Spring Batch Repeat, Retry, and Skip](09_spring_batch_repeat_retry_and_skip.md)
-
 ![필터링과 스킵과 재시도 시도를 분리해 각 정책이 최종 커밋 또는 Step 실패에 미치는 영향을 보는 흐름](image/15_transient_retry_and_final_skip_counts.png)
 
-**공식
-문서** [Spring Batch 5.2 · Skip Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/configuring-skip.html) · [Spring Batch 5.2 · Retry Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/retry-logic.html)
+> **공식
+> 문서** [Spring Batch 5.2 · Controlling Step Flow](https://docs.spring.io/spring-batch/reference/5.2/step/controlling-flow.html) · [Spring Batch 5.2 · Passing Data to Future Steps](https://docs.spring.io/spring-batch/reference/5.2/common-patterns.html) · [다음 Step에 데이터 전달](https://docs.spring.io/spring-batch/reference/5.2/common-patterns.html) · [ItemStream](https://docs.spring.io/spring-batch/reference/5.2/readers-and-writers/item-stream.html) · [Spring Batch 5.2 · Intercepting Step Execution](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/intercepting-execution.html) · [Spring Batch 5.2 · Skip Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/configuring-skip.html) · [Spring Batch 5.2 · Retry Logic](https://docs.spring.io/spring-batch/reference/5.2/step/chunk-oriented-processing/retry-logic.html)

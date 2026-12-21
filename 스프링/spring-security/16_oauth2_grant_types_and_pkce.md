@@ -10,12 +10,9 @@
 | Implicit                            | 브라우저 리다이렉트로 액세스 토큰을 전달하던 초기 방식이다. 현재 브라우저 로그인에는 코드 흐름과 PKCE를 사용한다. |
 | Resource Owner Password Credentials | 애플리케이션이 사용자 비밀번호를 받아 전달하던 방식이다. 현재 OAuth 보안 모범 사례에서는 사용이 금지된다.         |
 
-클라이언트 자격 증명 흐름에서는 사용자 세션이나 ID 토큰을 전제로 삼지 않는다. 사용자 로그인은 [OIDC](17_openid_connect_and_id_tokens.md)와 코드 흐름을 사용한다.
+클라이언트 자격 증명 흐름에서는 사용자 세션이나 ID 토큰을 전제로 삼지 않는다. 사용자 로그인은 OIDC와 코드 흐름을 사용한다.
 
 ![Authorization Code는 사용자 승인에 따른 코드 교환을 거치고 Client Credentials는 클라이언트가 자기 자격으로 토큰을 받는 비교](image/16_user_grant_vs_client_credentials.png)
-
-**공식
-문서** [RFC 6749 · Authorization Grants](https://www.rfc-editor.org/rfc/rfc6749.html#section-4) · [RFC 9700 · OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html)
 
 ## 2. 인가 코드 교환을 PKCE와 연결하기
 
@@ -31,5 +28,5 @@
 
 리프레시 토큰은 필요한 범위와 기간으로 발급한다. 공개 클라이언트에 발급하는 경우 인가 서버는 토큰 회전이나 발신자 제약을 적용해 재사용을 탐지하거나 제한한다.
 
-**공식
-문서** [RFC 7636 · PKCE](https://www.rfc-editor.org/rfc/rfc7636.html) · [RFC 9700 · 보호 조치](https://www.rfc-editor.org/rfc/rfc9700.html) · [RFC 9700 · Refresh Token Protection](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14)
+> **공식
+> 문서** [RFC 6749 · Authorization Grants](https://www.rfc-editor.org/rfc/rfc6749.html#section-4) · [RFC 9700 · OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html) · [RFC 7636 · PKCE](https://www.rfc-editor.org/rfc/rfc7636.html) · [RFC 9700 · 보호 조치](https://www.rfc-editor.org/rfc/rfc9700.html) · [RFC 9700 · Refresh Token Protection](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14)

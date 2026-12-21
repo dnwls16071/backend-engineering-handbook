@@ -6,9 +6,6 @@ MySQL 8.4에서 `UPDATE ... JOIN`은 `SET`에 적은 열을 바꾸고, `DELETE �
 
 ![보정·삭제 승인 목록을 조인으로 연결해 주문 상태를 갱신하거나 DELETE o에서 지정한 주문 행을 지운다. 같은 조건으로 대상을 확인하고, 영향받은 행을 확인한 뒤 실습은 롤백한다.](image/45_joined_update_and_delete_target_rows.png)
 
-**공식
-문서** [MySQL UPDATE](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL DELETE](https://dev.mysql.com/doc/refman/8.4/en/delete.html) · [잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
-
 ## 보정 목록으로 주문 상태를 갱신한다
 
 `orders.order_id`는 기본 키이고, 보정 목록 `order_fixes`는 `(batch_id, order_id)`를 기본 키로 둔다. 같은 주문에 여러 원본 행이 매칭돼도 MySQL은 그 주문을 한 번만
@@ -29,9 +26,6 @@ ROLLBACK;
 ```
 
 ![보정 목록으로 주문 상태를 갱신한다 · 배치 ID와 주문 ID로 보정 값이 하나인지 확인. 변경 행 수와 최종 상태를 검증.](image/45_update_orders_from_unique_batch_corrections.png)
-
-**공식
-문서** [MySQL UPDATE](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes)
 
 ## 승인 목록으로 삭제 대상을 지정한다
 
@@ -56,5 +50,5 @@ InnoDB에서는 같은 트랜잭션 안에서 변경과 동일한 `JOIN`·`WHERE
 
 ![승인 목록으로 삭제 대상을 지정한다 · 승인 배치와 주문 ID를 조인해 취소 상태인 행만 확인. 삭제한 행 수에 따라 커밋 또는 롤백.](image/45_delete_only_cancelled_orders_in_approved_batch.png)
 
-**공식
-문서** [MySQL DELETE](https://dev.mysql.com/doc/refman/8.4/en/delete.html) · [MySQL 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html#function_row-count) · [MySQL 외래 키](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+> **공식
+> 문서** [MySQL UPDATE](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL DELETE](https://dev.mysql.com/doc/refman/8.4/en/delete.html) · [잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes) · [MySQL 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html#function_row-count) · [MySQL 외래 키](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)

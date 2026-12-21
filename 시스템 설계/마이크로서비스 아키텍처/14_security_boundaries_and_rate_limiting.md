@@ -1,7 +1,7 @@
 # Security Boundaries and Rate Limiting
 
 보안 경계에서 인증은 요청의 주체를 확인하고, 인가는 그 주체가 기능이나 주문을 사용할 수 있는지 판단한다. 게이트웨이가 토큰의 진위와 범위를 검사하더라도 주문 서비스는 자신의 데이터와 업무 규칙에 따라 접근 권한을
-판단한다. [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10/) · [OAuth 2.0 JWT Access Token Profile](https://www.rfc-editor.org/rfc/rfc9068.html)
+판단한다.
 
 ![Spring Boot 기반 Spring Cloud Gateway에서 JWT를 검증하고 Redis Token Bucket 한도를 적용한 뒤 주문 서비스가 개별 주문 조회 권한과 응답 필드를 확인하는 흐름](image/14_authorization_and_token_bucket.png)
 
@@ -24,8 +24,11 @@
 
 고정 윈도는 단순하지만 경계 직전·직후에 요청이 몰릴 수 있다. 슬라이딩 윈도는 최근 구간을 기준으로 세고, Token Bucket은 일정한 보충률과 짧은 버스트 허용량을 표현한다. Spring Cloud
 Gateway의 Redis 기반 RequestRateLimiter는 Token Bucket을
-지원한다. [Spring Cloud Gateway · RequestRateLimiter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/gatewayfilter-factories/requestratelimiter-factory.html)
+지원한다.
 
 예를 들어 초당 10토큰 보충, 최대 20토큰, 요청당 1토큰이라면 빈 트래픽 이후의 짧은 버스트와 지속 허용량이 다르다. 한도 키는 검증된 사용자의 식별자와 경로별 정책으로 정한다. 인스턴스 여러 개에서 공유해야
 하는 한도와 각 인스턴스의 자원 보호를 구분하고, 제한 저장소 장애 때 고비용 경로와 조회 경로의 처리 방식을 각각 정한다. 한도를 넘긴 응답에는 `429`를 사용하고 재요청 가능 시점을 알려줄 수
-있다. [RFC 6585 · 429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) · [Redis 슬라이딩 윈도 설계](<../../데이터 저장소/redis/07_sliding_window_api_rate_limiting_with_redis_sorted_sets.md>)
+있다.
+
+> **공식
+> 문서** [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10/) · [OAuth 2.0 JWT Access Token Profile](https://www.rfc-editor.org/rfc/rfc9068.html) · [Spring Cloud Gateway 4.3 · RequestRateLimiter](https://docs.spring.io/spring-cloud-gateway/reference/4.3/spring-cloud-gateway-server-webflux/gatewayfilter-factories/requestratelimiter-factory.html) · [OAuth JWT Access Token Profile](https://www.rfc-editor.org/rfc/rfc9068.html#section-4) · [OWASP · 객체 수준 인가](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/#how-to-prevent) · [Spring Cloud Gateway · RequestRateLimiter](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/gatewayfilter-factories/requestratelimiter-factory.html) · [RFC 6585 · 429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)

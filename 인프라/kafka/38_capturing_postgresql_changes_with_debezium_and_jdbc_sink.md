@@ -14,22 +14,20 @@ PostgreSQL의 커밋된 행 변경을 Debezium으로 읽고, Kafka Connect의 JD
 
 복제 슬롯과 WAL 송신 프로세스에 여유가 있도록 `max_replication_slots`와 `max_wal_senders`를 설정한다. Connect의 소스 오프셋과 슬롯을 유지하면 재시작 시 기존 위치부터 읽을
 수 있다. `restart_lsn`은 보관에 필요한 WAL의 하한을, `confirmed_flush_lsn`은 논리 슬롯 소비자가 수신을 확인한 위치를
-보여준다. [16번 CDC 복구 실습](16_building_reliable_cdc_pipelines_with_debezium.md#1-재시작에-필요한-상태)
+보여준다.
 
-실습에서는 16번 Compose가 초기화한 계정 `cdc`를 쓴다. 권한을 분리할 때는 `LOGIN REPLICATION` 역할에 소스 DB `CONNECT`, 스키마 `USAGE`, 스냅샷할 테이블의
+실습에서는 PostgreSQL CDC용 Compose가 초기화한 계정 `cdc`를 쓴다. 권한을 분리할 때는 `LOGIN REPLICATION` 역할에 소스 DB `CONNECT`, 스키마 `USAGE`, 스냅샷할
+테이블의
 `SELECT`를 부여하고 `pg_hba.conf`에서 소스 DB 접속을 허용한다. 관리자가 publication을 미리 만들면 커넥터는 `publication.autocreate.mode=disabled`로 그
 publication을 사용한다. 테이블을 추가하려면 publication을 변경할 권한과 해당 테이블의 소유권이 필요하다.
 
 ![WAL, pgoutput, 복제 슬롯, publication · publication 대상의 변경을 WAL에서 디코딩. 소비 지연 시 슬롯의 WAL 보존량 확인.](image/38_wal_publication_and_replication_slot.png)
 
-**공식
-문서** [Debezium · PostgreSQL Connector](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html) · [Confluent · JDBC Sink Overview](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [PostgreSQL · Logical Decoding](https://www.postgresql.org/docs/17/logicaldecoding-explanation.html) · [PostgreSQL · Replication Slots](https://www.postgresql.org/docs/17/view-pg-replication-slots.html) · [Debezium · Setting Up PostgreSQL](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#setting-up-postgresql) · [PostgreSQL · CREATE PUBLICATION](https://www.postgresql.org/docs/17/sql-createpublication.html) · [PostgreSQL · ALTER PUBLICATION](https://www.postgresql.org/docs/17/sql-alterpublication.html)
-
 ## 2. PostgreSQL과 Connect 준비
 
-[16번의 Compose 구성](16_building_reliable_cdc_pipelines_with_debezium.md#2-로컬-커넥터-등록)에서 `compose.yaml`과 `compose.cdc.yaml`을
+PostgreSQL CDC용 Compose 구성에서 `compose.yaml`과 `compose.cdc.yaml`을
 가져온다. 이 실습의 Connect 주소는 `127.0.0.1:18084`
-다. [08번 FileStream 실습](08_building_and_operating_kafka_connect_pipelines.md#4-docker에서-분산-워커-실행하기)은 `18083`을 사용한다.
+다. FileStream 워커는 `18083`을 사용한다.
 Confluent Marketplace에서 JDBC Connector `10.9.0` ZIP을 받아 압축을 풀고, `lib`의 JAR 전체를 `plugins/jdbc/`에 둔다. 패키지에는 PostgreSQL
 JDBC 드라이버가 함께 들어 있다. `compose.pg-jdbc.yaml`을 같은 디렉터리에 저장한다.
 
@@ -63,9 +61,6 @@ curl -fsS --retry 30 --retry-all-errors --retry-delay 1 "$connect/connector-plug
 ```
 
 ![PostgreSQL과 Connect 준비 · 논리 복제와 캡처 계정 설정. 변경 캡처와 대상 접속 검증.](image/38_postgres_logical_replication_setup.png)
-
-**공식
-문서** [Confluent · JDBC Sink 설치](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#install-the-jdbc-sink-connector) · [Confluent · JDBC Drivers](https://docs.confluent.io/kafka-connectors/jdbc/current/jdbc-drivers.html) · [Debezium · Connect 이미지 플러그인 경로](https://github.com/debezium/container-images/blob/main/connect-base/3.7/Dockerfile)
 
 ## 3. 소스와 JDBC Sink 등록
 
@@ -136,9 +131,6 @@ pg_cdc_sql -c "SELECT slot_name, active, restart_lsn, confirmed_flush_lsn FROM p
 
 ![소스와 JDBC Sink 등록 · 소스와 싱크 설정 등록. 싱크가 키·값을 행으로 매핑.](image/38_register_postgres_source_and_sink.png)
 
-**공식
-문서** [Confluent · Connect와 스키마](https://docs.confluent.io/platform/current/schema-registry/connect.html) · [Debezium · Event Flattening](https://github.com/debezium/debezium/blob/main/documentation/modules/ROOT/pages/transformations/event-flattening.adoc) · [Confluent · JDBC Sink 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [Debezium · PostgreSQL Connector](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html) · [Confluent · JDBC Sink Upsert](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html)
-
 ## 4. Publication에 테이블 추가
 
 `ALTER PUBLICATION ... ADD TABLE`로 기존 범위에 테이블을 추가한다. `SET TABLE`은 테이블 목록 전체를 교체하며, `DROP TABLE`은 지정한 테이블을 제외한다.
@@ -166,9 +158,6 @@ pg_cdc_compose exec -T kafka /opt/kafka/bin/kafka-console-consumer.sh \
 ```
 
 ![Publication에 테이블 추가 · 새 테이블을 publication에 포함. 새 테이블 이벤트와 기존 행 처리 범위 확인.](image/38_extend_postgres_publication.png)
-
-**공식
-문서** [PostgreSQL · ALTER PUBLICATION](https://www.postgresql.org/docs/17/sql-alterpublication.html) · [Debezium · Ad Hoc Snapshots](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-ad-hoc-snapshots)
 
 ## 5. 컬럼 추가와 숫자·시간 타입 검증
 
@@ -217,5 +206,5 @@ SQL
 
 ![컬럼 추가와 숫자·시간 타입 검증 · 변경한 컬럼과 숫자·시간 값 기록. 정밀도·시간대·기존 이벤트 호환성을 대조.](image/38_verify_postgres_schema_and_value_types.png)
 
-**공식
-문서** [Confluent · Auto-creation and Auto-evolution](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [Debezium · Decimal Types](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-decimal-types) · [PostgreSQL · Date/Time Types](https://www.postgresql.org/docs/17/datatype-datetime.html) · [Debezium · Temporal Types](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-temporal-types)
+> **공식
+> 문서** [Debezium · PostgreSQL Connector](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html) · [Confluent · JDBC Sink Overview](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [PostgreSQL · Logical Decoding](https://www.postgresql.org/docs/17/logicaldecoding-explanation.html) · [PostgreSQL · Replication Slots](https://www.postgresql.org/docs/17/view-pg-replication-slots.html) · [Debezium · Setting Up PostgreSQL](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#setting-up-postgresql) · [PostgreSQL · CREATE PUBLICATION](https://www.postgresql.org/docs/17/sql-createpublication.html) · [PostgreSQL · ALTER PUBLICATION](https://www.postgresql.org/docs/17/sql-alterpublication.html) · [Confluent · JDBC Sink 설치](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#install-the-jdbc-sink-connector) · [Confluent · JDBC Drivers](https://docs.confluent.io/kafka-connectors/jdbc/current/jdbc-drivers.html) · [Debezium · Connect 이미지 플러그인 경로](https://github.com/debezium/container-images/blob/main/connect-base/3.7/Dockerfile) · [Confluent · Connect와 스키마](https://docs.confluent.io/platform/current/schema-registry/connect.html) · [Debezium · Event Flattening](https://github.com/debezium/debezium/blob/main/documentation/modules/ROOT/pages/transformations/event-flattening.adoc) · [Confluent · JDBC Sink 설정](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/sink_config_options.html) · [Confluent · JDBC Sink Upsert](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html) · [Debezium · Ad Hoc Snapshots](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-ad-hoc-snapshots) · [Confluent · Auto-creation and Auto-evolution](https://docs.confluent.io/kafka-connectors/jdbc/current/sink-connector/overview.html#auto-creation-and-auto-evolution) · [Debezium · Decimal Types](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-decimal-types) · [PostgreSQL · Date/Time Types](https://www.postgresql.org/docs/17/datatype-datetime.html) · [Debezium · Temporal Types](https://debezium.io/documentation/reference/3.7/connectors/postgresql.html#postgresql-temporal-types)

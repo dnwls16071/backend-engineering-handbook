@@ -18,9 +18,6 @@
 
 ![릴리스 지원 기간과 컴포넌트 버전 차이를 확인한다 · 지원 릴리스와 컴포넌트별 허용 차이 확인. 허용되는 업그레이드 경로와 순서를 정함.](image/14_release_support_and_version_skew.png)
 
-**공식
-문서** [Kubernetes 릴리스 목록](https://kubernetes.io/releases/) · [릴리스 주기](https://kubernetes.io/releases/release/) · [패치 릴리스 정책](https://kubernetes.io/releases/patch-releases/) · [kubeadm 업그레이드 문서](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/) · [Kubernetes Version Skew Policy](https://kubernetes.io/releases/version-skew-policy/)
-
 ## 2. 기존 클러스터 업그레이드와 새 클러스터 전환을 비교한다
 
 | 전략                                     | 유지하거나 다시 준비할 것                                                       | 운영과 복구에서 확인할 점                                                                                          |
@@ -31,14 +28,11 @@
 
 - **기존 환경을 유지하는 방법은 노드별 작업 시간과 가용 용량이 중요하고, 새 환경으로 전환하는 방법은 데이터 이관과 되돌리기 조건이 중요하다.** 예를 들어 새 클러스터가 쓰기를 받은 뒤 요청만 기존 클러스터로
   돌리면 두 환경의 데이터가 달라질 수 있다. 쓰기 중단, 공유 저장소 또는 복제 등 데이터 전환 방식을 먼저
-  정한다. [트래픽 전환](07_jenkins_pipeline_from_basics_to_blue_green.md), [PV·PVC와 볼륨 연결](12_pv_and_pvc.md)
+  정한다. 트래픽 전환, PV·PVC와 볼륨 연결
 - kubeadm 업그레이드 실패 시 단계에 따라 컴포넌트 자동 복구나 백업 복원이 가능하다. 기존 클러스터의 버전 다운그레이드를 복구 절차로 가정하지 않는다. 병행 구축에서는 기존 클러스터를 보존한 상태에서
   트래픽을 되돌릴 수 있다.
 
 ![기존 클러스터 업그레이드와 새 클러스터 전환을 비교한다 · 기존 노드에 버전 순차 적용. 복구 경로와 트래픽 전환 시점을 비교.](image/14_in_place_upgrade_vs_new_cluster.png)
-
-**공식
-문서** [kubeadm 실패 복구 문서](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/#recovering-from-a-failure-state) · [kubeadm 업그레이드 문서](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
 
 ## 3. 대체 Pod가 배치될 노드를 스케줄링 조건으로 판단한다
 
@@ -54,13 +48,11 @@
   은 충족하는 후보에 가중치를 준다. 배치 이후 라벨이 바뀌어도 이 조건만으로 이미 실행 중인 Pod가 퇴거되지는 않는다.
 - Pod affinity와 anti-affinity에서 `topologyKey`는 같은 범위를 결정하는 노드 라벨 키이다. `kubernetes.io/hostname`은 노드 단위,
   `topology.kubernetes.io/zone`은 가용 영역 단위의 배치에 사용한다. 실제 요청을 어디로 보낼지는 Service의 엔드포인트와 트래픽 정책이
-  결정한다. [Service 트래픽 정책](10_service.md)
+  결정한다.
 - **남은 노드의 전체 용량과 특정 Pod가 실제로 쓸 수 있는 용량을 함께 확인한다.** CPU·메모리가 충분해도 노드 라벨, taint, 분산 조건 또는 PV의 노드·영역 제약 때문에 배치가 막힐 수
-  있다. [PV·PVC와 노드 배치](12_pv_and_pvc.md)
+  있다.
 
 ![대체 Pod가 배치될 노드를 스케줄링 조건으로 판단한다 · 필요한 대체 Pod 생성. 볼륨 토폴로지와 여유 용량도 확인.](image/14_schedule_replacement_pod.png)
-
-**공식 문서** [Kubernetes Pod 배치 문서](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)
 
 ## 4. Taint와 Toleration으로 배치 제한과 예외를 정한다
 
@@ -77,9 +69,6 @@
 
 ![Taint와 Toleration으로 배치 제한과 예외를 정한다 · 노드의 taint와 toleration을 대조. toleration은 배치 가능성을 열어 주며 노드를 확정하지 않음.](image/14_taint_and_toleration_filter.png)
 
-**공식
-문서** [Kubernetes Taints and Tolerations 문서](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/)
-
 ## 5. 노드를 비우는 작업과 대체 Pod가 준비되는 시점을 구분한다
 
 | 노드 작업  | 동작                                                                                                                          |
@@ -93,14 +82,11 @@
 - PodDisruptionBudget(PDB)은 Eviction API를 사용하는 자발적 중단에서 유지할 가용 복제본 수를 보호한다. 예를 들어 복제본이 하나이고 `minAvailable: 1`이면 그 Pod의
   퇴거가 막힐 수 있다. PDB 조건과 배치 여유를 확인하고, 필요하면 작업 전에 노드를 추가하거나 앱 복제본을 늘린다.
 - `emptyDir`의 데이터는 해당 Pod가 삭제되면 사라진다. `hostPath`나 local PV의 데이터는 노드에 의존하며, 스토리지 접근 모드와 영역 제약에 따라 대체 Pod의 볼륨 연결이 지연되거나
-  불가능할 수 있다. [PV·PVC와 볼륨 연결](12_pv_and_pvc.md)
+  불가능할 수 있다.
 - 사용자 요청을 처리하는 앱은 퇴거 중 요청 종료, 대체 Pod의 Ready 상태와 Service 엔드포인트 반영을 확인한다. 단일 복제본이나 저장소가 한 노드에 고정된 서비스의 유지보수 시간을 따로
-  고려한다. [Pod 종료 처리](09_pod.md), [Service와 EndpointSlice](10_service.md)
+  고려한다. Pod 종료 처리, Service와 EndpointSlice
 
 ![노드를 비우는 작업과 대체 Pod가 준비되는 시점을 구분한다 · 신규 배치를 막고 축출 진행. Ready와 실제 요청 처리를 별도로 검증.](image/14_drain_vs_replacement_ready.png)
-
-**공식
-문서** [노드 drain 가이드](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) · [kubectl drain 문서](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_drain/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 
 ## 6. 배포 호환성과 복구 범위를 업그레이드 전에 검증한다
 
@@ -113,14 +99,11 @@
 | 서비스 가용성        | 노드를 비우는 동안 Ready 복제본과 요청 성공률을 관측하고, 카나리 요청으로 DNS·Ingress·DB 연결을 확인한다.                                                          |
 
 - **etcd 스냅샷은 Kubernetes API의 클러스터 상태를 복원하는 데 쓰인다.** DB와 PV의 실제 데이터는 해당 백엔드의 복구 방식과 허용 가능한 데이터 손실 범위를 기준으로
-  보호한다. [PV·PVC와 볼륨 연결](12_pv_and_pvc.md)
+  보호한다.
 - 제거된 API는 저장소의 YAML과 배포 도구가 렌더링한 결과에서 함께 확인한다. 예를 들어 직접 작성한 YAML을 수정했어도 Chart나 Operator가 이전 API를 생성할 수
-  있다. [Helm과 Kustomize](08_helm_vs_kustomize_comparing_and_using_together.md)
+  있다.
 
 ![kubeadm 기반 클러스터에서 지원 버전과 백업을 확인하고 컨트롤 플레인과 워커를 순차 업그레이드한다. 워커는 노드 구성 갱신, drain, kubelet 업그레이드, uncordon으로 진행하며 상태를 검증한다.](image/14_kubeadm_upgrade_and_worker_gates.png)
-
-**공식
-문서** [Kubernetes etcd 운영 문서](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/) · [Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) · [kubeadm 업그레이드](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/) · [Kubernetes 노드 drain](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) · [Kubernetes 버전 차이 정책](https://kubernetes.io/releases/version-skew-policy/)
 
 ## 7. 컨트롤 플레인과 워커를 순차 작업하고 각 단계의 결과를 확인한다
 
@@ -136,4 +119,5 @@
 
 ![컨트롤 플레인과 워커를 순차 작업하고 각 단계의 결과를 확인한다 · 컨트롤 플레인 순차 업그레이드 및 API 확인. 노드 Ready와 워크로드 정상 상태 확인.](image/14_upgrade_control_plane_then_workers.png)
 
-**공식 문서** [kubeadm 업그레이드 문서](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/)
+> **공식
+> 문서** [Kubernetes 릴리스 목록](https://kubernetes.io/releases/) · [릴리스 주기](https://kubernetes.io/releases/release/) · [패치 릴리스 정책](https://kubernetes.io/releases/patch-releases/) · [kubeadm 업그레이드 문서](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/) · [Kubernetes Version Skew Policy](https://kubernetes.io/releases/version-skew-policy/) · [kubeadm 실패 복구 문서](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/#recovering-from-a-failure-state) · [Kubernetes Pod 배치 문서](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/) · [Kubernetes Taints and Tolerations 문서](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/) · [노드 drain 가이드](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) · [kubectl drain 문서](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_drain/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes etcd 운영 문서](https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/) · [Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) · [kubeadm 업그레이드](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/) · [Kubernetes 노드 drain](https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/) · [Kubernetes 버전 차이 정책](https://kubernetes.io/releases/version-skew-policy/)

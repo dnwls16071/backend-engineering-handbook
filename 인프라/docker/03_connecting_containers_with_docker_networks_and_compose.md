@@ -16,9 +16,6 @@ Docker Desktop에서 Linux 컨테이너의 브리지는 가상 머신 안에 있
 
 ![브리지는 컨테이너의 별도 네트워크 네임스페이스를 가상 브리지에 연결한다. host는 호스트의 네트워크 네임스페이스를 공유해 포트 게시를 사용하지 않는다. none은 별도 네임스페이스에 루프백만 남긴다.](image/03_docker_network_namespace_and_port_ownership.png)
 
-**공식
-문서** [Bridge network driver](https://docs.docker.com/engine/network/drivers/bridge/) · [Networking in Compose](https://docs.docker.com/compose/how-tos/networking/) · [Host network driver](https://docs.docker.com/engine/network/drivers/host/) · [None network driver](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop networking how-tos](https://docs.docker.com/desktop/features/networking/networking-how-tos/)
-
 ## 2. 브리지에 컨테이너 연결하기
 
 Docker Engine이 기본으로 만드는 `bridge`에는 컨테이너 이름을 서로 조회하는 DNS 기능이 없다. 기본 브리지에 연결된 컨테이너끼리는 IP 주소로 통신할 수 있다. 같은 사용자 정의 브리지에 연결된
@@ -53,9 +50,6 @@ docker network rm docker-course-s5-lab
 ```
 
 ![Docker의 기본 브리지와 사용자 정의 브리지, host 및 none의 네트워크 경계 비교](image/03_docker_network_drivers_and_bridge_dns.png)
-
-**공식
-문서** [Bridge network driver](https://docs.docker.com/engine/network/drivers/bridge/) · [docker network connect](https://docs.docker.com/reference/cli/docker/network/connect/) · [호스트 네트워크](https://docs.docker.com/engine/network/drivers/host/) · [None 드라이버](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop 네트워크](https://docs.docker.com/desktop/features/networking/networking-how-tos/)
 
 ## 3. Compose에서 서비스와 네트워크 선언하기
 
@@ -97,9 +91,6 @@ Compose의 기본 네트워크에는 서비스 이름을 조회할 수 있는 DN
 
 ![Compose의 services에서 web과 client를 만들고 networks.default에서 브리지를 정의한다. docker-course-s5_default에 함께 연결되어 client가 Docker DNS로 web을 찾고 컨테이너 포트 80에서 HTTP 응답을 받는다.](image/03_docker_compose_service_names_and_network_membership.png)
 
-**공식
-문서** [Networking in Compose](https://docs.docker.com/compose/how-tos/networking/) · [Compose networks](https://docs.docker.com/reference/compose-file/networks/) · [Control startup and shutdown order in Compose](https://docs.docker.com/compose/how-tos/startup-order/)
-
 ## 4. 설정 확인부터 종료까지
 
 `compose.yaml`이 있는 디렉터리에서 아래 명령을 차례로 실행한다. `config`는 기본값과 변수 치환을 반영한 Compose 설정을 출력한다. `up -d`로 프로젝트를 시작한 뒤 `ps -a`에서
@@ -134,5 +125,5 @@ docker compose down
 
 ![web 헬스체크 이후의 Compose 시작 순서와 컨테이너 내부 서비스 DNS 및 호스트 포트 게시 경로](image/03_docker_compose_readiness_and_network_paths.png)
 
-**공식
-문서** [docker compose config](https://docs.docker.com/reference/cli/docker/compose/config/) · [docker compose up](https://docs.docker.com/reference/cli/docker/compose/up/) · [docker compose logs](https://docs.docker.com/reference/cli/docker/compose/logs/) · [Networking in Compose](https://docs.docker.com/compose/how-tos/networking/) · [Port publishing and mapping](https://docs.docker.com/engine/network/port-publishing/) · [Compose interpolation](https://docs.docker.com/reference/compose-file/interpolation/) · [docker compose down](https://docs.docker.com/reference/cli/docker/compose/down/) · [Compose 시작 조건](https://docs.docker.com/compose/how-tos/startup-order/)
+> **공식
+> 문서** [Bridge network driver](https://docs.docker.com/engine/network/drivers/bridge/) · [Networking in Compose](https://docs.docker.com/compose/how-tos/networking/) · [Host network driver](https://docs.docker.com/engine/network/drivers/host/) · [None network driver](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop networking how-tos](https://docs.docker.com/desktop/features/networking/networking-how-tos/) · [docker network connect](https://docs.docker.com/reference/cli/docker/network/connect/) · [호스트 네트워크](https://docs.docker.com/engine/network/drivers/host/) · [None 드라이버](https://docs.docker.com/engine/network/drivers/none/) · [Docker Desktop 네트워크](https://docs.docker.com/desktop/features/networking/networking-how-tos/) · [Compose networks](https://docs.docker.com/reference/compose-file/networks/) · [Control startup and shutdown order in Compose](https://docs.docker.com/compose/how-tos/startup-order/) · [docker compose config](https://docs.docker.com/reference/cli/docker/compose/config/) · [docker compose up](https://docs.docker.com/reference/cli/docker/compose/up/) · [docker compose logs](https://docs.docker.com/reference/cli/docker/compose/logs/) · [Port publishing and mapping](https://docs.docker.com/engine/network/port-publishing/) · [Compose interpolation](https://docs.docker.com/reference/compose-file/interpolation/) · [docker compose down](https://docs.docker.com/reference/cli/docker/compose/down/) · [Compose 시작 조건](https://docs.docker.com/compose/how-tos/startup-order/)

@@ -13,7 +13,7 @@ CPU 스케줄러는 실행할 준비가 된 작업 중 다음에 CPU를 사용�
 
 **선점**(preemption)은 커널이 실행 중인 작업에서 CPU를 회수하는 일이다. 예를 들어 타이머 인터럽트로 커널에 제어가 돌아오면 스케줄러가 다음 작업을 선택할 수 있다. 선점된 작업이 계속 실행 가능하면
 준비 상태로 돌아간다. 다른 작업을 실행할 때 커널은 이전 작업의 실행 문맥을 보존하고 다음 작업의 문맥을
-복원한다. [컨텍스트 스위칭과 CPU 스케줄링](<../면접 자료/운영체제/03_context_switching_and_cpu_scheduling.md>)
+복원한다.
 
 **라운드 로빈**(Round Robin)은 준비 큐의 맨 앞 작업에 정해진 시간 할당량을 주고, 시간이 끝났을 때 작업이 계속 실행 가능하면 큐 뒤에 넣는다. 단일 코어에서 A와 B가 이 순서로 동시에 준비됐고,
 A에 3 ms, B에 2 ms의 CPU 시간이 필요하다고 하자. 할당량이 2 ms이고 전환 비용과 I/O 대기가 없으면 0–2 ms에 A, 2–4 ms에 B, 4–5 ms에 A가 실행된다. B는 4 ms, A는 5
@@ -23,15 +23,10 @@ POSIX는 라운드 로빈 정책을 `SCHED_RR`로 정의한다. Linux에서는 �
 돌리며, 더 높은 실시간 우선순위의 스레드가 실행 가능해지면 현재 스레드는 선점될 수 있다. 일반 스레드의 기본 정책은 `SCHED_OTHER`다. Linux 커널 문서는 6.6부터 공정 스케줄링 구현이 CFS에서
 EEVDF로 전환되기 시작했다고 설명한다.
 
-**공식 문서** [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Linux
-`shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §6 실행 제어와 문맥 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [POSIX
-`<sched.h>`](https://man7.org/linux/man-pages/man0/sched.h.0p.html) · [Linux
-`sched(7)`](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux 커널 EEVDF 문서](https://docs.kernel.org/scheduler/sched-eevdf.html)
-
 ## 2. 프로세스 간 통신(IPC)
 
 서로 다른 프로세스는 각자 가상 주소 공간에서 실행된다. 파이프, 소켓, 공유 메모리 같은 **프로세스 간 통신(IPC)** 수단을 통해 데이터를 주고받을 수
-있다. [스레드와 동시성 모델](<../면접 자료/운영체제/02_threads_and_concurrency_models.md>)
+있다.
 
 - **파이프와 소켓**은 커널이 제공하는 통신 채널이다. 파이프는 한쪽이 쓴 바이트를 다른 쪽이 읽는 단방향 채널이다. 같은 호스트의 두 프로세스가 요청과 응답을 주고받으려면 Unix 도메인 스트림 소켓을 사용할
   수 있다. 파이프와 스트림 소켓은 바이트 스트림을 전달하므로 메시지 경계가 필요하면 길이 필드 같은 규칙을 프로토콜에 둔다.
@@ -40,15 +35,6 @@ EEVDF로 전환되기 시작했다고 설명한다.
   `sem_wait()`에 성공한 뒤 버퍼를 읽는다.
 
 ![파이프나 소켓으로 데이터를 전달하는 경로와 MAP_SHARED의 공통 버퍼를 세마포어로 맞추는 경로](image/03_pipe_socket_and_shared_memory_ipc.png)
-
-**공식 문서** [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux
-`pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux
-`unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html) · [Linux
-`shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [Linux
-`mmap(2)`](https://man7.org/linux/man-pages/man2/mmap.2.html) · [Linux
-`sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [Linux
-`sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux
-`sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html)
 
 ## 3. 공유 자원과 임계 구역
 
@@ -62,9 +48,6 @@ EEVDF로 전환되기 시작했다고 설명한다.
 Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 동기화 없이 `count++`를 한 번씩 실행한다고 하자. 증가에는 값 읽기, 1 더하기, 결과 쓰기가 필요하다. A가 `0`을 읽고 B도 `0`을
 읽은 뒤 두 스레드가 차례로 `1`을 쓰면 최종값은 `1`이다. 두 번의 증가 중 하나가 사라지는 **갱신 손실**(lost update)이다. 단일 코어에서도 읽기와 쓰기 사이에 실행 주체가 바뀌면 이 순서가
 가능하다.
-
-**공식
-문서** [OSTEP §26.3 경쟁 상태와 임계 구역](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [JLS 21 §15.14.2 후위 증가](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2)
 
 ## 4. 뮤텍스, 세마포어, 조건 변수와 원자 연산
 
@@ -83,15 +66,6 @@ Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 �
 
 ![소비자가 빈 큐에서 뮤텍스를 놓고 기다리면 생산자가 항목을 추가한 뒤 소비자가 락을 재획득하고 큐를 다시 검사하는 흐름](image/03_mutex_and_condition_variable_queue_handoff.png)
 
-**공식 문서** [POSIX `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [POSIX
-`pthread_cond_wait()`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [OSTEP §26.3 상호 배제](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [Linux
-`sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux
-`sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html) · [Linux
-`sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [POSIX
-`pthread_cond_signal()`](https://man7.org/linux/man-pages/man3/pthread_cond_broadcast.3p.html) · [Java SE 21
-`AtomicInteger.incrementAndGet()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#incrementAndGet()) · [Java SE 21
-`LongAdder` 클래스 설명](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html)
-
 ## 5. 교착 상태와 기아
 
 **교착 상태**(deadlock)는 작업들이 서로가 보유한 자원을 기다려 어느 쪽도 진행할 수 없는 상태다. 스레드 T1이 락 A를 가진 채 B를 기다리고, T2가 락 B를 가진 채 A를 기다린다고 하자. 두
@@ -109,8 +83,21 @@ Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 �
 
 **기아**(starvation)는 다른 작업들이 진행하는 동안 특정 작업에 CPU나 자원이 계속 배정되지 않는 상태다. 락 배정이 불공정하면 순환 대기가 없어도 다른 스레드가 먼저 획득하는 일이 반복될 수 있다.
 락을 기다리는 스레드의 순서와 준비 상태의 스레드에 CPU를 배정하는 정책은 각각 공정성에 영향을
-준다. [경쟁 상태, 동기화와 교착 상태](<../면접 자료/운영체제/05_race_conditions_synchronization_and_deadlocks.md>)
+준다.
 
-**공식
-문서** [OSTEP §32.3 교착 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf) · [Java SE 21
-`ReentrantLock`의 공정성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [OSTEP §8.3 스케줄링 기아](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf)
+> **공식 문서** [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Linux
+> `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §6 실행 제어와 문맥 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [POSIX
+> `<sched.h>`](https://man7.org/linux/man-pages/man0/sched.h.0p.html) · [Linux
+> `sched(7)`](https://man7.org/linux/man-pages/man7/sched.7.html) · [Linux 커널 EEVDF 문서](https://docs.kernel.org/scheduler/sched-eevdf.html) · [Linux 가상 메모리 개요](https://docs.kernel.org/admin-guide/mm/concepts.html#virtual-memory-primer) · [Linux
+> `pipe(7)`](https://man7.org/linux/man-pages/man7/pipe.7.html) · [Linux
+> `unix(7)`](https://man7.org/linux/man-pages/man7/unix.7.html) · [Linux
+> `mmap(2)`](https://man7.org/linux/man-pages/man2/mmap.2.html) · [Linux
+> `sem_init(3)`](https://man7.org/linux/man-pages/man3/sem_init.3.html) · [Linux
+> `sem_wait(3)`](https://man7.org/linux/man-pages/man3/sem_wait.3.html) · [Linux
+> `sem_post(3)`](https://man7.org/linux/man-pages/man3/sem_post.3.html) · [OSTEP §26.3 경쟁 상태와 임계 구역](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [JLS 21 §15.14.2 후위 증가](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.14.2) · [POSIX
+> `pthread_mutex_lock()`](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html) · [POSIX
+> `pthread_cond_wait()`](https://man7.org/linux/man-pages/man3/pthread_cond_wait.3p.html) · [OSTEP §26.3 상호 배제](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [POSIX
+> `pthread_cond_signal()`](https://man7.org/linux/man-pages/man3/pthread_cond_broadcast.3p.html) · [Java SE 21
+> `AtomicInteger.incrementAndGet()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#incrementAndGet()) · [Java SE 21
+> `LongAdder` 클래스 설명](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html) · [OSTEP §32.3 교착 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf) · [Java SE 21
+> `ReentrantLock`의 공정성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [OSTEP §8.3 스케줄링 기아](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf)

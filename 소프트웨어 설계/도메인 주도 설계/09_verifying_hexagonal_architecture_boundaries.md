@@ -7,7 +7,7 @@
 
 Spring의 `@Component`를 메타 애노테이션으로 붙인 합성 애노테이션을 만들면 컴포넌트 스캔 대상이 될 수 있다. 예를 들어 `@UseCase`로 애플리케이션 서비스를 표시하고
 `@PersistenceAdapter`로 영속 어댑터를 표시할 수 있다. 이름과 적용 범위는 패키지 규칙과 맞춘다. 스캔, 트랜잭션 적용, 역할 검증은 해당 애노테이션이 실제로 합성한 기능과 테스트 규칙을 기준으로
-판단한다. [Spring Component Javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/stereotype/Component.html) · [Spring Classpath Scanning](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)
+판단한다.
 
 | 표시 위치                  | 검증할 약속                                                     |
 |----------------------------|-----------------------------------------------------------------|
@@ -21,7 +21,7 @@ Spring의 `@Component`를 메타 애노테이션으로 붙인 합성 애노테�
 있다. 생성이 도메인 팩터리를 우회하는 경우에는 테스트 대상이 요구하는 유효 상태를 만들었는지 확인한다.
 
 무작위 데이터로 실패하면 재현에 필요한 seed를 기록한다. 시각이나 외부 상태에 의존하는 테스트라면 테스트 시계와 외부 응답도 고정한다. 경계값, 상태 전이와 금지 조합은 구체적인 사례로 남겨 테스트가 업무 규칙을
-설명하도록 한다. [Instancio User Guide · Seed](https://www.instancio.org/user-guide/#seed)
+설명하도록 한다.
 
 ## 3. ArchUnit으로 경계 검증
 
@@ -33,7 +33,7 @@ Spring의 `@Component`를 메타 애노테이션으로 붙인 합성 애노테�
 | 기능 슬라이스의 순환 금지 | 회원과 강사 컴포넌트가 직간접으로 서로를 참조하는 경우                                        |
 
 아래 ArchUnit 규칙은 `example` 다음의 첫 패키지 요소를 슬라이스로 나눠 순환 의존을 확인한다. 실제 테스트에서 경계를 분석할 때 운영 클래스 범위를 가져오고, 규칙에 걸려야 하는 대표 의존도
-확인한다. [ArchUnit · Slices](https://www.archunit.org/userguide/html/000_Index.html#_slices)
+확인한다.
 
 ```java
 var noComponentCycles = SlicesRuleDefinition.slices()
@@ -43,9 +43,12 @@ var noComponentCycles = SlicesRuleDefinition.slices()
 
 순환 검사는 금지된 단방향 참조까지 알려주지 않는다. 예를 들어 `teaching`이 `membership.adapter.out.persistence`만 참조한다면, 순환이 없는 상태에서도 공개 계약을 우회한다.
 패키지별 의존 규칙과 공개 타입 검사를 함께 적용한다. ArchUnit은 바이트코드 의존성을 검사하므로 실제 Spring 빈 조합과 DB 트랜잭션 동작은 통합 테스트에서
-확인한다. [ArchUnit 테스트 구성 예시](../../테스트/자바%20테스트/06_architecture_testing_with_archunit.md)
+확인한다.
 
 ![공개 의존 방향과 슬라이스 순환 검사가 잡는 위반 및 실행 테스트의 범위](image/09_ddd_architecture_rules_and_test_boundaries.png)
 
 그림의
 근거 · [ArchUnit 슬라이스](https://www.archunit.org/userguide/html/000_Index.html#_slices) · [ArchUnit 의존성 표현](https://www.archunit.org/userguide/html/000_Index.html#_the_core_api) · [Spring 컴포넌트](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)
+
+> **공식
+> 문서** [Spring Component Javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/stereotype/Component.html) · [Spring Classpath Scanning](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html) · [Instancio User Guide · Seed](https://www.instancio.org/user-guide/#seed) · [ArchUnit · Slices](https://www.archunit.org/userguide/html/000_Index.html#_slices) · [ArchUnit 슬라이스](https://www.archunit.org/userguide/html/000_Index.html#_slices) · [ArchUnit 의존성 표현](https://www.archunit.org/userguide/html/000_Index.html#_the_core_api) · [Spring 컴포넌트](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)

@@ -22,9 +22,6 @@ Dify의 `user`에는 애플리케이션이 발급한 안정적인 식별자를 �
 
 ![Spring 앱이 사용자와 대화 소유권을 확인한 뒤 Bearer 인증으로 Dify Chatflow를 호출한다. Dify가 돌려준 대화 ID는 내부 계정에 연결하고 답변과 출처를 앱의 계약으로 검증한다.](image/25_dify_chatflow_and_conversation_mapping.png)
 
-**공식
-문서** [Dify · Knowledge Retrieval](https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval) · [Dify · Send Chat Message](https://docs.dify.ai/en/api-reference/chat-messages/send-chat-message) · [Dify · End-User Identity](https://docs.dify.ai/en/api-reference/guides/end-user-identity) · [Dify · Service API Specification](https://github.com/langgenius/dify-docs/blob/main/en/api-reference/openapi_service.json) · [Dify Send Chat Message](https://docs.dify.ai/en/api-reference/chat-messages/send-chat-message) · [Dify Knowledge Retrieval](https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval)
-
 ## 2. 플랫폼과 코드의 역할
 
 | Spring 애플리케이션                        | Dify                                          |
@@ -35,9 +32,7 @@ Dify의 `user`에는 애플리케이션이 발급한 안정적인 식별자를 �
 Dify의 대화 식별자와 내부 문서 접근 조건은 별개로 관리한다. 권한이 다른 데이터는 분리된 지식 집합에 저장하거나 신뢰할 수 있는 권한 인식 검색 경로를 호출한다. 로컬 검증을 위해 Dify를 Docker
 Compose로 실행하는 경우 합성 지식 데이터로 정상 응답, 권한 없는 질문, 대화 재개, 타임아웃을 확인한다.
 
-관련 문서 [Designing Internal Document Assistants](27_designing_internal_document_assistants.md)
-
 ![Spring 앱이 인증과 대화 소유권을 확인하고 Dify는 배포된 흐름으로 응답을 생성하며 앱이 출처를 다시 확인하는 흐름](image/25_application_policy_and_dify_chatflow.png)
 
-**공식
-문서** [Dify · Docker Compose](https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose) · [Dify · Knowledge Retrieval](https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval) · [Dify · End-User Identity](https://docs.dify.ai/en/api-reference/guides/end-user-identity)
+> **공식
+> 문서** [Dify · Knowledge Retrieval](https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval) · [Dify · Send Chat Message](https://docs.dify.ai/en/api-reference/chat-messages/send-chat-message) · [Dify · End-User Identity](https://docs.dify.ai/en/api-reference/guides/end-user-identity) · [Dify · Service API Specification](https://github.com/langgenius/dify-docs/blob/main/en/api-reference/openapi_service.json) · [Dify Send Chat Message](https://docs.dify.ai/en/api-reference/chat-messages/send-chat-message) · [Dify Knowledge Retrieval](https://docs.dify.ai/en/cloud/use-dify/nodes/knowledge-retrieval) · [Dify · Docker Compose](https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose)

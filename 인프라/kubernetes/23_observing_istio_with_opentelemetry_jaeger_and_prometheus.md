@@ -7,9 +7,6 @@ Istio 프록시는 지표, 액세스 로그, 트레이스를 생성할 수 있�
 
 ![메트릭, 로그, 트레이스의 질문 구분하기 · 서비스 요청 전송. 발생량, 개별 기록과 서비스 간 호출 시간을 각각 조회.](image/23_metrics_logs_and_traces_roles.png)
 
-**공식
-문서** [Istio · Telemetry API](https://istio.io/latest/docs/reference/config/telemetry/) · [Istio · Istio Standard Metrics](https://istio.io/latest/docs/reference/config/metrics/) · [Istio · Envoy Access Logs](https://istio.io/latest/docs/tasks/observability/logs/access-log/) · [Istio · Distributed Tracing Overview](https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/)
-
 ## 2. Istio에서 Jaeger로 트레이스를 전달하는 방법
 
 Istio의 OpenTelemetry 제공자는 Envoy의 span을 OTLP/gRPC 또는 OTLP/HTTP로 내보낼 수 있다. 한 제공자 구성에서는 둘 중 하나의 전송 방식을 선택한다. OTLP를 지원하는
@@ -21,9 +18,6 @@ Jaeger 2.23은 OpenTelemetry Collector를 기반으로 구성되고, 저장 백�
 
 ![Istio에서 Jaeger로 트레이스를 전달하는 방법 · OTLP로 span 전송. 실습 구성에 따라 프록시에서 Jaeger로 직접 전송 가능.](image/23_proxy_telemetry_to_jaeger.png)
 
-**공식
-문서** [Istio · OpenTelemetry tracing provider](https://istio.io/latest/docs/tasks/observability/distributed-tracing/opentelemetry/) · [Istio · Jaeger trace exporter](https://istio.io/latest/docs/tasks/observability/distributed-tracing/jaeger/) · [Istio · Telemetry API](https://istio.io/latest/docs/reference/config/telemetry/) · [OpenTelemetry Collector · Configuration](https://opentelemetry.io/docs/collector/configuration/) · [Jaeger 2.23 · Architecture](https://www.jaegertracing.io/docs/2.23/architecture/) · [Jaeger 2.23 · Deployment](https://www.jaegertracing.io/docs/2.23/deployment/)
-
 ## 3. Trace context와 샘플링
 
 프록시에서 자동으로 span을 만들어도 앱이 받은 추적 컨텍스트를 다음 HTTP 호출로 넘겨야 백엔드가 이를 같은 trace로 연결할 수 있다. 예를 들어 W3C Trace Context를 쓰는 환경에서는 앱 또는
@@ -34,18 +28,12 @@ Jaeger 2.23은 OpenTelemetry Collector를 기반으로 구성되고, 저장 백�
 
 ![Trace context와 샘플링 · trace context 헤더를 전파해 하위 호출 연결. 전파 헤더와 샘플링 조건을 함께 확인.](image/23_trace_context_and_sampling.png)
 
-**공식
-문서** [Istio · Distributed Tracing Overview](https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/) · [Istio · OpenTelemetry tracing provider](https://istio.io/latest/docs/tasks/observability/distributed-tracing/opentelemetry/) · [W3C · Trace Context](https://www.w3.org/TR/trace-context/) · [Istio · Telemetry API](https://istio.io/latest/docs/reference/config/telemetry/) · [OpenTelemetry Collector · Configuration](https://opentelemetry.io/docs/collector/configuration/)
-
 ## 4. Jaeger의 Trace 화면에서 병목 확인하기
 
 Jaeger UI에서 관련 서비스와 시간 범위로 트레이스를 좁힌 뒤 문제가 발생한 요청을 열고, 부모·자식 span과 시간축을 따라 서비스별 체류 시간을 비교한다. 실패한 span의 상태와 속성을 확인하고, 트레이스
 ID를 남기는 애플리케이션 로그가 있다면 같은 ID로 대조한다. 자식 span이 병렬로 실행되면 각 길이를 합한 값과 요청 전체 시간은 다르다.
 
 ![Jaeger의 Trace 화면에서 병목 확인하기 · 대상 Trace를 선택. 지연 구간에서 서비스와 호출 경계를 대조.](image/23_trace_timeline_and_bottleneck.png)
-
-**공식
-문서** [Jaeger 2.23 · Frontend/UI Configuration](https://www.jaegertracing.io/docs/2.23/deployment/frontend-ui/) · [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Istio · Distributed Tracing Overview](https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/)
 
 ## 5. Prometheus의 Istio 메트릭과 Jaeger SPM
 
@@ -63,5 +51,5 @@ Jaeger UI의 Monitor는 Service Performance Monitoring(SPM) 기능이다. Jaeger
 
 Prometheus의 표준 메트릭과 Jaeger에서 보는 트레이스·성능 지표의 입력 데이터를 표시했다.
 
-**공식
-문서** [Istio · Istio Standard Metrics](https://istio.io/latest/docs/reference/config/metrics/) · [Istio · Querying Metrics from Prometheus](https://istio.io/latest/docs/tasks/observability/metrics/querying-metrics/) · [Jaeger 2.23 · Service Performance Monitoring](https://www.jaegertracing.io/docs/2.23/architecture/spm/) · [Istio · Telemetry API](https://istio.io/latest/docs/reference/config/telemetry/) · [Istio · OpenTelemetry tracing provider](https://istio.io/latest/docs/tasks/observability/distributed-tracing/opentelemetry/) · [Jaeger 2.23 · Architecture](https://www.jaegertracing.io/docs/2.23/architecture/)
+> **공식
+> 문서** [Istio · Telemetry API](https://istio.io/latest/docs/reference/config/telemetry/) · [Istio · Istio Standard Metrics](https://istio.io/latest/docs/reference/config/metrics/) · [Istio · Envoy Access Logs](https://istio.io/latest/docs/tasks/observability/logs/access-log/) · [Istio · Distributed Tracing Overview](https://istio.io/latest/docs/tasks/observability/distributed-tracing/overview/) · [Istio · OpenTelemetry tracing provider](https://istio.io/latest/docs/tasks/observability/distributed-tracing/opentelemetry/) · [Istio · Jaeger trace exporter](https://istio.io/latest/docs/tasks/observability/distributed-tracing/jaeger/) · [OpenTelemetry Collector · Configuration](https://opentelemetry.io/docs/collector/configuration/) · [Jaeger 2.23 · Architecture](https://www.jaegertracing.io/docs/2.23/architecture/) · [Jaeger 2.23 · Deployment](https://www.jaegertracing.io/docs/2.23/deployment/) · [W3C · Trace Context](https://www.w3.org/TR/trace-context/) · [Jaeger 2.23 · Frontend/UI Configuration](https://www.jaegertracing.io/docs/2.23/deployment/frontend-ui/) · [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Istio · Querying Metrics from Prometheus](https://istio.io/latest/docs/tasks/observability/metrics/querying-metrics/) · [Jaeger 2.23 · Service Performance Monitoring](https://www.jaegertracing.io/docs/2.23/architecture/spm/)

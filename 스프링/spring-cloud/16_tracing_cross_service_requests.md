@@ -7,9 +7,6 @@ Gateway가 주문 생성 요청을 Orders에 넘기고 Orders가 Catalogs에 상
 
 ![Gateway, Orders, Catalogs의 HTTP 요청에 Trace Context가 전달되고 각 서비스의 Span이 Zipkin에 모이는 흐름](image/16_micrometer_distributed_tracing.png)
 
-**공식
-문서** [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Spring Boot 4.2 · Tracing](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html)
-
 ## 2. Spring Boot 4.2의 계측과 전파
 
 Spring Cloud 2026.0.0은 Spring Boot 4.2.0 기반이다. 이 기준에서는 Actuator의 Micrometer Observation이 요청 작업을 관측하고 Micrometer Tracing이
@@ -25,9 +22,6 @@ Kafka도 추적하려면 Spring Kafka 4.2의 `KafkaTemplate`과 리스너 컨테
 
 ![계측된 HTTP 클라이언트가 traceparent를 전파하고 Observation을 활성화한 Kafka 발신과 수신이 추적 컨텍스트를 전달하는 흐름](image/16_http_and_kafka_trace_context.png)
 
-**공식
-문서** [Spring Cloud 2026.0.0 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Spring Boot 4.2 · Tracing](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html) · [Spring Cloud Sleuth · 프로젝트 공지](https://github.com/spring-attic/spring-cloud-sleuth#important) · [W3C · Trace Context](https://www.w3.org/TR/trace-context/) · [Spring Boot 4.2 · Trace 전파](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html#actuator.tracing.propagating-traces) · [Spring Kafka 4.2 · Monitoring](https://docs.spring.io/spring-kafka/reference/4.2/kafka/micrometer.html#micrometer-observation) · [Spring Boot 4.2 · Application Properties](https://docs.spring.io/spring-boot/4.2/appendix/application-properties/index.html) · [Spring Kafka 4.2.0 · KafkaRecordSenderContext](https://raw.githubusercontent.com/spring-projects/spring-kafka/v4.2.0/spring-kafka/src/main/java/org/springframework/kafka/support/micrometer/KafkaRecordSenderContext.java)
-
 ## 3. 샘플 밖 요청과 누락된 Span
 
 Spring Boot 4.2 기본 샘플링 비율은 10%다. 로컬에서 예제 요청 하나의 전체 경로를 확인하는 동안 비율을 높일 수 있고, 공유 환경에서는 추적 저장 비용과 필요한 진단 범위를 함께 고려한다. 드물게
@@ -38,5 +32,5 @@ Span 전송 상태를 확인한다. 수신 로그도 확인되지 않으면 발�
 
 ![샘플링 때문에 전체 요청 추적이 없을 때와 특정 하위 Span만 누락됐을 때 조사 경로를 나누는 흐름](image/16_trace_sampling_and_missing_span_triage.png)
 
-**공식
-문서** [Spring Boot 4.2 · Sampling](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html#actuator.tracing.sampling) · [Prometheus · Instrumentation](https://prometheus.io/docs/practices/instrumentation/) · [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Spring Boot 4.2 · Trace 전파](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html#actuator.tracing.propagating-traces) · [Spring Boot 4.2 · Tracing](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html)
+> **공식
+> 문서** [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Spring Boot 4.2 · Tracing](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html) · [Spring Cloud 2026.0.0 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Spring Cloud Sleuth · 프로젝트 공지](https://github.com/spring-attic/spring-cloud-sleuth#important) · [W3C · Trace Context](https://www.w3.org/TR/trace-context/) · [Spring Boot 4.2 · Trace 전파](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html#actuator.tracing.propagating-traces) · [Spring Kafka 4.2 · Monitoring](https://docs.spring.io/spring-kafka/reference/4.2/kafka/micrometer.html#micrometer-observation) · [Spring Boot 4.2 · Application Properties](https://docs.spring.io/spring-boot/4.2/appendix/application-properties/index.html) · [Spring Kafka 4.2.0 · KafkaRecordSenderContext](https://raw.githubusercontent.com/spring-projects/spring-kafka/v4.2.0/spring-kafka/src/main/java/org/springframework/kafka/support/micrometer/KafkaRecordSenderContext.java) · [Spring Boot 4.2 · Sampling](https://docs.spring.io/spring-boot/4.2/reference/actuator/tracing.html#actuator.tracing.sampling) · [Prometheus · Instrumentation](https://prometheus.io/docs/practices/instrumentation/)

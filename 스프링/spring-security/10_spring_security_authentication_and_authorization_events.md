@@ -15,9 +15,6 @@
 
 인증 성공 이벤트와 컨텍스트의 세션 저장은 서로 다른 시점에 일어난다. 로그인 전체가 끝난 뒤 결과가 필요하면 성공 핸들러에서 세션 정책과 응답까지 고려한다.
 
-**공식
-문서** [Spring Security 6.5 · Authentication Events](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/events.html) · [Spring Security 6.5 · Form Login](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/form.html) · [Spring Security 6.5 · Persisting Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/persistence.html)
-
 ## 2. 인가 이벤트로 접근 거부 관찰하기
 
 `AuthorizationEventPublisher`를 인가 경로에 연결하면 판정 결과에 대한 이벤트를 발행할 수 있다. `SpringAuthorizationEventPublisher`는 기본적으로 거부 이벤트를
@@ -52,5 +49,5 @@ public class SecurityEventObserver {
 
 ![SpringAuthorizationEventPublisher를 연결하고 거부 사건을 별도 리스너에서 수신해 집계하는 흐름](image/10_denied_authorization_event.png)
 
-**공식
-문서** [Spring Security 6.5 · Authorization Events](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/events.html) · [Spring Framework 6.2 · Application Events](https://docs.spring.io/spring-framework/reference/6.2/core/beans/context-introduction.html#context-functionality-events)
+> **공식
+> 문서** [Spring Security 6.5 · Authentication Events](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/events.html) · [Spring Security 6.5 · Form Login](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/form.html) · [Spring Security 6.5 · Persisting Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/persistence.html) · [Spring Security 6.5 · Authorization Events](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/events.html) · [Spring Framework 6.2 · Application Events](https://docs.spring.io/spring-framework/reference/6.2/core/beans/context-introduction.html#context-functionality-events)

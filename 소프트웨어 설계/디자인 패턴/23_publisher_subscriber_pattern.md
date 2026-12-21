@@ -2,7 +2,7 @@
 
 주문 확정처럼 하나의 사건에 여러 기능이 반응할 때, 발행자는 사건을 주제에 발행하고 중개자가 관심 있는 구독자에게 전달한다. 발행자는 구독자의 이름과 개수를 알 필요가 없다. 발행자와 구독자는 주제와 메시지 형식을
 공통 계약으로
-사용한다. [Microsoft의 Publisher-Subscriber 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber)
+사용한다.
 
 ## 주제별로 구독자에게 전달하기
 
@@ -60,5 +60,8 @@ class PublisherSubscriberExample {
 
 ## Observer와 비교하기
 
-[Observer](10_observer_pattern.md)에서는 관심 대상 객체에 관찰자를 연결한다. 발행·구독에서는 구독 등록과 라우팅을 중개자에 맡긴다. 알림을 동기 또는 비동기로 처리하는지는 실행 모델의
-선택이다. [Redis Pub/Sub과 Streams의 전달 특성](<../../데이터 저장소/redis/02_redis_pub_sub_and_streams_messaging_patterns.md>)
+Observer에서는 관심 대상 객체에 관찰자를 연결한다. 발행·구독에서는 구독 등록과 라우팅을 중개자에 맡긴다. 알림을 동기 또는 비동기로 처리하는지는 실행 모델의
+선택이다.
+
+> **공식
+> 문서** [Microsoft의 Publisher-Subscriber 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber)

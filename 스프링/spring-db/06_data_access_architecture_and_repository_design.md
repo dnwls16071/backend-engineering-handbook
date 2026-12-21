@@ -16,9 +16,6 @@
 
 메모리 구현으로 먼저 저장·조회·수정 계약을 검증할 수 있다. SQL 구현을 연결한 뒤에는 제약 조건, 생성 키, 정렬, 롤백처럼 데이터베이스에 따라 결과가 달라지는 동작을 통합 테스트로 확인한다.
 
-**공식
-문서** [Spring Framework 6.2 · 생성자 의존성 주입](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html) · [Spring Boot 3.5 · 데이터 접근 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html)
-
 ## 2. 상품 테이블 준비하기
 
 이후 예제는 H2의 `catalog_item` 테이블을 사용한다. `price_cents`는 정수로 표현한 금액이고 `stock`은 재고 수량이다. 스키마를 `schema.sql`로 두면 Spring Boot의
@@ -33,7 +30,7 @@ CREATE TABLE catalog_item (
 );
 ```
 
-SQL 기반 조회의 결과 타입으로 다음 레코드를 사용한다. [JPA 저장소](10_jpa_entity_mapping_and_repository_operations.md)는 같은 테이블을 엔티티에 매핑한다.
+SQL 기반 조회의 결과 타입으로 다음 레코드를 사용한다. JPA 저장소는 같은 테이블을 엔티티에 매핑한다.
 
 ```java
 public record CatalogItem(long id, String name, long priceCents, int stock) {
@@ -41,9 +38,6 @@ public record CatalogItem(long id, String name, long priceCents, int stock) {
 ```
 
 ![Spring Boot SQL 초기화가 schema.sql을 적용해 상품 테이블을 만들고 저장소가 준비된 테이블을 조회하는 흐름](image/06_catalog_schema_initialization.png)
-
-**공식
-문서** [Spring Boot 3.5 · 데이터베이스 초기화](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html) · [H2 · CREATE TABLE](https://h2database.com/html/commands.html#create_table)
 
 ## 3. 구현 기술에 따라 맡는 부분 확인하기
 
@@ -60,5 +54,5 @@ public record CatalogItem(long id, String name, long priceCents, int stock) {
 
 ![같은 상품 조회 계약 뒤에서 명시적 SQL을 사용하는 저장소와 엔티티 조회를 사용하는 저장소가 결과를 만드는 비교](image/06_repository_implementation_paths.png)
 
-**공식
-문서** [Spring Framework 6.2 · JDBC Core](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [MyBatis 3 · Mapper XML](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [Spring Data JPA 3.5 · Query Methods](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html) · [Querydsl 5.0 · JPAQueryFactory](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java)
+> **공식
+> 문서** [Spring Framework 6.2 · 생성자 의존성 주입](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html) · [Spring Boot 3.5 · 데이터 접근 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring Boot 3.5 · 데이터베이스 초기화](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html) · [H2 · CREATE TABLE](https://h2database.com/html/commands.html#create_table) · [Spring Framework 6.2 · JDBC Core](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [MyBatis 3 · Mapper XML](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [Spring Data JPA 3.5 · Query Methods](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html) · [Querydsl 5.0 · JPAQueryFactory](https://github.com/querydsl/querydsl/blob/QUERYDSL_5_0_0/querydsl-jpa/src/main/java/com/querydsl/jpa/impl/JPAQueryFactory.java)

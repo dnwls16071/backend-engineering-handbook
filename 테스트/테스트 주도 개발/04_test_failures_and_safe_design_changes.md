@@ -17,9 +17,6 @@
 회귀가 발생한 변경을 모를 때는 통과하는 커밋과 실패하는 커밋을 확보한 뒤 `git bisect`로 범위를 좁힐 수 있다. 간헐적 실패는 반복 실행에서의 첫 실패 로그를 남기고 입력이나 환경을 고정한 작은 재현
 사례로 바꾼다.
 
-**공식
-문서** [git bisect](https://git-scm.com/docs/git-bisect) · [Spring Boot 테스트 구성 찾기](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.detecting-configuration)
-
 ## 2. 공개 동작을 유지하는 리팩터링
 
 테스트가 통과하는 상태에서 변경할 책임을 하나 고른다. 테스트에서 관찰하는 결과와 오류 계약을 유지하며 이름 정리, 중복 제거, 내부 의존성 분리 같은 구조 변경을 적용한다. 관련 테스트를 실행해서 한 단계씩
@@ -41,3 +38,6 @@ CQRS처럼 명령과 조회의 책임을 분리할 때도 같은 방식으로 �
 - 새 비즈니스 규칙이 추가되면 규칙이 갈리는 입력과 기대 결과를 시나리오로 먼저 적는다. 픽스처의 기본값이 더 이상 유효하지 않다면 기본값을 정리하고, 기존 테스트의 목적을 보존한다.
 - 요청이나 응답 계약이 확장되면 바뀐 필드의 성공, 누락, 형식 오류와 하위 호환 범위를 확인한다. 새 필드가 여러 조회 응답으로 이어지면 영향을 받는 각 공개 응답을 시나리오에 포함한다.
 - 같은 규칙을 반복 검사한다면 데이터 소스는 재사용할 수 있다. API마다 규칙이나 기대 결과가 달라졌다면 사례를 분리해 정책 차이가 보이게 한다.
+
+> **공식
+> 문서** [git bisect](https://git-scm.com/docs/git-bisect) · [Spring Boot 테스트 구성 찾기](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html#testing.spring-boot-applications.detecting-configuration)

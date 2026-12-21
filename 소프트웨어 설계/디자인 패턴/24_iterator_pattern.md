@@ -7,7 +7,7 @@
 
 예제의 최근 내역 컬렉션은 항목을 들어온 순서로 보관하고, 반복자는 최신 항목부터 반환한다. 반복자가 둘이면 각자 독립적으로 위치를 유지한다. Java에서 소진된 반복자에 `next()`를 호출하면
 `NoSuchElementException`이
-발생한다. [Java 17 Iterator](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html)
+발생한다.
 
 ```java
 import java.util.Iterator;
@@ -63,3 +63,5 @@ class IteratorExample {
 
 첫 번째 반복자는 `B`, `A`를 반환해 소진된다. 두 번째 반복자는 여전히 첫 항목인 `B`를 반환한다. 예제는 복사한 불변 목록을 탐색한다. 가변 컬렉션을 탐색한다면 순회 중 변경을 허용하는지, 변경을 어떻게
 반영하는지 문서화한다. 여러 순회 방식이 필요하면 같은 컬렉션에서 서로 다른 반복자를 제공할 수 있다.
+
+> **공식 문서** [Java 17 Iterator](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html)

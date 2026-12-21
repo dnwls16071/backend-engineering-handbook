@@ -4,15 +4,18 @@
 
 ## 1. 서비스 지연·오류와 DB 지표 연결하기
 
-UTC 기준으로 느려진 API와 오류 시작을 표시한다. 503이 로드 밸런서, 애플리케이션, 풀 획득 단계 중 어디서 발생했는지 찾는다. 같은 길이의 창과 같은 인스턴스 차원에서 Writer·Reader의 부하 및 연결, API 요청 수, 풀 대기를 비교한다. 지표가 동시에 변해도 원인을 확인하려면 대기 종류와 실행 경로를 대조해야 한다. [Aurora CloudWatch 지표](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html)
+UTC 기준으로 느려진 API와 오류 시작을 표시한다. 503이 로드 밸런서, 애플리케이션, 풀 획득 단계 중 어디서 발생했는지 찾는다. 같은 길이의 창과 같은 인스턴스 차원에서 Writer·Reader의 부하 및
+연결, API 요청 수, 풀 대기를 비교한다. 지표가 동시에 변해도 원인을 확인하려면 대기 종류와 실행 경로를 대조해야 한다.
 
 ## 2. CPU 사용률과 DB Load 따로 읽기
 
-`CPUUtilization`은 인스턴스 CPU의 사용 비율이다. DB Load의 단위는 평균 활성 세션 수(AAS)이며, CPU에서 실행 중인 세션과 엔진에서 대기하는 세션을 포함한다. CPU가 낮아도 락이나 커밋 확인 대기가 늘면 DB Load는 높을 수 있다. vCPU 수와 DB Load를 대조할 때는 CPU 부분과 대기별 부분을 나눠 읽는다. [Aurora DB Load와 AAS](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html)
+`CPUUtilization`은 인스턴스 CPU의 사용 비율이다. DB Load의 단위는 평균 활성 세션 수(AAS)이며, CPU에서 실행 중인 세션과 엔진에서 대기하는 세션을 포함한다. CPU가 낮아도 락이나 커밋
+확인 대기가 늘면 DB Load는 높을 수 있다. vCPU 수와 DB Load를 대조할 때는 CPU 부분과 대기별 부분을 나눠 읽는다.
 
 ## 3. Top SQL과 대기 이벤트로 범위 좁히기
 
-Database Insights에서 해당 인스턴스와 장애 구간의 DB Load를 대기 및 SQL로 분할한다. 행 락이 크면 [차단 세션](06_locks_deadlocks_connection_pools_and_retries.md)을 보고, CPU 비중이 크면 호출 수와 실행당 비용을 분리한다. 연결에 권한이 있다면 아래 쿼리로 현재 표시되는 비유휴 연결을 확인한다. 한 시점의 스냅샷은 장애 구간의 AAS와 별개다. [Aurora MySQL 대기 이벤트](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Reference.Waitevents.html) · [MySQL Performance Schema threads](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-threads-table.html)
+Database Insights에서 해당 인스턴스와 장애 구간의 DB Load를 대기 및 SQL로 분할한다. 행 락이 크면 차단 세션을 보고, CPU 비중이 크면 호출 수와 실행당 비용을 분리한다. 연결에 권한이
+있다면 아래 쿼리로 현재 표시되는 비유휴 연결을 확인한다. 한 시점의 스냅샷은 장애 구간의 AAS와 별개다.
 
 ```sql
 SELECT PROCESSLIST_ID, PROCESSLIST_DB, PROCESSLIST_COMMAND,
@@ -36,3 +39,6 @@ LIMIT 20;
 ![서비스 지연·오류의 시각을 맞춘 뒤 CPU, DB Load, Top SQL과 대기를 대조하는 절차](image/02_aurora_mysql_incident_first_five_minutes.png)
 
 그림의 근거 · [AWS Aurora CloudWatch 지표](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html) · [AWS DB Load와 활성 세션](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html)
+
+> **공식
+> 문서** [Aurora CloudWatch 지표](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html) · [Aurora DB Load와 AAS](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html) · [Aurora MySQL 대기 이벤트](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Reference.Waitevents.html) · [MySQL Performance Schema threads](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-threads-table.html) · [AWS Aurora CloudWatch 지표](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.AuroraMonitoring.Metrics.html) · [AWS DB Load와 활성 세션](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html)

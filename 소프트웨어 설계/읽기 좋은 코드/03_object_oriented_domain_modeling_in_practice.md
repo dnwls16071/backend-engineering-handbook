@@ -1,6 +1,6 @@
 # Object-Oriented Domain Modeling in Practice
 
-[객체 지향 설계와 SOLID](02_object_oriented_design_and_solid_principles.md)에서 다룬 책임과 협력을 주문 견적에 적용한다. 견적을 만들려면 주문 항목의 소계를 계산하고,
+주문 견적을 예로 들어 객체의 책임과 협력을 정한다. 견적을 만들려면 주문 항목의 소계를 계산하고,
 수령 방식과 배송 정책을 적용해 최종 금액을 구해야 한다. 합계 계산, 단위, 유효성 검사에 등장하는 업무 개념을 각각 알맞은 타입과 연산으로 표현한다.
 
 ## 1. 상속과 조합 고르기
@@ -16,18 +16,18 @@
 
 **값 객체**는 값으로 동등성을 판단한다. 원 단위 금액을 뜻하는 `Won`은 0 이상이라는 전제를 생성 시 확인하고, 더하기와 수량 곱셈의 결과를 새 값으로 반환한다. Java의 `record`는 구성 요소로
 동등성을 비교한다. 구성 요소가 변경 가능한 객체를 참조한다면 그 객체의 변경 가능성도 별도로 다뤄야
-한다. [Martin Fowler의 Value Object](https://martinfowler.com/bliki/ValueObject.html) · [Java 레코드](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10)
+한다. [Martin Fowler의 Value Object](https://martinfowler.com/bliki/ValueObject.html)
 
 **일급 컬렉션**은 컬렉션의 업무 의미와 규칙을 한 타입에 모은다. `OrderLines`는 견적에 항목이 하나 이상 있어야 한다는 규칙과 소계 계산을 담당한다. `List.copyOf`로 입력 목록의 구조를
 복사해 호출자가 원본 목록에 항목을 추가하거나 지워도 견적에 사용할 항목은 유지된다. 내부 요소인 `OrderLine`도 변경 불가능한 값으로
-구성한다. [Java List.copyOf](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf(java.util.Collection))
+구성한다.
 
 ## 3. Enum과 다형성을 함께 사용하기
 
 Enum은 유한한 선택지를 타입으로 표현한다. 수령 방식이 매장 수령과 택배 배송 두 가지라면 `FulfillmentMethod`에 정의할 수 있다. 아래 예제는 수령 방식에 따라 배송비 적용 여부를 결정하고, 실제
 배송비 계산은 `ShippingPolicy`에 위임한다. 정책의 구체 구현이 바뀌어도 견적을 만드는 쪽은 같은 연산을 요청한다. 외부 시스템이 별도 상태 코드로 값을 주고받는 경우에는 입출력 경계에서 그 코드를
 열거형 값에
-매핑한다. [Java 열거형](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.9) · [Java의 런타임 메서드 선택](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12.4.4)
+매핑한다.
 
 ```java
 import java.util.List;
@@ -163,3 +163,6 @@ record OrderPricing(ShippingPolicy shippingPolicy) {
 | 일급 컬렉션   | 목록의 유효성과 집계 규칙을 한곳에서 적용하는가?                          |
 | Enum과 다형성 | 정해진 선택지와 교체 가능한 동작을 각각 알맞은 타입에 담았는가?           |
 | 도메인 개념   | 여러 호출부에서 반복하는 판단을 어떤 업무 용어로 부를 수 있는가?          |
+
+> **공식
+> 문서** [Java 레코드](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.10) · [Java List.copyOf](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html#copyOf(java.util.Collection)) · [Java 열거형](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.9) · [Java의 런타임 메서드 선택](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.12.4.4)

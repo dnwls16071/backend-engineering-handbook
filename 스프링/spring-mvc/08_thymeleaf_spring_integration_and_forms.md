@@ -27,9 +27,6 @@ GET 컨트롤러가 폼 객체를 `noteForm`이라는 모델 속성으로 제공
 
 ![GET에서 noteForm을 모델에 넣고 템플릿으로 입력 이름을 만든 뒤 POST에서 같은 모델 이름으로 바인딩하는 흐름](image/08_form_model_binding_round_trip.png)
 
-**공식
-문서** [Thymeleaf 3.1 · Spring 폼 통합](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form)
-
 ## 2. 체크박스와 선택 입력
 
 | 입력          | 바인딩 방식                                                                      |
@@ -44,16 +41,12 @@ GET 컨트롤러가 폼 객체를 `noteForm`이라는 모델 속성으로 제공
 
 ![체크 해제된 값을 브라우저가 보내지 않아도 폼의 숨은 마커를 읽은 Spring 바인더가 해제를 반영할 수 있는 흐름](image/08_unchecked_checkbox_field_marker.png)
 
-**공식
-문서** [Thymeleaf 3.1 · 체크박스, 라디오 버튼, 드롭다운](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form)
-
 ## 3. 오류가 있는 폼 다시 표시하기
 
 POST에서 오류가 생기면 같은 폼 뷰를 반환한다. GET과 POST에서 모두 필요한 선택지 `folders`는 모델을 만드는 공통 메서드에 둔다. `th:errors`가 필드 오류 메시지를 출력하고
-`th:errorclass`가 해당 입력에 CSS 클래스를 붙인다. 입력값과 오류를 같은 화면에서 유지하는 처리
-흐름은 [폼 검증 문서](10_spring_mvc_form_validation_and_binding_errors.md)에서 이어진다.
+`th:errorclass`가 해당 입력에 CSS 클래스를 붙인다.
 
 ![메모 폼의 GET과 POST가 noteForm과 폴더 선택지를 공유하고, POST 바인딩 오류가 있으면 같은 Thymeleaf 폼에 입력값과 오류를 표시하는 흐름](image/08_thymeleaf_form_redisplay.png)
 
-**공식
-문서** [Thymeleaf 3.1 · 검증과 오류 메시지](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#validation-and-error-messages) · [Spring Framework 6.2 · @ModelAttribute 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html)
+> **공식
+> 문서** [Thymeleaf 3.1 · Spring 폼 통합](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form) · [Thymeleaf 3.1 · 체크박스, 라디오 버튼, 드롭다운](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form) · [Thymeleaf 3.1 · 검증과 오류 메시지](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#validation-and-error-messages) · [Spring Framework 6.2 · @ModelAttribute 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html)

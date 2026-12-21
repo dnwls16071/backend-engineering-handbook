@@ -11,12 +11,9 @@
 | 템플릿 콜백   | 템플릿에 호출마다 수행할 작업을 넘긴다. 함수형 인터페이스라면 람다로 표현할 수 있다.                      |
 
 템플릿 메서드는 공통 단계가 상속 계층에 들어간다. 호출별로 달라지는 단계가 있으면 전략이나 콜백을 사용해 합성으로 연결할 수
-있다. [Template Method Pattern](<../../소프트웨어 설계/디자인 패턴/03_template_method_pattern.md>) · [Strategy Pattern](<../../소프트웨어 설계/디자인 패턴/02_strategy_pattern.md>)
+있다.
 
 ![템플릿 메서드는 상속 훅을 호출하고 전략과 템플릿 콜백은 외부에서 연결한 동작으로 위임하는 비교](image/02_template_method_strategy_and_callback_dispatch.png)
-
-**공식
-문서** [Java 17 언어 명세 · 메서드 재정의](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.8.1) · [Java 17 · Supplier](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html) · [Spring Framework 6.2 · JdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html)
 
 ## 2. 성공과 예외를 함께 처리하는 실행 템플릿
 
@@ -48,5 +45,5 @@ int price = template.run(() -> lookup.quote("BOOK-1"));
 
 Spring의 `JdbcTemplate`도 실행·자원 관리 같은 공통 흐름을 제공한다. 호출자는 SQL, 파라미터, `RowMapper` 등 해당 작업에 필요한 부분을 넘긴다.
 
-**공식
-문서** [Java 17 · 경과 시간 측정](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html#nanoTime()) · [Java 17 언어 명세 · try와 finally](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.2) · [Java 17 · Supplier](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html) · [Spring Framework 6.2 · JdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html)
+> **공식
+> 문서** [Java 17 언어 명세 · 메서드 재정의](https://docs.oracle.com/javase/specs/jls/se17/html/jls-8.html#jls-8.4.8.1) · [Java 17 · Supplier](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html) · [Spring Framework 6.2 · JdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Java 17 · 경과 시간 측정](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/System.html#nanoTime()) · [Java 17 언어 명세 · try와 finally](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.20.2)

@@ -57,12 +57,15 @@ PER은 만료 전에 해당 키에 요청이 들어와야 조기 갱신할 수 �
 | 여러 키가 동시에 미스가 나서 원본 처리량을 초과함 | Rate Limit         | 원본 저장소별 한도와 한도 초과 시 요청 처리 방식 |
 
 기법은 함께 적용할 수 있다. 예를 들어 Jitter로 여러 키의 만료를 분산하고, 인기 키의 동시 갱신은 Request Collapsing으로 합치며, 원본 호출 총량은 Rate Limit으로 제한한다. 변경 직후
-조회가 많은 데이터에는 [Write-Through](07_write_through_caching_for_dynamic_lists.md)를 적용해 캐시를 미리 채울 수 있다.
+조회가 많은 데이터에는 Write-Through를 적용해 캐시를 미리 채울 수 있다.
 
-## 공식 문서
+**출처별 확인 항목**
 
-- 캐시 락과 확률적 조기 갱신으로 동시 재계산을 줄이는 방법을 비교한다. [Cloudflare 확률적 캐시 갱신](https://blog.cloudflare.com/sometimes-i-cache)
-- 같은 리소스에 대한 동시 캐시 미스를 하나의 원본 요청으로 합치는 동작을
-  설명한다. [Cloudflare Request Collapsing](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#request-collapsing)
-- 카운터와 만료 시간을 조합해 일정 시간 동안의 요청 수를 제한하는 예제를
-  제공한다. [Redis INCR Rate Limiter 패턴](https://redis.io/docs/latest/commands/incr/#pattern-rate-limiter)
+- **Cloudflare 확률적 캐시 갱신** 캐시 락과 확률적 조기 갱신으로 동시 재계산을 줄이는 방법을 비교한다.
+- **Cloudflare Request Collapsing** 같은 리소스에 대한 동시 캐시 미스를 하나의 원본 요청으로 합치는 동작을
+  설명한다.
+- **Redis INCR Rate Limiter 패턴** 카운터와 만료 시간을 조합해 일정 시간 동안의 요청 수를 제한하는 예제를
+  제공한다.
+
+> **공식
+> 문서** [Cloudflare 확률적 캐시 갱신](https://blog.cloudflare.com/sometimes-i-cache) · [Cloudflare Request Collapsing](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#request-collapsing) · [Redis INCR Rate Limiter 패턴](https://redis.io/docs/latest/commands/incr/#pattern-rate-limiter)

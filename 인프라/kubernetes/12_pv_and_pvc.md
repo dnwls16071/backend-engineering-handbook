@@ -15,9 +15,6 @@
 
 ![저장소의 사용 목적을 먼저 정한다 · 교체 후 보존과 다른 Pod 공유 필요 여부 판단. 임시 작업은 emptyDir, 보존 데이터는 PVC로 연결.](image/12_choose_storage_by_data_lifecycle.png)
 
-**공식
-문서** [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
-
 ## 2. Block·File·Object는 데이터를 사용하는 인터페이스가 다르다
 
 | 구분                 | Block Storage                                                               | File Storage                                        | Object Storage                               |
@@ -35,9 +32,6 @@
 - Object Storage는 일반적으로 PVC로 마운트하지 않고 앱에서 API로 사용한다. 파일의 일부 수정, 디렉터리 조작과 잠금이 로컬 파일시스템처럼 동작한다고 가정하지 않는다.
 
 ![Block·File·Object는 데이터를 사용하는 인터페이스가 다르다 · 데이터 사용 방식에 맞는 I/O 선택. 선택한 인터페이스로 데이터를 읽고 씀.](image/12_block_file_and_object_paths.png)
-
-**공식
-문서** [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Amazon S3 · What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
 ## 3. Pod는 PVC를 참조하고 PV가 실제 저장소를 표현한다
 
@@ -63,9 +57,6 @@
 - 서로 다른 노드에 `/data/files`라는 같은 경로가 있어도 같은 데이터가 아니다. Pod의 `nodeSelector`로 노드를 고정해도 데이터가 다른 노드로 복제되지는 않는다.
 - 단순한 노드 디렉터리를 장기 저장소로 쓰는 학습 구성과 복제·백업을 갖춘 운영용 로컬 스토리지 구성을 구분한다.
 
-**공식
-문서** [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [local 볼륨](https://kubernetes.io/docs/concepts/storage/volumes/#local)
-
 ## 4. 용량과 접근 모드는 바인딩 조건과 실제 지원 범위를 함께 본다
 
 | PVC의 요청                   | PV에서 확인하는 조건                         | 주의할 점                                                                    |
@@ -88,9 +79,6 @@
 - 읽기 전용 접근이 필요하면 마운트의 `readOnly`와 서버의 권한도 함께 구성한다. 접근 모드의 의미와 제약은 Kubernetes Persistent Volumes 문서를 참고한다.
 
 ![용량과 접근 모드는 바인딩 조건과 실제 지원 범위를 함께 본다 · 요청 용량·클래스·접근 모드 전달. 동시 접근 범위는 실제 드라이버 지원도 확인.](image/12_volume_capacity_and_access_mode.png)
-
-**공식
-문서** [Kubernetes Persistent Volumes 문서](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes)
 
 ## 5. 정적 PV 생성과 StorageClass를 통한 동적 생성을 구분한다
 
@@ -117,9 +105,6 @@
   자세한 필드는 Kubernetes Storage Classes 문서를 참고한다.
 
 ![WaitForFirstConsumer를 쓰면 첫 소비 Pod가 생길 때까지 PVC 바인딩과 프로비저닝을 미룬다. 스케줄러가 배치 제약과 토폴로지를 고려하고 CSI 프로비저너가 지원하는 방식으로 PV를 준비하면 PVC와 바인딩해 Pod에서 마운트한다.](image/12_pvc_wait_for_first_consumer.png)
-
-**공식
-문서** [Kubernetes Storage Classes 문서](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes PV·PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
 
 ## 6. 구축 위치와 앱의 사용 패턴을 나눠 선택한다
 
@@ -159,9 +144,6 @@
   기능이 모두 구성된 것은 아니다.
 
 ![구축 위치와 앱의 사용 패턴을 나눠 선택한다 · DB·공유 파일·대용량 객체 요구 구분. 접근 빈도와 이동·복구 요구도 확인.](image/12_map_workload_to_storage.png)
-
-**공식
-문서** [Kubernetes StatefulSets 문서](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Amazon S3 · What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html)
 
 ## 7. NFS 예시에서 실제 경로와 컨테이너 경로를 연결한다
 
@@ -230,9 +212,6 @@ spec:
 
 ![NFS 예시에서 실제 경로와 컨테이너 경로를 연결한다 · 서버 주소와 export 경로를 PV에 지정. 앱이 읽는 컨테이너 경로와 NFS 원본 경로를 대조.](image/12_nfs_export_to_mount_path.png)
 
-**공식
-문서** [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
-
 ## 8. 바인딩·마운트·앱 동작과 삭제 정책을 순서대로 확인한다
 
 | 단계·증상                                | 확인할 내용                                                                   |
@@ -264,5 +243,5 @@ kubectl exec files-reader -n shop-dev -- ls -l /mnt/shared
 
 ![바인딩·마운트·앱 동작과 삭제 정책을 순서대로 확인한다 · PVC·PV 상태와 바인딩 조건 확인. 파일 읽기·쓰기와 삭제 시 반환 정책 검증.](image/12_persistent_volume_diagnostics.png)
 
-**공식
-문서** [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes Storage Classes 문서](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)
+> **공식
+> 문서** [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Amazon S3 · What is Amazon S3?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [local 볼륨](https://kubernetes.io/docs/concepts/storage/volumes/#local) · [Kubernetes Persistent Volumes 문서](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#access-modes) · [Kubernetes Storage Classes 문서](https://kubernetes.io/docs/concepts/storage/storage-classes/) · [Kubernetes PV·PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes StatefulSets 문서](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) · [Kubernetes · Debug Running Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/)

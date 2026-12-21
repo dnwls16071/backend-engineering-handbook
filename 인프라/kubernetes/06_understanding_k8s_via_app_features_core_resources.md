@@ -14,9 +14,6 @@
 
 ![HPA는 Deployment의 목표 복제 수를 갱신하고 Service는 준비된 Pod로 요청을 전달한다. 같은 Pod는 claimName으로 PVC를 찾아 PV가 나타내는 저장소를 마운트한다.](image/06_workload_scaling_network_and_storage.png)
 
-**공식
-문서** [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)
-
 ## 2. PV·PVC는 Pod의 수명과 저장 데이터의 수명을 분리한다
 
 - 컨테이너의 쓰기 가능 계층에 저장한 파일은 컨테이너를 새로 만들 때 유지되지 않는다. `emptyDir`도 Pod가 삭제되면 함께 사라지므로 장기 보관용 저장소가 아니다.
@@ -50,9 +47,6 @@
 
 ![PV·PVC는 Pod의 수명과 저장 데이터의 수명을 분리한다 · PVC를 통해 볼륨에 파일 작성. 마운트 후 기존 파일 확인.](image/06_persistent_storage_after_pod_replacement.png)
 
-**공식
-문서** [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/)
-
 ## 3. Deployment는 배포 중 가용성과 추가 자원량을 조절한다
 
 - 이미지 등 Pod 템플릿을 바꾸면 Deployment가 새 ReplicaSet을 만들고 기존·신규 ReplicaSet의 복제 수를 조정한다.
@@ -80,8 +74,6 @@
 - Blue/Green은 버전별 배포를 따로 유지하고 검증 후 Service 선택자 등으로 트래픽 대상을 전환하는 방식이다. 전환 중 기존 연결의 처리도 별도로 고려한다.
 - **RollingUpdate가 무중단을 자동 보장하지는 않는다.** readinessProbe, 충분한 여유 자원, 앱의 정상 기동과 종료 중 요청 처리가 함께 맞아야 한다.
 - 기존·신규 앱이 동시에 동작해도 API, DB 스키마와 공유 데이터 형식이 호환되어야 한다. 종료 시에는 진행 중인 요청을 마칠 수 있도록 graceful shutdown과 종료 유예 시간을 맞춘다.
-
-**공식 문서** [Deployment 전략](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 
 ## 4. Service는 바뀌는 Pod 대신 안정적인 접속 지점을 제공한다
 
@@ -134,8 +126,6 @@ spec:
   필요하다.
 - Service의 기본 유형인 `ClusterIP`는 클러스터 내부 접속 지점을 제공한다. `NodePort`는 노드 포트로도 노출하고, `LoadBalancer`는 지원되는 인프라에서 외부 로드밸런서와 연결한다.
 
-**공식 문서** [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/)
-
 ## 5. HPA의 CPU 사용률은 requests를 기준으로 계산한다
 
 - **HPA는 관측한 메트릭을 기준으로 Deployment 등의 원하는 복제 수를 조정한다.** Pod 하나에 할당하는 CPU·메모리의 크기를 바꾸는 기능은 아니다.
@@ -166,9 +156,6 @@ Pod 2개, 각 CPU 요청량 100m
 - 요청량을 지나치게 작게 잡으면 같은 실제 부하에서도 사용률이 높아지고, 크게 잡으면 낮아진다. 부하 테스트와 실제 사용량을 바탕으로 요청량과 HPA 목표를 함께 정한다.
 
 ![HPA의 CPU 사용률은 requests를 기준으로 계산한다 · Pod의 CPU 사용량 제공. 계산한 복제본 수를 대상에 반영.](image/06_cpu_request_and_autoscaling.png)
-
-**공식
-문서** [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Kubernetes 리소스 관리 문서](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/)
 
 ## 6. HPA는 확장 지연과 잦은 증감을 함께 고려해야 한다
 
@@ -219,9 +206,6 @@ spec:
 - HPA가 복제 수를 관리할 때 CI/CD가 고정된 `spec.replicas`를 반복 적용하면 서로 덮어쓸 수 있다. 복제 수를 누가 관리할지 배포 방식에 맞춰 정한다.
 - DB 연결 대기처럼 CPU가 낮아도 응답이 느려지는 병목에는 CPU만으로 확장 판단이 충분하지 않을 수 있다. Pod 증가로 DB 연결 수가 과도하게 늘지 않는지도 확인한다.
 
-**공식
-문서** [CPU 기반 HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
-
 ## 7. 선언한 개수보다 실제 가용 용량과 연결 상태를 확인한다
 
 | 증상                                         | 확인 순서                                                                         |
@@ -249,5 +233,5 @@ kubectl describe pod <pod> -n <namespace>
 
 ![선언한 개수보다 실제 가용 용량과 연결 상태를 확인한다 · Deployment 가용 복제본과 Pod 이벤트 확인. 선언 상태와 실제 요청 처리 가능 용량을 대조.](image/06_check_available_capacity_and_endpoints.png)
 
-**공식
-문서** [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+> **공식
+> 문서** [Kubernetes HPA](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Kubernetes EndpointSlice](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Kubernetes PersistentVolume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [PV와 PVC](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [Kubernetes · Volumes](https://kubernetes.io/docs/concepts/storage/volumes/) · [Deployment 전략](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) · [Service 포트](https://kubernetes.io/docs/concepts/services-networking/service/) · [Kubernetes 리소스 관리 문서](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/) · [CPU 기반 HPA](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) · [EndpointSlice 상태](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/) · [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)

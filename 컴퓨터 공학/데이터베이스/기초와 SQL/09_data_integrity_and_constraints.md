@@ -14,8 +14,6 @@
 | 생략 시 사용할 값 | `DEFAULT` | 열을 생략하거나 `DEFAULT`를 지정할 때 적용된다. 잘못 입력된 값을 검증하는 역할은 제약 조건이 맡는다. |
 | 값의 범위나 행 내부 관계 | `CHECK` | 조건이 `FALSE`이면 거부한다. 조건이 `NULL`로 인해 `UNKNOWN`이면 통과하므로, 필수 값에는 `NOT NULL`을 함께 둔다. |
 
-**MySQL 공식 문서** [CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [Data Type Default Values](https://dev.mysql.com/doc/refman/8.4/en/data-type-defaults.html)
-
 ![고객 외래 키와 주문 항목 수량 제약의 쓰기 검증 예](image/09_sql_constraint_failure_boundaries.png)
 
 그림의 근거 · [테이블과 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
@@ -72,4 +70,5 @@ SELECT COUNT(*) AS remaining_items FROM db10_order_items WHERE order_id = 10;
 
 `remaining_items`는 0이다. `ON DELETE SET NULL`은 자식 행을 남기면서 관계를 해제하며, 외래 키 열은 `NULL`을 허용해야 한다. InnoDB에서 `NO ACTION`은 `RESTRICT`와 같이 동작한다. 삭제나 변경의 파급 범위가 업무 규칙과 맞는지 확인해서 `ON DELETE`와 `ON UPDATE`를 정한다.
 
-**MySQL 공식 문서** [FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
+> **공식
+> 문서** [CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [Data Type Default Values](https://dev.mysql.com/doc/refman/8.4/en/data-type-defaults.html) · [FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)

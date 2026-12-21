@@ -8,10 +8,10 @@
 
 가상의 위치 추적 서비스는 버스 단말이 약 5초마다 보낸 위치를 큐에서 꺼내 최신 위치 저장소에 기록한다. 성능 목표는 처리된 위치의 단말 전송부터 저장소 반영까지 p95 10초 이하다. 사용자가 지도에서 보는
 위치의 나이는 버스별로 따로
-확인한다. [Google Cloud · 이벤트 시각과 처리 시각](https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf)
+확인한다.
 
 빈 FIFO 큐에 초당 500건이 들어오고 처리율이 초당 300건인 상태가 이어진다고 가정한다. 손실과 거절이 없으면 초당 200건씩 쌓인다. 새 이벤트가 대기할 시간은 앞에 쌓인 건수를 처리율로 나눠
-추정한다. [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)
+추정한다.
 
 | 피크 시작 후 | 쌓인 대기 작업 | 새 이벤트의 예상 대기 |
 |--------------|----------------|-----------------------|
@@ -28,7 +28,7 @@
 
 대기에 10초를 허용한다면 초당 300건 × 10초 = 3,000건에서 상한을 검토할 수 있다. 전송부터 반영까지의 전체 목표가 10초라면 전송·처리·저장에 필요한 시간을 먼저 빼고 큐 대기에 쓸 예산을 잡는다.
 처리율의 변동과 실제 p95를 보고 상한을
-조정한다. [Google SRE · 큐 길이와 대기 시간](https://sre.google/sre-book/addressing-cascading-failures/#queue-management)
+조정한다.
 
 | 큐가 찼을 때의 정책         | 동작                                                | 감수할 영향                                      |
 |-----------------------------|-----------------------------------------------------|--------------------------------------------------|
@@ -38,17 +38,17 @@
 
 버스의 최신 위치 스냅샷에는 오래된 작업 제거를 적용한다. 피크에 큐가 찬 뒤에도 초당 500건이 들어오고 300건만 처리되면 약 200건/초, 유입의 40%가 제거된다. 위치 이력과 안전 이벤트는 보존 요구에 맞는
 별도 경로로 보낸다. 여러 워커에서 처리 완료 순서가 바뀔 수 있으므로, 저장소에서 버스별 순번이나 신뢰할 수 있는 시각을 비교해 더 새로운 위치만 반영하는 조건부 갱신을
-사용한다. [Microsoft · 순번으로 최신 상태 판정](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-client-life-cycle-events#order-connection-status-events)
+사용한다.
 
 ## 3. 브로커 대기량과 소비자의 미확인 작업을 함께 본다
 
 RabbitMQ 4.4의 클래식 큐는 전달을 기다리는 메시지에 max-length 또는 max-length-bytes를 적용한다. 바이트 기준은 메시지 본문의 합이다. 기본 drop-head는 큐 앞의 메시지를
 제거하고, reject-publish는 신규 발행을 거부한다. 발행 확인을 켜면 발행자는 거부를 basic.nack으로 받는다. 이미 소비자에게 전달된 미확인 메시지는 수동 확인 모드에서 prefetch로 별도
 제한할 수
-있다. [RabbitMQ · 큐 길이 제한](https://www.rabbitmq.com/docs/maxlength) · [RabbitMQ · 소비자 prefetch](https://www.rabbitmq.com/docs/consumer-prefetch)
+있다.
 
 쿼럼 큐에서는 지연 메시지와 최소 한 번 데드 레터링 대기 메시지도 큐 한도에 포함된다. reject-publish의 거부 신호가 발행 채널에 전달되는 동안 이미 진행 중인 발행이 남아 있으면 설정 상한을 일시적으로
-초과할 수 있다. [RabbitMQ · 쿼럼 큐의 길이 제한](https://www.rabbitmq.com/docs/quorum-queues#length-limit)
+초과할 수 있다.
 
 ## 4. 작업 특성에 따라 공유 자원의 배분 규칙을 고른다
 
@@ -62,7 +62,7 @@ RabbitMQ 4.4의 클래식 큐는 전달을 기다리는 메시지에 max-length 
 | 우선순위 기반         | 중요도나 마감 기준에 따라 앞선 작업을 정한다. | 높은 순위의 유입이 이어지면 낮은 순위 작업이 계속 밀릴 수 있다.             |
 | 작업 종류별 고정 할당 | 큐와 워커를 나눠 종류별 실행 몫을 확보한다.   | 한쪽이 비면 전용 워커가 유휴 상태로 남을 수 있다.                           |
 
-[OSTEP · FIFO와 짧은 작업 우선](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Microsoft · 우선순위 큐와 소비자 풀](https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue)
+[OSTEP · FIFO와 짧은 작업 우선](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf)
 
 ## 5. 미리보기와 대량 변환의 워커를 나눈다
 
@@ -71,7 +71,7 @@ RabbitMQ 4.4의 클래식 큐는 전달을 기다리는 메시지에 max-length 
 
 작업을 종류별 큐로 보내고 미리보기 전용 워커 4개, 배치 전용 워커 6개를 고정 배정한다. 문서당 처리 시간이 6초로 일정하고 배치에 배정된 워커가 계속 일한다면, 배치 처리량은 초당 약 1.67건에서 1건으로
 줄고 전체 완료 예상 시간은 약 30분에서 약 50분으로 늘어난다. 배치 유입이 배정된 용량을 계속 넘으면 배치 큐도 길어지므로 배치 작업의 최대 대기 시간을
-측정한다. [Microsoft · 큐와 소비자 자원 분리](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead)
+측정한다.
 
 ![단일 FIFO 큐와 공용 워커 10개를 쓸 때 미리보기가 배치 뒤에서 대기한다. 종류별 큐로 나누고 미리보기 워커 4개와 배치 워커 6개를 배정한다. 가상 시험에서 미리보기 p95는 약 25분에서 6초로 줄고 배치 완료는 약 30분에서 약 50분으로 늘어난다.](image/14_worker_allocation_for_preview_and_batch.png)
 
@@ -87,4 +87,7 @@ RabbitMQ 4.4의 클래식 큐는 전달을 기다리는 메시지에 max-length 
 
 같은 입력과 측정 구간에서 전후를 비교한다. 위치 지연의 p95는 처리된 이벤트로 집계하고, 제거율과 거부율은 전체 유입 건수를 분모로 따로 계산한다. 작업 종류별 적체와 자원 사용률로 큐 상한과 실행 몫을
 조정한다. 제거율이 높게 유지되면 유입을 줄이거나 처리 용량을 늘릴지
-검토한다. [Google SRE · 지연과 포화 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
+검토한다.
+
+> **공식
+> 문서** [Google Cloud · 이벤트 시각과 처리 시각](https://docs.cloud.google.com/dataflow/docs/guides/using-monitoring-intf) · [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management) · [Google SRE · 큐 길이와 대기 시간](https://sre.google/sre-book/addressing-cascading-failures/#queue-management) · [Microsoft · 순번으로 최신 상태 판정](https://learn.microsoft.com/en-us/azure/event-grid/mqtt-client-life-cycle-events#order-connection-status-events) · [RabbitMQ · 큐 길이 제한](https://www.rabbitmq.com/docs/maxlength) · [RabbitMQ · 소비자 prefetch](https://www.rabbitmq.com/docs/consumer-prefetch) · [RabbitMQ · 쿼럼 큐의 길이 제한](https://www.rabbitmq.com/docs/quorum-queues#length-limit) · [Microsoft · 우선순위 큐와 소비자 풀](https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue) · [Microsoft · 큐와 소비자 자원 분리](https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead) · [Google SRE · 지연과 포화 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)

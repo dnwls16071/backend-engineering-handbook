@@ -16,9 +16,6 @@ LF는 `0x0A`다. 8비트 바이트에 담으면 최상위 비트는 0이다.
 (`U+0041`)지만, `0x80`은 ISO-8859-1에서 C1 제어 문자 `U+0080`, Windows-1252에서 유로 기호 `€`(`U+20AC`)다. 이 차이 때문에 ASCII 범위를 벗어난 바이트를
 읽을 때는 데이터가 쓰인 인코딩 이름을 확인해야 한다.
 
-**공식
-문서** [Unicode 기술 소개](https://www.unicode.org/standard/principles.html) · [Java 21 Charset](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html) · [RFC 20 ASCII 코드표](https://www.rfc-editor.org/rfc/rfc20.html) · [Unicode ISO-8859-1 매핑표](https://www.unicode.org/Public/MAPPINGS/ISO8859/8859-1.TXT) · [Microsoft Windows-1252 매핑표](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1252.TXT) · [Microsoft 코드 페이지](https://learn.microsoft.com/en-us/globalization/encoding/code-pages) · [Unicode 18.0 §23.1](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-23/)
-
 ## 2. 문자와 문자열
 
 Java 21의 기본 타입 `char`는 부호 없는 16비트 UTF-16 코드 유닛 하나를 담는다. `A`(`U+0041`)는 코드 유닛 `0041` 하나로 표현하고, 보충 평면의 문자 `😀`(`U+1F600`)는
@@ -56,9 +53,6 @@ Unicode code points: 4
 Extended grapheme clusters: 3
 ```
 
-**공식
-문서** [Java 21 JLS §4.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2) · [Unicode 18.0 §3.8–3.9](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [Java 21 String.length](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#length()) · [Java 21 String.codePoints](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#codePoints()) · [Unicode UAX #29 §3](https://www.unicode.org/reports/tr29/tr29-49.html#Grapheme_Cluster_Boundaries) · [Java 21 String.charAt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#charAt(int)) · [Java 21 Pattern의 Unicode 지원](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html#unicode) · [Java 21 소스 파일 실행 모드](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html#using-source-file-mode-to-launch-single-file-source-code-programs)
-
 ## 3. Unicode
 
 Unicode는 여러 문자 체계의 문자를 공통 코드 공간에서 다룬다. 코드 포인트는 `U+0000`부터 `U+10FFFF`까지의 수치를 말한다. 이 범위에는 문자에 배정된 위치와 아직 배정되지 않은 위치,
@@ -75,5 +69,5 @@ Unicode 스칼라 값은 전체 코드 포인트 중 `U+D800`부터 `U+DFFF`까�
 정준 동등하고 기본 분할 규칙에서 각각 확장 자소 군집 하나를 이룬다. `String.equals()`는 시퀀스를 그대로 비교하므로, 이 두 표현을 같은 값으로 비교해야 한다면 양쪽을 같은 정규화 형식으로 변환한 뒤
 비교할 수 있다.
 
-**공식
-문서** [Unicode 18.0 §3.4, §3.9](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [Unicode UAX #15 §1.1–1.2](https://www.unicode.org/reports/tr15/tr15-58.html#Canon_Compat_Equivalence) · [Java 21 Character](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Character.html) · [Unicode UAX #29 §3.1.1](https://www.unicode.org/reports/tr29/tr29-49.html#Grapheme_Cluster_Boundary_Rules) · [Java 21 String.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equals(java.lang.Object)) · [Java 21 Normalizer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/Normalizer.html)
+> **공식
+> 문서** [Unicode 기술 소개](https://www.unicode.org/standard/principles.html) · [Java 21 Charset](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html) · [RFC 20 ASCII 코드표](https://www.rfc-editor.org/rfc/rfc20.html) · [Unicode ISO-8859-1 매핑표](https://www.unicode.org/Public/MAPPINGS/ISO8859/8859-1.TXT) · [Microsoft Windows-1252 매핑표](https://www.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WINDOWS/CP1252.TXT) · [Microsoft 코드 페이지](https://learn.microsoft.com/en-us/globalization/encoding/code-pages) · [Unicode 18.0 §23.1](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-23/) · [Java 21 JLS §4.2](https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html#jls-4.2) · [Unicode 18.0 §3.8–3.9](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [Java 21 String.length](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#length()) · [Java 21 String.codePoints](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#codePoints()) · [Unicode UAX #29 §3](https://www.unicode.org/reports/tr29/tr29-49.html#Grapheme_Cluster_Boundaries) · [Java 21 String.charAt](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#charAt(int)) · [Java 21 Pattern의 Unicode 지원](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/regex/Pattern.html#unicode) · [Java 21 소스 파일 실행 모드](https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html#using-source-file-mode-to-launch-single-file-source-code-programs) · [Unicode 18.0 §3.4, §3.9](https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-3/) · [Unicode UAX #15 §1.1–1.2](https://www.unicode.org/reports/tr15/tr15-58.html#Canon_Compat_Equivalence) · [Java 21 Character](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Character.html) · [Unicode UAX #29 §3.1.1](https://www.unicode.org/reports/tr29/tr29-49.html#Grapheme_Cluster_Boundary_Rules) · [Java 21 String.equals](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equals(java.lang.Object)) · [Java 21 Normalizer](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/Normalizer.html)

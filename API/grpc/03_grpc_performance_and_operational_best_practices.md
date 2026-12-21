@@ -1,6 +1,6 @@
 # gRPC Performance and Operational Best Practices
 
-[gRPC 2번 문서의 재고 서비스](02_grpc_unary_and_streaming_rpc_patterns.md)를 기준으로, 호출 지연을 측정하고 스트리밍 부하를 제어하는 방법을 정리한다. 이어서 여러 서버에
+gRPC 재고 서비스를 기준으로, 호출 지연을 측정하고 스트리밍 부하를 제어하는 방법을 정리한다. 이어서 여러 서버에
 호출을 분산하고, 배포 시 진행 중인 호출을 정리하는 방법을 다룬다.
 
 ## 1. 성능 측정과 최적화
@@ -16,9 +16,6 @@
 
 ![첫 호출에서 이름 해석과 연결 설정을 따로 확인한다. 전체 호출 시간과 개별 시도 시간, 서버 쪽 호출 시간은 포함 범위가 서로 다르므로 압축된 메시지 크기와 함께 비교한다.](image/03_grpc_performance_measurement_boundaries.png)
 
-**공식
-문서** [gRPC 성능 가이드](https://grpc.io/docs/guides/performance/) · [압축](https://grpc.io/docs/guides/compression/) · [OpenTelemetry 지표](https://grpc.io/docs/guides/opentelemetry-metrics/)
-
 ## 2. 흐름 제어와 인터셉터
 
 **흐름 제어**는 수신자가 감당할 수 있는 속도로 메시지를 전달하는 데 쓰인다. 스트리밍에서 상대가 읽는 속도가 느리면 런타임의 쓰기가 대기할 수 있다. 쓰기가 반환됐더라도 상대 서버의 업무 처리가 끝났는지는
@@ -32,9 +29,6 @@
 인증에서 거절된 요청도 집계할 수 있다. 인터셉터가 실행되는 순서와 공유하는 가변 상태는 사용하는 언어의 API를 기준으로 확인한다.
 
 ![송신 앱 큐의 용량 정책과 gRPC 런타임의 전송 여유를 구분하고, 읽기가 늦을 때 전송 여유가 제한되는 관계를 보여주는 그림](image/03_grpc_stream_flow_control_and_bounded_queue.png)
-
-**공식
-문서** [흐름 제어](https://grpc.io/docs/guides/flow-control/) · [인터셉터와 실행 순서](https://grpc.io/docs/guides/interceptors/) · [HTTP/2 흐름 제어](https://www.rfc-editor.org/rfc/rfc9113.html#name-flow-control)
 
 ## 3. 로드 밸런싱과 서버 Reflection
 
@@ -67,9 +61,6 @@ grpcurl -plaintext 127.0.0.1:50051 describe inventory.sync.v1.InventoryService
 프록시 뒤에서 Reflection을 사용할 때는 애플리케이션 메서드와 함께 Reflection RPC도 해당 서버로 전달한다. 운영 환경에서는 스키마 조회가 필요한 사용자와 네트워크 범위에 맞게 접근을 설정한다.
 
 ![이름 해석기가 개별 백엔드 주소를 주고 round_robin 정책이 새 RPC의 대상을 선택하며, 이미 열린 WatchStock 스트림은 원래 서버에 남는 그림](image/03_grpc_resolver_balancer_and_stream_affinity.png)
-
-**공식
-문서** [gRPC 로드 밸런싱 정책](https://grpc.io/docs/guides/custom-load-balancing/) · [Service Config](https://grpc.io/docs/guides/service-config/) · [Reflection](https://grpc.io/docs/guides/reflection/) · [grpcurl](https://github.com/fullstorydev/grpcurl) · [gRPC 스트림 성능](https://grpc.io/docs/guides/performance/)
 
 ## 4. Graceful Shutdown과 Request Hedging
 
@@ -112,5 +103,5 @@ Request Hedging은 첫 호출이 느릴 때 기존 호출이 끝나기 전에 �
 
 ![GetStock의 첫 응답이 50ms 안에 오지 않으면 공통 300ms 기한 안에서 추가 시도를 시작할 수 있고, 처음 성공한 응답을 사용하며 남은 시도를 취소하는 예시](image/03_grpc_hedging_shared_deadline_timeline.png)
 
-**공식
-문서** [gRPC Graceful Shutdown](https://grpc.io/docs/guides/server-graceful-stop/) · [gRPC 취소와 서버 처리](https://grpc.io/docs/guides/cancellation/) · [Request Hedging](https://grpc.io/docs/guides/request-hedging/) · [gRPC Retry 및 Hedging 설계](https://github.com/grpc/proposal/blob/master/A6-client-retries.md)
+> **공식
+> 문서** [gRPC 성능 가이드](https://grpc.io/docs/guides/performance/) · [압축](https://grpc.io/docs/guides/compression/) · [OpenTelemetry 지표](https://grpc.io/docs/guides/opentelemetry-metrics/) · [흐름 제어](https://grpc.io/docs/guides/flow-control/) · [인터셉터와 실행 순서](https://grpc.io/docs/guides/interceptors/) · [HTTP/2 흐름 제어](https://www.rfc-editor.org/rfc/rfc9113.html#name-flow-control) · [gRPC 로드 밸런싱 정책](https://grpc.io/docs/guides/custom-load-balancing/) · [Service Config](https://grpc.io/docs/guides/service-config/) · [Reflection](https://grpc.io/docs/guides/reflection/) · [grpcurl](https://github.com/fullstorydev/grpcurl) · [gRPC 스트림 성능](https://grpc.io/docs/guides/performance/) · [gRPC Graceful Shutdown](https://grpc.io/docs/guides/server-graceful-stop/) · [gRPC 취소와 서버 처리](https://grpc.io/docs/guides/cancellation/) · [Request Hedging](https://grpc.io/docs/guides/request-hedging/) · [gRPC Retry 및 Hedging 설계](https://github.com/grpc/proposal/blob/master/A6-client-retries.md)

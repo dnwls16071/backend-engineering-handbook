@@ -227,3 +227,6 @@
 
 - [Martin Fowler — Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html): 이벤트 기반 상태 변경, 재구성, 과거 시점 조회와 외부 연동 문제를 설명한다.
 - [Microsoft — Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing): 쓰기 흐름, 동시성 제어, 스냅숏과 프로젝션, 운영상 고려사항을 설명한다.
+
+> **공식
+> 문서** [Microsoft Event Sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) · [Microsoft — Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)

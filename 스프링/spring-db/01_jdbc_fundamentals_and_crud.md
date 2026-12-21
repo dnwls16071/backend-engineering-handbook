@@ -17,9 +17,6 @@ Spring의 `JdbcTemplate`은 JDBC 작업의 자원 정리와 예외 변환을 맡
 
 ![DriverManager가 JDBC URL을 처리할 드라이버를 선택하고 드라이버가 연 데이터베이스 연결을 애플리케이션에 돌려주는 흐름](image/01_jdbc_driver_connection_sequence.png)
 
-**공식
-문서** [Java 17 · DriverManager](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/DriverManager.html) · [Java 17 · Connection](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html) · [Spring Framework 6.2 · JDBC Core](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring Boot 3.5 · SQL Databases](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html)
-
 ## 2. 예제 테이블과 CRUD 방식
 
 아래 계좌 테이블을 다섯 문서에서 사용한다. Java 런타임에 H2 JDBC 드라이버를 추가하면 `jdbc:h2:mem:accounts;DB_CLOSE_DELAY=-1`로 같은 JVM 내의 메모리 데이터베이스를 열
@@ -44,9 +41,6 @@ CREATE TABLE account (
 고를 때는 허용된 SQL 조각 중에서 선택한다.
 
 ![계좌 예제에서 PreparedStatement에 값을 바인딩하고 조회는 결과 집합을, 등록·수정·삭제는 영향 행 수를 받는 흐름](image/01_account_crud_statement_sequence.png)
-
-**공식
-문서** [H2 · In-Memory Databases](https://h2database.com/html/features.html#in_memory_databases) · [Java 17 · PreparedStatement](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/PreparedStatement.html)
 
 ## 3. 조회와 자원 해제
 
@@ -86,7 +80,7 @@ public class JdbcAccountLookup {
 }
 ```
 
-연결을 여는 방법을 저장소 외부로 옮기면 같은 SQL 코드에 [DataSource와 커넥션 풀](02_connection_pooling_and_data_sources.md)을 적용할 수 있다.
+연결을 여는 방법을 저장소 외부로 옮기면 같은 SQL 코드에 DataSource와 커넥션 풀을 적용할 수 있다.
 
-**공식
-문서** [Java 17 · ResultSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html) · [Java 17 · Connection](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html)
+> **공식
+> 문서** [Java 17 · DriverManager](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/DriverManager.html) · [Java 17 · Connection](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/Connection.html) · [Spring Framework 6.2 · JDBC Core](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring Boot 3.5 · SQL Databases](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html) · [H2 · In-Memory Databases](https://h2database.com/html/features.html#in_memory_databases) · [Java 17 · PreparedStatement](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/PreparedStatement.html) · [Java 17 · ResultSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.sql/java/sql/ResultSet.html)
