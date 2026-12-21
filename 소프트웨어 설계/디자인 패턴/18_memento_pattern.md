@@ -35,10 +35,10 @@ public class MementoExample {
 		}
 
 		void restore(Checkpoint checkpoint) {
-			if (!(checkpoint instanceof Snapshot snapshot) || snapshot.owner != owner) {
+			if (!(checkpoint instanceof Snapshot(Object owner1, List<String> lines1)) || owner1 != owner) {
 				throw new IllegalArgumentException("Checkpoint belongs to another editor");
 			}
-			lines = new ArrayList<>(snapshot.lines);
+			lines = new ArrayList<>(lines1);
 		}
 
 		List<String> lines() {
