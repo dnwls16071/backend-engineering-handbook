@@ -43,4 +43,5 @@ DB가 ID를 생성한다면 ID가 없는 서로 다른 두 객체를 같다고 �
 검증에서는 신규 객체 둘, 같은 ID를 다른 영속성 컨텍스트에서 읽은 객체, 프록시와 실제 객체, 영속화 전후 컬렉션 조회를 각각 다룬다.
 
 > **공식
+>
 > 문서** [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/) · [Hibernate · Natural IDs](https://docs.hibernate.org/stable/orm/introduction/html_single/) · [Jakarta Persistence 3.2 · Entity와 XML mapping](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2) · [Jakarta Persistence 3.2](https://jakarta.ee/specifications/persistence/3.2/jakarta-persistence-spec-3.2) · [Hibernate ORM](https://docs.hibernate.org/stable/orm/introduction/html_single/) · [Hibernate · Entity equality](https://docs.hibernate.org/stable/orm/introduction/html_single/) · [Java Object 계약](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html)

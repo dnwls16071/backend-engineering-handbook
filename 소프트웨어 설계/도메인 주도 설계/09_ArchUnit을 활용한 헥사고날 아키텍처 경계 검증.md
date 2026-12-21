@@ -51,4 +51,5 @@ var noComponentCycles = SlicesRuleDefinition.slices()
 근거 · [ArchUnit 슬라이스](https://www.archunit.org/userguide/html/000_Index.html#_slices) · [ArchUnit 의존성 표현](https://www.archunit.org/userguide/html/000_Index.html#_the_core_api) · [Spring 컴포넌트](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)
 
 > **공식
+>
 > 문서** [Spring Component Javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/stereotype/Component.html) · [Spring Classpath Scanning](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html) · [Instancio User Guide · Seed](https://www.instancio.org/user-guide/#seed) · [ArchUnit · Slices](https://www.archunit.org/userguide/html/000_Index.html#_slices) · [ArchUnit 슬라이스](https://www.archunit.org/userguide/html/000_Index.html#_slices) · [ArchUnit 의존성 표현](https://www.archunit.org/userguide/html/000_Index.html#_the_core_api) · [Spring 컴포넌트](https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html)
