@@ -5,7 +5,7 @@ docs_dir: .pages-docs
 site_dir: .pages-site
 theme:
   name: material
-  custom_dir: overrides
+  custom_dir: site-templates
   language: ko
   icon:
     logo: material/book-open-page-variant-outline
@@ -30,7 +30,7 @@ theme:
     - search.suggest
     - search.highlight
 extra_css:
-  - stylesheets/handbook.css
+  - site-styles/handbook.css
 plugins:
   - search:
       lang:

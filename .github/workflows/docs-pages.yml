@@ -40,7 +40,7 @@ jobs:
               source = Path(name)
               if source == Path("README.md"):
                   target = docs_dir / "index.md"
-              elif source == Path("stylesheets/handbook.css"):
+              elif source == Path("site-styles/handbook.css"):
                   target = docs_dir / source
               elif (
                   len(source.parts) > 1
