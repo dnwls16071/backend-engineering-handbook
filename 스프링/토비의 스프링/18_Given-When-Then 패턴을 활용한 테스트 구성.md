@@ -16,6 +16,4 @@
 반환값이나 상태 변화처럼 호출자가 관찰하는 결과를 먼저 단언한다. 외부 발행이 계약에 포함될 때는 호출 횟수나 전달 대상을 추가로
 검증한다. [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html) · [Martin Fowler · Given When Then](https://martinfowler.com/bliki/GivenWhenThen.html)
 
-> **공식
->
-> 문서** [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Java 21 BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)
+> **공식 문서** [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Java 21 BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)

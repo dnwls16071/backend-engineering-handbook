@@ -38,6 +38,4 @@ Writer의 풀이나 I/O를 차지해 결제에 영향을 주면 두 경로를 �
 예를 들어 관측 기간이 2분이고 Writer의 Lock 대기만 확인했다면, 그 사실과 Reader·애플리케이션 풀에서 아직 얻지 못한 자료를 함께 보고한다. 다음 관측 창과 필요한 데이터 소스를 지정한다. 정상
 여부를 판단하려면 기준선과 충분한 관측 범위가 필요하다.
 
-> **공식
->
-> 문서** [Aurora DB Load](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html) · [Aurora Lock:transactionid](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/apg-waits.locktransactionid.html) · [AWS Aurora PostgreSQL 행 락 대기](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/apg-waits.locktransactionid.html) · [AWS DB Load와 활성 세션](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html)
+> **공식 문서** [Aurora DB Load](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html) · [Aurora Lock:transactionid](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/apg-waits.locktransactionid.html) · [AWS Aurora PostgreSQL 행 락 대기](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/apg-waits.locktransactionid.html) · [AWS DB Load와 활성 세션](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html)

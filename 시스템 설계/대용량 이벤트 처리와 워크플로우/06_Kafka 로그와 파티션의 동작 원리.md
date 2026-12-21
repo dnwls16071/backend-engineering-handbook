@@ -14,6 +14,4 @@ Kafka 토픽의 각 파티션은 오프셋이 붙은 로그다. 브로커는 파
 리더 장애와 재전송 뒤에도 필요한 이벤트를 읽을 수 있도록 복제 수·ISR 설정과 보존 기간을 검토한다. 소비 오프셋과 로그 보존은 별개여서 오랫동안 뒤처진 소비자는 필요한 구간을 다시 읽을 수 있는지 확인해야
 한다.
 
-> **공식
->
-> 문서** [Apache Kafka 4.3 · Introduction](https://kafka.apache.org/43/getting-started/introduction/) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
+> **공식 문서** [Apache Kafka 4.3 · Introduction](https://kafka.apache.org/43/getting-started/introduction/) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)

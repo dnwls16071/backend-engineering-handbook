@@ -31,6 +31,4 @@ SQL 실습 환경은 MySQL 8.4다.
    무효화 기준을
    정한다.
 
-> **공식
->
-> 문서** [JOIN](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [Foreign Key Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL Optimization](https://dev.mysql.com/doc/refman/8.4/en/optimization.html) · [EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL Replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html)
+> **공식 문서** [JOIN](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [트랜잭션 제어](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [CREATE TABLE](https://dev.mysql.com/doc/refman/8.4/en/create-table.html) · [Foreign Key Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL Optimization](https://dev.mysql.com/doc/refman/8.4/en/optimization.html) · [EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL Replication](https://dev.mysql.com/doc/refman/8.4/en/replication.html)

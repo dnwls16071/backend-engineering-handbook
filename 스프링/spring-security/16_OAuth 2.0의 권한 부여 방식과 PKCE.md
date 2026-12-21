@@ -28,6 +28,4 @@
 
 리프레시 토큰은 필요한 범위와 기간으로 발급한다. 공개 클라이언트에 발급하는 경우 인가 서버는 토큰 회전이나 발신자 제약을 적용해 재사용을 탐지하거나 제한한다.
 
-> **공식
->
-> 문서** [RFC 6749 · Authorization Grants](https://www.rfc-editor.org/rfc/rfc6749.html#section-4) · [RFC 9700 · OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html) · [RFC 7636 · PKCE](https://www.rfc-editor.org/rfc/rfc7636.html) · [RFC 9700 · 보호 조치](https://www.rfc-editor.org/rfc/rfc9700.html) · [RFC 9700 · Refresh Token Protection](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14)
+> **공식 문서** [RFC 6749 · Authorization Grants](https://www.rfc-editor.org/rfc/rfc6749.html#section-4) · [RFC 9700 · OAuth 2.0 Security Best Current Practice](https://www.rfc-editor.org/rfc/rfc9700.html) · [RFC 7636 · PKCE](https://www.rfc-editor.org/rfc/rfc7636.html) · [RFC 9700 · 보호 조치](https://www.rfc-editor.org/rfc/rfc9700.html) · [RFC 9700 · Refresh Token Protection](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14)

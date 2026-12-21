@@ -33,6 +33,4 @@ docker compose -p stablepay-lab stop worker
 docker compose -p stablepay-lab start worker
 ```
 
-> **공식
->
-> 문서** [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Docker 포트 공개](https://docs.docker.com/engine/network/port-publishing/#publishing-ports) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [Docker Compose 시작 순서](https://docs.docker.com/compose/how-tos/startup-order/) · [Ethereum eth_chainId](https://ethereum.org/developers/docs/apis/json-rpc/#eth-chainid) · [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+> **공식 문서** [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Docker 포트 공개](https://docs.docker.com/engine/network/port-publishing/#publishing-ports) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [Docker Compose 시작 순서](https://docs.docker.com/compose/how-tos/startup-order/) · [Ethereum eth_chainId](https://ethereum.org/developers/docs/apis/json-rpc/#eth-chainid) · [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

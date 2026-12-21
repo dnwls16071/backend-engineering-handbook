@@ -42,6 +42,4 @@ WHERE tenant_id = 42
 
 ![제약과 보관 운영 · 모든 유일 키가 파티션 키 열을 포함하는지 검토. 파티션 관리 DDL 적용 전에 범위와 복구 계획을 확인.](image/47_check_partition_key_constraints_before_retention_ddl.png)
 
-> **공식
->
-> 문서** [MySQL 파티셔닝 개요](https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html) · [파티션 프루닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [RANGE COLUMNS 파티셔닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html) · [MySQL EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [파티션 키와 유일 키 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-partitioning-keys-unique-keys.html) · [파티셔닝과 스토리지 엔진 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-storage-engines.html) · [MySQL 파티션 관리](https://dev.mysql.com/doc/refman/8.4/en/partitioning-management-range-list.html)
+> **공식 문서** [MySQL 파티셔닝 개요](https://dev.mysql.com/doc/refman/8.4/en/partitioning-overview.html) · [파티션 프루닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-pruning.html) · [RANGE COLUMNS 파티셔닝](https://dev.mysql.com/doc/refman/8.4/en/partitioning-columns-range.html) · [MySQL EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [파티션 키와 유일 키 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-partitioning-keys-unique-keys.html) · [파티셔닝과 스토리지 엔진 제약](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-storage-engines.html) · [MySQL 파티션 관리](https://dev.mysql.com/doc/refman/8.4/en/partitioning-management-range-list.html)

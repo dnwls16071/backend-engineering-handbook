@@ -55,6 +55,4 @@ Spring MVC에서는 `@ControllerAdvice`와 `ProblemDetail`로 오류 응답을 �
 작동하는지 확인한다. 도메인 테스트는 회원 행동 자체에 집중한다. 아키텍처 테스트는 웹 어댑터가 저장소 구현을 직접 참조하는 구조처럼 동작 테스트만으로 드러나지 않는 의존성을
 검증한다.
 
-> **공식
->
-> 문서** [Spring MVC Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) · [Spring MVC Error Responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) · [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring MVC 입력 검증](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) · [Spring MVC 오류 응답](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) · [Spring MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html)
+> **공식 문서** [Spring MVC Validation](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) · [Spring MVC Error Responses](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) · [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring MVC 입력 검증](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) · [Spring MVC 오류 응답](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) · [Spring MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html)

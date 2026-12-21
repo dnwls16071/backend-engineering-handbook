@@ -24,6 +24,4 @@
 루브릭과 모델 설정을 함께
 남긴다. [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685)
 
-> **공식
->
-> 문서** [NIST · TREC Overview](https://trec.nist.gov/overview.html) · [pytest · Parametrize](https://docs.pytest.org/en/stable/how-to/parametrize.html) · [scikit-learn · Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html)
+> **공식 문서** [NIST · TREC Overview](https://trec.nist.gov/overview.html) · [pytest · Parametrize](https://docs.pytest.org/en/stable/how-to/parametrize.html) · [scikit-learn · Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html)

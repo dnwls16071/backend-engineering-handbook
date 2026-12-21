@@ -12,6 +12,4 @@ Kafka는 이벤트를 토픽의 파티션에 기록한다. 각 서비스는 자�
 멱등 프로듀서는 구성 조건하에 프로듀서 재시도에 의한 로그 중복을 줄인다. Kafka 트랜잭션은 Kafka 출력과 Kafka 오프셋을 하나로 묶을 수 있다. 외부 DB 변경은 별도 경계이므로 이 예는 DB 로컬
 트랜잭션에 멱등 기록을 둔다.
 
-> **공식
->
-> 문서** [Apache Kafka 4.2 · Introduction](https://kafka.apache.org/42/getting-started/introduction/) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/) · [Apache Kafka 4.2 · Producer Configs](https://kafka.apache.org/42/configuration/producer-configs/) · [Apache Kafka 4.2 · Consumer Configs](https://kafka.apache.org/42/configuration/consumer-configs/) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+> **공식 문서** [Apache Kafka 4.2 · Introduction](https://kafka.apache.org/42/getting-started/introduction/) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/) · [Apache Kafka 4.2 · Producer Configs](https://kafka.apache.org/42/configuration/producer-configs/) · [Apache Kafka 4.2 · Consumer Configs](https://kafka.apache.org/42/configuration/consumer-configs/) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

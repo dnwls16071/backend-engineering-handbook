@@ -14,6 +14,4 @@ JdbcTemplate은 SQL과 매개변수, 결과 매핑을 받으며 연결과 예외
 하나의 로컬 트랜잭션으로 자동 결합되지
 않는다.
 
-> **공식
->
-> 문서** [Spring 6.2 JdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring 6.2 Managing Connections](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html) · [Spring 6.2 Resource Synchronization](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/tx-resource-synchronization.html) · [Java 21 JDBC Connection](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html)
+> **공식 문서** [Spring 6.2 JdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring 6.2 Managing Connections](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/connections.html) · [Spring 6.2 Resource Synchronization](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/tx-resource-synchronization.html) · [Java 21 JDBC Connection](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/java/sql/Connection.html)

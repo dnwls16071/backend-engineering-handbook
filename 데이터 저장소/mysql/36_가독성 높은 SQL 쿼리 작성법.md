@@ -38,6 +38,4 @@ ORDER BY paid_order_count DESC, customer_id;
 
 ![리팩터링 전후를 비교한다 · 괄호와 열 별칭으로 조건과 행의 단위를 드러냄. 행 수·중복·NULL 의미 및 실측 비용을 변경 전후 대조.](image/36_validate_semantics_and_plan_after_sql_refactor.png)
 
-> **공식
->
-> 문서** [MySQL WITH 구문](https://dev.mysql.com/doc/refman/8.4/en/with.html) · [CTE 병합과 구체화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [COUNT 집계](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [MySQL 연산자 우선순위](https://dev.mysql.com/doc/refman/8.4/en/operator-precedence.html) · [MySQL 파생 테이블과 CTE 최적화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+> **공식 문서** [MySQL WITH 구문](https://dev.mysql.com/doc/refman/8.4/en/with.html) · [CTE 병합과 구체화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [COUNT 집계](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [MySQL 연산자 우선순위](https://dev.mysql.com/doc/refman/8.4/en/operator-precedence.html) · [MySQL 파생 테이블과 CTE 최적화](https://dev.mysql.com/doc/refman/8.4/en/derived-table-optimization.html) · [MySQL EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html)

@@ -50,6 +50,4 @@ curl -fsS "$ES_URL/_cluster/health/es-shard-lab?pretty"
 
 ![노드 한 대와 두 대에서 프라이머리와 레플리카의 배치 비교](image/01_elasticsearch_primary_replica_allocation.png)
 
-> **공식
->
-> 문서** [Elastic Stack](https://www.elastic.co/elastic-stack/) · [Docker 설치](https://docs.docker.com/get-docker/) · [Elastic Docker 설치](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-docker-basic) · [Docker 포트 게시](https://docs.docker.com/engine/network/port-publishing/) · [Docker 볼륨](https://docs.docker.com/engine/storage/volumes/) · [Elastic 샤드와 레플리카](https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards) · [클러스터 상태 진단](https://www.elastic.co/docs/troubleshoot/elasticsearch/red-yellow-cluster-status)
+> **공식 문서** [Elastic Stack](https://www.elastic.co/elastic-stack/) · [Docker 설치](https://docs.docker.com/get-docker/) · [Elastic Docker 설치](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-docker-basic) · [Docker 포트 게시](https://docs.docker.com/engine/network/port-publishing/) · [Docker 볼륨](https://docs.docker.com/engine/storage/volumes/) · [Elastic 샤드와 레플리카](https://www.elastic.co/docs/deploy-manage/distributed-architecture/clusters-nodes-shards) · [클러스터 상태 진단](https://www.elastic.co/docs/troubleshoot/elasticsearch/red-yellow-cluster-status)

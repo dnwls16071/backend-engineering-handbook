@@ -48,6 +48,4 @@ status.md 기록 예시
 다음 | 두 브라우저에서 새 글이 한 번만 표시되는지 확인
 ```
 
-> **공식
->
-> 문서** [GitHub PRD 스킬](https://github.com/github/awesome-copilot/blob/main/skills/prd/SKILL.md) · [Figma MCP 도구](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/) · [프레임 링크로 조회하기](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/#example-get-design-context) · [OpenAI 스킬 작성 가이드](https://developers.openai.com/plugins/build/skills) · [Agent Skills 명세](https://agentskills.io/specification)
+> **공식 문서** [GitHub PRD 스킬](https://github.com/github/awesome-copilot/blob/main/skills/prd/SKILL.md) · [Figma MCP 도구](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/) · [프레임 링크로 조회하기](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/#example-get-design-context) · [OpenAI 스킬 작성 가이드](https://developers.openai.com/plugins/build/skills) · [Agent Skills 명세](https://agentskills.io/specification)

@@ -12,6 +12,4 @@ Pending은 접수 이후 진행 중이거나 참가자 결과가 아직 확인�
 오래된 예약은 조사 신호로 사용한다. 참가자가 스스로 예약을 풀려면 지연된 Confirm을 안전하게 막는 별도 규칙이 필요하다. 자동 복구가 안 되는 건은 주문 ID, 분기 키, 예약 수량, 최종 시도를 남겨 대사와
 수동 복구에 사용한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
-> **공식
->
-> 문서** [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+> **공식 문서** [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

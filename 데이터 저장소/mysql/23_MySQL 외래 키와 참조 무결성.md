@@ -69,6 +69,4 @@ JOIN은 오른쪽 입력이 비었을 때도 왼쪽 행을 보존한다. 일반 
 
 ![외래 키를 적용할 경계 · 부모와 자식이 같은 DB 경계에서 갱신되는지 확인. DB 경계를 넘는 참조에는 별도 무결성 검증과 정리 절차를 둠.](image/23_choose_foreign_key_boundaries_and_partition_limits.png)
 
-> **공식
->
-> 문서** [MySQL FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [외래 키 규칙](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes) · [MySQL JOIN Syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [WHERE Clause Optimization](https://dev.mysql.com/doc/refman/8.4/en/where-optimization.html) · [Partitioning Limitations Relating to Storage Engines](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-storage-engines.html)
+> **공식 문서** [MySQL FOREIGN KEY Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [외래 키 규칙](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL 유일 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html#unique-indexes) · [MySQL JOIN Syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [WHERE Clause Optimization](https://dev.mysql.com/doc/refman/8.4/en/where-optimization.html) · [Partitioning Limitations Relating to Storage Engines](https://dev.mysql.com/doc/refman/8.4/en/partitioning-limitations-storage-engines.html)

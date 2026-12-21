@@ -178,6 +178,4 @@ curl -G http://localhost:8080/api/tools/weather \
 
 ![WeatherChat이 등록한 콜백을 Advisor로 연결하고 테스트가 모델의 도구 선택과 잘못된 도시 및 원격 타임아웃을 확인하는 흐름](image/08_weather_tool_callback_and_failure_tests.png)
 
-> **공식
->
-> 문서** [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [Open-Meteo Forecast API](https://open-meteo.com/en/docs) · [Spring AI · Tool Calling](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc)
+> **공식 문서** [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [Open-Meteo Forecast API](https://open-meteo.com/en/docs) · [Spring AI · Tool Calling](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/tools.adoc)

@@ -70,6 +70,4 @@ TTL lab:search:daily:2026-11-20
 
 ![같은 시간대의 날짜로 랭킹 키를 만들고 MULTI EXEC에서 점수 증가와 최초 TTL 설정을 함께 실행하는 흐름](image/06_partition_rankings_by_day_with_ttl.png)
 
-> **공식
->
-> 문서** [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZADD](https://redis.io/docs/latest/commands/zadd/) · [ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [ZRANGE의 순위 범위와 REV 동작](https://redis.io/docs/latest/commands/zrange/) · [EXPIRE와 NX 옵션](https://redis.io/docs/latest/commands/expire/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/)
+> **공식 문서** [Redis Sorted Sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [ZADD](https://redis.io/docs/latest/commands/zadd/) · [ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [ZRANGE의 순위 범위와 REV 동작](https://redis.io/docs/latest/commands/zrange/) · [EXPIRE와 NX 옵션](https://redis.io/docs/latest/commands/expire/) · [Redis 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/)

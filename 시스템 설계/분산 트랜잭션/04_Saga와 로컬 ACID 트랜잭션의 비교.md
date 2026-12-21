@@ -16,6 +16,4 @@
 
 주문 요청을 접수한 응답과 주문 자체가 확정된 응답을 구분한다. 진행 중과 보상 중 상태를 제공하고, 서비스 간 불변식은 중간 상태와 완료 상태를 별도로 검증한다.
 
-> **공식
->
-> 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)
+> **공식 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)

@@ -29,6 +29,4 @@ assert row["metadatas"][0]["topic"] == "shipping"
 신규 삽입과 갱신을 구분한다. 재실행 때 같은 ID를 최신 값으로 수렴시키는 인제스트에는 upsert를 사용하고, 처리 기록에는 원문 버전과 색인 결과를 함께
 남긴다.
 
-> **공식
->
-> 문서** [Chroma · Adding Data](https://docs.trychroma.com/docs/collections/add-data) · [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval) · [Chroma · Updating Data](https://docs.trychroma.com/docs/collections/update-data)
+> **공식 문서** [Chroma · Adding Data](https://docs.trychroma.com/docs/collections/add-data) · [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [LangChain · Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval) · [Chroma · Updating Data](https://docs.trychroma.com/docs/collections/update-data)

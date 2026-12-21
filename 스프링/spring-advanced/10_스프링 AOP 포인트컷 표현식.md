@@ -47,6 +47,4 @@ Spring AOP 포인트컷은 `call`, `get`, `set`처럼 AspectJ의 다른 조인 �
 
 ![JDK 프록시에서는 this가 인터페이스를 구현한 프록시를 보고 target은 실제 구현을 보며 클래스 프록시에서는 this의 타입 결과가 달라지는 비교](image/10_pointcut_this_and_target_type_checks.png)
 
-> **공식
->
-> 문서** [Spring Framework 6.2 · 포인트컷 선언](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html) · [Spring Framework 6.2 · 지원 지시자와 예제](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html) · [Spring Framework 6.2 · 어드바이스 매개변수 바인딩](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html) · [Spring Framework 6.2 · 지시자 지원 범위](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html) · [Spring Framework 6.2 · 프록시 타입](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html)
+> **공식 문서** [Spring Framework 6.2 · 포인트컷 선언](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html) · [Spring Framework 6.2 · 지원 지시자와 예제](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html) · [Spring Framework 6.2 · 어드바이스 매개변수 바인딩](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/advice.html) · [Spring Framework 6.2 · 지시자 지원 범위](https://docs.spring.io/spring-framework/reference/6.2/core/aop/ataspectj/pointcuts.html) · [Spring Framework 6.2 · 프록시 타입](https://docs.spring.io/spring-framework/reference/6.2/core/aop/proxying.html)

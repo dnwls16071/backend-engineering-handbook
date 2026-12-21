@@ -34,6 +34,4 @@ SELECT net_price(100.00, 0.1500); -- 85.00
 
 ![행마다 호출하는 비용 · WHERE에서 행마다 저장 함수를 평가하는 계획 확인. 계산 열 인덱스의 사용 가능 여부와 실제 읽은 행 수 비교.](image/29_move_repeated_price_calculation_to_generated_index.png)
 
-> **공식
->
-> 문서** [CREATE FUNCTION과 CREATE PROCEDURE](https://dev.mysql.com/doc/refman/8.4/en/create-procedure.html) · [MySQL 저장 프로그램 제약](https://dev.mysql.com/doc/refman/8.4/en/stored-program-restrictions.html) · [MySQL 함수 특성](https://dev.mysql.com/doc/refman/8.4/en/create-procedure.html) · [저장 프로그램의 바이너리 로깅](https://dev.mysql.com/doc/refman/8.4/en/stored-programs-logging.html) · [생성 컬럼 표현식 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html) · [Generated Column Index Optimization](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html)
+> **공식 문서** [CREATE FUNCTION과 CREATE PROCEDURE](https://dev.mysql.com/doc/refman/8.4/en/create-procedure.html) · [MySQL 저장 프로그램 제약](https://dev.mysql.com/doc/refman/8.4/en/stored-program-restrictions.html) · [MySQL 함수 특성](https://dev.mysql.com/doc/refman/8.4/en/create-procedure.html) · [저장 프로그램의 바이너리 로깅](https://dev.mysql.com/doc/refman/8.4/en/stored-programs-logging.html) · [생성 컬럼 표현식 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html) · [Generated Column Index Optimization](https://dev.mysql.com/doc/refman/8.4/en/generated-column-index-optimizations.html)

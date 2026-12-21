@@ -138,6 +138,4 @@ Kafka 4.3.2에서 기존 줄과 나중에 추가한 줄이 같은 파티션에 �
 
 ![이미 있는 줄과 나중에 추가한 줄을 확인한다 · 기존 줄이 있는 파일에서 발행 시작. 소비 CLI 출력에서 발행 범위 확인.](image/23_existing_lines_and_appended_events.png)
 
-> **공식
->
-> 문서** [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [JDK 17 · RandomAccessFile](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/RandomAccessFile.html) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)
+> **공식 문서** [Apache Kafka · KafkaProducer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [JDK 17 · RandomAccessFile](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/RandomAccessFile.html) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Basic Kafka Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/)

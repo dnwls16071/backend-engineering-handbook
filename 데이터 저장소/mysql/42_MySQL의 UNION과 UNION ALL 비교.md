@@ -48,6 +48,4 @@ LIMIT 20;
 
 ![결과가 같은 범위에서 실행 비용을 줄인다 · UNION 변경 후보의 각 입력과 서로 겹치는 행을 확인. 실제 읽은 행 수와 정렬·임시 테이블 비용을 확인.](image/42_validate_rows_and_multiplicity_before_union_all.png)
 
-> **공식
->
-> 문서** [MySQL 8.4 집합 연산](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [MySQL 집합 연산의 결과 열](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [MySQL 문자 집합 변환](https://dev.mysql.com/doc/refman/8.4/en/cast-functions.html) · [MySQL의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/problems-with-null.html) · [MySQL 내부 임시 테이블](https://dev.mysql.com/doc/refman/8.4/en/internal-temporary-tables.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+> **공식 문서** [MySQL 8.4 집합 연산](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [MySQL 집합 연산의 결과 열](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [MySQL 문자 집합 변환](https://dev.mysql.com/doc/refman/8.4/en/cast-functions.html) · [MySQL의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/problems-with-null.html) · [MySQL 내부 임시 테이블](https://dev.mysql.com/doc/refman/8.4/en/internal-temporary-tables.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)

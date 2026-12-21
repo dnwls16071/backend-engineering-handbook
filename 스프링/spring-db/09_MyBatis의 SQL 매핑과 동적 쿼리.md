@@ -88,6 +88,4 @@ public record CatalogItem(long id, String name, long priceCents, int stock) {
 
 MyBatis-Spring에서 매퍼를 사용하면 Spring이 `SqlSession`의 생명주기와 트랜잭션을 관리한다. 매니저와 `SqlSessionFactory`가 같은 `DataSource`를 사용하도록 설정한다.
 
-> **공식
->
-> 문서** [MyBatis 3 · Mapper XML](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [MyBatis Spring Boot Starter · 구성](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/) · [MyBatis 3 · 파라미터와 생성 키](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [MyBatis 3 · Dynamic SQL](https://mybatis.org/mybatis-3/dynamic-sql.html) · [MyBatis-Spring · 트랜잭션](https://mybatis.org/spring/transactions.html)
+> **공식 문서** [MyBatis 3 · Mapper XML](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [MyBatis Spring Boot Starter · 구성](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/) · [MyBatis 3 · 파라미터와 생성 키](https://mybatis.org/mybatis-3/sqlmap-xml.html) · [MyBatis 3 · Dynamic SQL](https://mybatis.org/mybatis-3/dynamic-sql.html) · [MyBatis-Spring · 트랜잭션](https://mybatis.org/spring/transactions.html)

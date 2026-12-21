@@ -13,6 +13,4 @@
 먼저 이름 붙은 메서드로 흐름을 읽을 수 있게 한다. 그 뒤 구현이 바뀌는 부분을 별도 협력자로 이동하고, 외부 클라이언트의 세부 예외는 어댑터 경계에서
 해석한다. [Martin Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html) · [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture?trk=public_post_comment-text)
 
-> **공식
->
-> 문서** [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html) · [Spring 6.2 Client REST Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/spring-mvc-test-client.html) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/)
+> **공식 문서** [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html) · [Spring 6.2 Client REST Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/spring-mvc-test-client.html) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/)

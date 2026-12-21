@@ -33,6 +33,4 @@ Chroma 1.5.5 내장 함수는 Ollama Python Client에 모델과 텍스트를 보
 embeddings와 query_embeddings로
 전달한다.
 
-> **공식
->
-> 문서** [Chroma 1.5.5 · Ollama Embedding Function](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/utils/embedding_functions/ollama_embedding_function.py) · [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed) · [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings) · [Chroma · Clients](https://cookbook.chromadb.dev/core/clients/)
+> **공식 문서** [Chroma 1.5.5 · Ollama Embedding Function](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/utils/embedding_functions/ollama_embedding_function.py) · [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed) · [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings) · [Chroma · Clients](https://cookbook.chromadb.dev/core/clients/)

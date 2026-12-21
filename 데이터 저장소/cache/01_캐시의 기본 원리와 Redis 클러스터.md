@@ -46,6 +46,4 @@
   설명한다.
 - **Redis EXPIRE** 키의 만료 시간을 설정하고 변경할 때의 동작을 확인할 수 있다.
 
-> **공식
->
-> 문서** [Redis Cluster 확장](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis EXPIRE](https://redis.io/docs/latest/commands/expire/)
+> **공식 문서** [Redis Cluster 확장](https://redis.io/docs/latest/operate/oss_and_stack/management/scaling/) · [Redis EXPIRE](https://redis.io/docs/latest/commands/expire/)

@@ -82,6 +82,4 @@ GitHub Actions에서 AWS 권한이 필요하면 OIDC로 단기 역할을 사용�
 
 ![PR에서 검사와 계획을 검토하고 병합한 뒤 GitHub Actions가 OIDC로 AWS 단기 역할을 얻어 대상 환경에 적용하는 흐름](image/03_github_oidc_terraform_sequence.png)
 
-> **공식
->
-> 문서** [Terraform S3 Backend](https://developer.hashicorp.com/terraform/language/backend/s3) · [Terraform Init](https://developer.hashicorp.com/terraform/cli/commands/init) · [cidrsubnet](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet) · [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each) · [Module Refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring) · [Terraform Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock) · [GitHub Actions · AWS OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+> **공식 문서** [Terraform S3 Backend](https://developer.hashicorp.com/terraform/language/backend/s3) · [Terraform Init](https://developer.hashicorp.com/terraform/cli/commands/init) · [cidrsubnet](https://developer.hashicorp.com/terraform/language/functions/cidrsubnet) · [for_each](https://developer.hashicorp.com/terraform/language/meta-arguments/for_each) · [Module Refactoring](https://developer.hashicorp.com/terraform/language/modules/develop/refactoring) · [Terraform Dependency Lock File](https://developer.hashicorp.com/terraform/language/files/dependency-lock) · [GitHub Actions · AWS OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)

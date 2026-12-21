@@ -20,6 +20,4 @@ curl -fsS http://127.0.0.1:11434/api/tags
 경계에서
 적용한다.
 
-> **공식
->
-> 문서** [Ollama · macOS](https://docs.ollama.com/macos) · [Ollama · CLI](https://docs.ollama.com/cli) · [Ollama · API Introduction](https://docs.ollama.com/api/introduction) · [Ollama · embeddinggemma](https://ollama.com/library/embeddinggemma) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)
+> **공식 문서** [Ollama · macOS](https://docs.ollama.com/macos) · [Ollama · CLI](https://docs.ollama.com/cli) · [Ollama · API Introduction](https://docs.ollama.com/api/introduction) · [Ollama · embeddinggemma](https://ollama.com/library/embeddinggemma) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)

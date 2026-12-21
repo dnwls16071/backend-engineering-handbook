@@ -47,6 +47,4 @@ Write-Through는 데이터의 생성·수정·삭제 시점에 원본 저장소�
 - **Redis ZREMRANGEBYRANK** 최신 N개를 유지할 때 순위 범위를 기준으로 초과 항목을 지울 수
   있다.
 
-> **공식
->
-> 문서** [Amazon ElastiCache Write-Through](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html) · [Redis Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [Redis ZREMRANGEBYRANK](https://redis.io/docs/latest/commands/zremrangebyrank/)
+> **공식 문서** [Amazon ElastiCache Write-Through](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html) · [Redis Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [Redis ZREMRANGEBYRANK](https://redis.io/docs/latest/commands/zremrangebyrank/)

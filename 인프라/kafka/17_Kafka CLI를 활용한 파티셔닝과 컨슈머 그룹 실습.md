@@ -76,6 +76,4 @@ Kafka 4.3.2 컨테이너에서 `order-1`의 두 레코드는 같은 파티션의
 
 ![토픽의 설정과 디스크 위치를 확인한다 · 토픽별 재정의된 설정 조회. 설정과 실제 디스크 상태는 별도로 확인.](image/17_topic_config_and_log_directory.png)
 
-> **공식
->
-> 문서** [Apache Kafka · Quick Start](https://kafka.apache.org/43/getting-started/quickstart/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class) · [Apache Kafka · Group Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · DumpLogSegments](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/DumpLogSegments.java)
+> **공식 문서** [Apache Kafka · Quick Start](https://kafka.apache.org/43/getting-started/quickstart/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/#partitioner.class) · [Apache Kafka · Group Operations](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/) · [Apache Kafka · DumpLogSegments](https://github.com/apache/kafka/blob/4.3.2/tools/src/main/java/org/apache/kafka/tools/DumpLogSegments.java)

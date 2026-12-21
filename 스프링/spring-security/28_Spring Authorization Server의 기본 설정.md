@@ -76,6 +76,4 @@ public class CatalogAuthorizationServer {
 issuer는 클라이언트의 발견 설정과 리소스 서버의 검증 설정에서 같은 값으로 사용한다. 배포 시 외부에서 접근하는 issuer와 엔드포인트 주소를 확인한다. Spring의 인가 서버 컨텍스트는 요청 처리에 사용할
 서버 설정과 issuer를 제공한다.
 
-> **공식
->
-> 문서** [Spring Authorization Server · Getting Started](https://docs.spring.io/spring-authorization-server/reference/getting-started.html) · [Spring Boot 3.5 · Authorization Server](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Authorization Server · Configuration Model](https://docs.spring.io/spring-authorization-server/reference/configuration-model.html) · [Spring Authorization Server · Authorization Server Context](https://docs.spring.io/spring-authorization-server/reference/configuration-model.html) · [RFC 8414 · Authorization Server Metadata](https://www.rfc-editor.org/rfc/rfc8414.html)
+> **공식 문서** [Spring Authorization Server · Getting Started](https://docs.spring.io/spring-authorization-server/reference/getting-started.html) · [Spring Boot 3.5 · Authorization Server](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Authorization Server · Configuration Model](https://docs.spring.io/spring-authorization-server/reference/configuration-model.html) · [Spring Authorization Server · Authorization Server Context](https://docs.spring.io/spring-authorization-server/reference/configuration-model.html) · [RFC 8414 · Authorization Server Metadata](https://www.rfc-editor.org/rfc/rfc8414.html)

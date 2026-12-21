@@ -71,6 +71,4 @@ assert grade('{"decision":"answer","decision":"abstain","source_id":null}') == "
 OPS-1은 형태만 충족할 수 있다. 실제 출처 집합에 존재하는지, 인용이 주장을 뒷받침하는지는 다음 채점기로
 확인한다. [Liu et al. · G-Eval](https://arxiv.org/abs/2303.16634)
 
-> **공식
->
-> 문서** [Python 3.12 · re](https://docs.python.org/3.12/library/re.html) · [Python 3.12 · json](https://docs.python.org/3.12/library/json.html) · [JSON Schema 2020-12 · Validation](https://json-schema.org/draft/2020-12/json-schema-validation) · [scikit-learn · Metrics and Scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) · [python-jsonschema 4.25.1 · Validation](https://python-jsonschema.readthedocs.io/en/v4.25.1/validate/) · [NIST · TREC Overview](https://trec.nist.gov/overview.html)
+> **공식 문서** [Python 3.12 · re](https://docs.python.org/3.12/library/re.html) · [Python 3.12 · json](https://docs.python.org/3.12/library/json.html) · [JSON Schema 2020-12 · Validation](https://json-schema.org/draft/2020-12/json-schema-validation) · [scikit-learn · Metrics and Scoring](https://scikit-learn.org/stable/modules/model_evaluation.html) · [python-jsonschema 4.25.1 · Validation](https://python-jsonschema.readthedocs.io/en/v4.25.1/validate/) · [NIST · TREC Overview](https://trec.nist.gov/overview.html)

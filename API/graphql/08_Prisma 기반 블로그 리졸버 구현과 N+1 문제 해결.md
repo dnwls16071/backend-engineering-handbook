@@ -86,6 +86,4 @@ export const resolvers = {
 데이터베이스와 로딩 전략에 따라 달라질 수 있다. author를 자주 생략하는 경로는 요청별 로더로 필요한 경우에만 가져오고, 두 방식 모두 쿼리 로그로 호출 수를
 확인한다.
 
-> **공식
->
-> 문서** [Prisma ORM 6 · Relations](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries) · [Prisma ORM 6 · Query Optimization](https://www.prisma.io/docs/orm/v6/prisma-client/queries/query-optimization-performance) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [Prisma ORM 6 · Transactions](https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions)
+> **공식 문서** [Prisma ORM 6 · Relations](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries) · [Prisma ORM 6 · Query Optimization](https://www.prisma.io/docs/orm/v6/prisma-client/queries/query-optimization-performance) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [Prisma ORM 6 · Transactions](https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions)

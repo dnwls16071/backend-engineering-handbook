@@ -26,6 +26,4 @@ Compactor는 블록을 합쳐 검색 대상 블록 수를 줄이고 보존 기�
 역할은 각각 WAL과 로컬
 백엔드다.
 
-> **공식
->
-> 문서** [Tempo 2.10 아키텍처](https://grafana.com/docs/tempo/v2.10.x/introduction/architecture/) · [Tempo 2.10 설정](https://grafana.com/docs/tempo/v2.10.x/configuration/) · [Tempo v2.10.8 공식 예제](https://raw.githubusercontent.com/grafana/tempo/v2.10.8/example/docker-compose/local/tempo.yaml) · [Docker Volume](https://docs.docker.com/engine/storage/volumes/) · [Tempo Parquet 블록](https://grafana.com/docs/tempo/v2.10.x/configuration/parquet/) · [Tempo 전용 속성 컬럼](https://grafana.com/docs/tempo/v2.10.x/operations/dedicated_columns/) · [Tempo 검색 성능](https://grafana.com/docs/tempo/v2.10.x/operations/backend_search/)
+> **공식 문서** [Tempo 2.10 아키텍처](https://grafana.com/docs/tempo/v2.10.x/introduction/architecture/) · [Tempo 2.10 설정](https://grafana.com/docs/tempo/v2.10.x/configuration/) · [Tempo v2.10.8 공식 예제](https://raw.githubusercontent.com/grafana/tempo/v2.10.8/example/docker-compose/local/tempo.yaml) · [Docker Volume](https://docs.docker.com/engine/storage/volumes/) · [Tempo Parquet 블록](https://grafana.com/docs/tempo/v2.10.x/configuration/parquet/) · [Tempo 전용 속성 컬럼](https://grafana.com/docs/tempo/v2.10.x/operations/dedicated_columns/) · [Tempo 검색 성능](https://grafana.com/docs/tempo/v2.10.x/operations/backend_search/)

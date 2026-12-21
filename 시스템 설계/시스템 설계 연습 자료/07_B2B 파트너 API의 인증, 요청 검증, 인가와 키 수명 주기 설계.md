@@ -133,6 +133,4 @@ Signature    = HMAC-SHA256(SecretKey, StringToSign)
 - [RFC 6749 — Client Credentials Grant](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.4): 서버 간 클라이언트 자격 증명을 사용하는
   토큰 발급 흐름을 정의한다.
 
-> **공식
->
-> 문서** [객체 수준 권한 검사](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) · [키 수명과 유출 시 조치](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) · [메시지 서명 구성과 재전송 방지](https://www.rfc-editor.org/rfc/rfc9421.html) · [RFC 9421 — HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421.html) · [OWASP — API1:2023 BOLA](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) · [RFC 6749 — Client Credentials Grant](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.4)
+> **공식 문서** [객체 수준 권한 검사](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) · [키 수명과 유출 시 조치](https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final) · [메시지 서명 구성과 재전송 방지](https://www.rfc-editor.org/rfc/rfc9421.html) · [RFC 9421 — HTTP Message Signatures](https://www.rfc-editor.org/rfc/rfc9421.html) · [OWASP — API1:2023 BOLA](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) · [RFC 6749 — Client Credentials Grant](https://www.rfc-editor.org/rfc/rfc6749.html#section-4.4)

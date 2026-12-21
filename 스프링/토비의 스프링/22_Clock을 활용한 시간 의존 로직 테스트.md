@@ -36,6 +36,4 @@ class QuoteExpiryTest {
 일반 실행에는 시스템 시계로 구성한 Clock을 주입하고, 테스트는 Clock.fixed를 쓴다. 테스트에서 실제 시간이 흐를 때까지 기다리는 작업을
 줄인다.
 
-> **공식
->
-> 문서** [Java 21 Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html) · [Java 21 Instant](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Instant.html) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Spring 6.2 DI](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html)
+> **공식 문서** [Java 21 Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html) · [Java 21 Instant](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Instant.html) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Spring 6.2 DI](https://docs.spring.io/spring-framework/reference/6.2/core/beans/dependencies/factory-collaborators.html)

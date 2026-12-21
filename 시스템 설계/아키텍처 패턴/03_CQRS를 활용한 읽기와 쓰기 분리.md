@@ -203,6 +203,4 @@
   고려사항을 설명한다.
 - [우아한형제들 — 배민스토어에 이벤트 기반 아키텍처를 곁들인…](https://techblog.woowahan.com/13101/): 읽기 모델 구성과 이벤트 순서 문제에 대응한 사례를 설명한다.
 
-> **공식
->
-> 문서** [Microsoft CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [Microsoft — CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+> **공식 문서** [Microsoft CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [Microsoft — CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)

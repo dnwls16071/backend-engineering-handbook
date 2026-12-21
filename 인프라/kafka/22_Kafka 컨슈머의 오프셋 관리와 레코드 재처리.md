@@ -51,6 +51,4 @@ epoch도 전달한다.
 
 ![assign()과 seek()로 특정 범위 다시 읽기 · 파티션을 직접 할당하고 시작 위치 지정. 정한 끝 위치까지만 재처리하고 운영 그룹 위치와 분리.](image/22_assign_seek_and_replay.png)
 
-> **공식
->
-> 문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · ConsumerRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html)
+> **공식 문서** [Apache Kafka · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Apache Kafka · ConsumerRecords](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/ConsumerRecords.html)

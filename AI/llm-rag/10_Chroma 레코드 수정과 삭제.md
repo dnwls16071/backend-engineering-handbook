@@ -25,6 +25,4 @@ assert collection.get(ids=["shipping-01"])["ids"] == []
 문서가 철회되거나 버전이 바뀌면 원문에 연결된 모든 청크를 찾아 삭제하거나 활성 버전에서 제외한다. 필터로 대량 삭제할 때는 먼저 같은 필터로 대상과 건수를 확인하고, 색인 복구 기준을
 유지한다.
 
-> **공식
->
-> 문서** [Chroma · Updating Data](https://docs.trychroma.com/docs/collections/update-data) · [Chroma · Deleting Data](https://docs.trychroma.com/docs/collections/delete-data) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings) · [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)
+> **공식 문서** [Chroma · Updating Data](https://docs.trychroma.com/docs/collections/update-data) · [Chroma · Deleting Data](https://docs.trychroma.com/docs/collections/delete-data) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings) · [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)

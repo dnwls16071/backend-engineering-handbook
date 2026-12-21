@@ -39,6 +39,4 @@ final class ApiTemplateExample {
 호출자 둘 이상이 공통 규칙을 공유하는지 확인한다. 서로 다른 실패 정책까지 한 템플릿에 넣어 복잡해진다면 설정 옵션의 비용과 별도 구현을
 비교한다. [Robert C. Martin · Open–Closed Principle](https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html)
 
-> **공식
->
-> 문서** [Spring 6.2 TransactionTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/programmatic.html) · [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html)
+> **공식 문서** [Spring 6.2 TransactionTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/transaction/programmatic.html) · [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html)

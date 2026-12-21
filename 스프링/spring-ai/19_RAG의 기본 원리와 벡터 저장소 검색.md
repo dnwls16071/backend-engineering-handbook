@@ -25,6 +25,4 @@ RAG는 답변을 생성할 때 애플리케이션 데이터에서 관련 근거�
 
 ![반품 교환 배송 문서를 적재한 뒤 반품 질문에 맞는 청크가 먼저 검색되는지 확인하고 근거가 없는 요청의 보류를 검사하는 흐름](image/19_verify_retrieval_before_answer_generation.png)
 
-> **공식
->
-> 문서** [Spring AI · Retrieval Augmented Generation](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI · ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Spring AI · Vector Databases](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)
+> **공식 문서** [Spring AI · Retrieval Augmented Generation](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI · ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI ETL Pipeline](https://docs.spring.io/spring-ai/reference/2.0/api/etl-pipeline.html) · [Spring AI RAG](https://docs.spring.io/spring-ai/reference/2.0/api/retrieval-augmented-generation.html) · [Spring AI Vector Store](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html) · [Spring AI · Vector Databases](https://docs.spring.io/spring-ai/reference/2.0/api/vectordbs.html)

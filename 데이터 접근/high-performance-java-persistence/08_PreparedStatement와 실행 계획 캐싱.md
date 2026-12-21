@@ -37,6 +37,4 @@ pgJDBC의 기본 `prepareThreshold`는 5다. 드라이버는 SQL의 반복 실�
 같은 것으로 해석하지
 않는다.
 
-> **공식
->
-> 문서** [pgJDBC 서버 준비 문장](https://jdbc.postgresql.org/documentation/server-prepare/) · [PostgreSQL PREPARE](https://www.postgresql.org/docs/17/sql-prepare.html) · [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/17/sql-explain.html) · [pgJDBC 문장 캐시](https://jdbc.postgresql.org/documentation/server-prepare/) · [Hibernate Statistics](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/stat/Statistics.html) · [PostgreSQL pg_prepared_statements](https://www.postgresql.org/docs/17/view-pg-prepared-statements.html)
+> **공식 문서** [pgJDBC 서버 준비 문장](https://jdbc.postgresql.org/documentation/server-prepare/) · [PostgreSQL PREPARE](https://www.postgresql.org/docs/17/sql-prepare.html) · [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/17/sql-explain.html) · [pgJDBC 문장 캐시](https://jdbc.postgresql.org/documentation/server-prepare/) · [Hibernate Statistics](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/stat/Statistics.html) · [PostgreSQL pg_prepared_statements](https://www.postgresql.org/docs/17/view-pg-prepared-statements.html)

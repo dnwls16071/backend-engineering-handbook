@@ -24,6 +24,4 @@ Spring Boot에서는 `spring-boot-starter-oauth2-client`를
 
 ![Spring Security의 공급자 연동에서 issuer로 메타데이터를 읽는 방식과 엔드포인트를 직접 설정하는 방식을 보여 주는 흐름](image/18_oauth_provider_connection_setup.png)
 
-> **공식
->
-> 문서** [Spring Security 6.5 · OAuth2 Overview](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/index.html) · [Spring Security 6.5 · OAuth2 Client](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/index.html) · [Spring Security 6.5 · Authorized Client Features](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorized-clients.html) · [Spring Boot 3.5 · OAuth2 Client](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html)
+> **공식 문서** [Spring Security 6.5 · OAuth2 Overview](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/index.html) · [Spring Security 6.5 · OAuth2 Client](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/index.html) · [Spring Security 6.5 · Authorized Client Features](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorized-clients.html) · [Spring Boot 3.5 · OAuth2 Client](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html)

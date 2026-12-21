@@ -15,6 +15,4 @@ acks=all은 현재 ISR의 응답을 기다리는 설정이다. 최소 ISR 조건
 기다리는 작업은 Worker에
 둔다.
 
-> **공식
->
-> 문서** [Apache Kafka 4.3 · Introduction](https://kafka.apache.org/43/getting-started/introduction/) · [Apache Kafka 4.3 · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Temporal · Task Queues](https://docs.temporal.io/task-queue)
+> **공식 문서** [Apache Kafka 4.3 · Introduction](https://kafka.apache.org/43/getting-started/introduction/) · [Apache Kafka 4.3 · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Temporal · Task Queues](https://docs.temporal.io/task-queue)

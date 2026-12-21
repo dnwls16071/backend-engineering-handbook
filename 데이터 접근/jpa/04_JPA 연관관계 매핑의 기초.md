@@ -66,6 +66,4 @@ public void moveTo(Workspace destination) {
 
 ![WorkItem #31이 Workspace 7에서 8로 옮겨갈 때 이전 컬렉션에서 제거하고 새 컬렉션에 추가하며 소유 속성을 바꾼다. flush 후 FK 8을 다시 조회한다.](image/04_jpa_move_relationship_before_after.png)
 
-> **공식
->
-> 문서** [Jakarta Persistence 3.1 · 연관관계 주인과 mappedBy](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a516) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955) · [DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955) · [Jakarta Persistence 3.1 · 연관관계와 DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)
+> **공식 문서** [Jakarta Persistence 3.1 · 연관관계 주인과 mappedBy](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a516) · [Jakarta Persistence 3.1 · DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955) · [DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955) · [Jakarta Persistence 3.1 · 연관관계와 DB 동기화](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a1955)

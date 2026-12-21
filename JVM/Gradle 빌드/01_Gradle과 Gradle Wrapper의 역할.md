@@ -33,6 +33,4 @@ toolchain 선언을 각각 확인한다.
 
 ![Wrapper가 선택한 Gradle을 실행하는 JVM은 호환 범위를 충족해야 한다. 컴파일과 테스트는 프로젝트 Java toolchain을 사용하며, 예시에서는 Gradle 실행 JVM 17과 Task용 JDK 21을 구별한다.](image/01_gradle_launcher_daemon_and_java_toolchain.png)
 
-> **공식
->
-> 문서** [Gradle · Gradle Core Concepts](https://docs.gradle.org/current/userguide/gradle_basics.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle 9.9.2 Release Notes](https://docs.gradle.org/9.9.2/release-notes.html) · [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html) · [Gradle · Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html)
+> **공식 문서** [Gradle · Gradle Core Concepts](https://docs.gradle.org/current/userguide/gradle_basics.html) · [Gradle · Java Plugin](https://docs.gradle.org/current/userguide/java_plugin.html) · [Gradle · Writing Build Scripts](https://docs.gradle.org/current/userguide/writing_build_scripts.html) · [Gradle 9.9.2 Release Notes](https://docs.gradle.org/9.9.2/release-notes.html) · [Gradle · Compatibility Matrix](https://docs.gradle.org/current/userguide/compatibility.html) · [Gradle · Gradle Wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html) · [Gradle · Toolchains for JVM Projects](https://docs.gradle.org/current/userguide/toolchains.html)

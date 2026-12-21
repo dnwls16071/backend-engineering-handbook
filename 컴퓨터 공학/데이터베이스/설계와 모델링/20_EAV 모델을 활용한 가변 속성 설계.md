@@ -97,6 +97,4 @@ ORDER BY p.product_id;
 그림의
 근거 · [EAV 설계 원 논문](https://pmc.ncbi.nlm.nih.gov/articles/PMC2110957/) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
 
-> **공식
->
-> 문서** [MySQL 복합 외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL 행 단위 CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [MySQL CHECK 제약의 표현식 범위](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+> **공식 문서** [MySQL 복합 외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [MySQL 행 단위 CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 복합 인덱스](https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html) · [MySQL CHECK 제약의 표현식 범위](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [외래 키 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)

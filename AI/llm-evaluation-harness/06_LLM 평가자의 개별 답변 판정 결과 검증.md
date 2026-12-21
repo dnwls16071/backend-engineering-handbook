@@ -29,6 +29,4 @@ Pointwise는 답변 하나를 루브릭에 맞춰 독립적으로 판정한다. 
 케이스 ID와 SUT·Judge 모델 식별자, 두 프롬프트 버전, 루브릭 버전은 하네스가 붙인다. 기준이 바뀌었을 때 이전 판정과 구별하고 같은 사례로 사람 일치도를 다시
 측정한다. [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [Liu et al. · G-Eval](https://arxiv.org/abs/2303.16634)
 
-> **공식
->
-> 문서** [JSON Schema 2020-12 · Validation](https://json-schema.org/draft/2020-12/json-schema-validation) · [python-jsonschema 4.25.1 · Validation](https://python-jsonschema.readthedocs.io/en/v4.25.1/validate/) · [Python 3.12 · json](https://docs.python.org/3.12/library/json.html) · [scikit-learn · Confusion Matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html) · [scikit-learn · Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html)
+> **공식 문서** [JSON Schema 2020-12 · Validation](https://json-schema.org/draft/2020-12/json-schema-validation) · [python-jsonschema 4.25.1 · Validation](https://python-jsonschema.readthedocs.io/en/v4.25.1/validate/) · [Python 3.12 · json](https://docs.python.org/3.12/library/json.html) · [scikit-learn · Confusion Matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html) · [scikit-learn · Cross-Validation](https://scikit-learn.org/stable/modules/cross_validation.html)

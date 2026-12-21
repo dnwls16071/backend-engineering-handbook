@@ -16,6 +16,4 @@ TCC 참가자는 Try로 자원을 예약하고, 조정자가 기록한 결정에
 예약이 끝날 때까지 DB 잠금을 열어 두는 대신 커밋된 업무 상태가 가용량을 제한한다. 같은 분기 키의 중복 호출을 허용하고, Cancel이 앞서면 취소 표시를 저장해 늦게 온 Try를
 차단한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
-> **공식
->
-> 문서** [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
+> **공식 문서** [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)

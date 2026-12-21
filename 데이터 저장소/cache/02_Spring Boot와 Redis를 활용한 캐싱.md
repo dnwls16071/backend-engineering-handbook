@@ -57,6 +57,4 @@ Look-Aside에서는 애플리케이션이 Redis를 먼저 확인하고, 캐시 �
   있다.
 - **Docker container run** 백그라운드 실행과 호스트 포트 매핑 옵션을 설명한다.
 
-> **공식
->
-> 문서** [Spring Framework 6.2 캐싱 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/integration/cache/annotations.html) · [Spring Data Redis 3.5 캐시](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Docker container run](https://docs.docker.com/reference/cli/docker/container/run)
+> **공식 문서** [Spring Framework 6.2 캐싱 애노테이션](https://docs.spring.io/spring-framework/reference/6.2/integration/cache/annotations.html) · [Spring Data Redis 3.5 캐시](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Docker container run](https://docs.docker.com/reference/cli/docker/container/run)

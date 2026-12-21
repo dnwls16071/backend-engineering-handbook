@@ -30,6 +30,4 @@ assert vectors[0] and len(vectors[0]) == len(vectors[1])
 print(f"count={len(vectors)} dimension={len(vectors[0])}")
 ```
 
-> **공식
->
-> 문서** [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed) · [Ollama Python 0.6.3](https://github.com/ollama/ollama-python/tree/v0.6.3) · [PyPI · chromadb 1.5.5](https://pypi.org/project/chromadb/1.5.5/) · [Ollama · embeddinggemma](https://ollama.com/library/embeddinggemma) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings) · [Google · EmbeddingGemma Model Card](https://huggingface.co/google/embeddinggemma-300m)
+> **공식 문서** [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed) · [Ollama Python 0.6.3](https://github.com/ollama/ollama-python/tree/v0.6.3) · [PyPI · chromadb 1.5.5](https://pypi.org/project/chromadb/1.5.5/) · [Ollama · embeddinggemma](https://ollama.com/library/embeddinggemma) · [Ollama · Embeddings](https://docs.ollama.com/capabilities/embeddings) · [Google · EmbeddingGemma Model Card](https://huggingface.co/google/embeddinggemma-300m)

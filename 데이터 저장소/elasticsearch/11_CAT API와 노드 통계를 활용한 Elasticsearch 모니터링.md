@@ -90,6 +90,4 @@ GET /es-catalog/_stats/indexing,search,refresh,merge?level=shards
 
 ![CAT 상태 스냅샷과 두 Stats 표본에서 운영 지표의 구간 증가량을 얻는 흐름](image/11_elasticsearch_cat_vs_stats_and_deltas.png)
 
-> **공식
->
-> 문서** [CAT APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat) · [CAT indices API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cat-indices) · [Count API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-count) · [Nested 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/nested) · [Nodes Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-stats) · [Index Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-stats) · [CAT API](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat)
+> **공식 문서** [CAT APIs](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat) · [CAT indices API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-cat-indices) · [Count API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-count) · [Nested 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/nested) · [Nodes Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-nodes-stats) · [Index Stats API](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-indices-stats) · [CAT API](https://www.elastic.co/docs/api/doc/elasticsearch/group/endpoint-cat)

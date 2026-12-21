@@ -57,6 +57,4 @@ public class CatalogJwtApiSecurity {
 
 ![JwtAuthenticationProvider가 JwtDecoder의 검증을 거친 JWT를 JwtAuthenticationConverter로 넘겨 인증을 구성하는 흐름](image/23_jwt_decoder_and_authentication_converter.png)
 
-> **공식
->
-> 문서** [Spring Boot 3.5 · OAuth2 Resource Server와 audiences](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · JWT Minimal Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · JWT Authentication Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · Overriding or Replacing Boot Auto Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html)
+> **공식 문서** [Spring Boot 3.5 · OAuth2 Resource Server와 audiences](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) · [Spring Security 6.5 · JWT Minimal Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · JWT Authentication Architecture](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · Overriding or Replacing Boot Auto Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html)

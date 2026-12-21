@@ -63,6 +63,4 @@ InnoDB의 세컨더리 인덱스에는 기본 키인 `dispatch_id`도 들어 있
 
 ![실습 · SELECT 열에 따라 달라지는 커버링 · 같은 검색 조건에서 반환할 열만 바꿔 EXPLAIN 실행. Extra의 Using index와 원본 행 조회가 필요한 계획을 비교.](image/02_check_covering_projection.png)
 
-> **공식
->
-> 문서** [InnoDB Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [Elasticsearch Text Field](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/text) · [Elasticsearch Doc Values](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values) · [커버링 계획](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [세컨더리 키 구성](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)
+> **공식 문서** [InnoDB Clustered and Secondary Indexes](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [Elasticsearch Text Field](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/text) · [Elasticsearch Doc Values](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/doc-values) · [커버링 계획](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [세컨더리 키 구성](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html)

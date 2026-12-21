@@ -60,6 +60,4 @@ public class EchoServlet extends HttpServlet {
 
 ![서블릿이 응답 커밋 전에 상태와 헤더를 정하고 Writer로 본문을 작성한 뒤 컨테이너가 클라이언트에 전송하는 순서](image/02_servlet_response_commit.png)
 
-> **공식
->
-> 문서** [Jakarta Servlet 6.0 · 서블릿 생명주기와 매핑](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Servlet 6.0 · 요청 파라미터와 인코딩](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Apache Tomcat 10.1 · URIEncoding](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html) · [Jakarta Servlet 6.0 · 응답과 리다이렉트](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0)
+> **공식 문서** [Jakarta Servlet 6.0 · 서블릿 생명주기와 매핑](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Servlet 6.0 · 요청 파라미터와 인코딩](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Apache Tomcat 10.1 · URIEncoding](https://tomcat.apache.org/tomcat-10.1-doc/config/http.html) · [Jakarta Servlet 6.0 · 응답과 리다이렉트](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0)

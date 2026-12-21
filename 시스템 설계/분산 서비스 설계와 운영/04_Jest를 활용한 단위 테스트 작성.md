@@ -65,6 +65,4 @@ test('reports an unavailable inventory dependency', async () => {
 이 예로 확인하는 것은 수량 정책과 조회 실패의 전달이다. 조회 성공 직후 다른 주문이 같은 재고를 가져갈 수 있으므로 실제 예약의 동시성은 저장소에서 원자적으로 처리하고 통합 테스트에서
 검증한다. [Ham Vocke · The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
 
-> **공식
->
-> 문서** [Jest 30 · Getting Started](https://jestjs.io/docs/30.0/getting-started) · [Jest 30 · Mock Function API](https://jestjs.io/docs/30.0/mock-function-api) · [Jest 30 · Configuration](https://jestjs.io/docs/30.0/configuration#testenvironment-string) · [Jest 30 · Asynchronous Code](https://jestjs.io/docs/30.0/asynchronous) · [Microsoft · Microservice Data Considerations](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations)
+> **공식 문서** [Jest 30 · Getting Started](https://jestjs.io/docs/30.0/getting-started) · [Jest 30 · Mock Function API](https://jestjs.io/docs/30.0/mock-function-api) · [Jest 30 · Configuration](https://jestjs.io/docs/30.0/configuration#testenvironment-string) · [Jest 30 · Asynchronous Code](https://jestjs.io/docs/30.0/asynchronous) · [Microsoft · Microservice Data Considerations](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/data-considerations)

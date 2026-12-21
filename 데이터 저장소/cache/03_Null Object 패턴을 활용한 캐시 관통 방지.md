@@ -50,6 +50,4 @@ Spring Boot 예제에서는 Service Layer가 Redis를 먼저 조회하고, 캐�
 - **Google Cloud CDN Negative Caching** HTTP 404처럼 대상이 없다는 응답을 별도 TTL로 캐싱하는
   사례다.
 
-> **공식
->
-> 문서** [Spring Data Redis 3.5 캐시 설정](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Google Cloud CDN Negative Caching](https://docs.cloud.google.com/cdn/docs/using-negative-caching)
+> **공식 문서** [Spring Data Redis 3.5 캐시 설정](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Google Cloud CDN Negative Caching](https://docs.cloud.google.com/cdn/docs/using-negative-caching)

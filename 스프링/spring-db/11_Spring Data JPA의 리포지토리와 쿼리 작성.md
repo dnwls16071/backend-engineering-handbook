@@ -52,6 +52,4 @@ public interface CatalogItemJpaRepository extends JpaRepository<CatalogItemEntit
 
 ![서비스가 시작한 바깥 트랜잭션에 여러 Spring Data JPA 저장소 호출이 참여해 함께 종료되는 흐름](image/11_service_transaction_wraps_repository_calls.png)
 
-> **공식
->
-> 문서** [Spring Boot 3.5 · Spring Data JPA Repositories](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html) · [Spring Data JPA 3.5 · Persisting Entities](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html) · [Spring Data JPA 3.5 · Query Methods](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html) · [Spring Data JPA 3.5 · Transactionality](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/transactions.html)
+> **공식 문서** [Spring Boot 3.5 · Spring Data JPA Repositories](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html) · [Spring Data JPA 3.5 · Persisting Entities](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/entity-persistence.html) · [Spring Data JPA 3.5 · Query Methods](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/query-methods.html) · [Spring Data JPA 3.5 · Transactionality](https://docs.spring.io/spring-data/jpa/reference/3.5/jpa/transactions.html)

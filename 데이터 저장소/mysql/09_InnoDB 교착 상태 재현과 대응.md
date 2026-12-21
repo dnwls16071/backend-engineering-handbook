@@ -39,6 +39,4 @@ COMMIT;
 
 ![발생 가능성을 줄이는 방법 · 같은 작업이 같은 키 순서로 접근하도록 정함. 1213이 발생하면 이전 읽기부터 새 트랜잭션으로 제한 재시도.](image/09_align_lock_order_and_retry_transactions.png)
 
-> **공식
->
-> 문서** [Deadlocks in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [고유 키 레코드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html)
+> **공식 문서** [Deadlocks in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html) · [InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [고유 키 레코드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [How to Minimize and Handle Deadlocks](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 교착 상태 예제](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html)

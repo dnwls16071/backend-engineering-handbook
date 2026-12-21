@@ -26,6 +26,4 @@ OpenAI 키는 `OPENAI_API_KEY` 환경 변수로 애플리케이션에 전달하�
 
 ![서버가 모델 설정을 주입한 뒤 같은 질문으로 일반 응답과 스트리밍 첫 조각 및 전체 시간을 비교하는 흐름](image/16_server_side_model_options_and_stream_latency.png)
 
-> **공식
->
-> 문서** [Spring Framework · REST Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html) · [Spring AI · Chat Client](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html) · [Spring AI · OpenAI Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html) · [Spring AI · Chat Client](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.adoc)
+> **공식 문서** [Spring Framework · REST Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html) · [Spring AI · Chat Client](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI Advisors](https://docs.spring.io/spring-ai/reference/2.0/api/advisors.html) · [Spring AI · OpenAI Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/openai-chat.html) · [Spring AI · Chat Client](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/chatclient.adoc)

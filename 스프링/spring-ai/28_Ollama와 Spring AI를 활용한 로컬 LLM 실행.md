@@ -43,6 +43,4 @@ spring:
 
 ![로컬 모델 앱과 별도 코딩 도구의 데이터 전송 설정을 따로 확인하고 생성 코드의 변경 범위와 테스트를 리뷰하는 흐름](image/28_local_model_and_coding_tool_review.png)
 
-> **공식
->
-> 문서** [Ollama · Docker](https://docs.ollama.com/docker) · [Spring AI · Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html) · [Ollama Docker](https://docs.ollama.com/docker) · [Spring AI Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html) · [Ollama · FAQ](https://docs.ollama.com/faq) · [NIST · SSDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf)
+> **공식 문서** [Ollama · Docker](https://docs.ollama.com/docker) · [Spring AI · Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html) · [Ollama Docker](https://docs.ollama.com/docker) · [Spring AI Ollama Chat](https://docs.spring.io/spring-ai/reference/2.0/api/chat/ollama-chat.html) · [Ollama · FAQ](https://docs.ollama.com/faq) · [NIST · SSDF](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf)

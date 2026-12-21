@@ -63,6 +63,4 @@ migrate dev는 개발에서 마이그레이션을 만들고 적용하는 명령�
 Studio 또는 Prisma Client에서 Author를 먼저 만들고 해당 ID를 사용해 Post를 추가한다. 비회원 요청에서 목록을 확인하려면 예제 Post의 published를 true로
 둔다.
 
-> **공식
->
-> 문서** [Prisma ORM 6 · Migrate Workflows](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/development-and-production) · [Prisma · Studio](https://www.prisma.io/studio) · [Prisma ORM 6 · SQLite](https://www.prisma.io/docs/orm/v6/overview/databases/sqlite) · [Prisma 6.19.3 · Release](https://github.com/prisma/orm/releases/tag/6.19.3) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)
+> **공식 문서** [Prisma ORM 6 · Migrate Workflows](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/development-and-production) · [Prisma · Studio](https://www.prisma.io/studio) · [Prisma ORM 6 · SQLite](https://www.prisma.io/docs/orm/v6/overview/databases/sqlite) · [Prisma 6.19.3 · Release](https://github.com/prisma/orm/releases/tag/6.19.3) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)

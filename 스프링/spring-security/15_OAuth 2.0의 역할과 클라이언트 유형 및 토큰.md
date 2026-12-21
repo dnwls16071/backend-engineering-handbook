@@ -30,6 +30,4 @@
 
 ![인가 서버가 요청 범위보다 좁은 범위를 부여했을 때 클라이언트가 실제 부여 범위를 확인해 API를 호출하는 예시](image/15_requested_and_granted_oauth_scope.png)
 
-> **공식
->
-> 문서** [RFC 6749 · OAuth 2.0 Roles](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.1) · [RFC 6749 · Client Types](https://www.rfc-editor.org/rfc/rfc6749.html#section-2.1) · [RFC 6749 · Access Token Scope](https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3) · [RFC 6750 · Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750.html)
+> **공식 문서** [RFC 6749 · OAuth 2.0 Roles](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.1) · [RFC 6749 · Client Types](https://www.rfc-editor.org/rfc/rfc6749.html#section-2.1) · [RFC 6749 · Access Token Scope](https://www.rfc-editor.org/rfc/rfc6749.html#section-3.3) · [RFC 6750 · Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750.html)

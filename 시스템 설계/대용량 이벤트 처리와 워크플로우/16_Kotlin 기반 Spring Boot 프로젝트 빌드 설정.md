@@ -55,6 +55,4 @@ fun main(args: Array<String>) {
 }
 ```
 
-> **공식
->
-> 문서** [Spring Boot 3.5 · Kotlin Support](https://docs.spring.io/spring-boot/3.5/reference/features/kotlin.html) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Kotlin · Configure a Gradle Project](https://kotlinlang.org/docs/gradle-configure-project.html) · [Spring Boot 3.5 · Application Properties](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html) · [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java)
+> **공식 문서** [Spring Boot 3.5 · Kotlin Support](https://docs.spring.io/spring-boot/3.5/reference/features/kotlin.html) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Kotlin · Configure a Gradle Project](https://kotlinlang.org/docs/gradle-configure-project.html) · [Spring Boot 3.5 · Application Properties](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html) · [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java)

@@ -38,6 +38,4 @@ class PaymentServiceTest {
 환율 조회 실패를 앱 예외로 바꾸는 규칙이 있다면 조회 대역이 실패하도록 만든다. 기대한 오류가 전달되고 결제 준비가 성공으로 기록되지 않는지
 확인한다. [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html)
 
-> **공식
->
-> 문서** [Java 21 BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) · [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/)
+> **공식 문서** [Java 21 BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) · [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/)

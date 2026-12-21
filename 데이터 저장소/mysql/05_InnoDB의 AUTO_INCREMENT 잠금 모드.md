@@ -37,6 +37,4 @@ SELECT receipt_id, description FROM mysql_lab_receipts;
 
 ![실습 · 현재 모드와 번호 공백 확인 · 현재 innodb_autoinc_lock_mode를 조회하고 INSERT 실행. 번호 공백은 허용되며 롤백으로 할당 번호가 재사용되지 않음을 확인.](image/05_observe_auto_increment_gaps_after_rollback.png)
 
-> **공식
->
-> 문서** [AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
+> **공식 문서** [AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html) · [행 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)

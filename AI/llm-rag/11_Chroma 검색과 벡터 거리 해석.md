@@ -34,6 +34,4 @@ assert math.isclose(result["distances"][0][1], 1.0, abs_tol=1e-6)
 거리는 특정 모델과 인덱스의 상대적인 근접도다. 관련성이 약한 후보도 상위 k개에 들어올 수 있다. 보류 임곗값이 필요하면 관련 없는 질문과 실제 정답 질의의 분포를 수집해 적용 범위를
 정한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 
-> **공식
->
-> 문서** [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [scikit-learn · Cosine Similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)
+> **공식 문서** [Chroma · Query and Get](https://docs.trychroma.com/docs/querying-collections/query-and-get) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [scikit-learn · Cosine Similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)

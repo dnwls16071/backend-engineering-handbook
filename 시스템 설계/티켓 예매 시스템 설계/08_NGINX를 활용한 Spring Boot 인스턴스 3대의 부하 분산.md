@@ -24,6 +24,4 @@ Nginx의 `limit_req`로 오픈 직전 급증하는 요청을 제어한다. 예�
 트래픽을 보내며 한 대를 중지해 요청이 남은 인스턴스로 흘러가는지와, 실패한 쓰기가 중복 생성되지 않는지 확인한다. 정상 처리량과 DB 잠금 대기를 함께 기록해 앱 인스턴스 수를 늘리면 개선되는지
 판단한다.
 
-> **공식
->
-> 문서** [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [Nginx · limit_req](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
+> **공식 문서** [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [Nginx · limit_req](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)

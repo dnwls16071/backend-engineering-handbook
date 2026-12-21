@@ -44,6 +44,4 @@ COMMIT;
 
 ![처리량과 서비스 지연의 균형을 맞춘다 · 같은 입력을 작은 묶음부터 반복 처리. 처리량과 꼬리 지연을 같은 기준으로 비교해 크기를 조절.](image/48_tune_chunk_size_using_lock_time_and_replica_lag.png)
 
-> **공식
->
-> 문서** [InnoDB 트랜잭션 관리](https://dev.mysql.com/doc/refman/8.4/en/optimizing-innodb-transaction-management.html) · [InnoDB 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [MySQL 데드락 대응](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 복제 상태 확인](https://dev.mysql.com/doc/refman/8.4/en/replication-administration-status.html) · [MySQL 패킷 크기 한도](https://dev.mysql.com/doc/refman/8.4/en/packet-too-large.html)
+> **공식 문서** [InnoDB 트랜잭션 관리](https://dev.mysql.com/doc/refman/8.4/en/optimizing-innodb-transaction-management.html) · [InnoDB 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [MySQL 데드락 대응](https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html) · [MySQL 복제 상태 확인](https://dev.mysql.com/doc/refman/8.4/en/replication-administration-status.html) · [MySQL 패킷 크기 한도](https://dev.mysql.com/doc/refman/8.4/en/packet-too-large.html)

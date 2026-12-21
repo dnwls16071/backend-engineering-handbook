@@ -54,6 +54,4 @@ public class CatalogRetry {
 
 ![정상 값과 완료는 상류에서 하류로 전달되고 취소는 반대 방향으로 전파되며 doFinally가 종료 유형을 관찰하는 두 흐름](image/04_signal_observation_sequence.png)
 
-> **공식
->
-> 문서** [Reactor · Handling Errors](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html) · [Reactor · Retrying](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html) · [Reactor · Retry with Exponential Backoff](https://projectreactor.io/docs/core/release/reference/faq.html) · [Reactor · Peeking into a Sequence](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · doFinally](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html)
+> **공식 문서** [Reactor · Handling Errors](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html) · [Reactor · Retrying](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html) · [Reactor · Retry with Exponential Backoff](https://projectreactor.io/docs/core/release/reference/faq.html) · [Reactor · Peeking into a Sequence](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · doFinally](https://projectreactor.io/docs/core/release/reference/coreFeatures/error-handling.html)

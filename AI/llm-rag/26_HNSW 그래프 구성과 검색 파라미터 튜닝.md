@@ -32,6 +32,4 @@ collection.modify(configuration={"hnsw": {"ef_search": 128}})
 assert collection.configuration["hnsw"]["ef_search"] == 128
 ```
 
-> **공식
->
-> 문서** [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma 1.5.5 · HNSW Configuration](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/api/collection_configuration.py) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)
+> **공식 문서** [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma 1.5.5 · HNSW Configuration](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/api/collection_configuration.py) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)

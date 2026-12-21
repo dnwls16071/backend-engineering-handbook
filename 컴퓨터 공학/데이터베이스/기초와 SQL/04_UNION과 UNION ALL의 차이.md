@@ -80,6 +80,4 @@ ORDER BY score DESC, service;
 현재 알림에서는 `gateway`가, 보관 알림에서는 `worker`가 가장 높은 점수를 얻는다. 최종 결과는 `('worker', 70)`, `('gateway', 65)` 순서다. 괄호 안의 정렬은 각 쿼리에서
 상위 한 행을 고르는 데 사용한다. 마지막 정렬은 선택된 두 행의 표시 순서를 결정한다.
 
-> **공식
->
-> 문서** [집합 연산의 결과 열 이름과 자료형](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [UNION 문법](https://dev.mysql.com/doc/refman/8.4/en/union.html) · [DISTINCT와 ALL](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [집합 연산에서 ORDER BY와 LIMIT 사용](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html)
+> **공식 문서** [집합 연산의 결과 열 이름과 자료형](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [UNION 문법](https://dev.mysql.com/doc/refman/8.4/en/union.html) · [DISTINCT와 ALL](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) · [집합 연산에서 ORDER BY와 LIMIT 사용](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html)

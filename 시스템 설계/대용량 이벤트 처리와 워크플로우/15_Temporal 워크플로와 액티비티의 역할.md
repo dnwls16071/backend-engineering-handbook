@@ -20,6 +20,4 @@ Start-to-Close는 한 번의 Activity 실행을 제한하며, Schedule-to-Close�
 그림의
 근거 · [Temporal · Activities](https://docs.temporal.io/activities) · [Temporal Java · Activity Timeouts](https://docs.temporal.io/develop/java/activities/timeouts)
 
-> **공식
->
-> 문서** [Temporal · Workflows](https://docs.temporal.io/workflows) · [Temporal · Activities](https://docs.temporal.io/activities) · [Temporal Java · Workflow Basics](https://docs.temporal.io/develop/java/workflows/basics) · [Temporal Java · Activity Basics](https://docs.temporal.io/develop/java/activities/basics) · [Temporal Java · Activity Timeouts](https://docs.temporal.io/develop/java/activities/timeouts)
+> **공식 문서** [Temporal · Workflows](https://docs.temporal.io/workflows) · [Temporal · Activities](https://docs.temporal.io/activities) · [Temporal Java · Workflow Basics](https://docs.temporal.io/develop/java/workflows/basics) · [Temporal Java · Activity Basics](https://docs.temporal.io/develop/java/activities/basics) · [Temporal Java · Activity Timeouts](https://docs.temporal.io/develop/java/activities/timeouts)

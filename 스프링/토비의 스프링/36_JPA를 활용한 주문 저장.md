@@ -14,6 +14,4 @@ flush는 영속 상태를 DB에 동기화하며 커밋은 트랜잭션 결과를
 이전 객체만 확인하는 실수를
 피한다.
 
-> **공식
->
-> 문서** [Jakarta Persistence 3.1](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html) · [Spring 6.2 JPA](https://docs.spring.io/spring-framework/reference/6.2/data-access/orm/jpa.html) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
+> **공식 문서** [Jakarta Persistence 3.1](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html) · [Spring 6.2 JPA](https://docs.spring.io/spring-framework/reference/6.2/data-access/orm/jpa.html) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)

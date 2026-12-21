@@ -33,6 +33,4 @@ SELECT HEX(fixed_code), HEX(variable_code) FROM string_width_demo;
 
 ![공백 비교 확인 · 두 열에 같은 문자열 AB와 뒤 공백을 삽입. 동등 비교 결과는 선택한 콜레이션의 PAD SPACE 여부로 별도 확인.](image/25_compare_trailing_space_bytes_and_collation.png)
 
-> **공식
->
-> 문서** [MySQL CHAR와 VARCHAR](https://dev.mysql.com/doc/refman/8.4/en/char.html) · [문자열 저장 요구량](https://dev.mysql.com/doc/refman/8.4/en/storage-requirements.html#data-types-storage-reqs-strings) · [InnoDB 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [MySQL 비교 시 뒤 공백](https://dev.mysql.com/doc/refman/8.4/en/charset-binary-collations.html) · [문자열 비교와 뒤 공백](https://dev.mysql.com/doc/refman/8.4/en/charset-binary-collations.html) · [MySQL 8.4의 CHAR와 VARCHAR](https://dev.mysql.com/doc/refman/8.4/en/char.html)
+> **공식 문서** [MySQL CHAR와 VARCHAR](https://dev.mysql.com/doc/refman/8.4/en/char.html) · [문자열 저장 요구량](https://dev.mysql.com/doc/refman/8.4/en/storage-requirements.html#data-types-storage-reqs-strings) · [InnoDB 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [MySQL 비교 시 뒤 공백](https://dev.mysql.com/doc/refman/8.4/en/charset-binary-collations.html) · [문자열 비교와 뒤 공백](https://dev.mysql.com/doc/refman/8.4/en/charset-binary-collations.html) · [MySQL 8.4의 CHAR와 VARCHAR](https://dev.mysql.com/doc/refman/8.4/en/char.html)

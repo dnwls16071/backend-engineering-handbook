@@ -27,6 +27,4 @@
 근거 부족 사례의 검색 결과 건수와 인덱스 버전을 보고, 느린 생성에서는 최초 토큰 대기나 반복 호출 여부를 확인한다. 일회성 Trace로 가설을 세운 뒤 성공·오류 집단의 지연 분포를 비교해 영향 범위를
 판단한다.
 
-> **공식
->
-> 문서** [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Grafana · Trace Visualization](https://grafana.com/docs/grafana/latest/visualizations/explore/trace-integration/) · [OpenTelemetry GenAI · Spans](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-spans.md) · [OpenTelemetry GenAI · Metrics](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-metrics.md) · [OpenTelemetry · Sampling](https://opentelemetry.io/docs/concepts/sampling/)
+> **공식 문서** [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [Grafana · Trace Visualization](https://grafana.com/docs/grafana/latest/visualizations/explore/trace-integration/) · [OpenTelemetry GenAI · Spans](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-spans.md) · [OpenTelemetry GenAI · Metrics](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-metrics.md) · [OpenTelemetry · Sampling](https://opentelemetry.io/docs/concepts/sampling/)

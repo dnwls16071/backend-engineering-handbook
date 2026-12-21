@@ -47,6 +47,4 @@ type Mutation {
 생성 입력에는 authorId를 받지 않는다. 현재 사용자를 쓰기 주체로 사용한다. 공개 출력에는 비밀번호나 내부 역할을 넣지 않는다. 첫 서버의 패키지 설치 위에 Prisma와 DataLoader를
 추가한다.
 
-> **공식
->
-> 문서** [GraphQL · Schemas and Types](https://graphql.org/learn/schema/) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [Prisma ORM 6 · Relations in Schema](https://www.prisma.io/docs/orm/v6/prisma-schema/data-model/relations) · [Relay · GraphQL Cursor Connections](https://relay.dev/graphql/connections.htm) · [Apollo Server · Getting Started](https://www.apollographql.com/docs/apollo-server/getting-started) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3)
+> **공식 문서** [GraphQL · Schemas and Types](https://graphql.org/learn/schema/) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [Prisma ORM 6 · Relations in Schema](https://www.prisma.io/docs/orm/v6/prisma-schema/data-model/relations) · [Relay · GraphQL Cursor Connections](https://relay.dev/graphql/connections.htm) · [Apollo Server · Getting Started](https://www.apollographql.com/docs/apollo-server/getting-started) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3)

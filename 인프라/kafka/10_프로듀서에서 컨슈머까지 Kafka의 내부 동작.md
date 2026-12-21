@@ -55,6 +55,4 @@ Netflix가 공개한 라이브 이벤트 추천 사례에서 Message Producer는
 
 ![다음 소비자가 읽을 위치 · 현재 위치에서 레코드 Fetch. 새로운 그룹 커밋 위치 저장.](image/10_fetch_and_next_group_position.png)
 
-> **공식
->
-> 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/#replication) · [Apache Kafka · Eligible Leader Replicas](https://kafka.apache.org/43/operations/eligible-leader-replicas/) · [Apache Kafka · KRaft vs ZooKeeper](https://kafka.apache.org/43/getting-started/zk2kraft/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+> **공식 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Replication](https://kafka.apache.org/43/design/design/#replication) · [Apache Kafka · Eligible Leader Replicas](https://kafka.apache.org/43/operations/eligible-leader-replicas/) · [Apache Kafka · KRaft vs ZooKeeper](https://kafka.apache.org/43/getting-started/zk2kraft/) · [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

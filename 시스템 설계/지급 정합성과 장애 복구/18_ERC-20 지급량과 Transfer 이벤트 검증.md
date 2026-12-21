@@ -26,6 +26,4 @@ ERC-20 표준은 `transfer`가 `false`를 반환할 수 있다고 명시한다. 
 
 ![Confirmer가 영수증의 실행 결과와 로그를 읽은 후 정규 체인의 최종화를 확인하는 과정](image/06_receipt_and_finality.png)
 
-> **공식
->
-> 문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [EIP-658](https://eips.ethereum.org/EIPS/eip-658) · [Ethereum RPC 영수증](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber)
+> **공식 문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [EIP-658](https://eips.ethereum.org/EIPS/eip-658) · [Ethereum RPC 영수증](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber)

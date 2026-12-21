@@ -87,6 +87,4 @@ SELECT order_id FROM perf5_orders WHERE order_id >= 3500 AND order_id < 3520;
 
 첫 계획에서 단건 키 조회를, 두 번째 계획에서 같은 기본 키에 대한 범위 접근을 확인한다.
 
-> **공식
->
-> 문서** [InnoDB 인덱스 페이지](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [Physical Structure of an InnoDB Index](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html)
+> **공식 문서** [InnoDB 인덱스 페이지](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [Physical Structure of an InnoDB Index](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html)

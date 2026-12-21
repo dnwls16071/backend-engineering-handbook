@@ -36,6 +36,4 @@ DB에서 하위 목록을 하나씩 읽거나 HTTP로 속성마다 조회하면 
 생명주기에 맞춰 재사용한다. Microsoft의 HttpClient 예제에서는 재사용한 버전이 초당 500건까지 오류 없이 처리했고 평균 응답 시간이 절반으로
 줄었다.
 
-> **공식
->
-> 문서** [Microsoft · 성능 테스트와 안티패턴](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/) · [Microsoft · Busy Database](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/) · [Microsoft · Extraneous Fetching](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/) · [Microsoft · Busy Front End](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-front-end/) · [Microsoft · Chatty I/O](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/) · [Microsoft · Improper Instantiation](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/improper-instantiation/)
+> **공식 문서** [Microsoft · 성능 테스트와 안티패턴](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/) · [Microsoft · Busy Database](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/) · [Microsoft · Extraneous Fetching](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/) · [Microsoft · Busy Front End](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-front-end/) · [Microsoft · Chatty I/O](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/) · [Microsoft · Improper Instantiation](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/improper-instantiation/)

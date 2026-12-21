@@ -56,6 +56,4 @@ flowchart LR
 
 ![운영 시나리오로 검증하기 · 중복·지연·소비 중단 상황으로 검증. 주문과 후속 상태를 대조.](image/09_validate_event_recovery.png)
 
-> **공식
->
-> 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/)
+> **공식 문서** [Apache Kafka · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka · Monitoring](https://kafka.apache.org/43/operations/monitoring/)

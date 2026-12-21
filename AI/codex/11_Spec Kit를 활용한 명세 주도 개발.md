@@ -19,6 +19,4 @@ GitHub Spec Kit은 기능의 목표와 사용자 요구사항을 먼저 정리�
 - 공식 빠른 시작의 짧은 흐름은 `specify` → `plan` → `tasks` → `implement` → `converge`다. 요구사항이 복잡하면 `clarify`, `checklist`,
   `analyze`를 해당 단계에 추가할 수 있다.
 
-> **공식
->
-> 문서** [Spec Kit 빠른 시작](https://github.github.io/spec-kit/quickstart.html) · [Spec Kit 명세와 명확화](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 계획과 체크리스트](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 작업 목록과 분석](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 구현과 검증](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 공식 권장 흐름](https://github.github.io/spec-kit/quickstart.html)
+> **공식 문서** [Spec Kit 빠른 시작](https://github.github.io/spec-kit/quickstart.html) · [Spec Kit 명세와 명확화](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 계획과 체크리스트](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 작업 목록과 분석](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 구현과 검증](https://github.github.io/spec-kit/reference/agentic-sdd.html) · [Spec Kit 공식 권장 흐름](https://github.github.io/spec-kit/quickstart.html)

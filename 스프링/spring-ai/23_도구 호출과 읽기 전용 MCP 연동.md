@@ -24,6 +24,4 @@
 
 ![로컬 MCP가 읽기 전용으로 준비한 공개 가상 카탈로그에서 허용된 도구와 최대 개수 범위만 처리하는 흐름](image/23_restricted_readonly_catalog_listing.png)
 
-> **공식
->
-> 문서** [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [MCP · Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [Model Context Protocol · Architecture](https://modelcontextprotocol.io/docs/learn/architecture)
+> **공식 문서** [Spring AI · Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [MCP · Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [MCP 도구](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Spring AI Tool Calling](https://docs.spring.io/spring-ai/reference/2.0/api/tools.html) · [Model Context Protocol · Architecture](https://modelcontextprotocol.io/docs/learn/architecture)

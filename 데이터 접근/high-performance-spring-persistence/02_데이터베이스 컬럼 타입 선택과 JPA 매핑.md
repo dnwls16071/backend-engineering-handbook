@@ -89,9 +89,7 @@ private Map<String, String> metadata;
 변환기와 대상 엔진이 지원하는 문자열 컬럼의 조합이 적용 범위를 넓힌다. `jsonb`를 선택했다면 실제 PostgreSQL 테스트에서 저장 후 재조회, `NULL`과 빈 객체의 구분, 검색 연산의 결과를
 확인한다.
 
-> **공식
->
-> 문서** [PostgreSQL 데이터 타입](https://www.postgresql.org/docs/17/datatype.html) · [Spring Boot 3.5 의존성 버전](https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html) · [PostgreSQL 숫자 타입](https://www.postgresql.org/docs/17/datatype-numeric.html) · [문자 타입](https://www.postgresql.org/docs/17/datatype-character.html) · [페이지 레이아웃](https://www.postgresql.org/docs/17/storage-page-layout.html) · [PostgreSQL
+> **공식 문서** [PostgreSQL 데이터 타입](https://www.postgresql.org/docs/17/datatype.html) · [Spring Boot 3.5 의존성 버전](https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html) · [PostgreSQL 숫자 타입](https://www.postgresql.org/docs/17/datatype-numeric.html) · [문자 타입](https://www.postgresql.org/docs/17/datatype-character.html) · [페이지 레이아웃](https://www.postgresql.org/docs/17/storage-page-layout.html) · [PostgreSQL
 >
 > `numeric` 규칙](https://www.postgresql.org/docs/17/datatype-numeric.html#DATATYPE-NUMERIC-DECIMAL) · [Jakarta Persistence
 >

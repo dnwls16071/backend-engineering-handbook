@@ -47,6 +47,4 @@ JavaScript 값을 넣을 때는 `th:inline="javascript"` 안에서 `[[...]]`를 
 
 ![공통 헤더 조각을 호출한 뒤 th:replace는 헤더만 남기고 th:insert는 호출 요소인 div 안에 헤더를 두는 HTML 구조](image/07_thymeleaf_fragment_composition.png)
 
-> **공식
->
-> 문서** [Thymeleaf 3.1 · 표준 표현식](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#standard-expression-syntax) · [Thymeleaf 3.1 · Spring 통합](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html) · [Thymeleaf 3.1 · 속성 설정과 표현식 유틸리티](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html) · [Thymeleaf 3.1 · 반복과 조건](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html) · [Thymeleaf 3.1 · 텍스트 출력과 JavaScript 인라인](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html) · [Thymeleaf 3.1 · 템플릿 레이아웃](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#template-layout)
+> **공식 문서** [Thymeleaf 3.1 · 표준 표현식](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#standard-expression-syntax) · [Thymeleaf 3.1 · Spring 통합](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html) · [Thymeleaf 3.1 · 속성 설정과 표현식 유틸리티](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html) · [Thymeleaf 3.1 · 반복과 조건](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html) · [Thymeleaf 3.1 · 텍스트 출력과 JavaScript 인라인](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html) · [Thymeleaf 3.1 · 템플릿 레이아웃](https://www.thymeleaf.org/doc/tutorials/3.1/usingthymeleaf.html#template-layout)

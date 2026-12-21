@@ -20,6 +20,4 @@
 단일 MySQL에서 키 발급이 충분하면 `AUTO_INCREMENT`로 시작할 수 있다. 분산 발급의 대안으로 UUIDv7을 검토할 때는 시간 필드, 인덱스 크기, 저장·전송 형식을 비교한다. 목록 평가용 합성
 데이터에는 동일 타임스탬프와 다양한 작성자·게시판 분포를 포함하고, API 검증은 생성·수정·삭제와 조회 행 수를 각각 확인한다.
 
-> **공식
->
-> 문서** [RFC 9110 · Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [Twitter · Snowflake Archive](https://github.com/twitter-archive/snowflake) · [ECMAScript · Number.MAX_SAFE_INTEGER](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-number.max_safe_integer) · [MySQL 8.4 · AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html) · [RFC 9562 · UUID Version 7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7)
+> **공식 문서** [RFC 9110 · Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [Twitter · Snowflake Archive](https://github.com/twitter-archive/snowflake) · [ECMAScript · Number.MAX_SAFE_INTEGER](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-number.max_safe_integer) · [MySQL 8.4 · AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html) · [RFC 9562 · UUID Version 7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7)

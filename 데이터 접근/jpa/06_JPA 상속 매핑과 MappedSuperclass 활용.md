@@ -68,6 +68,4 @@ public abstract class AuditedEntity {
 
 ![AuditedEntity의 createdAt 매핑은 상속받은 각 엔티티의 테이블에 created_at으로 반영되고 @PrePersist에서 삽입할 값을 채운다. 상위 클래스에 대응하는 테이블은 없다.](image/06_jpa_mapped_superclass_columns_and_callback.png)
 
-> **공식
->
-> 문서** [상속 매핑 전략](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a966) · [MappedSuperclass](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#mapped-superclasses) · [Jakarta Persistence 3.1 · 상속 매핑 전략](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a966) · [Jakarta Persistence 3.1 · MappedSuperclass](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#mapped-superclasses) · [Jakarta Persistence 3.1 · 생명주기 콜백](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#lifecycle-callback-methods)
+> **공식 문서** [상속 매핑 전략](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a966) · [MappedSuperclass](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#mapped-superclasses) · [Jakarta Persistence 3.1 · 상속 매핑 전략](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#a966) · [Jakarta Persistence 3.1 · MappedSuperclass](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#mapped-superclasses) · [Jakarta Persistence 3.1 · 생명주기 콜백](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1#lifecycle-callback-methods)

@@ -67,6 +67,4 @@ DROP INDEX idx_dispatch_page ON mysql_lab_dispatches;
 
 ![실습 · 출고 시각과 출고 번호로 다음 페이지 찾기 · 첫 페이지를 출고 시각과 출고 번호 내림차순으로 읽음. 다음 LIMIT만 반환 · 동률에서도 두 키로 위치 결정.](image/10_fetch_next_dispatch_page_from_composite_cursor.png)
 
-> **공식
->
-> 문서** [LIMIT Query Optimization](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [범위 조건 형태](https://dev.mysql.com/doc/refman/8.4/en/row-constructor-optimization.html) · [Row Constructor Expression Optimization](https://dev.mysql.com/doc/refman/8.4/en/row-constructor-optimization.html)
+> **공식 문서** [LIMIT Query Optimization](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html) · [Range Optimization](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html) · [범위 조건 형태](https://dev.mysql.com/doc/refman/8.4/en/row-constructor-optimization.html) · [Row Constructor Expression Optimization](https://dev.mysql.com/doc/refman/8.4/en/row-constructor-optimization.html)

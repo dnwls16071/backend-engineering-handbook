@@ -36,6 +36,4 @@ LIMIT 21;
 
 ![날짜와 기본 키를 함께 사용한다 · 테넌트의 시간·주문 ID 순으로 21행 조회. 추가 한 행으로 다음 페이지 존재를 판단.](image/28_seek_next_order_page_using_time_and_id.png)
 
-> **공식
->
-> 문서** [MySQL LIMIT 최적화](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html) · [MySQL SELECT의 LIMIT과 OFFSET](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL ORDER BY 인덱스 사용](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [MySQL 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [MySQL LIMIT과 동일 정렬 키 처리](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html) · [MySQL InnoDB 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [ORDER BY Optimization](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html)
+> **공식 문서** [MySQL LIMIT 최적화](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html) · [MySQL SELECT의 LIMIT과 OFFSET](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL ORDER BY 인덱스 사용](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [MySQL 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [MySQL LIMIT과 동일 정렬 키 처리](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html) · [MySQL InnoDB 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html) · [ORDER BY Optimization](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html)

@@ -59,6 +59,4 @@ module.exports = { answerFromHits };
 하나씩
 조정한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)
 
-> **공식
->
-> 문서** [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) · [Ollama · Generate a Chat Message](https://docs.ollama.com/api/chat) · [Express 5 · API](https://expressjs.com/en/5x/api/) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)
+> **공식 문서** [Ollama · Structured Outputs](https://docs.ollama.com/capabilities/structured-outputs) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) · [Ollama · Generate a Chat Message](https://docs.ollama.com/api/chat) · [Express 5 · API](https://expressjs.com/en/5x/api/) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html)

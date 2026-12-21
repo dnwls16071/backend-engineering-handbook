@@ -128,6 +128,4 @@ python3.12 -m venv .venv
 .venv/bin/python app.py gateway
 ```
 
-> **공식
->
-> 문서** [OpenTelemetry Python 계측](https://opentelemetry.io/docs/languages/python/instrumentation/) · [Python 3.12 HTTP 서버](https://docs.python.org/3.12/library/http.server.html) · [OpenTelemetry Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry Python 전파](https://opentelemetry.io/docs/languages/python/propagation/) · [W3C Trace Context](https://www.w3.org/TR/trace-context/) · [OpenTelemetry 컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/) · [Collector 0.144 OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/receiver/otlpreceiver/README.md)
+> **공식 문서** [OpenTelemetry Python 계측](https://opentelemetry.io/docs/languages/python/instrumentation/) · [Python 3.12 HTTP 서버](https://docs.python.org/3.12/library/http.server.html) · [OpenTelemetry Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry Python 전파](https://opentelemetry.io/docs/languages/python/propagation/) · [W3C Trace Context](https://www.w3.org/TR/trace-context/) · [OpenTelemetry 컨텍스트 전파](https://opentelemetry.io/docs/concepts/context-propagation/) · [Collector 0.144 OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/receiver/otlpreceiver/README.md)

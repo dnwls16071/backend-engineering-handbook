@@ -25,6 +25,4 @@ Sending Queue는 백엔드가 잠시 느려지거나 전송이 밀릴 때 작업
 조회해
 대조한다.
 
-> **공식
->
-> 문서** [Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Collector 0.144 OTLP/gRPC Exporter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/exporter/otlpexporter/README.md) · [Docker Compose 네트워킹](https://docs.docker.com/compose/how-tos/networking/) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/) · [OTLP 명세](https://opentelemetry.io/docs/specs/otlp/) · [Docker Volume](https://docs.docker.com/engine/storage/volumes/) · [Collector 자체 텔레메트리](https://opentelemetry.io/docs/collector/internal-telemetry/)
+> **공식 문서** [Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Collector 0.144 OTLP/gRPC Exporter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/exporter/otlpexporter/README.md) · [Docker Compose 네트워킹](https://docs.docker.com/compose/how-tos/networking/) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/) · [OTLP 명세](https://opentelemetry.io/docs/specs/otlp/) · [Docker Volume](https://docs.docker.com/engine/storage/volumes/) · [Collector 자체 텔레메트리](https://opentelemetry.io/docs/collector/internal-telemetry/)

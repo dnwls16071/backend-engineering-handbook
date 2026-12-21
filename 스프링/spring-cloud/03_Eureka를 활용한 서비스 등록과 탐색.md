@@ -29,6 +29,4 @@ Gateway의 호출과 목록을 처음 받아야 하는 Gateway의 동작을 각�
 
 ![단일 Eureka 서버가 중단됐을 때 기존 목록을 가진 Gateway와 처음 조회하는 Gateway의 호출을 비교하는 실습](image/03_eureka_registry_outage_test.png)
 
-> **공식
->
-> 문서** [Spring Cloud Netflix · Registering with Eureka](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka Metadata](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Standalone Mode](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka’s Health Checks](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)
+> **공식 문서** [Spring Cloud Netflix · Registering with Eureka](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka Metadata](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Standalone Mode](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Registration Latency](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html) · [Spring Cloud Netflix · Eureka’s Health Checks](https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html)

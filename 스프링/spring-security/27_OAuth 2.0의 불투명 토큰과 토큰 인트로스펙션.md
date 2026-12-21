@@ -35,6 +35,4 @@ spring:
 
 ![인트로스펙션의 비활성 응답이나 통신 오류를 승인으로 처리하지 않고 캐시를 쓸 때 폐기 반영 지연을 검토하는 흐름](image/27_introspection_failure_and_cache.png)
 
-> **공식
->
-> 문서** [RFC 7662 · Token Introspection](https://www.rfc-editor.org/rfc/rfc7662.html) · [Spring Security 6.5 · Opaque Token Minimal Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/opaque-token.html) · [Spring Security 6.5 · Configuring Introspection and Authorities](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/opaque-token.html) · [RFC 7662 · Security Considerations](https://www.rfc-editor.org/rfc/rfc7662.html#section-4)
+> **공식 문서** [RFC 7662 · Token Introspection](https://www.rfc-editor.org/rfc/rfc7662.html) · [Spring Security 6.5 · Opaque Token Minimal Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/opaque-token.html) · [Spring Security 6.5 · Configuring Introspection and Authorities](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/opaque-token.html) · [RFC 7662 · Security Considerations](https://www.rfc-editor.org/rfc/rfc7662.html#section-4)

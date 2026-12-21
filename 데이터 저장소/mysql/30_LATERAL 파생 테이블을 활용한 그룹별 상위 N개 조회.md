@@ -33,6 +33,4 @@ ORDER BY c.customer_id, recent.created_at DESC, recent.order_id DESC;
 
 ![실행 계획 비교 · 고객별 최근 주문의 LATERAL 계획 실측. 같은 결과에서 고객 수와 반복 조회 비용을 비교.](image/30_compare_lateral_loop_count_with_window_plan.png)
 
-> **공식
->
-> 문서** [MySQL LATERAL 파생 테이블](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [SELECT의 정렬과 LIMIT](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL LATERAL 조인 제약](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [MySQL JOIN 문법](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [MySQL 윈도 함수](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+> **공식 문서** [MySQL LATERAL 파생 테이블](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [SELECT의 정렬과 LIMIT](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL LATERAL 조인 제약](https://dev.mysql.com/doc/refman/8.4/en/lateral-derived-tables.html) · [MySQL JOIN 문법](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [MySQL 윈도 함수](https://dev.mysql.com/doc/refman/8.4/en/window-functions-usage.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)

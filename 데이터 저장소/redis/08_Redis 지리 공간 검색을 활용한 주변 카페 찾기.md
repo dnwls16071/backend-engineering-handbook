@@ -68,6 +68,4 @@ API에서는 현재 좌표의 범위를 검사하고, `GEOSEARCH` 결과를 받�
 카페가 이전하면 같은 ID의 좌표를 `GEOADD`로 갱신한다. 폐점한 카페의 위치를 인덱스에서 제거할 때는 `ZREM`을 사용한다. 위치와 상세 정보를 별도 키에 둔다면 매장 변경 시 두 데이터를 함께
 관리한다.
 
-> **공식
->
-> 문서** [Redis Geospatial](https://redis.io/docs/latest/develop/data-types/geospatial/) · [GEOADD](https://redis.io/docs/latest/commands/geoadd/) · [GEOPOS](https://redis.io/docs/latest/commands/geopos/) · [GEODIST](https://redis.io/docs/latest/commands/geodist/) · [GEOSEARCH의 검색 범위, 정렬과 반환값](https://redis.io/docs/latest/commands/geosearch/) · [Redis 공식 문서](https://redis.io/docs/latest/commands/geosearch/) · [HMGET](https://redis.io/docs/latest/commands/hmget/) · [ZREM](https://redis.io/docs/latest/commands/zrem/)
+> **공식 문서** [Redis Geospatial](https://redis.io/docs/latest/develop/data-types/geospatial/) · [GEOADD](https://redis.io/docs/latest/commands/geoadd/) · [GEOPOS](https://redis.io/docs/latest/commands/geopos/) · [GEODIST](https://redis.io/docs/latest/commands/geodist/) · [GEOSEARCH의 검색 범위, 정렬과 반환값](https://redis.io/docs/latest/commands/geosearch/) · [Redis 공식 문서](https://redis.io/docs/latest/commands/geosearch/) · [HMGET](https://redis.io/docs/latest/commands/hmget/) · [ZREM](https://redis.io/docs/latest/commands/zrem/)

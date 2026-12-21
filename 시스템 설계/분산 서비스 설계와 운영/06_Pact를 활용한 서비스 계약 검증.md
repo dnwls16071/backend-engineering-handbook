@@ -93,6 +93,4 @@ test('the inventory provider satisfies the order client contract', async () => {
 그림의
 근거 · [Pact JS · Provider Verification](https://docs.pact.io/implementation_guides/javascript/docs/provider) · [Pact Broker · Can I Deploy](https://docs.pact.io/pact_broker/can_i_deploy) · [Ham Vocke · The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html)
 
-> **공식
->
-> 문서** [Pact JS · Consumer Tests](https://docs.pact.io/implementation_guides/javascript/docs/consumer) · [Pact JS · Provider Verification](https://docs.pact.io/implementation_guides/javascript/docs/provider) · [Pact JS · Overview](https://docs.pact.io/implementation_guides/javascript/readme) · [Jest 30 · Getting Started](https://jestjs.io/docs/30.0/getting-started) · [Pact Broker · Can I Deploy](https://docs.pact.io/pact_broker/can_i_deploy)
+> **공식 문서** [Pact JS · Consumer Tests](https://docs.pact.io/implementation_guides/javascript/docs/consumer) · [Pact JS · Provider Verification](https://docs.pact.io/implementation_guides/javascript/docs/provider) · [Pact JS · Overview](https://docs.pact.io/implementation_guides/javascript/readme) · [Jest 30 · Getting Started](https://jestjs.io/docs/30.0/getting-started) · [Pact Broker · Can I Deploy](https://docs.pact.io/pact_broker/can_i_deploy)

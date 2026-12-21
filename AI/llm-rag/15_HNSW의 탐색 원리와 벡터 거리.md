@@ -18,6 +18,4 @@ HNSW는 벡터를 여러 층의 근접 그래프로 연결한다. 위쪽의 희�
 고정한 벡터·거리·필터로 전체 검색한 top-k를 기준으로 ANN 재현율을 구한다. 사람의 관련성 라벨을 기준으로 하는 검색 Recall@k는 별도 지표로
 보고한다. [Malkov·Yashunin · HNSW](https://arxiv.org/abs/1603.09320)
 
-> **공식
->
-> 문서** [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma · Architecture](https://docs.trychroma.com/reference/architecture/overview) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html) · [pgvector · Indexing and Distances](https://github.com/pgvector/pgvector)
+> **공식 문서** [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma · Architecture](https://docs.trychroma.com/reference/architecture/overview) · [ir-measures · Retrieval Metrics](https://ir-measur.es/en/latest/measures.html) · [pgvector · Indexing and Distances](https://github.com/pgvector/pgvector)

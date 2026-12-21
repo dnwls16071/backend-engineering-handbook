@@ -22,6 +22,4 @@ Collector 컨테이너 안에서 OTLP/HTTP Receiver를 `0.0.0.0:4318`에 바인�
 수신·거절 카운터와 Exporter 로그를
 비교한다.
 
-> **공식
->
-> 문서** [Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Collector 0.144 OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/receiver/otlpreceiver/README.md) · [OTLP 명세](https://opentelemetry.io/docs/specs/otlp/) · [Tempo v2.10.8 공식 예제](https://raw.githubusercontent.com/grafana/tempo/v2.10.8/example/docker-compose/local/tempo.yaml) · [Docker Compose 포트](https://docs.docker.com/reference/compose-file/services/#ports) · [Collector 자체 텔레메트리](https://opentelemetry.io/docs/collector/internal-telemetry/)
+> **공식 문서** [Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Collector 0.144 OTLP Receiver](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/receiver/otlpreceiver/README.md) · [OTLP 명세](https://opentelemetry.io/docs/specs/otlp/) · [Tempo v2.10.8 공식 예제](https://raw.githubusercontent.com/grafana/tempo/v2.10.8/example/docker-compose/local/tempo.yaml) · [Docker Compose 포트](https://docs.docker.com/reference/compose-file/services/#ports) · [Collector 자체 텔레메트리](https://opentelemetry.io/docs/collector/internal-telemetry/)

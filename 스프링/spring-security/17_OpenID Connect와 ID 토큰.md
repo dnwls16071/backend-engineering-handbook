@@ -32,6 +32,4 @@ Security에서는 클라이언트 등록의 `issuer-uri`로 연결할 수 있다
 
 ![클라이언트가 공급자 메타데이터를 조회해 인가·토큰·UserInfo 엔드포인트와 공개 키 주소를 얻는 흐름](image/17_oidc_metadata_discovery_sequence.png)
 
-> **공식
->
-> 문서** [OpenID Connect Core 1.0 · Authentication](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Core 1.0 · ID Token and UserInfo](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Core 1.0 · ID Token Validation and Claims](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html)
+> **공식 문서** [OpenID Connect Core 1.0 · Authentication](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Core 1.0 · ID Token and UserInfo](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Core 1.0 · ID Token Validation and Claims](https://openid.net/specs/openid-connect-core-1_0.html) · [OpenID Connect Discovery 1.0](https://openid.net/specs/openid-connect-discovery-1_0.html) · [Spring Security 6.5 · OAuth2 Login Core Configuration](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/login/core.html)

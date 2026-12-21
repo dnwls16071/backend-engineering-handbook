@@ -26,6 +26,4 @@ StablePay 실습에서 제출 결과를 확인한 시도는 `PENDING`, 블록에
 로컬 체인의 블록 생성을 제어할 수 있는 구성에서 송금 한 건을 보낸다. 해시를 기록한 직후와 블록을 생성한 뒤에 각각 영수증을 조회하고, Confirmer의 확정 판정 시점을
 비교한다.
 
-> **공식
->
-> 문서** [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum 트랜잭션](https://ethereum.org/developers/docs/transactions/) · [Ethereum PoS 확정성](https://ethereum.org/developers/docs/consensus-mechanisms/pos/#finality)
+> **공식 문서** [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum 트랜잭션](https://ethereum.org/developers/docs/transactions/) · [Ethereum PoS 확정성](https://ethereum.org/developers/docs/consensus-mechanisms/pos/#finality)

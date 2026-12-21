@@ -40,6 +40,4 @@ CREATE SEQUENCE order_id_seq START WITH 1 INCREMENT BY 20;
 프로세스 재시작 이후에도 연속 번호를 전제할 수
 없다.
 
-> **공식
->
-> 문서** [Hibernate 식별자 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers) · [Jakarta Persistence 3.1 §2.4와 §11.1.20](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Hibernate JDBC 배치](https://docs.hibernate.org/orm/6.6/userguide/html_single/#batch-session-batch) · [Hibernate 옵티마이저](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers-optimizers) · [Hibernate pooled-lo 매핑 예제](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers-optimizer-pooled-lo) · [PostgreSQL CREATE SEQUENCE](https://www.postgresql.org/docs/17/sql-createsequence.html)
+> **공식 문서** [Hibernate 식별자 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers) · [Jakarta Persistence 3.1 §2.4와 §11.1.20](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Hibernate JDBC 배치](https://docs.hibernate.org/orm/6.6/userguide/html_single/#batch-session-batch) · [Hibernate 옵티마이저](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers-optimizers) · [Hibernate pooled-lo 매핑 예제](https://docs.hibernate.org/orm/6.6/userguide/html_single/#identifiers-optimizer-pooled-lo) · [PostgreSQL CREATE SEQUENCE](https://www.postgresql.org/docs/17/sql-createsequence.html)

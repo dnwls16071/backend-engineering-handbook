@@ -17,6 +17,4 @@ Query·Mutation·Subscription은 각각 조회, 상태 변경, 이벤트에 따�
 실행되지 않는다. resolver나 스키마 변환과 함께 적용하되 업무 정책은 서비스에서도
 강제한다.
 
-> **공식
->
-> 문서** [GraphQL · September 2025 Specification](https://spec.graphql.org/September2025/) · [GraphQL · Queries](https://graphql.org/learn/queries/) · [GraphQL over HTTP · Draft](https://graphql.github.io/graphql-over-http/draft/) · [Apollo Server · Subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions) · [GraphQL · Execution](https://graphql.org/learn/execution/) · [Apollo Server · Directives](https://www.apollographql.com/docs/apollo-server/schema/directives) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)
+> **공식 문서** [GraphQL · September 2025 Specification](https://spec.graphql.org/September2025/) · [GraphQL · Queries](https://graphql.org/learn/queries/) · [GraphQL over HTTP · Draft](https://graphql.github.io/graphql-over-http/draft/) · [Apollo Server · Subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions) · [GraphQL · Execution](https://graphql.org/learn/execution/) · [Apollo Server · Directives](https://www.apollographql.com/docs/apollo-server/schema/directives) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)

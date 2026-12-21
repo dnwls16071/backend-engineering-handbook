@@ -21,6 +21,4 @@
 투영이 늦으면 상세 조회에서 최근 편집이나 반응 변화가 지연될 수 있다. 신규 작성 직후에 필요한 읽기 일관성과 캐시 갱신 정책을 별도로 정한다. 삭제 반영, 투영 미생성, 지연된 Kafka 소비, 조회수의
 Redis 저장 정책은 독립된 시험으로 확인한다.
 
-> **공식
->
-> 문서** [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [Microsoft · Materialized View](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Spring for Apache Kafka 3.3 · Committing Offsets](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+> **공식 문서** [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [Microsoft · Materialized View](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Spring for Apache Kafka 3.3 · Committing Offsets](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)

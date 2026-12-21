@@ -100,6 +100,4 @@ GET /es-catalog/_search
 
 ![PIT의 최신 ID와 마지막 sort 배열 전체로 다음 페이지를 가져오는 흐름](image/06_elasticsearch_pit_and_search_after_cursor.png)
 
-> **공식
->
-> 문서** [일반 REST 옵션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options) · [선택한 필드 조회](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields) · [검색 결과 정렬](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/sort-search-results) · [검색 결과 페이지네이션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results)
+> **공식 문서** [일반 REST 옵션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/common-options) · [선택한 필드 조회](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-selected-fields) · [검색 결과 정렬](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/sort-search-results) · [검색 결과 페이지네이션](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/paginate-search-results)

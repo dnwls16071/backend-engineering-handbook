@@ -28,6 +28,4 @@ Compose 컨테이너끼리는 서비스 DNS와 내부 포트를 쓴다. 호스�
 healthcheck를 두고 앱에서 일시 연결 실패를 처리한다. .dockerignore로 .git, build, .gradle 및 로컬 환경 파일을
 제외한다.
 
-> **공식
->
-> 문서** [Docker · Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/) · [Docker · Build Best Practices](https://docs.docker.com/build/building/best-practices/) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/)
+> **공식 문서** [Docker · Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/) · [Docker · Build Best Practices](https://docs.docker.com/build/building/best-practices/) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/)

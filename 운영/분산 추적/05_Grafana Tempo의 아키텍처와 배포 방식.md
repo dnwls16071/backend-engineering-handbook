@@ -22,6 +22,4 @@ Ingester는 Span과 Resource 속성을 Parquet에 배치하고 여러 Trace의 �
 이를 소비한다. 저장 블록의 컴팩션과 보존 기간은 Backend Scheduler와 Backend Worker가
 담당한다.
 
-> **공식
->
-> 문서** [Tempo 2.10 아키텍처](https://grafana.com/docs/tempo/v2.10.x/introduction/architecture/) · [Tempo 2.10 HTTP API](https://grafana.com/docs/tempo/v2.10.x/api_docs/) · [Tempo Parquet 블록](https://grafana.com/docs/tempo/v2.10.x/configuration/parquet/) · [Tempo 검색 성능](https://grafana.com/docs/tempo/v2.10.x/operations/backend_search/) · [Tempo 배포 모드](https://grafana.com/docs/tempo/v2.10.x/set-up-for-tracing/setup-tempo/deploy/) · [Tempo v2.10.8 공식 예제](https://raw.githubusercontent.com/grafana/tempo/v2.10.8/example/docker-compose/local/tempo.yaml) · [Tempo 3.0 마이그레이션](https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/migrate-to-3/)
+> **공식 문서** [Tempo 2.10 아키텍처](https://grafana.com/docs/tempo/v2.10.x/introduction/architecture/) · [Tempo 2.10 HTTP API](https://grafana.com/docs/tempo/v2.10.x/api_docs/) · [Tempo Parquet 블록](https://grafana.com/docs/tempo/v2.10.x/configuration/parquet/) · [Tempo 검색 성능](https://grafana.com/docs/tempo/v2.10.x/operations/backend_search/) · [Tempo 배포 모드](https://grafana.com/docs/tempo/v2.10.x/set-up-for-tracing/setup-tempo/deploy/) · [Tempo v2.10.8 공식 예제](https://raw.githubusercontent.com/grafana/tempo/v2.10.8/example/docker-compose/local/tempo.yaml) · [Tempo 3.0 마이그레이션](https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/migrate-to-3/)

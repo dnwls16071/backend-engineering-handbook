@@ -33,6 +33,4 @@ RAG를 평가할 때는 답이 원문에 있는 질문과 원문만으로 답할
 
 ![고정한 모델에 같은 질문을 보내 HTTP 전체 시간과 모델 관측값을 비교하고 RAG 질문은 근거 일치와 보류 여부를 평가하는 흐름](image/11_compare_http_observation_and_rag_quality.png)
 
-> **공식
->
-> 문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)
+> **공식 문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [Spring AI ChatClient](https://docs.spring.io/spring-ai/reference/2.0/api/chatclient.html) · [Spring AI · Observability](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/observability/index.adoc) · [Spring AI · Evaluation Testing](https://github.com/spring-projects/spring-ai/blob/v2.0.2/spring-ai-docs/src/main/antora/modules/ROOT/pages/api/testing.adoc)

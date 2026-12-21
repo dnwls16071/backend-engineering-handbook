@@ -43,6 +43,4 @@ curl -fsS http://127.0.0.1:4000/ -H 'Content-Type: application/json' \
   --data-binary '{"query":"query Greet($name: String!) { greeting(name: $name) }","variables":{"name":"개발자"}}'
 ```
 
-> **공식
->
-> 문서** [Apollo Server · Getting Started](https://www.apollographql.com/docs/apollo-server/getting-started) · [Apollo Server 5 · Migration](https://www.apollographql.com/docs/apollo-server/migration) · [Apollo Server · Standalone API](https://www.apollographql.com/docs/apollo-server/api/standalone) · [Apollo Server 5.5.2 · Release](https://github.com/apollographql/apollo-server/releases/tag/%40apollo%2Fserver%405.5.2) · [GraphQL over HTTP · Draft](https://graphql.github.io/graphql-over-http/draft/) · [GraphQL · Queries](https://graphql.org/learn/queries/) · [Apollo Server · Error Handling](https://www.apollographql.com/docs/apollo-server/data/errors)
+> **공식 문서** [Apollo Server · Getting Started](https://www.apollographql.com/docs/apollo-server/getting-started) · [Apollo Server 5 · Migration](https://www.apollographql.com/docs/apollo-server/migration) · [Apollo Server · Standalone API](https://www.apollographql.com/docs/apollo-server/api/standalone) · [Apollo Server 5.5.2 · Release](https://github.com/apollographql/apollo-server/releases/tag/%40apollo%2Fserver%405.5.2) · [GraphQL over HTTP · Draft](https://graphql.github.io/graphql-over-http/draft/) · [GraphQL · Queries](https://graphql.org/learn/queries/) · [Apollo Server · Error Handling](https://www.apollographql.com/docs/apollo-server/data/errors)

@@ -95,6 +95,4 @@ CLI에서 `study-order-audit` 그룹의 오프셋도 확인할 수 있다. 그�
 
 ![발행 결과와 수신 로그 확인하기 · HTTP로 이벤트 전송. HTTP 응답의 파티션·오프셋을 수신 로그와 대조.](image/12_match_publish_response_and_listener_log.png)
 
-> **공식
->
-> 문서** [Spring for Apache Kafka · Sending Messages](https://docs.spring.io/spring-kafka/reference/kafka/sending-messages.html) · [Spring for Apache Kafka · @KafkaListener](https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/listener-annotation.html) · [Spring for Apache Kafka · Listener Containers](https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/message-listener-container.html) · [Spring for Apache Kafka · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/kafka/annotation-error-handling.html) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+> **공식 문서** [Spring for Apache Kafka · Sending Messages](https://docs.spring.io/spring-kafka/reference/kafka/sending-messages.html) · [Spring for Apache Kafka · @KafkaListener](https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/listener-annotation.html) · [Spring for Apache Kafka · Listener Containers](https://docs.spring.io/spring-kafka/reference/kafka/receiving-messages/message-listener-container.html) · [Spring for Apache Kafka · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/kafka/annotation-error-handling.html) · [Apache Kafka · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

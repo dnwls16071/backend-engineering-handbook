@@ -181,6 +181,4 @@
   분산 환경의 실행 방식, 보상, 동시성 문제와 운영 고려사항을 설명한다.
 - [Chris Richardson — Saga](https://microservices.io/patterns/data/saga.html): 서비스별 로컬 트랜잭션을 연결하는 방식과 관련 패턴을 설명한다.
 
-> **공식
->
-> 문서** [Microsoft Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft — Saga distributed transactions pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+> **공식 문서** [Microsoft Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft — Saga distributed transactions pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)

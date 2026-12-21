@@ -38,6 +38,4 @@ COMMIT;
 
 ![잠금 범위와 경합 처리 · 잠금 읽기 SQL의 조건과 선택한 인덱스를 확인. 경합 시 대기·NOWAIT·SKIP LOCKED 중 업무에 맞는 동작을 고름.](image/31_inspect_access_path_before_select_for_update.png)
 
-> **공식
->
-> 문서** [InnoDB 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [고유 키 검색의 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [SQL 문장별 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [InnoDB 잠금 조회의 NOWAIT와 SKIP LOCKED](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
+> **공식 문서** [InnoDB 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [고유 키 검색의 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [SQL 문장별 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [InnoDB 잠금 조회의 NOWAIT와 SKIP LOCKED](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)

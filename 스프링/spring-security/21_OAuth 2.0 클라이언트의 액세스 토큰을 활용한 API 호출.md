@@ -51,6 +51,4 @@ public class CatalogApiClient {
 컨트롤러에서 토큰과 부여 범위를 직접 사용해야 하면 `@RegisteredOAuth2AuthorizedClient`로 승인된 클라이언트를 받을 수 있다. 외부 API가 토큰 무효를 알리는 경우 처리 방식은 실패
 핸들러에서 정할 수 있다. 갱신이나 재요청이 가능한 오류를 구분하고, 토큰이 전송되는 대상과 등록 ID를 함께 검증한다.
 
-> **공식
->
-> 문서** [Spring Security 6.5 · Core Interfaces and Classes](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html) · [Spring Security 6.5 · Authorized Client Features](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorized-clients.html)
+> **공식 문서** [Spring Security 6.5 · Core Interfaces and Classes](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/core.html) · [Spring Security 6.5 · Authorized Client Features](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/client/authorized-clients.html)

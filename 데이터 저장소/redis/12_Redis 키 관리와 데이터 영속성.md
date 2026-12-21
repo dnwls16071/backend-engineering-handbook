@@ -78,6 +78,4 @@ redis-cli -h 127.0.0.1 -p 16382 GET lab:persist:order
 
 ![AOF를 켠 실습 Redis에 값을 저장한 뒤 같은 데이터 디렉터리로 정상 재시작하여 값을 확인하는 순서](image/12_aof_write_restart_and_readback.png)
 
-> **공식
->
-> 문서** [KEYS의 운영 제약](https://redis.io/docs/latest/commands/keys/) · [SCAN 커서와 보장 범위](https://redis.io/docs/latest/commands/scan/) · [Redis CLI](https://redis.io/docs/latest/develop/tools/cli/) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [Redis 영속화 개요와 AOF 재작성](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [BGSAVE](https://redis.io/docs/latest/commands/bgsave/) · [BGREWRITEAOF](https://redis.io/docs/latest/commands/bgrewriteaof/) · [INFO의 영속화 상태](https://redis.io/docs/latest/commands/info/) · [Redis 영속화와 복구](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+> **공식 문서** [KEYS의 운영 제약](https://redis.io/docs/latest/commands/keys/) · [SCAN 커서와 보장 범위](https://redis.io/docs/latest/commands/scan/) · [Redis CLI](https://redis.io/docs/latest/develop/tools/cli/) · [Redis Cluster 사양](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [Redis 영속화 개요와 AOF 재작성](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [BGSAVE](https://redis.io/docs/latest/commands/bgsave/) · [BGREWRITEAOF](https://redis.io/docs/latest/commands/bgrewriteaof/) · [INFO의 영속화 상태](https://redis.io/docs/latest/commands/info/) · [Redis 영속화와 복구](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)

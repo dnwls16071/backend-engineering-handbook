@@ -21,6 +21,4 @@ Kafka Connect 워커가 플러그인인 MySQL 소스 커넥터를 실행한다. 
 MySQL 커넥터는 변경 스트림을 하나의 태스크로 읽는다. Connect 워커 추가가 이 소스 태스크 자체를 여러 개로 분할하지 않는다. 병목을 소스 읽기, 저장된 오프셋, Kafka 쓰기, 소비자 처리로 나누어
 확인한다.
 
-> **공식
->
-> 문서** [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
+> **공식 문서** [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)

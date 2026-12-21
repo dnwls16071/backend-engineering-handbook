@@ -48,6 +48,4 @@ POST에서 오류가 생기면 같은 폼 뷰를 반환한다. GET과 POST에서
 
 ![메모 폼의 GET과 POST가 noteForm과 폴더 선택지를 공유하고, POST 바인딩 오류가 있으면 같은 Thymeleaf 폼에 입력값과 오류를 표시하는 흐름](image/08_thymeleaf_form_redisplay.png)
 
-> **공식
->
-> 문서** [Thymeleaf 3.1 · Spring 폼 통합](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form) · [Thymeleaf 3.1 · 체크박스, 라디오 버튼, 드롭다운](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form) · [Thymeleaf 3.1 · 검증과 오류 메시지](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#validation-and-error-messages) · [Spring Framework 6.2 · @ModelAttribute 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html)
+> **공식 문서** [Thymeleaf 3.1 · Spring 폼 통합](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form) · [Thymeleaf 3.1 · 체크박스, 라디오 버튼, 드롭다운](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#creating-a-form) · [Thymeleaf 3.1 · 검증과 오류 메시지](https://www.thymeleaf.org/doc/tutorials/3.1/thymeleafspring.html#validation-and-error-messages) · [Spring Framework 6.2 · @ModelAttribute 인자](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/modelattrib-method-args.html)

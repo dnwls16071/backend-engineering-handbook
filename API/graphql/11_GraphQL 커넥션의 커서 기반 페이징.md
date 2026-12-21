@@ -82,6 +82,4 @@ Relay 규약은 전방 페이지에서 앞선 원소를 효율적으로 확인�
 쓰기가 동시에 일어나면 전체 스냅샷을 읽는 계약과
 구분한다.
 
-> **공식
->
-> 문서** [Relay · GraphQL Cursor Connections](https://relay.dev/graphql/connections.htm) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)
+> **공식 문서** [Relay · GraphQL Cursor Connections](https://relay.dev/graphql/connections.htm) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)

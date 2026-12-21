@@ -33,6 +33,4 @@ WHERE LOCK_STATUS = 'PENDING';
 
 ![대기 원인 조회 · data_lock_waits에서 대기 요청과 차단 잠금 ID 조회. 대기하는 세션과 이미 잠금을 보유한 세션을 연결.](image/08_identify_requested_and_blocking_locks.png)
 
-> **공식
->
-> 문서** [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [InnoDB Locking](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [Locks Set by SQL Statements](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [잠금 확인 테이블](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html) · [Performance Schema Lock Tables](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html)
+> **공식 문서** [Metadata Locking](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [InnoDB Locking](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking.html) · [Locks Set by SQL Statements](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Transaction Isolation Levels](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [잠금 확인 테이블](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html) · [Performance Schema Lock Tables](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-lock-tables.html)

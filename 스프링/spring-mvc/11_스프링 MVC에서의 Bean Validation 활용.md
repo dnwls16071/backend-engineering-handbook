@@ -37,6 +37,4 @@ public record BookingRequest(
 
 ![폼 요청은 바인딩 후 검증 오류를 BindingResult에 담을 수 있고 JSON 요청은 역직렬화 후 검증 실패가 예외 처리 경로로 이어지는 비교](image/11_form_and_json_validation_paths.png)
 
-> **공식
->
-> 문서** [Jakarta Bean Validation 3.0](https://jakarta.ee/specifications/bean-validation/3.0/) · [Spring Boot 3.5 · Validation](https://docs.spring.io/spring-boot/3.5/reference/io/validation.html) · [Spring Framework 6.2 · DefaultMessageCodesResolver](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/validation/DefaultMessageCodesResolver.html) · [Spring Framework 6.2 · MVC 검증](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-validation.html) · [Spring Framework 6.2 · @RequestBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html)
+> **공식 문서** [Jakarta Bean Validation 3.0](https://jakarta.ee/specifications/bean-validation/3.0/) · [Spring Boot 3.5 · Validation](https://docs.spring.io/spring-boot/3.5/reference/io/validation.html) · [Spring Framework 6.2 · DefaultMessageCodesResolver](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/validation/DefaultMessageCodesResolver.html) · [Spring Framework 6.2 · MVC 검증](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-validation.html) · [Spring Framework 6.2 · @RequestBody](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-methods/requestbody.html)

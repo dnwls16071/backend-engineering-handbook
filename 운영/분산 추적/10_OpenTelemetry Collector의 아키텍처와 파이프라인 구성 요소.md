@@ -32,6 +32,4 @@ OTLP Receiver
 `otlp_grpc/tempo`의 앞부분은 구성 요소 타입이고 뒤쪽은 같은 타입의 인스턴스를 구별하는 이름이다. 실제 설정을 올리기 전에 배포판과 버전을 고정하고 그 바이너리의 `validate`로 파이프라인을
 검사한다.
 
-> **공식
->
-> 문서** [Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/) · [Collector 0.144 OTLP/gRPC Exporter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/exporter/otlpexporter/README.md)
+> **공식 문서** [Collector 구성](https://opentelemetry.io/docs/collector/configuration/) · [Collector 복원력](https://opentelemetry.io/docs/collector/resiliency/) · [Collector 0.144 OTLP/gRPC Exporter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.144.0/exporter/otlpexporter/README.md)

@@ -34,6 +34,4 @@ Google의 적응형 스로틀링은 최근 2분간 애플리케이션이 시도�
 대규모 배치가 동시에 시작되면 연결 유지와 헬스 체크만으로도 백엔드 자원을 쓸 수 있다. 사례에서는 배치 클라이언트가 별도 프록시를 경유하도록 해 백엔드 연결 수와 배치의 순간 부하를 줄인다. 요청 건수에 더해 연결
 수와 연결 관리 비용을 관측해야 이 병목이 보인다.
 
-> **공식
->
-> 문서** [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [Google SRE · 용량과 고객별 한도](https://sre.google/sre-book/handling-overload/) · [Google SRE · Client-Side Throttling](https://sre.google/sre-book/handling-overload/) · [Google SRE · 중요도와 포화 신호](https://sre.google/sre-book/handling-overload/) · [Google SRE · 오류와 재시도 예산](https://sre.google/sre-book/handling-overload/) · [Google SRE · Load from Connections](https://sre.google/sre-book/handling-overload/)
+> **공식 문서** [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [Google SRE · 용량과 고객별 한도](https://sre.google/sre-book/handling-overload/) · [Google SRE · Client-Side Throttling](https://sre.google/sre-book/handling-overload/) · [Google SRE · 중요도와 포화 신호](https://sre.google/sre-book/handling-overload/) · [Google SRE · 오류와 재시도 예산](https://sre.google/sre-book/handling-overload/) · [Google SRE · Load from Connections](https://sre.google/sre-book/handling-overload/)

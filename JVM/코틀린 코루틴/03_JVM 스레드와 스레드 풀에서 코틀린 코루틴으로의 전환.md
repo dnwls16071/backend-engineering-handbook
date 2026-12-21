@@ -138,9 +138,7 @@ fun main() = runBlocking {
 그림의
 근거 · [Java 17 Thread.sleep](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Thread.html#sleep(long)) · [Kotlin delay](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/delay.html)
 
-> **공식
->
-> 문서** [Java 17 · JVM 런타임 데이터 영역](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5) · [Java 17 · 스레드와 메모리 모델](https://docs.oracle.com/javase/specs/jls/se17/html/jls-17.html) · [Kotlin ·
+> **공식 문서** [Java 17 · JVM 런타임 데이터 영역](https://docs.oracle.com/javase/specs/jvms/se17/html/jvms-2.html#jvms-2.5) · [Java 17 · 스레드와 메모리 모델](https://docs.oracle.com/javase/specs/jls/se17/html/jls-17.html) · [Kotlin ·
 > `thread`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.concurrent/thread.html) · [Java 17 · `start`,
 >
 > `join`과 happens-before](https://docs.oracle.com/javase/specs/jls/se17/html/jls-17.html#jls-17.4.5) · [Java 17 · 스레드 풀의 동작](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Kotlin · 코루틴의 동시성](https://kotlinlang.org/docs/coroutines-basics.html) · [Java 17 ·

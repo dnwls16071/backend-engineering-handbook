@@ -42,6 +42,4 @@ Terraform·공급자 기능이 지원하는 ephemeral 값과 write-only 인수�
 
 ![SOPS가 파일별 키 규칙으로 구성을 암호화하고 Git에는 암호문을 저장하며 CI에서 권한을 가진 실행만 복호화하는 흐름](image/04_sops_secret_sequence.png)
 
-> **공식
->
-> 문서** [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) · [Amazon VPC Pricing](https://aws.amazon.com/vpc/pricing/) · [Terraform 라이선스](https://github.com/hashicorp/terraform/blob/main/LICENSE) · [HashiCorp Licensing FAQ](https://www.hashicorp.com/en/license-faq) · [OpenTofu 라이선스](https://github.com/opentofu/opentofu/blob/main/LICENSE) · [OpenTofu 마이그레이션 개요](https://opentofu.org/docs/intro/migration/) · [SOPS Reference](https://getsops.io/docs/reference/) · [Terraform · Manage Sensitive Data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)
+> **공식 문서** [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) · [Amazon VPC Pricing](https://aws.amazon.com/vpc/pricing/) · [Terraform 라이선스](https://github.com/hashicorp/terraform/blob/main/LICENSE) · [HashiCorp Licensing FAQ](https://www.hashicorp.com/en/license-faq) · [OpenTofu 라이선스](https://github.com/opentofu/opentofu/blob/main/LICENSE) · [OpenTofu 마이그레이션 개요](https://opentofu.org/docs/intro/migration/) · [SOPS Reference](https://getsops.io/docs/reference/) · [Terraform · Manage Sensitive Data](https://developer.hashicorp.com/terraform/language/manage-sensitive-data)

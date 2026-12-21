@@ -28,6 +28,4 @@ OpenAI 또는 Ollama에 연결하는 Spring AI 채팅 앱을 준비한다. OpenA
 
 ![같은 채팅 앱에서 서버 키를 쓰는 OpenAI 호출과 로컬 Ollama 호출의 토큰과 지연을 비교하는 흐름](image/10_hosted_and_local_model_measurement.png)
 
-> **공식
->
-> 문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [OpenAI API 가격](https://developers.openai.com/api/docs/pricing) · [OpenAI API 가격표](https://developers.openai.com/api/docs/pricing) · [OpenAI Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching) · [OpenAI API Quickstart](https://developers.openai.com/api/docs/quickstart) · [OpenAI API Key Safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) · [Ollama · API 소개](https://docs.ollama.com/api/introduction)
+> **공식 문서** [Spring AI Observability](https://docs.spring.io/spring-ai/reference/2.0/observability/index.html) · [OpenAI API 가격](https://developers.openai.com/api/docs/pricing) · [OpenAI API 가격표](https://developers.openai.com/api/docs/pricing) · [OpenAI Prompt Caching](https://developers.openai.com/api/docs/guides/prompt-caching) · [OpenAI API Quickstart](https://developers.openai.com/api/docs/quickstart) · [OpenAI API Key Safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) · [Ollama · API 소개](https://docs.ollama.com/api/introduction)

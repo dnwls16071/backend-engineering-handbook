@@ -46,6 +46,4 @@ GET 요청을 하도록 한다. 이렇게 구성하면 저장 뒤 새로고침�
 
 ![메모 저장이 성공하면 서버가 303과 목록 URL을 보내고 브라우저가 목록을 GET으로 다시 조회하는 순서](image/03_post_redirect_get_notes.png)
 
-> **공식
->
-> 문서** [Jakarta Servlet 6.0 · 요청 전달](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Pages 3.1](https://jakarta.ee/specifications/pages/3.1/) · [Jakarta Servlet 6.0 · 요청 전달과 WEB-INF](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Tags 3.0](https://jakarta.ee/specifications/tags/3.0/) · [RFC 9110 · 303 See Other](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.4)
+> **공식 문서** [Jakarta Servlet 6.0 · 요청 전달](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Pages 3.1](https://jakarta.ee/specifications/pages/3.1/) · [Jakarta Servlet 6.0 · 요청 전달과 WEB-INF](https://jakarta.ee/specifications/servlet/6.0/jakarta-servlet-spec-6.0) · [Jakarta Tags 3.0](https://jakarta.ee/specifications/tags/3.0/) · [RFC 9110 · 303 See Other](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.4)

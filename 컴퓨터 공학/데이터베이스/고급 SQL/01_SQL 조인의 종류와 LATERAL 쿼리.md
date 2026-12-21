@@ -87,6 +87,4 @@ ORDER BY c.customer_id, recent.created_at DESC, recent.order_id DESC;
 B-tree 인덱스를 사용하면 고객의 주문을 원하는 순서로 읽다가 두 건에서 멈출 수 있다. 많은 고객을 한 번에 조회할 때는 실행 계획에서 안쪽 탐색의 반복 횟수를
 확인한다.
 
-> **공식
->
-> 문서** [PostgreSQL 18 조인 유형](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18의 NATURAL과 USING](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18의 ON과 WHERE](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18 외부 조인](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18 LATERAL 서브쿼리](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-LATERAL) · [PostgreSQL 18 인덱스와 정렬](https://www.postgresql.org/docs/18/indexes-ordering.html)
+> **공식 문서** [PostgreSQL 18 조인 유형](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18의 NATURAL과 USING](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18의 ON과 WHERE](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18 외부 조인](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-JOIN) · [PostgreSQL 18 LATERAL 서브쿼리](https://www.postgresql.org/docs/18/queries-table-expressions.html#QUERIES-LATERAL) · [PostgreSQL 18 인덱스와 정렬](https://www.postgresql.org/docs/18/indexes-ordering.html)

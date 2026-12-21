@@ -47,6 +47,4 @@ Mono<PurchaseOrder> markPaid(OrderRepository orders, long id) {
 
 ![두 요청은 주문 버전 3을 읽는다. 요청 A는 버전 3인 행을 갱신해 버전을 4로 올린다. 요청 B가 같은 버전 3으로 갱신하면 대상 행이 0개여서 Spring Data가 OptimisticLockingFailureException을 전달한다.](image/03_optimistic_lock_version_conflict.png)
 
-> **공식
->
-> 문서** [Spring Data 3.5 R2DBC Mapping](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/mapping.html) · [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html) · [ReactiveCrudRepository.save](https://docs.spring.io/spring-data/commons/docs/3.5.x/api/org/springframework/data/repository/reactive/ReactiveCrudRepository.html) · [Spring Data 3.5 Optimistic Locking](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html#r2dbc.entity-persistence.optimistic-locking)
+> **공식 문서** [Spring Data 3.5 R2DBC Mapping](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/mapping.html) · [Spring Data 3.5 Persisting Entities](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html) · [ReactiveCrudRepository.save](https://docs.spring.io/spring-data/commons/docs/3.5.x/api/org/springframework/data/repository/reactive/ReactiveCrudRepository.html) · [Spring Data 3.5 Optimistic Locking](https://docs.spring.io/spring-data/relational/reference/3.5/r2dbc/entity-persistence.html#r2dbc.entity-persistence.optimistic-locking)

@@ -96,6 +96,4 @@ ORDER BY team_code;
 그림의
 근거 · [CASE 표현식](https://dev.mysql.com/doc/refman/8.4/en/flow-control-functions.html) · [집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
 
-> **공식
->
-> 문서** [CASE 표현식](https://dev.mysql.com/doc/refman/8.4/en/flow-control-functions.html) · [MySQL의 GROUP BY 처리](https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html) · [COUNT와 SUM의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)
+> **공식 문서** [CASE 표현식](https://dev.mysql.com/doc/refman/8.4/en/flow-control-functions.html) · [MySQL의 GROUP BY 처리](https://dev.mysql.com/doc/refman/8.4/en/group-by-handling.html) · [COUNT와 SUM의 NULL 처리](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)

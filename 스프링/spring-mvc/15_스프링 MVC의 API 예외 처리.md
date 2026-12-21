@@ -59,6 +59,4 @@ Spring MVC의 표준 예외도 같은 형식으로 반환하려면 `ResponseEnti
 
 ![JSON 읽기와 DTO 검증의 서로 다른 예외를 ResponseEntityExceptionHandler 기반 조언이 공통 오류 응답 형식으로 바꾸는 흐름](image/15_standard_mvc_errors_to_problem_details.png)
 
-> **공식
->
-> 문서** [Spring Framework 6.2 · 예외 리졸버](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/exceptionhandlers.html) · [Spring Framework 6.2 · @ExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · 오류 응답](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html) · [Spring Framework 6.2 · ResponseEntityExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html)
+> **공식 문서** [Spring Framework 6.2 · 예외 리졸버](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-servlet/exceptionhandlers.html) · [Spring Framework 6.2 · @ExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-controller/ann-exceptionhandler.html) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · 오류 응답](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html) · [Spring Framework 6.2 · ResponseEntityExceptionHandler](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html)

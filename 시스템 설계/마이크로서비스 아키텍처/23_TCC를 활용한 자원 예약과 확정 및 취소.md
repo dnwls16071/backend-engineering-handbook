@@ -41,6 +41,4 @@ TCC는 각 서비스가 업무 자원을 먼저 예약한 뒤 조정자의 결�
 
 실패 검증에서는 마지막 재고 경쟁, Cancel이 Try보다 먼저 도착하는 상황, Confirm 커밋 뒤 응답 유실, 주문 서비스 재시작을 다룬다. 각 경우에 예약량, 가용량, 주문에 기록한 결정을 비교한다.
 
-> **공식
->
-> 문서** [Apache Seata · TCC Mode](https://seata.apache.org/docs/user/mode/tcc/) · [Try·Confirm·Cancel 단계](https://seata.apache.org/docs/user/mode/tcc/)
+> **공식 문서** [Apache Seata · TCC Mode](https://seata.apache.org/docs/user/mode/tcc/) · [Try·Confirm·Cancel 단계](https://seata.apache.org/docs/user/mode/tcc/)

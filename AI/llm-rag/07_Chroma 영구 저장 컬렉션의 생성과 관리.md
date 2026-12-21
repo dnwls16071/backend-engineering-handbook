@@ -34,6 +34,4 @@ with TemporaryDirectory() as directory:
 get_or_create_collection을 기존 이름으로 호출해도 새 거리 함수로 다시 색인되지 않는다. 인덱스 설정과 컬렉션 메타데이터를 구분한다. 삭제 전에는 실습용 컬렉션 이름과 데이터 경로인지
 확인한다.
 
-> **공식
->
-> 문서** [Chroma · Clients](https://cookbook.chromadb.dev/core/clients/) · [Chroma · Manage Collections](https://docs.trychroma.com/docs/collections/manage-collections) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma 1.5.5 · HNSW Configuration](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/api/collection_configuration.py)
+> **공식 문서** [Chroma · Clients](https://cookbook.chromadb.dev/core/clients/) · [Chroma · Manage Collections](https://docs.trychroma.com/docs/collections/manage-collections) · [Chroma · Configure Collections](https://docs.trychroma.com/docs/collections/configure) · [Chroma 1.5.5 · HNSW Configuration](https://raw.githubusercontent.com/chroma-core/chroma/1.5.5/chromadb/api/collection_configuration.py)

@@ -43,6 +43,4 @@ COMMIT;
 
 ![경합과 재시도를 처리한다 · 같은 행이 잠겨 있는 상태에서 NOWAIT 또는 SKIP LOCKED 조회. 포기할 트랜잭션은 닫고 정책에 따라 새 트랜잭션으로 재시도.](image/41_handle_nowait_error_and_skip_locked_empty_result.png)
 
-> **공식
->
-> 문서** [MySQL SELECT 구문](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 오류 3572](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_nowait) · [InnoDB 잠금 조회 옵션](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [메타데이터 잠금의 범위](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [InnoDB의 문장별 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB 오류 처리](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 메타데이터 잠금](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)
+> **공식 문서** [MySQL SELECT 구문](https://dev.mysql.com/doc/refman/8.4/en/select.html) · [MySQL 오류 3572](https://dev.mysql.com/doc/mysql-errors/8.4/en/server-error-reference.html#error_er_lock_nowait) · [InnoDB 잠금 조회 옵션](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [메타데이터 잠금의 범위](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html) · [InnoDB의 문장별 잠금 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 잠금 조회](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [InnoDB 오류 처리](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 메타데이터 잠금](https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html)

@@ -28,6 +28,4 @@ Spring MVC에서 `ProblemDetail`로 HTTP 상태, 안정적인 업무 코드, 사
 `SEAT_UNAVAILABLE`은 좌석을 새로 읽게 한다. 인수 테스트는 정상 흐름, 동시 선점의 `409`, 결제 접수 후 조회를
 포함한다.
 
-> **공식
->
-> 문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [Google SRE · Implementing SLOs](https://sre.google/workbook/implementing-slos/) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · Error Responses](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html)
+> **공식 문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [Google SRE · Implementing SLOs](https://sre.google/workbook/implementing-slos/) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · Error Responses](https://docs.spring.io/spring-framework/reference/6.2/web/webmvc/mvc-ann-rest-exceptions.html)

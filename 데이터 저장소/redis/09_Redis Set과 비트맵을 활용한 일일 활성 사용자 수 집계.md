@@ -83,6 +83,4 @@ BITCOUNT lab:dau:bitmap:2026-11-20
 
 ![같은 사용자가 서울 자정 전과 후에 방문하면 각각의 날짜 키에 기록하고 날짜별 방문자를 독립적으로 세는 흐름](image/09_dau_date_keys_across_seoul_midnight.png)
 
-> **공식
->
-> 문서** [Redis Sets](https://redis.io/docs/latest/develop/data-types/sets/) · [SADD](https://redis.io/docs/latest/commands/sadd/) · [SMEMBERS](https://redis.io/docs/latest/commands/smembers/) · [SCARD](https://redis.io/docs/latest/commands/scard/) · [Redis Bitmaps](https://redis.io/docs/latest/develop/data-types/strings/bitmaps/) · [SETBIT](https://redis.io/docs/latest/commands/setbit/) · [GETBIT](https://redis.io/docs/latest/commands/getbit/) · [BITCOUNT](https://redis.io/docs/latest/commands/bitcount/) · [SETBIT 오프셋과 할당](https://redis.io/docs/latest/commands/setbit/)
+> **공식 문서** [Redis Sets](https://redis.io/docs/latest/develop/data-types/sets/) · [SADD](https://redis.io/docs/latest/commands/sadd/) · [SMEMBERS](https://redis.io/docs/latest/commands/smembers/) · [SCARD](https://redis.io/docs/latest/commands/scard/) · [Redis Bitmaps](https://redis.io/docs/latest/develop/data-types/strings/bitmaps/) · [SETBIT](https://redis.io/docs/latest/commands/setbit/) · [GETBIT](https://redis.io/docs/latest/commands/getbit/) · [BITCOUNT](https://redis.io/docs/latest/commands/bitcount/) · [SETBIT 오프셋과 할당](https://redis.io/docs/latest/commands/setbit/)

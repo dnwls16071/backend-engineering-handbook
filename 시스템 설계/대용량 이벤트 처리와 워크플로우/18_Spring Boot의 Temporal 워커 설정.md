@@ -53,6 +53,4 @@ class TemporalConfig {
 }
 ```
 
-> **공식
->
-> 문서** [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java) · [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Temporal · Task Queues](https://docs.temporal.io/task-queue) · [Temporal CLI · Server](https://docs.temporal.io/cli/command-reference/server) · [Temporal SDK 1.31.0 · WorkflowServiceStubs](https://raw.githubusercontent.com/temporalio/sdk-java/v1.31.0/temporal-serviceclient/src/main/java/io/temporal/serviceclient/WorkflowServiceStubs.java)
+> **공식 문서** [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java) · [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Temporal · Task Queues](https://docs.temporal.io/task-queue) · [Temporal CLI · Server](https://docs.temporal.io/cli/command-reference/server) · [Temporal SDK 1.31.0 · WorkflowServiceStubs](https://raw.githubusercontent.com/temporalio/sdk-java/v1.31.0/temporal-serviceclient/src/main/java/io/temporal/serviceclient/WorkflowServiceStubs.java)

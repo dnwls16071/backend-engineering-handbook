@@ -26,6 +26,4 @@ Cloud Stream에 편입됐고 Bus 아티팩트 좌표는 유지됐다. 기존 예
 
 ![목표 의존성 조합으로 새 버전을 검증하고 이전 버전과 API 및 이벤트가 호환될 때 트래픽을 전환하는 예시](image/02_compatibility_before_cloud_rollout.png)
 
-> **공식
->
-> 문서** [Spring Cloud 2026.0.0 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Spring Cloud 프로젝트](https://spring.io/projects/spring-cloud/) · [Spring Cloud 지원 버전](https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions) · [Spring Boot 4.2 요구사항](https://docs.spring.io/spring-boot/system-requirements.html) · [OpenAPI 3.2.1 명세](https://spec.openapis.org/oas/v3.2.1.html) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+> **공식 문서** [Spring Cloud 2026.0.0 릴리스](https://spring.io/blog/2026/11/20/spring-cloud-2026-0-0-has-been-released/) · [Spring Cloud 프로젝트](https://spring.io/projects/spring-cloud/) · [Spring Cloud 지원 버전](https://github.com/spring-cloud/spring-cloud-release/wiki/Supported-Versions) · [Spring Boot 4.2 요구사항](https://docs.spring.io/spring-boot/system-requirements.html) · [OpenAPI 3.2.1 명세](https://spec.openapis.org/oas/v3.2.1.html) · [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)

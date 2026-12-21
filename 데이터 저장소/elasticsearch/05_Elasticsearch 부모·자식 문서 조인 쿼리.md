@@ -69,6 +69,4 @@ GET /es-join-lab/_search
 
 ![부모와 두 자식 문서의 샤드 배치와 has_child, has_parent의 반환 방향](image/05_elasticsearch_parent_child_shard_routing.png)
 
-> **공식
->
-> 문서** [Join field](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/parent-join) · [라우팅 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field) · [Parent ID query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-parent-id-query) · [Joining queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/joining-queries) · [Join 필드와 라우팅](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/parent-join) · [Inner hits](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-inner-hits)
+> **공식 문서** [Join field](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/parent-join) · [라우팅 필드](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/mapping-routing-field) · [Parent ID query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-parent-id-query) · [Joining queries](https://www.elastic.co/docs/reference/query-languages/query-dsl/joining-queries) · [Join 필드와 라우팅](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/parent-join) · [Inner hits](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/retrieve-inner-hits)

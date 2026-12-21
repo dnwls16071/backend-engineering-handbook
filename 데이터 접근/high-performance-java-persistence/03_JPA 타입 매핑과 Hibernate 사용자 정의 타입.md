@@ -48,6 +48,4 @@ Hibernate에서 PostgreSQL JSON 컬럼을 다룰 때는 `@JdbcTypeCode(SqlTypes.
 분해하고 복원하는 동작까지
 테스트한다.
 
-> **공식
->
-> 문서** [Hibernate 기본 값과 합성 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#basic) · [Jakarta Persistence 3.1 명세](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Hibernate 합성 타입](https://docs.hibernate.org/orm/6.6/introduction/html_single/#compositional-basic) · [Jakarta Persistence 3.1 §3.8과 §11.1.10](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Hibernate JSON과 사용자 정의 타입](https://docs.hibernate.org/orm/6.6/userguide/html_single/#basic-mapping-custom)
+> **공식 문서** [Hibernate 기본 값과 합성 매핑](https://docs.hibernate.org/orm/6.6/userguide/html_single/#basic) · [Jakarta Persistence 3.1 명세](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Hibernate 합성 타입](https://docs.hibernate.org/orm/6.6/introduction/html_single/#compositional-basic) · [Jakarta Persistence 3.1 §3.8과 §11.1.10](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Hibernate JSON과 사용자 정의 타입](https://docs.hibernate.org/orm/6.6/userguide/html_single/#basic-mapping-custom)

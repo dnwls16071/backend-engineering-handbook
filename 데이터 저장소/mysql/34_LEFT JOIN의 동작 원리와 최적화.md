@@ -31,6 +31,4 @@ GROUP BY c.customer_id;
 
 ![비용과 결과 행 수를 함께 본다 · 업무 단위를 먼저 정하고 오른쪽 접근의 EXPLAIN ANALYZE 실행. 실제 rows·loops와 고객별 반환 결과를 같이 확인.](image/34_check_join_cardinality_and_cost.png)
 
-> **공식
->
-> 문서** [MySQL 외부 조인 최적화](https://dev.mysql.com/doc/refman/8.4/en/outer-join-optimization.html) · [MySQL 외부 조인 단순화](https://dev.mysql.com/doc/refman/8.4/en/outer-join-simplification.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [MySQL JOIN Syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+> **공식 문서** [MySQL 외부 조인 최적화](https://dev.mysql.com/doc/refman/8.4/en/outer-join-optimization.html) · [MySQL 외부 조인 단순화](https://dev.mysql.com/doc/refman/8.4/en/outer-join-simplification.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [MySQL 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [MySQL JOIN Syntax](https://dev.mysql.com/doc/refman/8.4/en/join.html) · [MySQL EXPLAIN ANALYZE](https://dev.mysql.com/doc/refman/8.4/en/explain.html)

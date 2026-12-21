@@ -66,6 +66,4 @@ ORDER BY display_path;
 SQL에서 시작 노드와 깊이를 제한하면 필요한 하위 트리만 전송할 수 있다. 화면에서 접고 펼치거나 여러 표시 순서를 지원한다면, 필요한 행을 한 번에 읽고 애플리케이션에서 `parent_id`별로 묶어 트리를
 구성할 수 있다. 전송 행 수와 애플리케이션 메모리 사용량을 살피고, 노드마다 자식 조회를 실행할 경우 왕복 횟수도 확인한다.
 
-> **공식
->
-> 문서** [PostgreSQL 18 재귀 쿼리 평가](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-RECURSIVE) · [PostgreSQL 18 순환 감지](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-CYCLE) · [PostgreSQL 18 탐색 순서](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-SEARCH)
+> **공식 문서** [PostgreSQL 18 재귀 쿼리 평가](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-RECURSIVE) · [PostgreSQL 18 순환 감지](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-CYCLE) · [PostgreSQL 18 탐색 순서](https://www.postgresql.org/docs/18/queries-with.html#QUERIES-WITH-SEARCH)

@@ -123,6 +123,4 @@ Docker Kafka를
 
 ![제출 시점과 완료 시점을 디버깅한다 · send 호출 직전 레코드 내용 확인. 콜백이나 Future에서 완료 결과 관찰.](image/18_debug_submit_and_completion.png)
 
-> **공식
->
-> 문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html) · [JetBrains · Gradle](https://www.jetbrains.com/help/idea/gradle.html) · [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [LongSerializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/LongSerializer.html) · [JetBrains · Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html)
+> **공식 문서** [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Gradle · Multi-Project Builds](https://docs.gradle.org/current/userguide/multi_project_builds.html) · [Gradle · Java Toolchains](https://docs.gradle.org/current/userguide/toolchains.html) · [JetBrains · Gradle](https://www.jetbrains.com/help/idea/gradle.html) · [Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [LongSerializer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/common/serialization/LongSerializer.html) · [JetBrains · Breakpoints](https://www.jetbrains.com/help/idea/using-breakpoints.html)

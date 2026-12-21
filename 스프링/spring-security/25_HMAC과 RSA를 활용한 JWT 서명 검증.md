@@ -51,6 +51,4 @@ public class CatalogJwtDecoders {
 
 ![서버가 허용한 알고리즘과 신뢰 키로 JWT 서명을 검증하고 클레임 정책을 확인하는 흐름](image/25_jwt_algorithm_and_trusted_key.png)
 
-> **공식
->
-> 문서** [RFC 7518 · JSON Web Algorithms](https://www.rfc-editor.org/rfc/rfc7518.html) · [RFC 8725 · Algorithm Verification](https://www.rfc-editor.org/rfc/rfc8725.html) · [Spring Security 6.5 · Trusted Algorithms and Keys](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [RFC 7517 · JSON Web Key](https://www.rfc-editor.org/rfc/rfc7517.html) · [Spring Security 6.5 · JWK Set and Key Rotation](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html)
+> **공식 문서** [RFC 7518 · JSON Web Algorithms](https://www.rfc-editor.org/rfc/rfc7518.html) · [RFC 8725 · Algorithm Verification](https://www.rfc-editor.org/rfc/rfc8725.html) · [Spring Security 6.5 · Trusted Algorithms and Keys](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [RFC 7517 · JSON Web Key](https://www.rfc-editor.org/rfc/rfc7517.html) · [Spring Security 6.5 · JWK Set and Key Rotation](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html)

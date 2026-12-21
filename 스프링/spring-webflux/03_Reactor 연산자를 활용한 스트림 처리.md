@@ -49,6 +49,4 @@ public class CatalogOperators {
 
 ![any는 조건을 만족하는 값을 만나면 입력을 더 읽지 않고 결과를 낼 수 있고 reduce는 완료 뒤 집계 결과를 전달하는 예시](image/03_short_circuit_and_reduce_sequence.png)
 
-> **공식
->
-> 문서** [Reactor · Operator Choice](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · Combining Publishers](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · FAQ on zip](https://projectreactor.io/docs/core/release/reference/faq.html) · [Reactor · Boolean Checks and Aggregation](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html)
+> **공식 문서** [Reactor · Operator Choice](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · Combining Publishers](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html) · [Reactor · FAQ on zip](https://projectreactor.io/docs/core/release/reference/faq.html) · [Reactor · Boolean Checks and Aggregation](https://projectreactor.io/docs/core/release/reference/apdx-operatorChoice.html)

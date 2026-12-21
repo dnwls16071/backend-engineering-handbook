@@ -21,6 +21,4 @@ Judge는 사람이 정의한 평가 기준을 모델에 적용하는 방법이�
 Judge에 질문, 후보 답변, 허용된 근거, 평가 기준을 서로 구별해 입력한다. 후보와 근거는 판정할 데이터로 전달한다. 포맷과 존재 여부 같은 규칙으로 확인할 수 있는 제약은 별도 코드에서
 검사한다. [Liu et al. · G-Eval](https://arxiv.org/abs/2303.16634) · [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685)
 
-> **공식
->
-> 문서** [NIST · TREC Overview](https://trec.nist.gov/overview.html) · [scikit-learn · Confusion Matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html) · [JSON Schema 2020-12 · Validation](https://json-schema.org/draft/2020-12/json-schema-validation)
+> **공식 문서** [NIST · TREC Overview](https://trec.nist.gov/overview.html) · [scikit-learn · Confusion Matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html) · [JSON Schema 2020-12 · Validation](https://json-schema.org/draft/2020-12/json-schema-validation)

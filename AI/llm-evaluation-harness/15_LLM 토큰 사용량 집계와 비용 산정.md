@@ -67,6 +67,4 @@ provider.shutdown()
 실제 비용 리포트에서는 제공자, 적용일과 가격 버전, 통화를 남긴다. 사용량 누락은 0으로 더하지 않고 건수와 비율을 공개하며, 계산한 비용은 청구 내역과
 대조한다.
 
-> **공식
->
-> 문서** [OpenTelemetry GenAI · Spans](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-spans.md) · [OpenTelemetry GenAI · Metrics](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-metrics.md) · [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry · Python Instrumentation](https://opentelemetry.io/docs/languages/python/instrumentation/) · [OpenTelemetry Python 1.37.0 · InMemorySpanExporter](https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.37.0/opentelemetry-sdk/src/opentelemetry/sdk/trace/export/in_memory_span_exporter.py)
+> **공식 문서** [OpenTelemetry GenAI · Spans](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-spans.md) · [OpenTelemetry GenAI · Metrics](https://raw.githubusercontent.com/open-telemetry/semantic-conventions/v1.37.0/docs/gen-ai/gen-ai-metrics.md) · [OpenTelemetry · Traces](https://opentelemetry.io/docs/concepts/signals/traces/) · [OpenTelemetry · Python Instrumentation](https://opentelemetry.io/docs/languages/python/instrumentation/) · [OpenTelemetry Python 1.37.0 · InMemorySpanExporter](https://raw.githubusercontent.com/open-telemetry/opentelemetry-python/v1.37.0/opentelemetry-sdk/src/opentelemetry/sdk/trace/export/in_memory_span_exporter.py)

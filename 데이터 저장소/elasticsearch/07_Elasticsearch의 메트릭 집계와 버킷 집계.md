@@ -93,6 +93,4 @@ GET /es-catalog/_search
 
 ![샤드별 terms 후보가 조정 노드에서 합쳐져 버킷과 하위 집계가 되는 과정](image/07_elasticsearch_bucket_metric_shard_reduction.png)
 
-> **공식
->
-> 문서** [Aggregations](https://www.elastic.co/docs/explore-analyze/query-filter/aggregations) · [Metric aggregations](https://www.elastic.co/docs/reference/aggregations/metrics) · [Terms aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-terms-aggregation) · [Date histogram aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation) · [Composite aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-composite-aggregation) · [메트릭 집계](https://www.elastic.co/docs/reference/aggregations/metrics)
+> **공식 문서** [Aggregations](https://www.elastic.co/docs/explore-analyze/query-filter/aggregations) · [Metric aggregations](https://www.elastic.co/docs/reference/aggregations/metrics) · [Terms aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-terms-aggregation) · [Date histogram aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-datehistogram-aggregation) · [Composite aggregation](https://www.elastic.co/docs/reference/aggregations/search-aggregations-bucket-composite-aggregation) · [메트릭 집계](https://www.elastic.co/docs/reference/aggregations/metrics)

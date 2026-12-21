@@ -27,6 +27,4 @@ Discovery의 결과는 실제 라우팅에 쓰이지만, 공개할 경로는 경
 수행한다. 클라이언트마다 다른 화면 표현은 BFF가 조합하고 주문의 의미를 바꾸는 규칙은 주문 서비스가
 소유한다.
 
-> **공식
->
-> 문서** [Spring Cloud Gateway · DiscoveryClient Routes](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway · DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html)
+> **공식 문서** [Spring Cloud Gateway · DiscoveryClient Routes](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway · DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html)

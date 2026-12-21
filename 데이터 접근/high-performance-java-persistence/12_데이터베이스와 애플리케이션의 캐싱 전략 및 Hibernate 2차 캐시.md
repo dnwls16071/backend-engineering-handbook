@@ -51,6 +51,4 @@ class Country {
 캐시의 소프트 락은 DB의 행 잠금과 별도로 동작한다. 갱신 직후 다른 세션에서 같은 키를 읽고, 롤백과 외부 갱신도 포함해 실제 가시성을
 검증한다.
 
-> **공식
->
-> 문서** [Hibernate 2차 캐시](https://docs.hibernate.org/orm/6.6/userguide/html_single/#caching) · [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/17/sql-explain.html) · [PostgreSQL 공유 버퍼 설정](https://www.postgresql.org/docs/17/runtime-config-resource.html) · [Microsoft Cache-Aside 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Hibernate 캐시 설정](https://docs.hibernate.org/orm/6.6/userguide/html_single/#caching) · [Hibernate Statistics](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/stat/Statistics.html) · [Hibernate CacheConcurrencyStrategy](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/annotations/CacheConcurrencyStrategy.html)
+> **공식 문서** [Hibernate 2차 캐시](https://docs.hibernate.org/orm/6.6/userguide/html_single/#caching) · [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/17/sql-explain.html) · [PostgreSQL 공유 버퍼 설정](https://www.postgresql.org/docs/17/runtime-config-resource.html) · [Microsoft Cache-Aside 패턴](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Hibernate 캐시 설정](https://docs.hibernate.org/orm/6.6/userguide/html_single/#caching) · [Hibernate Statistics](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/stat/Statistics.html) · [Hibernate CacheConcurrencyStrategy](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/annotations/CacheConcurrencyStrategy.html)

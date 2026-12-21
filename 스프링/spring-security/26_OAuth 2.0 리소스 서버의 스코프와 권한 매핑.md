@@ -52,6 +52,4 @@ public class CatalogJwtAuthorities {
 메서드 인가에서는 `@PreAuthorize("hasAuthority('SCOPE_catalog.read')")`처럼 같은 권한 이름을 사용할 수 있다. 자원별 접근은 토큰의 주체와 서버의 리소스 관계를 추가로
 확인한다. 필터 체인 테스트는 필요한 범위가 없을 때 `403`인지 확인하고, 디코더 테스트는 서명과 클레임 검증을 별도로 확인한다.
 
-> **공식
->
-> 문서** [Spring Security 6.5 · Mapping Authorities](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · Extracting Authorities Manually](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · Method Security](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/method-security.html)
+> **공식 문서** [Spring Security 6.5 · Mapping Authorities](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · Extracting Authorities Manually](https://docs.spring.io/spring-security/reference/6.5/servlet/oauth2/resource-server/jwt.html) · [Spring Security 6.5 · Method Security](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/method-security.html)

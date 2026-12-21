@@ -70,6 +70,4 @@ DROP INDEX idx_hub_status_latest ON mysql_lab_dispatches;
 
 ![실습 · 선행 열을 고정한 경우와 여러 값을 읽는 경우 · 허브와 상태가 고정된 조회의 ORDER BY 계획 확인. key와 Using filesort 유무를 두 계획에서 비교.](image/03_check_suffix_order_with_fixed_leading_keys.png)
 
-> **공식
->
-> 문서** [ORDER BY Optimization](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [내림차순 키](https://dev.mysql.com/doc/refman/8.4/en/descending-indexes.html) · [Descending Indexes](https://dev.mysql.com/doc/refman/8.4/en/descending-indexes.html)
+> **공식 문서** [ORDER BY Optimization](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html) · [내림차순 키](https://dev.mysql.com/doc/refman/8.4/en/descending-indexes.html) · [Descending Indexes](https://dev.mysql.com/doc/refman/8.4/en/descending-indexes.html)

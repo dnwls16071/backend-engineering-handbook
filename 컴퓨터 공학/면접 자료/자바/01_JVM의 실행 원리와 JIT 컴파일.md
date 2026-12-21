@@ -107,9 +107,7 @@ HotSpot은 JDK 9부터 분할 코드 캐시를 지원합니다. 분할이 활성
 시작 시점부터 수집해 지연 구간에서 클래스 로딩과 컴파일이 얼마나 발생하는지 확인합니다. 예를 들어 첫 요청에서 DB 연결 시간이 대부분이라면 연결 풀 준비를 조정한 뒤 같은 부하에서 초기 p95/p99가 개선됐는지
 비교합니다.
 
-> **공식
->
-> 문서** [JVMS §2.5.3, §2.13](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html) · [HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [HotSpot GC 튜닝 가이드](https://docs.oracle.com/en/java/javase/25/gctuning/index.html) · [Oracle
+> **공식 문서** [JVMS §2.5.3, §2.13](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html) · [HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [HotSpot GC 튜닝 가이드](https://docs.oracle.com/en/java/javase/25/gctuning/index.html) · [Oracle
 > `javac`의
 >
 > `--release` 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) · [JVMS §4.1 클래스 파일 버전](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1) · [JNI 라이브러리 로딩](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/design.html) · [HotSpot의 계층형 컴파일과 최적화](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [GCC 최적화 옵션](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html) · [Oracle JFR 성능 진단 가이드](https://docs.oracle.com/en/java/javase/25/troubleshoot/troubleshoot-performance-issues-using-jfr.html) · [Oracle >

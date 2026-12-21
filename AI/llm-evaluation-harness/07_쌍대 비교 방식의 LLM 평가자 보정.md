@@ -23,6 +23,4 @@ A/B와 B/A를 모두 평가하고 표시 라벨을 원래 후보 ID로 매핑해
 라벨을 좁히면 비교할 결과의 의미가 선명해진다. 반복 샘플에서 실제 불일치율을 확인하고, 서로 다른 길이·언어·근거 수를 가진 질의에서 위치와 장황함 편향을 분리해 본다. Judge 변경도 별도의 평가 변경으로
 기록한다. [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [Shi et al. · Judging the Judges](https://arxiv.org/abs/2406.07791) · [Liu et al. · G-Eval](https://arxiv.org/abs/2303.16634)
 
-> **공식
->
-> 문서** [scikit-learn · Confusion Matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html) · [scikit-learn · Cohen’s Kappa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html)
+> **공식 문서** [scikit-learn · Confusion Matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html) · [scikit-learn · Cohen’s Kappa](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html)

@@ -130,6 +130,4 @@ GET /es-catalog/_search
 
 ![검색이 p1을 찾으면 하이라이터가 title의 일치 구간에 mark 태그를 적용한다. number_of_fragments 0으로 전체 상품명이 highlight.title에 반환되고 _source.title은 원문 그대로다.](image/08_elasticsearch_highlight_response_fragment.png)
 
-> **공식
->
-> 문서** [Match phrase query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase) · [Match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query) · [Synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) · [동의어 검색](https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms) · [Highlighting](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/highlighting)
+> **공식 문서** [Match phrase query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase) · [Match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query) · [Synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) · [동의어 검색](https://www.elastic.co/docs/solutions/search/full-text/search-with-synonyms) · [Highlighting](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/highlighting)

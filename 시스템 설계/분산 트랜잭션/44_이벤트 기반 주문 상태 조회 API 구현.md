@@ -11,6 +11,4 @@ PENDING은 접수됐으나 최종 결과가 없는 상태다. 선택적으로 CO
 
 아직 주문 서비스에 결과 이벤트가 반영되지 않았으면 현재 상태와 갱신 시각을 제공한다. 오래된 진행 건은 트레이스나 이벤트 ID로 대사하되, 조회 API가 타임아웃만 보고 완료 결과를 임의로 바꾸지 않는다.
 
-> **공식
->
-> 문서** [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/)
+> **공식 문서** [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/)

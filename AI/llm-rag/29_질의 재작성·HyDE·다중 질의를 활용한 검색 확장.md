@@ -21,6 +21,4 @@
 원 질의도 후보 경로에 두고 확장 개수와 시간에 상한을 둔다. HyDE의 가상 문서는 검색을 유도하는 데 사용하고 답변의 인용은 실제로 검색한 문서만 허용한다. 상품 코드나 날짜가 바뀐 사례를 별도로
 검증한다. [Ma et al. · Query Rewriting for RAG](https://arxiv.org/abs/2305.14283) · [Gao et al. · HyDE](https://arxiv.org/abs/2212.10496)
 
-> **공식
->
-> 문서** [LangChain · MultiQueryRetriever](https://reference.langchain.com/python/langchain-classic/retrievers/multi_query/MultiQueryRetriever) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)
+> **공식 문서** [LangChain · MultiQueryRetriever](https://reference.langchain.com/python/langchain-classic/retrievers/multi_query/MultiQueryRetriever) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html)

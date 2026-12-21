@@ -13,6 +13,4 @@ Spring RestClient와 로컬 테스트 응답을 사용해 성공 응답의 본�
 실험의 라이브러리 버전, 호출 방법과 기대값을 코드에 명시한다. 외부 네트워크와 인증 없이는 재현할 수 없는 동작은 기대한 응답을 고정한 테스트와 별도로
 다룬다.
 
-> **공식
->
-> 문서** [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html) · [Spring 6.2 Client REST Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/spring-mvc-test-client.html)
+> **공식 문서** [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Spring 6.2 REST Clients](https://docs.spring.io/spring-framework/reference/6.2/integration/rest-clients.html) · [Spring 6.2 Client REST Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/spring-mvc-test-client.html)

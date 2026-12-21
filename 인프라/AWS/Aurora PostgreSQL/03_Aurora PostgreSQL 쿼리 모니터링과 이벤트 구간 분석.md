@@ -96,6 +96,4 @@ ORDER BY total_ms_in_window DESC;
 쿼리 지문과 함께 서비스, 릴리스, 접속 인스턴스, 대표 실행 계획, 대표 데이터 범위를 기록한다. 다음 이벤트의 같은 길이 구간에서 호출 수, 실행당 시간, 총 시간, 읽은 행을 비교한다. 호출량 증가와 실행당
 비용 증가에 다른 조치를 적용한다. 이미 개선한 문장이 재발했다면 인덱스·데이터 분포뿐 아니라 앱이 이전 SQL 경로로 돌아갔는지도 확인한다.
 
-> **공식
->
-> 문서** [PostgreSQL 문장 로깅](https://www.postgresql.org/docs/18/runtime-config-logging.html) · [pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html) · [PostgreSQL queryid와 통계 키](https://www.postgresql.org/docs/18/pgstatstatements.html) · [PostgreSQL 통계 항목 수명과 초기화](https://www.postgresql.org/docs/18/pgstatstatements.html) · [Aurora 쿼리와 대기 분석](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html) · [PostgreSQL pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html)
+> **공식 문서** [PostgreSQL 문장 로깅](https://www.postgresql.org/docs/18/runtime-config-logging.html) · [pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html) · [PostgreSQL queryid와 통계 키](https://www.postgresql.org/docs/18/pgstatstatements.html) · [PostgreSQL 통계 항목 수명과 초기화](https://www.postgresql.org/docs/18/pgstatstatements.html) · [Aurora 쿼리와 대기 분석](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.Overview.ActiveSessions.html) · [PostgreSQL pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html)

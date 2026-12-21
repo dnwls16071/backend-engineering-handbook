@@ -60,6 +60,4 @@
 3. 같은 조건으로 부하를 다시 주고 정상 응답 p99, 오류율, 정상 처리량을 함께 비교한다. 거절된 요청도 오류율에 포함해 시간 목표와 오류 목표를 모두
    판정한다.
 
-> **공식
->
-> 문서** [성능 목표를 판정하는 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [SEI · 지연의 구성 요소와 성능 전술](https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59) · [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management) · [Google SRE · 지연과 오류 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)
+> **공식 문서** [성능 목표를 판정하는 부하 테스트](https://docs.cloud.google.com/load-balancing/docs/backend-service-load-testing#capacity-planning-versus-overload-testing) · [SEI · 지연의 구성 요소와 성능 전술](https://www.sei.cmu.edu/library/file_redirect/2003_005_001_14213.pdf/#page=59) · [Microsoft · 캐시 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · 대기열 관리](https://sre.google/sre-book/addressing-cascading-failures/#queue-management) · [Google SRE · 지연과 오류 관측](https://sre.google/sre-book/monitoring-distributed-systems/#the-four-golden-signals)

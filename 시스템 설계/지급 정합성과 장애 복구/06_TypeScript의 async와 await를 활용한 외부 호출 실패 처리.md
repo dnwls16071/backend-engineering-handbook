@@ -43,6 +43,4 @@ async function receiveRpc(url: URL, init: RequestInit) {
 시작한다. 로컬 응답을 연결 끊김·HTTP 500·JSON-RPC 오류로 바꿔 세 분기가 구분되는지
 점검한다.
 
-> **공식
->
-> 문서** [ECMAScript Await](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#await) · [Fetch 표준](https://fetch.spec.whatwg.org/#fetch-method) · [JSON-RPC 2.0](https://www.jsonrpc.org/specification#response_object) · [TypeScript catch 타입](https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html) · [AWS 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+> **공식 문서** [ECMAScript Await](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#await) · [Fetch 표준](https://fetch.spec.whatwg.org/#fetch-method) · [JSON-RPC 2.0](https://www.jsonrpc.org/specification#response_object) · [TypeScript catch 타입](https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html) · [AWS 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)

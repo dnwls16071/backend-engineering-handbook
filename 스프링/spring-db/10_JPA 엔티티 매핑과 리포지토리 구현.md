@@ -75,6 +75,4 @@ Spring 저장소에서는 `@PersistenceContext`로 현재 트랜잭션에 연결
 
 ![JPA 작업 중 실패는 저장소에서 변환될 수 있고 플러시나 커밋에서 처음 실패하면 서비스 트랜잭션 종료 때 드러나는 비교](image/10_jpa_repository_and_commit_error.png)
 
-> **공식
->
-> 문서** [Jakarta Persistence 3.1 · 명세](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Spring Boot 3.5 · JPA](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html) · [Jakarta Persistence 3.1 · 영속성 컨텍스트와 플러시](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Spring Framework 6.2 · JPA와 예외 변환](https://docs.spring.io/spring-framework/reference/6.2/data-access/orm/jpa.html) · [Spring Framework 6.2 API · JpaTransactionManager](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/orm/jpa/JpaTransactionManager.html)
+> **공식 문서** [Jakarta Persistence 3.1 · 명세](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Spring Boot 3.5 · JPA](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html) · [Jakarta Persistence 3.1 · 영속성 컨텍스트와 플러시](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1) · [Spring Framework 6.2 · JPA와 예외 변환](https://docs.spring.io/spring-framework/reference/6.2/data-access/orm/jpa.html) · [Spring Framework 6.2 API · JpaTransactionManager](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/orm/jpa/JpaTransactionManager.html)

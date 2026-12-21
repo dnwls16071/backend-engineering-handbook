@@ -85,6 +85,4 @@ module.exports = { createApp, postJson };
 운영에서 원인·지연은 비공개 메타데이터로
 관측한다.
 
-> **공식
->
-> 문서** [Express 5 · API](https://expressjs.com/en/5x/api/) · [Node.js 24.5 · Global APIs](https://nodejs.org/download/release/v24.5.0/docs/api/globals.html) · [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed) · [Chroma · Query Collection REST API](https://docs.trychroma.com/reference/chroma-api/record/query-collection) · [Chroma · Metadata Filtering](https://docs.trychroma.com/docs/querying-collections/metadata-filtering) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) · [Express 5 · Error Handling](https://expressjs.com/en/guide/error-handling/)
+> **공식 문서** [Express 5 · API](https://expressjs.com/en/5x/api/) · [Node.js 24.5 · Global APIs](https://nodejs.org/download/release/v24.5.0/docs/api/globals.html) · [Ollama · Generate Embeddings](https://docs.ollama.com/api/embed) · [Chroma · Query Collection REST API](https://docs.trychroma.com/reference/chroma-api/record/query-collection) · [Chroma · Metadata Filtering](https://docs.trychroma.com/docs/querying-collections/metadata-filtering) · [OWASP · RAG Security](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html) · [Express 5 · Error Handling](https://expressjs.com/en/guide/error-handling/)

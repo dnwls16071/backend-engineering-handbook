@@ -147,6 +147,4 @@ Producer의 I/O 스레드에서 실행되므로 빠르게 반환하고, 무거�
 
 ![전송 결과를 확인하고 종료한다 · 비동기로 레코드 제출. 완료를 확인한 뒤 프로듀서 닫기.](image/04_producer_completion_and_close.png)
 
-> **공식
->
-> 문서** [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Partitioner API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/Partitioner.html) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/)
+> **공식 문서** [Apache Kafka · Producer Configs](https://kafka.apache.org/43/configuration/producer-configs/) · [KafkaProducer API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) · [Partitioner API](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/Partitioner.html) · [Apache Kafka · Topic Configs](https://kafka.apache.org/43/configuration/topic-configs/)

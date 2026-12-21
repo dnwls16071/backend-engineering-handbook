@@ -167,6 +167,4 @@ resource "aws_iam_instance_profile" "application" {
 
 EC2에 이 역할을 연결하려면 인스턴스 또는 시작 템플릿에 인스턴스 프로파일을 지정한다. 실제 계획에서는 생성할 NAT·EIP, 선택한 리전과 가용 영역, IAM 권한 범위를 확인한다.
 
-> **공식
->
-> 문서** [AWS VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) · [VPC 라우팅 예제](https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html) · [AWS NAT Gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) · [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) · [IAM Roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) · [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) · [EC2 역할 자격 증명 조회](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html)
+> **공식 문서** [AWS VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html) · [VPC 라우팅 예제](https://docs.aws.amazon.com/vpc/latest/userguide/route-table-options.html) · [AWS NAT Gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) · [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) · [IAM Roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) · [Terraform AWS Provider](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) · [EC2 역할 자격 증명 조회](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html)

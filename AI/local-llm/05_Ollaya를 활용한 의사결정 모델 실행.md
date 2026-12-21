@@ -44,6 +44,4 @@ ollaya run laya --questions '{"refund":{"type":"noul","instructions":"사용자�
 
 ![질문별 결과와 입력 잘림을 살펴 자동 처리와 수동 검토를 가르는 기준을 평가하는 흐름](image/05_validate_confidence_thresholds_on_labeled_tickets.png)
 
-> **공식
->
-> 문서** [Ollaya API의 요청과 답변 타입](https://ollaya.dev/docs/api) · [Ollaya 결정 결과를 이용한 라우팅](https://ollaya.dev/docs/routing) · [Ollaya · Quickstart](https://ollaya.dev/docs/quickstart) · [Ollaya · API Reference](https://ollaya.dev/docs/api) · [Ollaya · Questions and Answers](https://ollaya.dev/docs/api) · [Ollaya · Quickstart의 Custom Questions](https://ollaya.dev/docs/quickstart) · [Ollaya · Routing](https://ollaya.dev/docs/routing)
+> **공식 문서** [Ollaya API의 요청과 답변 타입](https://ollaya.dev/docs/api) · [Ollaya 결정 결과를 이용한 라우팅](https://ollaya.dev/docs/routing) · [Ollaya · Quickstart](https://ollaya.dev/docs/quickstart) · [Ollaya · API Reference](https://ollaya.dev/docs/api) · [Ollaya · Questions and Answers](https://ollaya.dev/docs/api) · [Ollaya · Quickstart의 Custom Questions](https://ollaya.dev/docs/quickstart) · [Ollaya · Routing](https://ollaya.dev/docs/routing)

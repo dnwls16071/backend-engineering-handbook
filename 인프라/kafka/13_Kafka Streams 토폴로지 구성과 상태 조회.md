@@ -107,6 +107,4 @@ public class OrderCountController {
 
 ![집계와 조회 확인하기 · 동일한 키의 테스트 이벤트를 순서대로 발행. HTTP 조회 결과를 입력과 대조.](image/13_verify_streams_aggregate.png)
 
-> **공식
->
-> 문서** [Apache Kafka · Streams Architecture](https://kafka.apache.org/41/streams/architecture/) · [Spring Boot · Kafka Streams](https://docs.spring.io/spring-boot/4.0/reference/messaging/kafka.html#messaging.kafka.streams) · [Apache Kafka · Streams DSL](https://kafka.apache.org/41/streams/developer-guide/dsl-api/) · [Apache Kafka · Interactive Queries](https://kafka.apache.org/41/streams/developer-guide/interactive-queries/) · [Spring for Apache Kafka · Interactive Query Support](https://docs.spring.io/spring-kafka/reference/4.0/streams.html#interactive-query-support) · [Apache Kafka · Testing a Streams Application](https://kafka.apache.org/41/streams/developer-guide/testing/)
+> **공식 문서** [Apache Kafka · Streams Architecture](https://kafka.apache.org/41/streams/architecture/) · [Spring Boot · Kafka Streams](https://docs.spring.io/spring-boot/4.0/reference/messaging/kafka.html#messaging.kafka.streams) · [Apache Kafka · Streams DSL](https://kafka.apache.org/41/streams/developer-guide/dsl-api/) · [Apache Kafka · Interactive Queries](https://kafka.apache.org/41/streams/developer-guide/interactive-queries/) · [Spring for Apache Kafka · Interactive Query Support](https://docs.spring.io/spring-kafka/reference/4.0/streams.html#interactive-query-support) · [Apache Kafka · Testing a Streams Application](https://kafka.apache.org/41/streams/developer-guide/testing/)

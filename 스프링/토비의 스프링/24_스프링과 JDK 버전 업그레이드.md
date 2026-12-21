@@ -13,6 +13,4 @@
 변경 전 테스트 통과 여부를 확인하고, 빌드·빈 초기화·HTTP 요청·DB 트랜잭션 테스트를 다시 실행한다. 리팩터링은 호환성 변경의 원인을 확인할 수 있도록 별도 단계에서
 진행한다.
 
-> **공식
->
-> 문서** [Spring Framework 6.x Upgrade Guide](https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x) · [JDK 21 Migration Guide](https://docs.oracle.com/en/java/javase/21/migrate/) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)
+> **공식 문서** [Spring Framework 6.x Upgrade Guide](https://github.com/spring-projects/spring-framework/wiki/Upgrading-to-Spring-Framework-6.x) · [JDK 21 Migration Guide](https://docs.oracle.com/en/java/javase/21/migrate/) · [JUnit 5.12.2 User Guide](https://docs.junit.org/5.12.2/user-guide/) · [Spring 6.2 Transactional Tests](https://docs.spring.io/spring-framework/reference/6.2/testing/testcontext-framework/tx.html)

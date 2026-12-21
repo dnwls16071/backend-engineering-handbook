@@ -30,6 +30,4 @@ Content-Type: application/json
 StablePay에서 충돌로
 처리한다.
 
-> **공식
->
-> 문서** [RFC 9110 POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) · [RFC 9110 GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.1) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [RFC 9110의 멱등 메서드](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
+> **공식 문서** [RFC 9110 POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) · [RFC 9110 GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.1) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [RFC 9110의 멱등 메서드](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)

@@ -27,6 +27,4 @@ Users 화면에서 최근 주문을 표시할 때 HTTP로 Orders를 조회할지
 
 ![Users 화면에서 Orders를 직접 읽거나 조회 투영을 사용할 때 원격 실패와 빈 주문 목록 및 반영 지연을 구분하는 예시](image/07_user_view_order_data_and_failure.png)
 
-> **공식
->
-> 문서** [AWS 서비스별 데이터베이스](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html) · [Spring Cloud 프로젝트](https://spring.io/projects/spring-cloud/) · [The Twelve-Factor App](https://12factor.net/) · [RFC 9110 HTTP 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes) · [AWS Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [OpenAPI 3.2.1 명세](https://spec.openapis.org/oas/v3.2.1.html) · [Microsoft CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+> **공식 문서** [AWS 서비스별 데이터베이스](https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/database-per-service.html) · [Spring Cloud 프로젝트](https://spring.io/projects/spring-cloud/) · [The Twelve-Factor App](https://12factor.net/) · [RFC 9110 HTTP 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes) · [AWS Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [OpenAPI 3.2.1 명세](https://spec.openapis.org/oas/v3.2.1.html) · [Microsoft CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)

@@ -79,6 +79,4 @@ HTTP `500`은 응답을 보낸 서버가 요청을 처리하는 중 예상하지
 호출을 확인합니다. TCP와 TLS 연결이 성공했다는 사실은 그 응답을 보낸 지점까지 통신할 수 있었다는 근거로
 씁니다.
 
-> **공식
->
-> 문서** [RFC 9293 TCP](https://www.rfc-editor.org/rfc/rfc9293) · [RFC 5681 TCP 혼잡 제어](https://www.rfc-editor.org/rfc/rfc5681) · [RFC 768 UDP](https://www.rfc-editor.org/rfc/rfc768) · [RFC 8085 UDP 사용 가이드](https://www.rfc-editor.org/rfc/rfc8085) · [RFC 9000 QUIC](https://www.rfc-editor.org/rfc/rfc9000) · [RFC 3550 RTP와 수신 보고](https://www.rfc-editor.org/rfc/rfc3550) · [RFC 9293 TCP 연결 수립과 종료](https://www.rfc-editor.org/rfc/rfc9293) · [RFC 9293 TCP 상태 전이와 종료](https://www.rfc-editor.org/rfc/rfc9293) · [ITU-T X.200 OSI 참조 모델](https://www.itu.int/rec/T-REC-X.200-199407-I/en) · [RFC 1122 인터넷 호스트의 계층](https://www.rfc-editor.org/rfc/rfc1122) · [RFC 9110 HTTP 500](https://www.rfc-editor.org/rfc/rfc9110#section-15.6.1)
+> **공식 문서** [RFC 9293 TCP](https://www.rfc-editor.org/rfc/rfc9293) · [RFC 5681 TCP 혼잡 제어](https://www.rfc-editor.org/rfc/rfc5681) · [RFC 768 UDP](https://www.rfc-editor.org/rfc/rfc768) · [RFC 8085 UDP 사용 가이드](https://www.rfc-editor.org/rfc/rfc8085) · [RFC 9000 QUIC](https://www.rfc-editor.org/rfc/rfc9000) · [RFC 3550 RTP와 수신 보고](https://www.rfc-editor.org/rfc/rfc3550) · [RFC 9293 TCP 연결 수립과 종료](https://www.rfc-editor.org/rfc/rfc9293) · [RFC 9293 TCP 상태 전이와 종료](https://www.rfc-editor.org/rfc/rfc9293) · [ITU-T X.200 OSI 참조 모델](https://www.itu.int/rec/T-REC-X.200-199407-I/en) · [RFC 1122 인터넷 호스트의 계층](https://www.rfc-editor.org/rfc/rfc1122) · [RFC 9110 HTTP 500](https://www.rfc-editor.org/rfc/rfc9110#section-15.6.1)

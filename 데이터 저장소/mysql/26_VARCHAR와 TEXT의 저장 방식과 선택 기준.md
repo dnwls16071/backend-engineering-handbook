@@ -27,6 +27,4 @@ CREATE TABLE article_example (
 
 ![행 길이와 인덱스 · 문자 집합과 여러 열의 최대 바이트 수로 행 크기 점검. 실제 값 길이와 조회 조건으로 타입·인덱스 후보 검증.](image/26_check_inline_row_size_and_text_index_limits.png)
 
-> **공식
->
-> 문서** [MySQL의 BLOB과 TEXT 타입](https://dev.mysql.com/doc/refman/8.4/en/blob.html) · [문자열 저장 요구량](https://dev.mysql.com/doc/refman/8.4/en/storage-requirements.html) · [InnoDB DYNAMIC 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [InnoDB 클러스터드·세컨더리 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [MySQL의 테이블과 행 크기 제한](https://dev.mysql.com/doc/refman/8.4/en/column-count-limit.html) · [InnoDB 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [문자열 접두사와 FULLTEXT 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [MySQL 문자열 함수](https://dev.mysql.com/doc/refman/8.4/en/string-functions.html)
+> **공식 문서** [MySQL의 BLOB과 TEXT 타입](https://dev.mysql.com/doc/refman/8.4/en/blob.html) · [문자열 저장 요구량](https://dev.mysql.com/doc/refman/8.4/en/storage-requirements.html) · [InnoDB DYNAMIC 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [InnoDB 클러스터드·세컨더리 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html) · [MySQL의 테이블과 행 크기 제한](https://dev.mysql.com/doc/refman/8.4/en/column-count-limit.html) · [InnoDB 행 형식](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) · [문자열 접두사와 FULLTEXT 인덱스](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [MySQL 문자열 함수](https://dev.mysql.com/doc/refman/8.4/en/string-functions.html)

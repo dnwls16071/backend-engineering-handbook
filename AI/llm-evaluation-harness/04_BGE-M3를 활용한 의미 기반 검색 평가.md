@@ -39,6 +39,4 @@ assert retrieval_scores(["D9"], {"D1"}, 5) == (0.0, 0.0)
 assert retrieval_scores(["D9"], set(), 5) is None
 ```
 
-> **공식
->
-> 문서** [BAAI · BGE-M3 Model Card](https://huggingface.co/BAAI/bge-m3) · [NIST · TREC Overview](https://trec.nist.gov/overview.html) · [scikit-learn · Cosine Similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html) · [ir-measures · Information Retrieval Measures](https://ir-measur.es/en/latest/measures.html)
+> **공식 문서** [BAAI · BGE-M3 Model Card](https://huggingface.co/BAAI/bge-m3) · [NIST · TREC Overview](https://trec.nist.gov/overview.html) · [scikit-learn · Cosine Similarity](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html) · [ir-measures · Information Retrieval Measures](https://ir-measur.es/en/latest/measures.html)

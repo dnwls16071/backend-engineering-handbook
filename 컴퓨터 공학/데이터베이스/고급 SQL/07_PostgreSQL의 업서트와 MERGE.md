@@ -71,6 +71,4 @@ RETURNING merge_action() AS action, s.sku;
 `ON CONFLICT DO UPDATE`의 동시성 동작이
 적합하다.
 
-> **공식
->
-> 문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · MERGE](https://www.postgresql.org/docs/18/sql-merge.html) · [PostgreSQL 18 · ON CONFLICT Clause](https://www.postgresql.org/docs/18/sql-insert.html#SQL-ON-CONFLICT) · [PostgreSQL 18 · Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 18 · SELECT](https://www.postgresql.org/docs/18/sql-select.html) · [PostgreSQL 18 · 오류 코드](https://www.postgresql.org/docs/18/errcodes-appendix.html)
+> **공식 문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · MERGE](https://www.postgresql.org/docs/18/sql-merge.html) · [PostgreSQL 18 · ON CONFLICT Clause](https://www.postgresql.org/docs/18/sql-insert.html#SQL-ON-CONFLICT) · [PostgreSQL 18 · Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 18 · SELECT](https://www.postgresql.org/docs/18/sql-select.html) · [PostgreSQL 18 · 오류 코드](https://www.postgresql.org/docs/18/errcodes-appendix.html)

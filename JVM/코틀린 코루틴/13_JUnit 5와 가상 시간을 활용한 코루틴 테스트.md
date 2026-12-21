@@ -203,9 +203,7 @@ class BackgroundRefreshTest {
 UI 코드가 `Dispatchers.Main`을 직접 사용한다면 테스트에서 `Dispatchers.setMain()`으로 테스트 디스패처를 설치할 수 있다. `Main` 변경은 프로세스 전역에 적용되므로, 이를
 사용하는 작업이 끝난 뒤 `finally`나 테스트 정리 단계에서 `Dispatchers.resetMain()`으로 복원한다.
 
-> **공식
->
-> 문서** [Kotlin · Kotlin/JVM에서 JUnit 사용하기](https://kotlinlang.org/docs/jvm-test-using-junit.html) · [JUnit 5 · Gradle에서 테스트 실행](https://docs.junit.org/5.12.2/user-guide/#running-tests-build-gradle) · [kotlinx.coroutines · 테스트 라이브러리](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/) · [Kotlin ·
+> **공식 문서** [Kotlin · Kotlin/JVM에서 JUnit 사용하기](https://kotlinlang.org/docs/jvm-test-using-junit.html) · [JUnit 5 · Gradle에서 테스트 실행](https://docs.junit.org/5.12.2/user-guide/#running-tests-build-gradle) · [kotlinx.coroutines · 테스트 라이브러리](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/) · [Kotlin ·
 >
 > `kotlin.test`](https://kotlinlang.org/api/core/kotlin-test/kotlin.test/) · [kotlinx.coroutines · 테스트 디스패처와 스케줄러](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/) · [kotlinx.coroutines ·
 >

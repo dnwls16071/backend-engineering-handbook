@@ -87,6 +87,4 @@ EXPLAIN FORMAT=TREE SELECT * FROM perf5_orders WHERE status = 'RETURNED';
 
 기본 키 조회에서 선택된 `key`와 두 번째 계획의 `type`, `rows`를 비교한다. TREE 형식에서는 테이블 읽기와 필터링이 어느 연산자로 배치되는지 확인한다.
 
-> **공식
->
-> 문서** [EXPLAIN Statement](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html)
+> **공식 문서** [EXPLAIN Statement](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [EXPLAIN Output Format](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html) · [EXPLAIN 출력](https://dev.mysql.com/doc/refman/8.4/en/explain-output.html)

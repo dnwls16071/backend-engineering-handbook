@@ -58,6 +58,4 @@ COMMIT;
 
 ![실습 · 두 세션에서 서로 다른 작업 선점 · 작업 1을 FOR UPDATE로 선점. 작업 2를 RUNNING으로 기록하고 커밋.](image/11_claim_two_distinct_jobs_with_skip_locked.png)
 
-> **공식
->
-> 문서** [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [세컨더리와 클러스터드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)
+> **공식 문서** [Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [세컨더리와 클러스터드 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [Autocommit, Commit, and Rollback](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)

@@ -47,6 +47,4 @@ Redis 호출에는 요청 예산 안의 타임아웃을 두고, 실패나 지연
 그림의
 근거 · [Redis ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [MySQL InnoDB Buffer Pool](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)
 
-> **공식
->
-> 문서** [PostgreSQL 공유 버퍼](https://www.postgresql.org/docs/18/runtime-config-resource.html) · [InnoDB 버퍼 풀](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html) · [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html) · [Redis ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [Redis ZADD](https://redis.io/docs/latest/commands/zadd/) · [Redis ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [MySQL InnoDB Buffer Pool](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)
+> **공식 문서** [PostgreSQL 공유 버퍼](https://www.postgresql.org/docs/18/runtime-config-resource.html) · [InnoDB 버퍼 풀](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html) · [PostgreSQL EXPLAIN](https://www.postgresql.org/docs/18/sql-explain.html) · [Redis ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [Redis ZADD](https://redis.io/docs/latest/commands/zadd/) · [Redis ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [Resilience4j CircuitBreaker](https://resilience4j.readme.io/docs/circuitbreaker) · [MySQL InnoDB Buffer Pool](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)

@@ -40,6 +40,4 @@ ORDER BY c.customer_id;
 
 ![집계 의미와 접근 비용을 확인한다 · 집계 입력에서 대상 열의 NULL 가능성을 확인. 동일한 집계 의미를 유지하면서 접근 계획과 읽기 비용을 비교.](image/40_check_count_semantics_and_covering_index.png)
 
-> **공식
->
-> 문서** [MySQL 8.4 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [COUNT(*)와 COUNT(expr)의 입력](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [외부 조인에서의 NULL 보완 행](https://dev.mysql.com/doc/refman/8.4/en/outer-join-optimization.html) · [MySQL 외부 조인](https://dev.mysql.com/doc/refman/8.4/en/outer-join-optimization.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [MySQL 인덱스 사용](https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html) · [실행 계획과 실측](https://dev.mysql.com/doc/refman/8.4/en/explain.html)
+> **공식 문서** [MySQL 8.4 집계 함수](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html) · [COUNT(*)와 COUNT(expr)의 입력](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [외부 조인에서의 NULL 보완 행](https://dev.mysql.com/doc/refman/8.4/en/outer-join-optimization.html) · [MySQL 외부 조인](https://dev.mysql.com/doc/refman/8.4/en/outer-join-optimization.html) · [NULL을 제외하는 COUNT](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html#function_count) · [MySQL 인덱스 사용](https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html) · [실행 계획과 실측](https://dev.mysql.com/doc/refman/8.4/en/explain.html)

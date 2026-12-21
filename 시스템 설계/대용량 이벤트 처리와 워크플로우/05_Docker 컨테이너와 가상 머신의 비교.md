@@ -13,6 +13,4 @@ macOS에서 실행한 Linux 컨테이너는 Docker Desktop이 제공하는 Linux
 이미지 레이어가 작으면 전송량과 빌드 산출물이 줄 수 있다. 런타임에서 필요한 JRE, 네이티브 라이브러리, 아키텍처와 인증서가 포함되는지
 검증한다.
 
-> **공식
->
-> 문서** [Docker · What Is a Container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker · Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Docker · Build Best Practices](https://docs.docker.com/build/building/best-practices/) · [Docker · Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/)
+> **공식 문서** [Docker · What Is a Container?](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker · Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Docker · Build Best Practices](https://docs.docker.com/build/building/best-practices/) · [Docker · Multi-stage Builds](https://docs.docker.com/build/building/multi-stage/)
