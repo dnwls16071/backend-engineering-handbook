@@ -64,4 +64,5 @@ Studio 또는 Prisma Client에서 Author를 먼저 만들고 해당 ID를 사용
 둔다.
 
 > **공식
+>
 > 문서** [Prisma ORM 6 · Migrate Workflows](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/development-and-production) · [Prisma · Studio](https://www.prisma.io/studio) · [Prisma ORM 6 · SQLite](https://www.prisma.io/docs/orm/v6/overview/databases/sqlite) · [Prisma 6.19.3 · Release](https://github.com/prisma/orm/releases/tag/6.19.3) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)

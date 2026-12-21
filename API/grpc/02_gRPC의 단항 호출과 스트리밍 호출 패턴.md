@@ -85,4 +85,5 @@ message CountAck {
 ![SyncStock에서 두 번째 재고 보고를 첫 번째 확인보다 먼저 보내고, 클라이언트 송신을 닫은 뒤에도 남은 CountAck와 최종 OK 상태를 수신하는 흐름](image/02_grpc_bidi_half_close_and_ack_sequence.png)
 
 > **공식
+>
 > 문서** [gRPC 성능 가이드](https://grpc.io/docs/guides/performance/) · [Deadline](https://grpc.io/docs/guides/deadlines/) · [Retry](https://grpc.io/docs/guides/retry/) · [RFC 9113 §5.1.2 · 동시 스트림 수 제한](https://www.rfc-editor.org/rfc/rfc9113.html#section-5.1.2) · [gRPC 서비스 정의와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/) · [Protocol Buffers 서비스 정의](https://protobuf.dev/programming-guides/proto3/#services) · [gRPC 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/#service-definition) · [gRPC 양방향 호출 수명](https://grpc.io/docs/what-is-grpc/core-concepts/#bidirectional-streaming-rpc) · [흐름 제어](https://grpc.io/docs/guides/flow-control/) · [취소](https://grpc.io/docs/guides/cancellation/) · [gRPC Go의 스트림 동시성 예시](https://grpc.io/docs/languages/go/generated-code/) · [gRPC HTTP/2 스트림 종료](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md)

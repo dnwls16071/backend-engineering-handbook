@@ -74,4 +74,5 @@ CI에서 서브그래프의 조합과 이전 클라이언트 질의의 호환성
 관측한다.
 
 > **공식
+>
 > 문서** [Apollo Federation · Entities](https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/entities/intro) · [Apollo Federation · Directives](https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/reference/directives) · [Apollo Federation · Composition](https://www.apollographql.com/docs/graphos/schema-design/federated-schemas/composition) · [Apollo Server · Subgraph Setup](https://www.apollographql.com/docs/apollo-server/using-federation/apollo-subgraph-setup) · [Apollo Gateway · API](https://www.apollographql.com/docs/apollo-server/using-federation/api/apollo-gateway) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [GraphQL · Security](https://graphql.org/learn/security/)

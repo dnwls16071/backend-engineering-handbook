@@ -30,4 +30,5 @@ Apollo Server는 기본적으로 NODE_ENV=production일 때 introspection을 비
 적용한다.
 
 > **공식
+>
 > 문서** [GraphQL · Introspection](https://graphql.org/learn/introspection/) · [GraphQL · September 2025 Specification](https://spec.graphql.org/September2025/) · [Apollo Server · Getting Started](https://www.apollographql.com/docs/apollo-server/getting-started) · [GraphQL · Schemas and Types](https://graphql.org/learn/schema/) · [Apollo Server · Directives](https://www.apollographql.com/docs/apollo-server/schema/directives) · [Apollo Server · ApolloServer API](https://www.apollographql.com/docs/apollo-server/api/apollo-server) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [GraphQL · Security](https://graphql.org/learn/security/)

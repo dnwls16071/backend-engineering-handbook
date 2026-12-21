@@ -110,4 +110,5 @@ executeOperation에 contextValue를 주입하면 HTTP 컨텍스트 함수는 거
 둔다.
 
 > **공식
+>
 > 문서** [Node.js 24 · Test Runner](https://nodejs.org/download/release/v24.5.0/docs/api/test.html) · [Apollo Server · Integration Testing](https://www.apollographql.com/docs/apollo-server/testing/testing) · [Apollo Server · Subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions) · [Prisma ORM 6 · Migrate Workflows](https://www.prisma.io/docs/orm/v6/prisma-migrate/workflows/development-and-production) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3) · [Relay · GraphQL Cursor Connections](https://relay.dev/graphql/connections.htm) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [graphql-ws · Protocol](https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md)

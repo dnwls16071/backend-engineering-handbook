@@ -87,4 +87,5 @@ export const resolvers = {
 확인한다.
 
 > **공식
+>
 > 문서** [Prisma ORM 6 · Relations](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries) · [Prisma ORM 6 · Query Optimization](https://www.prisma.io/docs/orm/v6/prisma-client/queries/query-optimization-performance) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3) · [GraphQL · Authorization](https://graphql.org/learn/authorization/) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [Prisma ORM 6 · CRUD](https://www.prisma.io/docs/orm/v6/prisma-client/queries/crud) · [Prisma ORM 6 · Transactions](https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions)

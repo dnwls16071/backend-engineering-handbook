@@ -45,4 +45,5 @@ model Post {
 선택한다.
 
 > **공식
+>
 > 문서** [GraphQL · Schemas and Types](https://graphql.org/learn/schema/) · [Prisma ORM 6 · Relations in Schema](https://www.prisma.io/docs/orm/v6/prisma-schema/data-model/relations) · [Prisma ORM 6 · SQLite](https://www.prisma.io/docs/orm/v6/overview/databases/sqlite) · [Prisma 6.19.3 · Release](https://github.com/prisma/orm/releases/tag/6.19.3) · [Prisma ORM 6 · Relations](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries) · [Prisma ORM 6 · Query Optimization](https://www.prisma.io/docs/orm/v6/prisma-client/queries/query-optimization-performance) · [GraphQL · DataLoader](https://github.com/graphql/dataloader/tree/v2.2.3)

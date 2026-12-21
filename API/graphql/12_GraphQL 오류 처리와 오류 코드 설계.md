@@ -33,4 +33,5 @@ export function formatBlogError(error) {
 반영한다.
 
 > **공식
+>
 > 문서** [GraphQL · September 2025 Specification](https://spec.graphql.org/September2025/) · [Apollo Server · Error Handling](https://www.apollographql.com/docs/apollo-server/data/errors) · [Apollo Server · Context](https://www.apollographql.com/docs/apollo-server/data/context) · [GraphQL · Security](https://graphql.org/learn/security/) · [GraphQL over HTTP · Draft](https://graphql.github.io/graphql-over-http/draft/)

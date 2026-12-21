@@ -71,4 +71,5 @@ subscription WatchPublicPosts {
 처리한다.
 
 > **공식
+>
 > 문서** [GraphQL · September 2025 Specification](https://spec.graphql.org/September2025/) · [Apollo Server · Subscriptions](https://www.apollographql.com/docs/apollo-server/data/subscriptions) · [graphql-ws · Protocol](https://github.com/enisdenjo/graphql-ws/blob/master/PROTOCOL.md) · [GraphQL over WebSocket · useServer](https://the-guild.dev/graphql/ws/docs/use/ws/functions/useServer) · [GraphQL over WebSocket · ServerOptions](https://the-guild.dev/graphql/ws/docs/server/interfaces/ServerOptions) · [Node.js 24 · Events](https://nodejs.org/download/release/v24.5.0/docs/api/events.html) · [Apollo · graphql-subscriptions](https://github.com/apollographql/graphql-subscriptions) · [GraphQL · Authorization](https://graphql.org/learn/authorization/)
