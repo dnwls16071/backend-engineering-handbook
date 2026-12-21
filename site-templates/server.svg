@@ -1,0 +1,106 @@
+<svg class="handbook-server" viewBox="0 0 560 350" aria-hidden="true" fill="none" stroke-linejoin="round"
+     stroke-linecap="round">
+    <defs>
+        <linearGradient id="top" x2=".8" y2="1">
+            <stop stop-color="#76bdff"/>
+            <stop offset=".55" stop-color="#3882ff"/>
+            <stop offset="1" stop-color="#2154ee"/>
+        </linearGradient>
+        <linearGradient id="edge">
+            <stop stop-color="#478aff"/>
+            <stop offset=".46" stop-color="#2458ed"/>
+            <stop offset=".54" stop-color="#113bc9"/>
+            <stop offset="1" stop-color="#316eff"/>
+        </linearGradient>
+        <linearGradient id="silver">
+            <stop stop-color="#c1dcff"/>
+            <stop offset=".06" stop-color="#eff8ff"/>
+            <stop offset=".46" stop-color="#cce2ff"/>
+            <stop offset=".54" stop-color="#86b4ff"/>
+            <stop offset=".92" stop-color="#b5d5ff"/>
+            <stop offset="1" stop-color="#82b3ff"/>
+        </linearGradient>
+        <linearGradient id="drum">
+            <stop stop-color="#1d58e6"/>
+            <stop offset=".25" stop-color="#559eff"/>
+            <stop offset=".64" stop-color="#286aff"/>
+            <stop offset="1" stop-color="#133cbd"/>
+        </linearGradient>
+        <filter id="blur" x="-.5" y="-.5" width="2" height="2">
+            <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <path id="plate"
+              d="M-96 -6 -10 -50 Q0 -55 10 -50 L96 -6 Q107 0 96 6 L10 50 Q0 55 -10 50 L-96 6 Q-107 0 -96 -6Z"/>
+        <path id="wall" d="M-101.5 0V24 Q-101.5 27 -96 30 L-10 74 Q0 79 10 74 L96 30 Q101.5 27 101.5 24 V0Z"/>
+        <g id="rack">
+            <use href="#wall" fill="url(#silver)" stroke="#83afff"/>
+            <use href="#plate" fill="#f5fbff" stroke="#a0caff"/>
+            <path d="M-89 16l33 17" stroke="#83adfa" stroke-width="4"/>
+            <path d="M-89 16l13 6.7" stroke="#306fff" stroke-width="4"/>
+            <path d="M-30 46l.5.3m9 4.6.5.3" stroke="#2e71fa" stroke-width="5"/>
+            <path d="M24 48v10m6-13v10m6-13v10m6-13v10m6-13v10m6-13v10m6-13v10m6-13v10" stroke="#548ae6"
+                  stroke-width="2.5"/>
+        </g>
+        <g id="cube">
+            <path d="m0-17 30 16L0 15-30-1Z" fill="url(#top)"/>
+            <path d="M-30-1 0 15v34l-30-16Z" fill="#448bff"/>
+            <path d="M30-1 0 15v34l30-16Z" fill="#194de0"/>
+            <path d="M-29 0 0 15 29 0M0 15v32" stroke="#89caff" stroke-width="1.5"/>
+        </g>
+        <g id="disk">
+            <path d="M-39 0v20a39 17 0 0 0 78 0V0" fill="url(#drum)" stroke="#295fec"/>
+            <ellipse rx="39" ry="17" fill="#ecf6ff" stroke="#87bbff"/>
+            <path d="M-30 18l.5.3" stroke="#9dfff2" stroke-width="4"/>
+        </g>
+        <g id="node">
+            <circle r="4.5" fill="#edf6ff" stroke="#77aaff" stroke-width="2"/>
+        </g>
+        <g id="routes">
+            <path d="M12 221l76 39 119-61M98 152v22l104 53M154 76l84 44M284 127l114-59v-24"/>
+            <path d="M475 146v36l-131 67M529 278l-46-24-40 20-89-46M171 267l78 40 75-39M344 296l39 20 55-28"/>
+        </g>
+    </defs>
+
+    <use href="#routes" stroke="var(--trace)" stroke-width="1.8"/>
+    <use class="signals" href="#routes" stroke="#3887ff" stroke-width="3" stroke-dasharray="10 108"/>
+    <use href="#node" x="12" y="221"/>
+    <use href="#node" x="88" y="260"/>
+    <use href="#node" x="154" y="76"/>
+    <use href="#node" x="529" y="278"/>
+    <use href="#node" x="249" y="307"/>
+    <use href="#node" x="344" y="296"/>
+    <use href="#node" x="438" y="288"/>
+    <path d="M22 114h12m-6-6v12m419 120h12m-6-6v12M310 22h10m-5-5v10M102 300h10m-5-5v10" stroke="#6ba5ff"
+          stroke-width="2"/>
+    <use href="#cube" transform="translate(398 48) scale(.48)"/>
+    <g transform="translate(280 203)">
+        <use href="#plate" y="37" fill="#245bef" opacity=".32" filter="url(#blur)"/>
+        <use href="#rack"/>
+        <use href="#rack" y="-43"/>
+        <g class="server-lid">
+            <use href="#wall" y="-87" fill="url(#edge)" stroke="#2757ef"/>
+            <use href="#plate" y="-87" fill="url(#top)" stroke="#8fcaff" stroke-width="1.5"/>
+            <use href="#plate" transform="translate(0 -87) scale(.86)" stroke="#a7dcff" stroke-opacity=".65"/>
+            <path d="M-87-70l23 12" stroke="#8ffff4" stroke-width="4"/>
+            <path d="M-33-42l.5.3m9 4.5.5.3" stroke="#fff" stroke-width="5"/>
+            <path d="M62-56v9m7-13v9m7-13v9m7-13v9" stroke="#153bb7" stroke-width="3"/>
+            <path d="M-18-13 -35 0 -18 13M18-13 35 0 18 13M-5 19 5-19"
+                  transform="translate(0 -87) scale(1 .65) rotate(30)" stroke="white" stroke-width="6.5"/>
+        </g>
+    </g>
+    <g transform="translate(475 103)">
+        <ellipse cy="82" rx="39" ry="15" fill="#2265e9" opacity=".25" filter="url(#blur)"/>
+        <use href="#disk" y="47"/>
+        <use href="#disk" y="24"/>
+        <use href="#disk"/>
+        <ellipse rx="31" ry="12" fill="#d2e8ff" stroke="#b3d6ff"/>
+    </g>
+    <g transform="translate(54 87) skewY(25)">
+        <rect x="8" y="-8" width="86" height="66" rx="8" fill="url(#silver)" stroke="#7eafff"/>
+        <rect width="86" height="66" rx="8" fill="#f7fbff" stroke="#85b4fc" stroke-width="1.5"/>
+        <path d="M1 15h84M10 8h1m6 0h1m6 0h1" stroke="#84b4ff" stroke-width="3"/>
+        <path d="m20 30 12 10-12 10m22 0h19" stroke="#326df3" stroke-width="5"/>
+    </g>
+    <use href="#cube" transform="translate(161 241) scale(.76)"/>
+    <use href="#cube" transform="translate(126 261) scale(.35)"/>
+</svg>

@@ -1,6 +1,6 @@
 # Verification Engineering과 Codex
 
-[4번 문서](../harness_engineering/04_harness_engineering_with_codex.md)에서는 Codex가 작업할 환경과 도구를 설계했다. 이 문서에서는 요구사항을 판정 기준으로
+[4번 문서](<../하네스 엔지니어링/04_harness_engineering_with_codex.md>)에서는 Codex가 작업할 환경과 도구를 설계했다. 이 문서에서는 요구사항을 판정 기준으로
 바꾸고, 어떤 근거를 모아 언제 변경을
 받아들일지 정한다.
 

@@ -1,6 +1,6 @@
 # Context Engineering과 Codex
 
-[1번 문서](../prompt_engineering/01_prompt_engineering_principles.md)에서는 목표와 완료 기준을 프롬프트에 적었다. 이 문서에서는 Codex가 그 기준을 충족하는 데
+[1번 문서](<../프롬프트 엔지니어링/01_prompt_engineering_principles.md>)에서는 목표와 완료 기준을 프롬프트에 적었다. 이 문서에서는 Codex가 그 기준을 충족하는 데
 필요한 코드, 검증 근거, 작업 상태를
 언제 읽고 어디에 남길지 다룬다.
 

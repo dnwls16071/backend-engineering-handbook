@@ -1,6 +1,6 @@
 # Loop Engineering과 Codex
 
-[5번 문서](../verification_engineering/05_verification_engineering_with_codex.md)에서는 변경을 받아들일 증거를 정했다. 6번 문서에서는 그 증거로 다음
+[5번 문서](<../검증 엔지니어링/05_verification_engineering_with_codex.md>)에서는 변경을 받아들일 증거를 정했다. 6번 문서에서는 그 증거로 다음
 시도를 결정하고, 여러 회차를 어디서 끝낼지 설계한다. Codex 명령 중심의 요약은 [Codex 루프 엔지니어링](../codex/13_loop_engineering_with_codex.md)에도 있다.
 
 ## 1. 빅테크 엔지니어들이 말하는 Loop Engineering

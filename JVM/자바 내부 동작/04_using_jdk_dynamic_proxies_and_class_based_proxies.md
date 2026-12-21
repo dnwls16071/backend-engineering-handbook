@@ -1,7 +1,7 @@
 # Using JDK Dynamic Proxies and Class-Based Proxies
 
 프록시는 호출자가 가진 참조와 실제 작업 사이에서 호출을 받아 위임한다. 프록시 패턴은 이 경계에서 접근 제어, 지연 초기화, 호출 기록 같은 처리를 맡길 때 쓴다. JDK 동적 프록시는 런타임에 인터페이스 구현체를
-생성한다. Spring AOP는 클래스 자체를 프록시할 때 CGLIB로 하위 클래스를 생성할 수 있다. [프록시 패턴](<../../소프트웨어 설계/design-pattern/09_proxy_pattern.md>)
+생성한다. Spring AOP는 클래스 자체를 프록시할 때 CGLIB로 하위 클래스를 생성할 수 있다. [프록시 패턴](<../../소프트웨어 설계/디자인 패턴/09_proxy_pattern.md>)
 
 ## 1. 인터페이스 호출을 한 곳에서 처리하기
 

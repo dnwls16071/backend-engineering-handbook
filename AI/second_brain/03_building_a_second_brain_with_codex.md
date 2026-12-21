@@ -1,6 +1,6 @@
 # Second Brain과 Codex
 
-[2번 문서](../context_engineering/02_context_engineering_for_codex.md)에서는 작업에 필요한 근거를 Codex의 컨텍스트에 넣는 시점을 다뤘다. 이 문서에서는 그
+[2번 문서](<../컨텍스트 엔지니어링/02_context_engineering_for_codex.md>)에서는 작업에 필요한 근거를 Codex의 컨텍스트에 넣는 시점을 다뤘다. 이 문서에서는 그
 근거를 여러 작업에서 다시 찾아 쓰도록
 저장하고 갱신하는 방법을 다룬다.
 
@@ -62,7 +62,7 @@ worktree에서 반복할 수 있다. 로컬 파일이 필요한 예약 작업은
 
 ## 5. Second Brain을 잘못 쓰면 AI 품질이 떨어진다
 
-[Context Rot](../context_engineering/02_context_engineering_for_codex.md) 실험처럼 정답과 비슷한 방해 자료가 늘면 모델이 필요한 근거를 고르기 어려워질 수
+[Context Rot](<../컨텍스트 엔지니어링/02_context_engineering_for_codex.md>) 실험처럼 정답과 비슷한 방해 자료가 늘면 모델이 필요한 근거를 고르기 어려워질 수
 있다. Gloaguen 등의 코딩 에이전트
 평가에서도 저장소 지침 파일을 추가했을 때 실험 전반에서 작업 성공률 향상이 일반적으로 나타나지 않았고, 추론 비용은 평균 20% 넘게 증가했다. 이 수치는 해당 실험의 저장소 지침 파일 비교 결과다.
 

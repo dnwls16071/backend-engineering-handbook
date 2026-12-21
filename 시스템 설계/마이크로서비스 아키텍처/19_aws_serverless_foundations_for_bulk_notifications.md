@@ -17,7 +17,7 @@
 
 Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 적용할 수 있다. Spring MVC 컨트롤러와 Lambda 핸들러는 서로 다른 환경에서 같은 유스케이스 계약을 호출할 수 있다. 호출 계약과 도메인
 규칙을 명확히 하면 로컬 대역으로 검증한 뒤 AWS 어댑터를 연결할 수
-있다. [애그리거트와 일관성 경계](<../../소프트웨어 설계/ddd/05_designing_aggregates_and_consistency_boundaries.md>)
+있다. [애그리거트와 일관성 경계](<../../소프트웨어 설계/도메인 주도 설계/05_designing_aggregates_and_consistency_boundaries.md>)
 
 이 예시의 발행 앱과 발송 워커는 Spring Boot를 사용한다. Lambda의 Spring Cloud Function AWS 어댑터는 SQS 배치를 발송 함수에 전달한다. 부분 배치 실패를 보고하려면 이벤트 소스
 매핑에서 해당 기능을 활성화하고 함수 응답에 실패 항목을

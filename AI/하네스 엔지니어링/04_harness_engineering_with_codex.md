@@ -1,7 +1,7 @@
 # Harness Engineering과 Codex
 
 Codex가 무엇을 읽고, 어떤 도구로 작업하며, 어디까지 변경할 수 있고, 무엇으로 결과를 검증하는지
-설계한다. [2번 문서](../context_engineering/02_context_engineering_for_codex.md)의 컨텍스트
+설계한다. [2번 문서](<../컨텍스트 엔지니어링/02_context_engineering_for_codex.md>)의 컨텍스트
 관리와 [3번 문서](../second_brain/03_building_a_second_brain_with_codex.md)의 지식 관리가 이 작업 환경의 일부다.
 
 ## 1. 빅테크 엔지니어들이 말하는 Harness Engineering

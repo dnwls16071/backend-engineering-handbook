@@ -40,4 +40,4 @@ flowchart LR
 
 같은 프로세스의 포트를 원격 어댑터로 교체할 때는 응답 지연, 실패, 업무 결과가 불명확한 경우가 새로 생긴다. 입력·출력 타입을 유지하더라도 서비스로 경계를 옮기는
 결정은 [독립 배포와 운영 비용](04_microservice_boundaries_and_operational_tradeoffs.md)까지 함께
-평가한다. [DDD 컴포넌트 협력](<../../소프트웨어 설계/ddd/08_connecting_aggregates_through_application_components.md>)
+평가한다. [DDD 컴포넌트 협력](<../../소프트웨어 설계/도메인 주도 설계/08_connecting_aggregates_through_application_components.md>)

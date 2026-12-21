@@ -34,4 +34,4 @@ Context의 개수에서 서비스의 개수가 자동으로 결정되는 것은
 
 패턴을 선택할 때는 함께 바뀌는 기능, 반드시 같은 커밋에서 지킬 규칙, 장애 후 복구할 상태를 먼저 적는다. 전체 패턴의
 관계는 [Microservice Architecture Pattern Language](https://microservices.io/patterns/)에서 확인할 수 있다. 도메인 경계의 기본
-용어는 [DDD 기초](<../../소프트웨어 설계/ddd/01_domain_models_and_domain_driven_design.md>)를 참고한다.
+용어는 [DDD 기초](<../../소프트웨어 설계/도메인 주도 설계/01_domain_models_and_domain_driven_design.md>)를 참고한다.

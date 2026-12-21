@@ -26,4 +26,4 @@
 
 결제 승인 응답이 끊겼다면 컴포넌트 테스트는 주문이 대기 상태를 유지하는지, 결제 확인 포트를 쓰는지 검사한다. 통합 테스트는 메시지 재전달과 영속화 경계를, 계약 테스트는 거래 키와 결과 표현을 확인한다. 제한된
 E2E는 실제 라우팅과 설정이 연결된 경로를 다룬다. 독립 배포의 검증에는 이전 버전 소비자가 새 응답·이벤트를 처리하는 사례도
-넣는다. [Testcontainers 통합 테스트](../../테스트/자바%20테스트/03_integration_testing_with_testcontainers_and_docker_compose.md) · [ArchUnit 경계 검증](<../../소프트웨어 설계/ddd/09_verifying_hexagonal_architecture_boundaries.md>)
+넣는다. [Testcontainers 통합 테스트](../../테스트/자바%20테스트/03_integration_testing_with_testcontainers_and_docker_compose.md) · [ArchUnit 경계 검증](<../../소프트웨어 설계/도메인 주도 설계/09_verifying_hexagonal_architecture_boundaries.md>)

@@ -1,0 +1,101 @@
+{# Section metadata only. Links and totals come from the current MkDocs navigation. #}
+{% set topics = {
+"JVM": ("개발", "coffee-outline", "orange", "Java · Kotlin · Gradle"),
+"스프링": ("개발", "leaf", "green", "Spring Core · MVC · Security"),
+"데이터 저장소": ("데이터", "database-outline", "blue", "MySQL · PostgreSQL · Redis"),
+"시스템 설계": ("설계", "sitemap-outline", "purple", "분산 시스템 · 아키텍처 · 설계 사례"),
+"인프라": ("인프라·운영", "cloud-outline", "sky", "AWS · Docker · Kubernetes"),
+"AI": ("개발", "creation-outline", "pink", "LLM · RAG · 프롬프트 엔지니어링"),
+"API": ("개발", "code-braces", "blue", "GraphQL · gRPC"),
+"데이터 접근": ("데이터", "database-search-outline", "green", "JPA · Querydsl · 영속성"),
+"소프트웨어 설계": ("설계", "layers-triple-outline", "orange", "도메인 주도 설계 · 디자인 패턴"),
+"운영": ("인프라·운영", "pulse", "pink", "관측 · 배포 · 분산 추적"),
+"컴퓨터 공학": ("개발", "chip", "purple", "운영체제 · 네트워크 · 자료구조"),
+"테스트": ("개발", "flask-outline", "sky", "테스트 설계 · TDD · 자바 테스트"),
+"카프카 핵심 가이드": ("데이터", "graph-outline", "blue", "대규모 실시간 데이터와 스트림 처리")
+} %}
+
+{% macro documents(items, stats) %}
+{% for item in items %}
+{% if item.children %}
+<details>
+    <summary>{{ item.title | e }}</summary>
+    {{ documents(item.children, stats) }}
+</details>
+{% elif item.is_page %}
+{% set stats.count = stats.count + 1 %}
+<a href="{{ item.url | url | e }}">{{ item.title | e }}</a>
+{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% set sections = {} %}
+{% for section in nav if section.is_section %}
+{% set name = "카프카 핵심 가이드" if section.title.startswith("카프카 핵심 가이드 ") else section.title %}
+{% set _ = sections.update({name: section}) %}
+{% endfor %}
+
+<div class="handbook-home">
+    {% set intro, marker, stack = page.content.partition("<!-- handbook-home-search --> ") %}
+    <div class="handbook-hero">
+        <div class="handbook-hero__copy">
+            {{ intro | replace(" Handbook</h1>", " <span>Handbook</span></h1>") }}
+            {% set search = config.plugins.get("material/search") %}
+            {% if search and search.config.enabled %}
+            <button aria-keyshortcuts="/" class="handbook-home__search" data-handbook-search hidden type="button">
+                <span aria-hidden="true" class="md-icon">{% include ".icons/material/magnify.svg" %}</span>
+                <span>문서 검색</span>
+                <kbd aria-hidden="true">/</kbd>
+            </button>
+            {% endif %}
+        </div>
+        {% include "server.svg" %}
+    </div>
+
+    <section aria-labelledby="topics-title" class="topics">
+        <div class="topics__header">
+            <h2 id="topics-title">주제별 탐색</h2>
+            <span class="topic-count" role="status">{{ "{:,}".format(nav.pages | length - 1) }}개 문서</span>
+            <div aria-label="주제 필터" class="topic-filters" hidden role="group">
+                <button aria-pressed="true" type="button" value="">전체</button>
+                {% for group in topics.values() | map(attribute=0) | unique %}
+                <button aria-pressed="false" type="button" value="{{ group }}">{{ group }}</button>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="topic-grid">
+            {% for name in (topics.keys() | list + sections.keys() | list) | unique if name in sections %}
+            {% set group, icon, tone, description = topics.get(name, ("기타", "folder-outline", "blue",
+            sections[name].children[0].title)) %}
+            {% set stats = namespace(count=0) %}
+            {% set links = documents(sections[name].children, stats) %}
+            <button aria-controls="topic-{{ loop.index }}" aria-haspopup="dialog" class="topic-card" data-count="{{ stats.count }}"
+                    data-group="{{ group }}" type="button">
+                    <span aria-hidden="true" class="topic-icon md-icon" data-tone="{{ tone }}">
+                        {% include ".icons/material/" ~ icon ~ ".svg" %}
+                    </span>
+                <strong>{{ name | e }}</strong>
+                <span class="topic-card__count">{{ stats.count }}개</span>
+                <span class="topic-card__description">{{ description | e }}</span>
+                <span aria-hidden="true" class="topic-card__arrow md-icon">{% include ".icons/material/arrow-right.svg" %}</span>
+            </button>
+            <dialog aria-labelledby="name-{{ loop.index }}" class="topic-dialog" id="topic-{{ loop.index }}">
+                <div>
+                    <form method="dialog">
+                        <strong id="name-{{ loop.index }}">{{ name | e }}</strong>
+                        <button aria-label="닫기" autofocus class="md-icon">{% include ".icons/material/close.svg" %}
+                        </button>
+                    </form>
+                    <div class="topic-links">{{ links }}</div>
+                </div>
+            </dialog>
+            {% endfor %}
+        </div>
+    </section>
+    {% if stack %}
+    <details class="handbook-stack">
+        <summary>기술 스택</summary>
+        {{ stack }}
+    </details>
+    {% endif %}
+</div>

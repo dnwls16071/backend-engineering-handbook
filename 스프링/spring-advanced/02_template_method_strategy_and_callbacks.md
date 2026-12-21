@@ -11,7 +11,7 @@
 | 템플릿 콜백   | 템플릿에 호출마다 수행할 작업을 넘긴다. 함수형 인터페이스라면 람다로 표현할 수 있다.                      |
 
 템플릿 메서드는 공통 단계가 상속 계층에 들어간다. 호출별로 달라지는 단계가 있으면 전략이나 콜백을 사용해 합성으로 연결할 수
-있다. [Template Method Pattern](<../../소프트웨어 설계/design-pattern/03_template_method_pattern.md>) · [Strategy Pattern](<../../소프트웨어 설계/design-pattern/02_strategy_pattern.md>)
+있다. [Template Method Pattern](<../../소프트웨어 설계/디자인 패턴/03_template_method_pattern.md>) · [Strategy Pattern](<../../소프트웨어 설계/디자인 패턴/02_strategy_pattern.md>)
 
 ![템플릿 메서드는 상속 훅을 호출하고 전략과 템플릿 콜백은 외부에서 연결한 동작으로 위임하는 비교](image/02_template_method_strategy_and_callback_dispatch.png)
 

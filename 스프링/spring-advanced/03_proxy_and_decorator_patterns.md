@@ -1,7 +1,7 @@
 # Proxy and Decorator Patterns
 
 프록시와 데코레이터는 호출자와 실제 구현 사이에서 같은 인터페이스를 제공할 수 있다. 프록시는 호출을 제어하고, 데코레이터는 기존 계약을 유지하면서 호출 전후의 동작이나 결과를
-보강한다. [Proxy Pattern](<../../소프트웨어 설계/design-pattern/09_proxy_pattern.md>) · [Decorator Pattern](<../../소프트웨어 설계/design-pattern/16_decorator_pattern.md>)
+보강한다. [Proxy Pattern](<../../소프트웨어 설계/디자인 패턴/09_proxy_pattern.md>) · [Decorator Pattern](<../../소프트웨어 설계/디자인 패턴/16_decorator_pattern.md>)
 
 ## 1. 가격 조회 계약과 실제 구현
 
