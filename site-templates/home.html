@@ -36,7 +36,7 @@
 {% endfor %}
 
 <div class="handbook-home">
-    {% set intro, marker, stack = page.content.partition("<!-- handbook-home-search --> ") %}
+    {% set intro = page.content.partition("<!-- handbook-home-search --> ")[0] %}
     <div class="handbook-hero">
         <div class="handbook-hero__copy">
             {{ intro | replace(" Handbook</h1>", " <span>Handbook</span></h1>") }}
@@ -92,10 +92,4 @@
             {% endfor %}
         </div>
     </section>
-    {% if stack %}
-    <details class="handbook-stack">
-        <summary>기술 스택</summary>
-        {{ stack }}
-    </details>
-    {% endif %}
 </div>

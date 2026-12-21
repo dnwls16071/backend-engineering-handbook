@@ -529,17 +529,6 @@ body:has(.topic-dialog[open], .figure-dialog[open]) {
     color: var(--md-typeset-a-color);
 }
 
-.handbook-stack {
-    margin-block-start: 1.4rem;
-    font-size: .72rem;
-    color: var(--md-default-fg-color--light);
-}
-
-.handbook-stack summary {
-    cursor: pointer;
-    font-weight: 600;
-}
-
 @media (max-width: 60em) {
     .topic-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -629,19 +618,11 @@ body:has(.topic-dialog[open], .figure-dialog[open]) {
     }
 
     .handbook-server .signals {
-        animation: data-flow 2s linear 2;
+        animation: data-flow 2s linear infinite;
     }
 
     .handbook-server .server-lid {
-        animation: server-lift 2s ease-in-out 2;
-    }
-
-    .handbook-server:hover .signals {
-        animation-iteration-count: infinite;
-    }
-
-    .handbook-server:hover .server-lid {
-        animation-iteration-count: infinite;
+        animation: server-lift 2s ease-in-out infinite;
     }
 
     @keyframes handbook-enter {
