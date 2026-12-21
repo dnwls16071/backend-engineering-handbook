@@ -36,10 +36,9 @@
 {% endfor %}
 
 <div class="handbook-home">
-    {% set intro = page.content.partition("<!-- handbook-home-search --> ")[0] %}
     <div class="handbook-hero">
         <div class="handbook-hero__copy">
-            {{ intro | replace(" Handbook</h1>", " <span>Handbook</span></h1>") }}
+            {{ page.content | replace(" Handbook</h1>", " <span>Handbook</span></h1>") }}
             {% set search = config.plugins.get("material/search") %}
             {% if search and search.config.enabled %}
             <button aria-keyshortcuts="/" class="handbook-home__search" data-handbook-search hidden type="button">

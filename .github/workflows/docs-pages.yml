@@ -31,6 +31,14 @@ jobs:
           from pathlib import Path
 
           docs_dir = Path(".pages-docs")
+          docs_dir.mkdir(exist_ok=True)
+          # Only the introduction belongs on the homepage and in the search index.
+          readme = Path("README.md").read_text(encoding="utf-8")
+          intro, marker, _ = readme.partition("<!-- handbook-home-search -->")
+          if not marker:
+              raise ValueError("Missing handbook-home-search marker in README.md")
+          (docs_dir / "index.md").write_text(intro.rstrip() + "\n", encoding="utf-8")
+
           image_suffixes = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
 
           tracked_files = subprocess.check_output(["git", "ls-files", "-z"])
@@ -38,9 +46,7 @@ jobs:
               if not name:
                   continue
               source = Path(name)
-              if source == Path("README.md"):
-                  target = docs_dir / "index.md"
-              elif source == Path("site-styles/handbook.css"):
+              if source == Path("site-styles/handbook.css"):
                   target = docs_dir / source
               elif (
                   len(source.parts) > 1
