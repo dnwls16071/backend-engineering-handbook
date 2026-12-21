@@ -1,4 +1,4 @@
-# PostgreSQL Extensions with PostGIS and pg_search
+# PostGIS와 pg_search를 활용한 PostgreSQL 검색 기능 확장
 
 PostgreSQL 확장으로 데이터 타입, SQL 함수, 연산자, 인덱스 방식을 추가할 수 있다. 이 문서는 서버에서 확장을 준비하고 데이터베이스에서 활성화하는 과정을 정리한 뒤, PostGIS로 주변 매장을 찾고
 ParadeDB의 `pg_search`로 문서를 검색하는 예제를 다룬다.

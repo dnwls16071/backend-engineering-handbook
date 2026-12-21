@@ -1,4 +1,4 @@
-# Resolving Pending TCC Orders
+# 처리가 보류된 TCC 주문의 복구
 
 Pending은 접수 이후 진행 중이거나 참가자 결과가 아직 확인되지 않은 상태다. 재처리 워커는 주문의 결정 기록부터 확인한다.
 

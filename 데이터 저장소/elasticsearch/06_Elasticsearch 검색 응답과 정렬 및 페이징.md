@@ -1,4 +1,4 @@
-# Elasticsearch Search Responses, Sorting, and Pagination
+# Elasticsearch 검색 응답과 정렬 및 페이징
 
 검색 결과에서 보여 줄 필드와 페이지 순서를 정한다. 아래 예제는 `es-catalog`의 상품 데이터를 사용한다.
 

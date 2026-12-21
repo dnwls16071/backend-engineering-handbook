@@ -1,4 +1,4 @@
-# Designing Web API Adapters and Error Contracts
+# 웹 API 어댑터와 오류 응답 계약 설계
 
 웹 어댑터는 HTTP 요청을 애플리케이션 명령으로 변환하고, 유스케이스 결과를 HTTP 응답으로 돌려준다. 회원 도메인 모델을 API 응답에 직접 사용하면 상태·저장 관계·지연 로딩 방식의 변화가 클라이언트 계약에
 영향을 줄 수 있다. [Alistair Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)

@@ -1,4 +1,4 @@
-# Jenkins CI/CD with Git, Maven, Tomcat, and Docker
+# Git, Maven, Tomcat과 Docker를 활용한 Jenkins 빌드 및 배포 자동화
 
 이 실습은 Git의 변경을 Jenkins가 가져오고, Maven이 동일한 WAR를 두 배포 단계에 전달하는 흐름이다. 먼저 실행 중인 Tomcat에 WAR를 배포하고, 이어 같은 WAR를 담은 이미지를 만들어
 컨테이너를 교체한다. 두 주소에서 새 파일이 제공되는지 확인한 뒤 Pipeline을 마친다. 실습 환경은 Docker Compose다.

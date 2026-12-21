@@ -1,4 +1,4 @@
-# 송금 API부터 외부 전송까지 통합 테스트하기
+# 송금 API부터 외부 전송까지의 통합 테스트
 
 송금 생성은 `POST /payouts`, 상태 조회는 `GET /payouts/{payout_id}`로 두는 StablePay 예시다. 접수 응답은 `202 Accepted`와 조회 위치를
 반환한다.

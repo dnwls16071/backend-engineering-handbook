@@ -1,4 +1,4 @@
-# Spring Batch Job Configuration and Execution
+# 스프링 배치 Job 구성과 실행
 
 ## 1. 순차 Job 정의하기
 

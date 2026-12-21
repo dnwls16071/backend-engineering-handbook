@@ -1,4 +1,4 @@
-# Cross-Service Queries, CQRS, and Event Sourcing
+# 서비스 간 데이터 조회와 CQRS 및 이벤트 소싱
 
 주문 상세는 주문, 결제, 배송 데이터를 함께 보여 줄 수 있다. 각 데이터의 쓰기 소유권을 유지하면서 읽기에 필요한 화면 데이터를 어떻게 만들지
 선택한다. [API Composition](https://microservices.io/patterns/data/api-composition.html)

@@ -1,4 +1,4 @@
-# Structuring Tests with Given–When–Then
+# Given-When-Then 패턴을 활용한 테스트 구성
 
 테스트마다 초기 조건, 호출, 관찰 결과를 나누면 실패 원인을 좁히기 쉽다. Given은 데이터와 협력자, When은 실행할 동작, Then은 보장할
 계약이다. [Martin Fowler · Given When Then](https://martinfowler.com/bliki/GivenWhenThen.html)

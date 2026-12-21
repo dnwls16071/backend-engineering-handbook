@@ -1,4 +1,4 @@
-# Preventing Cache Penetration with the Null Object Pattern
+# Null Object 패턴을 활용한 캐시 관통 방지
 
 Cache Penetration은 캐시가 요청을 걸러내지 못해 원본 저장소까지 부하가 전달되는 현상이다. 존재하지 않는 키를 반복해서 조회할 때 발생할 수 있다. Null Object Pattern은 조회 결과가
 없었다는 사실을 캐싱해 같은 키에 대한 후속 요청을 처리한다.

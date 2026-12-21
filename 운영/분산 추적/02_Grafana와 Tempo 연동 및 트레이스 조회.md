@@ -1,4 +1,4 @@
-# Grafana and Tempo Integration
+# Grafana와 Tempo 연동 및 트레이스 조회
 
 Grafana에서 Tempo 데이터 소스는 Trace ID나 TraceQL 요청을 Tempo로 보내고, 반환된 Span을 트리와 타임라인으로
 펼친다.

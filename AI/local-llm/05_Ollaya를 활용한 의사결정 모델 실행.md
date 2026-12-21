@@ -1,4 +1,4 @@
-# Running Decision Models with Ollaya
+# Ollaya를 활용한 의사결정 모델 실행
 
 ![Ollaya는 state와 questions를 받아 타입별 답변을 반환한다. 예시 애플리케이션은 임계값과 입력 잘림 여부를 확인해 자동 분류 또는 수동 검토로 보낸다.](image/05_ollaya_decision_and_review.png)
 

@@ -1,4 +1,4 @@
-# Spring Batch Step Configuration and Restart
+# 스프링 배치 Step 구성과 재시작
 
 ## 1. 단계에 맞는 실행 방식 고르기
 

@@ -1,4 +1,4 @@
-# OFFSET and Keyset Pagination in PostgreSQL
+# PostgreSQL의 OFFSET 방식과 키셋 페이지네이션
 
 페이지네이션을 페이지 번호, 커서, 역방향 조회와 동시 변경으로 정리한다. 예제는 PostgreSQL 18의 `posts` 테이블을 가정한다. `id`는 기본 키,
 `created_at`은 `timestamptz NOT NULL`이다. 테넌트별 게시물을 최근 순으로 보여 주므로 `(created_at, id)`로 정렬해 생성 시각이 같아도 순서를 확정한다.
@@ -52,4 +52,4 @@ LIMIT 21;
 >
 > `READ COMMITTED` 스냅샷](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 행 비교](https://www.postgresql.org/docs/18/functions-comparisons.html#ROW-WISE-COMPARISON) · [PostgreSQL 정렬 인덱스](https://www.postgresql.org/docs/18/indexes-ordering.html) · [PostgreSQL
 >
-`ORDER BY`](https://www.postgresql.org/docs/18/queries-order.html) · [PostgreSQL 반복 가능 읽기](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ)
+> `ORDER BY`](https://www.postgresql.org/docs/18/queries-order.html) · [PostgreSQL 반복 가능 읽기](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-REPEATABLE-READ)

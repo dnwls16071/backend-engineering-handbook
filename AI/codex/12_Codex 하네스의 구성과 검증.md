@@ -1,4 +1,4 @@
-# Codex 하네스 엔지니어링
+# Codex 하네스의 구성과 검증
 
 ## 1. 프로젝트 규칙을 읽고 검증할 수 있는 환경을 만든다
 
@@ -24,4 +24,4 @@
 >
 > `PreToolUse`와 도구 적용 범위](https://learn.chatgpt.com/docs/hooks) · [Codex 승인과 샌드박스](https://learn.chatgpt.com/docs/agent-approvals-security) · [Codex
 >
-`Stop` 훅](https://learn.chatgpt.com/docs/hooks#stop) · [Git 워크트리 문서](https://git-scm.com/docs/git-worktree) · [OpenAI의 화면 검증과 피드백 사례](https://openai.com/index/harness-engineering/)
+> `Stop` 훅](https://learn.chatgpt.com/docs/hooks#stop) · [Git 워크트리 문서](https://git-scm.com/docs/git-worktree) · [OpenAI의 화면 검증과 피드백 사례](https://openai.com/index/harness-engineering/)

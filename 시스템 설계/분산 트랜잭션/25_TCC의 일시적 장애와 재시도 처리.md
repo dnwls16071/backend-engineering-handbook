@@ -1,4 +1,4 @@
-# Retrying Transient Failures in TCC
+# TCC의 일시적 장애와 재시도 처리
 
 TCC 재시도는 전송 실패와 업무 거절을 구별한다. 커밋 뒤 응답이 유실될 수 있으므로 재요청에는 같은 분기 키와 내용을
 쓴다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

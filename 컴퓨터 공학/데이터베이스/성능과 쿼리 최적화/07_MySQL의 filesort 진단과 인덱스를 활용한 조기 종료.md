@@ -1,4 +1,4 @@
-# Diagnosing Filesort and Enabling Early Termination
+# MySQL의 filesort 진단과 인덱스를 활용한 조기 종료
 
 MySQL의 `Using filesort`는 결과 순서를 만들기 위해 별도 정렬 작업을 했다는 뜻이다. 정렬은 메모리에서 끝나거나 필요에 따라 디스크의 임시 파일을 사용할 수 있다.
 `ORDER BY ... LIMIT`이 인덱스 순서와 맞으면 결과 개수를 채운 시점에 읽기를 멈출 수 있다. 별도로 정렬해야 하는 경우에는 상위 N개만 유지하더라도 정렬의 후보 행은 확인해야 한다.

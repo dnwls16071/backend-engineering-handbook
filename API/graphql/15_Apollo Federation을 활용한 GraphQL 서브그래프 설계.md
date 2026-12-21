@@ -1,4 +1,4 @@
-# Designing Federated GraphQL Subgraphs
+# Apollo Federation을 활용한 GraphQL 서브그래프 설계
 
 Apollo Federation은 팀별 서브그래프 스키마를 조합해 하나의 API를 제공한다. 예제는 게시글 서비스가 작성자 ID를 참조하고, 작성자 서비스가 이름을
 해결한다.

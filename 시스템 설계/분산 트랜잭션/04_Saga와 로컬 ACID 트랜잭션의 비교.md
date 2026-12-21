@@ -1,4 +1,4 @@
-# Comparing Sagas with Local ACID Transactions
+# Saga와 로컬 ACID 트랜잭션의 비교
 
 비교 단위는 로컬 DB 트랜잭션과 여러 서비스에 걸친 Saga 전체다. Saga의 각 단계에는 로컬 ACID 트랜잭션을 사용할 수
 있다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)

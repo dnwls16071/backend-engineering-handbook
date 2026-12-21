@@ -1,4 +1,4 @@
-# CPU 스케줄링, IPC와 동기화
+# CPU 스케줄링과 프로세스 간 통신 및 동기화
 
 운영체제는 실행 가능한 작업에 CPU 시간을 배분한다. 작업이 다른 프로세스와 데이터를 주고받거나 공유 상태를 갱신하면, 누가 언제 진행할 수 있는지를 정하는 규칙도 필요하다.
 
@@ -105,6 +105,6 @@ Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 �
 >
 > `AtomicInteger.incrementAndGet()`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html#incrementAndGet()) · [Java SE 21
 >
-`LongAdder` 클래스 설명](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html) · [OSTEP §32.3 교착 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf) · [Java SE 21
+> `LongAdder` 클래스 설명](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/atomic/LongAdder.html) · [OSTEP §32.3 교착 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf) · [Coffman 외, System Deadlocks §3](https://uobdv.github.io/Design-Verification/Supplementary/System_Deadlocks-Four_necessary_and_sufficient_conditions_for_deadlock.pdf) · [Java SE 21
 >
 `ReentrantLock`의 공정성](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html) · [OSTEP §8.3 스케줄링 기아](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf)

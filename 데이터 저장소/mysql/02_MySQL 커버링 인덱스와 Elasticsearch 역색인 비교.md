@@ -1,4 +1,4 @@
-# Covering Indexes and Elasticsearch Indexing
+# MySQL 커버링 인덱스와 Elasticsearch 역색인 비교
 
 커버링 인덱스는 특정 SQL 쿼리가 요구하는 열을 인덱스 항목에서 제공하는 접근 방식이다. Elasticsearch의 역색인은 검색어가 들어 있는 문서를 찾는 구조다. 두 경우 모두 어떤 질의를 빠르게 처리해야
 하는지가 인덱스 설계의 출발점이다.

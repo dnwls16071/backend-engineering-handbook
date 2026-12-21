@@ -1,4 +1,4 @@
-# Building the Ticketing UI from OpenAPI
+# OpenAPI 기반 티켓 예매 화면 구현
 
 OpenAPI 3.1.1 계약을 바탕으로 TypeScript 타입과 HTTP 호출 코드를 생성한다. 서버에서 쓰는 DTO와 화면에서 보여 주는 상태를 같은 계약으로 대조하고, 화면은 서버가 반환한 선점·입장·결제
 상태를

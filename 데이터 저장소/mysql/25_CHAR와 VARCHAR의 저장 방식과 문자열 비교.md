@@ -1,4 +1,4 @@
-# CHAR and VARCHAR Storage and Comparison
+# CHAR와 VARCHAR의 저장 방식과 문자열 비교
 
 MySQL 8.4에서 `CHAR(n)`과 `VARCHAR(n)`의 `n`은 최대 문자 수다. 문자 집합에 따라 필요한 바이트 수가 달라진다. 길이가 일정한 국가 코드는 `CHAR(2)`, 길이 편차가 큰 표시 이름은
 `VARCHAR(n)`을 고려한다.

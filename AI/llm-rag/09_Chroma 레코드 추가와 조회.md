@@ -1,4 +1,4 @@
-# Adding and Reading Chroma Records
+# Chroma 레코드 추가와 조회
 
 add는 ID·벡터·문서·메타데이터를 함께 저장한다. get은 ID나 필터를 기준으로 읽는 API이며 거리 순위는 query에서
 얻는다.

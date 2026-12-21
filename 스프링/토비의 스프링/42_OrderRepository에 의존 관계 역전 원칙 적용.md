@@ -1,4 +1,4 @@
-# Applying DIP to OrderRepository
+# OrderRepository에 의존 관계 역전 원칙 적용
 
 OrderRepository의 계약은 주문을 사용하는 애플리케이션이 정한다. DB 기술이 바뀌어도 주문 유스케이스는 같은 저장·조회 규약을 호출하는 구성을 목표로
 한다. [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture?trk=public_post_comment-text) · [Martin Fowler · Repository](https://martinfowler.com/eaaCatalog/repository.html)

@@ -1,4 +1,4 @@
-# Connecting Containers with Docker Networks and Compose
+# Docker 네트워크와 Compose를 활용한 컨테이너 연결
 
 하나의 컨테이너가 다른 컨테이너의 HTTP 서버를 호출하려면 두 컨테이너가 통신 가능한 네트워크에 연결되어 있어야 한다. 사용자 정의 브리지를 만들면 컨테이너 이름으로 상대를 찾을 수 있다. Compose에서는 같은
 연결을 `compose.yaml`에 선언하고 서비스 이름으로 요청을 보낸다. 이 실습에서는 Linux 컨테이너를 실행하는 Docker와 `docker compose` 명령을 사용한다.

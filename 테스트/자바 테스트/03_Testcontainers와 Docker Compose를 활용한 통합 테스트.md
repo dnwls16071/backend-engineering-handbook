@@ -1,4 +1,4 @@
-# Integration Testing with Testcontainers and Docker Compose
+# Testcontainers와 Docker Compose를 활용한 통합 테스트
 
 Testcontainers는 테스트 실행 중 실제 데이터베이스나 메시지 브로커를 Docker 컨테이너로 시작한다. PostgreSQL의 SQL 문법, JDBC 연결, 트랜잭션처럼 엔진 동작에 의존하는 코드를 통합
 테스트할 수 있다. 이 문서는 **Java 17, JUnit 5.12.2, Testcontainers 1.21.4, Spring Boot 3.4.6**을 사용한다. 예제 실행에는 Docker 데몬 접근이 필요하고,

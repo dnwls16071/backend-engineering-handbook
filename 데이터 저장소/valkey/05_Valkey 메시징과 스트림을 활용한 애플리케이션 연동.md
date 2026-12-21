@@ -1,4 +1,4 @@
-# Valkey Messaging, Streams, and Application Integration
+# Valkey 메시징과 스트림을 활용한 애플리케이션 연동
 
 메시지 처리 방식은 소비자가 잠시 끊겼을 때 이벤트를 다시 받을 수 있어야 하는지, 처리 완료를 기록해야 하는지에 따라 고른다.
 

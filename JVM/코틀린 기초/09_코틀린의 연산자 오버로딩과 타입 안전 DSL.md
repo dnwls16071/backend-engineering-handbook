@@ -1,4 +1,4 @@
-# Kotlin Operator Overloading and Type-Safe DSLs
+# 코틀린의 연산자 오버로딩과 타입 안전 DSL
 
 Kotlin의 연산자 오버로딩은 `a + b`나 `a[key]`를 정해진 이름의 함수에 연결한다. 타입 안전한 DSL은 수신 객체가 있는 람다를 사용해 설정을 중첩된 블록으로 표현한다. 재고 수량과 주문 항목 예제로
 두 기능을 살펴본다.

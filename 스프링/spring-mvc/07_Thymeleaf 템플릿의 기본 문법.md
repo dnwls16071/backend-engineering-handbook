@@ -1,4 +1,4 @@
-# Thymeleaf Template Fundamentals
+# Thymeleaf 템플릿의 기본 문법
 
 ## 1. 모델 값을 HTML로 렌더링하기
 

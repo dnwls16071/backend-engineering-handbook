@@ -1,4 +1,4 @@
-# Valkey Data Structures for Application Features
+# 애플리케이션 기능별 Valkey 자료구조 활용
 
 필요한 조회·갱신 형태에 맞춰 자료구조를 고른다. 아래 명령은 셸 함수 `vk() { docker exec valkey-lab valkey-cli --raw "$@"; }`를 정의한 뒤 실행한다.
 

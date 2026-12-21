@@ -1,4 +1,4 @@
-# Building and Querying Kafka Streams Topologies
+# Kafka Streams 토폴로지 구성과 상태 조회
 
 Kafka Streams는 앱 프로세스에 포함하는 Java 라이브러리다. 별도의 스트림 처리 클러스터 없이 기존 Kafka 브로커를 사용하고, 앱 인스턴스 간에 입력 파티션 단위로 작업을 나눈다. 주문
 이벤트에서 `PLACED`만 골라 고객별 누적 건수를 만들고, Spring MVC API에서 로컬 상태를

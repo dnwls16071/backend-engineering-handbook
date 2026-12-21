@@ -1,4 +1,4 @@
-# OAuth 2.0 Resource Server JWT Configuration
+# OAuth 2.0 리소스 서버의 JWT 설정
 
 ## 1. Boot에 발급자와 대상 API 지정하기
 

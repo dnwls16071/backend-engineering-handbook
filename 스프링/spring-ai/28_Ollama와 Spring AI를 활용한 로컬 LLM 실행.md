@@ -1,4 +1,4 @@
-# Local LLM Workflows with Ollama and Spring AI
+# Ollama와 Spring AI를 활용한 로컬 LLM 실행
 
 Ollama를 Docker에서 실행하면 외부 키 없이 로컬 채팅 모델을 연결해 프롬프트, 응답 포맷, 기본 요청 흐름을 비교할 수 있다. 모델 성능은 양자화, 컨텍스트 길이, CPU·GPU와 메모리 구성에 영향을
 받으므로 같은 입력으로 벤치마크한다.

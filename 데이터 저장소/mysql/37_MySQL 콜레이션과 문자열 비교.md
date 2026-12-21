@@ -1,4 +1,4 @@
-# MySQL Collations and String Comparison
+# MySQL 콜레이션과 문자열 비교
 
 문자 집합은 문자를 표현하는 방법을, 콜레이션은 문자열의 동등 여부와 정렬 순서를 정한다. 같은 `utf8mb4`라도 `utf8mb4_0900_ai_ci`는 악센트와 대소문자를 구분하지 않고,
 `utf8mb4_0900_as_cs`는 둘 다 구분한다. 이 차이는 `WHERE`와 조인뿐 아니라 `ORDER BY`, `GROUP BY`, `UNIQUE` 인덱스에도 영향을 준다.

@@ -1,4 +1,4 @@
-# Spring Cloud Gateway로 요청 라우팅하기
+# Spring Cloud Gateway의 요청 라우팅
 
 외부 API 계약은 Gateway에서 정의한다. 예제에서는 `/api/users/**`, `/api/catalogs/**`, `/api/orders/**`를 각각 Users, Catalogs, Orders에
 연결한다. 클라이언트는 배포마다 바뀌는 복제본 주소 대신 공개 경로를 사용한다.

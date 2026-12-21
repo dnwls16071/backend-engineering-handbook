@@ -1,4 +1,4 @@
-# Context Engineering과 Codex
+# Codex를 위한 컨텍스트 엔지니어링
 
 Codex가 프롬프트의 목표와 완료 기준을 충족하는 데
 필요한 코드, 검증 근거, 작업 상태를

@@ -1,4 +1,4 @@
-# Testing Kafka Saga Choreography
+# Kafka 기반 Saga 코레오그래피 테스트
 
 실습은 독립 Kafka와 참가자 DB에서 실제 이벤트를 발행하고 주문 상태와 각 서비스의 저장 결과를 확인하는 시나리오로 구성한다.
 

@@ -1,4 +1,4 @@
-# Kotlin Coroutine Structure: Scopes, Context, and Continuations
+# 코루틴의 스코프와 컨텍스트 및 Continuation의 역할
 
 스코프는 작업의 수명을 묶고, 컨텍스트는 코루틴이 어떤 `Job`과 디스패처를 사용할지 정한다. `suspend` 함수가 중단되면 `Continuation`을 통해 실행을 이어 갈 수 있다. 예제는 Java 17과
 `kotlinx-coroutines-core` 1.10.2를 사용하며, 각 코드는 별도 Kotlin 파일에서 실행할 수
@@ -192,7 +192,7 @@ fun main() = runBlocking {
 >
 > `coroutineScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html) · [kotlinx.coroutines ·
 >
-`supervisorScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/supervisor-scope.html) · [Kotlin · 컨텍스트 상속과 디스패처](https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html) · [kotlinx.coroutines ·
+> `supervisorScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/supervisor-scope.html) · [Kotlin · 컨텍스트 상속과 디스패처](https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html) · [kotlinx.coroutines ·
 >
 `CoroutineScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-scope/) · [Kotlin · 중단 함수 합성](https://kotlinlang.org/docs/composing-suspending-functions.html) · [Kotlin 언어 명세 · 코루틴의 상태 머신](https://kotlinlang.org/spec/asynchronous-programming-with-coroutines.html) · [Kotlin ·
 >

@@ -1,4 +1,4 @@
-# OpenTelemetry Collector Role and Deployment Patterns
+# OpenTelemetry Collector의 역할과 배포 패턴
 
 Collector는 서비스에서 보낸 텔레메트리를 받아 처리한 뒤 백엔드로 전송한다. 서비스에서는 SDK가 계측과 컨텍스트 전파를 담당하고, Collector 이후의 저장과 검색은 Tempo 같은 백엔드가
 담당한다.

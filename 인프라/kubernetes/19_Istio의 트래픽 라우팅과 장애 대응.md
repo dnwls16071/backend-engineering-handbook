@@ -1,4 +1,4 @@
-# Routing and Resilience with Istio
+# Istio의 트래픽 라우팅과 장애 대응
 
 ## 1. Istio에서 요청을 처리하는 위치
 

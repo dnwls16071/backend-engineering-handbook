@@ -1,4 +1,4 @@
-# Thymeleaf Spring Integration and Form Binding
+# Thymeleaf와 스프링의 연동 및 폼 바인딩
 
 ## 1. 폼 모델 연결하기
 

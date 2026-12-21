@@ -1,4 +1,4 @@
-# Apache Kafka Cluster and Log Fundamentals
+# Apache Kafka의 클러스터 구조와 로그의 기본 원리
 
 Kafka의 브로커가 토픽을 어떻게 저장하고 복제하는지, 클라이언트가 어느 브로커에 연결하는지 정리한다. Docker 실습은 Apache Kafka 4.3.2와 KRaft를 사용한다.
 

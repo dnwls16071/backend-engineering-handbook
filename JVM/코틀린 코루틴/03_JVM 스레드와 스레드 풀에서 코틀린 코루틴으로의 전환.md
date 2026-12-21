@@ -1,4 +1,4 @@
-# From JVM Threads and Thread Pools to Kotlin Coroutines
+# JVM 스레드와 스레드 풀에서 코틀린 코루틴으로의 전환
 
 작업이 결과를 기다릴 때 실행 스레드까지 점유하는지에 따라 같은 스레드에서 할 수 있는 일이 달라진다. Java 17의 플랫폼 스레드와 스레드 풀을 먼저 살펴보고, 코루틴이 대기 중인 작업을 어떻게 중단하는지
 비교한다.
@@ -145,7 +145,7 @@ fun main() = runBlocking {
 >
 > `join`과 happens-before](https://docs.oracle.com/javase/specs/jls/se17/html/jls-17.html#jls-17.4.5) · [Java 17 · 스레드 풀의 동작](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Kotlin · 코루틴의 동시성](https://kotlinlang.org/docs/coroutines-basics.html) · [Java 17 ·
 >
-`ExecutorService`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [Java 17 ·
+> `ExecutorService`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html) · [Java 17 ·
 >
 `Executors`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html) · [Java 17 · 큐와 거절 정책](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [Kotlin · 중단 함수와 코루틴](https://kotlinlang.org/docs/coroutines-basics.html) · [kotlinx.coroutines ·
 >

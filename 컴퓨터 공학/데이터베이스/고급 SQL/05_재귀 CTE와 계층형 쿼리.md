@@ -1,4 +1,4 @@
-# Recursive CTEs and Hierarchical Queries
+# 재귀 CTE와 계층형 쿼리
 
 폴더, 조직도, 카테고리처럼 각 행에 부모 ID가 있는 데이터는 `WITH RECURSIVE`로 지정한 노드부터 내려갈 수 있다. PostgreSQL 18 예제에서 깊이는 시작 노드를 기준으로 `0`부터 센다.
 

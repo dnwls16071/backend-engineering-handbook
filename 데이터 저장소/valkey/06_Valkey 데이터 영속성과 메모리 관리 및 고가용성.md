@@ -1,4 +1,4 @@
-# Valkey Persistence, Memory, and High Availability
+# Valkey 데이터 영속성과 메모리 관리 및 고가용성
 
 재시작 후 데이터를 복구하는 영속성, 메모리 한도를 관리하는 퇴출, 노드 장애 시 서비스를 이어가는 고가용성은 각각 다른 문제를 해결한다.
 

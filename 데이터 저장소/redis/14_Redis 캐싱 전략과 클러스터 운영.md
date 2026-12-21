@@ -1,4 +1,4 @@
-# Redis Cache Strategies and Cluster Operations
+# Redis 캐싱 전략과 클러스터 운영
 
 인기 캐시 키가 만료되면 원본 조회가 한꺼번에 몰릴 수 있다. Redis Cluster에서 부하를 여러 서버에 나눌 때는 키가 어떤 해시 슬롯으로 라우팅되고, 슬롯을 옮기면 그 안의 데이터가 어떻게 이동하는지
 이해해야 한다. 캐시 갱신을 조율하는 예제와 Standalone, 복제, Sentinel, Cluster를 로컬에서 구성하는 실습을 함께 살펴본다.

@@ -1,4 +1,4 @@
-# Advanced PostgreSQL Query Patterns
+# PostgreSQL 서브쿼리·CTE·윈도우 함수 활용
 
 서브쿼리는 다른 쿼리의 결과를 조건이나 데이터로 쓰고, CTE는 중간 결과에 이름을 붙인다. 윈도우 함수는 거래 행을 유지하면서 계좌별 합계, 순위, 누적값을 계산한다. 예제를
 실행하려면 고객(`customers`), 계좌(`accounts`), 거래(`ledger_entries`) 테이블을 먼저 준비한다.

@@ -1,4 +1,4 @@
-# Tuning Debezium Snapshots, Offsets, and Batching
+# Debezium의 스냅샷과 오프셋 관리 및 배치 처리 최적화
 
 MySQL CDC의 초기 스냅샷은 기존 행을 Kafka에 채운다. 이후 재시작의 복구 범위는 Connect가 저장한 소스 오프셋과 MySQL에 남아 있는 binlog가 결정한다. 처리량을 조정할 때는
 Debezium의 소스 큐와 JDBC Sink의 DB 기록 배치를 각각 측정한다.

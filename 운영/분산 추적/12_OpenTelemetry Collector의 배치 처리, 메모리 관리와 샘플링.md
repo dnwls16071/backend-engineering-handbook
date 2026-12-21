@@ -1,4 +1,4 @@
-# Collector Processors for Batching, Memory, and Sampling
+# OpenTelemetry Collector의 배치 처리, 메모리 관리와 샘플링
 
 Processor는 설정 순서대로 신호를 처리한다. 메모리 제한, 샘플링, 배치의 위치가 달라지면 같은 입력에서 버퍼링과 전송 시점도 달라질 수
 있다.

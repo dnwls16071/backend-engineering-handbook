@@ -1,4 +1,4 @@
-# Aurora PostgreSQL Query Observability and Event-Window Analysis
+# Aurora PostgreSQL 쿼리 모니터링과 이벤트 구간 분석
 
 느린 개별 실행은 로그로 확인하고, 반복되는 쿼리의 누적 비용은 `pg_stat_statements`에서 같은 구간을 잘라 비교한다. SQL 예제는 `aurora_lab_orders`와
 `aurora_lab_inventory`가 있는 로컬 PostgreSQL DB에서 실행한다.

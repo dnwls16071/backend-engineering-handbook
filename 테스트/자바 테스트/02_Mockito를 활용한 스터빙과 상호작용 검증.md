@@ -1,4 +1,4 @@
-# Mockito Stubbing and Interaction Verification
+# Mockito를 활용한 스터빙과 상호작용 검증
 
 Mockito로 협력 객체의 응답을 제어하고, 테스트 대상이 어떤 요청을 보냈는지 확인할 수 있다. 재고 예약 서비스를 예로 들어 재고 조회 응답은 스텁으로 준비하고, 재고를 실제로 확보해야 하는 경우에만 예약
 요청이 전달됐는지 검증한다. 실습 기준은 **Java 17, JUnit 5.12.2, Mockito 5.17.0**이다.

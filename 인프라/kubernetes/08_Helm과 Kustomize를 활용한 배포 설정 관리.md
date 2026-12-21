@@ -1,4 +1,4 @@
-# Helm과 Kustomize로 배포 설정 관리하기
+# Helm과 Kustomize를 활용한 배포 설정 관리
 
 ## 1. 환경마다 YAML을 복사하는 대신 공통 정의와 차이를 관리한다
 

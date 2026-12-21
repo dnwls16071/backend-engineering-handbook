@@ -1,4 +1,4 @@
-# Implementing the Point Cancel API
+# 포인트 사용 예약 취소 API 구현
 
 Point Cancel은 보류 중인 포인트만 가용 잔액으로 돌린다. 앞서 커밋한 사용 원장을 취소하는 환불은 별도의 업무
 명령이다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

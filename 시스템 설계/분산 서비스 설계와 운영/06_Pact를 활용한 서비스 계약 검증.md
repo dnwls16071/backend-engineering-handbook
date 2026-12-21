@@ -1,4 +1,4 @@
-# Verifying Service Contracts with Pact
+# Pact를 활용한 서비스 계약 검증
 
 Pact의 소비자 테스트는 주문 클라이언트가 필요로 하는 요청과 응답을 계약 파일로 만든다. 제공자 검증은 그 계약을 실행 중인 재고 서비스에 재생한다.
 

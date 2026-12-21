@@ -1,4 +1,4 @@
-# Tempo Query Execution and Performance
+# Tempo의 쿼리 실행 원리와 성능 최적화
 
 Trace ID를 알고 있을 때는 ID 직접 조회를 쓴다. Span 속성, 상태, 지속 시간, 관계로 후보 Trace를 찾을 때는 TraceQL을
 사용한다.

@@ -1,4 +1,4 @@
-# Distinguishing Workflows and Activities
+# Temporal 워크플로와 액티비티의 역할
 
 Workflow는 진행 순서와 상태를 표현한다. Activity는 DB 변경이나 외부 호출처럼 실행할 때마다 결과가 달라질 수 있는 부수 효과를
 수행한다.

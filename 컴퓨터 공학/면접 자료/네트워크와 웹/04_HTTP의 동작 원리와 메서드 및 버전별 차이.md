@@ -1,4 +1,4 @@
-# HTTP Semantics, Methods, and Versions
+# HTTP의 동작 원리와 메서드 및 버전별 차이
 
 ## 1. HTTP는 무엇이고 요청과 응답은 어떻게 오가는가?
 

@@ -1,4 +1,4 @@
-# Measuring LLM Cost, Latency, Errors, and Quality
+# LLM의 호출 비용, 지연 시간, 오류와 응답 품질 측정
 
 한 응답을 만드는 데 얼마를 썼는지, 얼마나 걸렸는지, 정상적으로 완료됐는지, 질문에 맞는 답이었는지를 각각 측정한다.
 

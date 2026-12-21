@@ -1,4 +1,4 @@
-# PostgreSQL Execution Plans and Query Diagnostics
+# PostgreSQL 실행 계획 분석과 쿼리 성능 진단
 
 PostgreSQL 18의 실행 계획에서 행 수 추정과 실제 처리량을 비교하고, 반복 실행되는 쿼리의 누적 비용을 확인한다.
 

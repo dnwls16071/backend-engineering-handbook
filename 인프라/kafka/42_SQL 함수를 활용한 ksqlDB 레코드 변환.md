@@ -1,4 +1,4 @@
-# Transforming ksqlDB Records with SQL Functions
+# SQL 함수를 활용한 ksqlDB 레코드 변환
 
 <details markdown="1">
 <summary>새 ksqlDB 실습 환경에서 주문 스트림 준비</summary>

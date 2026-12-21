@@ -1,4 +1,4 @@
-# Spring Security OAuth 2.0 Client Overview
+# 스프링 시큐리티의 OAuth 2.0 클라이언트 개요
 
 ## 1. 웹 애플리케이션이 맡는 역할
 

@@ -1,4 +1,4 @@
-# JDBC Connections, Pooling, and Hibernate Statistics
+# JDBC 커넥션 관리와 커넥션 풀 및 Hibernate 통계
 
 연결 풀에서 대여하는 JDBC 연결과 DB 서버 세션은 수명이 다르다. 연결을 오래 점유하는 구간부터 측정하면 풀 대기와 SQL 지연을 구분할 수
 있다.

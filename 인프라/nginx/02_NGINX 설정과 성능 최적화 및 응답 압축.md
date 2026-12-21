@@ -1,4 +1,4 @@
-# NGINX Configuration, Performance, and Compression
+# NGINX 설정과 성능 최적화 및 응답 압축
 
 NGINX 설정은 지시어를 어느 블록에 두느냐에 따라 적용 범위가 달라진다. 설정 구조와 상속을 이해한 뒤, 정적 파일을 제공하는 서버에 공통 설정과 gzip을 추가해 응답 헤더와 다운로드 크기를 비교한다.
 

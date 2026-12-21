@@ -1,4 +1,4 @@
-# Spring Cloud Bus로 설정 변경 전파하기
+# Spring Cloud Bus를 활용한 설정 변경 전파
 
 Spring Cloud 2026.0.0부터 Spring Cloud Bus는 Spring Cloud Stream 5.1.0에 편입되었다. 기존 Bus 아티팩트의 좌표는 유지된다.
 

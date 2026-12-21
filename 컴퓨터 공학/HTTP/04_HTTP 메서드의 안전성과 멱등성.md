@@ -1,4 +1,4 @@
-# HTTP Methods and Their Properties
+# HTTP 메서드의 안전성과 멱등성
 
 HTTP 메서드는 대상 자원에 어떤 동작을 요청하는지 나타낸다. 예를 들어 `/tasks/42`는 특정 작업을 식별한다. 동일한 URI에 `GET`을 보내면 작업을 읽고, `PATCH`를 보내면 요청에 명시한 부분을
 변경할 수 있다.

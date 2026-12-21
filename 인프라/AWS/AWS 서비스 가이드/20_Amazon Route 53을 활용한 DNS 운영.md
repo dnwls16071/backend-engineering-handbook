@@ -1,4 +1,4 @@
-# Amazon Route 53으로 DNS 운영하기
+# Amazon Route 53을 활용한 DNS 운영
 
 DNS는 `www.example.com` 같은 이름에 대해 연결에 필요한 주소나 다른 레코드 값을 돌려준다. Amazon Route 53은 도메인 등록, 권한 DNS 호스팅, 상태 확인 기능을 제공한다. 도메인의
 등록 기관이 별도로 있어도 Route 53에서 DNS를 운영할 수

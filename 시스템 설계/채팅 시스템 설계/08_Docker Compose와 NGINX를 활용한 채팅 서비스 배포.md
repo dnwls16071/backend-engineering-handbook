@@ -1,4 +1,4 @@
-# Deploying Chat with Compose and Nginx
+# Docker Compose와 NGINX를 활용한 채팅 서비스 배포
 
 ![Nginx에서 WebSocket 업그레이드, HTTP 프록시, 연결 상태 경로를 처리한다. 연결은 두 Spring Boot 업스트림으로 분산된다.](image/08_nginx_http_ws_routing.png)
 

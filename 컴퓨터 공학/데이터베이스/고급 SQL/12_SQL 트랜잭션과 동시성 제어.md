@@ -1,4 +1,4 @@
-# SQL Transactions and Concurrency Control
+# SQL 트랜잭션과 동시성 제어
 
 트랜잭션은 주문 생성과 재고 차감처럼 함께 확정해야 하는 변경을 묶는다. `BEGIN`으로 시작해 성공하면 `COMMIT`하고, 업무 조건이 실패하면 `ROLLBACK`한다. 경합이 생기는 데이터에는 어떤 버전을
 읽고 언제 쓰기를 막을지 결정해야 한다. SQL 예제는 PostgreSQL 18을 기준으로

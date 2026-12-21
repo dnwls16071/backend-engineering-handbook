@@ -1,4 +1,4 @@
-# Exploring Kafka Partitioning and Consumer Groups with the CLI
+# Kafka CLI를 활용한 파티셔닝과 컨슈머 그룹 실습
 
 토픽을 여러 파티션으로 나누면 프로듀서는 레코드를 분산해 쓰고, 같은 컨슈머 그룹의 구성원은 파티션을 나눠 읽는다. CLI에서 레코드의 키·파티션·오프셋과 그룹의 처리 위치를 함께 보면 두 흐름을 연결할 수
 있다.

@@ -1,4 +1,4 @@
-# HTTPS, TLS, and Certificate Trust
+# HTTPS와 TLS의 동작 원리 및 인증서 검증
 
 ## 1. HTTP와 HTTPS의 차이는 무엇인가?
 

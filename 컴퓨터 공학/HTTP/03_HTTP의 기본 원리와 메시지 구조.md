@@ -1,4 +1,4 @@
-# HTTP Fundamentals and Message Structure
+# HTTP의 기본 원리와 메시지 구조
 
 HTTP는 문서, 이미지, JSON 같은 자원의 표현을 주고받는 애플리케이션 프로토콜이다. 클라이언트가 요청을 보내고 서버가 응답한다. 메서드, 상태 코드, 필드의 의미는 여러 HTTP 버전에서 공유한다.
 

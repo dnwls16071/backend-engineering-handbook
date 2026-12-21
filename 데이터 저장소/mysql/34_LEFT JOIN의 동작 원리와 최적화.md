@@ -1,4 +1,4 @@
-# LEFT JOIN Semantics and Optimization
+# LEFT JOIN의 동작 원리와 최적화
 
 `LEFT JOIN`은 왼쪽 행을 보존하고 오른쪽에 일치 행이 없으면 그 열들을 `NULL`로 채운다. 오른쪽 테이블 조건을 `ON`에 두면 일치의 범위를 좁히고, `WHERE`에 두면 조인 결과를 거른다. 의미가
 달라지므로 인덱스 변경 전에 일치 행이 없는 경우까지 확인한다.

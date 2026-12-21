@@ -1,4 +1,4 @@
-# Managing Reactive R2DBC Transactions
+# R2DBC의 리액티브 트랜잭션 관리
 
 R2dbcTransactionManager는 한 ConnectionFactory에서 얻은 DB 연결을 구독자의 Reactor Context에 묶는다. 같은 트랜잭션에 참여할 작업은 같은 파이프라인에서 실행한다.
 

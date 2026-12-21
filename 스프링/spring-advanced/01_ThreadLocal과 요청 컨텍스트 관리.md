@@ -1,4 +1,4 @@
-# ThreadLocal and Request Context
+# ThreadLocal과 요청 컨텍스트 관리
 
 싱글톤 로그 추적기의 필드에 현재 요청 ID를 두면 여러 스레드가 같은 필드를 갱신한다. `ThreadLocal`은 스레드마다 값을 따로 보관하므로, 한 요청이 같은 스레드에서 이어지는 동안 여러 계층이 같은 추적
 ID를 읽을 수 있다. 예제는 Java 17을 기준으로 한다.

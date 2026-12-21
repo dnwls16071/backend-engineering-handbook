@@ -1,4 +1,4 @@
-# Managing Kafka Consumer Group Rebalances
+# Kafka 컨슈머 그룹의 리밸런싱 관리
 
 리밸런싱은 그룹의 소비자들이 맡을 파티션을 다시 정하는 과정이다. Kafka 4.3.2의 Java 컨슈머에서 `subscribe()`를 사용한 그룹을 기준으로, 프로토콜과 할당 전략에 따라 파티션이 어떻게 이동하는지
 살펴본다.

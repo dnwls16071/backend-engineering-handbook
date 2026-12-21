@@ -1,4 +1,4 @@
-# Choosing R2DBC Query APIs
+# R2DBC 쿼리 API의 종류와 선택 기준
 
 단순 CRUD와 고정 조회 조건은 Repository, 호출마다 달라지는 엔티티 조회 조건은 R2dbcEntityTemplate, 직접 제어할 SQL과 결과 매핑은 DatabaseClient로 다룬다.
 

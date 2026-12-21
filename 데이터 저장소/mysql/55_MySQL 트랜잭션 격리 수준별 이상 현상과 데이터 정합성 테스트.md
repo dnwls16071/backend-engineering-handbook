@@ -1,4 +1,4 @@
-# MySQL Isolation Anomalies and Data Integrity Tests
+# MySQL 트랜잭션 격리 수준별 이상 현상과 데이터 정합성 테스트
 
 MySQL 8.4 InnoDB에서 같은 행의 갱신을 덮어쓰는 경우와 서로 다른 행을 바꿔 업무 규칙을 깨는 경우를 재현한다. 테스트는 각 연결의 격리 수준과 실제 커밋 순서를 고정한다.
 

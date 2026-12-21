@@ -1,4 +1,4 @@
-# Spring MVC Request Binding and HTTP Responses
+# 스프링 MVC의 요청 데이터 바인딩과 HTTP 응답 처리
 
 ## 1. 요청 매핑과 데이터 위치
 

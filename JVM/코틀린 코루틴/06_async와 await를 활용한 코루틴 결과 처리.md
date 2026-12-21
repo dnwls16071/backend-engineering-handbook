@@ -1,4 +1,4 @@
-# Getting Results from Kotlin Coroutines
+# async와 await를 활용한 코루틴 결과 처리
 
 `async`는 작업을 시작하고 나중에 결과를 받을 수 있는 `Deferred`를 반환한다. `awaitAll`은 여러 `Deferred`의 결과를 모은다. `withContext`는 특정 컨텍스트에서 수행한 작업의
 결과를 현재 호출부에 돌려준다. 예제는 Java 17과 `kotlinx-coroutines-core` 1.10.2 설정을 사용한다.
@@ -157,7 +157,7 @@ fun main() = runBlocking {
 >
 > `async`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/async.html) · [kotlinx.coroutines ·
 >
-`Deferred.await`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html) · [Kotlin · 중단 함수 합성](https://kotlinlang.org/docs/composing-suspending-functions.html) · [kotlinx.coroutines ·
+> `Deferred.await`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/await.html) · [Kotlin · 중단 함수 합성](https://kotlinlang.org/docs/composing-suspending-functions.html) · [kotlinx.coroutines ·
 >
 `Deferred`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-deferred/) · [kotlinx.coroutines ·
 >

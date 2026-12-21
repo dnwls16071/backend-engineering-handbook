@@ -1,4 +1,4 @@
-# Implementing an Orchestrated Order API
+# 오케스트레이션 기반 주문 API 구현
 
 외부 주문 API는 접수와 상태 조회를 제공하고, 내부 워커가 재고·포인트·주문을 조정한다. 장시간 흐름은 접수에 대한 202 응답으로 표현할 수 있다.
 

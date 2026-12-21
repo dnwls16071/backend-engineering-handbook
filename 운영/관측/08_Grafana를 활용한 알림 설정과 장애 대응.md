@@ -1,4 +1,4 @@
-# Alerting and Responding to Incidents with Grafana
+# Grafana를 활용한 알림 설정과 장애 대응
 
 ## 1. Prometheus 규칙으로 지연과 오류 감지하기
 

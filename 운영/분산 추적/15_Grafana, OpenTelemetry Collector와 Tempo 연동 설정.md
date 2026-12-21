@@ -1,4 +1,4 @@
-# Configuring Grafana, OpenTelemetry Collector, and Tempo
+# Grafana, OpenTelemetry Collector와 Tempo 연동 설정
 
 로컬 실습은 Tempo, Collector, Grafana의 설정 파일 세 개를 사용한다. 파일을 같은 디렉터리에 저장한
 후 Docker Compose에서 읽기 전용으로

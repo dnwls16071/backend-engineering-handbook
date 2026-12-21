@@ -1,4 +1,4 @@
-# Spring Authorization Server Configuration
+# Spring Authorization Server의 기본 설정
 
 ## 1. 인가 서버가 담당하는 경계
 

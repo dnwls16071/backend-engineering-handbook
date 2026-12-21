@@ -1,4 +1,4 @@
-# Coordinating TCC in the Order Service
+# 주문 서비스의 TCC 트랜잭션 조정
 
 Order Service는 전체 진행 상태와 참가자의 분기 키를 내구성 있게 보관한다. 각 참가자의 Try를 모은 뒤 두 결정 중 하나를
 기록한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

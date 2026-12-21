@@ -1,4 +1,4 @@
-# Understanding Kafka Logs and Partitions
+# Kafka 로그와 파티션의 동작 원리
 
 Kafka 토픽의 각 파티션은 오프셋이 붙은 로그다. 브로커는 파티션을 호스팅하고, 복제 구성이 있으면 리더와 팔로워를 통해 데이터를
 유지한다.

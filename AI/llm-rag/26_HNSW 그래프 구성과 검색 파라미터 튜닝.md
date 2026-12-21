@@ -1,4 +1,4 @@
-# Tuning HNSW Graph and Search Parameters
+# HNSW 그래프 구성과 검색 파라미터 튜닝
 
 HNSW의 그래프 밀도, 구성 탐색 폭, 질의 탐색 폭은 인덱스 비용과 재현율에 서로 다른 시점에서 영향을
 준다. [Malkov·Yashunin · HNSW](https://arxiv.org/abs/1603.09320)

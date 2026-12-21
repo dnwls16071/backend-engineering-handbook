@@ -1,4 +1,4 @@
-# Getting Started with LLM Cost Monitoring in Spring AI
+# Spring AI의 LLM 비용 모니터링 기초
 
 LLM 서비스 비용은 요청 횟수뿐 아니라 모델이 읽고 생성한 토큰 수에 따라 달라진다. 같은 질문도 시스템 프롬프트, 대화 이력, RAG 검색 결과, 도구 호출이 추가되면 모델이 처리하는 양이 달라진다.
 

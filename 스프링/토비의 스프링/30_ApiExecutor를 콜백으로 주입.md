@@ -1,4 +1,4 @@
-# Injecting ApiExecutor as a Callback
+# ApiExecutor를 콜백으로 주입
 
 실행 정책이 호출마다 바뀐다면 ApiExecutor를 메서드 인자로 전달할 수 있다. 객체 생성 시 고정하는 생성자 주입과 선택 시점이
 다르다. [Martin Fowler · Dependency Injection](https://martinfowler.com/articles/injection.html)

@@ -1,4 +1,4 @@
-# Operating Self-Managed and Managed Kafka Clusters
+# 자체 운영형과 관리형 Kafka 클러스터의 비교
 
 Kafka 운영 방식을 고를 때는 클러스터를 누가 유지보수하는지와 애플리케이션 팀이 어떤 데이터·접근 계약을 책임지는지 함께 본다. 처리량, 보관 기간, 허용 지연과 복구 목표가 같아야 운영 비용도 비교할 수 있다.
 

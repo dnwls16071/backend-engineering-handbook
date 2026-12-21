@@ -1,4 +1,4 @@
-# Explaining the Debezium Connect Architecture
+# Debezium과 Kafka Connect의 아키텍처
 
 Kafka Connect 워커가 플러그인인 MySQL 소스 커넥터를 실행한다. 데이터 토픽 외에 재시작을 위한 내부 상태를 Kafka에
 기록한다.

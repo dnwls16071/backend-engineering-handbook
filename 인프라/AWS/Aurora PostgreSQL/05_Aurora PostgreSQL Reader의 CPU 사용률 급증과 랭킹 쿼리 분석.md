@@ -1,4 +1,4 @@
-# Aurora PostgreSQL Reader CPU Spikes and Ranking Workloads
+# Aurora PostgreSQL Reader의 CPU 사용률 급증과 랭킹 쿼리 분석
 
 Reader의 CPU가 올랐을 때 SQL 실행당 비용이 변했는지, 호출 수가 늘었는지, 연결이 한 Replica에 집중됐는지 차례로 확인한다.
 

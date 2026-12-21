@@ -1,4 +1,4 @@
-# HTTP Performance Testing with Apache JMeter
+# Apache JMeter를 활용한 HTTP 성능 테스트
 
 Apache JMeter는 여러 가상 사용자의 HTTP 요청을 실행하고 응답 시간, 처리량, 오류율을 기록한다. 같은 테스트 계획과 입력으로 변경 전후의 결과를 비교할 수 있다. 이 문서에서는 **Java 17,
 JMeter 5.6.3**으로 로컬 HTTP 서버에 요청을 보내고 검증 결과를 HTML 보고서로

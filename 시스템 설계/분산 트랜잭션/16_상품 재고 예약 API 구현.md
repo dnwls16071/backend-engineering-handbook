@@ -1,4 +1,4 @@
-# Implementing the Product Try API
+# 상품 재고 예약 API 구현
 
 Try API는 주문 서비스가 저장한 분기 키와 상품 ID, 수량을 받아 예약한다. 성공 결과와 재고 변경을 같은 트랜잭션에서
 커밋한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

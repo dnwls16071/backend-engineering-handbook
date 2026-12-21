@@ -1,4 +1,4 @@
-# MySQL-to-PostgreSQL SQL Semantics and Migration
+# MySQL에서 PostgreSQL로 이전할 때의 SQL 동작 차이
 
 MySQL 8.4 InnoDB에서 PostgreSQL 18로 옮길 때 같은 SQL이 반환하는 행과 정렬 순서, 데이터 타입, 저장 비용을 함께 확인한다. SQL 예제는 비어 있는 PostgreSQL 실습
 데이터베이스에서 실행한다.

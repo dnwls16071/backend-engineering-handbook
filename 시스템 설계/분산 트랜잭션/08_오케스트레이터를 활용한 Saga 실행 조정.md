@@ -1,4 +1,4 @@
-# Coordinating Sagas with an Orchestrator
+# 오케스트레이터를 활용한 Saga 실행 조정
 
 오케스트레이터는 업무 단계의 순서, 다음 명령, 보상 분기를 관리하고 실제 재고·포인트 변경은 각 참가자가 로컬에서 수행한다.
 

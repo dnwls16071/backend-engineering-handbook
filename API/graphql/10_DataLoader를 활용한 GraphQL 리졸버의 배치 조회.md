@@ -1,4 +1,4 @@
-# Batching GraphQL Resolvers with DataLoader
+# DataLoader를 활용한 GraphQL 리졸버의 배치 조회
 
 DataLoader는 가까운 시점에 요청된 키를 한 배치로 모으고 해당 요청 안에서 동일 키의 조회 결과를
 재사용한다.

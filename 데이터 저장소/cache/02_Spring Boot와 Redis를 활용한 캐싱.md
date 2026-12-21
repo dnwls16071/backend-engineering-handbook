@@ -1,4 +1,4 @@
-# Spring Boot Caching with Redis
+# Spring Boot와 Redis를 활용한 캐싱
 
 Docker로 단일 Redis를 실행하고 Spring Boot의 CRUD API에 캐시를 적용하는 예제다. 조회 시에는 Look-Aside로 Redis를 먼저 확인하고, 원본을 변경하거나 삭제하는 메서드에서는 캐시
 값을 갱신하거나 제거한다.

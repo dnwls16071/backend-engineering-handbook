@@ -1,4 +1,4 @@
-# Spring Security CORS, CSRF, and SameSite
+# 스프링 시큐리티의 CORS, CSRF와 SameSite 설정
 
 ## 1. CORS로 브라우저의 교차 출처 접근 정하기
 

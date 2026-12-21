@@ -1,4 +1,4 @@
-# TCP, UDP, and Connection Lifecycle
+# TCP와 UDP의 차이 및 TCP 연결 수명 주기
 
 ## 1. TCP의 장점과 단점은 무엇인가요?
 

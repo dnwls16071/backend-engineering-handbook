@@ -1,4 +1,4 @@
-# PostgreSQL Upserts and MERGE
+# PostgreSQL의 업서트와 MERGE
 
 외부 카탈로그에서 같은 상품 키가 반복해서 들어올 수 있다. PostgreSQL 18에서 키 하나를 안전하게 삽입하거나 갱신할 때는 `INSERT ... ON CONFLICT`를 쓰고, 소스와 대상의 매칭 결과에
 따라 삽입·갱신·삭제를 섞을 때는 `MERGE`를

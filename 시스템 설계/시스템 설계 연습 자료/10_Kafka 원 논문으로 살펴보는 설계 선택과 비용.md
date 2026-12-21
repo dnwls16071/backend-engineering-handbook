@@ -1,4 +1,4 @@
-# Kafka는 왜 이렇게 설계됐을까? 원 논문으로 읽는 선택과 비용
+# Kafka 원 논문으로 살펴보는 설계 선택과 비용
 
 - 2011년 논문 「Kafka: a Distributed Messaging System for Log Processing」은 대량의 활동·운영 로그를 실시간 서비스와 배치 분석에서 함께 소비하려는 문제를 다룬다.
   당시의 선택을 현재 Kafka의 기본값이나 모든 업무 이벤트의 권장 설정으로 옮기지 않는다.

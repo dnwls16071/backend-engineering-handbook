@@ -1,4 +1,4 @@
-# Running Ollama Locally
+# Ollama 로컬 실행 환경 구성
 
 Ollama는 로컬 모델을 관리하고 기본적으로 HTTP API를 제공한다. 이 실습은 embeddinggemma를 다운로드해 로컬 임베딩을
 만든다.

@@ -1,4 +1,4 @@
-# Visualizing Real-Time ksqlDB Analytics with Kibana
+# Kibana를 활용한 ksqlDB 실시간 분석 결과 시각화
 
 ksqlDB가 출력한 브랜드별 매출과 클릭 이벤트를 Kafka Connect로 Elasticsearch에 보내고
 Kibana에서 조회한다. 매출은 브랜드당 문서 하나에 최신 집계를 저장한다. 클릭은 이벤트마다 문서를 하나씩 만들며, Kibana에서 클릭 시각으로 30분 구간을 나눈다. 두 인덱스는 각각 현재 집계와 과거

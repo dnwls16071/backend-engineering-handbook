@@ -1,4 +1,4 @@
-# Containerizing Spring Boot with Jib and Docker Compose
+# Jib과 Docker Compose를 활용한 Spring Boot 애플리케이션 컨테이너화
 
 ## 1. SNS 앱의 이미지와 실행 환경을 나눈다
 

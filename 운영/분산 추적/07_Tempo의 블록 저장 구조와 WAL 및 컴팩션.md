@@ -1,4 +1,4 @@
-# Tempo Block Storage, WAL, and Compaction
+# Tempo의 블록 저장 구조와 WAL 및 컴팩션
 
 Tempo 2.10에서 Ingester는 데이터를 로컬 WAL 경로와 블록 생성 과정으로 관리하고, 완성한 블록을 설정된 스토리지에 쓴다. WAL 경로와 완성 블록 경로는 설정에서
 구분된다.

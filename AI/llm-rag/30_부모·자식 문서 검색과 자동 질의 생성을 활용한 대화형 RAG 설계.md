@@ -1,4 +1,4 @@
-# Designing Parent–Child, Self-Query, and Conversational RAG
+# 부모·자식 문서 검색과 자동 질의 생성을 활용한 대화형 RAG 설계
 
 대화형 RAG는 대화에서 질문의 생략을 풀고, 메타데이터를 해석하며, 실제 답에 필요한 맥락을 찾아
 제공한다. [Ma et al. · Query Rewriting for RAG](https://arxiv.org/abs/2305.14283) · [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)

@@ -1,4 +1,4 @@
-# Streaming JDBC Records with Kotlin Flow
+# 코틀린 Flow를 활용한 JDBC 조회 결과 스트리밍
 
 JDBC 조회를 Flow로 감싸면 수집할 때 JDBC 자원을 열고 ResultSet을 순회하며 레코드를 전달할 수 있다. 블로킹 조회는 IO 디스패처에서
 실행한다.

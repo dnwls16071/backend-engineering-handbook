@@ -1,4 +1,4 @@
-# Kotlin CoroutineContext: Composition, Lookup, and Removal
+# CoroutineContext의 구성과 요소 조회 및 제거
 
 `CoroutineContext`에는 코루틴의 `Job`, 디스패처, 이름 같은 요소가 들어 있다. `+`로 여러 요소를 조합하고, `context[key]`로 읽고, `minusKey()`로 특정 요소를 뺀
 컨텍스트를 얻는다. 예제는 Java 17과 `kotlinx-coroutines-core` 1.10.2 설정을 사용한다.
@@ -111,7 +111,7 @@ fun main() = runBlocking(CoroutineName("request")) {
 >
 > `Element`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/) · [Kotlin · 컨텍스트와 디스패처](https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html) · [kotlinx.coroutines ·
 >
-`CoroutineExceptionHandler`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-exception-handler/) · [Kotlin ·
+> `CoroutineExceptionHandler`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-exception-handler/) · [Kotlin ·
 >
 `CoroutineContext.plus`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/plus.html) · [Kotlin · 코루틴 컨텍스트 상속](https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html) · [Kotlin ·
 >

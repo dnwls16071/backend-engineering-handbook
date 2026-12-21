@@ -1,4 +1,4 @@
-# Building ksqlDB Materialized Views with GROUP BY
+# GROUP BY를 활용한 ksqlDB 물질화 뷰 생성
 
 ksqlDB에서 고객별 주문 건수와 합계를 자주 조회할 때는 `GROUP BY` 결과를 테이블로 유지할 수 있다. 주문 이벤트가 들어올 때마다 해당 고객의 집계가 갱신되고, 조회 요청은 이미 계산된 결과를 읽는다.
 

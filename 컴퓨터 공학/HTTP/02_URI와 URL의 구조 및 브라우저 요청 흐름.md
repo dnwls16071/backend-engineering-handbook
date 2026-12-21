@@ -1,4 +1,4 @@
-# URIs, URLs, and Browser Request Flow
+# URI와 URL의 구조 및 브라우저 요청 흐름
 
 URI는 자원을 식별한다. URL은 위치나 접근 방법을 나타내는 URI이고, URN은 이름의 역할을 하는 식별자를 가리킨다. 예를 들어
 `https://example.com/docs`는 HTTPS로 접근할 주소이고, `urn:isbn:9780132350884`는 ISBN 이름 공간에 속하는 식별자다.

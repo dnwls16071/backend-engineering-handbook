@@ -1,4 +1,4 @@
-# OAuth 2.0 Opaque Tokens and Introspection
+# OAuth 2.0의 불투명 토큰과 토큰 인트로스펙션
 
 ## 1. 토큰 유효성을 인가 서버에 확인하기
 

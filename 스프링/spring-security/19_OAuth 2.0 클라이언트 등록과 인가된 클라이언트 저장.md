@@ -1,4 +1,4 @@
-# OAuth 2.0 Client Registration and Authorized Client Storage
+# OAuth 2.0 클라이언트 등록과 인가된 클라이언트 저장
 
 ## 1. Boot 설정을 클라이언트 등록으로 연결하기
 

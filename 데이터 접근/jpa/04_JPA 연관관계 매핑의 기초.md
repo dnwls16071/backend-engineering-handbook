@@ -1,4 +1,4 @@
-# JPA Association Mapping Fundamentals
+# JPA 연관관계 매핑의 기초
 
 작업은 워크스페이스 한 곳에 속할 수 있고, 워크스페이스는 여러 작업을 가질 수 있다. DB에는 `work_items.workspace_id` 외래 키 하나가 있고, 자바에서는 `WorkItem.workspace`와
 `Workspace.workItems` 두 방향으로 탐색할 수 있다.

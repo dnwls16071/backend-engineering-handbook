@@ -1,4 +1,4 @@
-# Login with Cookies and HTTP Sessions
+# 쿠키와 HTTP 세션을 활용한 로그인 구현
 
 ## 1. 쿠키와 서버 세션의 역할
 

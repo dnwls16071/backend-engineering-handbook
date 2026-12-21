@@ -1,4 +1,4 @@
-# Collector Exporters, Queues, Retries, and Delivery
+# OpenTelemetry Collector의 익스포터와 전송 큐 및 재시도 정책
 
 Exporter는 파이프라인의 텔레메트리를 목적지로 전송한다. 실습의 `otlp_grpc/tempo`는 Compose DNS 이름 `tempo`의 4317 포트로 Trace를
 보낸다.

@@ -1,4 +1,4 @@
-# Improving Elasticsearch Search Relevance
+# Elasticsearch 검색 관련도 개선
 
 구문 검색은 단어 사이의 거리를, 퍼지 검색은 편집 거리를, 동의어는 표현의 차이를 처리한다. 하이라이트는 히트에서 일치한 구절을 표시하는 기능이다.
 

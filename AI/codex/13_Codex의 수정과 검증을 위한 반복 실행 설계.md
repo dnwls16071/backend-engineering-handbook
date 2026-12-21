@@ -1,4 +1,4 @@
-# Codex 루프 엔지니어링
+# Codex의 수정과 검증을 위한 반복 실행 설계
 
 ## 1. 수정·검증·재시도를 반복할 흐름을 정한다
 
@@ -38,4 +38,4 @@
 >
 > 문서** [OpenAI의 Codex 반복 수정 예제](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [OpenAI 하네스 사례](https://openai.com/index/harness-engineering/) · [Codex 장기 작업과
 >
-`/goal`](https://learn.chatgpt.com/docs/long-running-work) · [Codex 비대화형 실행](https://learn.chatgpt.com/docs/non-interactive-mode) · [OpenAI의 반복 검증 예제](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [OpenAI의 화면 검증 사례](https://openai.com/index/harness-engineering/) · [OpenAI의 종료 조건과 실행 기록](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex#generalize-to-a-continuous-loop) · [AWS 멱등 재시도 설계](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+> `/goal`](https://learn.chatgpt.com/docs/long-running-work) · [Codex 비대화형 실행](https://learn.chatgpt.com/docs/non-interactive-mode) · [OpenAI의 반복 검증 예제](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [OpenAI의 화면 검증 사례](https://openai.com/index/harness-engineering/) · [OpenAI의 종료 조건과 실행 기록](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex#generalize-to-a-continuous-loop) · [AWS 멱등 재시도 설계](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

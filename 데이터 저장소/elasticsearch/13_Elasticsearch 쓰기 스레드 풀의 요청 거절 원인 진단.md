@@ -1,4 +1,4 @@
-# Diagnosing Elasticsearch Write Thread Pool Rejections
+# Elasticsearch 쓰기 스레드 풀의 요청 거절 원인 진단
 
 쓰기 거절이 늘면 같은 시간 구간의 `429` 응답, 대기열과 거절 증가량을 비교한다. 모니터링 화면에 `ThreadpoolWriteRejected`가 보이면 해당 지표가 어느 스레드 풀의 `rejected` 값을
 수집하는지 확인한다. Elasticsearch 9.4.2에서는 Bulk 요청의 조정 단계와 각 샤드의 쓰기 단계를 서로 다른 스레드 풀이 담당한다.

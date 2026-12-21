@@ -1,4 +1,4 @@
-# PostgreSQL Transactions, MVCC, and Hybrid Search
+# PostgreSQL의 트랜잭션과 MVCC, 하이브리드 검색
 
 PostgreSQL에서 여러 요청이 같은 데이터를 읽고 쓰는 방식과, 일반 데이터가 있는 테이블에서 벡터와 키워드를 함께 검색하는 방법을 정리한다. 동시성 실습에는 두 SQL 세션이 필요하다. 검색 실습은 서버에
 pgvector가 설치된 데이터베이스에서 실행한다.

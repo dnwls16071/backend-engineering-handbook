@@ -1,4 +1,4 @@
-# Publishing Docker Images to Registries with CI/CD
+# 지속적 통합과 배포를 통한 Docker 이미지 게시
 
 Docker Hub에는 공개 이미지를, GitHub Container Registry(GHCR)에는 접근을 제한한 이미지를 게시할 수 있다. 두 레지스트리에서 모두 이미지에 목적지 이름과 태그를 붙이고, 게시
 권한으로 로그인한 뒤 `docker push`를 실행한다. 배포 명세에서 digest를 사용하면 태그가 이동해도 검증한 이미지 내용을 지정할 수 있다.

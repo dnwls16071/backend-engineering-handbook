@@ -1,4 +1,4 @@
-# Advanced Jenkins Pipelines with Maven, Tomcat, and Docker
+# Maven, Tomcat과 Docker를 활용한 고급 Jenkins 파이프라인
 
 이 실습은 Jenkins 실행마다 Maven WAR를 빌드하고 보관한 뒤, 선택한 대상에 배포한다. 기본값은 빌드와 검증까지이며, Tomcat 또는 Docker 배포를 선택하면 해당 단계와 HTTP 확인이 이어진다.
 Jenkins, Maven, Tomcat, Docker 엔진은 Docker Compose 구성을

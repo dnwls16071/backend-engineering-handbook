@@ -1,4 +1,4 @@
-# Evolving Kafka Event Schemas with Avro
+# Avro를 활용한 Kafka 이벤트 스키마 변경과 호환성 관리
 
 Kafka 토픽에 여러 버전의 레코드가 섞여 있으면 새 소비자도 이전 데이터를 읽을 수 있어야 한다. Apache Avro는 스키마로 레코드의 구조와 바이너리 인코딩을 정의한다. Confluent Schema
 Registry는 스키마를 등록하고 조회하는 API와 버전 간 호환성 검사를 제공한다.

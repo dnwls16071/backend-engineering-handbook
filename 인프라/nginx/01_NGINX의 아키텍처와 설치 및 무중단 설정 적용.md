@@ -1,4 +1,4 @@
-# NGINX Architecture, Setup, and Graceful Reloads
+# NGINX의 아키텍처와 설치 및 무중단 설정 적용
 
 NGINX의 이벤트 기반 요청 처리를 Apache HTTP Server의 MPM과 비교한다. 이어서 로컬에서 NGINX를 띄우고, 설정을 검사한 뒤 프로세스를 재시작하지 않고 응답을 바꿔 본다.
 

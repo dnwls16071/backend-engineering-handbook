@@ -1,4 +1,4 @@
-# Aurora PostgreSQL Event Readiness and Local Lab Setup
+# Aurora PostgreSQL의 트래픽 급증 대비와 로컬 실습 환경 구성
 
 쿠폰 오픈처럼 짧은 시간에 요청이 몰리는 이벤트 전에 사용자 영향, Writer·Reader 부하, 커넥션 경로를 확인한다. SQL 실습은 격리된 PostgreSQL 18을 사용하며, Aurora 지표와 라우팅은
 별도의 운영 관측으로 확인한다.

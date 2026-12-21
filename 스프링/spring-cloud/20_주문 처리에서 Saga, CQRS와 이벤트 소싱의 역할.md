@@ -1,4 +1,4 @@
-# Saga·CQRS·Event Sourcing의 책임을 연결하기
+# 주문 처리에서 Saga, CQRS와 이벤트 소싱의 역할
 
 주문과 재고 변경을 연결할 때 Saga는 단계의 진행과 보상을, CQRS는 쓰기와 조회 모델을, Event Sourcing은 상태를 복원할 원본 이벤트를 다룬다. 이 예에서는 Catalogs의 재고 쓰기에 Event
 Sourcing을 적용하는 선택을 다룬다.

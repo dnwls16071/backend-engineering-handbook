@@ -1,4 +1,4 @@
-# Verification Engineering과 Codex
+# Codex를 활용한 검증 엔지니어링
 
 Codex의 작업 요구사항을 판정 기준으로
 바꾸고, 어떤 근거를 모아 언제 변경을

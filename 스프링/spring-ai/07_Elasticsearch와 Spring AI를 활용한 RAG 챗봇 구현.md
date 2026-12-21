@@ -1,4 +1,4 @@
-# Building Spring AI RAG Chatbots with Elasticsearch
+# Elasticsearch와 Spring AI를 활용한 RAG 챗봇 구현
 
 RAG는 질문과 관련된 문서를 검색해 모델에 전달한다. 배송 정책이 바뀌면 원문과 검색 인덱스를 갱신할 수 있다. 답변 품질은 원문, 청크, 임베딩, 검색 조건에 함께 영향을 받는다.
 

@@ -1,4 +1,4 @@
-# Implementing the Point Confirm API
+# 포인트 사용 확정 API 구현
 
 Point Confirm은 보류 포인트를 확정 차감으로 전환한다. 참가자 분기와 원장은 같은 로컬 트랜잭션에서
 갱신한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

@@ -1,4 +1,4 @@
-# Reactor Error Handling, Retries, and Side Effects
+# Reactor의 오류 처리와 재시도 및 부수 효과
 
 ## 1. 실패를 처리할 범위 정하기
 

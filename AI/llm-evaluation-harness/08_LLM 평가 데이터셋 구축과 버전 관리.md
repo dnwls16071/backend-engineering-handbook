@@ -1,4 +1,4 @@
-# Building and Versioning Evaluation Datasets
+# LLM 평가 데이터셋 구축과 버전 관리
 
 평가셋은 같은 케이스를 여러 후보에 실행할 수 있게 질문, 허용 근거, 기대 행위와 분류 태그를
 저장한다.

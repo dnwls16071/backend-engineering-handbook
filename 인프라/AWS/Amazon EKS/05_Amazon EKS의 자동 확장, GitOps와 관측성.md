@@ -1,4 +1,4 @@
-# Amazon EKS Autoscaling, GitOps, and Observability
+# Amazon EKS의 자동 확장, GitOps와 관측성
 
 ## 1. Pod와 노드 확장의 조건
 

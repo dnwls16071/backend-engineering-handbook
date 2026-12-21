@@ -1,4 +1,4 @@
-# Locking Reads with SELECT FOR UPDATE
+# SELECT FOR UPDATE를 활용한 잠금 읽기
 
 InnoDB의 `SELECT ... FOR UPDATE`는 검색한 인덱스 레코드에 쓰기와 같은 방식으로 잠금을 잡는다. 같은 행을 갱신하려는 다른 트랜잭션이나 충돌하는 잠금 조회는 기다릴 수 있다. 명시적
 트랜잭션에서 조회와 갱신을 수행하고, 커밋 또는 롤백으로 잠금을 푼다.

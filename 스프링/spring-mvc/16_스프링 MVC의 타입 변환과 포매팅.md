@@ -1,4 +1,4 @@
-# Spring MVC Type Conversion and Formatting
+# 스프링 MVC의 타입 변환과 포매팅
 
 ## 1. 문자열 요청 값을 도메인 타입으로 변환하기
 

@@ -1,4 +1,4 @@
-# Reading Execution Plans with EXPLAIN
+# EXPLAIN을 활용한 실행 계획 분석
 
 실행 계획은 DB가 테이블을 어떤 순서로 읽고, 어떤 인덱스와 연산자를 사용할지 보여 준다. MySQL의 일반 `EXPLAIN`으로 조회의 추정 계획을 읽고, 실제 작업량은 EXPLAIN ANALYZE에서 대조한다.
 MySQL 8.4에서는 출력 형식을 명시하면 세션의 기본 설정과 관계없이 같은 형태로 비교할 수 있다.

@@ -1,4 +1,4 @@
-# Elasticsearch Document Operations and Concurrency
+# Elasticsearch 문서 처리와 동시성 제어
 
 Docker로 실행한 Elasticsearch 환경에서 문서별 CRUD, 라우팅, 복제와 동시성 제어를 확인한다.
 

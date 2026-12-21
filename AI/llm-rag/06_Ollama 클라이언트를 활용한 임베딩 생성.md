@@ -1,4 +1,4 @@
-# Generating Embeddings with the Ollama Client
+# Ollama 클라이언트를 활용한 임베딩 생성
 
 Ollama의 POST /api/embed은 문자열 또는 배열을 입력받아 embeddings 배열을 반환한다. 배치에서는 입력과 결과의 개수와 벡터 차원을
 확인한다.

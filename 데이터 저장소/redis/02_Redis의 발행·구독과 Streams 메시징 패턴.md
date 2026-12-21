@@ -1,4 +1,4 @@
-# Redis Pub/Sub and Streams Messaging Patterns
+# Redis의 발행·구독과 Streams 메시징 패턴
 
 Redis Pub/Sub으로 현재 접속한 화면에 주문 알림을 보내고, Redis Streams로 작업자가 나중에 처리할 주문 이벤트를 저장한다. 예제는 비어 있는 실습용 Redis에서 `redis-cli`로
 실행한다. 미처리 이벤트를 가져오는 `XAUTOCLAIM`은 Redis 6.2 이상에서 사용할 수 있다.

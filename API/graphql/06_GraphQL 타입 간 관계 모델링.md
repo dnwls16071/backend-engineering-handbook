@@ -1,4 +1,4 @@
-# Modeling GraphQL Type Relationships
+# GraphQL 타입 간 관계 모델링
 
 GraphQL Post.author는 게시글에서 작성자를 탐색하는 공개 계약이다. DB에서는 Post.authorId가 Author.id를 참조하고, Prisma에서 관계를
 선언한다.

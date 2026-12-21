@@ -1,4 +1,4 @@
-# API Gateway: MSA의 단일 진입점
+# API 게이트웨이를 활용한 마이크로서비스의 단일 진입점 설계
 
 ## 1. API Gateway의 개념
 

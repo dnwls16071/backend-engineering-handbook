@@ -1,4 +1,4 @@
-# Evaluating Semantic Search with BGE-M3
+# BGE-M3를 활용한 의미 기반 검색 평가
 
 BGE-M3의 dense 임베딩으로 질문과 후보 문서를 같은 벡터 공간에서 비교할 수 있다. 검색 순위는 사람이 지정한 관련 문서 라벨과
 대조한다. [Chen et al. · M3-Embedding](https://arxiv.org/abs/2402.03216)

@@ -1,4 +1,4 @@
-# Spring AI Fundamentals and LangChain Comparison
+# Spring AI의 기본 개념과 LangChain 비교
 
 Spring AI는 Spring 애플리케이션에서 모델, 임베딩, 벡터 저장소를 연결할 공통 인터페이스와 Spring Boot 자동 설정을 제공한다. 서비스의 비즈니스 로직은 모델 응답을 검증하고 사용자에게 제공할
 형태를 정한다.

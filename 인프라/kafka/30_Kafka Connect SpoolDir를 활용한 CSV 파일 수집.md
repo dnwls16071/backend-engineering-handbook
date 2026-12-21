@@ -1,4 +1,4 @@
-# Ingesting CSV Files with Kafka Connect SpoolDir
+# Kafka Connect SpoolDir를 활용한 CSV 파일 수집
 
 SpoolDir CSV Source Connector는 입력 디렉터리에서 완성된 CSV를 찾아 행마다 Kafka 레코드를 발행한다. 처리한 파일은 완료 경로로 옮긴다. 이 실습에서는 쓰기를 마친 파일의 이름을 바꿔
 입력 디렉터리에 전달한다.

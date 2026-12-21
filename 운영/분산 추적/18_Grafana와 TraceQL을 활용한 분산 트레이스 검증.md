@@ -1,4 +1,4 @@
-# Verifying Distributed Traces with Grafana and TraceQL
+# Grafana와 TraceQL을 활용한 분산 트레이스 검증
 
 추적 대상 앱이 실행 중일 때 정상 요청과 의도적 실패 요청을 생성한다. 응답의 `X-Trace-Id`로 워터폴을
 확인하고 TraceQL 조건으로 실패 건을

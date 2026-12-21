@@ -1,4 +1,4 @@
-# Transit Gateway와 다중 VPC 라우팅
+# Transit Gateway를 활용한 다중 VPC 라우팅
 
 ## 1. Transit Gateway에 VPC 세 개 연결하기
 

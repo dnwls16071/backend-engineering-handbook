@@ -1,4 +1,4 @@
-# Authentication, Sessions, JWT, and OAuth
+# 인증과 인가, 세션, JWT와 OAuth
 
 ## 1. HTTP는 무상태인데 로그인 상태는 어떻게 유지하나요?
 

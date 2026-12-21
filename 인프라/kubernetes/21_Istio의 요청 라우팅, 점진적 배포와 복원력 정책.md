@@ -1,4 +1,4 @@
-# Istio 요청 라우팅, 점진 배포와 회복성 정책
+# Istio의 요청 라우팅, 점진적 배포와 복원력 정책
 
 ## 1. VirtualService에서 요청을 나누고 DestinationRule에서 목적지를 구체화하기
 

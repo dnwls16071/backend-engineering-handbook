@@ -1,4 +1,4 @@
-# Kafka Connect 데이터 파이프라인 설계하기
+# Kafka Connect 데이터 파이프라인 설계
 
 ## 1. Source에서 Sink까지의 데이터 이동
 

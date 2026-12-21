@@ -1,4 +1,4 @@
-# Building Resilient Saga API Clients
+# 장애에 대응하는 Saga API 클라이언트 구현
 
 조정자의 HTTP 클라이언트는 참가자 응답을 업무 성공·거절·결과 미상으로 분류한다. 전송 재시도에 같은 operationId를 사용한다.
 

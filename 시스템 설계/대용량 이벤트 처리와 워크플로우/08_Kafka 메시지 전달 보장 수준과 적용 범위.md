@@ -1,4 +1,4 @@
-# Reasoning About Kafka Delivery Guarantees
+# Kafka 메시지 전달 보장 수준과 적용 범위
 
 전송 보장은 Kafka에 기록되는 시점, 소비 오프셋의 커밋 시점, 외부 저장소에 업무 효과가 반영되는 시점을 구분해서
 판단한다.

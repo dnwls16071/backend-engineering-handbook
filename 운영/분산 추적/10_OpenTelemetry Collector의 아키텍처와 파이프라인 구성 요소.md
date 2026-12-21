@@ -1,4 +1,4 @@
-# Collector Architecture and Pipeline Components
+# OpenTelemetry Collector의 아키텍처와 파이프라인 구성 요소
 
 Collector 설정은 구성 요소 정의와 실제 활성화 지점을 구분한다. `service.pipelines`에 참조한 Receiver, Processor, Exporter가 해당 신호의 데이터 경로에
 연결된다.

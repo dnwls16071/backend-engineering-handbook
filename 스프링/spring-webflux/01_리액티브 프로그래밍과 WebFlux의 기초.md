@@ -1,4 +1,4 @@
-# Reactive Programming and WebFlux Fundamentals
+# 리액티브 프로그래밍과 WebFlux의 기초
 
 ## 1. 데이터가 도착할 때 처리하기
 

@@ -1,4 +1,4 @@
-# Deploying Spring Boot on kind with Gateway API
+# Gateway API를 활용한 kind 클러스터의 Spring Boot 애플리케이션 배포
 
 ## 1. Compose의 서비스 구성을 kind로 옮긴다
 

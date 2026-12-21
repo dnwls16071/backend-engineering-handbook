@@ -1,4 +1,4 @@
-# Advanced VPC Connectivity with Terraform
+# Terraform을 활용한 VPC 간 연결과 사설 통신 설계
 
 VPC 연결 방식은 두 네트워크 간 경로가 필요한지, 특정 서비스에 사설로 접근해야 하는지에 따라 정한다. 기존 VPC를 기준으로 두 번째 VPC와 사설 연결을 검토한다.
 

@@ -1,4 +1,4 @@
-# Handling WebSocket Upgrades, Frames, and Sessions
+# WebSocket 연결 전환과 프레임 및 세션 처리
 
 ![핸드셰이크에서 방 접근을 확인하고, 허용하면 업그레이드·세션 등록·ready를 거쳐 실시간 프레임을 교환한다.](image/06_websocket_lifecycle.png)
 

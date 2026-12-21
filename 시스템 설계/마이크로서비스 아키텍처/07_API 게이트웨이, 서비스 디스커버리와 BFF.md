@@ -1,4 +1,4 @@
-# API Gateways, Service Discovery, and BFFs
+# API 게이트웨이, 서비스 디스커버리와 BFF
 
 진입 경계의 책임은 외부 요청을 올바른 내부 계약에 연결하는 것이다. 주문 확인 화면이 주문과 결제를 함께 보여 주는 경우, 외부 라우팅과 화면 데이터 조합, 주문 상태 결정은 서로 다른
 책임이다. [API Gateway pattern](https://microservices.io/patterns/apigateway.html)

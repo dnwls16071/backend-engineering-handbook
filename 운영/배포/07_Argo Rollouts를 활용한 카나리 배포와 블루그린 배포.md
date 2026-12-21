@@ -1,4 +1,4 @@
-# Argo Rollouts로 Canary·Blue-Green 배포하기
+# Argo Rollouts를 활용한 카나리 배포와 블루그린 배포
 
 ## 1. 배포 선언, 배포 진행, 클라이언트의 역할
 

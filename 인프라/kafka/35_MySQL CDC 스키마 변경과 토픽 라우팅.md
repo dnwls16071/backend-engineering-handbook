@@ -1,4 +1,4 @@
-# Evolving MySQL CDC Schemas and Routing Topics
+# MySQL CDC 스키마 변경과 토픽 라우팅
 
 Debezium은 MySQL의 DDL을 binlog 순서대로 적용해 변경 시점의 행 구조로 레코드를 만든다. Kafka 토픽에 이미 기록된 레코드는 당시 스키마를 유지한다. JDBC Sink의 대상 컬럼을 바꿀 때는
 새 레코드와 재처리할 예전 레코드를 모두 고려한다.

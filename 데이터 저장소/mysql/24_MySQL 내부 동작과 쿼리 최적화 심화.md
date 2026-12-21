@@ -1,4 +1,4 @@
-# Advanced MySQL Internals and Query Optimization
+# MySQL 내부 동작과 쿼리 최적화 심화
 
 MySQL 쿼리의 지연은 SQL 실행, 잠금 대기, 메모리와 디스크 접근, 커밋 단계 중 어디에서 발생하는지에 따라 조사 방법이 달라진다. 실습 환경은 MySQL 8.4(InnoDB)다. 설정은 조회하고, 실행
 계획은 별도 실습 데이터에서 확인한다.

@@ -1,4 +1,4 @@
-# Spring Data JPA Specifications, Projections, and Native Queries
+# Spring Data JPA의 Specification, 프로젝션과 네이티브 쿼리
 
 검색의 입력 모양과 반환 형식에 따라 쿼리 방식을 고를 수 있다. 조건을 조합할 때는 `Specification`, 예시 객체에서 조건을 만들 때는 Query by Example, 필요한 값만 반환할 때는 프로젝션을
 사용한다. SQL 고유 기능을 사용해야 하면 네이티브 쿼리를 작성한다.

@@ -1,4 +1,4 @@
-# Infrastructure as Code with Jenkins and Ansible
+# Jenkins와 Ansible을 활용한 인프라 코드화
 
 Infrastructure as Code(IaC)는 배포 환경의 구성을 코드로 기록해 변경을 검토하고 같은 절차로 다시 적용하는 방식이다. Jenkins는 검증과 배포를 단계별로 실행하고, Ansible은 인벤토리와
 플레이북을 읽어 대상의 상태를 지정한 구성에 맞춘다. 이 실습은 Docker Compose 위에서 Ansible로 Nginx 이미지를 가져오고 컨테이너를 실행한다.

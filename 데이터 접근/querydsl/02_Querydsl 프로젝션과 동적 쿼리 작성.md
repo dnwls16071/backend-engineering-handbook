@@ -1,4 +1,4 @@
-# Advanced Querydsl Projections and Dynamic Queries
+# Querydsl 프로젝션과 동적 쿼리 작성
 
 화면에 필요한 열만 조회하려면 프로젝션을 사용한다. 검색 조건이 입력에 따라 달라지면 자바에서 조건식을 조합한다. 아래 예제는 작업과 프로젝트 모델을
 사용한다.

@@ -1,4 +1,4 @@
-# JSON Storage, Queries, and Indexes Across Databases
+# 데이터베이스별 JSON 저장 방식과 조회 및 인덱싱
 
 JSON은 장비 유형마다 달라지는 속성처럼 구조가 달라질 수 있는 데이터를 한 열에 담는다. 식별자나 조인 키처럼 제약을 자주 적용하는 값은 일반 열에 두고, JSON 안에서 자주 필터링하는 값은 실제 조회 조건에
 맞춰 인덱싱한다. 예제는 `{"priority":3,"device_ids":[101,205]}` 형태의 경보 데이터를 쓴다.

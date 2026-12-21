@@ -1,4 +1,4 @@
-# Querydsl 5 Configuration for Spring Boot
+# Spring Boot 환경에서의 Querydsl 5 설정
 
 Spring Boot 3.x의 JPA는 `jakarta.persistence`를 사용한다. Querydsl 5.0을 사용할 때는 런타임의 JPA 라이브러리와 빌드 단계의 어노테이션 프로세서를 모두 Jakarta
 환경에 맞춘다.

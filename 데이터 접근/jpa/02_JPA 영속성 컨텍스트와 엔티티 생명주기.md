@@ -1,4 +1,4 @@
-# JPA Persistence Context and Entity Lifecycle
+# JPA 영속성 컨텍스트와 엔티티 생명주기
 
 영속성 컨텍스트는 `EntityManager`가 엔티티 인스턴스를 추적하는 범위다. 같은 컨텍스트 안에서는 같은 엔티티 타입과 기본 키에 대응하는 관리 인스턴스를 하나로 유지한다.
 

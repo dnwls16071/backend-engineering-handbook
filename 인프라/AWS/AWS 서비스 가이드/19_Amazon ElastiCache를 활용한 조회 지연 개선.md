@@ -1,4 +1,4 @@
-# Amazon ElastiCache로 조회 지연 줄이기
+# Amazon ElastiCache를 활용한 조회 지연 개선
 
 Amazon ElastiCache는 Valkey, Redis OSS, Memcached 엔진을 제공하는 관리형 인메모리 서비스다. 상품 조회처럼 같은 데이터를 반복해서 읽는 경로에서는 애플리케이션이 원본 DB에서
 가져온 결과를 캐시에 저장할 수 있다. 엔진과 배포 방식에 따라 클라이언트 연결과 장애 대응 방법이

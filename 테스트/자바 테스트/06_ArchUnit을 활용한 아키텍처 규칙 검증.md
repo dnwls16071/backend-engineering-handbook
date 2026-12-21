@@ -1,4 +1,4 @@
-# Architecture Testing with ArchUnit
+# ArchUnit을 활용한 아키텍처 규칙 검증
 
 ArchUnit은 컴파일된 Java 클래스를 읽어 패키지 경계와 클래스 간 의존성을 검증한다. 이 문서에서는 주문 조회 예제로 도메인이 웹·저장소 구현을 참조하지 않고, 웹 코드가 저장소 인터페이스에 의존하는지
 확인한다. 실습 기준은 **Java 17, JUnit 5.12.2, ArchUnit 1.4.1**

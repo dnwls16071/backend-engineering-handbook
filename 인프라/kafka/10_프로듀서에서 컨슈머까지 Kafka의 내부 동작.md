@@ -1,4 +1,4 @@
-# Tracing Kafka Internals from Producer to Consumer
+# 프로듀서에서 컨슈머까지 Kafka의 내부 동작
 
 Kafka의 동작을 확인하려면 레코드가 기록되는 위치, 복구 가능한 사본, 컨슈머가 다시 읽을 위치를 구분해야 한다. 주문 이벤트 한 건을 기준으로 전송부터 소비까지 따라간다.
 

@@ -1,4 +1,4 @@
-# Solving Cross-Service Workflows with Sagas
+# Saga를 활용한 서비스 간 워크플로 설계
 
 Saga는 주문·재고·포인트처럼 소유 저장소가 다른 업무 변경을 로컬 트랜잭션으로 나누고, 중간 실패 때 끝난 변경을 업무 규칙에 따라
 보상한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)

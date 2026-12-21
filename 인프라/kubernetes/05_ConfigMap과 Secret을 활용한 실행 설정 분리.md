@@ -1,4 +1,4 @@
-# ConfigMap과 Secret으로 실행 설정 분리하기
+# ConfigMap과 Secret을 활용한 실행 설정 분리
 
 ## 1. 실행 이미지와 환경별 설정을 분리한다
 

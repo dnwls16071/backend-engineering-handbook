@@ -1,4 +1,4 @@
-# Following Success and Failure in Saga Choreography
+# Saga 코레오그래피의 성공과 실패 흐름
 
 코레오그래피에서는 참가자가 앞 단계의 이벤트를 소비하고, 자신의 로컬 업무 결과를 이벤트로 발행한다.
 

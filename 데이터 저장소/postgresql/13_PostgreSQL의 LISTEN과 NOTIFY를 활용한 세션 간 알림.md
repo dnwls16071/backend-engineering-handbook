@@ -1,4 +1,4 @@
-# PostgreSQL LISTEN and NOTIFY
+# PostgreSQL의 LISTEN과 NOTIFY를 활용한 세션 간 알림
 
 PostgreSQL 19.0을 기준으로 같은 데이터베이스의 세션 사이에서 변경을 알리는 방법을 정리한다. `LISTEN`으로 채널을 구독하고 `NOTIFY`로 구독 중인 세션에 알림을 보낸다.
 

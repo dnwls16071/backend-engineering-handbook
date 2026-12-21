@@ -1,4 +1,4 @@
-# Provisioning AWS Networking, Storage, and IAM
+# Terraform을 활용한 AWS 네트워크, 스토리지와 IAM 구성
 
 VPC는 주소와 라우팅의 경계다. 서브넷과 라우팅 테이블이 통신 경로를 정하고, 보안 그룹과 IAM은 각각 네트워크 접근과 API 권한을 제어한다. 이 예제는 한 가용 영역에서 기본 리소스의 연결을 보여 준다.
 

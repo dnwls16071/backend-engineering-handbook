@@ -1,4 +1,4 @@
-# Eureka로 서비스를 등록하고 찾기
+# Eureka를 활용한 서비스 등록과 탐색
 
 Gateway가 Users, Catalogs, Orders의 주소를 인스턴스마다 기억하면 배포할 때마다 설정을 바꿔야 한다. Eureka를 쓰면 각 서비스가 자신의 주소를 레지스트리에 등록하고, Gateway는
 서비스 ID로 현재 알고 있는 후보 주소를 조회한다.

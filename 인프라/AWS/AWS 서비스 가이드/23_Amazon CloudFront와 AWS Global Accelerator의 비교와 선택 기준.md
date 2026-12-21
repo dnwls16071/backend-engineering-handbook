@@ -1,4 +1,4 @@
-# Amazon CloudFront와 AWS Global Accelerator
+# Amazon CloudFront와 AWS Global Accelerator의 비교와 선택 기준
 
 ## 1. 엣지 캐시에서 HTTP 응답 제공하기
 

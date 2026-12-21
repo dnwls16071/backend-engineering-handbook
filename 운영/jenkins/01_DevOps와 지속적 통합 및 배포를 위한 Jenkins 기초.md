@@ -1,4 +1,4 @@
-# DevOps, CI/CD, and Jenkins Fundamentals
+# DevOps와 지속적 통합 및 배포를 위한 Jenkins 기초
 
 DevOps는 개발과 운영이 변경의 배포와 운영 결과에 함께 책임을 지고, 검증과 피드백을 빠르게 돌리는 방식이다. CI/CD는 그중 코드 통합, 빌드, 테스트, 릴리스 흐름을 자동화하는 데 쓰인다. 이 문서는
 Jenkins를 Docker로 실행하고 첫 Pipeline에서 파일을 만들고 검증하는 과정까지 다룬다.

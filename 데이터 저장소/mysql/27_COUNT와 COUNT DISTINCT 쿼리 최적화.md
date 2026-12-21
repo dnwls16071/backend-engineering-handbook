@@ -1,4 +1,4 @@
-# Tuning COUNT and COUNT DISTINCT
+# COUNT와 COUNT DISTINCT 쿼리 최적화
 
 ## 먼저 집계 의미를 확인한다
 

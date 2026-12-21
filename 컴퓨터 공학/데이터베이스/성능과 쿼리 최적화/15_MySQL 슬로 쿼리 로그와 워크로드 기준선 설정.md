@@ -1,4 +1,4 @@
-# MySQL Slow Query Logging and Workload Baselines
+# MySQL 슬로 쿼리 로그와 워크로드 기준선 설정
 
 MySQL 8.4에서 슬로 쿼리 로그와 Performance Schema가 보여 주는 범위를 비교하고, 반복 실행되는 SQL을 총 실행 시간으로 정렬해 튜닝 대상을 고른다. 실습은 합성 주문 데이터와 로컬 컨테이너를
 사용한다.

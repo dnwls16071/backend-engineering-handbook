@@ -1,4 +1,4 @@
-# Implementing the Product Cancel API
+# 상품 재고 예약 취소 API 구현
 
 Cancel은 TRIED의 재고를 복원하고, Try 기록이 없는 경우에는 아직 확보하지 않은 재고를 건드리지 않으면서 취소 기록을
 남긴다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

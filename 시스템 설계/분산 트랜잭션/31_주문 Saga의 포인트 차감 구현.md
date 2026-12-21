@@ -1,4 +1,4 @@
-# Implementing Saga Point Deduction
+# 주문 Saga의 포인트 차감 구현
 
 포인트 차감 서비스는 operationId와 계정, 정수 포인트 금액으로 차감을 식별한다. 계정 잔액과 원장의 변경을 한 로컬 커밋으로 처리한다.
 

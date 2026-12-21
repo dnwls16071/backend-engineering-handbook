@@ -1,4 +1,4 @@
-# Replicating MySQL Changes to PostgreSQL with Kafka Connect
+# Kafka Connect를 활용한 MySQL 변경 데이터의 PostgreSQL 복제
 
 Debezium이 MySQL `shop.orders`의 스냅샷과 binlog 변경을 `mysql-cdc.shop.orders`로 보낸다. Confluent JDBC Sink는 이 토픽만 구독하고
 `ExtractNewRecordState`로 행 데이터를 꺼내 PostgreSQL `public.orders_replica`에 반영한다. Kafka에 Debezium의 원본 이벤트가 남아 다른 소비자는 변경 전후

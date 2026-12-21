@@ -1,4 +1,4 @@
-# Running Local Models and APIs with Ollama
+# Ollama를 활용한 로컬 모델 실행과 API 연동
 
 ![같은 컴퓨터의 CLI와 백엔드가 Ollama 로컬 서버를 호출한다. 로컬 태그는 내 컴퓨터에서 실행하고, 클라우드 태그는 Ollama Cloud에서 추론한다.](image/03_ollama_local_and_cloud_runtime.png)
 

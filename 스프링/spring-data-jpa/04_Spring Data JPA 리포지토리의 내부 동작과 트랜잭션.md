@@ -1,4 +1,4 @@
-# Spring Data JPA Repository Internals and Transactions
+# Spring Data JPA 리포지토리의 내부 동작과 트랜잭션
 
 기본 리포지토리 동작은 `SimpleJpaRepository`가 구현한다. 트랜잭션 범위를 어디에 두는지와 `save()`가 새 객체를 어떻게 구별하는지를 알면, SQL이 언제 실행되고 어느 객체가 관리 상태인지
 판단하기 쉽다.

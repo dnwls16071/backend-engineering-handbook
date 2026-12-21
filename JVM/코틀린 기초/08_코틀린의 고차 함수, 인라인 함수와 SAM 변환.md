@@ -1,4 +1,4 @@
-# Advanced Kotlin Functions: Higher-Order Functions, Inlining, and SAM Conversion
+# 코틀린의 고차 함수, 인라인 함수와 SAM 변환
 
 함수를 인자로 받으면 호출자가 동작을 바꿔 끼울 수 있고, 함수를 반환하면 설정값을 기억하는 동작을 만들 수 있다. 이때 함수 타입은 호출 방법을, `inline`은 컴파일과 `return`의 동작을, SAM 변환은
 함수형 인터페이스를 사용하는 호출 방법을 결정한다. 각 예제는 독립된 Kotlin/JVM 파일로 실행할 수 있다.
@@ -167,4 +167,4 @@ fun main() {
 >
 > 문서** [Kotlin · 고차 함수와 람다](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 익명 함수](https://kotlinlang.org/docs/lambdas.html#anonymous-functions) · [Kotlin · 수신 객체가 있는 함수 리터럴](https://kotlinlang.org/docs/lambdas.html#function-literals-with-receiver) · [Kotlin · 함수 타입과 클로저](https://kotlinlang.org/docs/lambdas.html) · [Kotlin · 타입 별칭](https://kotlinlang.org/docs/type-aliases.html) · [Kotlin · 인라인 함수와 비용](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · JVM 숫자 박싱](https://kotlinlang.org/docs/numbers.html) · [Kotlin · 인라인과 비지역 반환](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · 라벨 반환](https://kotlinlang.org/docs/returns.html#return-to-labels) · [Kotlin · 인라인 함수](https://kotlinlang.org/docs/inline-functions.html) · [Kotlin · 라벨 반환](https://kotlinlang.org/docs/returns.html) · [Kotlin · 함수형 인터페이스](https://kotlinlang.org/docs/fun-interfaces.html) · [Kotlin · Java SAM 변환](https://kotlinlang.org/docs/java-interop.html#sam-conversions) · [Java 17 ·
 >
-`IntPredicate`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/IntPredicate.html) · [Kotlin · 호출 가능 참조](https://kotlinlang.org/docs/reflection.html#callable-references)
+> `IntPredicate`](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/IntPredicate.html) · [Kotlin · 호출 가능 참조](https://kotlinlang.org/docs/reflection.html#callable-references)

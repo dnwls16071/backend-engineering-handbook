@@ -1,4 +1,4 @@
-# Triggering Jenkins Builds with GitHub Webhooks
+# GitHub 웹훅을 활용한 Jenkins 빌드 자동화
 
 GitHub 저장소에 커밋을 푸시하면 GitHub가 Jenkins에 `push` 이벤트를 전달한다. Jenkins의 GitHub 플러그인은 이벤트의 저장소와 연결된 Job을 찾고, Git 플러그인으로 대상 브랜치의
 변경을 확인해 빌드를 예약한다. 이 실습은 Jenkins, Webhook 프록시, 임시 HTTPS 터널을 Docker Compose로 실행한다.

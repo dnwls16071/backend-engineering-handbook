@@ -1,4 +1,4 @@
-# Modeling Post CRUD and Distributed IDs
+# 게시글 CRUD와 분산 ID 설계
 
 ![게시글 요청은 키를 발급하고 MySQL에 저장한다. Snowflake는 부호·시각·워커·순번으로 나뉘며 API는 ID를 문자열로 반환한다.](image/02_post_writes_and_snowflake_ids.png)
 

@@ -1,4 +1,4 @@
-# Streaming GraphQL Subscriptions with Pub/Sub
+# WebSocket을 활용한 GraphQL 구독 이벤트 스트리밍
 
 Subscription은 초기 구독 연산을 하나의 이벤트 소스에 연결하고, 각 이벤트에서 선택 집합을 실행해 응답을 전달한다. 이 예는 graphql-transport-ws 프로토콜을
 사용한다.

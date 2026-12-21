@@ -1,4 +1,4 @@
-# Writing Learning Tests for External APIs
+# 외부 API를 위한 학습 테스트 작성
 
 학습 테스트는 익숙하지 않은 라이브러리의 작은 동작을 실행해 확인한 결과를 남기는 데 쓸 수 있다. 예제로 HTTP 클라이언트의 상태 코드 처리 규약을
 확인한다.

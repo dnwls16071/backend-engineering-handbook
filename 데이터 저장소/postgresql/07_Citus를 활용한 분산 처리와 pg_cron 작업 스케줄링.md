@@ -1,4 +1,4 @@
-# Distributed PostgreSQL with Citus and pg_cron
+# Citus를 활용한 분산 처리와 pg_cron 작업 스케줄링
 
 Citus로 테넌트별 이벤트를 여러 PostgreSQL 노드에 분산하고, pg_cron으로 분 단위 집계를 갱신한다. 예제에서는 원본과 집계 테이블에 같은 분산 키를 사용해 각 워커가 자신이 보유한 이벤트를 집계하고
 결과를 저장하도록 구성한다.

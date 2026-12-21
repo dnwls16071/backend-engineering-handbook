@@ -1,4 +1,4 @@
-# MySQL Joins, Subqueries, and Query Rewrites
+# MySQL 조인과 서브쿼리를 활용한 쿼리 재작성
 
 조인 종류는 결과에 어떤 행을 남길지 결정하고, 실행 알고리즘은 그 결과를 얻는 방법을 결정한다. 실습 환경은 MySQL 8.4(InnoDB)
 다. 프로젝트·작업·태그 데이터를 사용한다.

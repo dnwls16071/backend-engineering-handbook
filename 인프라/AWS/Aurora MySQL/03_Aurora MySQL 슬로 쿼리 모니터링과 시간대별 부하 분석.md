@@ -1,4 +1,4 @@
-# Aurora MySQL Slow Query Observability and Workload Windows
+# Aurora MySQL 슬로 쿼리 모니터링과 시간대별 부하 분석
 
 슬로 쿼리 로그에서 개별 실행을 확인하고, Performance Schema의 문장 지문 통계에서 이벤트 구간의 호출과 비용을 계산한다. SQL은 MySQL 8.4를 기준으로 한다.
 

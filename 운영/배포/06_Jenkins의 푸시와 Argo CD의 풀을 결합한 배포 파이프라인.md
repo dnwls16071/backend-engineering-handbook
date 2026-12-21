@@ -1,4 +1,4 @@
-# Jenkins Push와 Argo CD Pull을 결합하는 파이프라인
+# Jenkins의 푸시와 Argo CD의 풀을 결합한 배포 파이프라인
 
 ## 1. 빌드 한 번, 환경별 승격
 

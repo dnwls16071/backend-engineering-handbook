@@ -1,4 +1,4 @@
-# MySQL DML Fundamentals and Advanced Query Patterns
+# MySQL DML 기초와 고급 쿼리 패턴
 
 INSERT, UPDATE, DELETE, SELECT를 사용할 때는 어떤 행을 읽거나 바꿀지 먼저 정한다. 실습 환경은 MySQL 8.4(InnoDB)다.
 

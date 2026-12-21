@@ -1,4 +1,4 @@
-# Querydsl Repositories with Plain JPA
+# 순수 JPA와 Querydsl을 활용한 리포지토리 구현
 
 순수 JPA 리포지토리는 `EntityManager`로 엔티티를 저장하고, `JPAQueryFactory`로 검색 쿼리를 구성할 수 있다. 예제는 작업 검색 조건과 화면에 표시할 작업 행을
 분리한다. 기본 엔티티 모델을 사용한다.

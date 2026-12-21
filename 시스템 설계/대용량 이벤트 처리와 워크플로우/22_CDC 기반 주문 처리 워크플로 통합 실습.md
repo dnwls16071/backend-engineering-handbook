@@ -1,4 +1,4 @@
-# Exercising the End-to-End CDC Workflow
+# CDC 기반 주문 처리 워크플로 통합 실습
 
 로컬 개발 서버에서 Temporal을 실행하고, 하나의 주문과 아웃박스 INSERT가 Kafka와 Workflow 이력을 거쳐 처리 결과 한 행으로 이어지는지
 확인한다.

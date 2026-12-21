@@ -1,4 +1,4 @@
-# Processing CSV and JSON Files with Spring Batch
+# 스프링 배치를 활용한 CSV와 JSON 파일 처리
 
 카탈로그 파일을 읽어 검증하고 다른 형식으로 내보내는 작업을 Spring Batch 5.2 기준으로 정리한다. CSV와 JSON은 같은 상품 레코드로 매핑하므로, 포맷별 Reader와 Writer를 바꿔도 업무 검증
 규칙을 재사용할 수 있다.

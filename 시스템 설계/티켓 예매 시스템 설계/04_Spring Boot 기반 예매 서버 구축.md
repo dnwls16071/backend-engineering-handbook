@@ -1,4 +1,4 @@
-# Building the First Server with Spring Boot
+# Spring Boot 기반 예매 서버 구축
 
 첫 서버는 Spring Boot 3.5, Java 21, Spring MVC, JDBC와 PostgreSQL 18로 구성한다. `spring-boot-starter-web`과
 `spring-boot-starter-jdbc`, PostgreSQL JDBC 드라이버를 사용하고, Docker Compose에는 애플리케이션과 DB를

@@ -1,4 +1,4 @@
-# Istio 관측성, OpenTelemetry·Jaeger와 Prometheus
+# OpenTelemetry, Jaeger와 Prometheus를 활용한 Istio 모니터링
 
 ## 1. 메트릭, 로그, 트레이스의 질문 구분하기
 

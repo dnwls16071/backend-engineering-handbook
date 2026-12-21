@@ -1,4 +1,4 @@
-# Aurora MySQL Reader CPU Spikes and Ranking Queries
+# Aurora MySQL Reader의 CPU 사용률 급증과 랭킹 쿼리 분석
 
 Reader에서 인기 랭킹 쿼리가 갑자기 많아졌다면 호출 수, 실행당 작업량, 인스턴스 연결 쏠림을 따로 확인한다.
 

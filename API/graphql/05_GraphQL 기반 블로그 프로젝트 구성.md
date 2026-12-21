@@ -1,4 +1,4 @@
-# Organizing a GraphQL Blog Project
+# GraphQL 기반 블로그 프로젝트 구성
 
 블로그 실습은 공개 스키마, resolver, Prisma 스키마와 요청 컨텍스트를 분리한다. 사용자는 게시글을 조회하고, 인증된 작성자는 자신의 게시글을
 생성·수정·삭제한다.

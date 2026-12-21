@@ -1,4 +1,4 @@
-# Elasticsearch Fundamentals and Cluster Architecture
+# Elasticsearch의 기본 개념과 클러스터 구조
 
 Elasticsearch는 JSON 문서를 색인해 전문 검색과 집계를 처리한다. Elastic Stack에서 Elasticsearch는 저장·검색을, Kibana는 탐색과 시각화를 맡는다. Elastic Agent나
 Beats로 데이터를 수집하고, 변환이 필요한 파이프라인에는 Logstash를 사용할 수 있다.

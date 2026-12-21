@@ -1,4 +1,4 @@
-# OAuth 2.0 Resource Server and Bearer Authentication
+# OAuth 2.0 리소스 서버와 Bearer 토큰 인증
 
 ## 1. 들어오는 API 요청에서 토큰 처리하기
 

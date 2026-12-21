@@ -1,4 +1,4 @@
-# Designing Spring Batch Steps, Parameters, and Listeners
+# Step과 실행 파라미터 및 리스너 설계
 
 카탈로그 적재를 예로, 입력을 확인하고 상품을 저장한 뒤 실행 결과를 기록하는 Job을 설계한다. Spring Batch 5.2를 기준으로 Step의 처리 단위, JobInstance의 식별 기준, 리스너가 관측하는
 시점을 연결한다. 실습

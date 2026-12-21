@@ -1,4 +1,4 @@
-# Debugging Temporal and Docker Integration
+# Temporal과 Docker 연동 문제 진단
 
 장애를 Connect·Kafka 전달, Temporal 시작, Worker 폴링, Activity 순으로 나눠 조사한다. 각 경계에서 다음 단계로 넘긴 증거를
 확인한다.

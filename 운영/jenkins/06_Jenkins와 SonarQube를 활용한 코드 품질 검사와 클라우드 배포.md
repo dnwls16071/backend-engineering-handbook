@@ -1,4 +1,4 @@
-# Cloud Deployment Workflows with Jenkins and SonarQube
+# Jenkins와 SonarQube를 활용한 코드 품질 검사와 클라우드 배포
 
 AWS EC2에 배포할 때 필요한 서버 역할을 살펴보고, 같은 배포 흐름을 로컬 Docker Compose에서 실습한다. Jenkins가 Git에서 코드를 가져와 Maven으로 WAR를 빌드하고, SonarQube
 품질 기준을 통과하면 Tomcat, Docker CLI, Ansible 중 선택한 경로로 배포한다.

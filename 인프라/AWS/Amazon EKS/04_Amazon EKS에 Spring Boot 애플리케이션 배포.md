@@ -1,4 +1,4 @@
-# Deploying Spring Boot on Amazon EKS
+# Amazon EKS에 Spring Boot 애플리케이션 배포
 
 ## 1. 배포에 필요한 경계
 

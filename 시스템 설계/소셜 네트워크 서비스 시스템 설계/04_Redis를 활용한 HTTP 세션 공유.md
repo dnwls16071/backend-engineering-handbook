@@ -1,4 +1,4 @@
-# Sharing HTTP Sessions with Redis
+# Redis를 활용한 HTTP 세션 공유
 
 동일한 HTTPS 출처에서 트래픽을 받는 SNS API 복제본은 Spring Session 3.5로 Redis 기반 `HttpSession`을 공유한다. 브라우저는 세션 식별자를 쿠키로 전달하고, 로그인 시 복제본
 A가 저장한 인증 정보를 후속 요청을 받은 복제본 B가

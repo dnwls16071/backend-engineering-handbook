@@ -1,4 +1,4 @@
-# Ingesting MySQL Changes with Kafka Connect JDBC Source
+# Kafka Connect JDBC Source를 활용한 MySQL 변경 데이터 수집
 
 Confluent JDBC Source는 MySQL에 주기적으로 `SELECT`를 실행하고 결과의 각 행을 Kafka 레코드로 발행한다. 주문 테이블의 `updated_at`과 `id`를 커서로 사용해 새 행과
 수정된 행을 `jdbc.mysql.orders`로 가져온다. 폴링 사이에 같은 행이 여러 번 바뀌면 조회 시점에 남은 상태를 읽는다.

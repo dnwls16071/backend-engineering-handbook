@@ -1,4 +1,4 @@
-# Building Container CI with GitHub Actions
+# GitHub Actions를 활용한 컨테이너 이미지 빌드와 게시 자동화
 
 ## 1. 소스 변경을 이미지와 배포 명세로 연결한다
 

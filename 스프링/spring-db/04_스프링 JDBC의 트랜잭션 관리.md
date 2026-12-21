@@ -1,4 +1,4 @@
-# Spring JDBC Transaction Management
+# 스프링 JDBC의 트랜잭션 관리
 
 ## 1. 서비스가 작업 경계를 정하고 매니저가 연결을 관리한다
 

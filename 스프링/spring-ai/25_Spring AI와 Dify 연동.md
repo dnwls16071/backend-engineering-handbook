@@ -1,4 +1,4 @@
-# Integrating Spring AI with Dify
+# Spring AI와 Dify 연동
 
 Spring AI 애플리케이션에서 인증과 업무 정책을 관리하고, Dify Chatflow에는 검색·프롬프트·응답 생성의 일부를 위임할 수 있다. 대화가 필요한 앱은 Chatflow를, 정해진 입력을 받아 작업 결과를
 반환하는 경우에는 Workflow를 검토한다. Dify Knowledge에 넣은 문서는 쿼리에서 사용하는 지식 검색 노드로 연결한다.

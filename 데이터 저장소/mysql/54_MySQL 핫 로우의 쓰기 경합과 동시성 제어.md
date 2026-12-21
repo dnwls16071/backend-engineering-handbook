@@ -1,4 +1,4 @@
-# MySQL Hot Rows and Concurrency Control Patterns
+# MySQL 핫 로우의 쓰기 경합과 동시성 제어
 
 MySQL 8.4 InnoDB에서 한 행에 쓰기가 집중되는 상황을 측정하고, 재고와 쿠폰에 적용할 동시성 제어를 비교한다. 성공 응답 횟수와 DB에 커밋된 결과를 함께 확인한다.
 

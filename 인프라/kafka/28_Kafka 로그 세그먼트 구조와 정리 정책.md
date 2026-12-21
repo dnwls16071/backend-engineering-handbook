@@ -1,4 +1,4 @@
-# Inspecting Kafka Log Segments and Cleanup Policies
+# Kafka 로그 세그먼트 구조와 정리 정책
 
 Kafka 4.3.2의 파티션 로그에서 세그먼트 파일을 읽고, `delete`와 `compact`가 적용된 토픽의 오프셋 변화를 비교한다. 실습은 별도 단일 브로커에서
 진행한다.

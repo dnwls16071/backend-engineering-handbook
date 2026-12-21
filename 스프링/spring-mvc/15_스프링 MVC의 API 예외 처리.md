@@ -1,4 +1,4 @@
-# Spring MVC API Exception Handling
+# 스프링 MVC의 API 예외 처리
 
 ## 1. 예외가 HTTP 응답으로 바뀌는 위치
 

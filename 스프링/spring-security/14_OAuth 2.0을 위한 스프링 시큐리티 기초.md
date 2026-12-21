@@ -1,4 +1,4 @@
-# Spring Security Fundamentals for OAuth 2.0
+# OAuth 2.0을 위한 스프링 시큐리티 기초
 
 ## 1. 초기화에서 요청 처리까지
 

@@ -1,4 +1,4 @@
-# WebFlux Controllers, Server-Sent Events, and WebSockets
+# WebFlux 컨트롤러와 SSE 및 WebSocket 활용
 
 ## 1. 애너테이션 컨트롤러에서 상태와 본문 결정하기
 

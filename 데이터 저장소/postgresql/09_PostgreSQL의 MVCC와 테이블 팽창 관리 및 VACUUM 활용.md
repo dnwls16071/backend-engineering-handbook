@@ -1,4 +1,4 @@
-# PostgreSQL MVCC, VACUUM, and Bloat Management
+# PostgreSQL의 MVCC와 테이블 팽창 관리 및 VACUUM 활용
 
 PostgreSQL 18에서 힙에 쌓인 행 버전을 언제 제거할 수 있는지 확인하고, VACUUM과 인덱스 재구축을 구분한다. 실습 수치는 데이터 분포와 백그라운드 정리에 따라 달라질 수 있다.
 

@@ -1,4 +1,4 @@
-# Spring Data JPA Repository Interfaces
+# Spring Data JPA의 리포지토리 인터페이스
 
 Spring Data JPA는 엔티티와 식별자 타입을 선언한 리포지토리 인터페이스에서 구현체를 생성한다. 기본 CRUD는 `JpaRepository`로 사용하고, 조회 조건이나 매핑을 더 직접 제어해야 하는 곳에서는
 `EntityManager`를 사용할 수 있다. 예제는 **Java 17, Spring Boot 3.5, Spring Data JPA 3.5** 기준이다.

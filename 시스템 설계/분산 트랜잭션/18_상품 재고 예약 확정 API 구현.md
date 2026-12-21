@@ -1,4 +1,4 @@
-# Implementing the Product Confirm API
+# 상품 재고 예약 확정 API 구현
 
 Confirm은 조정자의 확정 결정 이후에 보낸다. 참가자의 TRIED 상태에서만 예약 수량을 소비하며 가용 수량은 Try에서 이미
 변경했다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

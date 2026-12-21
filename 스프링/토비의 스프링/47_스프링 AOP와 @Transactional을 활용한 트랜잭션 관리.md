@@ -1,4 +1,4 @@
-# Using @Transactional with Spring AOP
+# 스프링 AOP와 @Transactional을 활용한 트랜잭션 관리
 
 @Transactional은 메서드 실행에 적용할 트랜잭션 속성을 선언한다. Spring의 프록시 모드에서는 외부 호출이 프록시를 지나야 해당 속성이
 적용된다.

@@ -1,4 +1,4 @@
-# Publishing Payment Approval Events to Kafka
+# Kafka를 활용한 결제 승인 이벤트 발행
 
 결제 서버가 승인 사실을 저장하면 Wallet과 Ledger가 각각 후속 작업을 시작할 수 있다. 승인 응답 처리와 Kafka 발행 사이의 중단을 복구할 수 있도록 발행 대상은 승인과 함께 DB에
 기록한다.

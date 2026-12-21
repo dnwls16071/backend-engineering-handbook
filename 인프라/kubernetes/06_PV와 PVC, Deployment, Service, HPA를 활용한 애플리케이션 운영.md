@@ -1,4 +1,4 @@
-# PV·PVC, Deployment, Service, HPA로 앱 운영하기
+# PV와 PVC, Deployment, Service, HPA를 활용한 애플리케이션 운영
 
 ## 1. 앱의 저장, 배포, 연결과 확장을 나눠 관리한다
 

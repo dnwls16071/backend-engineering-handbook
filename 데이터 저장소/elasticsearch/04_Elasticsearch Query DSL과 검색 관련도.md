@@ -1,4 +1,4 @@
-# Elasticsearch Query DSL and Relevance
+# Elasticsearch Query DSL과 검색 관련도
 
 검색 응답의 `hits.hits`에는 일치한 문서가 들어간다. 점수순 검색의 `_score`는 해당 쿼리에 대한 상대적인 관련도다. 아래
 예제는 `es-catalog` 별칭으로 조회하는 상품 데이터를 사용한다.

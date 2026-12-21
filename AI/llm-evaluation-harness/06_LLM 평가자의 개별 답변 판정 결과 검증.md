@@ -1,4 +1,4 @@
-# Validating Pointwise Judge Results
+# LLM 평가자의 개별 답변 판정 결과 검증
 
 Pointwise는 답변 하나를 루브릭에 맞춰 독립적으로 판정한다. JSON은 결과를 교환하는 형식이며 판정의 품질은 사람 기준과
 비교한다. [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [Liu et al. · G-Eval](https://arxiv.org/abs/2303.16634)

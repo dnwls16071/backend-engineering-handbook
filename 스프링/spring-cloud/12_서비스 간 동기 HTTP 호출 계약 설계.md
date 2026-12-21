@@ -1,4 +1,4 @@
-# 서비스 간 동기 HTTP 호출의 계약 설계하기
+# 서비스 간 동기 HTTP 호출 계약 설계
 
 Spring Cloud 2026.0.0의 OpenFeign 5.1.0과 Spring Boot 4.2.0이 관리하는 Spring Framework 7.1.0의 HTTP 클라이언트를 기준으로 한다.
 

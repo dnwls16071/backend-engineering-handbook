@@ -1,4 +1,4 @@
-# PostgreSQL Transaction Isolation and Locking
+# PostgreSQL 트랜잭션 격리 수준과 잠금
 
 PostgreSQL 18과 MySQL 8.4 InnoDB의 기본 격리 수준을 비교하고, PostgreSQL에서 갱신 충돌과 잠금 대기를 진단한다. 동시성 실습은 같은 실습 데이터베이스에 접속한 별도 세션 두 개를
 사용한다.

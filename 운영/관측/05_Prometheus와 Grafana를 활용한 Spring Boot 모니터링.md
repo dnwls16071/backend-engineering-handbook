@@ -1,4 +1,4 @@
-# Monitoring Spring Boot with Prometheus and Grafana
+# Prometheus와 Grafana를 활용한 Spring Boot 모니터링
 
 ## 1. SNS API에서 수집할 메트릭 정하기
 

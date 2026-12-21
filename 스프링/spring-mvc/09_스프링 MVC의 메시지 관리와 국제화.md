@@ -1,4 +1,4 @@
-# Spring MVC Messages and Internationalization
+# 스프링 MVC의 메시지 관리와 국제화
 
 ## 1. 화면 문구를 메시지 코드로 관리하기
 

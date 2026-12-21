@@ -1,4 +1,4 @@
-# Understanding Local LLMs and Model Selection
+# 로컬 LLM의 기본 개념과 모델 선택 기준
 
 ![Hugging Face에서 모델 카드와 파일을 찾고, 라이선스와 메모리를 확인한 뒤 로컬 런타임에서 한국어 응답 품질과 지연을 비교한다.](image/01_local_llm_model_selection.png)
 

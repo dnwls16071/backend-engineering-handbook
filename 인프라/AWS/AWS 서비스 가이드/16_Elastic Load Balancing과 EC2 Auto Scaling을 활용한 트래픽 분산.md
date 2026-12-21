@@ -1,4 +1,4 @@
-# Elastic Load Balancing과 EC2 Auto Scaling으로 트래픽 분산하기
+# Elastic Load Balancing과 EC2 Auto Scaling을 활용한 트래픽 분산
 
 Elastic Load Balancing(ELB)은 등록 대상에 트래픽을 분산하고 헬스 체크로 요청을 보낼 대상을 결정한다. EC2 Auto Scaling은 Auto Scaling 그룹(ASG)에 필요한 인스턴스
 수를 유지한다. 웹 애플리케이션 예시에서 요청 라우팅, 장애 영역, 연결 종료, 용량 변경을 설정하고

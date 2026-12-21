@@ -1,4 +1,4 @@
-# VPC Endpoint와 AWS PrivateLink
+# VPC 엔드포인트와 AWS PrivateLink의 동작 원리
 
 ## 1. Gateway Endpoint로 같은 리전의 S3에 접근하기
 

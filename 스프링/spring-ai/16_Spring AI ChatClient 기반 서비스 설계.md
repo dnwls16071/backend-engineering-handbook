@@ -1,4 +1,4 @@
-# Designing Spring AI ChatClient Services
+# Spring AI ChatClient 기반 서비스 설계
 
 `JdbcTemplate`이 JDBC의 반복 작업을 공통화하고 `RestClient`가 HTTP 요청 구성을 담당하듯, `ChatClient`는 메시지·옵션·어드바이저를 구성해 `ChatModel`을 호출한다.
 애플리케이션 서비스는 이 API 위에 출력 계약, 정책, 실패 처리를 정의한다.

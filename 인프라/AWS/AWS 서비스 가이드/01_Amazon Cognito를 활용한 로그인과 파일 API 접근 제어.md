@@ -1,4 +1,4 @@
-# Amazon Cognito로 로그인하고 파일 API를 인가하기
+# Amazon Cognito를 활용한 로그인과 파일 API 접근 제어
 
 User Pool은 로그인한 사용자에게 토큰을 발급한다. 브라우저에 IAM 역할의 임시 AWS 자격 증명을 직접 줄 때는 Identity Pool을 사용한다. 여기서는 백엔드가 URL을 발급하므로 User Pool과
 백엔드의 IAM 역할로

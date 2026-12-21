@@ -1,4 +1,4 @@
-# JPA Type Mappings and Custom Hibernate Types
+# JPA 타입 매핑과 Hibernate 사용자 정의 타입
 
 Hibernate의 기본 값 매핑에는 Java 값의 표현, JDBC 바인딩 방식, 데이터베이스 컬럼 타입이 관여한다. 세 요소를 확인하면 SQL에 어떤 값이 전달되는지 추적할 수
 있다.

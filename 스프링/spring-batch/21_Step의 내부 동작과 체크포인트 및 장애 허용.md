@@ -1,4 +1,4 @@
-# Spring Batch Step Internals, Checkpoints, and Fault Tolerance
+# Step의 내부 동작과 체크포인트 및 장애 허용
 
 Spring Batch 5.2의 청크 Step을 따라가며 **어느 항목까지 커밋됐는지**, **같은 항목이 다시 처리되는 이유는 무엇인지**, **어떤 실패가 Job을 멈추는지**를 확인한다. 예제는 상품 데이터를
 변환해 DB에 쓰는 Step을 사용한다.

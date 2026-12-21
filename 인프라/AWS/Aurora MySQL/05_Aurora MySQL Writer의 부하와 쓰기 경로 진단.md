@@ -1,4 +1,4 @@
-# Aurora MySQL Writer DB Load and Write-Path Diagnostics
+# Aurora MySQL Writer의 부하와 쓰기 경로 진단
 
 Writer의 DB Load가 늘면 CPU가 실제로 바빠졌는지, 쓰기와 커밋이 무엇을 기다리는지 본다.
 

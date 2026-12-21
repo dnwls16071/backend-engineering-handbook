@@ -1,4 +1,4 @@
-# Spring MVC Request Dispatch and View Resolution
+# 스프링 MVC의 요청 처리와 뷰 결정
 
 ## 1. DispatcherServlet의 요청 처리 흐름
 

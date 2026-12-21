@@ -1,4 +1,4 @@
-# Vector Databases and Similarity Search for RAG
+# RAG를 위한 벡터 데이터베이스와 유사도 검색
 
 벡터 검색은 질문과 가까운 문서를 찾고, 메타데이터 조건은 결과의 범위를 제한한다. RAG에서는 이 두 기준을 조합해 모델에 전달할 근거를 고른다.
 

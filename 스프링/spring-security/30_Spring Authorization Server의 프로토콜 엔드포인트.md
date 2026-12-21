@@ -1,4 +1,4 @@
-# Spring Authorization Server Protocol Endpoints
+# Spring Authorization Server의 프로토콜 엔드포인트
 
 ## 1. 인가와 토큰 발급에 사용하는 엔드포인트
 

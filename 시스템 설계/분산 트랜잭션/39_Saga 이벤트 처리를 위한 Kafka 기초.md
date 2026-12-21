@@ -1,4 +1,4 @@
-# Understanding Kafka for Saga Events
+# Saga 이벤트 처리를 위한 Kafka 기초
 
 Kafka는 이벤트를 토픽의 파티션에 기록한다. 각 서비스는 자체 consumer group으로 필요한 이벤트를 읽으며, 읽은 위치는 오프셋으로 관리한다.
 

@@ -1,4 +1,4 @@
-# Building an AI Search API with Express
+# Express 기반 AI 검색 API 구현
 
 Express는 검색어를 검사하고, Ollama에서 질의 벡터를 만든 뒤 Chroma에 검색을 요청한다. 응답에는 인용에 사용할 청크 ID와 출처를
 포함한다.

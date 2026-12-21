@@ -1,4 +1,4 @@
-# MySQL Architecture and InnoDB Internals
+# MySQL 아키텍처와 InnoDB 내부 구조
 
 MySQL 서버는 연결과 권한, SQL 해석, 실행 계획과 연산자를 관리한다. 스토리지 엔진은 테이블의 저장 형식과 인덱스 접근, 트랜잭션 지원을 맡는다. InnoDB는 클러스터드 인덱스와 세컨더리 인덱스를
 사용하고, 트랜잭션과 MVCC를 지원한다. 실습 환경은 MySQL 8.4(InnoDB)

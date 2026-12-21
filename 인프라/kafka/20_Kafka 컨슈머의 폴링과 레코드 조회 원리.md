@@ -1,4 +1,4 @@
-# Understanding Kafka Consumer Polling and Fetching
+# Kafka 컨슈머의 폴링과 레코드 조회 원리
 
 Kafka 4.3.2 Java 컨슈머에서 `poll(Duration)`은 그룹 할당과 읽기 위치를 갱신하고, 가져온 데이터를 애플리케이션에 넘긴다. `group.protocol=classic`을
 사용한 Java 컨슈머를 기준으로 호출 경로를 따라간다.

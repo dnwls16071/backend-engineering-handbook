@@ -1,4 +1,4 @@
-# Choosing When to Use a Saga
+# Saga 패턴의 적용 기준
 
 서비스별 변경을 독립적으로 커밋할 수 있고, 업무가 중간 상태와 실패 시 보상을 허용할 때 Saga를
 고려한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)

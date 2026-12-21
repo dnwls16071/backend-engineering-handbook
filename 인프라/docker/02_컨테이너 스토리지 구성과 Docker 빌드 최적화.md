@@ -1,4 +1,4 @@
-# Configuring Container Storage and Optimizing Docker Builds
+# 컨테이너 스토리지 구성과 Docker 빌드 최적화
 
 컨테이너에 접속할 주소, 실행할 때 전달할 설정, 컨테이너를 교체할 때 남겨야 할 데이터를 차례로 구분한다. 마지막에는 같은 웹 페이지를 Dockerfile로 빌드하면서 어떤 단계가 캐시되고 최종 이미지에 어떤
 파일이 들어가는지 확인한다.
@@ -279,4 +279,4 @@ rmdir "$build_dir" "$lab_dir"
 >
 > 문서** [포트 게시와 매핑](https://docs.docker.com/engine/network/port-publishing/) · [Dockerfile EXPOSE](https://docs.docker.com/reference/dockerfile/#expose) · [게시 포트 조회](https://docs.docker.com/reference/cli/docker/container/port/) · [Docker run 환경 변수 옵션](https://docs.docker.com/reference/cli/docker/container/run/#env) · [MySQL 공식 이미지 환경 변수와 초기화](https://hub.docker.com/_/mysql) · [호스트 주소와 포트 게시](https://docs.docker.com/engine/network/port-publishing/) · [이미지 레이어와 컨테이너 레이어](https://docs.docker.com/engine/storage/drivers/) · [바인드 마운트](https://docs.docker.com/engine/storage/bind-mounts/) · [볼륨](https://docs.docker.com/engine/storage/volumes/) · [볼륨 관리](https://docs.docker.com/engine/storage/volumes/) · [기존 데이터 디렉터리로 MySQL 실행](https://hub.docker.com/_/mysql) · [쓰기 레이어의 수명](https://docs.docker.com/engine/storage/drivers/) · [Dockerfile 명령어](https://docs.docker.com/reference/dockerfile/) · [빌드 컨텍스트와
 >
-`.dockerignore`](https://docs.docker.com/build/concepts/context/) · [빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [캐시 사용 최적화](https://docs.docker.com/build/cache/optimize/) · [멀티 스테이지 빌드](https://docs.docker.com/build/building/multi-stage/) · [빌드 컨텍스트와 제외 규칙](https://docs.docker.com/build/concepts/context/)
+> `.dockerignore`](https://docs.docker.com/build/concepts/context/) · [빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/) · [캐시 사용 최적화](https://docs.docker.com/build/cache/optimize/) · [멀티 스테이지 빌드](https://docs.docker.com/build/building/multi-stage/) · [빌드 컨텍스트와 제외 규칙](https://docs.docker.com/build/concepts/context/)

@@ -1,4 +1,4 @@
-# Running Local Models with LM Studio
+# LM Studio를 활용한 로컬 모델 실행
 
 ![사용자는 LM Studio의 Discover와 Chat을 이용하고, 애플리케이션은 Developer 탭에서 연 로컬 API를 호출한다. 두 경로는 같은 로컬 추론 런타임을 사용한다.](image/02_lm_studio_local_runtime.png)
 

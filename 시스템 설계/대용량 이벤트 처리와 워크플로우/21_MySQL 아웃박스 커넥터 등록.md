@@ -1,4 +1,4 @@
-# Registering a MySQL Outbox Connector
+# MySQL 아웃박스 커넥터 등록
 
 MySQL·Kafka·Connect를 로컬 Compose로 실행한 뒤, 아웃박스만 읽는 Debezium 커넥터를 등록한다. Spring 앱은 변환된 workflow.orders 토픽을
 읽는다.

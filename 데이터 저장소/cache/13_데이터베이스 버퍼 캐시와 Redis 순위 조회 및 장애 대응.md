@@ -1,4 +1,4 @@
-# Database Buffer Caching, Redis Rankings, and Fallbacks
+# 데이터베이스 버퍼 캐시와 Redis 순위 조회 및 장애 대응
 
 DB의 페이지 캐시와 애플리케이션의 결과 캐시는 서로 다른 데이터를 보관한다. 반복 조회하는 랭킹을 Redis에서 제공한다면 갱신 순서와 장애 때의 응답을 함께 설계한다.
 

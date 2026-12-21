@@ -1,4 +1,4 @@
-# AWS Foundations for Amazon EKS
+# Amazon EKS 운영을 위한 AWS 인프라 기초
 
 ## 1. 실행 위치, 네트워크, 권한 연결하기
 

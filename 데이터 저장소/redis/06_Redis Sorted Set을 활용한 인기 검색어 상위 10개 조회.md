@@ -1,4 +1,4 @@
-# Building a Top 10 Search Ranking with Redis Sorted Sets
+# Redis Sorted Set을 활용한 인기 검색어 상위 10개 조회
 
 검색어를 Sorted Set의 멤버로, 검색 횟수를 점수로 저장한다. 검색이 발생하면 점수를 올리고, 인기 검색어가 필요하면 점수가 높은 순으로 최대 10개를 읽는다. 예제는 비어 있는 실습용 Redis 7.0
 이상에서 `redis-cli`로 실행한다.

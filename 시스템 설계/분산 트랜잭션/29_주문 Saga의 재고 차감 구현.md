@@ -1,4 +1,4 @@
-# Implementing Saga Inventory Deduction
+# 주문 Saga의 재고 차감 구현
 
 재고 차감 API는 operationId, 상품, 수량을 받는다. 직접 차감한 로컬 결과와 작업 기록을 함께 커밋한다.
 

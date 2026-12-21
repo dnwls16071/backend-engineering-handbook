@@ -1,4 +1,4 @@
-# Database, Application, and Hibernate Second-Level Caching
+# 데이터베이스와 애플리케이션의 캐싱 전략 및 Hibernate 2차 캐시
 
 캐시마다 공유 범위와 무효화 책임이 다르다. 적중률을 해석하려면 무엇을 저장하고 어떤 쓰기가 무효화를 일으키는지 먼저
 확인한다.

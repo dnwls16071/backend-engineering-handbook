@@ -1,4 +1,4 @@
-# Testing and Improving Grounded LLM Outputs
+# 검색 결과를 근거로 생성한 LLM 답변의 검증과 개선
 
 첫 생성 실험은 검색한 공개 도움말만 모델에 제공하고, 근거가 부족하면 보류하며, 인용한 ID가 실제로 전달된 후보에 있는지
 검사한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)

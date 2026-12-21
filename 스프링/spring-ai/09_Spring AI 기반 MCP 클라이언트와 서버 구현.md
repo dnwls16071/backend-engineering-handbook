@@ -1,4 +1,4 @@
-# Building Spring AI MCP Clients and Servers
+# Spring AI 기반 MCP 클라이언트와 서버 구현
 
 Model Context Protocol(MCP)은 애플리케이션이 다른 프로세스의 도구, 리소스, 프롬프트를 발견하고 사용하는 프로토콜이다. 이 예제의 Spring AI 호스트는 도구가 필요한 모델 응답을 받은 뒤
 MCP 클라이언트로 날씨 서버를 호출한다.

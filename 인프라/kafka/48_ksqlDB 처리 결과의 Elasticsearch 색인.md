@@ -1,4 +1,4 @@
-# Indexing ksqlDB Results in Elasticsearch
+# ksqlDB 처리 결과의 Elasticsearch 색인
 
 ksqlDB가 계산한 결과를 Kafka 토픽에 쓰면 Elasticsearch Sink가 각 레코드를 검색 가능한 문서로 색인한다. Elasticsearch는 문서를 저장하고 검색·집계 API를 제공한다.
 Kibana는 이 데이터를 조회해 시각화와 대시보드를 만든다. 이벤트 이력을 조회할 때는 레코드마다 문서를 만들고, 현재 상태를 조회할 때는 같은 키의 문서를 갱신한다.

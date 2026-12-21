@@ -1,4 +1,4 @@
-# Implementing the Point Try API
+# 포인트 사용 예약 API 구현
 
 포인트 Try는 계정의 가용 포인트를 보류 잔액으로 옮긴다. 분기 키는 계정과 정수 단위의 차감량을
 묶는다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

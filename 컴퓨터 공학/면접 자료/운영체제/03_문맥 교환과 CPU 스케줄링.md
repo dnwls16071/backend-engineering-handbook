@@ -1,4 +1,4 @@
-# Context Switching and CPU Scheduling
+# 문맥 교환과 CPU 스케줄링
 
 ## 1. 컨텍스트 스위칭이란 무엇이며 어떻게 동작하나요?
 

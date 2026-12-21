@@ -1,4 +1,4 @@
-# Grading Exact Matches, Regex, and JSON Schema
+# 정확 일치 검사와 정규식, JSON 스키마를 활용한 자동 채점
 
 생성 결과의 확정 가능한 조건은 코드로 확인한다. 정확 일치, 정규식 패턴, JSON Schema는 서로 다른 실패를
 잡는다.

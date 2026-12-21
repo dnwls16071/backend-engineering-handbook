@@ -1,4 +1,4 @@
-# DNS Resolution and Record Types
+# DNS 이름 해석 과정과 레코드 유형
 
 ## 1. `www.naver.com`의 IP 주소를 DNS로 어떻게 찾나요?
 

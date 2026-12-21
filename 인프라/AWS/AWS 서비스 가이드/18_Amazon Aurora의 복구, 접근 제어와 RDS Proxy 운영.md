@@ -1,4 +1,4 @@
-# Aurora의 복구, 접근 제어, RDS Proxy 운영하기
+# Amazon Aurora의 복구, 접근 제어와 RDS Proxy 운영
 
 Amazon Aurora는 DB 인스턴스와 클러스터 스토리지를 분리한다. 애플리케이션은 Writer와 Reader의 연결 경로를 선택하고, 운영자는 복구할 시점과 환경에 따라 백업, 스냅샷, 복제를 구분한다. RDS
 Proxy를 추가할 때는 DB 연결 재사용과 장애 전환 중 클라이언트 동작을 함께

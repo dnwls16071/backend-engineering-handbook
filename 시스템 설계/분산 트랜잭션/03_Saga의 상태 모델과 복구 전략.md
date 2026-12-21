@@ -1,4 +1,4 @@
-# Modeling Saga States and Recovery
+# Saga의 상태 모델과 복구 전략
 
 Saga의 구현에는 단계별 상태, 참가자 요청 키, 역방향 보상 또는 순방향 재개 규칙이 필요하다.
 

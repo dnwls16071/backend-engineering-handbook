@@ -1,4 +1,4 @@
-# UNION and UNION ALL in MySQL
+# MySQL의 UNION과 UNION ALL 비교
 
 `UNION`의 기본 동작인 `UNION DISTINCT`는 두 쿼리의 결과를 합쳐 선택한 열 전체가 같은 행을 한 번만 반환한다. `UNION ALL`은 각 입력 행을 그대로 이어 붙인다. 다음 예제에서는
 `(7, 'PAID')`가 한 번 나오고 `(7, 'REFUNDED')`도 남는다. 모든 연산자를 `UNION ALL`로 바꾸면 세 행이 나온다.

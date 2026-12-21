@@ -1,4 +1,4 @@
-# Running the Tracing Stack with Docker Compose
+# Docker Compose를 활용한 분산 추적 환경 구축
 
 Tempo, Collector, Grafana의 설정 파일 세 개와 아래 `compose.yaml`을 같은 실습 디렉터리에 저장한다. 애플리케이션은 호스트에서 실행하며
 Grafana, Collector, Tempo는 컨테이너에

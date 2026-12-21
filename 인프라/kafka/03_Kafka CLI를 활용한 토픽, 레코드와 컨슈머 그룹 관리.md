@@ -1,4 +1,4 @@
-# Managing Kafka Topics, Records, and Consumer Groups with the CLI
+# Kafka CLI를 활용한 토픽, 레코드와 컨슈머 그룹 관리
 
 Kafka 4.3.2 CLI로 토픽을 만들고 설정을 확인한 뒤, 레코드를 발행·소비하고 소비자 그룹의 오프셋을 조회한다. 브로커와 CLI는
 모두 Docker Compose 환경을 사용한다.

@@ -1,4 +1,4 @@
-# Redis Key Management and Data Persistence
+# Redis 키 관리와 데이터 영속성
 
 운영 중 Redis 키를 분류하고 찾는 방법과, 서버가 재시작할 때 메모리 데이터를 복구하는 방법을 정리한다. 영속화는 RDB, AOF, 두 방식의 병행이라는 세 가지 구성으로 살펴본다.
 

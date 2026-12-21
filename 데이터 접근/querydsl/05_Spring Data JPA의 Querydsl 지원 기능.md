@@ -1,4 +1,4 @@
-# Built-In Querydsl Support in Spring Data JPA
+# Spring Data JPA의 Querydsl 지원 기능
 
 Spring Data JPA는 Querydsl 조건을 받는 리포지토리 인터페이스와 웹 바인딩 도구를 제공한다. 요청 조건만 달라지는 엔티티 조회에는 이 기능을 사용할 수 있다. 조회 대상, 조인, DTO, 집계 쿼리
 구조까지 제어해야 하는 경우에는 리포지토리 프래그먼트에서 `JPAQueryFactory`로 직접 작성할 수 있다.

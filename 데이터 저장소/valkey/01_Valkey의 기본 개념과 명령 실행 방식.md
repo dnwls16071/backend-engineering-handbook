@@ -1,4 +1,4 @@
-# Valkey Fundamentals and Command Execution
+# Valkey의 기본 개념과 명령 실행 방식
 
 Valkey는 문자열뿐 아니라 해시, 리스트, 정렬 집합, 스트림 등을 메모리에서 다루는 키-값 저장소다. Linux Foundation 산하에서 Redis OSS 7.2.4를 기반으로 시작했다. 기존 Redis
 명령과 RESP 프로토콜 경험을 활용할 수 있으며, 신규 명령·설정·모듈·영속 파일의 호환 범위는 출발 버전과 도착 버전별로

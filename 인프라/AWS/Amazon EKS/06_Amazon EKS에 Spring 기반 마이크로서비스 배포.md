@@ -1,4 +1,4 @@
-# Deploying Spring Microservices on Amazon EKS
+# Amazon EKS에 Spring 기반 마이크로서비스 배포
 
 ## 1. 로컬 환경과 EKS의 서비스 주소
 

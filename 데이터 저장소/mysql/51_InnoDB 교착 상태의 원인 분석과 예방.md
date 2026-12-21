@@ -1,4 +1,4 @@
-# InnoDB Deadlock Diagnosis and Prevention
+# InnoDB 교착 상태의 원인 분석과 예방
 
 InnoDB가 기록한 대기 관계를 읽고, 여러 경로에서 같은 자원을 다른 순서로 획득하는 문제를 찾는다. 실습 SQL은 폐기 가능한 MySQL 8.4 데이터베이스에서 실행한다.
 

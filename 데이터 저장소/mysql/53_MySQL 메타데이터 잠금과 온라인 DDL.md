@@ -1,4 +1,4 @@
-# MySQL Metadata Locks and Online DDL
+# MySQL 메타데이터 잠금과 온라인 DDL
 
 MySQL 8.4에서 테이블 정의를 보호하는 메타데이터 락의 대기 줄을 읽는다. 배포용 연결에 짧은 대기 한도와 명시적인 DDL 알고리즘을 적용한 뒤 실행한다.
 

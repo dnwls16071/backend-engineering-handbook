@@ -1,4 +1,4 @@
-# Locking Reads with NOWAIT and SKIP LOCKED
+# NOWAIT와 SKIP LOCKED를 활용한 잠금 읽기
 
 MySQL 8.4의 InnoDB 잠금 조회는 충돌하는 행 잠금을 기본적으로 기다린다. `NOWAIT`는 충돌 시 즉시 오류 `3572` (`ER_LOCK_NOWAIT`)를 반환하고, `SKIP LOCKED`는 잠긴
 행을 결과에서 건너뛴다. 두 옵션은 `FOR UPDATE` 또는 `FOR SHARE` 뒤에 쓰며, `OF`로 잠글 테이블을 지정하면 `OF` 목록 뒤에 쓴다. 잠금 절은 `ORDER BY`와 `LIMIT` 뒤에

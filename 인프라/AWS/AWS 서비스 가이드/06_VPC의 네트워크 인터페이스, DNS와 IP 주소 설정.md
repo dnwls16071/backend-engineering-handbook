@@ -1,4 +1,4 @@
-# VPC의 네트워크 인터페이스, DNS, 주소 설정
+# VPC의 네트워크 인터페이스, DNS와 IP 주소 설정
 
 ## 1. Elastic Network Interface(ENI)
 

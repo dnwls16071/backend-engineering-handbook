@@ -1,4 +1,4 @@
-# Valkey Cluster Sharding and Redis Migration
+# Valkey 클러스터 샤딩과 Redis 마이그레이션
 
 Valkey Cluster는 키를 여러 프라이머리에 분산하고, 각 프라이머리의 레플리카를 둬 샤드 단위 장애에 대응한다. 운영에서는 슬롯 수와 함께 실제 키의 분포, 트래픽, 레플리카의 장애 도메인을 확인한다.
 

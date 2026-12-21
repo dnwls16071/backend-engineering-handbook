@@ -1,4 +1,4 @@
-# Automating MySQL Slow Query Detection with a CMDB
+# CMDB를 활용한 MySQL 슬로 쿼리 탐지 자동화
 
 MySQL 8.4의 지문 집계에서 일정 구간의 총 실행 시간을 계산하고, CMDB의 서비스·담당 팀 정보로 탐지 결과를 전달한다. 실습에서는 티켓 후보와 대시보드의 입력값까지만 조회한다.
 

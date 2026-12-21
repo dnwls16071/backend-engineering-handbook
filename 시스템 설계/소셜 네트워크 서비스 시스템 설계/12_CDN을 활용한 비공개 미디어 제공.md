@@ -1,4 +1,4 @@
-# Serving Private Media through a CDN
+# CDN을 활용한 비공개 미디어 제공
 
 비공개 미디어 조회는 애플리케이션의 게시글 접근 판단과 CDN의 전송으로 나눈다. 이 설계의 CDN은 서명 기반 뷰어 접근 제어와 비공개 원본 경로를 사용한다. 운영 구성 예시로 Amazon CloudFront와
 Amazon S3를

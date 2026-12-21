@@ -1,4 +1,4 @@
-# Building Spring AI Chat APIs with OpenAI and Ollama
+# OpenAI와 Ollama를 연동한 Spring AI 채팅 API 구현
 
 같은 REST 계약으로 OpenAI와 Ollama에 연결한다. 실습 기준은 Java 17, Spring Boot 4.1.0, Spring AI 2.0.2다. 애플리케이션은 호스트에서 실행하고 로컬 Ollama는
 Docker로 실행한다.

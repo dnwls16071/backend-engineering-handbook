@@ -1,4 +1,4 @@
-# Locking Reads with SKIP LOCKED
+# SKIP LOCKED를 활용한 잠금 읽기
 
 `SELECT ... FOR UPDATE SKIP LOCKED`는 다른 트랜잭션에 잠긴 행을 기다리지 않고 건너뛰어 잠글 수 있는 행을 반환한다. 여러 워커가 하나의 작업 큐를 읽을 때 서로 다른 작업을 선점하는 데
 쓸 수 있다. 정렬 앞쪽의 작업이 잠겨 있으면 뒤쪽 작업을 먼저 가져갈 수 있으므로 엄격한 FIFO 처리는 별도로 설계한다.

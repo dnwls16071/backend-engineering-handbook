@@ -1,4 +1,4 @@
-# Jenkins·Argo CD 알림, 권한, 감사와 장애 진단
+# Jenkins와 Argo CD의 배포 알림, 권한 관리, 감사와 장애 진단
 
 ## 1. Jenkins 알림과 Argo CD Notifications
 

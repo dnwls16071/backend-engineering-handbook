@@ -1,4 +1,4 @@
-# Managing GraphQL Errors and Codes
+# GraphQL 오류 처리와 오류 코드 설계
 
 GraphQL 응답의 errors에는 메시지와 선택적으로 path·extensions를 둘 수 있다. 클라이언트가 분기할 업무 코드는 사람이 읽는 메시지와
 분리한다.

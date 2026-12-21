@@ -1,4 +1,4 @@
-# Spring Batch Item Writers and Output
+# ItemWriter를 활용한 데이터 쓰기와 출력 관리
 
 ## 1. 청크에서 출력 항목 받기
 

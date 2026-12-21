@@ -1,4 +1,4 @@
-# Ingesting ksqlDB Data with Kafka Connect and Datagen
+# Kafka Connect와 Datagen을 활용한 ksqlDB 실습 데이터 수집
 
 Datagen 소스 커넥터가 테스트용 클릭 이벤트를 Kafka에 발행하고, ksqlDB는 이 토픽을 스트림으로 읽는다. `CREATE SOURCE CONNECTOR`는 Connect 워커에 커넥터를 등록한다.
 `CREATE STREAM`은 토픽의 키와 값을 SQL에서 읽을 수 있도록 선언한다. 커넥터와 스트림은 각각 등록한다.

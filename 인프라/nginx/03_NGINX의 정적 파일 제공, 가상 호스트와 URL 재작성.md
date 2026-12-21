@@ -1,4 +1,4 @@
-# NGINX Static Files, Virtual Hosts, and URL Rewriting
+# NGINX의 정적 파일 제공, 가상 호스트와 URL 재작성
 
 NGINX가 요청을 처리할 때 어느 `server`를 고르는지, 선택한 URI를 파일 경로로 어떻게 바꾸는지, 클라이언트를 다른 URL로 보낼지 내부에서 경로만 바꿀지를 정리한다.
 

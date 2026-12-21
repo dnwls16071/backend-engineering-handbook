@@ -1,4 +1,4 @@
-# JPA Relationship Mappings and Ownership
+# JPA 연관관계 매핑과 연관관계의 주인
 
 Jakarta Persistence 3.1에서 연관관계의 주인은 외래 키나 조인 테이블을 갱신할 쪽을 정한다. 객체에서 양쪽을 탐색할 수 있는지, 저장과 삭제를 전파할지, 언제 읽을지는 별도로 설정한다. 예제는
 Hibernate ORM 6.6과 PostgreSQL 18을 기준으로

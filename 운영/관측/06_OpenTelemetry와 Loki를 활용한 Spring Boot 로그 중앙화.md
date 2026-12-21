@@ -1,4 +1,4 @@
-# Centralizing Spring Boot Logs with OpenTelemetry and Loki
+# OpenTelemetry와 Loki를 활용한 Spring Boot 로그 중앙화
 
 ## 1. Pod 로그를 Loki에서 한곳에 조회한다
 

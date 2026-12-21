@@ -1,4 +1,4 @@
-# Comparing Chroma with Other Vector Stores
+# Chroma와 다른 벡터 저장소의 비교
 
 벡터 저장소는 유사도 검색 기능 외에 정본과의 거리, 필터·검색 방식, 운영 비용이 다르다. 같은 벡터·필터·질의로
 비교한다.

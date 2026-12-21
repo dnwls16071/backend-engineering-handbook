@@ -1,4 +1,4 @@
-# Building a Token Dashboard with Prometheus and Grafana
+# Prometheus와 Grafana를 활용한 토큰 사용량 대시보드 구축
 
 Spring Boot 앱이 모델 호출 지표를 노출하면 Prometheus가 주기적으로 읽고 Grafana가 그래프로 보여 준다. Docker Compose에서 Prometheus는 `app:8080`,
 Grafana는 `prometheus:9090`으로 연결된다. 호스트에서는 루프백으로 테스트 API와 대시보드를 연다.

@@ -1,4 +1,4 @@
-# Reducing Database Write Load with Redis Lists
+# Redis List를 활용한 데이터베이스 쓰기 부하 완화
 
 좋아요 요청이 몰릴 때 요청마다 DB에 접속해서 같은 게시물의 카운터를 갱신하면 쓰기 트랜잭션과 행 경합이 늘어난다. Redis List에 좋아요 추가 이벤트를 모으고, 워커가 배치 단위로 DB에 반영하면 요청
 경로와 DB 쓰기를 분리할 수 있다. 아래 예제는 Redis 6.2 이상 단일 인스턴스와 실습용 PostgreSQL을 사용한다.

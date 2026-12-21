@@ -1,4 +1,4 @@
-# Querydsl JPA Fundamentals
+# Querydsl JPA의 기본 문법
 
 Querydsl JPA는 자바 표현식으로 JPQL 쿼리를 구성한다. 생성된 Q 타입으로 필드와 값의 자료형을 확인할 수 있고, 같은 조건을 여러 쿼리에서 재사용할 수 있다. 실행 시에는 JPA 구현체가 JPQL을
 SQL로 번역한다.

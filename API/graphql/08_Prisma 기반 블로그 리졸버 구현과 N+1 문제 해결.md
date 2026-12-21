@@ -1,4 +1,4 @@
-# Implementing Prisma Blog Resolvers and Avoiding N+1
+# Prisma 기반 블로그 리졸버 구현과 N+1 문제 해결
 
 게시글을 조회한 뒤 각 작성자를 독립 쿼리로 가져오면 목록 크기에 따라 DB 호출이 늘어난다. 필드 요구가 고정이면 include, 선택에 따라 달라지면 요청별 로더를
 고려한다.

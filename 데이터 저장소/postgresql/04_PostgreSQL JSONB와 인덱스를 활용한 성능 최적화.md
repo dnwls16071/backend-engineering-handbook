@@ -1,4 +1,4 @@
-# PostgreSQL JSONB, Indexing, and Performance Tuning
+# PostgreSQL JSONB와 인덱스를 활용한 성능 최적화
 
 이 문서는 결제 이벤트 20만 건을 생성해 `jsonb` 조건과 계좌별 최신 조회를 예로 든다. 쿼리의 연산자와 정렬 순서에 맞춰 인덱스를 선택하고, 실행 계획과 운영 지표로 실제 효과를 판단한다. 실습에 사용할
 테이블과 데이터를 새로 만든다.

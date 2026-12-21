@@ -1,4 +1,4 @@
-# Testing Kotlin Coroutines with JUnit 5 and Virtual Time
+# JUnit 5와 가상 시간을 활용한 코루틴 테스트
 
 코루틴 단위 테스트에서는 외부 조회를 테스트 더블로 바꾸고, 대기와 재개 시점을 가상 시간으로 제어한다. 결과값뿐 아니라 작업이 언제 시작하고 언제 완료되는지도 검증할 수 있다. 실습은 Java 17, JUnit
 5.12.2, `kotlinx-coroutines-test` 1.10.2를 사용한다.
@@ -207,7 +207,7 @@ UI 코드가 `Dispatchers.Main`을 직접 사용한다면 테스트에서 `Dispa
 >
 > 문서** [Kotlin · Kotlin/JVM에서 JUnit 사용하기](https://kotlinlang.org/docs/jvm-test-using-junit.html) · [JUnit 5 · Gradle에서 테스트 실행](https://docs.junit.org/5.12.2/user-guide/#running-tests-build-gradle) · [kotlinx.coroutines · 테스트 라이브러리](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/) · [Kotlin ·
 >
-`kotlin.test`](https://kotlinlang.org/api/core/kotlin-test/kotlin.test/) · [kotlinx.coroutines · 테스트 디스패처와 스케줄러](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/) · [kotlinx.coroutines ·
+> `kotlin.test`](https://kotlinlang.org/api/core/kotlin-test/kotlin.test/) · [kotlinx.coroutines · 테스트 디스패처와 스케줄러](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/) · [kotlinx.coroutines ·
 >
 `runTest`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/kotlinx.coroutines.test/run-test.html) · [kotlinx.coroutines ·
 >

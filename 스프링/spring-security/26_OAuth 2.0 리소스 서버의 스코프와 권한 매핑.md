@@ -1,4 +1,4 @@
-# OAuth 2.0 Resource Server Scopes and Authorities
+# OAuth 2.0 리소스 서버의 스코프와 권한 매핑
 
 ## 1. 토큰의 범위를 Spring 권한으로 매핑하기
 

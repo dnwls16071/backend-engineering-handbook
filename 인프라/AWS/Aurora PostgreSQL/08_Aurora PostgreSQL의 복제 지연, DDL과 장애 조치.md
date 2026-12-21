@@ -1,4 +1,4 @@
-# Aurora PostgreSQL Replica Lag, DDL, and Failover
+# Aurora PostgreSQL의 복제 지연, DDL과 장애 조치
 
 복제 지연이 주문 직후 조회에 미치는 영향을 확인하고, 배치와 DDL이 이벤트 트래픽을 막는 경로를 찾는다. 장애 전환 후에는 연결과 요청 결과를 각각 확인한다.
 

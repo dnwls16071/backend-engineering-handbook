@@ -1,4 +1,4 @@
-# Spring MVC Bean Validation
+# 스프링 MVC에서의 Bean Validation 활용
 
 ## 1. 요청 DTO에 제약 선언하기
 

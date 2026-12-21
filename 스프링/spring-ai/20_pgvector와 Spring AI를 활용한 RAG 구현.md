@@ -1,4 +1,4 @@
-# Building Spring AI RAG with pgvector
+# pgvector와 Spring AI를 활용한 RAG 구현
 
 적재는 문서의 버전이 바뀔 때 실행하고, 질의는 사용자가 질문할 때 실행한다. 두 흐름은 같은 임베딩 모델과 벡터 저장소를 사용한다.
 

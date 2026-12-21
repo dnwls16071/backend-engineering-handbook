@@ -1,4 +1,4 @@
-# Writing JUnit Jupiter Tests
+# JUnit Jupiter를 활용한 테스트 작성
 
 JUnit Jupiter에서 @Test로 검사 메서드를 지정하고 Assertions로 동작을 단언한다. 기대값과 실제값의 순서는 assertEquals(expected, actual)
 이다.

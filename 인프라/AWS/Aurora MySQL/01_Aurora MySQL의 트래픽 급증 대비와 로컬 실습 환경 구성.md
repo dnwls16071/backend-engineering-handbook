@@ -1,4 +1,4 @@
-# Aurora MySQL Event Readiness and Local Lab Setup
+# Aurora MySQL의 트래픽 급증 대비와 로컬 실습 환경 구성
 
 Aurora MySQL에서 쿠폰·주문 이벤트의 응답 지연, 실패율, 데이터 정합성을 함께 판단한다. SQL 실습은 격리된 MySQL 8.4로 수행한다. 운영 환경에서는 Aurora MySQL 8.4와 MySQL
 8.0 호환인 Aurora MySQL 버전 3의 차이를 확인한다.

@@ -1,4 +1,4 @@
-# SQL Logical Query Processing Order
+# SQL 쿼리의 논리적 처리 순서
 
 ## 1. 행을 만든 뒤 필터링하고 집계한다
 
@@ -57,6 +57,6 @@ LIMIT 1 OFFSET 1;
 >
 > `SELECT`](https://www.postgresql.org/docs/18/sql-select.html) · [PostgreSQL 테이블 표현식](https://www.postgresql.org/docs/18/queries-table-expressions.html) · [PostgreSQL
 >
-`SELECT`의 출력식 평가](https://www.postgresql.org/docs/18/sql-select.html#SQL-SELECT-LIST) · [PostgreSQL 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 윈도 함수 평가 범위](https://www.postgresql.org/docs/18/tutorial-window.html) · [PostgreSQL 별칭과
+> `SELECT`의 출력식 평가](https://www.postgresql.org/docs/18/sql-select.html#SQL-SELECT-LIST) · [PostgreSQL 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 윈도 함수 평가 범위](https://www.postgresql.org/docs/18/tutorial-window.html) · [PostgreSQL 별칭과
 >
 `SELECT` 목록](https://www.postgresql.org/docs/18/sql-select.html#SQL-SELECT-LIST) · [PostgreSQL 집합 연산](https://www.postgresql.org/docs/18/queries-union.html) · [PostgreSQL 최종 정렬 규칙](https://www.postgresql.org/docs/18/queries-order.html)

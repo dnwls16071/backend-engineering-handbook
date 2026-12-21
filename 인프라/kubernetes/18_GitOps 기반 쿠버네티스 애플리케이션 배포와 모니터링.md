@@ -1,4 +1,4 @@
-# Deploying and Monitoring Kubernetes Applications with GitOps
+# GitOps 기반 쿠버네티스 애플리케이션 배포와 모니터링
 
 Ingress로 요청을 서비스에 연결하고, Helm으로 매니페스트를 패키징한다. Prometheus와 Grafana에서 상태를 확인한 뒤, Argo CD가 공개 Git 저장소의 원하는 상태를 클러스터에 적용하도록
 구성한다. 명령은 Argo CD가 설치된 **로컬 실습 클러스터**를 대상으로 한다. 실습 컨텍스트가 `kind-ops-lab`인 경우 아래처럼

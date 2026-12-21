@@ -1,4 +1,4 @@
-# Collector Receivers and OTLP Ingestion
+# OpenTelemetry Collector의 리시버와 OTLP 데이터 수집
 
 Receiver는 외부에서 보낸 텔레메트리를 받거나 지원하는 소스로부터 가져와 신호별 파이프라인에 전달한다. 실습은 애플리케이션이 전송하는 OTLP/HTTP Trace를
 받는다.

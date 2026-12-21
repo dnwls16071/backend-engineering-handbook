@@ -1,4 +1,4 @@
-# Docker Compose로 쇼핑몰 배포하기
+# Docker Compose를 활용한 쇼핑몰 서비스 배포
 
 ## 1. 배포 이미지와 실행 환경
 

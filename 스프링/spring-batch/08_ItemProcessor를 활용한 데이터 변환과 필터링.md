@@ -1,4 +1,4 @@
-# Spring Batch Item Processing and Filtering
+# ItemProcessor를 활용한 데이터 변환과 필터링
 
 ## 1. 입력을 출력 모델로 변환하기
 

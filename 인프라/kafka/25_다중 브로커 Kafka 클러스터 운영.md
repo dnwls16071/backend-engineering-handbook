@@ -1,4 +1,4 @@
-# Operating a Multi-Broker Kafka Cluster
+# 다중 브로커 Kafka 클러스터 운영
 
 Kafka 4.3.2의 3노드 KRaft 클러스터에서 컨트롤러 쿼럼과 파티션 복제를 각각 관찰한다. 브로커 한 대를 중지하고 리더가 바뀐 뒤에도 생산과 소비가 이어지는지
 확인한다.

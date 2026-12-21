@@ -1,4 +1,4 @@
-# Building a Kafka-Backed Popular Posts Projection
+# Kafka 기반 인기 게시글 집계와 조회 모델 구축
 
 인기글은 게시판별로 정렬된 별도 읽기 모델에서 조회한다. 로컬 실습은 Kafka에 게시물 변경 알림을 보내고, MySQL에 게시글 내용과 좋아요·댓글의 현재 수를 투영한다.
 

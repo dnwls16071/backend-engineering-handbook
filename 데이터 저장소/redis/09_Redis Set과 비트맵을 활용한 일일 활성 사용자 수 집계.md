@@ -1,4 +1,4 @@
-# Counting Daily Active Users with Redis Sets and Bitmaps
+# Redis Set과 비트맵을 활용한 일일 활성 사용자 수 집계
 
 DAU(Daily Active Users)는 서비스가 정한 날짜에 한 번 이상 방문한 고유 사용자 수다. 예제는 인증된 사용자의 방문을 기준으로 한다. 같은 사용자가 같은 날 여러 번 방문해도 한 명으로 센다.
 Redis Set과 Bitmap에 동일한 방문을 기록해 결과와 저장 방식의 차이를 비교한다.

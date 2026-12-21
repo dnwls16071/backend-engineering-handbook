@@ -1,4 +1,4 @@
-# Redis Messaging and Command Execution Patterns
+# Redis 메시징과 명령 실행 패턴
 
 Pub/Sub과 Streams는 처리할 일을 여러 서비스에 전달하는 방식이다. 트랜잭션, Pipeline, Lua는 Redis 명령을 어떤 순서와 경계에서 실행할지 정하는 방식이다. 주문 알림, 명령의 실행 오류,
 선착순 신청과 주문 이벤트 재처리로 각 동작을 확인한다. 명령은 비어 있는 실습용 Redis에 연결해 실행한다.

@@ -1,4 +1,4 @@
-# Persisting Orders with JPA
+# JPA를 활용한 주문 저장
 
 Order 저장 어댑터는 영속성 컨텍스트와 트랜잭션을 사용해 주문을 기록한다. 엔터티가 관리 상태가 되는 시점과 INSERT가 실행되는 시점을
 구분한다.

@@ -1,4 +1,4 @@
-# Spring Data JPA Repositories and Queries
+# Spring Data JPA의 리포지토리와 쿼리 작성
 
 ## 1. 저장소 인터페이스로 공통 CRUD 사용하기
 

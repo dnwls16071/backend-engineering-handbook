@@ -1,4 +1,4 @@
-# Spring Batch Item Readers and Checkpoints
+# ItemReader를 활용한 데이터 읽기와 체크포인트 관리
 
 ## 1. 입력 형식에 맞는 리더 고르기
 

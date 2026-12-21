@@ -1,4 +1,4 @@
-# Entity-Attribute-Value Modeling
+# EAV 모델을 활용한 가변 속성 설계
 
 EAV는 가변 속성을 엔티티와 속성 정의를 참조하는 값 행으로 저장하는 모델이다. 상품명과 같은 공통 정보는 상품 테이블에 두고, 진열 카테고리마다 달라지는 규격은 필요한 상품에만 값 행을 추가할 수
 있다. [Dinu와 Nadkarni의 EAV 모델링 지침](https://pmc.ncbi.nlm.nih.gov/articles/PMC2110957/)

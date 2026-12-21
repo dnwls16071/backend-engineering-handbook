@@ -1,4 +1,4 @@
-# SQL Join Types and LATERAL Queries
+# SQL 조인의 종류와 LATERAL 쿼리
 
 조인 유형에 따라 일치하는 행의 조합, 보존되는 행, 결과의 행 수가 달라진다. 실습은 PostgreSQL 18에서 SQL 블록을 같은 세션으로 순서대로 실행한다.
 

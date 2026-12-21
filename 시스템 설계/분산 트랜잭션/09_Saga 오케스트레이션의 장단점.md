@@ -1,4 +1,4 @@
-# Evaluating Orchestration Trade-Offs
+# Saga 오케스트레이션의 장단점
 
 오케스트레이션은 단계와 실패 분기를 한 곳에서 읽을 수 있게 하지만, 조정 상태와 복구 작업이 추가된다.
 

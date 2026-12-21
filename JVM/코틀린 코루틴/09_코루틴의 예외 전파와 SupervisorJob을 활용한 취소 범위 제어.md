@@ -1,4 +1,4 @@
-# Kotlin Coroutine Exception Handling: Propagation, Supervision, and Cancellation
+# 코루틴의 예외 전파와 SupervisorJob을 활용한 취소 범위 제어
 
 코루틴에서 예외를 처리할 위치는 실패를 어디까지 전달해야 하는지에 따라 달라진다. 함께 성공해야 하는 작업은 실패를 공유하고, 일부 결과만 있어도 되는 작업은 자식의 실패를 격리한다. 예제는 Java
 17과 `kotlinx-coroutines-core` 1.10.2 설정을 사용한다.
@@ -169,7 +169,7 @@ fun main() = runBlocking {
 >
 > `coroutineScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html) · [kotlinx.coroutines ·
 >
-`supervisorScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/supervisor-scope.html) · [kotlinx.coroutines ·
+> `supervisorScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/supervisor-scope.html) · [kotlinx.coroutines ·
 >
 `SupervisorJob`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-supervisor-job.html) · [Kotlin coroutineScope](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html) · [Kotlin supervisorScope](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/supervisor-scope.html) · [Kotlin CoroutineExceptionHandler](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-exception-handler/) · [Kotlin async](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/async.html) · [kotlinx.coroutines ·
 >

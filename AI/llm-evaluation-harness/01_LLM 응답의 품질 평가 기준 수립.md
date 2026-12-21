@@ -1,4 +1,4 @@
-# Defining Quality for LLM Evaluations
+# LLM 응답의 품질 평가 기준 수립
 
 평가할 대상을 업무 단위로 정한다. 예로 업무 위키 질문에 정책과 근거를 제시하고, 자료가 부족하면 답변을 보류하는 시스템을
 다룬다. [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [Liu et al. · G-Eval](https://arxiv.org/abs/2303.16634)

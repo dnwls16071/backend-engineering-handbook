@@ -1,4 +1,4 @@
-# Controlling Kotlin Coroutines with Job
+# Job을 활용한 코루틴 실행과 취소 제어
 
 `Job`으로 코루틴을 언제 시작하고, 어느 작업이 끝날 때까지 기다리며, 언제 취소할지 정할 수 있다. 취소를 요청한 시점과 정리가 끝난 시점은 다를 수 있다. 예제는 Java 17과
 `kotlinx-coroutines-core` 1.10.2 설정을 사용한다.
@@ -192,7 +192,7 @@ fun main() = runBlocking {
 >
 > `Job.join`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-job/join.html) · [kotlinx.coroutines ·
 >
-`joinAll`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/join-all.html) · [kotlinx.coroutines ·
+> `joinAll`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/join-all.html) · [kotlinx.coroutines ·
 >
 `CoroutineStart.LAZY`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-coroutine-start/-l-a-z-y/) · [kotlinx.coroutines ·
 >

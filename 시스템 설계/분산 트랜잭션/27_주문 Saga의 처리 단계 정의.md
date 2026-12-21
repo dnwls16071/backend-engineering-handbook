@@ -1,4 +1,4 @@
-# Defining an Order Saga
+# 주문 Saga의 처리 단계 정의
 
 실습의 성공 경로는 재고 차감, 포인트 차감, 주문 생성이다. 각 업무 변경은 해당 서비스의 로컬 트랜잭션에서
 커밋한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)

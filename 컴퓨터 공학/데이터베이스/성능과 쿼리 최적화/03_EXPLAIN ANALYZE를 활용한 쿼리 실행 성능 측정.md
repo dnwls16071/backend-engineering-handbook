@@ -1,4 +1,4 @@
-# Measuring Query Execution with EXPLAIN ANALYZE
+# EXPLAIN ANALYZE를 활용한 쿼리 실행 성능 측정
 
 실행 계획의 추정치가 틀리면 옵티마이저가 비효율적인 접근 경로를 고를 수 있다. MySQL 8.4의 `EXPLAIN ANALYZE`는 쿼리를 실행하고, TREE 형식에서 연산자별 추정치와 측정치를 함께 보여 준다.
 조회라도 처리량이 클 수 있으므로 먼저 일반 `EXPLAIN`으로 범위를 확인한다.

@@ -1,4 +1,4 @@
-# PostgreSQL Sorting, Aggregation, and JOIN Patterns
+# PostgreSQL 정렬·집계·조인 패턴
 
 고객·계좌·거래 내역을 예로 들어 정렬과 페이징, 시간대별 월간 집계, PK와 FK로 연결된 테이블의 JOIN을 정리한다. SQL 블록은 실습 데이터베이스에서 위에서부터 순서대로 실행할 수 있다.
 

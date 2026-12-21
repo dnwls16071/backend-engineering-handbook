@@ -1,4 +1,4 @@
-# Orchestrating Event-Driven Work with Temporal
+# Temporal 기반 이벤트 처리 오케스트레이션
 
 Kafka가 주문 사실을 전달하면 Temporal이 수신 이후의 단계·시도·타이머를 기록하고 재개한다. 단계의 DB나 HTTP 부수 효과는 Activity에서
 실행한다.

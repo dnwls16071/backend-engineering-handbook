@@ -1,4 +1,4 @@
-# Publishing Ticket Events with Kafka and Outbox
+# Kafka와 아웃박스를 활용한 예매 이벤트 발행
 
 티켓 확정은 PostgreSQL 커밋으로 완료된다. 예매 상태와 `TicketConfirmed` Outbox 행은 같은 트랜잭션에서 커밋하고, Kafka 발행과 알림은 나중에 실행한다. 알림을 기다리는 동안 확정
 주문은 조회할 수

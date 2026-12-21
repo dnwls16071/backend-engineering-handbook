@@ -1,4 +1,4 @@
-# Database Column Types and JPA Mappings
+# 데이터베이스 컬럼 타입 선택과 JPA 매핑
 
 컬럼 타입을 정할 때 값의 범위, 정밀도, `NULL`의 의미와 검색 방식을 확인한다. SQL 예시는 PostgreSQL 17을 사용하며, Java 예시는 Spring Boot 3.5, Spring Data JPA
 3.5, Hibernate ORM 6.6과 Jakarta Persistence 3.1을 기준으로
@@ -93,7 +93,7 @@ private Map<String, String> metadata;
 >
 > 문서** [PostgreSQL 데이터 타입](https://www.postgresql.org/docs/17/datatype.html) · [Spring Boot 3.5 의존성 버전](https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html) · [PostgreSQL 숫자 타입](https://www.postgresql.org/docs/17/datatype-numeric.html) · [문자 타입](https://www.postgresql.org/docs/17/datatype-character.html) · [페이지 레이아웃](https://www.postgresql.org/docs/17/storage-page-layout.html) · [PostgreSQL
 >
-`numeric` 규칙](https://www.postgresql.org/docs/17/datatype-numeric.html#DATATYPE-NUMERIC-DECIMAL) · [Jakarta Persistence
+> `numeric` 규칙](https://www.postgresql.org/docs/17/datatype-numeric.html#DATATYPE-NUMERIC-DECIMAL) · [Jakarta Persistence
 >
 `@Column`](https://jakarta.ee/specifications/persistence/3.1/apidocs/jakarta.persistence/jakarta/persistence/column) · [PostgreSQL 날짜·시간 타입](https://www.postgresql.org/docs/17/datatype-datetime.html) · [Hibernate 시간대 저장](https://docs.hibernate.org/orm/6.6/userguide/html_single/#basic-datetime-timezone) · [PostgreSQL 외래 키](https://www.postgresql.org/docs/17/ddl-constraints.html#DDL-CONSTRAINTS-FK) · [PostgreSQL 타입 목록](https://www.postgresql.org/docs/17/datatype.html) · [PostgreSQL JSON 타입과 인덱스](https://www.postgresql.org/docs/17/datatype-json.html) · [Jakarta Persistence
 >

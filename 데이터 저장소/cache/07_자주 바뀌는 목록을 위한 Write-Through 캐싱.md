@@ -1,4 +1,4 @@
-# Write-Through Caching for Dynamic Lists
+# 자주 바뀌는 목록을 위한 Write-Through 캐싱
 
 Write-Through는 데이터의 생성·수정·삭제 시점에 원본 저장소와 캐시를 함께 갱신한다. 변경 직후 조회되는 데이터는 이미 캐시에 있을 가능성이 높아진다. 최신 항목을 자주 조회하는 목록에 이 방식을 적용할
 수 있다.

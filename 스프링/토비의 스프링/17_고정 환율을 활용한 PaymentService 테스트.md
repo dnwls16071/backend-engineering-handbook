@@ -1,4 +1,4 @@
-# Testing PaymentService with a Fixed Exchange Rate
+# 고정 환율을 활용한 PaymentService 테스트
 
 PaymentService의 계산 규칙을 검증할 때 고정 환율을 주입한다. 예제는 미화 2단위에 1단위당 1,300원의 환율을
 적용한다. [Martin Fowler · Dependency Injection](https://martinfowler.com/articles/injection.html) · [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html)

@@ -1,4 +1,4 @@
-# gRPC Performance and Operational Best Practices
+# gRPC 성능 최적화와 운영 전략
 
 gRPC 재고 서비스를 기준으로, 호출 지연을 측정하고 스트리밍 부하를 제어하는 방법을 정리한다. 이어서 여러 서버에
 호출을 분산하고, 배포 시 진행 중인 호출을 정리하는 방법을 다룬다.

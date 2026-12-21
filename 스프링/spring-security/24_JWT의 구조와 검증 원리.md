@@ -1,4 +1,4 @@
-# JWT Validation Fundamentals
+# JWT의 구조와 검증 원리
 
 ## 1. JWT 구조와 검증 API
 

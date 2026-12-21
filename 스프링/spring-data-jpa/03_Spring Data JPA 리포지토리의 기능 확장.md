@@ -1,4 +1,4 @@
-# Spring Data JPA Repository Extensions
+# Spring Data JPA 리포지토리의 기능 확장
 
 기본 리포지토리에 복합 조회를 추가할 때는 프래그먼트를 조합한다. 생성·수정 시각은 엔티티 감사 기능으로 관리하고, 웹 계층에서는 Spring Data가 제공하는 페이징 바인딩을 사용할 수 있다.
 

@@ -1,4 +1,4 @@
-# Aurora MySQL Locks, Deadlocks, Connection Pools, and Retries
+# Aurora MySQL의 잠금과 교착 상태, 커넥션 풀과 재시도 관리
 
 장기 트랜잭션과 커넥션 풀 대기, 데이터베이스 오류 뒤의 재시도를 같은 시간축에서 확인한다.
 

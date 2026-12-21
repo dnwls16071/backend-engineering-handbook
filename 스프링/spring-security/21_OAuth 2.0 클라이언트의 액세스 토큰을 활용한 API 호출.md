@@ -1,4 +1,4 @@
-# OAuth 2.0 Client and Authorized API Calls
+# OAuth 2.0 클라이언트의 액세스 토큰을 활용한 API 호출
 
 ## 1. 외부 API 호출에 승인된 클라이언트 사용하기
 

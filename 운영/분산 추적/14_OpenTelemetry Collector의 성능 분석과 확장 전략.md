@@ -1,4 +1,4 @@
-# Collector Performance and Scaling
+# OpenTelemetry Collector의 성능 분석과 확장 전략
 
 Collector를 확장할 때 수신 처리량뿐 아니라 큐 포화, Exporter 오류, CPU와 메모리를 함께 본다. 병목이 백엔드에 있다면 Collector 복제만으로 목적지 처리량을 늘리기
 어렵다.

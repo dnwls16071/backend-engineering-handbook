@@ -1,4 +1,4 @@
-# Advanced Kotlin Coroutines: Shared State, Start Options, and Continuations
+# 코루틴의 공유 상태 관리와 시작 옵션 및 Continuation
 
 여러 코루틴이 같은 값을 갱신할 때는 스레드 수와 중단 지점을 함께 고려해야 한다. 공유 상태의 보호 방법을 비교한 뒤 코루틴의 시작 옵션, `Dispatchers.Unconfined`, `Continuation`
 으로 재개되는 과정을 살펴본다. 예제는 Java 17과 `kotlinx-coroutines-core` 1.10.2 설정을 사용한다.
@@ -232,7 +232,7 @@ fun main() {
 >
 > 문서** [Kotlin · 공유 가변 상태와 동시성](https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html) · [kotlinx.coroutines ·
 >
-`Mutex`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.sync/-mutex/) · [kotlinx.coroutines ·
+> `Mutex`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.sync/-mutex/) · [kotlinx.coroutines ·
 >
 `withLock`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.sync/with-lock.html) · [Java 17 ·
 >

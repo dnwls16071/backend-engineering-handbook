@@ -1,4 +1,4 @@
-# Designing Rubrics for LLM Judges
+# LLM 평가자를 위한 채점 기준표 설계
 
 Judge는 사람이 정의한 평가 기준을 모델에 적용하는 방법이다. 판정마다 관찰할 증거와 실패 조건을
 정한다. [Liu et al. · G-Eval](https://arxiv.org/abs/2303.16634) · [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685)

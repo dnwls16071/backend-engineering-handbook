@@ -1,4 +1,4 @@
-# JPQL and Object-Oriented Queries
+# JPQL을 활용한 객체 지향 쿼리 작성
 
 JPQL은 엔티티 이름과 속성으로 조회를 표현한다. 실행 시 JPA 구현체가 매핑을 참고해 SQL로 바꾼다. 동적 조건이 많으면 Criteria API나 Querydsl을 사용하고, DB 고유 기능이 필요하면
 네이티브 SQL을 선택할 수 있다.

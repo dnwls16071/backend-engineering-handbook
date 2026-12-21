@@ -1,4 +1,4 @@
-# Hardening an Orchestrated Saga for Recovery
+# Saga 오케스트레이션의 장애 복구 설계
 
 요청 스레드의 메모리에만 흐름을 두면 재시작 중 참가자가 이미 커밋한 변경을 잃어버릴 수 있다. 단계와 재개 의도를 내구성 있게 저장한다.
 

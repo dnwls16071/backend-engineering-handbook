@@ -1,4 +1,4 @@
-# HTTP Headers, Content Negotiation, and Cookies
+# HTTP 헤더와 콘텐츠 협상 및 쿠키
 
 HTTP 헤더는 표현의 형식, 클라이언트의 선호, 메시지 전송 방식, 인증과 상태 관리에 필요한 정보를 전달한다. `Content-Type`처럼 콘텐츠를 해석하는 데 쓰이는 필드와 `Transfer-Encoding`
 처럼 HTTP/1.1 메시지 전송을 기술하는 필드는 역할이 다르다.

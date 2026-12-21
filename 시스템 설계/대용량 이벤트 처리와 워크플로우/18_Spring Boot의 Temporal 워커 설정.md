@@ -1,4 +1,4 @@
-# Configuring Temporal Workers in Spring Boot
+# Spring Boot의 Temporal 워커 설정
 
 Temporal 연결, WorkflowClient, WorkerFactory를 Spring 빈으로 구성한다. 서버 주소와 namespace는 환경을 통해 바꾸고, 리스너와 Worker가 같은 Task Queue
 이름을

@@ -1,4 +1,4 @@
-# Spring Authorization Server Domain Model
+# Spring Authorization Server의 도메인 모델
 
 ## 1. 클라이언트 등록과 발급 상태 구분하기
 

@@ -1,4 +1,4 @@
-# Agent Skills로 PRD 작성, Figma UI 분석, 작업 인수인계하기
+# 에이전트 스킬을 활용한 PRD 작성·Figma UI 분석·작업 인수인계
 
 ## 1. `PRD.md`에 제품 요구사항과 인수 조건을 적는다
 

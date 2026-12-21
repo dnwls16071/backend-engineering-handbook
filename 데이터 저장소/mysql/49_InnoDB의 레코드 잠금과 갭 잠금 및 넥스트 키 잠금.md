@@ -1,4 +1,4 @@
-# InnoDB Record, Gap, and Next-Key Locks
+# InnoDB의 레코드 잠금과 갭 잠금 및 넥스트 키 잠금
 
 MySQL 8.4 InnoDB에서 잠금 범위는 SQL 조건뿐 아니라 선택한 인덱스와 격리 수준에 따라 달라진다. 아래 예제는 별도의 실습 데이터베이스와 두 SQL 연결을 사용한다.
 

@@ -1,4 +1,4 @@
-# Using GraphQL Context for Authentication and Authorization
+# GraphQL 요청 컨텍스트를 활용한 인증과 인가
 
 Apollo의 요청 컨텍스트는 확인된 사용자와 요청마다 생성한 로더를 resolver에 전달한다. 실제로 읽거나 수정할 수 있는 리소스의 범위는 서비스 쿼리에서
 강제한다.

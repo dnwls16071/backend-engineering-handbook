@@ -1,4 +1,4 @@
-# Elasticsearch Indexing and Search Execution
+# Elasticsearch의 색인과 검색 처리 과정
 
 문서가 쓰기 요청을 받은 뒤 언제 ID로 보이고 언제 검색에 나타나는지 확인한다. 검색 단계에서는 매핑과 분석기가 어떤 일치 조건을 만드는지 살펴본다.
 

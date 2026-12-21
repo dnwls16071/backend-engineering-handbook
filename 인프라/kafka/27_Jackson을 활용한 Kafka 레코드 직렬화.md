@@ -1,4 +1,4 @@
-# Serializing Kafka Records with Jackson
+# Jackson을 활용한 Kafka 레코드 직렬화
 
 Kafka는 레코드의 키와 값을 바이트로 저장한다. `Customer`를 JSON 값으로 발행하려면 프로듀서의 `Serializer<Customer>`와 컨슈머의 `Deserializer<Customer>`가 같은
 형식으로 변환해야 한다. 예제는 Kafka 클라이언트 4.3.2와 Jackson Databind 2.21.7을 사용한다.

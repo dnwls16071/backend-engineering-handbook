@@ -1,4 +1,4 @@
-# Running a Lightweight Local Kafka Environment
+# 경량 로컬 Kafka 실습 환경 구성
 
 로컬에서는 Kafka 브로커와 KRaft 컨트롤러를 한 프로세스로 실행하고, 애플리케이션이 사용하는 토픽과 의존성만 추가한다. Kafka 브로커용 `compose.yaml`은 Apache Kafka 4.3.2 공식
 JVM

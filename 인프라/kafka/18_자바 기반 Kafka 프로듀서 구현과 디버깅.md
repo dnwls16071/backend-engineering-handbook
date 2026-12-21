@@ -1,4 +1,4 @@
-# Building and Debugging Java Kafka Producers
+# 자바 기반 Kafka 프로듀서 구현과 디버깅
 
 Java 17과 Kafka 클라이언트 4.3.2로 피자 주문을 발행한다. 주문 ID를 키로 사용해 같은 주문의 상태 변경이 같은 파티션에 기록되는지 살펴보고, 레코드마다 응답을 기다리는 방식과 콜백으로 결과를 받는
 방식을 비교한다.

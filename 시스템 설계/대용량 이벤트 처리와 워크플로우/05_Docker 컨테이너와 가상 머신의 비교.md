@@ -1,4 +1,4 @@
-# Comparing Docker Containers and Virtual Machines
+# Docker 컨테이너와 가상 머신의 비교
 
 Linux 컨테이너는 독립 파일 시스템과 제한된 자원으로 실행되는 프로세스이며 Linux 커널을 공유한다. VM은 가상 하드웨어에서 자체 게스트 커널을
 부팅한다.

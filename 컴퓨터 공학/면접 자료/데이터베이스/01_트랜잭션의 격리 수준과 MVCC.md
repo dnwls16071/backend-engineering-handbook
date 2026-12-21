@@ -1,4 +1,4 @@
-# Transactions, Isolation, and MVCC
+# 트랜잭션의 격리 수준과 MVCC
 
 ## 1. 트랜잭션이란 무엇이고 ACID는 무엇을 보장하나요?
 

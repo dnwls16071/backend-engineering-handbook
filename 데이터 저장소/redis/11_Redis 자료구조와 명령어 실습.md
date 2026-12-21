@@ -1,4 +1,4 @@
-# Hands-On Redis Data Structures and Commands
+# Redis 자료구조와 명령어 실습
 
 String, List, Set, Hash, Sorted Set을 한 Redis 인스턴스에서 실습한다. 값을 저장하는 명령부터 시작해 여러 큐 중 작업을 고르는 방법, Hash의 메모리 사용량을 비교하는 방법, 게임
 점수로 순위를 계산하는 방법을 확인한다.

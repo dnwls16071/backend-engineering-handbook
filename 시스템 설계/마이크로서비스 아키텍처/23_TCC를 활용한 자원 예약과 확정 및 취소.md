@@ -1,4 +1,4 @@
-# Coordinating Reservations with Try-Confirm-Cancel
+# TCC를 활용한 자원 예약과 확정 및 취소
 
 TCC는 각 서비스가 업무 자원을 먼저 예약한 뒤 조정자의 결정을 받아 확정하거나 해제하는 방식이다. 재고·포인트 서비스는 각 단계의 변경을 자신의 로컬 DB에
 커밋한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

@@ -1,4 +1,4 @@
-# Kafka Streams DSL, Joins, and Stateful Processing
+# Kafka Streams DSL을 활용한 조인과 상태 기반 처리
 
 Kafka Streams는 Kafka 토픽의 레코드를 지속적으로 읽고 변환, 조인, 집계하는 JVM 라이브러리다. 주문 이벤트에 고객 등급과 지역 이름을 붙이고, 고객별 1분 주문 수를 로컬 상태 저장소에서 조회하는
 흐름으로 주요 기능을 살펴본다.

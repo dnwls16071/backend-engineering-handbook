@@ -1,4 +1,4 @@
-# Istio TLS·mTLS, 인증서와 JWT 기반 인가
+# Istio의 TLS와 mTLS, 인증서 관리 및 JWT 기반 인가
 
 ## 1. 공개 HTTPS와 메시 내부 mTLS의 보호 구간
 

@@ -1,4 +1,4 @@
-# Scaling MySQL with Replication, Partitioning, and Sharding
+# 복제·파티셔닝·샤딩을 통한 MySQL 확장
 
 복제는 동일한 데이터의 사본을 운영하고, 파티셔닝은 한 테이블의 행을 여러 구간으로 관리하며, 샤딩은 행을 여러 서버에 나눠 저장한다. 처리량을 높이거나 저장 부담을 줄일 때 어느 작업을 분산하려는지부터 정한다.
 실습 환경은 MySQL 8.4(InnoDB)다.

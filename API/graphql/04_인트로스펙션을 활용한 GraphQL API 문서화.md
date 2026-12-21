@@ -1,4 +1,4 @@
-# Documenting GraphQL APIs with Introspection
+# 인트로스펙션을 활용한 GraphQL API 문서화
 
 Introspection은 같은 그래프에서 스키마의 타입·필드·설명·폐기 정보를 조회하는 표준 기능이다. IDE 자동 완성과 스키마 검사에 활용할 수
 있다.

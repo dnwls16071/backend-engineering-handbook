@@ -1,4 +1,4 @@
-# Understanding ChromaDB and the RAG Stack
+# ChromaDB와 RAG 시스템의 구성 요소
 
 Chroma 컬렉션은 ID, 벡터, 문서 내용, 메타데이터를 다룬다. 이 실습에서는 Ollama가 모델 실행을, Chroma가 벡터 저장과 조회를, Express가 외부 API를
 담당한다.

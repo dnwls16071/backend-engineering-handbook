@@ -1,4 +1,4 @@
-# Troubleshooting Elasticsearch Cluster and Indexing Issues
+# Elasticsearch 클러스터 장애와 색인 오류 해결
 
 장애가 시작된 시각, 영향받은 인덱스·별칭, 요청의 HTTP 상태와 `error.type`을 먼저 기록한다. 실패한 Bulk라면 동일한 요청의 항목별 응답도
 확보한다. 모니터링 지표를 같은 시간대와 비교하고 관찰한 원인에 맞춰 복구한다.

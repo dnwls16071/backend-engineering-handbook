@@ -1,4 +1,4 @@
-# Configuring Kafka in Spring Boot
+# Spring Boot의 Kafka 연동 설정
 
 Spring Boot가 구성하는 레코드 리스너에 키·값 역직렬화, 소비 그룹, 오프셋 커밋 시점을 명시한다. 이 실습의 값은 JSON
 문자열이다.

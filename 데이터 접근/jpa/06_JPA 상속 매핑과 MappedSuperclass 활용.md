@@ -1,4 +1,4 @@
-# JPA Inheritance Mapping and Mapped Superclasses
+# JPA 상속 매핑과 MappedSuperclass 활용
 
 상속 관계를 DB에 저장할 때는 상위 타입으로 모든 하위 타입을 조회할 필요가 있는지부터 확인한다. 엔티티 계층을 조회하려면 상속 전략을 선택하고, 여러 엔티티가 공통 컬럼만 재사용한다면
 `@MappedSuperclass`를 사용할 수 있다.

@@ -1,4 +1,4 @@
-# TCP·UDP의 차이와 TCP 연결 수명주기
+# TCP와 UDP의 차이 및 TCP 연결 수명 주기
 
 ## 1. TCP 바이트 스트림과 UDP 데이터그램
 

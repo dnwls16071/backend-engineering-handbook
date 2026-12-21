@@ -1,4 +1,4 @@
-# ShedLock으로 여러 인스턴스의 스케줄 실행 조율하기
+# ShedLock을 활용한 다중 인스턴스의 스케줄 작업 조율
 
 ShedLock 7.12.0을 기준으로, 여러 Spring 인스턴스에서 같은 `@Scheduled` 작업이 동시에 시작될 때 실행을 조율하는 방법을 정리한다. 예제는 `JdbcTemplateLockProvider`와
 공유 PostgreSQL을 사용한다.

@@ -1,4 +1,4 @@
-# Implementing the TCC Order API
+# TCC 기반 주문 API 구현
 
 주문 접수 API는 호출자의 멱등 키와 주문 ID를 연결하고, 같은 키를 재사용했을 때 같은 접수 건을 찾을 수 있게 한다.
 

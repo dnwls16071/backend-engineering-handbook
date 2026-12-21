@@ -1,4 +1,4 @@
-# Configuring a Kotlin Spring Boot Build
+# Kotlin 기반 Spring Boot 프로젝트 빌드 설정
 
 Spring Boot 애플리케이션에 Spring Kafka, JDBC, Temporal Java SDK를 연결한다. Gradle Wrapper와 JVM toolchain을 사용해 실습 환경 차이를
 줄인다.

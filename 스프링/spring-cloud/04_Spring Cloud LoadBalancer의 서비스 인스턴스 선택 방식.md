@@ -1,4 +1,4 @@
-# Spring Cloud LoadBalancer로 인스턴스 선택하기
+# Spring Cloud LoadBalancer의 서비스 인스턴스 선택 방식
 
 Eureka는 `orders`에 해당하는 인스턴스 목록을 제공한다. Spring Cloud LoadBalancer는 그 목록에서 이번 요청을 보낼 인스턴스를 고른다. Gateway처럼 호출을 보내는 프로세스 안에서
 이 선택을 하므로 클라이언트 측 로드밸런싱이라고 부른다.

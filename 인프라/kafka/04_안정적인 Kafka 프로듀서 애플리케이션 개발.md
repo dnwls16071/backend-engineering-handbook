@@ -1,4 +1,4 @@
-# Developing Reliable Kafka Producer Applications
+# 안정적인 Kafka 프로듀서 애플리케이션 개발
 
 Kafka Producer는 레코드를 직렬화하고 파티션을 선택한 뒤, 파티션 리더에 배치로 전송한다. 애플리케이션은 **어디에 기록할지**, **어떤 확인을 기다릴지**, **실패를 어떻게 관측할지**를 정한다.
 예제는 Java 17과 Apache Kafka 4.3.2의 `org.apache.kafka:kafka-clients:4.3.2`를 사용한다.

@@ -1,4 +1,4 @@
-# Building Spring AI Chatbots with Memory and Structured Output
+# 대화 메모리와 구조화된 출력을 활용한 Spring AI 챗봇 구현
 
 Java 17, Spring Boot 4.1.0, Spring AI 2.0.2 기반 채팅 앱에 대화 메모리, CLI, 동기·스트리밍 REST 호출, 고객 문의 긴급도 분류를 추가한다. 대화 흐름과
 분류는 서로 다른 `ChatClient`를 쓴다.

@@ -1,4 +1,4 @@
-# Inspecting MySQL Configuration, Access, and Performance
+# MySQL 설정과 접근 권한 및 성능 점검
 
 운영 중인 MySQL을 조사할 때는 서버와 세션에 적용된 설정, 접속 계정이 가진 권한, 실제 쿼리에서 관찰되는 비용을 확인한다. 실습 환경은 MySQL 8.4(InnoDB)다.
 

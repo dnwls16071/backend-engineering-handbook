@@ -1,4 +1,4 @@
-# Understanding HNSW and Vector Distance
+# HNSW의 탐색 원리와 벡터 거리
 
 HNSW는 벡터를 여러 층의 근접 그래프로 연결한다. 위쪽의 희소한 층에서 대략적인 위치를 찾고 아래층에서 후보를
 넓힌다. [Malkov·Yashunin · HNSW](https://arxiv.org/abs/1603.09320)

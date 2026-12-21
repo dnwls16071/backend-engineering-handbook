@@ -1,4 +1,4 @@
-# Building a RAG Ingestion Pipeline
+# RAG 문서 수집과 색인 파이프라인 구축
 
 인제스트는 원문에서 청크를 만들고 임베딩과 출처를 색인한다. 문서 검색·생성 요청은 별도 API에서 같은 모델과 컬렉션을
 사용한다. [Lewis et al. · Retrieval-Augmented Generation](https://arxiv.org/abs/2005.11401)

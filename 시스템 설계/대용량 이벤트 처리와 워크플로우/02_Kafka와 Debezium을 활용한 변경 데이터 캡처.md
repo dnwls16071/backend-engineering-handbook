@@ -1,4 +1,4 @@
-# Using CDC with Kafka and Debezium
+# Kafka와 Debezium을 활용한 변경 데이터 캡처
 
 Debezium MySQL 커넥터가 binlog의 커밋된 행 변경을 읽고 Kafka Connect가 Kafka로 전달한다. 변경 자체가 필요한지, 업무 이벤트가 필요한지에 따라 읽을 테이블을
 고른다.

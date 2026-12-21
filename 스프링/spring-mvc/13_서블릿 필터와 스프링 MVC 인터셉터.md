@@ -1,4 +1,4 @@
-# Servlet Filters and Spring MVC Interceptors
+# 서블릿 필터와 스프링 MVC 인터셉터
 
 ## 1. 요청 흐름에서 실행되는 위치
 

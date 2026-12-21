@@ -1,4 +1,4 @@
-# Paginating GraphQL Connections with Cursors
+# GraphQL 커넥션의 커서 기반 페이징
 
 Connection은 edge의 node·cursor와 pageInfo를 제공한다. 이 예는 createdAt과 id를 내림차순으로 정렬하는 전방 페이지를
 제공한다.

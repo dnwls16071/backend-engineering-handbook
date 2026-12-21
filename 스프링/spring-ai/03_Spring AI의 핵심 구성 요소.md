@@ -1,4 +1,4 @@
-# Spring AI Core Components
+# Spring AI의 핵심 구성 요소
 
 Spring AI 요청은 `ChatClient`에서 메시지와 옵션을 구성하고, 어드바이저를 거쳐 `ChatModel`에 전달한다. 결과는 텍스트로 읽거나, 후속 로직이 처리할 Java 타입으로 변환할 수 있다.
 

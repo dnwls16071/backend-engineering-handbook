@@ -1,4 +1,4 @@
-# gRPC Hands-On Lab for Orders and Bidirectional Messaging
+# gRPC 주문 처리와 양방향 메시지 통신 실습
 
 주문을 생성하는 Unary RPC와 메시지를 주고받는 양방향 스트리밍 RPC를 같은 서버에서 실행한다. `.proto` 계약에서 코드를 생성한 뒤, 서버가 주문과 방 입장을 처리하는 방식과 클라이언트가 결과를
 확인하는 흐름을 비교한다. 코드를 생성해 실행하는 예제는 Python을 사용하며, Go의 생성 파일도 함께 설명한다.

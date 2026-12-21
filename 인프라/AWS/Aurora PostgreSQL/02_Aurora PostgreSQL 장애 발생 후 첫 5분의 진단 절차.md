@@ -1,4 +1,4 @@
-# The First Five Minutes of Aurora PostgreSQL Incident Triage
+# Aurora PostgreSQL 장애 발생 후 첫 5분의 진단 절차
 
 주문 API의 오류와 DB의 상태를 같은 시간축에 두고, 현재 대기 원인과 즉시 조치할 범위를 확인한다.
 

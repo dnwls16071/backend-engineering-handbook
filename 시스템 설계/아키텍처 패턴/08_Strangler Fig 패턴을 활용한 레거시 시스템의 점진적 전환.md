@@ -1,4 +1,4 @@
-# Strangler Fig: 레거시를 안전하게 전환하는 방법
+# Strangler Fig 패턴을 활용한 레거시 시스템의 점진적 전환
 
 ## 1. Strangler Fig의 개념
 

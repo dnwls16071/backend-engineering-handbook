@@ -1,4 +1,4 @@
-# Redis Session Storage for Multi-Instance Applications
+# 다중 인스턴스 환경에서의 Redis 세션 공유
 
 로그인 세션에는 인증된 사용자 정보와 만료 시각이 필요하다. 여러 애플리케이션 인스턴스가 공통 Redis 저장소를 사용하면, 로그인 요청을 처리한 서버와 이후 요청을 처리하는 서버가 달라도 같은 세션을 읽을 수
 있다.

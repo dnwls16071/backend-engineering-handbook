@@ -1,4 +1,4 @@
-# Learning Tests and Spring REST Docs
+# 학습 테스트와 Spring REST Docs를 활용한 API 문서화
 
 학습 테스트는 사용하는 라이브러리의 동작을 작은 예제로 확인한다. Spring REST Docs는 API 테스트가 실행한 요청과 응답으로 문서 조각을 만든다. 앞의 테스트는 외부 코드에 기대하는 동작을, 뒤의
 테스트는 API 소비자에게 제공할 계약을 검증한다.

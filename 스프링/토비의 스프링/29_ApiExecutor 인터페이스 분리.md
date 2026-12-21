@@ -1,4 +1,4 @@
-# Separating ApiExecutor as an Interface
+# ApiExecutor 인터페이스 분리
 
 ApiExecutor를 분리하면 환율 어댑터는 요청 실행 규약을 사용하고 실제 HTTP 기술은 구현 클래스가 선택한다. 테스트에서는 응답을 직접 돌려주는 대역을 연결할 수
 있다. [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture?trk=public_post_comment-text) · [Martin Fowler · Mocks Aren’t Stubs](https://martinfowler.com/articles/mocksArentStubs.html)

@@ -1,4 +1,4 @@
-# Starting a GraphQL API with Apollo Server
+# Apollo Server로 시작하는 GraphQL API 개발
 
 첫 서버는 SDL과 resolver만으로 GraphQL 실행을 확인한다. Apollo Server 5의 Node와 GraphQL.js 요구 버전에 맞춰
 설치한다.

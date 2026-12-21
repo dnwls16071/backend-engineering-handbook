@@ -1,4 +1,4 @@
-# OAuth 2.0 Login and OIDC User Integration
+# OAuth 2.0 로그인과 OIDC 사용자 정보 연동
 
 ## 1. 브라우저가 이동하는 경로
 

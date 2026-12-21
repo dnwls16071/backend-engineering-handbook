@@ -1,4 +1,4 @@
-# Setting Up Reactive PostgreSQL Access
+# R2DBC 기반 PostgreSQL 연결 환경 구성
 
 Spring Data R2DBC는 R2DBC 드라이버 위에서 관계형 DB에 접근하는 리포지토리와 객체 매핑을 제공한다. 이 문서 묶음은 Spring Boot 3.5, Spring Data Relational 3.5,
 Spring Framework 6.2를 기준으로 한다.

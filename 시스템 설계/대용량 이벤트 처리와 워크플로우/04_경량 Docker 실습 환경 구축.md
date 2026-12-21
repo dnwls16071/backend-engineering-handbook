@@ -1,4 +1,4 @@
-# Building a Lightweight Docker Environment
+# 경량 Docker 실습 환경 구축
 
 이 예는 빌드 도구를 담은 단계에서 실행 JAR를 만들고, JRE만 필요한 별도 런타임 이미지에 복사한다. MySQL·Kafka·Kafka Connect는 Compose 서비스로
 배치한다.

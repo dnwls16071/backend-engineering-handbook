@@ -1,4 +1,4 @@
-# Understanding GraphQL and Its Type System
+# GraphQL의 기본 개념과 타입 시스템
 
 GraphQL은 클라이언트가 연산 문서로 필요한 필드를 선택하고 서버가 스키마를 기준으로 검증·실행하는 방식이다. 같은 게시글에서도 목록 화면과 상세 화면의 선택 집합이 다를 수
 있다.

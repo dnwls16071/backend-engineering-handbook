@@ -1,4 +1,4 @@
-# Understanding Kafka Producers and Consumers
+# Kafka 프로듀서와 컨슈머의 동작 원리
 
 프로듀서는 레코드를 파티션으로 보내고 브로커의 결과를 받는다. 컨슈머는 그룹 안에서 할당된 파티션을 읽고 재시작 지점인 오프셋을
 관리한다.

@@ -1,4 +1,4 @@
-# Finding Nearby Cafes with Redis Geospatial Search
+# Redis 지리 공간 검색을 활용한 주변 카페 찾기
 
 카페의 위치를 Redis에 미리 저장하고, 사용자의 현재 좌표를 중심으로 반경 1km 이내의 카페를 가까운 순서로 조회한다. 명령은 비어 있는 실습용 Redis에서 `redis-cli`로 실행한다.
 `GEOSEARCH`는 Redis 6.2 이상에서 사용할 수 있다.

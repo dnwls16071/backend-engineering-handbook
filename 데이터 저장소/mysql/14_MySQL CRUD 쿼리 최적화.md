@@ -1,4 +1,4 @@
-# Optimizing CRUD Queries in MySQL
+# MySQL CRUD 쿼리 최적화
 
 CRUD의 Create는 `INSERT`로 행을 추가하는 작업이다. `CREATE TABLE`은 테이블 구조를 정의하는 DDL이다. CRUD를 튜닝할 때는 읽기 범위와 반환량, 쓰기가 변경하는 행의 수와 트랜잭션
 범위를 확인한다. 실습 환경은 MySQL 8.4(InnoDB)이며 주문과 주문 항목 테이블(`mysql_lab_service_orders`, `mysql_lab_service_order_lines`)을 사용한다.

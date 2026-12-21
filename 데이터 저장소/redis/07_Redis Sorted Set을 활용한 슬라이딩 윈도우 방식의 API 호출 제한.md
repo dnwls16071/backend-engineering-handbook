@@ -1,4 +1,4 @@
-# Sliding Window API Rate Limiting with Redis Sorted Sets
+# Redis Sorted Set을 활용한 슬라이딩 윈도우 방식의 API 호출 제한
 
 사용자별로 검색 API를 최근 10초 동안 최대 5회 호출할 수 있도록 제한한다. Redis Sorted Set에 허용한 요청의 시각을 기록하고, 매 요청마다 오래된 기록을 제거한 뒤 새 요청의 허용 여부를
 결정한다.

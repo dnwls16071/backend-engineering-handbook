@@ -1,4 +1,4 @@
-# Querying Chroma and Interpreting Distances
+# Chroma 검색과 벡터 거리 해석
 
 query는 질의마다 가까운 레코드를 반환한다. 결과가 질의별 중첩 배열로 오므로 같은 인덱스의 ID·문서·메타데이터·거리를 함께
 읽는다.

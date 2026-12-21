@@ -1,4 +1,4 @@
-# Capturing MySQL Changes from the Binary Log
+# MySQL 바이너리 로그를 활용한 변경 데이터 수집
 
 MySQL의 바이너리 로그는 복제와 복구에 쓰이는 변경 기록이다. Debezium은 MySQL 복제 프로토콜로 행 변경을 읽어 다운스트림 이벤트를
 만든다.

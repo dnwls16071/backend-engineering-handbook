@@ -1,4 +1,4 @@
-# Understanding Kafka Connect Workers and Plugins
+# Kafka Connect 워커와 플러그인의 동작 원리
 
 Kafka Connect는 외부 데이터와 Kafka 토픽 사이의 전송을 플러그인으로 실행한다. 파일을 읽으려면 소스 커넥터를, Kafka의 레코드를 데이터베이스에 쓰려면 싱크 커넥터를 등록한다. 여기서는 플러그인을
 설치한 뒤 어떤 구성 요소가 실제 데이터를 처리하는지

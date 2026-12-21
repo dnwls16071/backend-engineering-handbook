@@ -1,4 +1,4 @@
-# Evaluating Open-weight Models with Ollama
+# Ollama를 활용한 가중치 공개 모델 평가
 
 ![Kimi K3와 GLM-5.2는 클라우드에서 같은 텍스트 과제로 비교한다. Muse Glimmer는 로컬 코드 생성에 쓴다. Qwen3.8 영상 실습은 원본에서 뽑은 이미지 프레임을 로컬 Ollama에 보낸다.](image/04_ollama_open_weight_model_workflows.png)
 

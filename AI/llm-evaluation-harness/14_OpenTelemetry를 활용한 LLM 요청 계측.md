@@ -1,4 +1,4 @@
-# Instrumenting LLM Requests with OpenTelemetry
+# OpenTelemetry를 활용한 LLM 요청 계측
 
 오프라인 평가셋은 고정된 입력에서 품질을 비교한다. 운영 Trace는 실제 요청의 검색, 모델 호출, 출력 검증과 재시도가 어느 경계에서 지연되거나 실패했는지 보여
 준다.

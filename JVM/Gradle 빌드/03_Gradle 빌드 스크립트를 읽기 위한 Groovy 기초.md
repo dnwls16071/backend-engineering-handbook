@@ -1,4 +1,4 @@
-# Gradle 빌드 스크립트를 읽는 Groovy 기초
+# Gradle 빌드 스크립트를 읽기 위한 Groovy 기초
 
 ## 1. 독립 Groovy 스크립트 실행하기
 

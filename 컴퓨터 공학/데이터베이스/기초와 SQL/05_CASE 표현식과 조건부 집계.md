@@ -1,4 +1,4 @@
-# CASE Expressions and Conditional Aggregation
+# CASE 표현식과 조건부 집계
 
 `CASE` 표현식으로 상태 코드를 이름으로 바꾸고, 숫자 범위로 새 분류를 만들 수 있다. 지원 요청 데이터를 분류한 뒤 팀별 상태 건수와 소요 시간을 한 보고서로 집계한다.
 

@@ -1,4 +1,4 @@
-# AWS Serverless Foundations for Bulk Notification Workflows
+# 대량 알림 처리를 위한 AWS 서버리스 기초
 
 대량 발송의 핵심 질문은 몇 개의 함수를 실행할지보다 **어떤 발송을 접수했고, 어디까지 처리했으며, 무엇을 안전하게 다시 처리할 수 있는지**
 다. AWS 계정 없이도 검토할 수 있는 발송 사례로 포트와 어댑터의 책임을

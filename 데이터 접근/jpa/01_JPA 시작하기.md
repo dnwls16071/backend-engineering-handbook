@@ -1,4 +1,4 @@
-# Getting Started with JPA
+# JPA 시작하기
 
 JPA는 자바 객체와 관계형 데이터베이스를 연결하는 API다. 애플리케이션은 엔티티를 저장하거나 조회하고, Hibernate 같은 구현체가 매핑과 SQL 실행을 담당한다. 예제는 **Java 17, Jakarta
 Persistence 3.1, Hibernate ORM 6.6, H2**를 기준으로 한다.

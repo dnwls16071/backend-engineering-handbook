@@ -1,4 +1,4 @@
-# Spring MVC Multipart File Uploads
+# 스프링 MVC의 멀티파트 파일 업로드
 
 ## 1. 파일과 폼 데이터를 함께 보내기
 

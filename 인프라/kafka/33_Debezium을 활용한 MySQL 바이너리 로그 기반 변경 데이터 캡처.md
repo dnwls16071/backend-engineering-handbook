@@ -1,4 +1,4 @@
-# Capturing MySQL Binlog Changes with Debezium
+# Debezium을 활용한 MySQL 바이너리 로그 기반 변경 데이터 캡처
 
 Debezium MySQL 커넥터는 커밋된 행 변경을 MySQL binlog에서 읽어 Kafka로 보낸다. 이 실습에서는 MySQL 8.4와 Debezium 3.7을 사용해 `shop.orders`의 스냅샷,
 INSERT, UPDATE, DELETE를 같은 토픽에서 확인한다.

@@ -1,4 +1,4 @@
-# Upgrading Spring and the JDK
+# 스프링과 JDK 버전 업그레이드
 
 업그레이드 실습은 Spring Framework 6.2와 Java 21 조합을 예로 든다. 업그레이드 전에는 현재 버전과 목표 버전의 공식 호환 범위를
 비교한다.

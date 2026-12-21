@@ -1,4 +1,4 @@
-# NGINX Reverse Proxy, Load Balancing, and HTTPS
+# NGINX의 리버스 프록시, 부하 분산과 HTTPS 설정
 
 NGINX로 HTTP API와 WebSocket을 백엔드에 전달하고, API 요청을 두 인스턴스에 분산한다. 마지막에는 클라이언트가 HTTPS와 HTTP/2로 접속해도 NGINX가 백엔드와는 HTTP/1.1로
 통신하는 구성을 확인한다.

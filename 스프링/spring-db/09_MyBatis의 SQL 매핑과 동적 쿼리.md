@@ -1,4 +1,4 @@
-# MyBatis SQL Mapping and Dynamic Queries
+# MyBatis의 SQL 매핑과 동적 쿼리
 
 ## 1. 매퍼 인터페이스와 XML 연결하기
 

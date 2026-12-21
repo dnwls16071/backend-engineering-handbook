@@ -1,4 +1,4 @@
-# Jenkins Pipeline부터 Blue/Green 배포까지 이해하기
+# Jenkins 파이프라인과 블루그린 배포
 
 ## 1. 빌드부터 배포 검증까지 하나의 흐름으로 관리한다
 

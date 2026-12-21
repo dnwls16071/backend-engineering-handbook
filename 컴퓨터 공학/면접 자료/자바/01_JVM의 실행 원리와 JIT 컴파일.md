@@ -1,4 +1,4 @@
-# JVM Execution and Just-in-Time Compilation
+# JVM의 실행 원리와 JIT 컴파일
 
 ## 1. JVM의 장점과 단점은 무엇인가요?
 
@@ -114,7 +114,7 @@ HotSpot은 JDK 9부터 분할 코드 캐시를 지원합니다. 분할이 활성
 >
 > `--release` 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) · [JVMS §4.1 클래스 파일 버전](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-4.html#jvms-4.1) · [JNI 라이브러리 로딩](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/design.html) · [HotSpot의 계층형 컴파일과 최적화](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [GCC 최적화 옵션](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html) · [Oracle JFR 성능 진단 가이드](https://docs.oracle.com/en/java/javase/25/troubleshoot/troubleshoot-performance-issues-using-jfr.html) · [Oracle >
 >
-`javac`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) · [JVMS §5 JVM 시작과 클래스 로딩·링크·초기화](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html) · [Oracle >
+> `javac`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/javac.html) · [JVMS §5 JVM 시작과 클래스 로딩·링크·초기화](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html) · [Oracle >
 >
 `java`의 혼합 실행 모드](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html) · [JVMS §5.5 초기화 조건](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html#jvms-5.5) · [Java SE
 >
@@ -125,7 +125,7 @@ HotSpot은 JDK 9부터 분할 코드 캐시를 지원합니다. 분할이 활성
 >
 > `-Xmixed`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html) · [OpenJDK JDK 25 JFR 이벤트 정의](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/jfr/metadata/metadata.xml) · [OpenJDK JDK 25 HotSpot 컴파일 정책](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/compiler/compilationPolicy.hpp) · [OpenJDK JDK 25 HotSpot 인터프리터의 OSR 진입 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/interpreter/interpreterRuntime.cpp) · [OpenJDK JDK 25 JFR의
 >
-`Compilation` 이벤트](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/jfr/metadata/metadata.xml) · [HotSpot 코드 캐시 구조](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [OpenJDK JDK 25 컴파일 중단 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/compiler/compileBroker.cpp) · [OpenJDK JDK 25 컴파일 재개 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/code/codeCache.cpp) · [Oracle >
+> `Compilation` 이벤트](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/jfr/metadata/metadata.xml) · [HotSpot 코드 캐시 구조](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [OpenJDK JDK 25 컴파일 중단 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/compiler/compileBroker.cpp) · [OpenJDK JDK 25 컴파일 재개 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/code/codeCache.cpp) · [Oracle >
 >
 `jcmd`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html) · [Oracle JDK 9 변경 사항](https://docs.oracle.com/javase/9/whatsnew/) · [Oracle
 > `jcmd` 진단 명령](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html) · [Oracle

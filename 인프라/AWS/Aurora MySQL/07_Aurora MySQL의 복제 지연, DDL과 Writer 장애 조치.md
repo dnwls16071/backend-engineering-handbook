@@ -1,4 +1,4 @@
-# Aurora MySQL Replica Lag, DDL, and Writer Failover
+# Aurora MySQL의 복제 지연, DDL과 Writer 장애 조치
 
 주문 직후 조회의 최신성, Reader 지연, 이벤트 중 변경 작업, Writer 장애 전환 후 연결 복구를 각각 확인한다.
 

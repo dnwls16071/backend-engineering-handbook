@@ -1,4 +1,4 @@
-# Managing Redis Pub/Sub, Sessions, and Profile Cache
+# Redis 발행과 구독, 세션 및 프로필 캐시 관리
 
 ![Redis Pub/Sub은 서버별 로컬 소켓에 알린다. Redis의 별도 프로필 캐시는 TTL을 적용하고 미스는 PostgreSQL에서 조회한다.](image/05_pubsub_sessions_and_profile_cache.png)
 

@@ -1,4 +1,4 @@
-# Terraform Workflow and AWS CLI Setup
+# Terraform의 기본 작업 흐름과 AWS CLI 설정
 
 Terraform은 인프라의 목표 상태를 코드로 선언하고, 구성과 상태, 공급자가 읽은 실제 리소스를 비교해 변경 계획을 만든다. 작업에 필요한 자격 증명과 기존 리소스를 관리하는 상태의 위치를 먼저 확인한다.
 

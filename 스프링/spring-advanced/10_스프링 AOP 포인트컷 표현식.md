@@ -1,4 +1,4 @@
-# Spring AOP Pointcut Expressions
+# 스프링 AOP 포인트컷 표현식
 
 포인트컷 지시자는 메서드 선언, 호출 인자, 대상 타입, 애노테이션, 빈 이름 등을 조건으로 사용한다. Spring AOP의 조인 포인트는 지원되는 프록시 메서드 실행이다.
 

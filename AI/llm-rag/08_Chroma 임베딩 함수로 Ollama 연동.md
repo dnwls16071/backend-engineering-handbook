@@ -1,4 +1,4 @@
-# Connecting Ollama as a Chroma Embedding Function
+# Chroma 임베딩 함수로 Ollama 연동
 
 Chroma의 OllamaEmbeddingFunction은 문서 또는 질의 문자열을 받아 Ollama의 embed 호출로 변환한다. Chroma 서버에 임베딩 모델 자체가 설치되는 구조와는
 다르다.

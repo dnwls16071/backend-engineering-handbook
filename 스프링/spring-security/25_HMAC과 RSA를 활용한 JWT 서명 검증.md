@@ -1,4 +1,4 @@
-# JWT Verification with HMAC and RSA
+# HMAC과 RSA를 활용한 JWT 서명 검증
 
 ## 1. 서명에 사용하는 키와 검증에 사용하는 키
 

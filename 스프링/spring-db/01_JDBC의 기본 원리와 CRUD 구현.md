@@ -1,4 +1,4 @@
-# JDBC Fundamentals and CRUD
+# JDBC의 기본 원리와 CRUD 구현
 
 ## 1. Java에서 데이터베이스에 연결하기
 

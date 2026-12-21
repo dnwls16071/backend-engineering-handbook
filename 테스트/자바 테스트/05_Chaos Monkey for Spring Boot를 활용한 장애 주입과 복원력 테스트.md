@@ -1,4 +1,4 @@
-# Resilience Testing with Chaos Monkey for Spring Boot
+# Chaos Monkey for Spring Boot를 활용한 장애 주입과 복원력 테스트
 
 카오스 테스트는 장애 조건을 의도적으로 만들고 서비스가 기대한 방식으로 동작하는지 확인한다. Chaos Monkey for Spring Boot(CM4SB)는 Spring 빈의 메서드 호출에 지연이나 예외를 주입할
 수 있다. 이 문서에서는 로컬 REST API의 정상 응답을 먼저 확인한 뒤 지연과 예외를 각각 실험한다. 실습 기준은 **Java 17, Spring Boot 3.4.6, CM4SB 3.2.2**

@@ -1,4 +1,4 @@
-# Redis Data Structures and Usage Patterns
+# Redis 자료구조의 종류와 활용 패턴
 
 Redis에서는 필요한 연산을 기준으로 자료구조를 고른다. 값 전체를 읽고 쓰거나 횟수를 세려면 String, 순서대로 쌓인 항목을 꺼내려면 List, 중복 없이 소속 여부를 검사하려면 Set을 사용한다. 점수를
 기준으로 순위를 조회할 때는 Sorted Set, 한 객체의 필드를 따로 읽거나 바꿀 때는 Hash가 적합하다.

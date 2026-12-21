@@ -1,4 +1,4 @@
-# Selector와 비동기 TCP 서버 설계
+# Selector 기반 TCP 서버와 비동기 TCP 서버 설계
 
 ## 1. I/O 멀티플렉싱의 기본 원리
 

@@ -1,4 +1,4 @@
-# Gradle과 Wrapper의 역할
+# Gradle과 Gradle Wrapper의 역할
 
 ## 1. 프로젝트에 반복 가능한 빌드 절차를 만들기
 

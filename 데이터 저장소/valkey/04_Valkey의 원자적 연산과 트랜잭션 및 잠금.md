@@ -1,4 +1,4 @@
-# Valkey Atomic Operations, Transactions, and Locks
+# Valkey의 원자적 연산과 트랜잭션 및 잠금
 
 Valkey가 단일 명령을 원자적으로 실행해도 클라이언트가 여러 명령으로 나눈 작업에는 경쟁 조건이 생긴다. 결제나 재고처럼 원본 저장소의 정합성이 필요한 작업은 Valkey 명령 경계와 원본 트랜잭션 경계를 함께
 설계한다.

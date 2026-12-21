@@ -1,4 +1,4 @@
-# Producing and Consuming Events with Spring Kafka
+# Spring Kafka를 활용한 이벤트 발행과 소비
 
 주문 이벤트를 HTTP로 받아 `KafkaTemplate`으로 발행하고, 같은 토픽을 구독하는 `@KafkaListener`에서 처리한다. Spring Kafka를 설정한 Spring Boot 프로젝트를 사용하며
 키는 고객 ID, 값은

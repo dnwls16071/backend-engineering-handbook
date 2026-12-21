@@ -1,4 +1,4 @@
-# Instrumenting Three Services with OpenTelemetry
+# OpenTelemetry를 활용한 세 서비스의 분산 추적 계측
 
 gateway, order, stock을 별도 프로세스로 실행한다. 동일한 코드에서 프로세스마다 역할을 선택하고 OpenTelemetry Resource의 `service.name`으로
 구별한다.

@@ -1,4 +1,4 @@
-# AspectJ Annotations in Spring AOP
+# 스프링 AOP에서의 AspectJ 애너테이션 활용
 
 `@Aspect`와 어드바이스 애노테이션은 적용 조건과 실행할 로직을 함께 선언하는 방법이다. Spring은 등록된 애스펙트를 읽고 적합한 빈을 프록시로 감싼다. Java 설정에서는
 `@EnableAspectJAutoProxy`를 사용할 수 있으며, 실행 클래스패스에 AspectJ Weaver 라이브러리가 필요하다.

@@ -1,4 +1,4 @@
-# Controlling Kafka Consumer Offsets and Replay
+# Kafka 컨슈머의 오프셋 관리와 레코드 재처리
 
 Kafka에 커밋하는 오프셋은 같은 그룹이 재시작하거나 파티션을 넘겨받을 때 다음에 읽을 위치다. Kafka 4.3.2 Java 컨슈머에서 처리 완료, 커밋, 재시작 순서에 따라 어떤 레코드가 다시 전달되는지
 살펴본다.

@@ -1,4 +1,4 @@
-# Real-Time Communication with WebSocket and SSE
+# WebSocket과 SSE를 활용한 실시간 통신
 
 ## 1. HTTP 요청·응답과 WebSocket은 어떻게 다르며 연결은 어떻게 맺나요?
 

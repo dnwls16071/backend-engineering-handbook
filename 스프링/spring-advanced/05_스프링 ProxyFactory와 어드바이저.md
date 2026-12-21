@@ -1,4 +1,4 @@
-# Spring ProxyFactory and Advisors
+# 스프링 ProxyFactory와 어드바이저
 
 `ProxyFactory`는 JDK 프록시와 CGLIB 프록시를 같은 API에서 구성할 수 있게 한다. 호출을 가로채는 코드는 `MethodInterceptor`로 작성하며, 대상의 어느 호출에 적용할지는 포인트컷이
 결정한다.

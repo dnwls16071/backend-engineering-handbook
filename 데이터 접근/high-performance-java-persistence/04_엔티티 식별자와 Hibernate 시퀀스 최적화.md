@@ -1,4 +1,4 @@
-# Entity Identifiers and Hibernate Sequence Optimizers
+# 엔티티 식별자와 Hibernate 시퀀스 최적화
 
 식별자 전략은 행의 정체성을 표현하는 방법과 키를 언제 어떤 비용으로 확보할지를 결정한다. 엔티티 INSERT를 측정할 때는 식별자를 가져오는 SQL도
 포함한다.

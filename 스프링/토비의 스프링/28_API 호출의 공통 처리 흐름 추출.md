@@ -1,4 +1,4 @@
-# Extracting the Stable API Workflow
+# API 호출의 공통 처리 흐름 추출
 
 공통 흐름은 요청 실행, 응답 획득, 결과 변환의 순서를 표현한다. 이 순서가 여러 제공자에게 공통인지 두 응답 예로
 확인한다. [Martin Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html)

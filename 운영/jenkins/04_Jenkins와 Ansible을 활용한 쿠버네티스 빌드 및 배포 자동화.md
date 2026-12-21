@@ -1,4 +1,4 @@
-# Kubernetes CI/CD with Jenkins and Ansible
+# Jenkins와 Ansible을 활용한 쿠버네티스 빌드 및 배포 자동화
 
 Jenkins가 웹 이미지를 빌드하고, Ansible이 그 이미지로 Kubernetes Deployment와 Service를 갱신하는 실습이다. Kubernetes 노드는 kind가 만드는 Docker 컨테이너다.
 Jenkins와 클러스터는 Docker Compose에서 실행하며, Jenkins는 전용 Docker 엔진과 Kubernetes API에 각각 TLS로 연결한다.

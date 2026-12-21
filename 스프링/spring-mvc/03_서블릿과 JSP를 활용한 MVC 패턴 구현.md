@@ -1,4 +1,4 @@
-# Servlets, JSP, and the MVC Pattern
+# 서블릿과 JSP를 활용한 MVC 패턴 구현
 
 ## 1. 요청 처리와 화면 렌더링 분리하기
 

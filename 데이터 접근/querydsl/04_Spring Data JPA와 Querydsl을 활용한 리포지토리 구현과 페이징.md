@@ -1,4 +1,4 @@
-# Spring Data JPA Querydsl Repositories and Pagination
+# Spring Data JPA와 Querydsl을 활용한 리포지토리 구현과 페이징
 
 Spring Data JPA의 `JpaRepository`로 기본 저장·조회를 처리하고, DTO 검색처럼 별도 쿼리가 필요한 기능은 리포지토리 프래그먼트로 추가한다. 아래
 예제는 `TaskRow`, `TaskSearchCondition`, `TaskFilters`를 사용한다.

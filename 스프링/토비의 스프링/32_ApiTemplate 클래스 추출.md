@@ -1,4 +1,4 @@
-# Extracting ApiTemplate
+# ApiTemplate 클래스 추출
 
 ApiTemplate은 공통 실행 순서와 바꿀 수 있는 두 단계, 실행자와 추출기를 표현한다. 다음 예는 네트워크 없이 숫자 본문을 반환하는 콜백으로 구조를
 보여준다. [Martin Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html)

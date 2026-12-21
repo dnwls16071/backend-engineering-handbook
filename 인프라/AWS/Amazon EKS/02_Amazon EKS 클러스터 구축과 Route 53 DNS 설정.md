@@ -1,4 +1,4 @@
-# Amazon EKS Cluster Setup and Route 53 DNS
+# Amazon EKS 클러스터 구축과 Route 53 DNS 설정
 
 ## 1. 실습 환경 준비 순서
 

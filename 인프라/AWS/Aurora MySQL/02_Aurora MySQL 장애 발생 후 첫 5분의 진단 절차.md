@@ -1,4 +1,4 @@
-# The First Five Minutes of Aurora MySQL Incident Triage
+# Aurora MySQL 장애 발생 후 첫 5분의 진단 절차
 
 사용자 지연과 오류를 같은 시각의 DB 지표에 대응시킨다. 서비스 영향이 확인되면 즉시 완화하고, 원인 후보는 다음 관측으로 검증한다.
 

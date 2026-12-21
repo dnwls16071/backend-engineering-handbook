@@ -1,4 +1,4 @@
-# Error Handling in MySQL Stored Programs
+# MySQL 저장 프로그램의 오류 처리
 
 `DECLARE ... HANDLER`는 저장 프로그램 블록 안에서 특정 오류 코드, `SQLSTATE`, 또는 조건 분류에 대응한다. `CONTINUE`는 처리한 뒤 해당 문장 다음부터 실행을 이어 가고,
 `EXIT`는 핸들러를 선언한 블록에서 빠져나온다. `NOT FOUND`는 커서의 마지막 행이나 결과가 없는 `SELECT ... INTO`의 조건을 처리할 때 쓴다.

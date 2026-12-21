@@ -1,4 +1,4 @@
-# Understanding Try-Confirm-Cancel
+# TCC의 자원 예약과 확정 및 취소 원리
 
 TCC 참가자는 Try로 자원을 예약하고, 조정자가 기록한 결정에 따라 Confirm 또는 Cancel을 적용한다. 각 호출은 참가자 내부에서 짧은 로컬 트랜잭션으로
 처리한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

@@ -1,4 +1,4 @@
-# REST API Design, gRPC, and CORS
+# REST API 설계와 gRPC 및 CORS
 
 ## 1. RESTful API는 어떤 제약을 따르며 어떻게 설계하나요?
 

@@ -1,4 +1,4 @@
-# Calibrating Pairwise LLM Judges
+# 쌍대 비교 방식의 LLM 평가자 보정
 
 Pairwise는 같은 질문에 대한 두 답변을 한 기준으로 비교한다. 결과를 A, B, 동률, 판단 보류로 제한해 의미를 명확히
 한다. [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [Shi et al. · Judging the Judges](https://arxiv.org/abs/2406.07791)

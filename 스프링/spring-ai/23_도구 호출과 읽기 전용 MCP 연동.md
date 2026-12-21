@@ -1,4 +1,4 @@
-# Tool Calling and Read-Only MCP Integrations
+# 도구 호출과 읽기 전용 MCP 연동
 
 모델이 도구의 이름과 인자를 제안하면 애플리케이션이 이를 검증하고 실행한다. 호출 결과는 모델에 다시 전달할 수 있다. Spring AI의 애플리케이션 도구나 MCP 서버 도구에 같은 입력 검증과 접근 정책을
 적용한다.

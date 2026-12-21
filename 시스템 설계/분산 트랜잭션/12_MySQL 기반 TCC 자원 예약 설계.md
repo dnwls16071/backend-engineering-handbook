@@ -1,4 +1,4 @@
-# Designing TCC Reservations in MySQL
+# MySQL 기반 TCC 자원 예약 설계
 
 TCC는 Try에서 자원을 가용량에서 보류하고, Confirm에서 확정하거나 Cancel에서 가용량으로 돌린다. MySQL 예에서는 자원 카운터와 분기 상태를 같은 DB 트랜잭션에
 저장한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

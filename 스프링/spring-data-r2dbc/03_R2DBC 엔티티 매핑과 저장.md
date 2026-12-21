@@ -1,4 +1,4 @@
-# Mapping and Saving R2DBC Entities
+# R2DBC 엔티티 매핑과 저장
 
 Spring Data의 매핑 애너테이션으로 테이블, 기본 키, 컬럼을 지정한다. 엔티티 변경은 Repository의 save 또는 Template의 update를 호출하는 위치에 드러낸다.
 

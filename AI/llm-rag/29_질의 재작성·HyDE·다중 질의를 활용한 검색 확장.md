@@ -1,4 +1,4 @@
-# Expanding Queries with Rewriting, HyDE, and Multi-Query
+# 질의 재작성·HyDE·다중 질의를 활용한 검색 확장
 
 질의를 바꾸거나 여러 표현으로 확장하면 검색어와 원문 간 표현 차이를 줄일 수 있다. 확장 비용과 질문 의도 변경도 함께
 평가한다. [Ma et al. · Query Rewriting for RAG](https://arxiv.org/abs/2305.14283) · [Gao et al. · HyDE](https://arxiv.org/abs/2212.10496)

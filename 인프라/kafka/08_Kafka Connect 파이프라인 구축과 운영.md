@@ -1,4 +1,4 @@
-# Building and Operating Kafka Connect Pipelines
+# Kafka Connect 파이프라인 구축과 운영
 
 Kafka Connect는 외부 시스템과 Kafka 토픽 사이에서 데이터를 지속적으로 옮기는 런타임이다. 커넥터의 설정으로 데이터 경로를 정의하고, 워커가 작업 배치, 오프셋 저장, 상태 조회를 관리한다.
 

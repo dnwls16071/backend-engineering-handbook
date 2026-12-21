@@ -1,4 +1,4 @@
-# TypeScript에서 async·await로 외부 실패 다루기
+# TypeScript의 async와 await를 활용한 외부 호출 실패 처리
 
 ## 1. 같은 함수 안에서 거부와 HTTP 오류를 구분한다
 

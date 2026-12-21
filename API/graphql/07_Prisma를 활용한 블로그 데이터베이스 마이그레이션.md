@@ -1,4 +1,4 @@
-# Migrating a Blog Database with Prisma
+# Prisma를 활용한 블로그 데이터베이스 마이그레이션
 
 Prisma Migrate는 스키마 변경을 이력으로 남기고 로컬 DB에 적용한다. Studio는 실습 DB의 데이터를 눈으로 확인하는
 GUI다.

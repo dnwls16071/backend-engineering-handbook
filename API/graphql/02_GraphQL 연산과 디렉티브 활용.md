@@ -1,4 +1,4 @@
-# Using GraphQL Operations and Directives
+# GraphQL 연산과 디렉티브 활용
 
 Query·Mutation·Subscription은 각각 조회, 상태 변경, 이벤트에 따른 응답 흐름을 표현한다. 채택한 HTTP 또는 WebSocket 계약은 연산의 실행 의미와 분리해서
 정한다.

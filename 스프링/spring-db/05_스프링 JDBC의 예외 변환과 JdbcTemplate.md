@@ -1,4 +1,4 @@
-# Spring JDBC Exception Translation and JdbcTemplate
+# 스프링 JDBC의 예외 변환과 JdbcTemplate
 
 ## 1. SQL 예외를 저장소 경계에서 변환하기
 

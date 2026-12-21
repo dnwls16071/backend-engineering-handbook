@@ -1,4 +1,4 @@
-# Aurora PostgreSQL Locks, Deadlocks, Connection Pools, and Retries
+# Aurora PostgreSQL의 잠금과 교착 상태, 커넥션 풀과 재시도 관리
 
 락 대기에서 루트 차단 트랜잭션을 찾고, 연결 수 증가와 재시도가 원래 장애를 키우는 경로를 분리한다.
 

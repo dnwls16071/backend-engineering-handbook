@@ -1,4 +1,4 @@
-# Tempo Microservices Write and Read Paths
+# Tempo 마이크로서비스의 쓰기 경로와 읽기 경로
 
 Tempo 2.10 classic의 쓰기 경로는 Distributor와 Ingester가, 읽기 경로는 Query Frontend와 Querier가 맡는다. Compactor는 저장된 블록을
 관리한다.

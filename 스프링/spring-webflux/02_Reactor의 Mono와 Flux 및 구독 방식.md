@@ -1,4 +1,4 @@
-# Reactor Mono, Flux, and Subscription
+# Reactor의 Mono와 Flux 및 구독 방식
 
 ## 1. 결과의 개수에 맞는 타입 고르기
 

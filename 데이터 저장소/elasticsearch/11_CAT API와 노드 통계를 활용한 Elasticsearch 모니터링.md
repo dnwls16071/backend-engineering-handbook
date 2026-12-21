@@ -1,4 +1,4 @@
-# Monitoring Elasticsearch with CAT APIs and Node Stats
+# CAT API와 노드 통계를 활용한 Elasticsearch 모니터링
 
 CAT API로 현재 클러스터 상태를 빠르게 훑고, Node Stats와 Index Stats를 일정 간격으로 수집해 시간에 따른 변화를
 확인한다. Docker로 실행한 Elasticsearch와 `es-catalog` 별칭으로 조회할 상품 데이터를 준비한다.

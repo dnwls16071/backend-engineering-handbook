@@ -1,4 +1,4 @@
-# Delivering Chat Events with SharedFlow
+# SharedFlow를 활용한 채팅 이벤트 전달
 
 채팅의 새 메시지는 구독 중인 클라이언트에게 브로드캐스트하고, 참가자 수 같은 화면 상태는 최신 값으로 표현할 수 있다. 두 값은 전달·보관 계약이
 다르다.

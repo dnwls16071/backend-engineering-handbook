@@ -1,4 +1,4 @@
-# Exposing Spring AI Metrics with Actuator
+# Actuator를 활용한 Spring AI 메트릭 제공
 
 Spring AI는 채팅 모델 호출을 Micrometer Observation으로 기록한다. Spring Boot Actuator가 수집된 메트릭을 보여 주고 Prometheus 레지스트리가 스크레이프 형식으로
 내보낸다. 실습은 Spring Boot 4.1.0과 Spring AI 2.0.2를 기준으로 한다.

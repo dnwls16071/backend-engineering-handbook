@@ -1,4 +1,4 @@
-# Capturing PostgreSQL Changes with Debezium and JDBC Sink
+# Debezium과 JDBC Sink를 활용한 PostgreSQL 변경 데이터 캡처와 저장
 
 PostgreSQL의 커밋된 행 변경을 Debezium으로 읽고, Kafka Connect의 JDBC Sink에서 다른 PostgreSQL 데이터베이스에 반영한다. Kafka에는 `before`, `after`,
 `op`가 있는 CDC 이벤트를 보존하고, Sink는 `after`를 행으로 펼쳐 기본 키 기준으로 upsert한다. 삭제는 같은 키의 tombstone으로 반영한다.

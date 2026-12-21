@@ -1,4 +1,4 @@
-# Building Reliable CDC Pipelines with Debezium
+# Debezium을 활용한 안정적인 CDC 파이프라인 구축
 
 Debezium의 PostgreSQL 소스 커넥터는 데이터베이스의 초기 상태를 스냅샷으로 읽고, 커밋된 변경을 WAL(Write-Ahead Log)에서 디코딩해 Kafka로 보낸다.
 `snapshot.mode=initial`은 저장된 위치가 없는 첫 실행에서 스냅샷을 수행하고, 이후에는 스냅샷 기준 위치부터 이어서 변경을 읽는다. 재시작 시에는 Kafka Connect가 저장한 LSN(Log

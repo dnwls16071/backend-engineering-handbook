@@ -1,4 +1,4 @@
-# Three-Tier AWS Infrastructure and Terraform Import
+# Terraform을 활용한 AWS 3계층 인프라 구성과 기존 리소스 가져오기
 
 3계층 구성에서는 외부 트래픽을 받는 계층, 애플리케이션을 실행하는 계층, 상태를 보관하는 계층을 구분한다. VPC는 네트워크 경계를, Terraform 상태는 인프라 변경의 책임과 수명 주기를 표현한다.
 

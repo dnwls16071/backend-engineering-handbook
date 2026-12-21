@@ -1,4 +1,4 @@
-# Reporting Regressions and Evaluation Noise
+# LLM 품질 회귀와 평가 변동성 보고서 작성
 
 평가 리포트에는 기준과 후보가 어떻게 달라졌는지와, 실행 변동을 고려해 그 차이를 얼마나 해석할 수 있는지 함께
 남긴다. [Zheng et al. · Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685)

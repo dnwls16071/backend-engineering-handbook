@@ -1,4 +1,4 @@
-# Operating Terraform with Cost and Secret Controls
+# Terraform 운영 비용과 민감 정보 관리
 
 팀에서 Terraform을 운영할 때는 변경이 재현되는지, 누가 적용하는지, 비용과 비밀이 어디에 남는지를 함께 다룬다. 리소스 생성 계획을 보는 것과 실제 운영 조건을 검토하는 일에는 서로 다른 확인 항목이 있다.
 

@@ -1,4 +1,4 @@
-# Ingress와 Nginx로 HTTP 요청과 TLS 관리하기
+# Ingress와 NGINX를 활용한 HTTP 요청 및 TLS 관리
 
 ## 1. Ingress는 요청 규칙을 선언하고 Controller가 실제로 처리한다
 

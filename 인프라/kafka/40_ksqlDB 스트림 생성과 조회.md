@@ -1,4 +1,4 @@
-# Creating and Querying ksqlDB Streams
+# ksqlDB 스트림 생성과 조회
 
 `CREATE STREAM`으로 Kafka 레코드의 키와 값에 SQL 스키마를 붙인다. 같은 키의 주문 이벤트 두 건을 읽어 스트림의 행이 어떻게 생기는지 확인하고, push·pull 쿼리와 지속 쿼리의 실행 수명을
 비교한다.

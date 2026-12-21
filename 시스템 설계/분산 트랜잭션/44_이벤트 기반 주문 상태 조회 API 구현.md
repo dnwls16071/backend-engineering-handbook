@@ -1,4 +1,4 @@
-# Implementing an Event-Driven Order Status API
+# 이벤트 기반 주문 상태 조회 API 구현
 
 주문 상태 조회 API는 주문 서비스가 소유한 상태를 조회한다. 신청 시 발급한 주문 ID로 대상과 마지막 진행 시각을 식별한다.
 

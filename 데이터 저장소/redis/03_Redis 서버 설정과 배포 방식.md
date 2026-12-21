@@ -1,4 +1,4 @@
-# Redis Server Setup and Deployment Topologies
+# Redis 서버 설정과 배포 방식
 
 Redis 서버를 띄울 때는 접속 주소, 포트, 데이터 복구 방식을 먼저 정한다. 단일 인스턴스로 연결과 설정을 확인한 뒤, 복제와 자동 장애 조치, 여러 서버에 데이터를 나누는 구성을 비교한다.
 

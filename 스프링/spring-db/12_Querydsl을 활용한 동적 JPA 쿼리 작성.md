@@ -1,4 +1,4 @@
-# Querydsl Dynamic JPA Queries
+# Querydsl을 활용한 동적 JPA 쿼리 작성
 
 ## 1. 생성된 Q 타입으로 조건 작성하기
 

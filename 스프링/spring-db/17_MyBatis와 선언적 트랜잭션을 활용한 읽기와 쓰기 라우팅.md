@@ -1,4 +1,4 @@
-# MyBatis와 선언적 트랜잭션으로 Reader·Writer 라우팅하기
+# MyBatis와 선언적 트랜잭션을 활용한 읽기와 쓰기 라우팅
 
 Spring Boot 3.5, Spring Framework 6.2, MyBatis-Spring Boot Starter 3.0.5를 사용하는 PostgreSQL 예제다. 서비스 메서드의 트랜잭션 선언에 따라
 Writer 또는 Reader에서 JDBC 연결을 얻는다.

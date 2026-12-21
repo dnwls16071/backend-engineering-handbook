@@ -1,4 +1,4 @@
-# Implementing Temporal Workflows and Activities
+# Temporal 워크플로와 액티비티 구현
 
 주문 Workflow는 후속 기록을 예약하고 Activity가 JDBC를 호출한다. 이 실습의 업무 효과는 이벤트별 처리 결과 한 행을 남기는
 것이다.

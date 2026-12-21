@@ -1,4 +1,4 @@
-# Prepared Statements, Execution Plans, and Caching
+# PreparedStatement와 실행 계획 캐싱
 
 JDBC 문장 객체의 수명, 드라이버의 준비 정보, DB 세션의 실행 계획은 각각 관리된다. 반복 쿼리를 측정할 때 어느 계층이 재사용을 제공하는지
 확인한다.

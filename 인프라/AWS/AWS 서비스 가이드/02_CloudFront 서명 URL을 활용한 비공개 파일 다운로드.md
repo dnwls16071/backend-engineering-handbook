@@ -1,4 +1,4 @@
-# CloudFront Signed URL로 비공개 파일 다운로드 제공하기
+# CloudFront 서명 URL을 활용한 비공개 파일 다운로드
 
 CloudFront Signed URL은 비공개 콘텐츠를 CDN으로 다운로드하거나 스트리밍할 때 뷰어에게 주는 권한이다. 파일 API는 사용자 접근을 허용한 뒤 배포의 비공개 경로를
 서명한다.

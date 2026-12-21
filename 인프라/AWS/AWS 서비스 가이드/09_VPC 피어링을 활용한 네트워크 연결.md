@@ -1,4 +1,4 @@
-# VPC Peering으로 두 VPC 연결하기
+# VPC 피어링을 활용한 네트워크 연결
 
 ## 1. VPC Peering
 

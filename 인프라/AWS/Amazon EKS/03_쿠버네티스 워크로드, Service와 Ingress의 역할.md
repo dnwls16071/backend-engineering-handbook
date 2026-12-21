@@ -1,4 +1,4 @@
-# Kubernetes Workloads, Services, and Ingress
+# 쿠버네티스 워크로드, Service와 Ingress의 역할
 
 ## 1. Kubernetes 객체가 해결하는 문제
 

@@ -1,4 +1,4 @@
-# Developing Reliable Kafka Consumer Applications
+# 안정적인 Kafka 컨슈머 애플리케이션 개발
 
 Kafka 컨슈머는 파티션에서 레코드를 읽고, 처리를 끝낸 위치를 컨슈머 그룹의 오프셋으로 저장한다. 파티션의 소유권과 커밋 시점을 함께 설계해야 재시작이나 리밸런싱 후에도 작업을 이어갈 수 있다. 예제는 Kafka
 4.3.2 Java 클라이언트를 사용한다.

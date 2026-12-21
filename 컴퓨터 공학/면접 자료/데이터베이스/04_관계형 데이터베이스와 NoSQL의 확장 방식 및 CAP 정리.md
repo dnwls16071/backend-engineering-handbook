@@ -1,4 +1,4 @@
-# Relational Databases, NoSQL, Scaling, and CAP
+# 관계형 데이터베이스와 NoSQL의 확장 방식 및 CAP 정리
 
 ## 1. RDBMS와 NoSQL은 어떻게 다르고, 언제 각각 사용하나요?
 

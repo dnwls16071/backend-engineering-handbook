@@ -1,4 +1,4 @@
-# Spring Cloud Config로 외부 설정 관리하기
+# Spring Cloud Config를 활용한 외부 설정 관리
 
 Spring Cloud 2026.0.0(Paddington), Spring Boot 4.2.0, Spring Cloud Config 5.1.0을 기준으로 한다. 파일 시스템 백엔드는 원문을 확인한 Config
 5.0.6으로 표기한다.

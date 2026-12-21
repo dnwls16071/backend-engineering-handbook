@@ -1,4 +1,4 @@
-# JDBC and Hibernate Batching with Safe SQL
+# JDBC와 Hibernate의 배치 처리 및 SQL 인젝션 방지
 
 JDBC 배치는 같은 유형의 작업을 묶어 제출한다. 문장 수, 드라이버 호출 횟수, DB에서 실행된 작업 수를 각각 측정하면 어느 계층에서 비용이 줄었는지 판단할 수
 있다.

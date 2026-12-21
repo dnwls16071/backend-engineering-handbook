@@ -1,4 +1,4 @@
-# Grafana Tempo Design and Deployment Modes
+# Grafana Tempo의 아키텍처와 배포 방식
 
 Tempo는 Trace ID 조회와 TraceQL 검색을 제공하는 분산 추적 백엔드다. Tempo 2.10은 Span 데이터를 블록으로 묶고, 장기 보관용 백엔드에 저장한 블록도 조회 범위에
 포함한다.

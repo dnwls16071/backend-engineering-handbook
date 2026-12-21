@@ -1,4 +1,4 @@
-# Consuming Kafka Events into PostgreSQL
+# Kafka 이벤트 소비와 PostgreSQL 저장
 
 파일 주문 프로듀서가 발행한 피자 주문 이벤트를 PostgreSQL에 저장한다. 컨슈머는 DB 트랜잭션을 커밋한 뒤 Kafka 오프셋을 커밋한다. 그 사이에 프로세스가 중단되면 같은 레코드를 다시 읽을 수 있으므로,
 `event_id`에 기본키를 두고 동일 이벤트의 재반영을 막는다.

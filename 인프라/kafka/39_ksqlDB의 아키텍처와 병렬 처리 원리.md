@@ -1,4 +1,4 @@
-# Understanding ksqlDB Architecture and Parallelism
+# ksqlDB의 아키텍처와 병렬 처리 원리
 
 ksqlDB는 Kafka 토픽을 읽고 쓰는 스트림 처리 애플리케이션을 SQL로 정의한다. 서버의 엔진은 SQL에서 Kafka Streams 토폴로지를 만들고, 입력 레코드가 도착할 때마다 결과를 갱신한다. CLI와
 애플리케이션은 REST API를 통해 서버에 접속한다.

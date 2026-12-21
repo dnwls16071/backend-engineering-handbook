@@ -1,4 +1,4 @@
-# Preventing Concurrent TCC Over-Reservations
+# TCC 동시 요청에 따른 재고 초과 예약 방지
 
 가용 수량 읽기와 갱신을 분리하면 두 주문이 마지막 재고를 동시에 통과할 수 있다. 참가자는 잔량 조건을 갱신문에 넣어 한 행에서 검사와 변경을 처리한다.
 

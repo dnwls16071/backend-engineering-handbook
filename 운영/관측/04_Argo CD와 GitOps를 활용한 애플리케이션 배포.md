@@ -1,4 +1,4 @@
-# Deploying Applications with Argo CD and GitOps
+# Argo CD와 GitOps를 활용한 애플리케이션 배포
 
 GitOps는 원하는 배포 상태를 Git에 선언하고, 컨트롤러가 그 상태를 클러스터에 계속 맞추는 방식이다. GitHub Actions는 이미지를 게시하고 `deploy-config` 브랜치의 이미지
 digest를 갱신한다. Argo CD는 이 브랜치를 읽어 SNS Deployment를

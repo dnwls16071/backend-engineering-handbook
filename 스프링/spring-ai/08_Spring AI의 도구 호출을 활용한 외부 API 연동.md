@@ -1,4 +1,4 @@
-# Calling External APIs with Spring AI Tool Calling
+# Spring AI의 도구 호출을 활용한 외부 API 연동
 
 Tool Calling으로 채팅 요청을 처리하는 중 현재 날씨를 조회한다. 모델은 도구 이름과 인자를 요청하고, Spring AI는 등록된 Java 메서드를 실행한다. 실행 결과를 전달받은 모델이 답변을 작성한다.
 

@@ -1,4 +1,4 @@
-# Configuring Spring Boot for Kafka
+# Spring Boot의 Kafka 연동 설정
 
 Spring Boot는 `spring.kafka.*` 설정으로 브로커에 접속하고, 이벤트를 보낼 `KafkaTemplate`과 이벤트를 받을 리스너 컨테이너 팩토리를 구성한다. 여기서는 Java 17과 Spring
 Boot 4.0.2로 고객별 주문 이벤트를 주고받을 프로젝트를 준비한다.

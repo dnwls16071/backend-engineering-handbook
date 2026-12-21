@@ -1,4 +1,4 @@
-# Implementing JDBC Data Access
+# JDBC 기반 데이터 접근 계층 구현
 
 JdbcTemplate은 SQL과 매개변수, 결과 매핑을 받으며 연결과 예외 처리를 담당한다. 주문 저장 포트의 JDBC 구현 예에서는 JPA 구현과 동일한 업무 계약을
 유지한다. [Martin Fowler · Repository](https://martinfowler.com/eaaCatalog/repository.html)

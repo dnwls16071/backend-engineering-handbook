@@ -1,4 +1,4 @@
-# Foreign Keys and Referential Integrity in MySQL
+# MySQL 외래 키와 참조 무결성
 
 관계형 모델의 참조 무결성은 다른 테이블의 행을 가리키는 값이 유효하도록 하는 규칙이다. 외래 키는 그 규칙을 스키마에 선언해 자식 행을 추가하거나 부모 키를 변경하는 여러 쓰기 경로에 일관되게 적용한다. 실습
 환경은 MySQL 8.4(InnoDB)

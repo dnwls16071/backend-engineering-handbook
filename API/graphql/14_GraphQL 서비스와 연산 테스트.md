@@ -1,4 +1,4 @@
-# Testing GraphQL Services and Operations
+# GraphQL 서비스와 연산 테스트
 
 단위 테스트는 배치·인가 같은 서비스 동작을, GraphQL 연산 테스트는 SDL·검증·resolver 연결과 응답 모양을 확인한다. HTTP·WebSocket 계층은 실제 전송을 포함한 검사를 별도로
 둔다.

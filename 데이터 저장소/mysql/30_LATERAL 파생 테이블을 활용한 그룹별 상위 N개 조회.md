@@ -1,4 +1,4 @@
-# LATERAL Derived Tables for Top-N Queries
+# LATERAL 파생 테이블을 활용한 그룹별 상위 N개 조회
 
 `LATERAL`을 붙인 파생 테이블은 같은 `FROM` 절에서 앞에 나온 테이블의 열을 사용할 수 있다. 고객별 최근 주문처럼 바깥 행마다 조회 범위와 건수를 정해야 할 때 적합하다.
 

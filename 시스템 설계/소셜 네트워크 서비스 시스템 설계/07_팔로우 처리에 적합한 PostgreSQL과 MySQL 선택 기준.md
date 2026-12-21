@@ -1,4 +1,4 @@
-# Choosing PostgreSQL or MySQL for Follow Workloads
+# 팔로우 처리에 적합한 PostgreSQL과 MySQL 선택 기준
 
 이 SNS의 기준 저장소는 PostgreSQL 18이며, MySQL 8.4 InnoDB를 비교 후보로 둔다. 팔로우 방향별 인덱스, 실제 관계 변경을 감지하는 방법, 인기 계정에 쓰기가 몰릴 때의 잠금 대기를 같은
 조건에서

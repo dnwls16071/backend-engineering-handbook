@@ -1,4 +1,4 @@
-# JDBC Batching and Statement Caching
+# JDBC 배치 처리와 SQL 문 캐싱
 
 JDBC 배치는 같은 SQL에 여러 파라미터 세트를 묶어 실행한다. Prepared statement 캐시는 같은 SQL을 반복해서 준비하는 비용을 줄인다. 예제는 Spring Boot 3.5, Spring Data
 JPA 3.5, Hibernate ORM 6.6, Jakarta Persistence 3.1, PostgreSQL과 pgJDBC를 기준으로 한다.

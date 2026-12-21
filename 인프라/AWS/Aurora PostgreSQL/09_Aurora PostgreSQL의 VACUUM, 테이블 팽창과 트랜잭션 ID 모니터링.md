@@ -1,4 +1,4 @@
-# Aurora PostgreSQL Vacuum, Bloat, and Transaction ID Monitoring
+# Aurora PostgreSQL의 VACUUM, 테이블 팽창과 트랜잭션 ID 모니터링
 
 UPDATE 이후 늘어난 파일 크기와 VACUUM이 회수할 수 있는 행 버전을 구분하고, 오래된 스냅샷과 트랜잭션 ID 나이를 추적한다. 아래 SQL은 별도의 PostgreSQL 18 실습 데이터베이스에서 실행한다.
 

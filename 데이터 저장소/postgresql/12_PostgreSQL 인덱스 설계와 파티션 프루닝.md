@@ -1,4 +1,4 @@
-# PostgreSQL Index Design and Partition Pruning
+# PostgreSQL 인덱스 설계와 파티션 프루닝
 
 PostgreSQL 18에서 조회 조건과 데이터 분포에 맞춰 인덱스를 선택한다. 다음 테이블에는 시간순으로 생성된 이벤트 20,000건이 들어 있다. 각 절의 인덱스는 다른 조회에 대응한다. 인덱스 선택 여부는
 `EXPLAIN`으로 확인한다.

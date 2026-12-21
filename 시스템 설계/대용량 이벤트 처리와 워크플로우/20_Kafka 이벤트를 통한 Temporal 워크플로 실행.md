@@ -1,4 +1,4 @@
-# Starting Temporal Workflows from Kafka Events
+# Kafka 이벤트를 통한 Temporal 워크플로 실행
 
 Kafka 리스너는 OrderRequested 이벤트를 받고 안정적인 Workflow ID로 실행을 시작한다. 시작 요청을 수락한 뒤 반환하고 Activity 완료는 기다리지
 않는다.

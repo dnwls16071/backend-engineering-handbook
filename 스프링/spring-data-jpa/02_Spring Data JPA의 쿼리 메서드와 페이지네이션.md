@@ -1,4 +1,4 @@
-# Spring Data JPA Query Methods and Pagination
+# Spring Data JPA의 쿼리 메서드와 페이지네이션
 
 엔티티를 찾는 간단한 조건은 메서드 이름으로 표현할 수 있다. 조회 열이나 조인을 제어해야 하면 JPQL을 명시한다.
 예제는 `Ticket` 엔티티를 사용한다.

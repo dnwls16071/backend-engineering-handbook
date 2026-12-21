@@ -1,4 +1,4 @@
-# Preventing Inventory Race Conditions with Redis
+# Redis를 활용한 재고 차감의 경쟁 상태 방지
 
 재고가 한 개 남았을 때 두 요청이 동시에 읽고 차감하면, 둘 다 성공으로 처리될 수 있다. 이 문서는 `SETNX`로 조건부 저장을 확인하고, Redis 락의 획득과 해제, 재고 확인과 차감을 한 번에 수행하는
 방법을 비교한다. 예제는 비어 있는 단일 Redis 인스턴스에서 실행한다.

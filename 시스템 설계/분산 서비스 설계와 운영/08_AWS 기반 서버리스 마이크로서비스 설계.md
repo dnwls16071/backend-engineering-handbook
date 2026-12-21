@@ -1,4 +1,4 @@
-# Designing Serverless Microservices on AWS
+# AWS 기반 서버리스 마이크로서비스 설계
 
 주문 API가 주문 접수까지만 책임지고, 오래 걸리는 후속 예약 작업은 메시지로 전달해 별도 Lambda가 처리하는 설계를 예로 든다. 독립적인 서비스 경계는 데이터 소유권과 업무 책임을 기준으로 정한다.
 

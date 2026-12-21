@@ -1,4 +1,4 @@
-# Caching Seat Reads and Gating Requests with Redis
+# Redis를 활용한 좌석 조회 캐싱과 입장 요청 제어
 
 Redis를 조회 캐시와 예매 API 앞의 입장 제한에 사용한다. 좌석 조회는 일시적으로 이전 상태를 보여 줄 수 있으며, 어떤 요청을 통과시킬지는 입장 정책으로, 누가 좌석을 확보하는지는 PostgreSQL
 트랜잭션으로

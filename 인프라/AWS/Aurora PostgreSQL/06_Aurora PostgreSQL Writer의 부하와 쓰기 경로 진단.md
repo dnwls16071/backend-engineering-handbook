@@ -1,4 +1,4 @@
-# Aurora PostgreSQL Writer Load and Write-Path Diagnostics
+# Aurora PostgreSQL Writer의 부하와 쓰기 경로 진단
 
 Writer가 느려졌을 때 CPU와 대기 유형을 나눠 읽고, 주문 삽입과 커밋, 재고 한 행의 경합, 읽기 라우팅을 각각 확인한다.
 

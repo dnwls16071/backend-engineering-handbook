@@ -1,4 +1,4 @@
-# Comparing Saga Choreography and Orchestration
+# Saga 코레오그래피와 오케스트레이션의 비교
 
 같은 주문 업무에서 다음 단계를 결정하는 위치를 비교한다. 두 방식 모두 로컬 변경, 보상, 중복 요청에 대한 명시적 처리 규칙이 필요하다.
 

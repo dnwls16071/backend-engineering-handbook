@@ -1,4 +1,4 @@
-# Elasticsearch Metric and Bucket Aggregations
+# Elasticsearch의 메트릭 집계와 버킷 집계
 
 메트릭 집계는 문서의 값에서 평균, 합계, 최댓값 같은 수치를 만든다. 버킷 집계는 문서를 범주나 구간으로 묶는다. 버킷마다 메트릭을 계산하면 분류별 통계를 만들 수 있다.
 

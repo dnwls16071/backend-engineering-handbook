@@ -1,4 +1,4 @@
-# Correlating ksqlDB Streams with Windowed Joins
+# ksqlDB 윈도우 조인을 활용한 스트림 간 이벤트 연결
 
 주문 스트림과 배송 스트림을 주문 ID로 조인하면 두 시스템에서 발행한 이벤트를 연결할 수 있다. `WITHIN`으로 주문마다 배송을 찾을 시각 범위를 정하고, `GRACE PERIOD`로 순서가 뒤바뀐 이벤트를
 얼마 동안 처리할지 정한다.

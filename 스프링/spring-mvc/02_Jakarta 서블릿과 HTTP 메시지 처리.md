@@ -1,4 +1,4 @@
-# Jakarta Servlets and HTTP Messages
+# Jakarta 서블릿과 HTTP 메시지 처리
 
 ## 1. 매핑과 생명주기
 

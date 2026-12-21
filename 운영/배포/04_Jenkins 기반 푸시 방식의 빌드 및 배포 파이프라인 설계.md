@@ -1,4 +1,4 @@
-# Jenkins로 Push 기반 CI/CD 설계하기
+# Jenkins 기반 푸시 방식의 빌드 및 배포 파이프라인 설계
 
 ## 1. 컨트롤러, 에이전트와 Jenkinsfile
 

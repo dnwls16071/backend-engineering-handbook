@@ -1,4 +1,4 @@
-# Updating and Deleting Chroma Records
+# Chroma 레코드 수정과 삭제
 
 update는 기존 ID의 레코드를 수정하고, upsert는 기존 ID를 갱신하거나 없으면 추가한다. 원문이 바뀌면 문서와 그 문서에서 만든 벡터를 함께
 수정한다.

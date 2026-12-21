@@ -1,4 +1,4 @@
-# OAuth 2.0 Roles, Client Types, and Tokens
+# OAuth 2.0의 역할과 클라이언트 유형 및 토큰
 
 ## 1. 역할을 호출 경로에 대입하기
 

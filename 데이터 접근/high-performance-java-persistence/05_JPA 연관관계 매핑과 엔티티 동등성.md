@@ -1,4 +1,4 @@
-# JPA Association Mappings and Entity Equality
+# JPA 연관관계 매핑과 엔티티 동등성
 
 연관관계 매핑은 FK의 위치와 갱신 주체, 객체 탐색 방향, 조회 시점을 결정한다. 객체에서 양방향으로 접근하더라도 FK를 기록하는 쪽은
 하나다.

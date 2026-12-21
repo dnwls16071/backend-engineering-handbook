@@ -1,4 +1,4 @@
-# Understanding Debezium Events and Snapshots
+# Debezium 이벤트의 구조와 스냅샷
 
 Debezium은 초기 스냅샷과 로그의 연속 변경을 Kafka 레코드로 전달한다. 일반 행 변경 이벤트와 아웃박스 변환 이후의 메시지 모양은
 다르다.

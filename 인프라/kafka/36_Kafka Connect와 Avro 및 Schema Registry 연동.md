@@ -1,4 +1,4 @@
-# Integrating Kafka Connect with Avro and Schema Registry
+# Kafka Connect와 Avro 및 Schema Registry 연동
 
 Debezium은 Connect 스키마와 값을 만들고, 소스의 `AvroConverter`가 이를 Avro 바이트로 직렬화한다. 기본 Confluent 와이어 형식은 매직 바이트와 writer schema ID 뒤에
 Avro payload를 담는다. JDBC Sink의 `AvroConverter`는 그 ID로 Schema Registry에서 스키마를 찾아 Connect 스키마와 값을 복원한다.

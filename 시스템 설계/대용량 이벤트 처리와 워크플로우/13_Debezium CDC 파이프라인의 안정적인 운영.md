@@ -1,4 +1,4 @@
-# Operating Debezium CDC Safely
+# Debezium CDC 파이프라인의 안정적인 운영
 
 운영 CDC는 소스 DB 변경을 읽는 경계다. 캡처 대상, 권한, 로그와 오프셋의 복구 조건, 다운스트림 계약을 함께
 검토한다.

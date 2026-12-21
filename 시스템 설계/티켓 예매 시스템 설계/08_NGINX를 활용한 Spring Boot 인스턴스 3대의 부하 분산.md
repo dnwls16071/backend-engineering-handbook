@@ -1,4 +1,4 @@
-# Balancing Three Spring Boot Instances with Nginx
+# NGINX를 활용한 Spring Boot 인스턴스 3대의 부하 분산
 
 Nginx의 upstream에 Spring Boot 인스턴스 세 대를 둔다. 앱 인스턴스는 같은 예매 DB를 사용하고, 선점과 결제 판정은 각 인스턴스의 메모리가 아니라 PostgreSQL의 원본에서
 수행한다.

@@ -1,4 +1,4 @@
-# AUTO_INCREMENT Lock Modes in InnoDB
+# InnoDB의 AUTO_INCREMENT 잠금 모드
 
 InnoDB의 `AUTO_INCREMENT`는 삽입 시 자동으로 번호를 할당한다. `innodb_autoinc_lock_mode`는 동시에 쓰는 문장이 번호를 할당하는 방식을 조절한다. 번호 할당 잠금과 삽입한 행을
 트랜잭션이 보호하는 잠금은 수명과 목적이 다르다.

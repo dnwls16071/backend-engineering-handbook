@@ -1,4 +1,4 @@
-# Elasticsearch Cluster Topology and Index Design
+# Elasticsearch 클러스터 구성과 인덱스 설계
 
 노드 역할을 확인하고, 인덱스 경계·샤드 수·필드 매핑을 정할 때 어떤
 질문을 해야 하는지 살펴본다. 실습은 기존 Elasticsearch 9.4.2 Docker 노드를 사용한다.

@@ -1,4 +1,4 @@
-# JPA Entity Mapping and Repository Operations
+# JPA 엔티티 매핑과 리포지토리 구현
 
 ## 1. 상품을 엔티티로 매핑하기
 

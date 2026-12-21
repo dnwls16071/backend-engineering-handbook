@@ -1,4 +1,4 @@
-# Writing Kafka Records with Kafka Connect JDBC Sink
+# Kafka Connect JDBC Sink를 활용한 레코드 저장
 
 Confluent JDBC Sink는 Kafka 레코드의 키와 값 스키마를 사용해 대상 DB의 기본키와 쓸 컬럼을 정한다. JDBC Source가 발행한 `jdbc.mysql.orders`를 읽어 MySQL의
 `shop_sink.orders_copy`에 저장하고, 같은 주문이 다시 들어오거나 삭제될 때의 동작을

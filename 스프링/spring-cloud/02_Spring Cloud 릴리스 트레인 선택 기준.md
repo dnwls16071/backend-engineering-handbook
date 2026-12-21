@@ -1,4 +1,4 @@
-# Spring Cloud 릴리스 트레인을 선택하기
+# Spring Cloud 릴리스 트레인 선택 기준
 
 2026-11-23 기준 공식 최신 GA는 Spring Cloud 2026.0.0(Paddington)이며, 그 릴리스의 기준은 Spring Boot 4.2.0이다. Spring Boot 3.2와 Spring
 Cloud 2023.0은 기존 환경의 버전 조합 예시다.

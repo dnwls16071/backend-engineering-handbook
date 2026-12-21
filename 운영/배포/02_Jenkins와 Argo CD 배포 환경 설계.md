@@ -1,4 +1,4 @@
-# Jenkins와 Argo CD 환경 설계
+# Jenkins와 Argo CD 배포 환경 설계
 
 ## 1. 제어 지점과 네트워크 경로
 

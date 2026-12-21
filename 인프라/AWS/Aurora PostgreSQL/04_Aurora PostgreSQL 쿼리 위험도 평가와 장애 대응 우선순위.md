@@ -1,4 +1,4 @@
-# Query Risk Assessment and Aurora PostgreSQL Incident Prioritization
+# Aurora PostgreSQL 쿼리 위험도 평가와 장애 대응 우선순위
 
 쓰기 경로와 읽기 경로의 사용자 영향, 잠금 전파 범위, 근거 강도를 함께 평가해 조치 순서를 정한다.
 

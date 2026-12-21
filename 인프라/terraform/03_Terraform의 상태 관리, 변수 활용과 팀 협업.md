@@ -1,4 +1,4 @@
-# Terraform State, Variables, and Team Workflows
+# Terraform의 상태 관리, 변수 활용과 팀 협업
 
 Backend는 상태를 어디에 보관할지 정하고, 입력 변수와 함수는 같은 구성에서 환경별 차이를 표현한다. 팀에서는 검토한 변경만 공유 상태에 적용하는 작업 흐름도 함께 마련한다.
 

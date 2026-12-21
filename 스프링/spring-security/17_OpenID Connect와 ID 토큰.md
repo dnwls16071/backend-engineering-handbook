@@ -1,4 +1,4 @@
-# OpenID Connect and ID Tokens
+# OpenID Connect와 ID 토큰
 
 ## 1. OAuth 2.0 위에 로그인 결과 연결하기
 

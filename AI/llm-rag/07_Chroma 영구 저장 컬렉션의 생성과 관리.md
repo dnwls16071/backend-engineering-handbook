@@ -1,4 +1,4 @@
-# Managing Persistent Chroma Collections
+# Chroma 영구 저장 컬렉션의 생성과 관리
 
 PersistentClient는 지정한 디렉터리에서 컬렉션을 관리한다. 이름이 같아도 다른 디렉터리나 tenant/database에 접속하면 같은 컬렉션이
 아니다.

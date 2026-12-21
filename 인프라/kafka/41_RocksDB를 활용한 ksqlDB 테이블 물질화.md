@@ -1,4 +1,4 @@
-# Materializing ksqlDB Tables with RocksDB
+# RocksDB를 활용한 ksqlDB 테이블 물질화
 
 물질화 테이블은 Kafka를 읽으면서 기본 키별 현재 상태를 로컬 RocksDB에 갱신한다. Pull 쿼리는 이미 계산된 행을 조회한다. 주문 변경 로그를 그대로 물질화하는 `CREATE SOURCE TABLE`과
 주문 이벤트를 집계해서 물질화하는 `CREATE TABLE AS SELECT`를 각각 실행한다.

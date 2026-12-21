@@ -1,4 +1,4 @@
-# Implementing Saga Inventory Compensation
+# 주문 Saga의 재고 차감 보상 구현
 
 재고 복원 API는 원본 차감의 작업 키를 사용한다. 복원량을 원본에서 읽고 복원한 사실을 원본과 함께 추적한다.
 

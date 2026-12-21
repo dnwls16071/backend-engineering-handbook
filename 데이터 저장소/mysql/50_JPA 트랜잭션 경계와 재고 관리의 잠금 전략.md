@@ -1,4 +1,4 @@
-# JPA Transaction Boundaries and Inventory Locking
+# JPA 트랜잭션 경계와 재고 관리의 잠금 전략
 
 Spring Data JPA 3.5, Hibernate 6.6, MySQL 8.4 InnoDB를 기준으로 애플리케이션 코드에서 실제 SQL 실행 시점과 잠금 범위를 찾는다.
 

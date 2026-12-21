@@ -1,4 +1,4 @@
-# JdbcTemplate Named Parameters and Dynamic SQL
+# JdbcTemplate의 이름 기반 파라미터 바인딩과 동적 SQL
 
 ## 1. 이름으로 SQL 값 바인딩하기
 

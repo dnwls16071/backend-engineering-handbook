@@ -1,4 +1,4 @@
-# Refactoring WebApiExRateProvider
+# WebApiExRateProvider 리팩터링
 
 환율 웹 어댑터를 URI 생성, API 호출, 응답의 환율 추출, 오류 변환 순서로 읽는다. 각 단계가 무엇을 바꾸는지 파악한 뒤 작은 단위로
 추출한다. [Martin Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html)

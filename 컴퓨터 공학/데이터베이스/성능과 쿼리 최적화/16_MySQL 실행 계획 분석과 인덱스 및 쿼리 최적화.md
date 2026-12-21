@@ -1,4 +1,4 @@
-# MySQL Execution Plans, Indexes, and Query Tuning
+# MySQL 실행 계획 분석과 인덱스 및 쿼리 최적화
 
 `perf5_customers`와 `perf5_orders`의 고객·주문 데이터에서 추정 계획, 실제 처리 행, 쿼리 결과를 함께 비교한다. 아래 순서로 진행하면 같은 주문 조회에서 접근 경로를 바꾼 효과를 확인할
 수 있다.

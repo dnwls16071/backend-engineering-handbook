@@ -1,4 +1,4 @@
-# OAuth 2.0 Grant Types and PKCE
+# OAuth 2.0의 권한 부여 방식과 PKCE
 
 ## 1. 접근 권한을 얻는 흐름 고르기
 

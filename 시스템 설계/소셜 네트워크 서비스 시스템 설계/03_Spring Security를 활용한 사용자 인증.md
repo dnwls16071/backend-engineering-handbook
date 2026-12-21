@@ -1,4 +1,4 @@
-# Authenticating Users with Spring Security
+# Spring Security를 활용한 사용자 인증
 
 Spring Boot 3.5의 서블릿 애플리케이션에 Spring Security 6.5의 폼 로그인을 적용한다. 로그인 요청은 자격 증명을 확인하고, 이어지는 SNS 요청은 서버가 저장한 인증 정보를
 복원한다.

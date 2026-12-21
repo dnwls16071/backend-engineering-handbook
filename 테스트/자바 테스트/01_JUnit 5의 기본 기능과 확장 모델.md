@@ -1,4 +1,4 @@
-# JUnit 5 Fundamentals and Extensions
+# JUnit 5의 기본 기능과 확장 모델
 
 JUnit 5에서 테스트를 작성하고 실행할 때는 Jupiter의 애너테이션과 단언을 사용한다. 테스트가 실행되는 조건, 반복할 입력, 테스트 인스턴스의 수명, 공통 동작을 등록하는 방법도 함께 정할 수 있다. 실습
 기준은 **Java 17과 JUnit 5.12.2**다.

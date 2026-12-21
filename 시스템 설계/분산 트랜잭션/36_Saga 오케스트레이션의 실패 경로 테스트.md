@@ -1,4 +1,4 @@
-# Testing Orchestrated Saga Failure Paths
+# Saga 오케스트레이션의 실패 경로 테스트
 
 실패 테스트는 HTTP 응답뿐 아니라 재고 수량, 포인트 원장, 주문 상태, 재개 기록을 함께 확인한다.
 

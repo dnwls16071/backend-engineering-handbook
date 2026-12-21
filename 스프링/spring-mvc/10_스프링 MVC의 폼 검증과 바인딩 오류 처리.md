@@ -1,4 +1,4 @@
-# Spring MVC Form Validation and Binding Errors
+# 스프링 MVC의 폼 검증과 바인딩 오류 처리
 
 ## 1. 타입 변환 오류와 값 검증 오류
 

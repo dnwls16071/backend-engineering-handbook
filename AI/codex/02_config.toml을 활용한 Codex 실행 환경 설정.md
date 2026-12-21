@@ -1,4 +1,4 @@
-# Codex 설정: config.toml로 실행 환경과 동작 제어하기
+# config.toml을 활용한 Codex 실행 환경 설정
 
 ## 1. 설정으로 작업 방식과 실행 범위를 정한다
 
