@@ -28,6 +28,7 @@ jobs:
           python - <<'PY'
           import shutil
           import subprocess
+          from collections import Counter
           from pathlib import Path
 
           docs_dir = Path(".pages-docs")
@@ -40,6 +41,7 @@ jobs:
           (docs_dir / "index.md").write_text(intro.rstrip() + "\n", encoding="utf-8")
 
           image_suffixes = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
+          topic_counts = Counter()
 
           tracked_files = subprocess.check_output(["git", "ls-files", "-z"])
           for name in tracked_files.decode().split("\0"):
@@ -62,6 +64,19 @@ jobs:
                   continue
               target.parent.mkdir(parents=True, exist_ok=True)
               shutil.copyfile(source, target)
+              if source.suffix.lower() == ".md" and source.name.lower() != "index.md":
+                  for folder in source.parents:
+                      if 1 <= len(folder.parts) <= 2:
+                          topic_counts[folder] += 1
+
+          # Only topics and subtopics get pages. Deeper folders group the full contents.
+          for folder, count in topic_counts.items():
+              index = docs_dir / folder / "index.md"
+              if not index.exists():
+                  index.write_text(
+                      f"---\nhandbook_count: {count}\n---\n\n# {folder.name}\n",
+                      encoding="utf-8",
+                  )
           PY
       - name: Build handbook
         run: python -m mkdocs build

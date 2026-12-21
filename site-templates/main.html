@@ -5,6 +5,10 @@
 <div class="md-content" data-md-component="content">
     {% include "home.html" %}
 </div>
+{% elif page and page.meta.handbook_count %}
+<div class="md-content" data-md-component="content">
+    {% include "topic.html" %}
+</div>
 {% else %}
 {{ super() }}
 {% endif %}
@@ -16,7 +20,14 @@
     <ol>
         <li><a href="{{ nav.homepage.url | url }}">홈</a></li>
         {% for section in page.ancestors | reverse %}
-        <li>{{ section.title }}</li>
+        {% set index = section.children | selectattr("is_page") | selectattr("is_index") | first %}
+        <li>
+            {% if index %}
+            <a href="{{ index.url | url | e }}">{{ section.title | e }}</a>
+            {% else %}
+            {{ section.title | e }}
+            {% endif %}
+        </li>
         {% endfor %}
     </ol>
 </nav>
@@ -24,7 +35,7 @@
 {{ super() }}
 {% endblock %}
 {% block scripts %}
-{% if page and page.parent %}
+{% if page and page.parent and not page.meta.handbook_count %}
 <div aria-hidden="true" class="reading-progress"></div>
 <dialog aria-label="이미지 확대" class="figure-dialog">
     <form method="dialog">

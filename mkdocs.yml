@@ -27,6 +27,7 @@ theme:
         name: 라이트 모드로 전환
   features:
     - content.code.copy
+    - navigation.indexes
     - navigation.top
     - toc.follow
     - search.suggest

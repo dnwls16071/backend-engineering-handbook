@@ -205,15 +205,14 @@
     max-width: max(50rem, 94vw);
 }
 
-/* The home catalog replaces the desktop tree. Keep Material's mobile drawer. */
+/* Keep the mobile drawer on the home and topic pages. */
 @media screen and (min-width: 76.25em) {
-    .js .md-main__inner:has(.handbook-home) .md-sidebar--primary {
+    .md-main__inner:has(.handbook-home, .handbook-topic) .md-sidebar--primary {
         display: none;
     }
 }
 
-.no-js .topics,
-.md-main__inner:has(.handbook-home) .md-sidebar--secondary {
+.md-main__inner:has(.handbook-home, .handbook-topic) .md-sidebar--secondary {
     display: none;
 }
 
@@ -240,7 +239,8 @@
     cursor: pointer;
 }
 
-.handbook-home :focus-visible {
+.handbook-home :focus-visible,
+.handbook-topic :focus-visible {
     outline: 2px solid var(--md-accent-fg-color);
     outline-offset: 3px;
 }
@@ -336,6 +336,7 @@
 
 .topics h2 {
     margin: 0;
+    scroll-margin-top: 4rem;
     font-size: 1.18rem;
     letter-spacing: -.04em;
 }
@@ -361,8 +362,7 @@
 }
 
 .topic-filters button:hover,
-.topic-links :is(summary, a):hover,
-.topic-dialog button:hover {
+.topic-links a:hover {
     background: var(--wash);
     color: var(--md-accent-fg-color);
 }
@@ -393,8 +393,7 @@
     box-shadow: 0 2px 5px #102d5a05;
 }
 
-.topic-card strong,
-.topic-dialog strong {
+.topic-card strong {
     font-size: .95rem;
     letter-spacing: -.025em;
 }
@@ -464,69 +463,87 @@
     color: var(--md-accent-fg-color);
 }
 
-body:has(.topic-dialog[open], .figure-dialog[open]) {
+body:has(.figure-dialog[open]) {
     overflow: hidden;
 }
 
-.topic-dialog {
-    margin: auto;
-    width: min(30rem, 92vw);
-    padding: 0;
-    border: 1px solid var(--handbook-border);
-    border-radius: .85rem;
-    background: var(--handbook-surface);
-    color: inherit;
-    box-shadow: 0 20px 80px #08193733;
-}
-
-.figure-dialog::backdrop,
-.topic-dialog::backdrop {
+.figure-dialog::backdrop {
     background: #08193777;
 }
 
-.topic-dialog form {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .75rem 1rem;
-    border-bottom: 1px solid var(--handbook-border);
-}
-
-.topic-dialog button {
-    padding: .35rem;
-    border-radius: .35rem;
-}
-
-.topic-links {
-    padding: .5rem;
-    overflow: auto;
-    max-height: 65vh;
-    overscroll-behavior: contain;
+.handbook-topic {
+    max-width: 46rem;
+    margin: 1.2rem auto 4rem;
+    padding-inline: 1rem;
+    font-size: .8rem;
+    line-height: 1.55;
     overflow-wrap: anywhere;
 }
 
-.topic-links details {
-    margin-inline-start: .25rem;
+.topic-back, .topic-heading, .topic-links a {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
 }
 
-.topic-links details > :not(summary) {
-    margin-inline-start: 1rem;
+.topic-back {
+    width: fit-content;
+    color: var(--md-typeset-a-color);
+    font-size: .72rem;
 }
 
-.topic-links :is(summary, a) {
-    cursor: pointer;
-    padding: .55rem;
-    border-radius: .4rem;
+.topic-back:hover {
+    text-decoration: underline;
 }
 
-.topic-links summary {
-    font-weight: 600;
+.topic-heading {
+    flex-wrap: wrap;
+    margin: 1rem 0;
+}
+
+.topic-heading h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    line-height: 1.25;
+    letter-spacing: -.04em;
+    word-break: keep-all;
+}
+
+.handbook-topic .md-icon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.topic-links h2 {
+    margin: 1.5rem 0 .5rem;
+    font-size: .95rem;
 }
 
 .topic-links a {
-    display: block;
-    font-size: .74rem;
-    color: var(--md-typeset-a-color);
+    margin-block: .55rem;
+    padding: .7rem .9rem;
+    border: 1px solid var(--handbook-border);
+    border-radius: .65rem;
+    background: var(--handbook-surface);
+    font-size: .76rem;
+}
+
+.topic-links .md-icon {
+    color: var(--md-default-fg-color--light);
+}
+
+.topic-links .subtopic-link {
+    padding-block: .9rem;
+    font-size: .84rem;
+}
+
+.subtopic-link .md-icon:first-child {
+    color: var(--md-accent-fg-color);
+}
+
+.subtopic-link .topic-count {
+    margin-inline-start: auto;
+    white-space: nowrap;
 }
 
 @media (max-width: 60em) {
@@ -605,7 +622,7 @@ body:has(.topic-dialog[open], .figure-dialog[open]) {
         background-color 150ms, border-color 150ms, box-shadow 150ms;
     }
 
-    .topic-card:not([hidden]), .figure-dialog[open], .topic-dialog[open], .topic-links details[open] > a {
+    .topic-card:not([hidden]), .figure-dialog[open], .handbook-topic {
         animation: handbook-enter 220ms cubic-bezier(0, 0, .38, .9);
     }
 

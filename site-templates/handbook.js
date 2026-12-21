@@ -18,11 +18,6 @@ if (document.querySelector(".handbook-home")) {
         count.textContent = total.toLocaleString("ko-KR") + "개 문서";
     });
 
-    for (const card of cards) {
-        const dialog = document.getElementById(card.getAttribute("aria-controls"));
-        card.addEventListener("click", () => dialog.showModal());
-    }
-
     const button = document.querySelector('[data-handbook-search]');
     const headerSearch = document.querySelector('.md-header label[for="__search"]');
     const toggle = document.getElementById('__search');
@@ -73,9 +68,7 @@ if (document.querySelector(".reading-progress")) {
             viewport.scrollTo(0, 0);
         });
     }
-}
 
-for (const dialog of document.querySelectorAll(".topic-dialog, .figure-dialog")) {
     dialog.addEventListener("click", event => {
         if (event.target === dialog) dialog.close();
     });
