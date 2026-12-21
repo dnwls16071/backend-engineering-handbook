@@ -38,8 +38,11 @@ plugins:
         - ko
 markdown_extensions:
   - admonition
+  - attr_list
   - md_in_html
   - tables
+  - toc:
+      slugify: !!python/name:markdown.extensions.toc.slugify_unicode
   - pymdownx.details
   - pymdownx.superfences:
       custom_fences:

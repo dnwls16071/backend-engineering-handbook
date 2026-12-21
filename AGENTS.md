@@ -1,7 +1,5 @@
 # Backend Engineering Handbook
 
-이 저장소의 주제별 Markdown을 업무 위키로 사용한다. [위키 운영 가이드](wiki/README.md)에 명령과 근거 기록 형식이 있다.
-
 ## 작업 전 확인
 
 - 라이브러리·플랫폼 동작은 Context7 MCP로 최신 공식 문서를 우선 확인한다. 한도 초과 또는 조회 실패 시 최신 버전의 공식 문서 원문을 직접 확인하고, AWS는 AWS Documentation MCP를 우선 사용한다. 프로젝트 코드에 적용할 때는 현재 사용 중인 버전에서도 지원되는지 확인하고 근거 링크를 남긴다.
