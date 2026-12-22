@@ -1,17 +1,76 @@
 # Debezium CDC 파이프라인의 안정적인 운영
 
-운영 CDC는 소스 DB 변경을 읽는 경계다. 캡처 대상, 권한, 로그와 오프셋의 복구 조건, 다운스트림 계약을 함께
-검토한다.
+주문 접수는 성공했지만 1분이 지나도 처리 결과가 없다는 신고가 들어왔다. 먼저 주문 ID와 이벤트 ID, 접수 시각을 기록한다. 같은 주문에 여러 사건이 있을 수 있으므로 처리 결과를 대조할 때는 접수 이벤트 한
+건으로 범위를 좁힌다.
 
 ## 1. 캡처 대상과 배포 변경을 통제한다
 
-대상 스키마와 테이블을 목록으로 고정하고 전용 복제 계정을 둔다. 아웃박스 변환은 대상 이벤트에만 적용한다. DDL 전후로 스키마 이력과 이어 읽기, 소비자가 기존·신규 필드를 처리하는지
-확인한다.
+실습에서 배포 전 확인할 대상은 `workflow_lab.order_outbox`다. `orders`와 `processed_order_events`도 같은 DB에 있지만 두 테이블의 변경은 접수 이벤트로 전달하지
+않는다. 결과 행을 쓰는 동작이 다시 주문 접수를 유발하지 않게 하는 조건이다.
+
+| 변경하려는 항목  | 배포 전 시험                                                      | 기대 결과                                                               |
+|------------------|-------------------------------------------------------------------|-------------------------------------------------------------------------|
+| 캡처 테이블 목록 | 주문과 아웃박스를 함께 넣고 결과 테이블만 별도로 갱신한다.        | 접수 이벤트는 아웃박스 변경에서만 나온다.                               |
+| 아웃박스 라우팅  | `aggregatetype=orders`인 표본의 토픽, 키, 값을 확인한다.          | `workflow.orders`에서 주문 ID가 키이고 값에 같은 이벤트 ID가 들어 있다. |
+| 테이블 열 추가   | 변경 전후 행을 모두 기록하고 테스트 환경에서 커넥터를 재시작한다. | 저장한 위치에서 이전 구조를 복원한 뒤 새 열이 있는 기록까지 읽는다.     |
+| 본문에 필드 추가 | 기존·신규 본문을 현재 리스너와 새 리스너 양쪽에서 역직렬화한다.   | 구버전이 새 필드를 거부하면 소비자를 먼저 수정한 뒤 발행 형식을 바꾼다. |
+
+### 테이블 변경과 메시지 변경을 따로 배포하는 이유
+
+운영팀이 접수된 주문의 판매 채널을 알고 싶어 한다. 아웃박스에 `channel` 열을 추가하면 기존 리스너의 입력에도 곧바로 채널이 보일까? 현재 라우터는 `payload`에서 값을 만들므로 별도 열을 추가하는
+것만으로는 본문이 바뀌지 않는다. 반대로 테이블 정의를 전혀 바꾸지 않고도 `payload` 안의 JSON 필드 하나를 바꿔 기존 리스너를 중단시킬 수 있다.
+
+예를 들어 메시지의 `orderId`를 `orderNumber`로 한 번에 바꾸면 기존 리스너는 주문 번호를 찾지 못한다. 새 리스너만 먼저 배포해도 새 이름만 허용하면 보관 중인 과거 메시지의 재전달을 처리하지
+못한다. 먼저 두 형식을 모두 이해하는 리스너를 배포하고, 새 입력에서도 같은 `eventId`로 같은 Workflow ID를 만드는지 확인한다. 그 뒤 발행 형식을 전환한다. 예전 본문이 남은 토픽이나 실패
+보관소에서 재처리할 수 있는 동안은 기존 입력을 읽는 경로도 유지한다.
+
+이미 발행한 한 사건을 새 형식으로 다시 만들 때도 접수 당시의 사실을 바꾸면 안 된다. 과거 주문의 판매 채널을 현재 고객 정보에서 새로 채워 넣으면 같은 ID가 서로 다른 입력을 뜻하게 된다. 알 수 없는 과거
+값은 비어 있는 상태로 허용할지, 별도 보정 사건으로 남길지 업무 규칙에 맞춰 정한다.
+
+캡처 대상을 제한하는 설정과 DB 권한은 따로 본다. `table.include.list`는 커넥터가 읽어 이벤트로 만들 테이블을 고른다. DB 계정에 부여한 권한을 회수하지는 않는다. 전용 계정에 스냅샷과 로그
+수집에 필요한 권한이 있는지 확인하고, 다른 용도의 테이블을 추가하면 아웃박스 변환이 그 레코드에도 적용되지 않도록 별도 커넥터나 조건식을 사용한다.
+
+> **공식
+> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Spring Kafka 3.3 · 리스너](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)
 
 ## 2. 지연·오류·재해 복구를 구별한다
 
-Connect REST에서 커넥터와 태스크 상태를 따로 본다. 소스 변경의 최신 시각, 업무 토픽 소비 지연, binlog 잔여 보존 시간을 함께 관측한다. 저장 위치와 스키마 이력을 지우기 전에 재처리할 범위와
-다운스트림 상태 복구를
-정한다.
+![접수 이벤트가 아웃박스에 남았는지, 소스 태스크가 실행 중인지, 토픽에 발행됐는지, 소비 위치가 진행됐는지를 차례로 확인한다.](image/13_cdc_diagnosis.png)
 
-> **공식 문서** [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/)
+실습 환경에서는 다음 두 조회로 소스 태스크와 소비 그룹을 나누어 확인한다. 조회만 수행하므로 커넥터 설정이나 소비 위치는 바뀌지 않는다.
+
+```bash
+curl -fsS http://127.0.0.1:18083/connectors/workflow-cdc/status
+docker compose exec -T kafka /opt/kafka/bin/kafka-consumer-groups.sh \
+  --bootstrap-server kafka:29092 --group order-workflow --describe
+```
+
+- **커넥터가 `RUNNING`이고 `tasks[0].state`가 `FAILED`다.** 태스크의 오류 내용과 워커 로그에서 DB 연결, 복제 권한, 바이너리 로그 보존 여부를 확인한다. 커넥터 상태 한 줄만
+  보고 발행이 정상이라고 판단할 수 없다.
+- **태스크가 실행 중인데 토픽에 표본이 없다.** 초기 스냅샷 진행 상황, 소스 읽기 위치, 변환 오류, 브로커 쓰기 오류를 차례로 본다. 입력이 없는 한산한 시간대라면 마지막 이벤트 시각이 오래됐다는 사실만으로
+  지연을 단정할 수 없다.
+- **표본이 파티션 1의 42에 있는데 그룹 커밋 값은 40에 머물러 있다.** 40부터 처리가 막혔는지 확인한다. 반대로 43까지 커밋됐다면 실습 리스너가 이미 실행을 요청했는지 Workflow ID로 조회하고
+  워커 처리 이력을 확인한다.
+
+### 정상으로 표시되는데도 지연이 커지는 상황
+
+주문이 계속 들어오는 동안 소비 그룹을 1분 간격으로 두 번 조회해 보자. 첫 조회에서 `CURRENT-OFFSET`이 40, `LOG-END-OFFSET`이 140이었고 다음에는 각각 100과 260이었다. 그룹은
+60만큼 전진했지만 로그의 끝은 120만큼 움직였다. 차이는 100에서 160으로 늘었다. 이 경우 소비가 완전히 멈춘 것은 아니다. 같은 파티션에서 발행 속도를 따라잡지 못하고 있다. 차이는 오프셋 단위이며
+압축이나 트랜잭션이 있는 로그에서는 실제 주문 수와 다를 수 있다.
+
+반대로 새 주문이 들어와 아웃박스 행은 늘어나는데 토픽의 끝이 그대로면 소비자보다 앞 구간을 본다. Debezium은 로그를 읽는 쪽과 Connect에 넘기는 쪽 사이에 크기가 제한된 큐를 둔다. 브로커 쓰기가
+느려지면 큐에서 빠지는 속도가 줄고 남은 공간인 `QueueRemainingCapacity`가 줄어든다. 큐가 꽉 차면 로그를 읽는 쪽까지 기다리게 된다. 이때 DB에서 읽는 속도도 떨어지므로 그 현상만 보고 원인을
+DB로 좁히면 실제로 막힌 Kafka 쓰기를 놓칠 수 있다.
+
+`MilliSecondsBehindSource`는 마지막 변경의 원본 시각과 커넥터가 처리한 시각의 차이다. DB와 커넥터의 시계가 어긋나면 그 차이도 측정값에 섞인다. 변경이 없는 동안에는 이 값만으로 현재
+파이프라인의 처리 가능 여부를 판단하기 어렵다. 같은 이벤트가 업무 토픽에 도달했는지와 새 이벤트를 읽을 큐 여유가 있는지를 함께 본다.
+
+### 다시 시작할 때와 대상을 재구성할 때
+
+저장한 소스 위치와 당시 스키마 이력이 남아 있다면 먼저 실패 원인을 제거하고 그 자리에서 읽기를 재개한다. 이때 이미 발행한 레코드가 일부 겹쳐도 수신자가 기존 사건을 구별할 수 있는지 확인한다.
+
+저장한 소스 위치가 이미 삭제된 파일을 가리키면 재시작만으로 복구할 수 없다. 먼저 오프셋과 스키마 이력을 보존하고, 원본 아웃박스의 이벤트 ID 집합과 처리 테이블의 ID 집합을 대조한다. 결과가 없는 ID도
+워크플로가 진행 중일 수 있으므로 실행 이력까지 확인한 뒤 재처리 대상을 정한다. 원본 아웃박스에서도 사라진 사건은 현재 테이블의 스냅샷만으로 복원할 수 없으므로 별도 백업이나 발행 이력이 필요하다.
+
+> **공식
+> 문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 소비 그룹 상태 조회](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Temporal · Workflow ID와 Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid)

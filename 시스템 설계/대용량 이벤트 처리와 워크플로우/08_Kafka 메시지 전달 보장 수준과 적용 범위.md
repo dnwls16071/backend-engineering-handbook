@@ -1,19 +1,73 @@
 # Kafka 메시지 전달 보장 수준과 적용 범위
 
-전송 보장은 Kafka에 기록되는 시점, 소비 오프셋의 커밋 시점, 외부 저장소에 업무 효과가 반영되는 시점을 구분해서
-판단한다.
+`order-workflow` 그룹이 파티션 1에서 다음에 읽을 위치로 42를 커밋해 두었다. 이제 오프셋 42를 읽고 한 건을 처리한다. 이때 43을 언제 커밋하느냐에 따라 장애 후에 같은 주문을 두 번 처리하거나
+한 번도 처리하지 못할 수 있다.
 
 ## 1. 처리와 커밋 사이에서 유실과 중복을 비교한다
 
-| 전략                  | 실패 시 볼 수 있는 결과                                                                                                               | 근거                                                                                                                                                                         |
-|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 처리 전에 오프셋 커밋 | 프로세스 종료 시 뒤이어 실행할 업무 효과가 유실될 수 있다.                                                                            | [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)                                                                                                      |
-| 처리 후 오프셋 커밋   | 업무 효과 후 커밋 전 장애라면 같은 레코드가 다시 전달될 수 있다.                                                                      | [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) |
-| Kafka 트랜잭션        | Kafka 출력과 소비 오프셋을 함께 반영할 수 있다. read_committed는 중단된 트랜잭션 레코드를 제외한다. 비트랜잭션 레코드도 읽을 수 있다. | [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) |
+![먼저 43을 커밋하고 멈추면 42의 처리가 빠진다. 업무를 반영한 뒤 43을 커밋하기 전에 멈추면 42를 다시 받는다.](image/08_offset_crash.png)
+
+아래 두 경우 모두 로그에 42가 남아 있고, 재시작한 소비자가 같은 그룹의 커밋 위치에서 읽는다고 가정한다.
+
+| 순서            | 장애 시점                    | 재시작 후 관찰할 결과                                                                        |
+|-----------------|------------------------------|----------------------------------------------------------------------------------------------|
+| 43 커밋 후 처리 | 커밋 성공 직후, 처리 시작 전 | 43부터 읽어 42의 업무가 빠진다. Kafka에 42가 남아 있어도 이 그룹은 자동으로 돌아가지 않는다. |
+| 처리 후 43 커밋 | 외부 DB 반영 직후, 커밋 전   | 42를 다시 읽는다. 앞서 저장한 결과가 있으므로 동일 작업을 반복할 수 있다.                    |
+
+커밋 값을 43으로 바꾸는 동작은 ‘이 그룹은 다음에 43부터 읽겠다’는 약속을 저장하는 일이다. 오프셋 42의 주문을 성공적으로 처리했다는 업무 기록을 Kafka가 별도로 남기지는 않는다. Kafka의 입장에서는
+주문 처리가 DB 저장인지, 알림 발송인지, 워크플로 시작인지 알 수 없다. 어느 시점을 처리 성공으로 볼지는 소비자가 결정한다.
+
+이 차이는 재처리 정책을 고를 때 중요하다. 주문 접수 알림이 두 번 도착하는 문제는 같은 요청 키를 기록해서 완화할 수 있다. 반면 처리하기 전에 43을 커밋해서 주문 자체가 후속 작업에 전달되지 않으면 재시도할
+요청조차 남지 않을 수 있다. 실습에서 먼저 실행 수락을 확인하고 그 뒤에 커밋하는 이유다.
+
+첫 번째가 최대 한 번(at-most-once), 두 번째가 최소 한 번(at-least-once) 처리의 전형적인 실패 구간이다. 두 번째 방식으로 유실을 피하려면 처리 실패를 성공으로 기록하지 않고, 필요한
+로그가 남아 있는 동안 재시도해야 한다.
+
+### Kafka 안에서 읽고 다시 Kafka에 쓰는 경우
+
+입력 토픽의 42를 읽고 출력 토픽에 처리 결과 한 건을 쓴다고 하자. Kafka 트랜잭션에 **출력 레코드와 입력 그룹의 다음 위치 43**을 함께 넣으면 두 변경을 함께 커밋하거나 중단할 수 있다.
+
+- 커밋하면 `read_committed` 소비자는 커밋된 출력을 읽을 수 있고, 입력 그룹은 재시작할 때 43부터 읽는다.
+- 중단하면 해당 출력은 `read_committed` 소비자에게 보이지 않는다. 입력 쪽에 새 커밋이 없으므로 42를 다시 읽어 처리할 수 있다.
+
+### 출력이 보이는 시점까지 따지는 이유
+
+출력 파티션에 트랜잭션 T가 쓴 레코드가 80에 있고, 뒤이어 다른 프로듀서가 트랜잭션 없이 81에 기록했다고 하자. 둘 다 복제됐지만 T는 아직 열려 있다. `read_committed` 소비자가 81부터 먼저
+넘겨받으면 나중에 T가 커밋될 때 앞선 80을 되돌아가서 읽어야 한다. 파티션 순서를 유지하려고 Kafka는 이 경우 아직 결론이 나지 않은 80 앞에서 반환을 멈춘다. 이 경계를 마지막 안정 오프셋(LSO)으로
+설명할 수 있다.
+
+T가 커밋되면 두 업무 레코드를 80, 81 순서로 읽을 수 있다. T가 중단되면 80은 건너뛰고 81을 읽을 수 있다. 따라서 트랜잭션 하나가 오래 열려 있으면 그 뒤에 정상적으로 기록한 이벤트까지 늦게 보일 수
+있다. 출력 토픽을 `read_uncommitted`로 읽으며 미리 외부 작업을 실행해 버리면, 나중에 T가 중단되더라도 앞서 일어난 외부 작업은 그대로 남는다.
+
+정확히 한 번의 범위도 여기서 확인할 수 있다. T를 중단하고 입력 42부터 다시 읽었다면 변환 함수는 두 번 실행될 수 있다. 그중 커밋한 실행의 출력만 보이고 그와 함께 입력 그룹의 진행 위치가 확정되는 것이 이
+설계의 목표다.
+
+`read_committed` 소비자도 트랜잭션 밖에서 쓴 레코드는 읽는다. 이 설정만 켜서 프로듀서가 따로 발행한 두 건을 한 건으로 합칠 수는 없다.
+
+> **공식
+> 문서** [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.3 · 프로듀서 전송](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
 
 ## 2. Temporal 및 외부 DB의 업무 효과를 구분한다
 
-Kafka 트랜잭션은 원격 Workflow 시작과 Activity의 MySQL 쓰기를 동시에 커밋하는 트랜잭션이 아니다. 시작 요청은 동일 Workflow ID로 재전송하고 최종 쓰기는 이벤트 키의 유니크 제약 등을
-사용한다.
+실습에서는 출력이 다른 Kafka 토픽에만 남지 않는다. 리스너가 Temporal에 실행을 만들고, 워커는 MySQL에 별도로 처리 결과를 기록한다. 두 외부 작업은 Kafka 오프셋과 함께 커밋되지 않는다.
 
-> **공식 문서** [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Apache Kafka 4.3 · Consumer Configs](https://kafka.apache.org/43/configuration/consumer-configs/) · [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activities](https://docs.temporal.io/activities) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
+| 재시도할 동작                    | 중복 방지 수단                                          | 검증 방법                                                            |
+|----------------------------------|---------------------------------------------------------|----------------------------------------------------------------------|
+| 같은 접수 이벤트로 워크플로 시작 | `order-event-{eventId}`와 실행 충돌·ID 재사용 거절 정책 | 기존 이력이 보존된 동안 동일 입력을 재전송하고 Run ID를 비교한다.    |
+| Activity가 처리 결과 삽입        | `event_id` 기본 키와 기존 `order_id` 대조               | 같은 이벤트의 결과가 한 행이며 원래 주문 번호와 일치하는지 확인한다. |
+
+### 이벤트 ID를 저장하는 것만으로 부족한 경우
+
+처리 행 외에 재고 1개 차감까지 맡기는 변형을 생각해 보자. 처리 이력을 먼저 커밋한 뒤 재고 차감 직전에 멈추면 재시도는 이미 처리한 이벤트라며 건너뛸 수 있다. 순서를 바꿔 재고부터 줄이고 처리 이력을 남기기
+전에 멈추면 같은 주문이 재고를 한 번 더 줄일 수 있다.
+
+두 테이블이 같은 트랜잭션을 지원하는 DB에 있다면 처리 ID 등록과 재고 변경을 한 트랜잭션에 묶는다. 신규 ID를 등록한 실행만 재고를 차감하고, 이미 등록된 ID는 원래 주문과 요청이 일치하는지 확인한 뒤 기존
+결과를 돌려준다. 재고 차감이 실패하면 처리 ID 등록까지 롤백한다. 이 두 쓰기가 함께 확정되어야 재시도한 쪽에서 처리 ID를 보고 업무 결과까지 추론할 수 있다.
+
+실습의 Activity에는 처리 행 저장만 있다. 실습 SQL의 중복 키 처리 뒤에 재고 차감 문장을 무조건 추가하면 두 번째 호출에서도 재고가 줄어든다. 중복 행 삽입을 막는 제약과 후속 작업을 한 번만 실행하는
+분기를 구별해야 한다.
+
+이 방식으로 확인한 범위는 처리 행 한 건이다. 여기에 문자 발송이 더해진다면 처리 행이 하나여도 문자를 두 번 보낼 수 있다. 문자 업체에 이미 전달한 요청을 같은 키로 구별할 수 있는지 별도로 확인해야 한다.
+
+> **공식
+> 문서** [Temporal · 실행 ID 재사용 정책](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activity 실행](https://docs.temporal.io/activities) · [MySQL 8.4 · 중복 키 처리](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [MySQL 8.4 · SQL 오류와 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)

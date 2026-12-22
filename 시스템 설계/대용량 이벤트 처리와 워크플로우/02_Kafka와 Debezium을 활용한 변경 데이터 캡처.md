@@ -1,17 +1,60 @@
 # Kafka와 Debezium을 활용한 변경 데이터 캡처
 
-Debezium MySQL 커넥터가 binlog의 커밋된 행 변경을 읽고 Kafka Connect가 Kafka로 전달한다. 변경 자체가 필요한지, 업무 이벤트가 필요한지에 따라 읽을 테이블을
-고른다.
+주문을 접수한 뒤 배송지 오타를 고쳤다고 하자. 검색 화면에는 고친 주소가 보여야 한다. 그렇다고 주문 접수 절차를 처음부터 다시 실행하면 곤란하다. 어떤 변경을 전달할지는 소비자가 그 정보를 받아서 할 일에 따라
+달라진다.
 
 ## 1. 행 변경 스트림과 업무 이벤트를 구분한다
 
-검색 색인이나 조회 모델은 원본 행의 생성·변경·삭제를 반영할 수 있다. 주문 후속 업무는 주문 행의 모든 수정에서 시작하기보다 주문 접수와 함께 삽입한 아웃박스의 OrderRequested를 사용한다. 발행
-스키마와 보존 규칙은 쓰기 모델에서
-독립시킨다.
+![주문 행의 생성과 취소를 색인용 토픽에 보내는 경로와 아웃박스에 기록한 주문 접수 한 건을 업무 토픽에 보내는 경로를 비교한다.](image/02_row_change_or_event.png)
+
+그림은 차이를 보여 주려고 주문을 접수한 뒤 취소한 상황을 가정한다. 같은 주문에서 두 가지 정보를 만들 수 있다.
+
+| 필요한 정보                  | 캡처할 테이블  | 접수할 때                        | 취소할 때                                                                         |
+|------------------------------|----------------|----------------------------------|-----------------------------------------------------------------------------------|
+| 검색 화면에 표시할 현재 상태 | `orders`       | 주문 키로 색인 문서를 생성한다.  | 같은 키의 상태를 취소로 바꾼다.                                                   |
+| 접수 시 시작할 후속 처리     | `order_outbox` | `OrderRequested`를 한 건 넣는다. | 접수 이벤트를 다시 만들지 않는다. 취소 처리가 필요하면 별도 취소 이벤트를 넣는다. |
+
+### 행의 최종 상태에서 업무 의도를 알아낼 수 없는 이유
+
+주문 저장 직후에는 상태가 `ACCEPTED`였는데 색인 작업이 밀리는 사이 `CANCELLED`로 바뀌었다고 하자. 소비자에게 주문 ID만 보내고 처리할 때마다 원본 DB를 다시 읽게 하면 두 메시지 모두 같은
+취소 상태를 읽을 수 있다. 현재 상태를 보여 주는 화면에는 이 결과가 적절하다. 반면 접수 후 얼마 만에 취소됐는지 집계하는 처리자는 접수 당시의 정보가 필요하다. 나중에 조회한 값으로는 그 정보를 재구성할 수
+없다.
+
+테이블 변경을 전부 보관하면 중간 상태는 남는다. 그래도 한 업무를 저장하려고 주문, 주문 항목, 배송지 세 테이블을 수정했다면 여러 행 변경 중 무엇을 ‘주문을 한 번 접수했다’고 해석할지 정해야 한다. 소비자가
+세 테이블의 갱신 방식을 알아야만 접수 한 건을 구별할 수 있다면 저장 구조를 바꿀 때 소비자까지 고쳐야 한다.
+
+두 번째 경로에서는 애플리케이션이 **무슨 일이 일어났는지**를 정한다. Debezium은 커밋된 행 변경을 읽고, Outbox Event Router는 이미 정해진 이벤트를 메시지로 변환한다. 변환기가 주문 상태를
+보고 취소나 재접수의 의미를 추론하지 않는다.
+
+실습에서는 `workflow_lab.order_outbox`만 캡처한다. 주문과 아웃박스를 함께 저장한 뒤 주문 행만 수정해도 `workflow.orders`에 두 번째 접수 이벤트가 생기지 않는 이유다. 주문
+취소와 주소 변경은 구분을 위한 예시이며 실습 스키마에 별도 주소 필드는 없다.
+
+> **공식
+> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 2. 게시와 소비의 복구 경계를 정한다
 
-Connect 재시작 때 이미 전송한 변경이 다시 전달될 수 있다. 상태 복제는 원본 키와 순서를, 부수 효과는 발행한 고유 이벤트 ID를 기준으로 멱등하게
-처리한다.
+Kafka Connect가 레코드를 발행한 직후에 중단됐다고 가정하자. 마지막으로 저장한 소스 오프셋이 그 행보다 앞이라면 재시작한 커넥터가 같은 변경을 다시 읽을 수 있다. 이때 **Kafka에서 물리적으로 같은
+레코드를 다시 읽는 경우와, 같은 사건을 새 레코드로 받는 경우**를 구별해야 한다.
 
-> **공식 문서** [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
+| 상황                                         | 변하는 값               | 그대로인 값                     |
+|----------------------------------------------|-------------------------|---------------------------------|
+| 리스너가 소비 위치를 커밋하기 전에 종료됐다. | 소비 시도 횟수          | 토픽, 파티션, 오프셋, 이벤트 ID |
+| 커넥터가 아웃박스 변경을 다시 발행했다.      | 새로 쓴 레코드의 오프셋 | 주문 ID, 이벤트 ID, 발행 본문   |
+| 같은 주문에 새 업무 이벤트가 발생했다.       | 이벤트 ID와 본문        | 주문 ID                         |
+
+### 발행 측과 소비 측의 진행 위치가 독립적인 이유
+
+커넥터는 MySQL 로그에서 다음에 읽을 위치를 남기고 리스너는 Kafka에서 다음에 읽을 위치를 남긴다. 이벤트 E가 Kafka의 파티션 1, 오프셋 42에 도착했다. 리스너는 E를 처리하고 다음 위치 43을
+저장했다. 이때 커넥터가 E를 읽기 전의 위치만 저장한 채 중단되면 재시작할 때 E를 한 번 더 발행할 수 있다.
+
+그사이 다른 주문들이 기록되어 이번에는 E가 47에 들어갔다고 하자. 리스너가 저장한 43부터 읽어도 결국 47에 도달한다. 리스너는 읽었던 위치로 돌아간 적이 없지만 같은 사건을 두 번 받게 된다. 처리 이력의
+키를 `(파티션, 오프셋)`으로 정했다면 42와 47을 서로 다른 사건으로 받아들이게 된다. 두 레코드의 본문에 원래 발행자가 정한 E가 있어야 같은 사건임을 알아볼 수 있다.
+
+반대로 같은 주문을 취소하는 이벤트 F가 처음 도착했다면 E를 이미 처리했다는 이유로 건너뛰면 안 된다. E와 F가 같은 주문을 가리키는지와 두 메시지가 같은 사건을 전달하는지는 서로 다른 질문이다.
+
+검색 색인은 주문 ID로 같은 문서를 찾아 수정한다. 변경이 역순으로 적용될 수 있는 구조라면 원본의 버전도 확인해야 한다. 반면 실습의 주문 리스너는 `eventId`를 기준으로 이미 시작한 실행인지 판별한다.
+같은 주문에서 나중에 일어난 취소는 접수와 별개의 ID를 가져야 한다.
+
+> **공식
+> 문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

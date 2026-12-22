@@ -1,24 +1,67 @@
 # Debezium과 Kafka Connect의 아키텍처
 
-Kafka Connect 워커가 플러그인인 MySQL 소스 커넥터를 실행한다. 데이터 토픽 외에 재시작을 위한 내부 상태를 Kafka에
-기록한다.
+`workflow.orders`에 주문이 쌓여 있는데 커넥터를 재시작하자 테이블 구조를 복원하지 못하고 멈췄다. 이미 발행한 주문이 남아 있는데도 소스 태스크는 왜 다음 변경을 읽지 못할까?
 
 ## 1. 네 종류의 내부 상태를 나눠 본다
 
-| 저장 위치                             | 쓰임                                                                                           | 근거                                                                                                                                                                                                                                                                                       |
-|---------------------------------------|------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Connect config / offset / status 토픽 | 분산 실행 설정, 커넥터의 진행 위치와 작업 상태를 관리한다.                                     | [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/)                                                                                                                                                                                             |
-| Debezium 내부 schema history 토픽     | 과거 binlog 위치의 테이블 구조를 해석하는 이력을 담는다. 파티션 하나와 충분한 보존이 필요하다. | [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html)                                                                                                                                                                                    |
-| Kafka 업무 토픽                       | 리스너가 소비하는 테이블 변경 또는 변환된 주문 이벤트를 담는다.                                | [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) |
-
 ![Kafka Connect에서 실행되는 Debezium MySQL 커넥터는 업무 토픽에 변경 레코드를 보낸다. Connect의 설정·오프셋·상태를 관리하는 내부 토픽과 과거 binlog 위치를 해석하는 Debezium 스키마 이력 토픽이 별도로 존재한다.](image/12_kafka_connect_topic_responsibilities.png)
 
-그림의
-근거 · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html)
+### 워커가 교체돼도 같은 로그를 이어 읽는 구조
+
+Kafka Connect는 원본 시스템에서 데이터를 가져오거나 다른 시스템으로 보내는 작업을 실행하는 환경이다. 분산 모드에서 **워커**는 이 환경을 실행하는 프로세스다. **커넥터**는 어떤 원본에서 무엇을
+가져올지 설정을 받아 실제로 처리할 태스크를 구성한다. **태스크**가 원본을 읽고 변경 레코드를 워커에 넘기면 워커는 설정에 따라 변환과 직렬화를 거쳐 Kafka에 기록한다.
+
+워커 A가 태스크를 실행하다 중단됐다고 하자. 같은 Connect 클러스터의 워커 B에 해당 플러그인이 설치돼 있고 필요한 원본에 접근할 수 있다면 태스크를 넘겨받을 수 있다. 이때 A의 프로세스 메모리를 그대로
+넘겨받을 수는 없다. B가 알아야 하는 것은 등록한 설정, 마지막으로 저장한 원본의 위치, 그 시점의 테이블 구조다. 이것이 업무 데이터가 들어 있는 토픽과 별도로 운영 정보를 저장하는 이유다.
+
+분산 모드의 Kafka Connect 워커는 플러그인인 Debezium MySQL 커넥터를 실행한다. 아래 네 토픽에는 애플리케이션이 소비할 주문과 별개로 운영 정보가 쌓인다. 첫 세 토픽은 Connect가 관리하고
+마지막 토픽은 Debezium이 사용한다.
+
+| 실습 토픽                  | 담긴 정보                               | 이 정보로 답할 질문                                    |
+|----------------------------|-----------------------------------------|--------------------------------------------------------|
+| `workflow-connect-configs` | 분산 워커에 등록한 커넥터와 태스크 설정 | 어떤 DB와 테이블을 읽도록 등록했는가?                  |
+| `workflow-connect-offsets` | 소스 태스크가 저장한 진행 위치          | MySQL 로그의 어디부터 다시 읽을 수 있는가?             |
+| `workflow-connect-status`  | 커넥터와 태스크의 실행 상태             | 어떤 태스크가 실패했는가?                              |
+| `workflow-schema-history`  | 테이블 구조와 그 변화 이력              | 저장한 로그 위치에서 각 열은 어떤 이름과 타입이었는가? |
+
+### 최신 테이블 정의를 과거 행에 적용하면 생기는 문제
+
+열이 `id, status` 순서였던 주문 테이블에서 첫 번째 주문을 수정했다. 직후에 `id` 다음에 새 열 `channel`을 추가하고 두 번째 주문을 수정했다. 두 변경 모두 같은 테이블에서 생겼지만 처음에는
+두 번째 열이 상태였고 이후에는 채널이다. 과거 기록을 현재의 세 열짜리 구조에 일괄 적용해서는 각 위치의 값을 해석할 수 없다.
+
+열을 추가한 직후 워커가 중단됐는데 마지막으로 저장한 소스 위치는 열을 추가하기 전이라고 하자. 서버의 현재 테이블 정의만 보면 이전 행 변경에 어떤 열이 있었는지 알기 어렵다. Debezium은 이전 위치에
+해당하는 테이블 구조를 이력에서 복원한 뒤 로그를 따라가며 이후 DDL도 반영한다.
+
+스키마 변경의 전체 순서가 필요하므로 `workflow-schema-history`는 파티션 하나로 만든다. 실습에서는 시간과 크기에 의한 보존 제한도 해제한다. 병렬 처리를 위해 세 파티션으로 만든 업무 토픽
+`workflow.orders`와 설정을 분리하는 이유다.
+
+> **공식
+> 문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html)
 
 ## 2. 재시작 순서와 병목을 확인한다
 
-MySQL 커넥터는 변경 스트림을 하나의 태스크로 읽는다. Connect 워커 추가가 이 소스 태스크 자체를 여러 개로 분할하지 않는다. 병목을 소스 읽기, 저장된 오프셋, Kafka 쓰기, 소비자 처리로 나누어
-확인한다.
+서로 다른 두 오프셋을 대조해 보자. 소스 오프셋은 MySQL 로그를 어디까지 읽었는지 가리킨다. `order-workflow` 소비 그룹이 저장한 오프셋은 `workflow.orders`의 **각 파티션에서 다음에
+읽을 위치**다. 한쪽의 숫자를 다른 쪽의 재시작 위치로 사용할 수 없다.
 
-> **공식 문서** [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
+### 업무 이벤트 발행과 진행 위치 저장이 갈라지는 순간
+
+실습처럼 소스 레코드와 소스 오프셋을 하나의 Kafka 트랜잭션에 넣지 않는 경로를 따라가자. 마지막으로 저장된 소스 위치가 P이고 그다음 행이 E다. 태스크가 E를 읽어 워커에 넘겼다. 워커가 Kafka의 쓰기
+성공을 확인하면 E까지 포함한 위치를 다음 저장 대상으로 삼을 수 있다. 그 위치가 내부 오프셋 토픽에 실제로 저장되기까지는 시간이 걸릴 수 있다.
+
+여기서 E를 읽자마자 새 위치부터 저장했다면 발행에 실패했을 때 문제가 생긴다. 재시작한 태스크는 E를 이미 지나쳤다고 판단해 다시 보내지 않는다. 반대로 발행을 먼저 확인하면 워커가 중간에 종료되더라도 P부터 다시
+읽어 E를 재발행할 수 있다. 이 설계는 누락을 피하는 대신 **발행은 됐지만 진행 위치에 반영되지 않은 구간에서 중복이 생길 가능성**을 남긴다.
+
+`offset.flush.interval.ms`는 워커가 소스 오프셋 저장을 시도하는 주기를 조절한다. 이를 줄이면 정상적으로 저장되는 상황에서 재시작 시 겹쳐 읽는 구간이 짧아질 수 있지만 저장 요청이 늘어난다.
+브로커 쓰기 자체가 막힌 상태라면 저장 시도 횟수만 늘려도 발행을 마치지 못한 위치까지 진행할 수는 없다. 소스 측의 정확히 한 번 전달을 별도로 구성한 경로는 트랜잭션 경계 설정도 함께 확인해야 한다.
+
+### 재시작한 뒤에 어느 구간이 막혔는지 찾는다
+
+1. Connect가 재시작하면 등록한 설정으로 커넥터와 태스크를 실행한다. 소스 위치와 스키마 이력을 이용해 로그를 이어 읽을 수 있는지 확인한다.
+2. 새 주문의 아웃박스 행이 확인됐는데 발행이 멈췄다면 소스 태스크의 상태와 로그, Kafka 쓰기 오류를 확인한다. 커넥터가 보고한 저장 위치는 마지막으로 발행한 레코드보다 뒤처질 수 있다.
+3. 토픽에 주문이 있는데 소비 그룹만 뒤처지면 파티션별 커밋 위치와 리스너 실패를 본다. 이 경우 Connect의 소스 오프셋을 되돌리면 이미 발행한 주문까지 다시 보낼 수 있다.
+
+Debezium 3.6의 MySQL 커넥터는 한 태스크로 변경 스트림을 읽는다. `tasks.max`를 1에서 4로 바꿔도 한 MySQL 로그를 네 태스크가 나눠 읽지 않는다. 워커를 추가하면 기존 워커에 장애가
+났을 때 태스크가 옮겨 갈 자리는 생긴다. 소스 읽기 자체가 느리다면 DB 부하나 커넥터의 처리 속도부터 측정한다.
+
+> **공식
+> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Kafka 4.3 · 모니터링](https://kafka.apache.org/43/operations/monitoring/) · [Kafka Connect 4.3 · 워커 설정](https://kafka.apache.org/43/configuration/kafka-connect-configs/)

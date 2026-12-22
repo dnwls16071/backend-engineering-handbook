@@ -1,22 +1,82 @@
 # Debezium 이벤트의 구조와 스냅샷
 
-Debezium은 초기 스냅샷과 로그의 연속 변경을 Kafka 레코드로 전달한다. 일반 행 변경 이벤트와 아웃박스 변환 이후의 메시지 모양은
-다르다.
+같은 주문 번호를 키로 가진 메시지도 어느 테이블에서 읽었고 어떤 변환을 거쳤는지에 따라 본문이 달라진다. 메시지에서 `op`를 찾지 못했다면 먼저 일반 CDC 이벤트를 읽는지, 아웃박스를 거쳐 만든 업무 이벤트를
+읽는지 확인한다.
 
 ## 1. 일반 CDC 레코드의 의미를 읽는다
 
-기본 엔벌로프는 before, after, source, op를 포함한다. 스냅샷 읽기는 r, 삽입은 c, 변경은 u, 삭제는 d다. 삭제 레코드 뒤 값이 null인 tombstone이 추가될 수 있으며, 이는 로그
-압축과 관련된 별도
-레코드다.
+### 복사를 끝낸 시각부터 변경을 읽으면 생기는 빈틈
+
+오전 10시에 100만 건의 주문을 새 검색 색인으로 옮기기 시작했다. 10시 1분에 주문 A를 접수 상태로 복사했고, 10시 2분에 고객이 A를 취소했다. 전체 복사를 마친 10시 10분 위치부터 로그를 읽으면
+10시 2분의 취소 기록을 놓친다. 반대로 복사를 시작하기 한참 전부터 로그를 읽으면 복사한 행에 이미 반영된 변경까지 다시 처리할 수 있다.
+
+필요한 것은 복사가 끝난 시각보다 **복사한 행들이 어느 변경까지 반영하고 있는지 알려 주는 로그 위치**다. 초기 스냅샷은 특정 시점에 보이는 행으로 출발 상태를 만든다. 이어지는 로그 스트림은 그 시점 이후의
+변화만 순서대로 더한다.
+
+### 스냅샷을 읽는 동안에도 주문을 수정할 수 있는 이유
+
+Debezium 3.6의 MySQL 커넥터가 전역 읽기 잠금을 사용할 수 있고, InnoDB 테이블과 기본 최소 잠금 방식을 쓰는 경우를 보자.
+
+1. 캡처 대상을 정한 뒤 짧게 전역 읽기 잠금을 획득해 다른 클라이언트의 쓰기를 막는다. 이 구간에 `REPEATABLE READ` 트랜잭션을 시작하고 로그의 위치 P와 테이블 구조를 확보한다. 행을 해석하는
+   기준과 로그를 이어 읽는 기준이 어긋나지 않게 하기 위해서다.
+2. 구조를 이력에 남기고 잠금을 해제한다. 이제 다른 트랜잭션은 A를 취소하고 커밋할 수 있다. 스냅샷을 읽는 트랜잭션은 일관된 읽기를 유지하므로 스캔 순서상 A가 뒤늦게 등장해도 기준 시점의 접수 상태를 읽는다.
+3. 커넥터는 이 접수 상태를 읽기 이벤트로 전달한다. 초기 스캔을 마치고 P에서 로그를 이어 읽으면 취소로 바뀐 수정 이벤트가 따라온다. 소비자는 접수 상태를 만든 뒤 취소 상태로 바꿀 수 있다.
+
+다른 쓰기를 막는 구간과 전체 테이블을 읽는 시간의 길이가 다른 이유다. 전역 잠금을 지원하지 않는 환경이나 별도 잠금 모드에서는 절차가 달라진다. 스캔 중 테이블 자체를 교체하는 DDL까지 같은 방식으로 안전하다고
+가정해서도 안 된다.
+
+### 이벤트 한 건에서 어떤 정보를 읽을까
+
+일반 CDC 이벤트는 행 데이터와 변경 정보를 한 객체에 담는다. 이 객체를 엔벌로프라고 한다. 본문의 `op`는 변경의 종류를 알려 준다. 처음 보는 행이라도 스냅샷에서 읽은 기존 주문이라면 그 순간 새로 생성된
+주문과 구별할 수 있다.
+
+| `op` | 발생한 일                         | `before`   | `after`               |
+|------|-----------------------------------|------------|-----------------------|
+| `r`  | 초기 스냅샷에서 기존 행을 읽었다. | `null`     | 스냅샷 기준 시점의 행 |
+| `c`  | 새 행을 삽입했다.                 | `null`     | 생성한 행             |
+| `u`  | 상태를 변경했다.                  | 변경 전 행 | 변경 후 행            |
+| `d`  | 행을 삭제했다.                    | 삭제 전 행 | `null`                |
+
+위 표는 행 전체를 기록하는 실습 설정에서 일반 변경 이벤트를 읽는 경우다. 삭제 이벤트 뒤에 같은 키에 대해 값 전체가 `null`인 툼스톤(tombstone)이 추가될 수 있다. 삭제 이벤트에는 `op=d`와
+이전 행이 있지만 툼스톤에는 필드를 읽을 본문 자체가 없다. 실습의 아웃박스 커넥터는 `tombstones.on.delete=false`로 설정한다.
+
+예를 들어 `orders`의 상태가 `ACCEPTED`에서 `CANCELLED`로 바뀌면 일반 CDC 소비자는 두 상태를 비교해 취소 전이를 판별할 수 있다. `source`에서는 어느 테이블의 어느 바이너리 로그
+위치에서 온 변경인지 확인한다. 스냅샷으로 이미 취소된 주문을 처음 읽었다면 취소 시점의 변경을 관찰한 것은 아니다.
+
+> **공식
+> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [MySQL 8.4 · 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html)
 
 ## 2. 업무 리스너의 입력 계약을 결정한다
 
-이 실습은 Debezium Outbox Event Router가 변환한 JSON 본문만 주문 리스너에 보낸다. 일반 CDC 엔벌로프나 tombstone을 받는 별도 소비자는 그 레코드 형식과 삭제 의미를 따로
-다룬다.
-
 ![Debezium 일반 CDC 소비자는 before, after, source, op 필드를 가진 레코드를 해석하고 tombstone을 별도로 처리한다. 주문 경로에서는 Outbox Event Router가 아웃박스 변경을 변환하여 주문 리스너에 JSON 본문을 전달한다.](image/11_debezium_cdc_and_outbox_contracts.png)
 
-그림의
-근거 · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Spring Kafka 3.3 · KafkaListener](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)
+일반 변경 이벤트에서는 `after` 안에 아웃박스의 한 행이 들어 있다. 그 행의 `payload` 안에는 주문 접수 메시지가 다시 들어 있다. 두 겹을 그대로 내보내면 리스너가 커넥터의 필드 이름과 아웃박스
+테이블 구조를 알아야 한다. Outbox Event Router는 Kafka Connect가 레코드를 직렬화하기 전에 필요한 열을 꺼내 토픽과 키, 헤더, 값에 각각 배치한다.
 
-> **공식 문서** [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Spring Kafka 3.3 · KafkaListener](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)
+이 변환 후에는 일반 엔벌로프에서 보이던 `op`에 의존해 과거 주문과 새 주문을 나누기 어렵다. 예를 들어 이미 처리한 아웃박스 행이 남은 DB를 새 커넥터로 처음 읽는다면 원래의 주문 ID와 이벤트 ID를 그대로
+가진 메시지가 다시 올 가능성을 고려해야 한다. 통합 실습에서 빈 아웃박스를 초기화한 뒤 스냅샷 종료를 확인하고 새 주문을 넣는 이유다.
+
+21번 실습의 Outbox Event Router 설정에서는 `order_outbox`의 각 열이 서로 다른 역할을 맡는다.
+
+| 원본 열         | 예시                       | Kafka에서 확인할 곳                              |
+|-----------------|----------------------------|--------------------------------------------------|
+| `aggregatetype` | `orders`                   | 라우팅 규칙에 따라 토픽 `workflow.orders`로 이동 |
+| `aggregateid`   | `lab-order-01`             | 레코드 키                                        |
+| `id`            | 사건마다 한 번 정하는 UUID | 기본 이벤트 ID 헤더                              |
+| `payload`       | 주문 접수 정보             | 리스너가 역직렬화할 레코드 값                    |
+
+아래는 `table.expand.json.payload=true`와 스키마를 포함하지 않는 JSON 변환기를 적용했을 때 실습 리스너가 기대하는 본문이다.
+
+```json
+{
+  "eventId": "c895b567-390b-47bd-9ac0-cde78bf31c15",
+  "orderId": "lab-order-01",
+  "type": "OrderRequested"
+}
+```
+
+**헤더에 있는 ID가 본문에도 필요하다.** 이 리스너는 값만 문자열로 받기 때문에 접수 트랜잭션에서 `id`와 같은 UUID를 `payload.eventId`에도 넣는다. `type`도 본문에 명시한다. 소비한
+값의 최상위에 `before`와 `after`가 보이면 변환 대상과 토픽을 확인한다. JSON 객체가 따옴표로 감싼 문자열로 들어오면 JSON 확장 옵션과 값 변환기 설정을 확인한다.
+
+> **공식
+> 문서** [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Spring Kafka 3.3 · 리스너](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)
