@@ -5,7 +5,7 @@ docs_dir: .pages-docs
 site_dir: .pages-site
 theme:
   name: material
-  custom_dir: site-templates
+  custom_dir: theme/templates
   language: ko
   icon:
     logo: material/book-open-variant
@@ -33,7 +33,7 @@ theme:
     - search.suggest
     - search.highlight
 extra_css:
-  - site-styles/handbook.css
+  - theme/styles/handbook.css
 extra_javascript:
   - handbook.js
 plugins:
