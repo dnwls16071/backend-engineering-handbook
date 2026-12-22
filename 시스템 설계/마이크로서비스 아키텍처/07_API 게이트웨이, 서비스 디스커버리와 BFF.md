@@ -1,30 +1,82 @@
 # API 게이트웨이, 서비스 디스커버리와 BFF
 
-진입 경계의 책임은 외부 요청을 올바른 내부 계약에 연결하는 것이다. 주문 확인 화면이 주문과 결제를 함께 보여 주는 경우, 외부 라우팅과 화면 데이터 조합, 주문 상태 결정은 서로 다른
-책임이다. [API Gateway pattern](https://microservices.io/patterns/apigateway.html)
+모바일 주문 상세 화면에 주문 상태와 카드 승인 내역을 표시한다. 주문 O17은 이미 확정됐지만 결제 내역 조회가 늦다. 이때 고객에게 ‘결제 실패’라고 보여 주면 이미 승인된 주문을 다시 결제하려 할 수 있다.
 
-## 역할과 소유권
+## 1. 역할과 소유권
 
-| 구성              | 책임                                                | 예                                                                |
-|-------------------|-----------------------------------------------------|-------------------------------------------------------------------|
-| API Gateway       | 외부 경로, 공통 인증 검사, 사용량 제어, 라우팅      | `/orders/**`를 주문 서비스나 주문 BFF로 전달한다.                 |
-| Service Discovery | 논리적 서비스 이름에서 현재 인스턴스 주소를 찾는다. | 주문 서비스의 복제본이 바뀌어도 이름을 유지한다.                  |
-| Aggregator        | 여러 조회 응답을 합쳐 결과를 제공한다.              | 주문 상태와 결제 요약을 합친다.                                   |
-| BFF               | 특정 클라이언트의 화면 계약을 소유한다.             | 모바일 화면에는 작은 요약을 제공하고 웹에는 상세 내역을 제공한다. |
+### 모바일 앱이 두 서비스를 직접 부르면 생기는 일
 
-Discovery의 결과는 실제 라우팅에 쓰이지만, 공개할 경로는 경계 정책에서 정한다. Spring Cloud Gateway는 DiscoveryClient로 찾은 서비스에 대한 라우트를 구성할 수 있다. 외부
-라우트의 목록, 서비스 ID로의 매핑, 상태 변화가 반영되는 시간을
-확인한다. [Sam Newman · Backends for Frontends](https://samnewman.io/patterns/architectural/bff/)
+앱이 주문 서비스에 O17을 요청하고, 응답에서 결제 번호 P17을 꺼낸 다음 결제 서비스에 다시 요청한다고 하자. 고객의 휴대전화와 서버 사이를 두 번 왕복한다. 두 번째 호출에만 실패해도 앱이 어느 정보를 보여
+줄지 결정해야 한다. 결제 서비스의 경로나 오류 표현이 바뀌면 이미 배포한 여러 앱 버전도 그 차이를 감당해야 한다.
 
-## 주문 상세에서 실패를 다루는 방식
+여기에는 두 문제가 있다. 첫째, 외부 사용자가 어느 주소로 들어오고 어떤 검사를 거칠지 한 곳에서 관리하고 싶다. 둘째, 특정 화면에 필요한 데이터를 내부에서 모아 한 번에 돌려주고 싶다. 첫 번째는 게이트웨이에서
+처리하고 두 번째는 이 화면을 담당한 백엔드에서 처리하도록 나눌 수 있다. 이렇게 클라이언트에 맞춘 백엔드를 BFF(Backend for Frontend)라고 부른다.
+
+앱이 한 번만 요청해도 서버 안의 두 조회가 사라지는 것은 아니다. 왕복 구간과 실패를 처리할 위치가 바뀐다. 한쪽 서비스의 지연을 숨기려고 모든 호출을 무제한으로 기다리면 BFF에서도 대기 요청이 쌓인다.
+
+| 구성              | 요청 한 건에서 하는 일                                                  | 결정하지 않는 것                   |
+|-------------------|-------------------------------------------------------------------------|------------------------------------|
+| API Gateway       | 토큰과 호출 한도를 확인하고 `/mobile/orders/O17`을 모바일 BFF로 넘긴다. | O17의 확정 조건                    |
+| Service Discovery | 논리 이름 `mobile-bff`에 해당하는 인스턴스 목록을 제공한다.             | 어떤 내부 서비스를 외부에 공개할지 |
+| Aggregator        | 주문과 결제 조회 결과를 주문 번호로 합친다.                             | 결제 승인이나 취소                 |
+| BFF               | 모바일 화면에 필요한 주문 상태와 결제 요약의 응답 형식을 정한다.        | 원본 결제 내역의 수정              |
+
+Aggregator는 데이터를 합치는 역할이고 BFF는 특정 클라이언트용 백엔드다. 이 예제에서는 모바일 BFF가 조회를 조합한다. 모바일은 결제 수단과 금액만 받지만 웹 관리 화면은 취소 이력을 추가로 요구할 수
+있다.
+
+### 서비스 이름이 실제 요청 경로가 되는 과정
+
+Spring Cloud Gateway의 WebFlux 구성에서 DiscoveryClient 라우트 생성을 활성화하면 기본적으로 `lb://서비스명` 형식의 목적지를 사용한다. 이 경로를 처리하려면 Spring
+Cloud LoadBalancer가 필요하다. 예제의 외부 주소 `/mobile/orders/**`는 상점이 별도로 정한 공개 경로다.
+
+요청 경로를 세 단계로 따라가 보자.
+
+1. 게이트웨이는 요청의 경로와 메서드를 라우트 조건에 대조한다. 일치하는 경로가 없으면 BFF 주소를 찾기 전에 처리가 끝난다.
+2. 라우트의 목적지가 `lb://mobile-bff`라면 실제 요청을 보낼 호스트와 포트가 필요하다. 서비스 디스커버리가 제공하는 후보가 B1과 B2라면 로드 밸런서가 그중 하나를 고른다. 후보를 찾는 일과 그중
+   한 곳을 선택하는 일이 나뉜다.
+3. 선택한 BFF에 요청을 전달한다. BFF가 주문과 결제 조회를 시작한다. 네트워크에 연결돼 있다는 사실만으로 O17을 읽을 권한이 생기지는 않으므로 각 조회에는 확인한 호출자 정보가 필요하다.
+
+외부 경로와 내부 인스턴스 이름을 분리하면 모바일 주소를 바꾸지 않고 B1을 B3으로 교체할 수 있다. 반대로 내부 서비스가 등록될 때마다 외부에도 공개할 계획이 없다면 라우트 생성 범위와 외부 접근 정책을 따로
+제한해야 한다.
+
+인스턴스 B1을 내리고 B3을 올리는 동안에는 등록 목록과 실제 요청 대상이 잠시 다를 수 있다. 요청 ID로 게이트웨이가 고른 라우트, 대상 인스턴스와 그 인스턴스의 수신 로그를 대조한다. 모바일 BFF에 요청이
+오지도 않았다면 결제 DB부터 조사할 이유가 없다.
+
+> **공식
+> 문서** [Microservices.io · API Gateway](https://microservices.io/patterns/apigateway.html) · [Sam Newman · Backends for Frontends](https://samnewman.io/patterns/architectural/bff/) · [Spring Cloud Gateway · DiscoveryClient 라우트](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway · LoadBalancer 필터](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Microsoft · Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation)
+
+## 2. 주문 상세에서 실패를 다루는 방식
 
 ![모바일 주문 상세 요청을 Spring Cloud Gateway와 Spring Boot 모바일 BFF가 받아 주문 상태와 결제 요약을 조회하는 흐름. 게이트웨이는 서비스 디스커버리에서 인스턴스를 찾는다. 결제 상세의 타임아웃은 화면 계약이 허용할 때만 미확인으로 표시한다.](image/07_order_detail_gateway_bff.png)
 
-그림의
-근거 · [Spring Cloud Gateway · DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Sam Newman · Backends For Frontends](https://samnewman.io/patterns/architectural/bff/)
+### 언제 두 요청을 동시에 시작할 수 있는가?
 
-주문 상태는 필수다. 결제 상세가 조회되지 않으면 화면이 허용하는 경우에만 미확인으로 표시한다. 주문 조회의 전체 지연 예산과 하위 호출별 타임아웃을 명시한다. 결제 승인이나 주문 확정 결정은 각 서비스를 통해
-수행한다. 클라이언트마다 다른 화면 표현은 BFF가 조합하고 주문의 의미를 바꾸는 규칙은 주문 서비스가
-소유한다.
+결제 API가 오직 P17로만 조회를 허용하고 그 번호를 주문 응답에서 얻어야 한다면 두 요청은 순차 실행해야 한다. 주문을 읽는 데 90ms, 결제를 읽는 데 200ms가 걸리면 조회에만 약 290ms가 든다.
 
-> **공식 문서** [Spring Cloud Gateway · DiscoveryClient Routes](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway · DiscoveryClient Route Definition Locator](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html)
+이 예제에서는 결제 서비스가 O17로 결제 요약을 찾는 계약도 제공한다고 가정한다. 이제 두 서비스 모두 처음부터 필요한 입력을 얻으므로 동시에 호출할 수 있다. 처리 시간은 긴 쪽인 약 200ms가 된다. 대신
+존재하지 않는 주문에 대해서도 불필요한 결제 조회가 발생할 수 있고, 결제 쪽은 주문 번호로 찾을 수 있는 색인과 독립적인 권한 검사가 필요하다.
+
+전체 응답 목표를 500ms로 두고 게이트웨이 처리와 결과 전송에 합쳐서 100ms를 남긴다. BFF는 주문과 결제 요약을 병렬로 요청한다. 이 예제의 두 서비스는 각자 호출자의 조회 권한을 확인하며, BFF는 주문
+접근 권한을 확인하기 전에는 어떤 결제 정보도 화면에 내보내지 않는다.
+
+| 경과 시간 | 관측 사실                                         | 화면에 표시할 내용                                                 |
+|-----------|---------------------------------------------------|--------------------------------------------------------------------|
+| 90ms      | 주문 서비스가 `CONFIRMED`를 반환한다.             | 확정 상태를 확보하고 결제 요약을 기다린다.                         |
+| 200ms     | 선택 정보인 결제 요약의 대기 시간이 끝난다.       | 주문은 확정, 결제 내역은 ‘일시적으로 조회할 수 없음’으로 돌려준다. |
+| 400ms     | 다른 요청에서 필수인 주문 조회마저 끝나지 않았다. | 결제 요약이 도착했더라도 상세 응답을 실패로 처리한다.              |
+
+병렬 요청에서는 두 대기 시간을 더하지 않는다. 위 첫 요청은 BFF가 하위 요청을 시작한 시점부터 약 200ms 뒤 응답을 만들 수 있다. 입구에서 이미 많은 시간을 썼다면 하위 호출도 남은 시간 안에서 끝내야
+한다.
+
+### 일부 응답을 반환해도 되는 조건
+
+주문 서비스가 ‘확정’을 줬는데 결제 조회만 시간 초과라면 결제 승인과 상세 조회를 구별한다. 예를 들어 `orderStatus=CONFIRMED`, `paymentSummary=null`,
+`paymentSummaryState=UNAVAILABLE`로 반환한다. 이 응답은 주문 확정 기록을 읽었고 현재 결제 요약은 가져오지 못했다는 뜻이다. 결제 자체가 존재하지 않는 주문은 별도 상태로 표현한다.
+
+주문 서비스가 접근을 거부했다면 결제 요약이 먼저 도착했어도 버린다. 이 경우 일부 데이터를 반환하면 주문 번호만 아는 사용자가 타인의 결제 정보를 읽을 수 있다. 필드가 선택 사항인지 판단하기 전에 응답 전체를
+받을 자격부터 확인해야 한다.
+
+결제 금액이 필수인 영수증 발급 화면은 같은 방식으로 일부 결과만 내보낼 수 없다. 화면마다 필수 필드와 누락 가능한 필드, 권한 거절과 일시 오류의 표현을 계약에 명시한다.
+
+> **공식
+> 문서** [Sam Newman · Backends for Frontends](https://samnewman.io/patterns/architectural/bff/) · [gRPC · Deadlines](https://grpc.io/docs/guides/deadlines/) · [Microsoft · Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation)

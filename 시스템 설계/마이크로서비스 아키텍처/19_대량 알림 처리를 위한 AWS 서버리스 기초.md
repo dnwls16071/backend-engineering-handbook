@@ -1,10 +1,17 @@
 # 대량 알림 처리를 위한 AWS 서버리스 기초
 
-대량 발송의 핵심 질문은 몇 개의 함수를 실행할지보다 **어떤 발송을 접수했고, 어디까지 처리했으며, 무엇을 안전하게 다시 처리할 수 있는지**
-다. AWS 계정 없이도 검토할 수 있는 발송 사례로 포트와 어댑터의 책임을
-살펴본다. [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
+캠페인 C9의 발송 대상은 10만 명이다. 큐가 비었는데 발송 제공자의 접수 내역이 9만 9천 건이라면 나머지 1천 건을 그대로 다시 보내도 될까? 발송 번호별로 마지막 상태와 제공자 접수 여부를 확인해 중복 발송을
+피하는 방법을 살펴보자.
 
 ## 1. 캠페인과 개별 발송의 경계
+
+### 10만 명에게 보내는 일을 어디서 나눌까?
+
+한 작업자가 대상 목록을 순서대로 읽다가 37,501번째 발송 도중 멈췄다. 첫 사람부터 다시 시작하면 이미 보낸 사람이 중복으로 받는다. 반대로 37,502번째부터 이어가면 37,501번째 사람이 빠질 수 있다.
+마지막 처리 번호 하나만 저장하는 방법도 작업자가 여럿이면 곤란하다. 뒤쪽 38,000번째 발송이 앞쪽 37,501번째보다 먼저 끝날 수 있기 때문이다.
+
+여기서는 캠페인에 포함할 대상과 사용할 템플릿을 먼저 정하고, 대상별로 발송 번호를 부여한다. 대상 42의 상태를 다시 읽으면 다른 99,999건의 진행 상황과 무관하게 그 작업만 재개할 수 있다. 큐가 여러 건을
+묶어 전달하더라도 무엇을 완료로 볼지와 무엇을 다시 보낼지는 개별 발송마다 판단한다.
 
 캠페인은 대상 목록·템플릿 버전과 발송 정책을 결정한다. 개별 발송은 한 대상에 대해 예약된 작업과 그 결과를 기록한다. 10만 건의 수신 상태는 개별 발송 단위로 갱신하고, 캠페인 진행률은 그 결과를 모아
 계산한다. 작업자 여러 개가 같은 캠페인 레코드 하나를 매번 갱신하는 구조는 쓰기 경합과 재처리 비용을 높일 수 있다.
@@ -16,19 +23,28 @@
 | 결과를 모르는 타임아웃은 별도 상태다.        | `REVIEW_REQUIRED` 등으로 보존하고 제공자의 결과를 조회하거나 멱등 키로 재시도할 수 있는지 확인한다.                 |
 
 Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 적용할 수 있다. Spring MVC 컨트롤러와 Lambda 핸들러는 서로 다른 환경에서 같은 유스케이스 계약을 호출할 수 있다. 호출 계약과 도메인
-규칙을 명확히 하면 로컬 대역으로 검증한 뒤 AWS 어댑터를 연결할 수
-있다.
+규칙을 명확히 하면 로컬 대역으로 검증한 뒤 AWS 어댑터를 연결할 수 있다.
 
 이 예시의 발행 앱과 발송 워커는 Spring Boot를 사용한다. Lambda의 Spring Cloud Function AWS 어댑터는 SQS 배치를 발송 함수에 전달한다. 부분 배치 실패를 보고하려면 이벤트 소스
-매핑에서 해당 기능을 활성화하고 함수 응답에 실패 항목을
-넣는다.
+매핑에서 해당 기능을 활성화하고 함수 응답에 실패 항목을 넣는다.
+
+예를 들어 캠페인 C9가 대상 42에게 이메일을 한 번 보내는 작업의 `deliveryId`를 `C9:42:email:1`로 정한다. 메시지를 다시 발행해 SQS 메시지 ID가 바뀌어도 이 번호는 유지한다. 고객이
+추가 발송을 요청해 운영자가 승인했다면 `C9:42:email:2`로 새 작업을 만들고 원래 작업 번호를 연결한다. 재시도 횟수와 고객이 요청한 발송 횟수는 따로 센다.
+
+> **공식
+> 문서** [Spring Cloud Function의 Lambda 핸들러](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
 
 ## 2. Lambda, SQS, DLQ, S3, DynamoDB의 역할
 
-![Spring Boot 발행 어댑터가 SQS에 작업을 넣는다. Lambda의 Spring Cloud Function AWS 어댑터가 Spring Boot 발송 유스케이스를 호출한다. 발송 작업은 S3 입력을 읽고 DynamoDB에서 상태를 조건부로 갱신하며, 반복해서 수신된 메시지는 SQS의 정책에 따라 DLQ로 이동할 수 있다.](image/19_spring_boot_lambda_notification_and_redrive.png)
+### 하나의 발송이 남기는 세 가지 기록
 
-그림의
-근거 · [Spring Cloud Function의 Lambda 핸들러](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [DynamoDB 조건부 쓰기](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 객체 버전](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html)
+발행 앱이 대상 42의 작업을 SQS에 넣었다. 이것은 작업자가 읽을 메시지가 접수됐다는 뜻이다. 워커가 이 메시지를 읽어 발송 제공자에게 요청하면 제공자는 별도 접수 번호를 줄 수 있다. 그 번호를
+DynamoDB에 기록해야 다른 워커도 요청이 접수됐음을 알 수 있다. 실제 수신은 이후에 제공자가 보내는 전달 결과에서 확인한다.
+
+따라서 ‘큐에서 읽었다’, ‘제공자가 접수했다’, ‘받는 사람에게 전달됐다’는 서로 대체할 수 없다. 큐에는 발송 번호와 입력을 찾을 위치를 담고, 발송 저장소에는 업무 상태와 제공자 접수 번호를 연결한다.
+템플릿이나 대상 목록의 원본은 별도로 보관하므로 오류를 수정하고 재처리할 때 어떤 버전을 사용했는지 확인할 수 있다.
+
+![Spring Boot 발행 어댑터가 SQS에 작업을 넣는다. Lambda의 Spring Cloud Function AWS 어댑터가 Spring Boot 발송 유스케이스를 호출한다. 발송 작업은 S3 입력을 읽고 DynamoDB에서 상태를 조건부로 갱신하며, 반복해서 수신된 메시지는 SQS의 정책에 따라 DLQ로 이동할 수 있다.](image/19_spring_boot_lambda_notification_and_redrive.png)
 
 | AWS 구성 | 헥사고날 관점의 책임                                                                                    |
 |----------|---------------------------------------------------------------------------------------------------------|
@@ -39,10 +55,28 @@ Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 �
 | DynamoDB | 개별 발송 상태와 멱등 키를 보관하는 출력 어댑터. 조건부 쓰기로 허용된 상태 전이와 중복 선점을 검사한다. |
 
 조건부 쓰기는 DynamoDB에서 같은 작업을 동시에 선점하는 경우를 다룬다. 외부 제공자가 발송을 접수한 직후 상태 기록 전에 작업자가 멈출 수도 있다. 외부 부작용까지 보호하려면 제공자의 멱등 키나 결과 조회를
-활용하고, 둘 다 어려우면 결과가 불명확한 작업을 별도 복구 대상으로
-남긴다.
+활용하고, 둘 다 어려우면 결과가 불명확한 작업을 별도 복구 대상으로 남긴다.
+
+예제에서 워커 A와 B가 같은 발송을 읽으면 `READY`일 때만 `SENDING`으로 바꾸는 조건부 쓰기를 시도한다. A가 성공한 뒤 B가 조건을 통과하지 못하면 B는 현재 상태를 다시 읽는다. `SENDING`은
+A가 작업을 맡았다는 뜻이다. 접수 번호를 기록하기 전에 A가 멈춘 경우에는 해당 작업을 점검 대상으로 넘긴다. 입력 템플릿도 발송 시점에 고정한 S3 객체 키와 버전 ID로 읽는다.
+
+상태를 무조건 `READY`로 되돌리는 복구 작업도 위험하다. A가 제공자에게 요청을 보내기 직전에 멈춘 경우와 제공자가 받은 직후 멈춘 경우 모두 저장소에는 `SENDING`이 남는다. 제공자가 발송 번호로 조회를
+지원하면 해당 번호부터 찾는다. 같은 키의 재요청을 중복 처리하지 않는 계약이 있다면 그 유효 기간도 확인한다. 둘 다 지원하지 않으면 자동 재발송은 중복 위험을, 중단은 누락 위험을 갖는다. 이 불확실한 건을 따로
+세는 이유다.
+
+> **공식
+> 문서** [DynamoDB 조건부 쓰기](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 객체 버전](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
 ## 3. 발행에서 실패와 정리까지
+
+### 메시지를 읽은 순간 삭제하지 않는 이유
+
+Lambda가 SQS에서 메시지를 읽으면 처리하는 동안 다른 작업자에게 보이지 않도록 가시성 제한 시간이 적용된다. 처리 성공을 보고하면 해당 메시지를 삭제할 수 있다. 읽자마자 삭제해 버리면 함수가 처리 도중
+종료됐을 때 원래 메시지를 다시 받을 방법이 없다.
+
+가시성 제한 시간은 발송이 끝났다는 증거도, 유일한 실행을 보장하는 잠금도 아니다. 완료하지 못한 메시지가 다시 보이면 또 처리될 수 있다. 반대로 너무 길게 잡으면 일시적인 장애에서 함수가 일찍 실패해도 메시지가
+다시 보이기까지 오래 기다린다. 반복 수신된 메시지는 원본 큐의 `maxReceiveCount` 정책에 따라 별도의 실패 메시지 큐(DLQ)로 옮길 수 있다. 이 횟수에는 제공자를 호출하기 전에 입력 처리에서 실패한
+경우도 포함될 수 있다.
 
 1. **발행**. 발송 요청을 검증하고 `deliveryId`와 입력 객체 참조를 정한다. 상태 저장과 큐 발행 사이의 중단을 복구해야 한다면 상태와 Outbox를 같은 트랜잭션에 기록하고 릴레이에서 발행한다.
 2. **소비**. Lambda가 SQS 배치를 받아 항목별로 유스케이스를 호출한다. 이미 완료된 `deliveryId`는 저장한 결과를 사용하고, 새 작업은 상태 전이를 조건부로 기록한다.
@@ -50,8 +84,26 @@ Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 �
    요청이 영구 거절되면 업무 실패를 저장하고 해당 메시지 처리를 완료한다. 반복 실패가 격리되면 DLQ에서 원인과 발송 상태를 대조한 후 재투입 여부를 결정한다.
 4. **정리**. 완료 상태, 큐의 삭제, 객체와 멱등 기록의 보존을 각각 판단한다. 재시도나 DLQ 재투입에 필요한 템플릿·대상 목록 버전과 멱등 기록은 그 복구 기간까지 유지한다.
 
-SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda의 SQS 소비에서는 중복 처리가 발생할 수 있으므로, 대기열의 처리 결과와 도메인의 최종 상태를 따로
-확인한다.
+SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda의 SQS 소비에서는 중복 처리가 발생할 수 있으므로, 대기열의 처리 결과와 도메인의 최종 상태를 따로 확인한다.
+
+### 표준 큐의 배치 세 건 중 한 건만 재시도한다
+
+| SQS 메시지 ID | 처리 결과                            | 저장하거나 반환할 내용                                                                                  |
+|---------------|--------------------------------------|---------------------------------------------------------------------------------------------------------|
+| m1            | 제공자 접수 확인                     | 접수 번호를 저장하고 성공으로 처리한다.                                                                 |
+| m2            | 입력 파일을 읽기 전에 일시 오류 발생 | 발송을 시도하지 않았으므로 재시도 항목으로 반환한다.                                                    |
+| m3            | 제공자 접수 여부가 불명확함          | 확인 대기 상태와 별도 조사 작업을 영속화한 뒤 큐 처리를 마친다. 저장에 실패하면 재처리 대상으로 남긴다. |
+
+이벤트 소스 매핑에서 `ReportBatchItemFailures`를 사용하고 세 번째 행의 저장까지 성공했다면 다음 응답을 반환한다. 아래 ID는 설명용으로 축약했다.
+
+```json
+{"batchItemFailures": [{"itemIdentifier": "m2"}]}
+```
+
+여기에는 SQS의 `messageId`가 들어간다. 함수 전체가 예외로 종료되면 항목별 성공을 보고하지 못하므로 이미 접수한 m1도 다시 올 수 있다. DLQ에서 되돌릴 때도 현재 발송 상태를 먼저 읽는다.
+
+> **공식
+> 문서** [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [AWS · 발행 대기 기록과 중복 처리](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 4. AWS 계정 없이 검증하고 클라우드로 옮기기
 
@@ -60,8 +112,15 @@ SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda�
 검사에는 별도의 제한된 테스트 대상을 사용할 수 있다.
 
 **10만 건 검증**에서는 큐에 넣은 건수와 업무상 처리를 끝낸 건수를 나눠 센다. 목표가 10분 이내 처리라면 초당 약 167건의 최종 처리량이 필요하다. 중복 전달, 재시도, 느린 제공자를 섞고 완료 시간,
-대기 건수와 가장 오래 기다린 시간, 중복 발송 수, 실패와 DLQ 잔량을 확인한다. 큐가 비는 것과 모든 발송이 성공하는 것은 별개의
-결과다.
+대기 건수와 가장 오래 기다린 시간, 중복 발송 수, 실패와 DLQ 잔량을 확인한다. 큐가 비는 것과 모든 발송이 성공하는 것은 별개의 결과다.
+
+### 큐를 빨리 읽어도 10분을 넘길 수 있다
+
+예를 들어 외부 제공자가 초당 150건까지만 접수한다고 하자. 재시도 없이 600초를 모두 사용해도 최대 90,000건이다. 워커를 늘리면 큐에서 꺼내는 속도는 빨라지지만 제공자가 받는 상한은 그대로다. 초과한
+작업이 계속 다시 들어오면 처리 시도 횟수만 증가한다.
+
+따라서 목표 시간을 정할 때는 발행에 쓰는 시간, 최초 접수에 성공한 고유 발송 번호 수, 재시도에 사용한 호출 수를 나누어 기록한다. 10분 안에 10만 건의 접수 자체가 목표라면 이 예의 150건 한도로는 달성할
+수 없다. 발송 시간을 늘리거나 제공자와 허용량을 조정해야 한다.
 
 **설계 준비도 확인**
 
@@ -73,4 +132,10 @@ SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda�
 6. 입력 객체와 멱등 기록은 복구 가능 기간에 맞춰 보존되는가?
 7. 10만 건의 완료율과 중복 발송 수를 어떤 상태 기록에서 확인하는가?
 
-> **공식 문서** [Spring Cloud Function AWS 어댑터](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [AWS Lambda 부분 배치 실패](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [Spring Cloud Function의 Lambda 핸들러](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [DynamoDB 조건부 쓰기](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 객체 버전](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [DynamoDB Condition Expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [Lambda와 SQS](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 배치 실패](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html)
+### 10분 뒤 집계한 예시
+
+10만 건 중 제공자 접수가 99,000건, 영구 거절이 800건, 결과 확인 대기가 150건, 재시도 대기가 50건이라고 하자. 접수율은 99%이고, 영구 거절도 처리가 끝난 건으로 세면 종결률은 99.8%다.
+조사할 150건과 다시 처리할 50건을 구분하면 원본 큐가 비어도 200건의 일이 남아 있음을 알 수 있다. 이 수치만으로 실제 수신자 도착률을 구할 수는 없다.
+
+> **공식
+> 문서** [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)

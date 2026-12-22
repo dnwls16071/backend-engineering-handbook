@@ -1,9 +1,19 @@
 # 주문 Saga 오케스트레이션과 보상 처리
 
-Saga 오케스트레이션에서는 조정자가 어떤 단계를 실행했고, 어떤 단계까지 보상해야 하는지 관리한다. 참가 서비스는 재고 차감·복원, 포인트 차감·환급을 자신의 로컬 트랜잭션으로
-실행한다.
+주문 O17의 재고 차감은 성공했다. 포인트 요청을 보낸 직후 조정자가 멈추면 다음 작업자는 무엇을 먼저 읽어야 할까? 조정자가 기록한 단계와 참여 서비스가 실제로 커밋한 내역을 대조해 다음 명령을 정한다.
 
 ## 1. 주문 Saga의 단계와 보상
+
+### 하나의 주문을 여러 번의 커밋으로 진행한다
+
+주문, 재고, 포인트 서비스는 각자 DB를 가진다. 재고 차감이 끝나면 재고 DB에는 판매 가능한 상품이 하나 줄어든다. 뒤에서 포인트가 부족하다고 밝혀져도 이미 커밋한 재고 트랜잭션을 과거로 돌릴 수는 없다. 대신
+그 차감을 찾아 반대 효과를 내는 새 거래를 실행한다. 여러 로컬 트랜잭션을 이어 업무를 완성하고, 특정 단계가 실패하면 앞선 변경을 보상하도록 설계한 흐름이 Saga다.
+
+오케스트레이션에서는 주문 조정자가 다음에 실행할 작업을 고른다. 재고 서비스는 ‘O17이 S7 한 개를 차감했는가?’를 답할 수 있지만 포인트 부족 때문에 주문 전체를 취소해야 하는지는 모른다. 조정자는 재고와
+포인트의 결과를 함께 보고 취소 여부와 복구 순서를 결정한다. 따라서 조정자가 재시작해도 다음 작업을 정할 수 있을 만큼 진행 상황을 기록해야 한다.
+
+조정자의 단계표를 읽을 때는 ‘해야 할 일’과 ‘끝났다고 확인한 일’을 구분한다. 포인트 서비스에 차감을 요청했다는 기록은 차감 완료의 증거가 아니다. 포인트 거절이 확인됐더라도 재고 복원이 남아 있다면 주문 취소가
+끝났다고 응답할 수 없다.
 
 | 단계        | 정상 동작                                           | 보상이 필요한 경우                                |
 |-------------|-----------------------------------------------------|---------------------------------------------------|
@@ -13,22 +23,60 @@ Saga 오케스트레이션에서는 조정자가 어떤 단계를 실행했고, 
 | 주문 확정   | 재고·포인트 성공이 확인되면 `CONFIRMED`로 전이한다. | 확정 응답이 유실됐으면 주문 상태를 먼저 확인한다. |
 
 포인트 부족이 확정되면 재고 복원을 실행하고 성공을 확인한 뒤 주문을 취소한다. 이미 재고·포인트 차감이 성공했는데 확정할 수 없다고 판단한 경우, 정책에 따라 포인트 환급부터 진행하고 이후 재고를 복원한다. 보상은
-최초 변경을 참조하는 새 업무
-트랜잭션이다.
+최초 변경을 참조하는 새 업무 트랜잭션이다.
+
+재고 5개에서 O17이 한 개를 차감한 뒤 다른 주문이 두 개를 더 차감했다고 하자. 현재 수량은 2개다. O17을 취소하면서 처음 읽은 5개로 덮어쓰면 다른 주문의 차감까지 사라진다. O17이 만든 차감 내역 한
+건을 찾아 반대 방향으로 한 개만 더한다. 따라서 복원 직후의 수량은 3개다.
+
+### 보상이 해결하지 못하는 중간 상태
+
+재고가 마지막 한 개일 때 O17이 차감하고 O18이 그 직후 구매를 시도하면 O18은 이미 품절 안내를 받을 수 있다. 나중에 O17이 취소되어 한 개가 돌아와도 O18이 본 화면까지 되돌릴 수는 없다.
+Saga에서 중간 결과가 다른 거래에 보인다는 뜻이다.
+
+이런 영향을 줄이려면 진행 중인 주문에서 허용할 동작을 명시한다. 예를 들어 포인트 확인 중에는 배송을 시작하지 않고, 고객이 취소를 요청하면 같은 주문의 진행 기록에 취소 의사를 남긴다. 조정자가 뒤늦게 포인트
+성공을 확인하면 배송 대신 환급을 선택할 수 있다. 이미 택배사에 넘긴 물건은 재고 숫자만 늘려서는 돌려받을 수 없으므로 출고 시점을 정하는 일도 보상 설계의 일부다.
+
+> **공식
+> 문서** [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
 
 ## 2. API 클라이언트와 복구 가능한 조정자
+
+### 호출 전에 단계를 기록해야 하는 이유
+
+조정자가 메모리에만 다음 작업을 적어 두고 포인트 요청을 보냈다고 하자. 원격 호출이 성공한 직후 조정자가 멈추면 새 작업자는 어떤 거래 번호로 결과를 찾아야 할지 모른다. 반대로 호출 전에 포인트 성공으로 기록하면
+기록 직후 중단됐을 때 실제 차감 없이 주문이 확정될 수 있다.
+
+예제에서는 먼저 주문 DB에 `O17:points`, 차감할 1,000점, 상태 `응답 대기`를 커밋한다. 그다음 원격 요청을 보낸다. 이 순서에서도 중단될 수 있지만, 재시작한 작업자가 확인해야 할 거래 번호는
+남는다. 요청 직전과 직후에 멈춘 경우 모두 동일한 식별자로 처리 결과를 확인할 수 있다.
 
 주문 API는 접수 결과와 조회 가능한 주문 ID를 반환한다. 조정자의 API 클라이언트는 각 단계에 안정적인 `stepId`를 전달하고, 호출 성공·업무 거절·일시 오류·결과 미상을 구분한다. 참가자는
 `stepId`의 실행 내역을 업무 변경과 함께 저장한다.
 
 원격 호출 전 실행할 단계와 ID를 기록하고, 호출 후 결과를 별도로 저장한다. 원격 DB가 커밋한 뒤 조정자가 중단되면 재시작한 작업자가 동일 단계 ID로 재호출하거나 상태를 조회한다. 작업자가 여럿이면 단계
-버전이나 임대 등으로 진행 갱신을 조정하고, 참가자의 멱등성으로 중복 요청의 효과를 막는다. 명령을 메시지로 발행한다면 단계 전이와 다음 명령을 로컬 트랜잭션의 Outbox에 같이 기록할 수
-있다.
+버전이나 임대 등으로 진행 갱신을 조정하고, 참가자의 멱등성으로 중복 요청의 효과를 막는다. 명령을 메시지로 발행한다면 단계 전이와 다음 명령을 로컬 트랜잭션의 Outbox에 같이 기록할 수 있다.
 
 ![Spring Boot 주문 조정자가 재고와 포인트 참가자에게 단계 ID를 전달한다. 포인트 거절이 확정되면 재고 복원을 확인할 때까지 COMPENSATING을 유지한다. 응답이 유실되면 같은 단계 ID로 상태를 확인한 뒤 다음 결정을 내린다.](image/24_spring_boot_order_saga_orchestration_recovery.png)
 
-그림의
-근거 · [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html) · [업무 상태와 후속 명령 기록](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+### 재시작한 작업자가 읽는 세 가지 기록
+
+| 저장 위치        | 예시 값                                  | 결론                                           |
+|------------------|------------------------------------------|------------------------------------------------|
+| 조정자 진행표    | `O17:stock` 성공, `O17:points` 응답 대기 | 재고를 다시 차감할 필요가 없다.                |
+| 포인트 처리 내역 | `O17:points` 잔액 부족으로 거절          | 확인 대기를 끝내고 재고 보상을 시작할 수 있다. |
+| 재고 처리 내역   | `O17:restore`가 원래 `O17:stock`을 참조  | 복원이 끝났다면 결과를 조정자에 반영한다.      |
+
+두 번째 행이 없거나 조회 불능이면 보상을 시작할 근거가 부족하다. 세 번째 행이 없을 때는 복원 요청 자체가 유실됐는지, 처리 중인지 구분하기 어려우므로 기존 복원 ID를 유지한다.
+
+### 복구 작업자 둘이 같은 단계를 읽으면
+
+작업자 A와 B가 모두 버전 7인 포인트 확인 단계를 읽었다. A가 거절을 확인해 주문을 보상 중으로 바꾸고 버전을 8로 올리면서 재고 복원 명령을 저장한다. B도 같은 작업을 시도하지만 ‘현재 상태가 포인트 확인
+중이고 버전이 7’이라는 갱신 조건을 더 이상 만족하지 않는다. B는 복원 명령을 추가하지 않고 버전 8을 다시 읽는다.
+
+이 조건은 조정자 내부에서 같은 결정을 두 번 저장하는 일을 막는다. A가 이미 보낸 명령의 응답을 받지 못해 같은 명령을 다시 보내는 일까지 막지는 못한다. 그래서 재고 서비스에서도 원래 차감과 복원 ID를 함께
+확인한다. 조정자의 진행 기록과 참가자의 처리 기록은 서로 다른 장애를 다룬다.
+
+> **공식
+> 문서** [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [업무 상태와 후속 명령 기록](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 3. 실패 시 기대 상태
 
@@ -37,4 +85,11 @@ Saga 오케스트레이션에서는 조정자가 어떤 단계를 실행했고, 
 - **재고 복원 응답 유실**. 같은 보상 ID로 재시도해 복원이 한 번만 반영되는지 확인한다.
 - **보상 반복 실패**. 완료로 표시하지 않고 남은 단계, 최근 오류와 시도 횟수를 운영자가 확인할 수 있게 한다.
 
-> **공식 문서** [AWS Prescriptive Guidance · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS Prescriptive Guidance · Saga Patterns](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html) · [AWS Prescriptive Guidance · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html) · [업무 상태와 후속 명령 기록](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+다른 주문이 두 개를 더 차감해 수량이 2개가 된 앞의 예제에서, 재고 서비스가 O17의 한 개를 복원한 직후 응답만 끊어 본다. 조정자에는 여전히 `COMPENSATING`이 보이지만 재고는 이미 3개다. 재시작한
+작업자가 `O17:restore`로 복원을 다시 요청해도 재고는 3개, 복원 내역은 한 건이다. 이 결과를 확인한 뒤에만 주문이 `CANCELLED`로 바뀌는지 검사한다.
+
+복구를 자동화할 때는 원격 호출 실패를 한 종류로 세지 않는다. 잘못된 상품 번호는 같은 내용을 다시 보내도 바뀌지 않는다. 연결 실패는 같은 단계 ID로 다시 시도할 이유가 있다. 요청을 받았지만 결과만 보이지
+않는다면 원격 원장 확인이 먼저다. 특히 복원 대상인 원래 차감을 찾지 못했을 때는 임의로 한 개를 더하지 않는다. 원래 차감의 식별자, 복원 시도 기록, 현재 주문 단계를 함께 보존하고 조사한다.
+
+> **공식
+> 문서** [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
