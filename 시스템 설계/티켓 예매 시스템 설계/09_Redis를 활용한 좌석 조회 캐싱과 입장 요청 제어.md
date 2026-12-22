@@ -1,47 +1,76 @@
 # Redis를 활용한 좌석 조회 캐싱과 입장 요청 제어
 
-Redis를 조회 캐시와 예매 API 앞의 입장 제한에 사용한다. 좌석 조회는 일시적으로 이전 상태를 보여 줄 수 있으며, 어떤 요청을 통과시킬지는 입장 정책으로, 누가 좌석을 확보하는지는 PostgreSQL
-트랜잭션으로
-결정한다.
+E1의 좌석 48개를 표시하려고 300명이 동시에 배치도를 연다. 같은 순간 민지가 A01을 선점한다. 배치도를 매번 DB에서 읽으면 원본 조회가 몰리고, 캐시를 오래 쓰면 이미 선점된 좌석을 여러 사람이 선택한다.
+조회 지연과 잘못 표시될 수 있는 시간을 함께 제한해 보자.
 
 ![좌석 조회는 유예 구간의 이전 배치도를 먼저 반환하고, 키별 single-flight로 갱신을 합친다. 캐시 미스나 장애 시에는 DB 보호 한도 안에서 원본을 조회한다. 신규 선점은 Redis 입장 예산을 확인한 뒤 PostgreSQL에서 판정한다.](image/09_redis_cache_and_admission_paths.png)
 
-그림의
-근거 · [Cloudflare · Request Collapsing](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#request-collapsing) · [RFC 5861 · Stale-While-Revalidate](https://www.rfc-editor.org/rfc/rfc5861.html#section-3) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [Redis · Lua Scripting](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS)
-
 ## 1. 좌석 목록에는 최신성 정책을 둔다
 
-좌석 배치도는 이벤트별로 짧은 TTL을 두고 캐시한다. 원본을 갱신한 뒤 관련 조회 캐시를 무효화하고, 캐시 미스에서 DB로 몰리는 요청 수를 제한한다. 선점 응답은 DB에서 확정한 `holdId`와 기한을
-사용한다.
+배치도는 `seats:E1`에 저장하고 생성 시각을 함께 기록한다. 신선한 기간을 2초, 이전 값을 보여 줄 수 있는 유예 기간을 3초로 정한다. 이 예제는 HTTP의 stale-while-revalidate
+(SWR) 방식을 애플리케이션 캐시에 적용한다. Redis 키는 총 5초 동안 유지한다.
+
+| 생성 후 경과 시간     | 조회 요청의 응답             | 뒤에서 할 일                                                           |
+|-----------------------|------------------------------|------------------------------------------------------------------------|
+| 0초 이상 2초 미만     | 캐시된 좌석을 바로 반환한다. | 추가 조회 없음                                                         |
+| 2초 이상 5초 미만     | 이전 배치도를 먼저 반환한다. | 같은 공연의 갱신 작업 한 개를 시작하거나 이미 진행 중인 작업에 맡긴다. |
+| 5초 이상 또는 키 없음 | 이전 값을 쓰지 않는다.       | 제한 시간 안에 DB 결과를 얻지 못하면 재시도를 안내한다.                |
+
+갱신이 실패해도 생성 시각과 유예 종료 시각은 그대로 둔다. 예를 들어 4.9초에 갱신에 실패한 값을 다시 5초 동안 저장하면 오래된 좌석이 계속 보일 수 있다.
 
 ### 같은 공연의 배치도 갱신을 합친다
 
-인기 공연의 배치도 캐시가 만료되면 동시 조회가 한꺼번에 PostgreSQL로 넘어가는 캐시 스탬피드가 발생할 수 있다. 인스턴스 안에서 이벤트별 single-flight를 적용해 같은 키의 요청이 진행 중인 갱신을
-공유하게 한다. 다른 인스턴스에서는 같은 키를 별도로 갱신할 수 있으므로, 갱신 직전에 공유 Redis를 다시 조회하고도 DB 호출이 과도할 때 인스턴스 간 조율을
-검토한다.
+300건이 세 서버에 100건씩 도착한다고 가정한다. 첫 갱신이 끝나기 전에 모든 요청이 같은 캐시 미스를 봤다면 각 서버에서 E1을 처음 조회한 작업만 DB에 보내고 나머지 99건은 그 결과를 공유할 수 있다.
+이렇게 진행 중인 작업을 키별로 합치는 방식을 single-flight라고 한다.
 
-조회에 stale-while-revalidate(SWR)를 적용한다면 신선 TTL과 이전 값 제공 유예 기간을 나눈다. Redis 만료 시간은 두 기간을 합해 설정한다. 유예 안에서는 이전 배치도를 즉시 반환하고
-뒤에서 키별 갱신을 시도하며, 갱신 실패만으로 유예를 연장하지 않는다. 캐시가 비었거나 유예가 끝났다면 DB 보호 한도 안에서만 원본을 조회하고, 요청은 정해진 시간까지 결과를 기다린다. 한도나 대기 시간을 넘으면
-재시도를
-안내한다.
+서버마다 진행 중인 작업 목록이 다르므로 이 조건에서는 DB 조회가 세 건까지 나갈 수 있다. DB에 들어가기 직전에 공유 캐시를 다시 읽으면 다른 서버가 먼저 채운 결과를 사용할 수도 있다. 실패나 제한 시간
+초과로 새 갱신이 시작되면 전체 조회 횟수는 더 늘어날 수 있다.
 
-임시 홀드로 빈 좌석이 없다면 그 시점의 상태를 배치도에 표시한다. 신규 선점은 계속 입장 제어와 PostgreSQL의 좌석 판정을 거친다. 로컬 L1 캐시로 선점을 조기에 차단하는 정책은 취소분 반환·재오픈이 없고
-원본 DB에서 판매 종료가 확정된 행사에 한해
-검토한다.
+### 이전 값이 다시 저장되는 순서를 살펴본다
+
+1. 조회 작업이 A01을 `AVAILABLE`로 읽고 잠시 멈춘다.
+2. 민지가 H1을 커밋하고 기존 캐시를 무효화한다.
+3. 멈췄던 작업이 옛 배치도를 다시 저장한다. 준호의 화면에 A01이 비어 보일 수 있다.
+4. 준호가 선점을 요청하면 PostgreSQL의 현재 H1을 기준으로 `409`를 반환하고 화면은 상태를 갱신한다.
+
+반대로 배치도의 48석이 모두 `HELD`라도 만료 후 좌석이 다시 열릴 수 있다. 애플리케이션의 로컬 캐시에서 매진으로 조기 차단하려면 재판매가 없고 원본에서 판매 종료까지 확인된 행사여야 한다.
+
+> **공식
+> 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Cloudflare · Request Collapsing](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#request-collapsing) · [RFC 5861 · Stale-While-Revalidate](https://www.rfc-editor.org/rfc/rfc5861.html#section-3) · [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/)
 
 ## 2. 입장 허용량은 짧은 원자 연산으로 갱신한다
 
-이벤트별 입장 속도를 Redis에서 관리한다면 예산 확인과 차감을 짧은 Lua 스크립트로 묶을 수 있다. 이 실습에서 Redis가 중단되면 신규 선점용 입장은 멈추고, 조회는 DB 보호 한도 안에서만 제공한다. 이미
-접수한 결제의 결과 반영은 기존 결제 상태를 사용해 계속
-처리한다.
+대기실을 붙이기 전에는 새 선점 시도가 예매 API에 들어올 때 잔여 허용량을 확인한다. 예를 들어 E1에서 이 구간에 한 번만 더 허용할 수 있다. 두 API 서버가 각각 남은 값 1을 읽고 둘 다 통과시키는 일이
+없도록 잔여량 확인과 차감을 한 번에 실행한다.
+
+```lua
+local left = tonumber(redis.call('GET', KEYS[1]) or '0')
+if left < 1 then
+    return 0
+end
+redis.call('DECR', KEYS[1])
+return 1
+```
+
+운영자가 정한 시간 구간별 키를 제한기가 미리 초기화한다고 가정한다. 키가 없으면 허용하지 않는다. 남은 값이 1인 키에 두 번 실행하면 반환값은 1과 0이고 잔여량은 0이다. 차감 직후 좌석 경합에서 패하더라도
+이미 DB 작업을 수행했으므로 시도량을 다시 더하지 않는다.
+
+이 스크립트는 입장 여부만 결정한다. 요청 키 재사용과 좌석 소유권은 별도로 확인한다. 대기실에서는 입장권 발급량과 실제 좌석 요청량을 별도 예산으로 관리해 같은 카운터에서 두 번 빼지 않는다.
+
+> **공식
+> 문서** [Redis · Scripting with Lua](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · DECR](https://redis.io/docs/latest/commands/decr/) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html)
 
 ## 3. 캐시 만료와 제한 저장소 장애를 따로 시험한다
 
-캐시 동시 만료 때 원본 조회와 p95가 어떻게 변하는지 측정한다. 입장 제한기가 끊겨도 보호한 좌석 쓰기 경로가 갑자기 열리지 않는지 확인하고, Redis 장애 처리와 별개로 DB의 좌석 유일 제약을
-검증한다.
+| 주입할 조건                | 관찰할 값                                               | 실패로 볼 징후                                                   |
+|----------------------------|---------------------------------------------------------|------------------------------------------------------------------|
+| 동일 키에 300건 동시 조회  | 기본 캐시, single-flight, SWR 각각의 원본 조회 수와 p95 | 유예 구간에서도 대부분의 요청이 DB 결과를 기다린다.              |
+| 2초부터 5초까지 갱신 실패  | 응답에 사용한 배치도의 나이                             | 5초가 지난 값을 계속 제공한다.                                   |
+| Redis 중단, 동시 조회 10건 | DB 진입 수와 진입 전 거절 수                            | 보호 한도를 넘어 모든 요청이 DB로 몰린다.                        |
+| 입장 저장소 장애           | 새 선점의 응답과 기존 결제 P1의 처리 결과               | 입장 자격을 확인하지 못했는데 선점하거나 기존 결제까지 중단한다. |
 
-같은 이벤트에 요청을 몰아 기본 캐시, single-flight, single-flight와 SWR을 같은 부하로 비교한다. 신선 TTL 만료 직후와 유예 종료 직후를 구분하고, DB 조회 수, 좌석 조회 p95,
-응답에 사용한 배치도의 나이, 보호 한도 초과를 함께 기록한다. 홀드가 만료되어 좌석이 다시 열리는 동안에도 이전 배치도의 표시 때문에 신규 선점이 막히지 않는지
-확인한다.
+예를 들어 원본 조회 허용 슬롯이 4개이고 먼저 들어간 4건이 끝나기 전까지 추가 대기를 허용하지 않는다면, 서로 합칠 수 없는 조회 10건 중 6건을 DB 진입 전에 거절한다. 이 시험과 같은 키를 합치는 시험은
+요청 구성이 다르다. Redis가 중단되면 새 입장은 `503`으로 막되 이미 접수한 결제의 확정과 환불은 DB 기록으로 계속 처리한다.
 
-> **공식 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Microsoft · Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [Cloudflare · Request Collapsing](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#request-collapsing) · [RFC 5861 · Stale-While-Revalidate](https://www.rfc-editor.org/rfc/rfc5861.html#section-3) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [Redis · Lua Scripting](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS) · [Redis · Distributed Locks](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) · [Redis · Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [PostgreSQL 18 · Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)
+> **공식
+> 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [Redis · Scripting with Lua](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/)
