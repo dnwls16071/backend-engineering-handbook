@@ -27,7 +27,24 @@ API 서버는 로컬 메모리와 Redis에서 차례로 값을 찾고 둘 다 �
 
 이 순서에서도 버전 7을 이미 읽은 느린 요청이 무효화 직후에 도착할 수 있다. 버전별 키를 쓰면 오래된 요청은 버전 7의 키에만 쓴다. 현재 버전을 가리키는 포인터 역시 역순으로 도착한 변경 때문에 8에서 7로 돌아가지 않도록 비교와 변경을 한 번에 처리한다. 포인터가 사라졌다면 원본에서 현재 버전을 다시 확인한다.
 
-> **공식 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [RFC 9111 · HTTP 캐시](https://www.rfc-editor.org/rfc/rfc9111.html) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/)
+### 늦게 끝난 조회가 버전 8을 가리지 않는지 확인한다
+
+공유 캐시의 `profile:mina:current`가 현재 버전을 가리키고 `profile:mina:v7`과 `profile:mina:v8`이 서로 다른 사진 경로를 저장한다고 하자. 변경 이벤트를 반영하는 코드는
+버전별 값을 먼저 기록한 뒤 다음 Lua로 이미 존재하는 포인터만 전진시킨다. 실습에서는 작은 양의 정수 버전을 사용한다.
+
+```lua
+local current = redis.call('GET', KEYS[1])
+if not current then return -1 end
+if tonumber(ARGV[1]) <= tonumber(current) then return 0 end
+redis.call('SET', KEYS[1], ARGV[1], 'KEEPTTL')
+return 1
+```
+
+현재 값이 7이라면 후보 버전 8, 7, 8을 순서대로 보냈을 때 반환값은 1, 0, 0이다. 최종 값은 8이고 기존 만료 기한은 유지된다. 포인터가 축출됐다면 −1을 반환한다. 호출자는 과거 이벤트의 버전으로
+포인터를 만들지 않고 원본에서 현재 버전을 다시 확인한다. 포인터가 가리키는 실제 값이 사라진 경우도 캐시 미스로 처리한다.
+
+> **공식
+> 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [RFC 9111 · HTTP 캐시](https://www.rfc-editor.org/rfc/rfc9111.html) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · GET](https://redis.io/docs/latest/commands/get/)
 
 ## 2. 메모리 축출과 캐시 스탬피드, 핫 키
 
@@ -50,6 +67,17 @@ TTL은 값의 유효 기간을 정한다. 메모리 한도에 도달하면 Redis
 인기 프로필 하나가 만료됐다. 서버 10대에 같은 키의 요청이 각각 100건씩 들어오고 첫 조회가 끝나기 전에 모두 캐시 미스를 확인했다면 최대 1,000건이 원본으로 간다. 프로세스마다 같은 키의 진행 중인 조회에 합류하도록 하면 이 조건에서 최대 10건이다.
 
 서로 다른 키가 동시에 만료되는 문제는 TTL에 무작위 편차를 주면 줄일 수 있다. 반면 하나의 키에 읽기가 계속 몰리는 핫 키는 적중률이 높아도 해당 샤드에 부하가 집중된다. 키별 요청량과 노드별 지연을 살피고, 짧은 시간 동안 이전 값을 허용할 수 있는 프로필이라면 서버 메모리에서 일부 요청을 흡수한다.
+
+장애 시점의 통계는 누적 수치보다 같은 길이의 구간에서 얼마나 늘었는지 비교한다. 다음은 같은 Redis 프로세스를 1분 간격으로 관측한 예시다.
+
+| 검사 항목        |   10:00 |   10:01 | 증가량 |
+|------------------|--------:|--------:|-------:|
+| `expired_keys`   | 410,000 | 410,030 |     30 |
+| `evicted_keys`   |   2,500 |  12,500 | 10,000 |
+| 프로필 원본 조회 |  70,000 |  79,000 |  9,000 |
+
+이 구간에서는 유효 기간이 끝난 키보다 메모리 압박으로 밀려난 키가 훨씬 많다. 같은 인스턴스에 다른 기능의 키도 있다면 축출 1만 건을 전부 프로필로 단정할 수 없다. 프로필 경로의 캐시 미스와 원본 조회가 함께
+늘었는지, 노드 하나에 특정 키 요청이 집중됐는지 추가로 확인한다.
 
 > **공식 문서** [Redis · 메모리 축출 정책](https://redis.io/docs/latest/develop/reference/eviction/) · [Redis · INFO](https://redis.io/docs/latest/commands/info/) · [Redis · 동시 캐시 미스](https://redis.io/blog/how-to-tame-the-thundering-herd-problem/) · [Go · singleflight](https://pkg.go.dev/golang.org/x/sync/singleflight) · [Redis · 핫 키](https://redis.io/tutorials/redis-anti-patterns-every-developer-should-avoid/)
 
@@ -79,7 +107,24 @@ TTL은 값의 유효 기간을 정한다. 메모리 한도에 도달하면 Redis
 
 신호 전송 시각을 분산하고 배치가 가득 차지 않아도 최대 대기 시간이 지나면 전송한다. 대기열이 길어질 때 오래된 신호에 새 TTL을 통째로 부여하면 이미 끊긴 연결이 오래 살아남는다. 수신 시각에 정한 기한에서 처리 지연을 차감하고 기한이 지난 신호는 버린다.
 
-> **공식 문서** [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · 파이프라이닝](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis · 만료 알림](https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities)
+### 이미 사라진 연결을 늦은 신호가 되살리지 않게 한다
+
+연결마다 새 식별자를 발급하는 구성이다. 별도 실습 Redis에서 `phone-b`의 등록·갱신·종료·지연 갱신을 순서대로 실행한다.
+
+```redis
+SET conn:mina:phone-b active EX 90
+EXPIRE conn:mina:phone-b 90
+TTL conn:mina:phone-b
+DEL conn:mina:phone-b
+EXPIRE conn:mina:phone-b 90
+TTL conn:mina:phone-b
+```
+
+첫 갱신은 1을 반환하고 바로 조회한 TTL은 약 90초다. 종료 후 늦게 실행된 `EXPIRE`는 0, 마지막 `TTL`은 키가 없다는 뜻인 −2다. 이때 오래된 연결을 새로 등록하지 않는다. 재접속한 기기는
+별도의 `phone-c` 키를 사용하므로 예전 신호가 새 기한을 바꾸지도 않는다.
+
+> **공식
+> 문서** [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · 파이프라이닝](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis · 만료 알림](https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · TTL](https://redis.io/docs/latest/commands/ttl/) · [Redis · DEL](https://redis.io/docs/latest/commands/del/)
 
 ## 4. 여러 기기의 접속 상태와 사용자별 집계
 
@@ -108,7 +153,23 @@ ZCOUNT presence:friends:mina (180 +inf
 
 유효한 연결이 2개에서 1개로 줄어들면 친구 목록은 여전히 온라인이다. 1개에서 0개로 바뀔 때만 오프라인 전환을 알린다. 접속 여부 외에 자리 비움, 마지막 활동 시각, 상태 문구를 제공하는 Rich Presence에서는 네트워크 신호와 사용자의 직접 입력을 구분한다. 공개 범위를 확인하고 해당 사용자의 상태를 보고 있는 대상에게만 변경을 전달한다.
 
-> **공식 문서** [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Redis · ZADD](https://redis.io/docs/latest/commands/zadd/) · [Redis · ZREM](https://redis.io/docs/latest/commands/zrem/) · [Redis · ZCOUNT](https://redis.io/docs/latest/commands/zcount/) · [Redis · 점수 경계](https://redis.io/docs/latest/commands/zrangebyscore/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Matrix · 사용자 접속 상태](https://spec.matrix.org/latest/client-server-api/#presence)
+### 만료된 멤버와 재접속한 멤버를 구별한다
+
+앞 예시의 180초 시점에 유효한 연결은 0개지만 `phone-b` 멤버는 남아 있다. 기한에 도달한 항목을 포함해 정리한 뒤 과거 연결의 갱신과 새 연결 등록을 구분한다.
+
+```redis
+ZREMRANGEBYSCORE presence:friends:mina -inf 180
+ZADD presence:friends:mina XX GT 240 phone-b
+ZCOUNT presence:friends:mina (180 +inf
+ZADD presence:friends:mina 270 phone-c
+ZCOUNT presence:friends:mina (180 +inf
+```
+
+두 번의 조회 결과는 각각 0과 1이다. 정리 전에 늦은 신호가 들어오면 `XX`만으로는 만료된 멤버를 구분할 수 없다. 이 설계에서 만료 뒤에는 새 접속만 허용하므로 실제 갱신 경로에서는 현재 시각까지의 만료
+정리와 `XX GT` 갱신을 같은 Lua 실행으로 묶는다. 여러 서버가 계산한 기한을 비교할 때는 공통 시간 기준도 필요하다.
+
+> **공식
+> 문서** [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Redis · ZADD](https://redis.io/docs/latest/commands/zadd/) · [Redis · ZREM](https://redis.io/docs/latest/commands/zrem/) · [Redis · ZCOUNT](https://redis.io/docs/latest/commands/zcount/) · [Redis · 점수 경계](https://redis.io/docs/latest/commands/zrangebyscore/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Matrix · 사용자 접속 상태](https://spec.matrix.org/latest/client-server-api/#presence) · [Redis · ZREMRANGEBYSCORE](https://redis.io/docs/latest/commands/zremrangebyscore/)
 
 ## 5. 새해 자정에 보낸 메시지 한 통의 처리 과정
 
@@ -135,4 +196,18 @@ ZCOUNT presence:friends:mina (180 +inf
 
 대화 저장이 느려졌을 때 프로필 캐시 적중률만 높여서는 원인을 찾기 어렵다. 발신부터 저장 확인까지의 시간, 저장 후 상대 기기가 반영하기까지의 시간, 재접속 후 누락 구간을 모두 채우는 시간을 분리해 측정한다.
 
-> **공식 문서** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Socket.IO · 전달 보장](https://socket.io/docs/v4/delivery-guarantees/) · [Redis · Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Google SRE · 과부하와 연쇄 장애](https://sre.google/sre-book/addressing-cascading-failures/)
+### 82번 한 건으로 장애 복구를 끝까지 검증한다
+
+테스트에서는 발신 앱의 `new-year-greeting`, 저장된 메시지 `m-82`, 이벤트 E82를 연결한다. 서버 로그에는 이 식별자와 단계별 시각을 남긴다. 대화 본문은 없어도 다음 장애를 구분할 수 있다.
+
+| 중단한 위치                             | 복구에 사용하는 기록                               | 다시 실행한 뒤 기대하는 결과                      |
+|-----------------------------------------|----------------------------------------------------|---------------------------------------------------|
+| DB 커밋 직후 발신 응답 유실             | 발신자·`friends`·`new-year-greeting`               | 원래 순번 82 반환, 메시지 행 1건                  |
+| E82 발행 직후 처리 표시 유실            | 수신자와 E82의 처리 기록                           | 같은 사용자의 미확인 수는 4에서 5로 한 번만 증가  |
+| 수신 서버의 구독이 끊긴 동안 전송       | 서버의 마지막 순번 82와 기기의 마지막 저장 순번 81 | 이력에서 82 복구, 실시간 재수신과 합쳐 한 번 표시 |
+| 기존 연결 종료가 재접속보다 늦게 처리됨 | 기기별 연결 식별자와 세대                          | 새 경로 유지, 83번도 새 연결로 수신               |
+
+마지막으로 수신 앱을 종료했다가 다시 열어 82번이 한 건만 보이는지 확인한다. 발신 앱의 전송 완료, 수신 앱의 저장 완료, 사용자의 읽음 보고는 각각 별도의 시각으로 남긴다.
+
+> **공식
+> 문서** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Socket.IO · 전달 보장](https://socket.io/docs/v4/delivery-guarantees/) · [Redis · Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Google SRE · 과부하와 연쇄 장애](https://sre.google/sre-book/addressing-cascading-failures/) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [XMPP · 수신 확인](https://xmpp.org/extensions/xep-0184.html) · [XMPP · 표시 위치](https://xmpp.org/extensions/xep-0333.html)

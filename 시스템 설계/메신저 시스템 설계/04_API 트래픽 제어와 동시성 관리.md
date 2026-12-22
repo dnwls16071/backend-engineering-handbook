@@ -28,6 +28,14 @@ API 게이트웨이는 외부 요청의 인증과 경로 선택, 사용량 제�
 
 서버별로 연결 수, 활성 스트림 수, 새 RPC 수, 전송 바이트와 지연을 함께 비교한다. 서버를 추가한 뒤 새 호출만 분산되는지, 기존 장기 연결이 여전히 대부분의 부하를 차지하는지 확인한다.
 
+### 서버 열 대의 평균이 가리는 문제
+
+서버 한 대가 초당 250건까지 안정적으로 처리할 수 있다고 하자. 한 연결에서 시작한 초당 1,000건이 모두 첫 서버로 향하면 다른 아홉 대가 놀고 있어도 첫 서버에는 매초 750건이 쌓인다. 대기를 허용하면
+4초 뒤 미처리량은 약 3,000건이다.
+
+시험에서는 먼저 연결 하나로 부하를 만든 뒤 전체 요청률을 유지한 채 연결 수만 늘린다. 서버별 활성 연결 수, 초당 시작한 RPC 수, 실행 중인 스트림 수를 함께 기록한다. 새 연결을 만들었을 때만 편중이
+풀린다면 호출마다 대상을 선택하는 경로가 어디까지 적용됐는지 살펴본다.
+
 > **공식 문서** [Microsoft · API Gateway](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) · [gRPC · 부하 분산](https://grpc.io/blog/grpc-load-balancing/) · [RFC 9113 · HTTP/2 스트림](https://www.rfc-editor.org/rfc/rfc9113.html) · [gRPC · 서비스와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/)
 
 ## 2. 고정 구간과 이동 구간, 토큰 버킷의 차이
@@ -54,7 +62,13 @@ API 게이트웨이는 외부 요청의 인증과 경로 선택, 사용량 제�
 
 한도를 넘으면 `429 Too Many Requests`와 함께 다시 시도할 시점을 `Retry-After`로 알릴 수 있다. 처리 시간이 길어지면 같은 요청률에서도 처리 중인 작업이 누적된다. 비용이 큰 기능은 동시에 실행할 건수와 대기열 길이에도 상한을 둔다.
 
-> **공식 문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [RFC 6585 · 요청 한도 초과](https://www.rfc-editor.org/rfc/rfc6585.html)
+요청률 제한과 동시 실행 제한의 차이도 숫자로 확인할 수 있다. 초당 한 건씩 균등하게 도착하고 매 요청이 100 ms 만에 끝나는 상황에서는 앞선 요청이 끝난 뒤 다음 요청을 받는다. 같은 유입률에서 외부 서비스가
+10초씩 걸리면 정상 상태에서 약 10건이 겹친다.
+
+동시 실행 한도가 4건이면 처음 네 건이 끝나기 전 다섯 번째 요청이 도착한다. 분당 허용량은 남아 있지만 실행 자리는 없다. 시험에서는 실행 중인 건수와 대기 시간, 요청률 초과로 거절한 횟수를 각각 기록한다.
+
+> **공식
+> 문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [RFC 6585 · 요청 한도 초과](https://www.rfc-editor.org/rfc/rfc6585.html) · [Google SRE · 지연과 처리량](https://sre.google/sre-book/monitoring-distributed-systems/)
 
 ## 3. Redis Lua로 여러 서버의 사용량을 함께 제한한다
 
@@ -89,7 +103,23 @@ Redis 8.0.1에서 사용량 59, 한도 60으로 설정하고 같은 키에 요�
 
 Redis에 연결할 수 없을 때는 기능별로 정책을 정한다. 예를 들어 공개 상품 검색은 서버별 임시 한도로 제공하고, 외부 연동 한도를 초과할 수 있는 요청은 잠시 중단한다. 스크립트 응답이 유실되면 카운터가 이미 증가했을 수 있으므로 무조건 재호출했을 때의 중복 차감도 고려한다.
 
-> **공식 문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [Redis · INCR](https://redis.io/docs/latest/commands/incr/) · [Redis · 스크립트 실행](https://redis.io/docs/latest/develop/programmability/eval-intro/)
+### 한도와 만료 시간을 함께 검사한다
+
+별도의 실습 Redis에 아래 값으로 시작한다. `EX 60`은 최초 카운터를 만들 때 부여한 만료 시간을 재현한다.
+
+```redis
+SET quota:gift:101 59 EX 60
+PTTL quota:gift:101
+```
+
+앞의 Lua를 `quota.lua`로 저장하면 같은 실습 Redis가 로컬 기본 포트에서 실행 중일 때 `redis-cli --eval quota.lua quota:gift:101 , 60`으로 요청 하나를 시험할
+수 있다. 한 번 더 실행하면 차례로 1과 0을 받는다. 이후 `GET`으로 읽은 값은 60이고 `PTTL`은 요청이 들어올 때마다 60,000 ms로 돌아가지 않아야 한다.
+
+키가 존재하는데 `PTTL`이 −1이면 만료가 빠진 상태다. 이미 값이 60이면 이 스크립트는 증가시키기 전에 거절하므로 다음 구간에도 계속 막힐 수 있다. 실습용 카운터를 초기화할 때도 만료를 함께 설정하는
+이유다.
+
+> **공식
+> 문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [Redis · INCR](https://redis.io/docs/latest/commands/incr/) · [Redis · 스크립트 실행](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · PTTL](https://redis.io/docs/latest/commands/pttl/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · GET](https://redis.io/docs/latest/commands/get/)
 
 ## 4. 결제 재시도와 멱등성 키
 
@@ -125,7 +155,18 @@ DB에서 주문을 한 건만 만들어도 결제사에 서로 다른 승인 요
 
 예를 들어 Stripe API v1은 실행을 시작한 요청의 상태 코드와 본문을 저장해 같은 키의 재시도에 반환하며 `500` 응답도 포함할 수 있다. 키가 제거된 뒤에는 새 요청으로 처리될 수 있으므로 장기적인 중복 검증에는 주문과 결제사 거래 기록도 남긴다.
 
-> **공식 문서** [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html)
+주문을 만들 때 입력한 키를 K1이라고 줄여 쓰자. 앱이 통신 오류 후 장바구니를 다시 열었을 때 세 경우를 구분한다.
+
+| 구매자의 행동                                    | 사용할 키 | 서버의 기대 동작                       |
+|--------------------------------------------------|-----------|----------------------------------------|
+| 동일한 커피 한 잔 주문의 결과 확인               | K1        | 기존 주문 상태를 읽는다.               |
+| 수량만 두 잔으로 바꿔 이전 요청을 재전송         | K1        | 내용 불일치로 409를 반환한다.          |
+| 앞선 주문의 승인을 확인한 뒤 한 잔을 추가로 선물 | 새 키 K2  | 구매자가 의도한 두 번째 주문을 만든다. |
+
+두 번째 구매까지 막지 않으려면 수신자·상품·수량의 조합만 중복 키로 쓰지 않는다. 주문 의도마다 발급한 키를 앱의 발신 기록에 보관하고 재시작 뒤에도 같은 주문에 재사용한다.
+
+> **공식
+> 문서** [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · 멱등성 있는 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 5. 동시에 도착한 같은 요청의 처리권을 결정한다
 
@@ -136,6 +177,20 @@ DB에서 주문을 한 건만 만들어도 결제사에 서로 다른 승인 요
 ### 유일성 제약으로 최초 요청을 구분한다
 
 PostgreSQL 18에서 `gift_payment`에 `buyer_id`, `request_key` 두 열의 복합 기본 키를 둔다. 선물 결제 전용 테이블이므로 작업 종류는 테이블로 구분한다. `order_id`는 주문별 고유 식별자이고 `payload`는 비교에 필요한 주문 내용이다.
+
+```sql
+CREATE TABLE gift_payment
+(
+    buyer_id    text  NOT NULL,
+    request_key uuid  NOT NULL,
+    order_id    text  NOT NULL UNIQUE,
+    payload     jsonb NOT NULL,
+    state       text  NOT NULL,
+    PRIMARY KEY (buyer_id, request_key)
+);
+```
+
+4절의 키와 본문을 그대로 사용한다. 구매자 `hyunwoo`가 보낸 첫 요청은 `order-41`, 두 번째 요청은 `order-42`를 후보 번호로 준비했다고 하자.
 
 ```sql
 INSERT INTO gift_payment (buyer_id, request_key, order_id, payload, state)
@@ -150,11 +205,24 @@ RETURNING order_id;
 
 `READ COMMITTED`에서는 같은 키를 삽입한 상대 트랜잭션의 결과를 기다릴 수 있다. 충돌로 삽입을 건너뛰었어도 그 문장의 스냅샷에는 상대 행이 보이지 않을 수 있다. 이어지는 별도 조회는 새 스냅샷을 사용한다.
 
+첫 요청이 삽입한 뒤 커밋을 잠시 미룬다. 두 번째 요청이 대기하는 상태에서 첫 요청을 커밋하면 두 번째 요청은 `order-42`를 버리고 기존 `order-41`을 읽는다. 반대로 첫 요청을 롤백하면 두 번째
+요청이 `order-42`로 진행할 수 있다.
+
+승인 결과를 확인한 경로에서만 아래 갱신을 실행한다. 같은 승인 통지를 두 번 받으면 반환 행 수가 1, 0 순으로 나와야 한다.
+
+```sql
+UPDATE gift_payment
+SET state = 'APPROVED'
+WHERE order_id = 'order-41'
+  AND state = 'PROCESSING' RETURNING order_id;
+```
+
 ### 진행 중 상태로 멈춘 주문을 복구한다
 
 처리 기록을 커밋한 직후와 결제사 승인 직후에 서버를 각각 종료해 본다. 둘 다 내부에는 `PROCESSING`만 남을 수 있다. 복구 작업은 외부 거래 식별자로 먼저 상태를 확인하고 승인된 건은 결과만 복원한다. 승인 여부가 불명확하면 기한이 지났다는 이유로 새 키를 발급하지 않는다.
 
-> **공식 문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests)
+> **공식
+> 문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html)
 
 ## 6. 마지막 재고 한 개를 지키는 동시성 제어
 
@@ -167,6 +235,26 @@ RETURNING order_id;
 여러 조건을 차례로 확인해야 한다면 트랜잭션에서 `SELECT ... FOR UPDATE`로 상품 행을 잠그고 재고를 확인한다. 예약 기록과 수량 변경을 같은 트랜잭션에서 커밋한다. 대기 중인 다른 구매자가 많을 때 결제사 응답까지 기다리면 잠금이 길어지므로 외부 승인은 예약을 확정한 뒤 시작한다.
 
 낙관적 방식은 먼저 읽은 버전이 유지되는 경우에만 수량을 변경한다. 다음 쿼리는 상품 ID가 기본 키이며 수량과 버전이 모두 정수라고 가정한다.
+
+```sql
+CREATE TABLE inventory
+(
+    product_id text PRIMARY KEY,
+    remaining  integer NOT NULL CHECK (remaining >= 0),
+    version    bigint  NOT NULL
+);
+CREATE TABLE gift_reservation
+(
+    order_id   text PRIMARY KEY,
+    product_id text NOT NULL REFERENCES inventory (product_id),
+    state      text NOT NULL
+);
+INSERT INTO inventory
+VALUES ('coffee', 1, 7);
+```
+
+아래 갱신에 상품 ID `coffee`와 버전 7을 바인딩한다. 트랜잭션 안에서 성공한 요청만 `gift_reservation`에 `('order-41', 'coffee', 'RESERVED')`를 추가하고
+커밋한다. 예약 기록 삽입이 실패하면 차감까지 롤백한다.
 
 ```sql
 UPDATE inventory
@@ -187,4 +275,25 @@ RETURNING remaining, version;
 
 결제를 취소할 때도 예약 상태가 처음으로 취소된 경우에만 재고를 복원한다. 같은 취소 알림이 두 번 도착하는 상황까지 시험해야 판매 가능 수량이 늘어나는 오류를 찾을 수 있다.
 
-> **공식 문서** [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Redis · 분산 잠금](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)
+### 취소가 중복으로 도착할 때
+
+```sql
+WITH cancelled AS (
+UPDATE gift_reservation
+SET state = 'CANCELLED'
+WHERE order_id = 'order-41'
+  AND state = 'RESERVED' RETURNING product_id
+)
+UPDATE inventory AS i
+SET remaining = remaining + 1,
+    version   = version + 1 FROM cancelled AS c
+WHERE i.product_id = c.product_id
+    RETURNING i.remaining
+    , i.version;
+```
+
+예약 직후의 값이 `(0, 8)`이면 첫 취소는 `(1, 9)`를 반환한다. 두 번째 취소에서는 예약 상태가 이미 `CANCELLED`이므로 재고도 버전도 바뀌지 않는다. 다음 구매자는 최신 버전 9로 새 예약을
+시도해야 한다.
+
+> **공식
+> 문서** [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Redis · 분산 잠금](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) · [PostgreSQL 18 · 데이터 변경 CTE](https://www.postgresql.org/docs/18/queries-with.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html)

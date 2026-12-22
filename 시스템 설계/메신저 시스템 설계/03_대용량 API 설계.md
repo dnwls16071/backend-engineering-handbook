@@ -27,6 +27,12 @@
 
 앱은 다음 페이지를 조회할 때 인증 정보, 대화방 주소, 이전 응답의 커서를 보낸다. B는 요청만으로 조회할 범위를 정하고 현재 멤버십을 확인한다. 메시지와 멤버십은 공용 저장소에 남는다. REST의 무상태성은 이전 요청을 맡은 서버가 대화의 진행 상황을 기억해야 하는 의존성을 없앤다.
 
+첫 요청을 A로 보내고 A를 중단한 후 같은 사용자의 후속 요청을 B로 보낸다. 첫 페이지의 마지막 순번이 81이면 B는 요청의 커서에서 대화방과 정렬 경계를 복원한다. 권한을 확인한 뒤 81보다 작은 순번을
+반환하면 된다.
+
+이때 저장 위치를 구분한다. 페이지의 경계는 클라이언트가 다음 요청에 담고, 사용자가 실제로 읽었다고 보고한 위치는 서버가 사용자와 방별로 저장한다. 과거 대화를 찾아 위로 스크롤했다고 해서 읽음 위치가 과거로
+돌아가면 안 된다.
+
 > **공식 문서** [Fielding · REST 제약 조건](https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html)
 
 ## 2. API 버전과 페이지 경계, 오류 응답
@@ -68,6 +74,14 @@
 
 앱은 번역될 수 있는 `detail` 문장 대신 `type`으로 동작을 결정한다. 접근이 거절됐다면 첫 페이지를 반복 요청하지 않고 해당 대화방의 화면을 닫는다.
 
+| 첫 응답을 받은 뒤 달라진 조건    | 후속 요청                    | 앱이 할 일                                       |
+|----------------------------------|------------------------------|--------------------------------------------------|
+| 새 메시지 83이 추가됨            | 같은 방, 같은 필터, `nZs7pQ` | 이전 페이지의 81보다 오래된 메시지부터 표시      |
+| 전체 대화에서 사진만 보기로 변경 | 이전 커서를 그대로 사용      | 400을 받으면 사진 필터의 첫 페이지부터 다시 조회 |
+| 사용자가 방을 탈퇴함             | 같은 방과 같은 커서          | 403을 받으면 이전 목록을 숨기고 자동 조회 중지   |
+
+커서에 담긴 방 번호로 인증을 대신하지 않는다. 서버 B가 커서 자체를 정상 해석했더라도 조회 시점에 사용자의 접근 권한을 다시 확인한다.
+
 > **공식 문서** [Google · API 호환성](https://google.aip.dev/180) · [Google · 페이지네이션](https://google.aip.dev/158) · [RFC 9457 · 오류 응답](https://www.rfc-editor.org/rfc/rfc9457.html) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html)
 
 ## 3. B+Tree 인덱스와 커서 페이지네이션
@@ -79,6 +93,25 @@
 ### 같은 결과를 반환하는 두 쿼리
 
 PostgreSQL 18.4에 `message(room_id bigint, seq bigint, body text)` 테이블을 만들고 `(room_id, seq)`를 기본 키로 지정했다. 한 대화방에 순번 1부터 600,000까지 본문이 `hello`인 메시지를 넣고 통계를 갱신한 뒤 두 쿼리를 실행했다.
+
+다음은 빈 실습 DB에서 비교 데이터를 만드는 순서다. 다른 세션에서 데이터가 변경되지 않는 상태로 두 쿼리를 비교한다.
+
+```sql
+CREATE TABLE message
+(
+    room_id bigint NOT NULL,
+    seq     bigint NOT NULL,
+    body    text   NOT NULL,
+    PRIMARY KEY (room_id, seq)
+);
+INSERT INTO message (room_id, seq, body)
+SELECT 1, n, 'hello'
+FROM generate_series(1, 600000) AS g(n);
+ANALYZE
+message;
+```
+
+결과 행은 아래 두 쿼리에서 `EXPLAIN (ANALYZE, BUFFERS)` 줄을 빼고 비교한다. 그 줄을 포함해 실행하면 실제 스캔 행 수와 버퍼 적중 횟수가 나온다.
 
 ```sql
 EXPLAIN (ANALYZE, BUFFERS)
@@ -105,7 +138,13 @@ ORDER BY seq DESC LIMIT 30;
 
 첫 페이지가 82와 81을 반환한 뒤 83이 추가됐다고 하자. 두 건을 건너뛰면 81이 다시 나온다. `seq < 81`로 조회하면 80부터 이어진다. 커서는 임의 페이지로 바로 이동하기 어렵고 과거 데이터가 수정되거나 삭제되는 것까지 고정하지는 않는다.
 
-> **공식 문서** [MySQL 8.4 · InnoDB 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [PostgreSQL 18 · LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html) · [PostgreSQL 18 · 인덱스 정렬](https://www.postgresql.org/docs/18/indexes-ordering.html) · [PostgreSQL 18 · 실행 계획](https://www.postgresql.org/docs/18/using-explain.html)
+### 삭제 위치에 따른 첫 행의 차이
+
+60만 행 실습에서 `seq = 100000`을 삭제하면 두 쿼리 모두 99,999에서 시작한다. 삭제한 행이 OFFSET으로 건너뛴 50만 건 다음에 있었기 때문이다. 반대로 최신 행인 600,000을 삭제하면
+OFFSET 쿼리의 첫 행만 99,999로 이동한다. 커서가 가리키는 값 100,001은 남아 있으므로 커서 방식에서는 여전히 100,000이 첫 행이다. 두 경우는 각각 초기 데이터에서 독립적으로 비교한다.
+
+> **공식
+> 문서** [MySQL 8.4 · InnoDB 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [PostgreSQL 18 · LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html) · [PostgreSQL 18 · 인덱스 정렬](https://www.postgresql.org/docs/18/indexes-ordering.html) · [PostgreSQL 18 · 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 18 · generate_series](https://www.postgresql.org/docs/18/functions-srf.html) · [PostgreSQL 18 · ANALYZE](https://www.postgresql.org/docs/18/sql-analyze.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · DELETE](https://www.postgresql.org/docs/18/sql-delete.html)
 
 ## 4. GraphQL 스키마와 리졸버의 실행 경로
 
@@ -151,6 +190,31 @@ query Conversation {
 
 위 스키마에서 `author`는 `null`을 허용한다. 작성자 조회 도중 오류가 발생하면 본문과 함께 `author: null`이 반환되고 `errors`에 오류 경로가 표시될 수 있다. `author: User!`로 바꾸면 오류가 상위로 전파돼 `message` 전체가 `null`이 될 수 있다. 앱이 어떤 부분까지 표시할 수 있어야 하는지를 기준으로 필수 여부를 정한다.
 
+작성자 서비스만 타임아웃을 반환하도록 설정하면 다음과 같은 부분 응답을 기대할 수 있다.
+
+```json
+{
+  "data": {
+    "message": {
+      "text": "입구에서 봐요",
+      "author": null
+    }
+  },
+  "errors": [
+    {
+      "message": "작성자를 불러오지 못했습니다.",
+      "path": [
+        "message",
+        "author"
+      ]
+    }
+  ]
+}
+```
+
+이때 화면은 본문을 유지하고 작성자 영역만 임시 표시로 대체할 수 있다. 반면 방 접근 권한 검사에서 실패하면 본문을 내려보내지 않는다. 두 시험에서 `data.message.text`가 존재하는지 직접 검사하면 두
+오류를 같은 화면으로 처리하는 실수를 찾을 수 있다.
+
 > **공식 문서** [GraphQL · 스키마와 타입](https://graphql.org/learn/schema/) · [GraphQL · 실행 과정](https://graphql.org/learn/execution/) · [GraphQL · 응답과 오류](https://graphql.org/learn/response/)
 
 ## 5. GraphQL의 N+1 문제와 요청 단위 캐싱
@@ -176,6 +240,14 @@ DataLoader를 사용하면 같은 실행 구간에 모인 키를 일괄 조회 �
 프로필을 볼 수 있는 범위가 요청자마다 다르면 로더를 모든 사용자가 공유해서는 안 된다. 같은 요청 안에서도 이름을 변경한 직후 다시 읽는다면 기존 키를 비워야 새 값이 보인다.
 
 화면마다 필요한 조합이 달라진다면 GraphQL의 필드 선택과 객체 ID 기반 클라이언트 캐시가 유용하다. 반면 여러 앱에서 동일한 공개 목록을 받는다면 REST 조회 주소와 HTTP 캐시 정책을 함께 관리하기 쉽다. 두 방식을 비교할 때는 같은 화면의 왕복 횟수, 응답 크기, 실제 DB 조회 수를 함께 잰다.
+
+### 일괄 조회를 몇 번 호출했는지 센다
+
+작성자가 민지, 현우, 지수 순으로 열 번 반복되는 30건을 준비한다. 요청 하나에서 세 키를 같은 배치로 모으면 작성자 조회는 한 번이다. 반면 첫 키의 결과를 기다리고 나서 다음 키를 등록하면 같은 요청 안에서도
+배치가 나뉠 수 있다. 메시지 수 30, 서로 다른 키 3, 배치 함수 호출 수, 실제 SQL 횟수를 함께 기록한다.
+
+두 번째 시험에서는 민지를 볼 수 있는 사용자와 차단된 사용자가 같은 글을 차례로 조회한다. 첫 요청에 사용한 권한별 프로필 객체가 두 번째 요청의 결과에 남지 않아야 한다. 두 요청이 같은 프로세스에서 처리되도록
+해야 요청 범위를 벗어난 캐시 재사용을 발견하기 쉽다.
 
 > **공식 문서** [GraphQL · DataLoader](https://github.com/graphql/dataloader) · [GraphQL · 캐싱](https://graphql.org/learn/caching/) · [GraphQL · 실행 과정](https://graphql.org/learn/execution/) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html)
 
@@ -214,6 +286,15 @@ message Position {
 
 예를 들어 마지막 수신 순번과 마지막 읽음 순번을 구분하려면 새 번호에 `optional uint64 read_seq = 2;`를 추가한다. 이전 서버에서 필드가 오지 않은 경우와 읽은 메시지가 없어 명시적으로 0을 보낸 경우를 구별할 수 있다.
 
+스키마를 `delivery.proto`로 저장한 뒤 `protoc`로 직렬화 결과를 확인할 수 있다.
+
+```sh
+printf 'last_seq: 150\n' | protoc --encode=Position delivery.proto | od -An -tx1
+```
+
+두 번째 실험에서는 `Position`에 위 선택 필드를 추가한다. `last_seq: 150`만 보내면 기존과 같은 `08 96 01`이고, `read_seq: 0`도 명시하면 끝에 `10 00`이 붙는다. 새
+앱이 이전 서버의 응답에서 읽음 필드를 찾지 못했을 때 기기에 저장한 읽음 위치를 0으로 초기화하지 않는지 확인한다.
+
 > **공식 문서** [gRPC · 서비스와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/) · [Protobuf · 이진 인코딩](https://protobuf.dev/programming-guides/encoding/) · [Protobuf · proto3 호환성](https://protobuf.dev/programming-guides/proto3/)
 
 ## 7. HTTP/2 스트리밍과 연결 복구
@@ -242,5 +323,15 @@ HTTP/2는 연결 하나에 여러 스트림을 실을 수 있다. 양방향 gRPC
 ### 수신자가 느려질 때
 
 스트림의 흐름 제어와 별개로 앱에서 쌓아 둘 메시지 수와 바이트 수에도 상한을 둔다. 일시적인 입력 표시는 최신 상태만 남기고, 대화 본문은 저장 위치를 기준으로 복구할 수 있게 한다. 요청이 드물고 응답이 짧은 기능이라면 재접속과 복구 상태를 관리해야 하는 장기 스트림보다 단일 호출이 단순하다.
+
+### 복구 위치를 시험하는 세 가지 중단 지점
+
+| 중단한 시점                         | 기기에 커밋된 마지막 순번 | 재접속 후 첫 요청                        |
+|-------------------------------------|---------------------------|------------------------------------------|
+| 81 수신 직후, 로컬 저장 전          | 80                        | 80 이후 조회                             |
+| 81 저장 후, 서버에 확인을 보내기 전 | 81                        | 81 이후 조회, 재전달된 81은 무시         |
+| 82가 먼저 도착했고 81은 아직 없음   | 80                        | 80 이후 조회, 81을 저장한 뒤 82까지 전진 |
+
+마지막 경우를 재현하려면 재접속 직후 시작한 이력 조회를 잠시 지연시키고 새 실시간 스트림에서 82를 먼저 보낸다. 같은 스트림 내부의 메시지 순서가 보장돼도 두 경로의 도착 순서는 달라질 수 있다.
 
 > **공식 문서** [gRPC · 서비스와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/) · [RFC 9113 · HTTP/2 스트림](https://www.rfc-editor.org/rfc/rfc9113.html) · [gRPC · 흐름 제어](https://grpc.io/docs/guides/flow-control/)

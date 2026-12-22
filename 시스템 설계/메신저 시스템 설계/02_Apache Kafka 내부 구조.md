@@ -26,7 +26,23 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 
 파티션 수가 바뀌면 같은 키의 배정 결과도 달라질 수 있다. 기존 레코드는 원래 파티션에 남는다. 방별 순서를 지켜야 한다면 새 토픽으로 전환할 경계 순번을 정하고 이전 기록을 모두 처리한 뒤 다음 구간을 읽도록 한다.
 
-> **공식 문서** [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 파티션과 그룹 운영](https://kafka.apache.org/43/operations/basic-kafka-operations/)
+### 토픽을 옮길 때 방 순번으로 인계한다
+
+01번의 기본 라우팅은 `outbox.event.room`이다. 여기서는 라우팅을 변경해 `chat.messages`로 발행한다고 가정한다. 발행자와 소비자가 다른 토픽을 바라보면 커넥터가 정상이어도 소비자는 새
+메시지를 읽지 못한다.
+
+예를 들어 `friends` 방의 82번까지는 기존 토픽, 83번부터는 새 토픽에서 받기로 했다. 소비자는 전환 중 다음 세 위치를 함께 기록한다.
+
+| 확인 대상 | 관측 예시            | 의미                                            |
+|-----------|----------------------|-------------------------------------------------|
+| 기존 토픽 | 파티션 2, 오프셋 410 | 방 순번 82를 읽은 위치                          |
+| 새 토픽   | 파티션 7, 오프셋 12  | 방 순번 83을 읽은 위치                          |
+| 검색 색인 | 방 순번 81까지 반영  | 82를 처리하기 전까지 83의 순서 의존 작업을 보류 |
+
+두 오프셋의 차이로 빠진 대화 수를 계산할 수 없다. 82의 반영을 확인하고 83을 이어 처리한 뒤 기존 경로를 닫는다.
+
+> **공식
+> 문서** [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 파티션과 그룹 운영](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Debezium · Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
 
 ## 2. 프로듀서 배치와 복제, 이벤트 재처리
 
@@ -55,7 +71,20 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 
 검색 서비스가 레코드를 읽어도 로그에서 그 레코드가 즉시 지워지지 않는다. 보관 기간 안에 새 그룹으로 이전 위치부터 읽어 검색 색인을 다시 만들 수 있다. 복제는 브로커 장애에 대비하고 보관 정책은 과거 기록을 다시 읽을 수 있는 범위를 정한다.
 
-> **공식 문서** [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+### 응답이 오지 않은 배치의 처리 결과
+
+브로커가 기록을 마친 뒤 응답만 유실되면 프로듀서는 같은 배치를 다시 보낼 수 있다. 멱등 프로듀서가 처리하는 재전송과 애플리케이션이 새 전송 요청을 만드는 경우를 구분한다.
+
+| 시험                | 주입한 조건                          | 검사할 값                                    |
+|---------------------|--------------------------------------|----------------------------------------------|
+| 복제 부족           | 전송 전부터 ISR이 1개                | 성공으로 표시하지 않고 오류·재시도 기록 확인 |
+| 응답 유실           | 멱등 프로듀서가 같은 배치를 재시도   | 동일 배치의 중복 기록 여부                   |
+| 애플리케이션 재발행 | 새 프로듀서가 같은 이벤트 E82를 발행 | 로그에 두 건이 있어도 검색 문서는 한 건      |
+
+애플리케이션 재발행까지 확인하려면 Kafka 오프셋과 업무 이벤트 ID를 모두 기록한다. 오프셋이 다르다는 사실만으로 서로 다른 대화라고 판단할 수 없다.
+
+> **공식
+> 문서** [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 3. 로그 세그먼트와 페이지 캐시, 제로 카피
 
@@ -76,6 +105,14 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 리눅스의 `sendfile`을 이용할 수 있는 전송 경로에서는 파일 내용을 브로커의 사용자 공간 버퍼로 읽어 왔다가 다시 소켓에 쓰는 복사를 줄인다. 이를 제로 카피라고 부른다. Kafka 4.3에서 SSL을 활성화한 경로는 이 최적화를 사용하지 않는다.
 
 재처리 작업의 읽기 속도를 바꿔 가며 디스크 읽기량, 네트워크 전송량, 새 대화의 발행 지연을 함께 잰다. 과거 기록을 읽는 속도와 실시간 대화 지연을 동시에 만족시키는 지점을 찾는다.
+
+### 크기 제한을 보관 시간으로 환산한다
+
+파티션 하나에 초당 2 MiB가 꾸준히 기록되고 크기 기준이 1 GiB라면 용량만으로 세그먼트가 차는 시간은 약 512초다. 삭제 정책의 파티션별 보관 한도를 64 GiB로 두면 단순 계산상
+`64 × 1024 ÷ 2 = 32768초`, 약 9시간 6분 분량이다. 기록 속도가 두 배가 되면 이 여유는 약 4시간 33분으로 줄어든다.
+
+이 계산은 압축 후 로그에 쓰인 바이트를 기준으로 하며 세그먼트 교체와 삭제 검사 주기에 따른 오차가 있다. 일주일 전부터 검색 색인을 복구하려면 시간 설정과 함께 가장 빠르게 늘어나는 파티션의 실제 시작 오프셋을
+확인한다.
 
 > **공식 문서** [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 모니터링](https://kafka.apache.org/43/operations/monitoring/)
 
@@ -104,6 +141,19 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 
 로그 압축이나 트랜잭션 때문에 실제 오프셋은 연속되지 않을 수 있다. 숫자가 하나 비었다고 누락으로 간주하지 않는다. 가져온 레코드의 처리 여부를 관리하고 한 파티션의 배치를 전부 처리했다면 `ConsumerRecords.nextOffsets()`에서 해당 파티션의 다음 위치를 얻을 수 있다.
 
+알림 워커에 오프셋 102의 완료만 늦어지는 상황을 만든다. 이 예제는 100~104를 한 파티션에서 읽는다.
+
+```text
+시각       이번에 완료된 오프셋    재시작 위치로 저장할 값
+10:00:01  100, 101              102
+10:00:02  104                   102
+10:00:03  103                   102
+10:00:04  102                   105
+```
+
+10:00:03 직후에 워커를 종료하고 같은 그룹으로 다시 시작하면 102부터 읽는다. 103과 104의 발송이 이미 끝났다면 재처리할 때 해당 두 건의 발송 기록을 찾아야 한다. 재시작 위치를 정확히 정해도 외부
+발송 중복은 별도로 막아야 한다.
+
 > **공식 문서** [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.3 · 컨슈머 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/)
 
 ## 5. 리밸런싱과 컨슈머 지연의 진단
@@ -130,5 +180,16 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 오프셋 차이만으로 실제 대기 시간을 알 수는 없다. 클라이언트 지표 `records-lag-max`는 현재 읽기 위치를 기준으로 하므로 커밋을 미룬 동안 그룹의 지연과 다를 수 있다.
 
 한 파티션에만 지연이 몰리면 인기 대화방의 키 분포와 해당 작업자의 처리 시간을 확인한다. 다른 컨슈머를 더 붙여도 한 방의 키가 자동으로 나뉘지는 않는다. 방별 순서를 유지할 범위를 정하고 무거운 후속 작업을 분리할 수 있는지 검토한다.
+
+### 오프셋 차이 6,000을 두 가지로 나눠 본다
+
+| 파티션별 관측              | 먼저 확인할 원인                          | 효과를 확인할 지표                       |
+|----------------------------|-------------------------------------------|------------------------------------------|
+| 열 개 모두 약 600씩 밀림   | 공용 검색 DB의 연결 대기, 배치 처리 시간  | 파티션별 처리율과 DB 대기 시간           |
+| 7번만 6,000이고 나머지는 0 | 특정 대화방 키로 유입이 몰리는지          | 7번의 키별 유입량과 처리율               |
+| 그룹의 커밋 위치만 뒤처짐  | 처리 완료 후 커밋이 지연되거나 실패했는지 | 마지막 성공한 커밋 시각과 처리 완료 위치 |
+
+예를 들어 7번만 초당 700건을 받고 담당 컨슈머가 초당 600건을 처리한다면 다른 파티션의 유휴 컨슈머를 늘려도 7번의 적체는 계속 증가한다. 방 순서가 필요한 단계와 서로 독립적인 검색·알림 작업을 나눠 어느
+단계에서 병렬성을 늘릴지 결정한다.
 
 > **공식 문서** [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.3 · 컨슈머 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 파티션과 그룹 운영](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Kafka 4.3 · 모니터링](https://kafka.apache.org/43/operations/monitoring/) · [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/)
