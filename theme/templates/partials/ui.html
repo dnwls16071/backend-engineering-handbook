@@ -1,0 +1,7 @@
+{% macro icon(name, class_name="") -%}
+    <span aria-hidden="true" class="{% if class_name %}{{ class_name }} {% endif %}md-icon">{% include ".icons/material/" ~ name ~ ".svg" %}</span>
+{%- endmacro %}
+
+{% macro document_count(count, live=false) -%}
+    <span class="topic-count"{% if live %} role="status"{% endif %}>{{ count }}개 문서</span>
+{%- endmacro %}

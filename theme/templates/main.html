@@ -1,48 +1,33 @@
 {% extends "base.html" %}
+{# Material shares partials/header.html and partials/footer.html across all layouts. #}
+{% set layout = "home" if page and page.is_homepage else
+                "topic" if page and page.meta.handbook_count else "article" %}
+
+{% block extrahead %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ ('theme/styles/' ~ layout ~ '.css') | url }}">
+{% endblock %}
 
 {% block container %}
-{% if page and page.is_homepage %}
-<div class="md-content" data-md-component="content">
-    {% include "home.html" %}
-</div>
-{% elif page and page.meta.handbook_count %}
-<div class="md-content" data-md-component="content">
-    {% include "topic.html" %}
-</div>
-{% else %}
-{{ super() }}
-{% endif %}
+    {% if layout == "article" %}
+        {{ super() }}
+    {% else %}
+        <div class="md-content" data-md-component="content">
+            {% include layout ~ ".html" %}
+        </div>
+    {% endif %}
 {% endblock %}
 
 {% block content %}
-{% if page and page.parent and nav.homepage %}
-<nav aria-label="문서 경로" class="handbook-path">
-    <ol>
-        <li><a href="{{ nav.homepage.url | url }}">홈</a></li>
-        {% for section in page.ancestors | reverse %}
-        {% set index = section.children | selectattr("is_page") | selectattr("is_index") | first %}
-        <li>
-            {% if index %}
-            <a href="{{ index.url | url | e }}">{{ section.title | e }}</a>
-            {% else %}
-            {{ section.title | e }}
-            {% endif %}
-        </li>
-        {% endfor %}
-    </ol>
-</nav>
-{% endif %}
-{{ super() }}
+    {% if page and page.parent and nav.homepage %}
+        {% include "partials/article/breadcrumbs.html" %}
+    {% endif %}
+    {{ super() }}
 {% endblock %}
+
 {% block scripts %}
-{% if page and page.parent and not page.meta.handbook_count %}
-<div aria-hidden="true" class="reading-progress"></div>
-<dialog aria-label="이미지 확대" class="figure-dialog">
-    <form method="dialog">
-        <button aria-label="닫기" autofocus class="md-icon">{% include ".icons/material/close.svg" %}</button>
-    </form>
-    <div></div>
-</dialog>
-{% endif %}
-{{ super() }}
+    {% if layout == "article" and page and page.parent %}
+        {% include "partials/article/reader.html" %}
+    {% endif %}
+    {{ super() }}
 {% endblock %}

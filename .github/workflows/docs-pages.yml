@@ -40,9 +40,10 @@ jobs:
               raise ValueError("Missing handbook-home-search marker in README.md")
           (docs_dir / "index.md").write_text(intro.rstrip() + "\n", encoding="utf-8")
 
-          stylesheet = Path("theme/styles/handbook.css")
-          (docs_dir / stylesheet.parent).mkdir(parents=True, exist_ok=True)
-          shutil.copyfile(stylesheet, docs_dir / stylesheet)
+          styles = Path("theme/styles")
+          (docs_dir / styles).mkdir(parents=True, exist_ok=True)
+          for stylesheet in styles.glob("*.css"):
+              shutil.copyfile(stylesheet, docs_dir / stylesheet)
 
           image_suffixes = {".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"}
           topic_counts = Counter()

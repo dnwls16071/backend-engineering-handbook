@@ -1,0 +1,23 @@
+{% macro documents(items) %}
+    {% for item in items if not item.is_index %}
+        {% if item.is_section %}
+            {% set index = item.children | selectattr("is_page") | selectattr("is_index") | first %}
+            {% if index %}
+                <a class="subtopic-link" href="{{ index.url | url | e }}">
+                    {{ ui.icon("folder-outline") }}
+                    <strong>{{ index.title | e }}</strong>
+                    {{ ui.document_count(index.meta.handbook_count) }}
+                    {{ ui.icon("chevron-right") }}
+                </a>
+            {% else %}
+                <h2>{{ item.title | e }}</h2>
+                {{ documents(item.children) }}
+            {% endif %}
+        {% elif item.is_page %}
+            <a href="{{ item.url | url | e }}">
+                {{ ui.icon("file-document-outline") }}
+                {{ item.title | e }}
+            </a>
+        {% endif %}
+    {% endfor %}
+{% endmacro %}

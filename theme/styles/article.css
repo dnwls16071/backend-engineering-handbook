@@ -1,0 +1,88 @@
+.md-typeset .handbook-path ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.6rem;
+    margin: 0 0 0.9rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.65rem;
+    color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .handbook-path ol li {
+    margin: 0;
+}
+
+.handbook-path li + li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+}
+
+.handbook-path li + li::before {
+    content: "";
+    flex: none;
+    inline-size: 0.25rem;
+    block-size: 0.25rem;
+    border-block-start: 1px solid currentColor;
+    border-inline-end: 1px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    height: 3px;
+    background: var(--md-accent-fg-color);
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.figure-zoom {
+    max-width: 100%;
+    cursor: zoom-in;
+}
+
+.figure-dialog {
+    border: none;
+    border-radius: .7rem;
+    background: white;
+    padding: 0;
+    margin: auto;
+    max-width: 94vw;
+}
+
+.figure-dialog form {
+    display: flex;
+    justify-content: end;
+    background: var(--handbook-surface);
+    color: var(--md-default-fg-color);
+}
+
+.figure-dialog button {
+    cursor: pointer;
+    color: inherit;
+    padding: .5rem;
+}
+
+.figure-dialog div {
+    max-height: 78vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.figure-dialog img {
+    display: block;
+    max-width: max(50rem, 94vw);
+}
+
+body:has(.figure-dialog[open]) {
+    overflow: hidden;
+}
+
+.figure-dialog::backdrop {
+    background: #08193777;
+}

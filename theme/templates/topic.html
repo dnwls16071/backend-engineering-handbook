@@ -1,39 +1,18 @@
-{% macro documents(items) %}
-{% for item in items if not item.is_index %}
-{% if item.is_section %}
-{% set index = item.children | selectattr("is_page") | selectattr("is_index") | first %}
-{% if index %}
-<a class="subtopic-link" href="{{ index.url | url | e }}">
-    <span aria-hidden="true" class="md-icon">{% include ".icons/material/folder-outline.svg" %}</span>
-    <strong>{{ index.title | e }}</strong>
-    <span class="topic-count">{{ index.meta.handbook_count }}개 문서</span>
-    <span aria-hidden="true" class="md-icon">{% include ".icons/material/chevron-right.svg" %}</span>
-</a>
-{% else %}
-<h2>{{ item.title | e }}</h2>
-{{ documents(item.children) }}
-{% endif %}
-{% elif item.is_page %}
-<a href="{{ item.url | url | e }}">
-    <span aria-hidden="true" class="md-icon">{% include ".icons/material/file-document-outline.svg" %}</span>
-    {{ item.title | e }}
-</a>
-{% endif %}
-{% endfor %}
-{% endmacro %}
+{% import "partials/ui.html" as ui %}
+{% from "partials/topic/documents.html" import documents with context %}
 
 <article class="handbook-topic">
     {% if page.parent.parent %}
-    {% set parent = page.parent.parent.children | selectattr("is_page") | selectattr("is_index") | first %}
+        {% set parent = page.parent.parent.children | selectattr("is_page") | selectattr("is_index") | first %}
     {% endif %}
     <a class="topic-back"
        href="{{ parent.url | url | e if parent else (nav.homepage.url | url | e) ~ '#topics-title' }}">
-        <span aria-hidden="true" class="md-icon">{% include ".icons/material/arrow-left.svg" %}</span>
+        {{ ui.icon("arrow-left") }}
         {{ parent.title | e if parent else "주제별 탐색" }}
     </a>
     <div class="topic-heading">
         {{ page.content }}
-        <span class="topic-count">{{ page.meta.handbook_count }}개 문서</span>
+        {{ ui.document_count(page.meta.handbook_count) }}
     </div>
     <nav aria-label="주제 목차" class="topic-links">
         {{ documents(page.parent.children) }}

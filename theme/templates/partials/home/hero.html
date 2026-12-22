@@ -1,0 +1,23 @@
+<div class="handbook-hero">
+    <div class="handbook-hero__copy">
+        <a class="handbook-author" href="https://github.com/dnwls16071">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m2 4 5 5-5 5m7 0h7"/>
+            </svg>
+            dnwls16071
+        </a>
+        <h1 id="backend-engineering-handbook">응답 이후까지 설계하는<br><span>서버 엔지니어</span></h1>
+        {{ page.content.split("</h1>", 1) | last }}
+        <div class="hero-actions">
+            <a href="#topics-title">주제별 탐색
+                {{ ui.icon("arrow-down") }}
+            </a>
+            <button aria-keyshortcuts="/" data-handbook-search hidden type="button">
+                {{ ui.icon("magnify") }}
+                문서 검색 <kbd aria-hidden="true">/</kbd>
+            </button>
+        </div>
+    </div>
+    {% include "server.svg" %}
+</div>

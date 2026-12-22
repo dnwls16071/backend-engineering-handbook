@@ -1,0 +1,15 @@
+<nav aria-label="문서 경로" class="handbook-path">
+    <ol>
+        <li><a href="{{ nav.homepage.url | url }}">홈</a></li>
+        {% for section in page.ancestors | reverse %}
+            {% set index = section.children | selectattr("is_page") | selectattr("is_index") | first %}
+            <li>
+                {% if index %}
+                    <a href="{{ index.url | url | e }}">{{ section.title | e }}</a>
+                {% else %}
+                    {{ section.title | e }}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+</nav>

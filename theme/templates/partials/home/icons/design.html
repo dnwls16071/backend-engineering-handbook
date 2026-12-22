@@ -1,0 +1,8 @@
+<path fill="none" d="M35 46h27V16h32M62 46h32M62 46v30h32"/>
+<rect x="6" y="31" width="30" height="30" rx="8" fill="currentColor"/>
+<path d="m17 41-5 5 5 5m8-10 5 5-5 5" stroke="white"/>
+<circle cx="62" cy="46" r="3" fill="currentColor"/>
+{% for y in [5,35,65] %}
+<rect x="94" y="{{ y }}" width="28" height="22" rx="5"/>
+<path d="M102 {{ y + 9 }}h12m-12 5h7"/>
+{% endfor %}
