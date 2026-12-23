@@ -1,24 +1,70 @@
 # CQRS를 활용한 게시글 상세 조회 최적화
 
-상세 조회용 모델에서 제목·본문과 좋아요·댓글의 현재 투영값을 함께 읽는다. 쓰기 경로는 게시글 원본에 책임을 두고, 조회 모델의 최적화와 갱신 정책을 따로 설계한다.
+게시판 7의 42번 글에 사용자 17이 좋아요를 눌렀다가 곧바로 취소했다. 원본의 좋아요는 10개에서 11개가 됐다가 다시 10개다. 그런데 취소 알림 502를 먼저 받고 한참 뒤에 좋아요 알림 501을 두 번
+받으면 상세 화면에는 몇 개가 보여야 할까?
+
+이 게시판이 보여 줄 값은 **지금 남아 있는 좋아요 10개**다. 501을 받았을 때 무엇을 저장하고 무엇을 다시 읽는지 따라가
+보자. [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
 
 ![Spring Boot API의 원본 경로와 CQRS 조회 투영 경로, Kafka 이벤트를 통한 조회 행 갱신을 나타낸다.](image/10_cqrs_post_detail_projection.png)
 
 그림의 근거 · [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
 
-## 1. 명령의 원본과 상세 조회 모델을 나눈다
+## 1. 좋아요를 누를 때와 상세 화면을 열 때 필요한 정보
 
-쓰기 경로는 MySQL `posts`와 도메인 테이블을 갱신한다. `post_projection`에는 게시물별로 상세 조회 필드와 반응 집계값을 저장한다. 실습에서는 쓰기·읽기 모델이 같은 MySQL을 공유한다.
-분리 배포 시에는 조회 부하와 갱신 비용, 장애 시 재구축 시간을 함께 비교한다.
+좋아요 요청에서는 ‘사용자 17과 글 42의 관계가 이미 있는가’를 먼저 알아야 한다. 좋아요 10개라는 숫자만 봐서는 그 안에 17이 포함됐는지 알 수 없다. 반면 상세 화면에 총수만 표시하려면 좋아요를 누른
+사용자 열 명의 ID까지 가져올 필요가 없다.
 
-## 2. 이벤트를 받으면 현재 상태로 투영을 갱신한다
+| 질문                                         | 어디에서 답을 찾는가                                                                 |
+|----------------------------------------------|--------------------------------------------------------------------------------------|
+| 이 사용자가 새로 좋아요를 눌렀는가?          | `post_likes`의 관계와 `posts`의 원본 카운터를 같은 트랜잭션에서 다룬다.              |
+| 화면에 어떤 제목·본문과 반응 수를 보여 줄까? | `post_projection`에서 해당 글의 제목·본문·좋아요 수·활성 댓글 수를 한 행으로 읽는다. |
 
-소비자가 게시물 원본 행을 잠근 뒤 현재 상태를 읽고, 상세 조회 행을 삽입하거나 갱신한다. 삭제된 게시물은 투영에서도 제거한다. 이벤트가 반복되거나 도착 순서가 뒤집혀도 이미 지난 값을 덧셈하지 않으며, 읽은
-원본으로 해당 행 전체를 갱신한다. Kafka의 레코드 단위 오프셋 커밋은 리스너 처리 후 진행한다.
+이처럼 상태를 바꾸는 명령과 화면용 조회에 서로 다른 모델을 쓰는 설계를 CQRS라고 한다. 실습에서는 둘 다 같은 MySQL에 둔다. 원본에도 이미 카운터가 있으므로 단순히 행을 하나 더 만들었다고 조회가
+빨라진다고 단정할 수 없다. 상세 조회 비용과 함께 복사본 갱신에 드는 쓰기, 반영 지연, 전체 재구축 시간을 비교해야
+한다. [Microsoft · 같은 저장소에서 두 모델 분리하기](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
 
-## 3. 조회 시점과 갱신 시점의 차이를 확인한다
+## 2. 502를 먼저 받고 501을 두 번 받아도 10개인 이유
 
-투영이 늦으면 상세 조회에서 최근 편집이나 반응 변화가 지연될 수 있다. 신규 작성 직후에 필요한 읽기 일관성과 캐시 갱신 정책을 별도로 정한다. 삭제 반영, 투영 미생성, 지연된 Kafka 소비, 조회수의
-Redis 저장 정책은 독립된 시험으로 확인한다.
+[09편의 릴레이](09_트랜잭셔널%20아웃박스를%20활용한%20게시판%20이벤트%20발행.md)가 502를 먼저 전송했고 501은 전송 뒤 발행 기록을 남기지 못해 두 번 전송했다고 하자. 소비자가 첫 알림을 받을
+때는 취소까지 커밋됐다. 501과 502는 모두 `postId=42`를 가리킨다.
 
-> **공식 문서** [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [Microsoft · Materialized View](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Spring for Apache Kafka 3.3 · Committing Offsets](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+소비자는 알림을 받을 때마다 MySQL 트랜잭션을 시작해 `SELECT ... FOR UPDATE`로 42번 글의 원본 행을 잠그고 읽는다. 같은 글을 바꾸는 요청도 이 행을 먼저 잠근다는 전제다. 원본을 읽고
+조회용 행을 쓰는 사이에 다른 작업자가 같은 글을 먼저 갱신하는 일을
+막는다. [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
+
+| 처리한 알림  | 소비자가 읽은 현재 원본 | 저장한 조회용 좋아요 | 인기 점수 |
+|--------------|-------------------------|---------------------:|----------:|
+| 502          | 좋아요 10, 활성 댓글 2  |                   10 |        12 |
+| 늦은 501     | 좋아요 10, 활성 댓글 2  |                   10 |        12 |
+| 재전송된 501 | 좋아요 10, 활성 댓글 2  |                   10 |        12 |
+
+만약 소비자가 각 알림을 ‘한 개 취소, 한 개 추가, 한 개 추가’로 해석해 도착할 때마다 반영했다면 `10 → 9 → 10 → 11`이 된다. 실제 알림에는 증감량이 없다. 이전 시점의 좋아요 11개도 담지
+않는다. 소비자는 원본에서 읽은 현재 값으로 행을 다시 만든다. 그래서 501을 한 번 더 처리해도 [08편의 인기 순위](08_Kafka%20기반%20인기%20게시글%20집계와%20조회%20모델%20구축.md)가
+바뀌지 않는다. [Microsoft · 조회용 데이터 재구성](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view)
+
+조회용 행이 없으면 삽입하고 이미 있으면 제목·본문과 반응 수를 함께 갱신한다. 두 경우를 한 문장으로 처리하려면 게시글 ID를 고유 키로 두고 `INSERT ... ON DUPLICATE KEY UPDATE`를 쓸
+수 있다. 원본에 삭제 시각이 있다면 조회용 행을 제거한다. 삭제 전에 만든 알림이 뒤늦게 와도 현재 삭제 상태를 확인하므로 글을 되살리지
+않는다. [MySQL 8.4 · 중복 키가 있는 행 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
+
+### DB에 저장한 직후 소비자가 멈추면
+
+조회용 행을 DB에 커밋하고 레코드 리스너가 정상 반환하면 컨테이너가 다음에 읽을 위치를 커밋한다. Kafka 트랜잭션을 사용하지 않고 `AckMode.RECORD`를 설정한 경우다. DB 커밋 직후 위치를 기록하기
+전에 중단되면 같은 레코드를 다시 받을 수 있다. 이때도 원본을 읽는 절차는
+같다. [Spring for Apache Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html)
+
+## 3. 저장은 성공했는데 상세 화면이 다르다면
+
+좋아요를 취소하기 전으로 돌아가자. 원본이 11개인데 직접 읽은 `post_projection`이 10개라면 아직 501이 반영되지 않았을 수 있다. 501번 아웃박스의 발행 시각을 확인하고, 이미 발행됐다면 해당
+파티션의 소비 진행 위치와 조회용 행의 커밋 여부를
+살핀다. [Microsoft · 조회 모델의 반영 지연](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+
+새 글은 더 까다롭다. 생성 요청은 성공했지만 첫 알림이 도착하기 전이라면 조회용 행이 아예 없다. 이때 작성자에게 즉시 보여 줘야 한다면 생성 응답을 화면에 쓰거나 작성자에게 원본을 조회할 경로를 제공할 수 있다.
+조회용 행이 없다는 사실만으로 삭제됐다고 판단하면 방금 쓴 글이 사라진 것처럼 보인다.
+
+반대로 원본과 투영은 모두 11개인데 캐시를 경유하는 응답만 10개라면 [12편의 캐시 경로](12_게시글%20캐시%20미스%20시%20동시%20조회%20요청%20병합.md)를 점검한다. 실습에서 캐시는 한 JVM
+안에서 쓰기 후 5초 동안 유지될 수 있다. 투영이 뒤처진 동안 예전 값으로 캐시를 다시 채울 수도 있으므로 **원본 커밋 후 5초 안에 항상 최신 값이 보인다는 뜻은
+아니다.** [Microsoft · 캐시와 원본의 일관성](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside)
+
+삭제는 캐시를 읽기 전에 원본의 활성 상태를 확인한다. 삭제 커밋 뒤 새로 시작한 요청에는 캐시에 내용이 남아 있어도 글이 보이지 않아야 한다. 한편
+조회수는 [07편의 Redis 집계](07_게시글%20조회수%20집계와%20중복%20방지.md)에서 따로 확인한다. 좋아요 알림을 재처리해도 조회수는 복구되지 않는다.
