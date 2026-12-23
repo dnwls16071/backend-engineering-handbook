@@ -1,18 +1,67 @@
 # TCC의 일시적 장애와 재시도 처리
 
-TCC 재시도는 전송 실패와 업무 거절을 구별한다. 커밋 뒤 응답이 유실될 수 있으므로 재요청에는 같은 분기 키와 내용을
-쓴다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+포인트 예약에 100ms를 배정했는데 101ms째까지 답이 없다. 포인트 서비스는 요청을 받지 못했을 수도 있고 이미 계정 42에서 1,000점을 보류했을 수도 있다. 주문 서비스가 관측한 것은 **기한 안에 응답을
+받지 못했다는 사실**이다. 포인트가 부족하다는 응답을 받은 경우와 후속 행동이 달라진다.
 
-## 1. 원인과 현재 결정에 맞춰 재시도한다
+## 1. 같은 장애라도 결정 전후의 허용 명령이 다르다
 
-| 경우                               | 처리                                                            | 근거                                                                                                                                                                                                                                                                                                  |
-|------------------------------------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 네트워크 단절·타임아웃             | 결과 미상으로 저장하고 제한된 재시도 또는 상태 조회로 판별한다. | [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)                           |
-| 재고 부족 또는 동일 키의 다른 요청 | 업무 결과나 충돌로 남겨 자동 반복을 피한다.                     | [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)                                                                                |
-| 확정 결정 뒤 일시 실패             | 재개 시 같은 참가 분기의 Confirm을 반복한다.                    | [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) |
+| 마지막으로 확인한 상태 | 증상                     | 재개할 작업                                              | 피해야 할 작업                                |
+|------------------------|--------------------------|----------------------------------------------------------|-----------------------------------------------|
+| PREPARING              | 포인트 Try 타임아웃      | 상태를 조회하거나 같은 키로 Try를 재시도한다.            | 새 분기 키로 다시 보류한다.                   |
+| PREPARING              | 포인트 부족으로 REJECTED | 취소 결정을 저장하고 참가자들에게 Cancel을 보낸다.       | 잔액이 늘 때까지 같은 주문을 반복한다.        |
+| COMMIT_DECIDED         | 포인트 Confirm 타임아웃  | 동일 키의 확정 결과를 확인하거나 Confirm을 다시 보낸다.  | 재고가 이미 확정됐을 수 있는데 취소로 바꾼다. |
+| CANCEL_DECIDED         | 재고 Cancel 타임아웃     | 같은 예약의 취소 여부를 확인하고 누락된 취소를 재개한다. | 시간이 지났다는 이유로 해제를 완료 처리한다.  |
+| 어느 단계든            | 같은 키의 다른 상품·금액 | 자동 실행을 멈추고 원본 요청과 참가자 이력을 대조한다.   | 마지막 입력으로 기존 분기를 덮어쓴다.         |
 
-## 2. 재시도의 부하와 지연을 제한한다
+O17의 첫 Try가 늦어졌을 때 기다릴 수 있는 시간은 고객 정책에 따라 정한다. 아직 결정 전이면 중단을 선택할 수 있지만, 이때도 먼저 `CANCEL_DECIDED`를 저장한다. 결과를 모르는 참가자에게도
+Cancel을 전달해야 뒤늦은 Try를 막을 수 있다.
 
-호출 한도, 전체 마감, 지터가 있는 백오프를 정한다. 동기 응답 시간이 끝나면 복구 큐에 넘기고 현재 결정과 참가 결과를 유지한다. 여러 호출 계층이 같은 재시도를 중첩하지 않게 한다.
+>
+**근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
-> **공식 문서** [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+## 2. 한 번의 처리에 얼마까지 기다릴지 계산한다
+
+워커 한 번의 실행에 500ms를 주고 마지막 50ms를 진행 기록 갱신에 남겨 두는 예를 보자. 각 원격 시도에는 연결부터 응답까지 최대 100ms를 배정한다. 이 수치는 예시이며 실제 값은 하위 서비스의 지연
+분포와 허용할 시간 초과 비율로 정한다.
+
+| 시도 | 이전 실패 후 대기 |  시작 | 응답 기한 |
+|------|------------------:|------:|----------:|
+| 1    |               0ms |   0ms |     100ms |
+| 2    |    0~50ms 중 30ms | 130ms |     230ms |
+| 3    |   0~100ms 중 80ms | 310ms |     410ms |
+
+세 번 모두 기한을 넘겼다면 원격 호출에 쓸 수 있는 시간은 450ms에서 410ms를 뺀 40ms다. 이 예제에서는 100ms 시도를 새로 시작하지 않는다. 다음 시도 시각과 미확인 분기를 저장하고 현재 실행을
+종료한다. 실제로는 DB 접근과 직렬화에도 시간이 들므로 매번 현재 시각으로 남은 시간을 계산한다.
+
+대기를 무작위로 분산하는 지터는 장애 순간에 함께 실패한 워커들이 다음 시도에도 한꺼번에 몰리는 현상을 줄인다. 주문 API, 조정 워커, HTTP 클라이언트가 각각 최초 요청 포함 세 번씩 시도하면 한 요청이
+최하위 서비스에 최대 27번 도달할 수 있다. 여기서는 재시도 책임을 조정 워커에 모으고 전체 시도 횟수도 분기별로 기록한다.
+
+> **근거** [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## 3. 기다리던 워커가 재시작해도 결정은 바뀌지 않는다
+
+재고는 이미 확정됐고 `O17:points`만 확인되지 않았다. 포인트 서비스가 첫 Confirm을 커밋한 뒤 응답 경로가 끊어졌다고 하자. 이후 워커가 가져가는 작업에는 다음 정보가 필요하다. 예시 시각은 같은
+기준 시계에서 계산했다.
+
+```text
+order=O17 decision=COMMIT_DECIDED
+branch=O17:points command=Confirm amount=1000
+attempt=3 last_result=UNKNOWN next_attempt_at=14:00:02
+```
+
+복구한 워커는 작업에 복사한 결정과 최신 주문 기록을 먼저 대조한다. 이미 완료한 주문이면 종료한다. 확정 결정이 유지되고 포인트만 미결이면 같은 분기로 재개한다. 원장 한 건과 분기 확정이 확인되면 주문의 포인트
+단계를 갱신한다. 고객에게 처음부터 구매 요청을 다시 받지 않는다.
+
+>
+**근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## 4. 재시도 정책을 고장별로 시험한다
+
+요청 자체를 한 번 누락하는 시험과, 포인트 커밋 뒤 응답만 버리는 시험을 따로 실행한다. 첫 경우에는 다음 호출이 실제 차감을 수행하고 두 번째 경우에는 이미 처리한 결과를 읽는다. 두 시험의 외부 호출 횟수는
+달라도 최종 원장은 계정 42에 1,000점 한 건이어야 한다.
+
+장애가 길어지면 재시도 횟수, 미결 분기의 나이, 묶인 수량과 금액을 함께 본다. 재시도만 급증하고 미결 건수가 줄지 않으면 동시에 보내는 복구 요청 수를 낮추고 하위 서비스가 회복되는지 확인한다. 자동 시도 예산을
+다 쓴 주문은 결정과 키를 남긴 채 26편의 대사 대상으로 넘긴다.
+
+>
+**근거** [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)

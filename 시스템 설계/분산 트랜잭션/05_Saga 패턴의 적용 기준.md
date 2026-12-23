@@ -1,18 +1,54 @@
 # Saga 패턴의 적용 기준
 
-서비스별 변경을 독립적으로 커밋할 수 있고, 업무가 중간 상태와 실패 시 보상을 허용할 때 Saga를
-고려한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
+온라인 서점에서 종이책, 한정판 좌석 이용권, 즉시 열람하는 전자책을 판매한다. 모두 1,000점짜리 상품이지만 결제 실패 후 돌려놓을 수 있는 것은 다르다. 종이책은 출고 전이라면 수량을 복원할 수 있다. 좌석은
+특정 좌석을 확보해야 하고 전자책은 고객이 이미 읽은 내용을 회수할 수 없다. 어디까지 같은 주문 흐름을 쓸 수 있을까?
 
-## 1. 적합한 사례와 비용을 비교한다
+## 1. 한 번에 지켜야 할 조건부터 찾는다
 
-| 시나리오                                 | 판단 기준                                                                     | 근거                                                                                                                                                                                                                                                                |
-|------------------------------------------|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 여러 독립 서비스가 참여하는 주문         | 재고 복원과 포인트 반환을 정의할 수 있다면 해당 분기를 Saga로 표현할 수 있다. | [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) |
-| 짧은 단일 저장소 작업                    | 한 DB가 요구하는 불변식을 직접 보호한다면 로컬 트랜잭션이 더 작은 설계다.     | [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) · [Gray·Lamport · Consensus on Transaction Commit](https://arxiv.org/pdf/cs/0408036)                                                                                 |
-| 완료 전 자원이 확실히 확보돼야 하는 예약 | 자원을 먼저 확보하는 TCC 계약과 예약 유지·복구 비용을 비교한다.               | [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)                                                                                           |
+고객의 가용 포인트가 1,000점일 때 두 주문이 동시에 1,000점씩 쓰려고 한다. 두 주문을 모두 접수하더라도 실제 사용은 한 건만 허용해야 한다. 각 주문이 잔액을 읽고 나중에 별도로 차감한다면 두 주문이 모두
+같은 값을 보고 승인할 수 있다.
 
-## 2. 운영자가 실패한 건을 처리할 수 있어야 한다
+이 예제에서는 포인트 서비스 한 곳이 잔액 검사와 차감, 사용 이력 기록을 한 로컬 트랜잭션으로 처리한다. 두 번째 요청은 첫 번째 차감을 반영한 잔액으로 판단하게 한다. **두 건을 먼저 성공시킨 뒤 하나를
+취소하는 정책**은 잔액을 한 번도 초과해서는 안 된다는 조건을 충족하지 못한다.
 
-단계별 타임아웃, 재시도 한도, 해결되지 않은 보상의 조회 방법과 담당자를 함께 설계한다. 롤백에 대응하는 업무 동작이 없으면 해당 단계의 위치나 사용자 승인 절차를 재검토한다.
+반면 주문이 접수된 시각과 잔액 차감이 확인된 시각이 다른 것은 허용할 수 있다. 주문 서비스는 확인 전까지 상품을 내주지 않는다. 이때 주문과 포인트 사이에 필요한 것은 진행 상태와 복구 규칙이다. 두 변경이 이미
+한 DB와 한 업무 경계에 있다면 짧은 로컬 트랜잭션으로 함께 처리하는 방법도 검토한다.
 
-> **공식 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+> **근거** [Microsoft · ACID와 서비스 경계](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+
+## 2. 상품마다 실패 비용이 다른 이유
+
+| 상품과 조건      | 먼저 끝낸 작업                        | 뒤에서 포인트 사용이 거절되면 | 검토할 설계                                |
+|------------------|---------------------------------------|-------------------------------|--------------------------------------------|
+| 출고 전 종이책   | 가용 재고 한 개 차감                  | 해당 차감 한 건만 복원        | 차감과 보상을 포함하는 Saga                |
+| 지정 좌석 이용권 | 좌석 A7을 O17에 배정할 수 있도록 확보 | A7의 O17 예약만 해제          | 예약·확정·취소 계약을 제공하는 TCC         |
+| 즉시 열람 전자책 | 이용 권한을 부여하고 본문 전달        | 이미 열람한 내용은 회수 불가  | 사용 승인을 앞당기고 권한 부여를 뒤로 이동 |
+
+### 재고를 차감하는 것과 좌석을 예약하는 것
+
+종이책 5개 중 한 개가 줄면 다른 고객은 나머지 4개를 주문할 수 있다. 고객에게는 잠시 품절로 보일 위험이 있지만 출고 전이라면 원래 거래를 찾아 수량을 돌려줄 수 있다.
+
+좌석 A7은 B7으로 대체할 수 없다고 가정한다. 이 경우 Try에서 A7을 다른 주문이 가져가지 못하도록 확보하고, Confirm에서 O17의 예약만 확정하며, Cancel에서 같은 예약을 해제할 수 있다. 이렇게
+하려면 좌석 서비스가 세 동작을 구현해야 한다. 결정이 늦어지는 동안 다른 고객이 A7을 판매 가능한 좌석으로 보지 못하는 비용도 생긴다.
+
+### 되돌릴 수 없는 작업이 있다면
+
+전자책의 포인트 차감까지 성공했는데 권한 부여 응답만 끊겼다면 바로 포인트를 돌려줄 수 없다. 먼저 주문 번호로 열람 권한 생성 여부를 확인한다. 권한 부여가 일시적으로 지연된 경우에는 같은 작업으로 다시 시도한다.
+권한 제공이 영구적으로 불가능하다면 서비스 약관에 맞춘 환불 또는 별도 해결 절차가 필요하다.
+
+>
+**근거** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Microsoft · 피벗과 재시도](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+
+## 3. 복구 비용을 숫자로 가늠한다
+
+교육용 가정으로 종이책 주문이 분당 600건이고, 재고 차감 후 포인트가 거절되는 비율이 전체 주문의 2%라고 하자. 한 건마다 책 한 권을 복원한다면 분당 평균 12건의 복원 작업이 생긴다. 복원 서비스가 10분
+멈추면 다른 변동이 없는 조건에서 약 120권이 판매 가능 재고에서 빠진다.
+
+복구 뒤 분당 20건을 처리해도 신규 거절이 계속 분당 12건 들어오면 쌓인 작업은 분당 8건씩만 줄어든다. 120건을 해소하려면 약 15분이 더 걸린다. 평균 주문 성공률이 높아도 마지막 한 권이 묶인 상품은
+그동안 판매할 수 없다. 이 계산은 유입과 처리 속도가 일정하고 재시도 중복이 없는 예측치다.
+
+운영 화면에는 보상 대기 건수, 가장 오래된 건의 나이, 상품별 미복원 수량을 함께 둔다. 자동 재시도가 끝난 한 건을 골라 **누가 어떤 거래를 확인하고 어떤 키로 다시 처리할 수 있는지** 설명해 본다. 담당자가
+현재 재고 숫자만 보고 수동으로 더해야 한다면 복구에 필요한 거래 기록부터 보완한다.
+
+>
+**근거** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Saga 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)

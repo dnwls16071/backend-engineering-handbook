@@ -1,20 +1,82 @@
 # Saga를 활용한 서비스 간 워크플로 설계
 
-Saga는 주문·재고·포인트처럼 소유 저장소가 다른 업무 변경을 로컬 트랜잭션으로 나누고, 중간 실패 때 끝난 변경을 업무 규칙에 따라
-보상한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
+상품 한 개를 주문했는데 재고는 줄고 포인트는 그대로다. 재고 차감 직후에 주문 시스템이 멈췄다면 정상 처리 중에도 이런 모습이 잠시 나타난다. 이 주문에서 포인트를 차감해야 할지, 재고를 돌려줘야 할지 어떻게
+판단할까?
 
-## 1. 어디까지 성공했는지 확인한다
+## 1. 주문 한 건에 몇 번의 커밋이 필요한가
 
-주문 접수를 저장하고 재고 차감에 성공했지만 포인트 잔액 부족이 확정됐다고 하자. 재고 차감과 연결된 보상 식별자로 재고를 복원한 뒤 주문을 취소로 전이한다. 보상이 끝날 때까지 결과는 진행 중으로
-노출한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
+Saga는 긴 업무를 여러 로컬 트랜잭션으로 나눈다. 각 단계가 커밋된 뒤 다른 업무가 끼어들 수 있다. 이후 단계에서 주문을 완료할 수 없게 되면 앞에서 성공한 단계의 효과를 상쇄하는 **보상 트랜잭션**을
+실행한다.
 
-## 2. 실패와 결과 미상을 구분한다
+주문·재고·포인트 서비스가 각자 DB를 소유한다고 하자. 주문 O17은 상품 S7 한 개를 1,000점에 구매한다. 재고는 5개, 고객 잔액은 3,000점이다. 다른 거래가 없는 성공 경로를 커밋 순서로 적으면
+다음과 같다.
 
-포인트 차감 응답이 시간 초과로 끊겼다면 실제 차감 결과를 모른다. 같은 작업 키로 재시도하거나 참가자 상태를 조회해 결론을 내리고, 이미 차감됐으면 해당 작업과 짝지은 보상도 필요하다.
+| 커밋한 서비스 | 주문 조회   | S7 재고 |  포인트 | 이번에 남긴 기록                    |
+|---------------|-------------|--------:|--------:|-------------------------------------|
+| 주문          | `PENDING`   |     5개 | 3,000점 | O17 접수, 구매 조건, 다음 작업      |
+| 재고          | `PENDING`   |     4개 | 3,000점 | O17이 S7 한 개를 사용함             |
+| 포인트        | `PENDING`   |     4개 | 2,000점 | O17에 1,000점을 사용함              |
+| 주문          | `CONFIRMED` |     4개 | 2,000점 | 두 차감의 성공을 확인하고 주문 확정 |
 
-## 3. 비교할 항목
+재고 서비스가 재고를 줄일 때 포인트 서비스의 잔액까지 바꿀 권한은 없다. 주문 서비스는 포인트까지 차감된 순간에도 아직 성공을 모를 수 있다. 그래서 이 예제에서는 접수 시 주문 번호를 먼저 주고, **확정된
+주문만 배송 대상**으로 삼는다.
 
-분산 환경에서 실패가 발생했을 때 2PC와 TCC가 각각 무엇을 보장하는지 비교한다. 오케스트레이션과 Kafka 코레오그래피에서는 누가 다음 단계를 결정하는지
-확인한다. [Gray·Lamport · Consensus on Transaction Commit](https://arxiv.org/pdf/cs/0408036)
+>
+**근거** [Microsoft · Saga의 구성](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
 
-> **공식 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Timeouts, Retries, and Backoff with Jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/)
+## 2. 같은 재고 4개에서 갈라지는 세 가지 경로
+
+### 포인트가 부족하다고 확정된 경우
+
+다시 처음부터 실행하되 고객 잔액이 600점이라고 하자. 포인트 서비스는 잔액을 바꾸지 않고 O17의 사용 거절을 기록한다. 재고 차감은 이미 커밋됐다. 주문은 `COMPENSATING`으로 표시하고 재고 서비스에
+O17의 원래 차감 한 건을 복원하도록 요청한다. 복원을 확인하면 `CANCELED`가 된다. 다른 주문이 없었다면 재고는 5개, 잔액은 600점이다.
+
+### 포인트 차감 결과를 받지 못한 경우
+
+고객 잔액이 3,000점이고 포인트 서비스가 1,000점을 차감한 직후 응답이 유실됐다면 어떨까? 주문 서비스가 시간 초과만 보고 재고를 돌려주면 고객은 포인트를 썼는데 주문을 받지 못한다. 같은 차감 키로 결과를
+확인하고, 성공했다면 주문 확정을 이어 간다. 이 예제는 두 차감 이후에 추가로 주문이 거절될 사유가 없다고 가정한다.
+
+### 차감 후 주문 서비스만 중단된 경우
+
+재시작한 워커는 O17의 구매 조건과 마지막으로 보낸 작업 키를 읽는다. 포인트 원장에서 해당 차감을 찾았다면 고객의 현재 잔액을 근거로 다시 차감하지 않는다. 잔액은 다른 결제로도 달라질 수 있다. 차감 기록이
+보이지 않더라도 이전 요청이 아직 실행 중일 수 있어, 같은 키로 재요청해도 결과가 중복되지 않는 계약이 필요하다.
+
+![재고 차감 후 포인트 사용이 성공하면 주문을 확정한다. 잔액 부족이 확인되면 보상 중으로 바뀌고 재고를 복원한 뒤 취소된다.](image/01_saga_order_states.png)
+
+>
+**근거** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+
+## 3. 단계마다 재개에 필요한 정보를 남긴다
+
+재고 차감 직후 프로세스를 종료하는 시험을 해 보자. 주문 DB에 `PENDING` 한 단어만 있다면 워커는 재고 호출을 했는지 모른다. 이 예제에서는 다음 세 가지를 각 서비스의 로컬 커밋에 넣는다.
+
+1. 주문 서비스가 O17과 함께 재고 차감 키 `O17:stock`, 상품 S7, 수량 1을 저장한다. 이 기록이 있어야 전송 전에 중단돼도 할 일이 남는다.
+2. 재고 서비스가 수량과 차감 키에 대한 처리 결과를 함께 저장한다. 응답 전에 중단되더라도 재호출에 원래 결과를 돌려준다.
+3. 주문 서비스가 재고 성공을 기록할 때 다음 작업 `O17:points`도 저장한다. 재고 성공을 기록한 뒤 포인트 요청을 잊는 구간을 없앤다.
+
+이제 재시작을 한 번 더 반복한다. 재고는 4개로 유지되고 포인트 원장에는 O17 차감이 한 건만 있어야 한다. 실패를 시험할 때는 주문 상태와 함께 참가자별 기록도 확인해야 중복 차감을 발견할 수 있다.
+
+>
+**근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## 4. 커밋 방식과 진행 방식을 구분한다
+
+2단계 커밋(2PC)은 참여자가 커밋할 준비가 됐는지 모은 뒤 공통 결정을 내린다. TCC는 이 예제의 재고처럼 미리 확보할 자원이 있을 때 예약·확정·취소를 업무 API로 표현할 수 있다. 여기서 선택한 Saga는
+차감 결과를 각 서비스에 먼저 반영하므로 다른 요청이 그 결과를 볼 수 있다.
+
+이와 별도로 다음 행동을 결정할 주체를 고른다. 재고 차감 사실을 듣고 포인트 서비스가 스스로 움직이면 코레오그래피다. 주문 조정자가 재고 성공을 확인하고 포인트 차감을 지시하면 오케스트레이션이다. 두 방식의 차이는
+포인트 거절 뒤 **누가 재고 복원이 필요하다고 판단하는지**에서 잘 드러난다.
+
+>
+**근거** [AWS · 2단계 커밋과 Saga](https://aws.amazon.com/blogs/compute/building-a-serverless-distributed-application-using-a-saga-orchestration-pattern/) · [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+
+## 5. 같은 주문을 세 가지 방식으로 따라가기
+
+아래 세 설계는 실습 환경을 따로 준비한다. O17은 같은 구매 사례를 비교하기 위한 번호다. TCC의 계정 42와 Saga의 M9는 각 예제 안에서만 쓰는 고객 식별자다. 같은 설계 안에서 앞선 테이블을 이어 쓰는
+경우는 각 실습의 준비 조건을 따른다.
+
+| 설계                | 먼저 읽을 부분                                                                                                                                                                                                    | 복구가 끝났다고 판단할 기록                                  |
+|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
+| TCC                 | [예약 상태](15_TCC의%20자원%20예약과%20확정%20및%20취소%20원리.md) → [결정 저장](23_주문%20서비스의%20TCC%20트랜잭션%20조정.md) → [미결 주문 복구](26_처리가%20보류된%20TCC%20주문의%20복구.md)                   | 결정과 각 참가자의 확정 또는 취소 결과가 일치한다.           |
+| Saga 오케스트레이션 | [단계 정의](27_주문%20Saga의%20처리%20단계%20정의.md) → [실패 경로 테스트](36_Saga%20오케스트레이션의%20실패%20경로%20테스트.md) → [조정자 재시작](37_Saga%20오케스트레이션의%20장애%20복구%20설계.md)            | 최종 주문을 확인하거나 이미 성공한 작업의 보상을 확인한다.   |
+| Saga 코레오그래피   | [이벤트 계약](38_이벤트%20기반%20Saga%20코레오그래피%20설계.md) → [주문 상태 전이](43_포인트%20처리%20결과에%20따른%20주문%20완료와%20보상.md) → [재전달 실습](45_Kafka%20기반%20Saga%20코레오그래피%20테스트.md) | 마지막 결과 이벤트와 주문 상태, 실제 재고와 원장을 대조한다. |

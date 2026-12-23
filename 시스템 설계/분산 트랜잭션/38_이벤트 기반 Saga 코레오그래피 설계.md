@@ -1,19 +1,70 @@
 # 이벤트 기반 Saga 코레오그래피 설계
 
-코레오그래피에서는 주문·재고·포인트 서비스가 서로의 결과 이벤트에 반응한다. 참가자별로 소비하는 이벤트, 로컬 변경, 다음 이벤트를 정의한다.
+주문 O17의 재고가 5개에서 4개로 줄었다. 고객에게는 여전히 ‘처리 중’으로 보인다. 재고 서비스가 일을 마친 것과 주문 전체가 끝난 것은 다른 사실이다. 코레오그래피에서는 각 서비스가 어떤 사건을 보고 무엇을
+확정하는지부터 정해야 이 간격을 설명할 수 있다.
 
-## 1. 이벤트 흐름의 소유자를 정한다
+## 1. 재고와 포인트를 어떤 순서로 사용할까?
 
-| 사실                                         | 구독 서비스와 다음 행동                                                 | 근거                                                                                                                                                                                                                                                                      |
-|----------------------------------------------|-------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| OrderRequested                               | 재고 서비스가 차감하고 StockDeducted 또는 StockRejected를 발행한다.     | [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) |
-| StockDeducted                                | 포인트 서비스가 차감하고 PointsDeducted 또는 PointsRejected를 발행한다. | [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) |
-| PointsRejected                               | 재고 서비스가 앞선 차감을 복원하고 StockRestored를 발행한다.            | [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)         |
-| StockRejected, StockRestored, PointsDeducted | 주문 서비스가 각 결과에 따라 주문을 취소하거나 확정한다.                | [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)                                                 |
+S7 한 개를 주문하면서 계정 M9의 포인트 1,000점을 쓴다. 주문 서비스가 접수 사실을 알렸을 때 재고와 포인트 서비스가 동시에 반응하면 두 작업을 겹쳐 실행할 수 있다. 그런데 포인트만 먼저 빠지고 재고가
+없으면 주문을 닫기 전에 포인트를 돌려줘야 한다. 재고만 먼저 빠진 경우에는 반대 방향의 복원이 필요하다.
 
-## 2. 완료 단계의 가정을 명시한다
+여기서는 **재고가 차감된 주문만 포인트를 사용한다.** 그만큼 포인트 처리는 늦게 시작하지만 재고 부족으로 끝난 주문에는 포인트 원장이 생기지 않는다. 포인트 성공 뒤에는 주문 서비스에 새로운 거절 조건이 없다고
+가정한다. 이 전제 덕분에 마지막 주문 DB 장애는 확정을 재개해서 처리할 수 있다.
 
-이 예에서 포인트 성공 후 주문 확정은 추가 업무 거절이 없는 로컬 업데이트다. 일시 실패는 이벤트를 재처리한다. 포인트 성공 뒤에도 영구 거절이 가능하다면 포인트 반환과 재고 복원까지 포함하는 실패 흐름을
-추가한다.
+| 도착한 사실      | 처리하는 서비스         | 같은 로컬 트랜잭션에서 남길 결과                                                 |
+|------------------|-------------------------|----------------------------------------------------------------------------------|
+| `OrderRequested` | 재고                    | 작업 결과와 `StockDeducted` 또는 `StockRejected` 발행 기록                       |
+| `StockDeducted`  | 포인트                  | 사용 또는 거절 기록과 `PointsDeducted` 또는 `PointsRejected` 발행 기록           |
+| `PointsDeducted` | 주문                    | 주문 확정과 입력 이벤트 처리 이력                                                |
+| `StockRejected`  | 주문                    | 재고 부족으로 취소. 포인트와 복원 작업은 없다.                                   |
+| `PointsRejected` | 주문과 재고가 각각 소비 | 주문은 보상 중임을 표시하고, 재고는 원래 차감을 복원해 `StockRestored`를 남긴다. |
+| `StockRestored`  | 주문                    | 복원 근거를 확인한 뒤 취소 완료를 기록한다.                                      |
 
-> **공식 문서** [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+>
+**근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+
+## 2. 거절 한 건을 두 서비스가 각자 읽는 이유
+
+잔액이 3,000점이면 S7은 4개, M9는 2,000점이 되고 주문은 `CONFIRMED`로 끝난다. 이제 별도 실험에서 시작 잔액만 600점으로 낮춰 보자. 다음 번호는 발행된 사실을 구별하기 위한 예시다.
+
+1. 주문 DB가 O17과 접수 이벤트 E1을 저장한다. 주문 상태는 `PENDING`이다.
+2. 재고 서비스가 E1을 읽고 S7을 4개로 만든다. 차감 번호는 `O17:stock`이고 결과 이벤트는 E2다.
+3. 포인트 서비스가 E2를 읽고 1,000점을 사용할 수 없음을 기록한다. 잔액은 600점이다. 거절 이벤트 E3에 E2와 원본 차감 번호를 담는다.
+4. 재고 서비스가 E3을 받아 한 개를 돌려놓는다. 복원 이벤트 E4의 원인은 E3이고, 복원 대상은 `O17:stock`이다. 주문 서비스는 E4까지 확인해야 `CANCELED`를 기록할 수 있다.
+
+주문 서비스가 E3을 읽는 동안 재고 서비스가 기다릴 이유는 없다. 두 서비스가 같은 거절을 독립적으로 읽으므로 주문 쪽이 잠깐 멈추더라도 재고는 풀릴 수 있다. 대신 주문 쪽에서 E4를 E3보다 먼저 관측하는
+경우를 처리해야 한다. [43편의 상태 전이](43_포인트%20처리%20결과에%20따른%20주문%20완료와%20보상.md)에서 이 순서를 다룬다.
+
+마이크로서비스 아키텍처 25편의 비교 사례에서는 주문 서비스가 보상 시작 이벤트를 한 번 더 발행한다. 그 설계는 보상을 시작하기 전에 주문 상태를 먼저 남길 수 있다. 이 장에서는 거절 자체가 복원의 충분한
+근거라는 업무 조건을 택했다. 관리자의 취소 승인처럼 별도 판단이 필요하다면 두 설계를 섞지 말고 **누구의 승인이 있어야 복원할 수 있는지**부터 바꿔야 한다.
+
+>
+**근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+
+## 3. 주문 ID만 전달하면 어디서 막힐까?
+
+재고 서비스가 E2에 상품과 수량만 담으면 포인트 서비스는 어느 계정에서 얼마를 사용할지 알 수 없다. 주문 서비스에 다시 물어볼 수도 있지만 장애 중에는 응답을 받을 수 없고, 변경 가능한 주문이라면 접수 시점의
+값과 달라질 수 있다.
+
+이 예제는 주문 한 건에 재고 차감 한 건과 포인트 사용 한 건만 허용한다. E1에서 확정한 `accountId`와 `points`를 E2까지 그대로 전달한다. 포인트 서비스가 판단하는 값은 **현재 사용 가능한
+잔액**이다. 잔액 자체를 이벤트로 받아 승인하면 다른 주문이 먼저 사용한 금액을 놓칠 수 있다.
+
+주문을 수정할 수 있는 서비스라면 O17만으로 이전 시도와 새 시도를 구별할 수 없다. 새 시도 번호를 발급하고 이전 시도의 보상 완료 여부를 보존해야 한다. 같은 시도에 대한 늦은 이벤트로 새 주문을 닫는 일을
+막기 위해서다.
+
+>
+**근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · 재시도와 멱등 키](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+
+## 4. 주문이 멈췄을 때 마지막 기록에서 출발한다
+
+S7은 4개인데 M9에 사용 기록이 없다고 하자. 이 사실만으로 재고를 복원하면, 이미 전달 중이던 E2가 뒤늦게 처리돼 포인트까지 빠질 수 있다. 먼저 재고 차감 행과 E2 발행 기록을 함께 읽는다.
+
+- E2가 발행 대기라면 릴레이를 복구한다. 재고 차감을 다시 요청할 필요가 없다.
+- E2가 발행됐지만 포인트 처리 이력이 없으면 해당 소비 그룹의 처리 위치와 실패 기록을 조사한다.
+- 포인트 DB에 거절과 E3이 이미 있으면 잔액을 다시 평가하지 않는다. E3에서 재고 복원 기록과 E4로 이어지는 지점을 확인한다.
+- E4가 있는데 주문이 여전히 보상 중이면 주문 소비자의 처리 이력과 상태 변경이 함께 커밋됐는지 확인한다.
+
+조사 종료 기준은 대기열이 비는 시각이 아니다. 이 거절 사례에서는 O17이 취소되고 S7은 5개, M9는 600점이며 원본 차감에 연결된 복원이 정확히 한 건이어야 한다.
+
+>
+**근거** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

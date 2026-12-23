@@ -1,18 +1,59 @@
 # 주문 Saga의 처리 단계 정의
 
-실습의 성공 경로는 재고 차감, 포인트 차감, 주문 생성이다. 각 업무 변경은 해당 서비스의 로컬 트랜잭션에서
-커밋한다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
+재고 한 개가 줄었고 고객의 포인트도 빠져나갔다. 그런데 확정 주문을 찾을 수 없다. 주문을 다시 만들지, 포인트와 재고를 돌려줄지 정하려면 **마지막으로 확인한 결과와 그 뒤에 보낸 요청**을 알아야 한다.
+총수량과 잔액만으로는 그 사이에 다른 주문이 끼어들었는지 알 수 없다.
 
-## 1. 성공과 보상 명령을 짝짓는다
+## 1. 주문 한 건이 남기는 기록
 
-| 정방향      | 이미 커밋된 변경의 보상                                                            | 근거                                                                                                                                                                                                                                                                     |
-|-------------|------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 재고 차감   | 원본 재고 차감의 수량만 복원한다.                                                  | [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)      |
-| 포인트 차감 | 원본 차감을 참조해 포인트를 반환한다.                                              | [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)      |
-| 주문 생성   | 이 예에서는 최종 성공 단계다. 결과 미상이라면 같은 주문 ID로 생성 여부를 확인한다. | [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) |
+Saga는 각 서비스가 자기 데이터베이스에서 커밋한 거래를 이어 간다. 일시적으로 진행할 수 없으면 같은 단계를 재개할 수 있고, 업무상 진행이 불가능하면 앞서 반영한 효과를 보상한다. 이 실습에서는 조정자가 각
+단계의 결과를 받아 다음 명령을 선택한다.
 
-## 2. 중간 상태를 사용자와 공유한다
+회원 M9가 상품 S7 한 개를 1,000점으로 구매한다. 시작 재고는 5개, 잔액은 3,000점이다. 접수할 때 정한 주문 번호 O17은 실패해도 조회할 수 있다. 여기서 ‘주문 생성’은 마지막에 판매가 확정된
+주문을 `orders`에 쓰는 작업을 뜻한다. 그전까지 고객은 조정자의 접수 기록 `workflow`를 조회한다.
 
-재고 차감 후 포인트 결과 대기 중이면 주문은 진행 중이다. 취소가 결정돼도 보상이 완료되기까지 별도로 표시한다. 전체 주문 완료 사례와 나중에 들어오는 주문 취소 정책은 구분해 설계한다.
+| 조정자가 확인한 단계 | S7 가용 수량 | M9 잔액 | 외부 상태와 다음 행동       |
+|----------------------|-------------:|--------:|-----------------------------|
+| 접수 기록 저장       |            5 |   3,000 | `PENDING`, 재고 차감 요청   |
+| `O17:stock` 적용     |            4 |   3,000 | `PENDING`, 포인트 차감 요청 |
+| `O17:points` 적용    |            4 |   2,000 | `PENDING`, 주문 생성 요청   |
+| `O17:create` 적용    |            4 |   2,000 | `CONFIRMED`, 출고 허용      |
 
-> **공식 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)
+표는 다른 주문이 없는 정상 경로다. 재고와 포인트를 병렬로 차감하면 호출 대기는 짧아질 수 있지만, 재고가 없는 주문에서도 포인트가 먼저 빠질 수 있다. 이 예에서는 품절 상품에 대한 포인트 반환을 줄이기 위해
+재고부터 확인한다. 대신 포인트 응답을 기다리는 동안 판매 가능한 수량이 줄어든다.
+
+> **공식
+> 문서** [AWS · Saga의 순방향 복구와 보상](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+
+## 2. 어느 시점에 방향을 바꿀 수 있는가
+
+같은 요청을 잔액이 600점인 계정으로 실행한다고 하자. 재고는 4개가 됐지만 포인트 참가자는 차감을 거절하고 잔액을 유지한다. 조정자는 `COMPENSATING`을 기록하고 `O17:stock`에 대한 복원 명령
+`O17:restore`를 보낸다. 복원 성공을 확인해야 `CANCELED`가 된다. 차감되지 않은 1,000점을 반환하면 잔액이 1,600점이 되는 오류가 생긴다.
+
+| 확정된 실패                    | 보상이 필요한 작업          | 취소 완료의 증거                |
+|--------------------------------|-----------------------------|---------------------------------|
+| 재고 부족                      | 없음                        | 재고 거절 기록과 후속 명령 없음 |
+| 포인트 부족                    | 재고 복원                   | 원본 차감과 연결된 복원 한 건   |
+| 두 차감 후 최종 주문 생성 거절 | 포인트 반환, 이후 재고 복원 | 원본별 반환 한 건과 복원 한 건  |
+
+마지막 행은 주문 서비스가 생성 거절을 저장해 지연된 같은 요청도 거절하는 경우다. 이 실습에서는 고객 잔액부터 복구하도록 순서를 정했다. 재고를 먼저 판매 가능하게 만들어야 하는 정책이라면 순서가 달라질 수 있다.
+두 보상이 독립적이라면 병렬 실행도 가능하지만, 한쪽만 성공한 상태에서 남은 작업을 따로 관리해야 한다.
+
+![재고 거절은 바로 취소하고 포인트 거절은 재고만 복원한다. 최종 주문 생성이 거절되면 포인트를 반환한 뒤 재고를 복원한다.](image/27_compensation_scope.png)
+
+> **공식
+> 문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga의 순방향 복구와 보상](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
+
+## 3. 거절과 응답 유실을 구분하는 연습
+
+잔액 3,000점으로 돌아가 이번에는 포인트 서비스가 1,000점을 차감한 직후 응답만 끊긴다고 하자. 주문은 `PENDING`이고 포인트 단계의 관찰 결과는 `UNKNOWN`이다. 이 시점에 품절로 간주해 재고를
+복원하면 고객은 1,000점을 쓰고도 상품을 받지 못한다.
+
+1. 재시작한 워커는 `O17:points`로 참가자 처리 기록을 조회한다. 잔액이 2,000점이라는 사실만으로 O17의 차감을 입증할 수 없다.
+2. 같은 계정과 금액의 `APPLIED`가 확인되면 주문 생성으로 진행한다. `REJECTED`가 확인되면 위 표에서 포인트 부족 경로를 따른다.
+3. 조회가 비어 있고 이전 호출이 도착할 가능성이 있으면 동일한 키와 내용으로만 재시도한다. 확인이 계속 안 되면 자동 시도를 멈추고 그 단계에서 조사한다.
+
+주문 생성 성공까지 확인했다면 이 Saga는 종료된다. 고객이 다음 날 주문을 취소하는 경우에는 출고 여부를 확인하는 별도 절차가 필요하다. 이미 떠난 상품은 재고 숫자를 한 개 올리는 것만으로 창고에 돌아오지
+않는다.
+
+> **공식
+> 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

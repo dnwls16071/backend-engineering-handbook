@@ -1,14 +1,64 @@
 # Saga 오케스트레이션의 장단점
 
-오케스트레이션은 단계와 실패 분기를 한 곳에서 읽을 수 있게 하지만, 조정 상태와 복구 작업이 추가된다.
+주문 100건이 처리 중이라고 하자. 재고 차감 전인 주문 10건, 포인트 결과를 기다리는 주문 80건, 재고 복원을 기다리는 주문 10건이 섞여 있다. 모두 같은 상태로 기록해 두면 운영자는 어느 서비스부터
+확인할지 알기 어렵다. 오케스트레이션의 이점은 주문을 진행하는 데 사용한 기록으로 이 질문에 답할 수 있다는 데 있다.
 
-## 1. 중앙 상태가 해결하는 문제를 정한다
+## 1. 업무 판단이 한곳에 있을 때 얻는 것
 
-여러 참가자의 결과를 모아 하나의 결정을 내려야 할 때 상태 머신이 유용하다. 지연 단계, 시도 횟수, 보상 진행 상태를 같은 주문 ID로 조회하고, 재실행의 사유를 추적할 수 있게 남긴다.
+포인트 서비스가 느려졌을 때 다음 예시처럼 조정 기록을 집계한다. 숫자는 장애를 설명하기 위한 가정이다.
 
-## 2. 조정 장애가 진행을 멈추는 조건을 설계한다
+| 현재 단계        | 건수 | 가장 오래 대기한 시간 | 확인할 기록                            |
+|------------------|-----:|----------------------:|----------------------------------------|
+| 재고 차감 대기   |   10 |                   4초 | 발송 대기 명령과 재고 처리 이력        |
+| 포인트 결과 대기 |   80 |                  12분 | 전송 시각, 응답 유실 여부, 포인트 원장 |
+| 재고 복원 대기   |   10 |                  30분 | 원본 차감과 복원 명령 처리 결과        |
 
-여러 워커가 같은 Saga를 처리해도 상태 전이의 버전 조건을 검사하고 참가자 명령은 같은 작업 키를 유지한다. 하나의 논리적 조정 상태를 내구성 있게 보관하고, 인스턴스 재시작 시 이전 작업을 다시 맡을 수 있게
-한다.
+80건이 몰린 포인트 단계의 지연 원인을 찾는 동시에 30분 동안 풀리지 않은 재고도 조사할 수 있다. 오래된 복원 한 건이 한정판 마지막 상품을 묶고 있다면 주문 수가 적어도 먼저 처리할 이유가 있다. 단계별
+건수와 대기 시간에 업무 영향까지 연결하는 것이다.
 
-> **공식 문서** [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · InnoDB Statement Locks](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
+정책 변경도 이 기록을 기준으로 검토한다. 예컨대 5분이 지난 포인트 요청은 자동 차감 재시도 대신 결과 조회로 전환한다는 규칙을 한곳에 둘 수 있다. 이 5분은 예시 운영 기준이다. 그 시각에 참가자의 차감이
+자동으로 취소되는 것은 아니다.
+
+>
+**근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
+## 2. 진행 정보가 모여 있어도 원격 결과는 따로 확인한다
+
+조정 화면에 포인트 요청이 80건 밀렸다고 포인트 서버부터 증설하면 될까? 최근 명령 열 건을 표본으로 골라 전송 시각과 참가자 결과를 비교해 보자.
+
+- 명령은 쌓였는데 전송 기록이 없다면 워커가 명령을 읽고 있는지, 읽은 뒤 전송을 시작했는지 확인한다. 포인트 서버를 늘려도 호출 자체가 없으면 대기가 줄지 않는다.
+- 전송은 됐고 포인트 원장에도 성공이 많은데 주문 기록만 오래됐다면 응답 전달과 조정 DB 갱신 경로를 살핀다.
+- 참가자가 실제로 처리를 끝내지 못했다면 호출량과 처리 한도를 비교한다. 무제한 재시도는 복구 중인 참가자에 부하를 더한다.
+
+조정자가 멈추면 참가자 서버가 모두 정상이어도 새 명령이 나가지 않는다. 여러 워커를 두면 한 프로세스의 종료에 대응할 수 있지만 모든 워커가 같은 저장소에서 상태를 읽지 못하는 장애는 남는다. 이 예제는 조정
+기록을 읽을 수 없는 동안 새 결정을 내리지 않고 이미 전송된 명령의 결과를 참가자가 보관하도록 한다.
+
+>
+**근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+
+## 3. 워커를 두 개로 늘렸을 때 생기는 경쟁
+
+작업자 A가 O17의 포인트 결과를 확인하는 동안 응답 지연으로 작업을 맡기로 한 시간이 지났다. B가 같은 주문을 인계받았다. 둘 다 버전 7의 주문을 읽었다고 하자.
+
+| 시점 | 작업자 A                                   | 작업자 B                                   | 조정 DB                    |
+|------|--------------------------------------------|--------------------------------------------|----------------------------|
+| 1    | 포인트 결과 조회                           | 대기                                       | 버전 7, 결과 대기          |
+| 2    | 응답 지연                                  | 같은 작업 키로 거절 확인                   | 버전 7, 결과 대기          |
+| 3    | 여전히 대기                                | 버전 7 조건으로 거절 반영과 복원 명령 저장 | 버전 8, 보상 중            |
+| 4    | 뒤늦게 같은 거절을 받고 버전 7로 변경 시도 | 복원 결과 대기                             | 갱신된 행 0건, 버전 8 유지 |
+
+이 예제에서 A는 갱신이 실패하면 최신 상태를 읽고 이미 생성된 명령을 확인한다. 복원 명령을 하나 더 만들지 않는다. 다만 이 버전 검사는 주문 DB의 변경만 제한한다. 두 워커가 이미 포인트 서비스에 보낸 요청은
+사라지지 않으므로 참가자 쪽에서도 같은 업무 키를 판별한다.
+
+>
+**근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · 서비스 간 격리와 동시 변경](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+
+## 4. 조정자 복구 시험은 어디서 끝나는가
+
+포인트 처리 직후 워커를 중단하고 다른 워커가 맡게 한다. 이전 워커의 응답도 뒤늦게 도착시키고 주문 상태가 한 번만 바뀌는지 본다. 거절된 O17이라면 재고 차감 한 건과 복원 한 건이 연결돼 있어야 한다.
+
+대기가 풀렸다는 증거로 진행 건수만 보면 모든 주문을 취소한 실수도 정상으로 보일 수 있다. 예시의 최초 100건을 따로 추적해 확정·취소·미해결의 합이 100건인지 확인한 뒤, 각 주문의 종료 사유와 참가자 거래도
+맞춘다. 새로운 주문이 동시에 들어오는 환경에서는 전체 큐 길이와 이 100건의 복구율을 구분한다.
+
+>
+**근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

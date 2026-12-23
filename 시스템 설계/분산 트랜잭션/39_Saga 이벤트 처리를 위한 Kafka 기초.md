@@ -1,15 +1,69 @@
 # Saga 이벤트 처리를 위한 Kafka 기초
 
-Kafka는 이벤트를 토픽의 파티션에 기록한다. 각 서비스는 자체 consumer group으로 필요한 이벤트를 읽으며, 읽은 위치는 오프셋으로 관리한다.
+포인트 거절 이벤트 E3을 읽은 주문 서비스가 주문을 보상 중으로 바꿨다. 그런데 재고 서비스에는 E3을 읽은 흔적조차 없다. 두 서비스가 같은 소비자 그룹에 속한다면 재고 서비스가 뒤처진 것인지, 애초에 E3을
+받을 일이 없는지부터 구분해야 한다.
 
-## 1. 키와 파티션이 제공하는 순서 범위를 확인한다
+## 1. 파티션을 나눠 읽는 단위와 각자 읽어야 하는 단위
 
-한 토픽 안에서 동일 주문의 이벤트를 같은 파티션으로 보내려면 주문 ID를 키로 사용하고 파티션 매핑이 유지되게 한다. 순서 보장은 파티션 로그 안에 적용된다. 여러 토픽이나 변경된 파티션 매핑에서 도착 순서를
-전제로 삼지 않는다.
+Apache Kafka 4.2에서 일반적인 소비자 그룹 구독을 가정한다. 한 그룹 안에서 각 파티션은 한 시점에 한 소비자에게 할당된다. 같은 토픽을 구독하는 서로 다른 그룹은 독립적인 위치에서 읽을 수 있다.
 
-## 2. Kafka 내부의 보장과 DB 변경을 함께 설계한다
+| 토픽            | 예시 레코드                                       | 구독 그룹과 목적                                                         |
+|-----------------|---------------------------------------------------|--------------------------------------------------------------------------|
+| `orders`        | O17의 `OrderRequested`                            | `stock-deduct`가 재고를 차감한다.                                        |
+| `stock-results` | `StockDeducted`, `StockRejected`, `StockRestored` | `points-use`는 차감 성공을, `order-stock`은 거절과 복원 완료를 반영한다. |
+| `point-results` | `PointsDeducted`, `PointsRejected`                | `order-points`가 주문을 갱신하고 `stock-restore`가 거절 건을 복원한다.   |
 
-멱등 프로듀서는 구성 조건하에 프로듀서 재시도에 의한 로그 중복을 줄인다. Kafka 트랜잭션은 Kafka 출력과 Kafka 오프셋을 하나로 묶을 수 있다. 외부 DB 변경은 별도 경계이므로 이 예는 DB 로컬
-트랜잭션에 멱등 기록을 둔다.
+두 포인트 결과 소비자가 실수로 같은 그룹 이름을 쓰면 파티션을 나눠 갖는다. 주문 소비자가 담당한 파티션의 E3을 재고 소비자가 따로 처리할 것이라고 기대할 수 없다. 이때 그룹 지연이 0이어도 재고는 4개로 남을
+수 있다. 소비자가 맡은 **업무**와 등록한 그룹을 함께 점검한다.
 
-> **공식 문서** [Apache Kafka 4.2 · Introduction](https://kafka.apache.org/42/getting-started/introduction/) · [Apache Kafka 4.2 · Design](https://kafka.apache.org/42/design/design/) · [Apache Kafka 4.2 · Producer Configs](https://kafka.apache.org/42/configuration/producer-configs/) · [Apache Kafka 4.2 · Consumer Configs](https://kafka.apache.org/42/configuration/consumer-configs/) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+그룹을 분리한 뒤에는 각자 관심 없는 이벤트도 만난다. 예를 들어 `stock-restore`는 포인트 **성공**을 정상적으로 건너뛸 수 있다. 반면 처음 보는 스키마를 포인트 성공으로 간주하고 넘기면 복원 요청을
+잃을 수 있다. 지원하지 않는 스키마는 원본 위치를 기록해 격리하고, 정상적으로 건너뛴 건과 별도로 집계한다.
+
+>
+**근거** [Kafka 4.2 · 소비 위치와 그룹](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.2 · 키와 파티션](https://kafka.apache.org/42/getting-started/introduction/)
+
+## 2. 같은 주문 키로 해결되는 순서의 범위
+
+프로듀서가 O17을 같은 방식으로 직렬화하고 같은 토픽의 파티션 수와 키 매핑이 유지된다고 하자. O17의 두 레코드가 한 파티션에 기록되면 소비자는 그 로그에 쓰인 순서로 읽는다. 두 발행자가 업무상 순서를 뒤집어
+기록했다면 로그 역시 그 순서를 따른다.
+
+E3은 `point-results`에, 뒤따르는 복원 E4는 `stock-results`에 쓴다. 재고 소비자가 E3을 처리해서 E4를 만들었더라도 주문 서비스에서는 `order-stock`이 먼저 실행될 수 있다.
+**발생 순서와 한 서비스가 관찰한 순서가 달라지는 지점**이다. 두 토픽의 오프셋 숫자를 비교해 먼저 일어난 일을 판정할 수 없다.
+
+파티션 수를 늘리는 작업도 같은 관점에서 본다. 새 레코드가 다른 파티션에 배정될 수 있다면 남아 있는 이전 파티션의 처리와 겹친다. 같은 주문에 허용되는 전이를 검사하고, 순번 공백이 생기면 누락된 이벤트를 조사할
+방법을 준비한다.
+
+>
+**근거** [Kafka 4.2 · 키와 파티션](https://kafka.apache.org/42/getting-started/introduction/) · [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html)
+
+## 3. 읽은 위치가 처리 완료 위치보다 앞설 때
+
+아래는 한 파티션에 연속된 오프셋 80, 81, 82가 있는 예다. 자동 커밋은 끄고 애플리케이션이 DB 처리를 마친 뒤 다음에 읽을 위치를 커밋한다. `poll`이 세 레코드를 모두 반환한 직후 소비자의 현재
+위치는 83일 수 있다. 이 숫자만으로 80의 재고 차감이 끝났는지 알 수는 없다.
+
+| 시점 | 80 | 81 | 82 | 안전하게 저장할 다음 위치 |
+|---|---|---|---|---|
+| 읽은 직후 | 진행 중 | 진행 중 | 진행 중 | 80 |
+| 뒤의 두 작업부터 완료 | 진행 중 | 완료 | 완료 | 80 |
+| 80도 DB 커밋 | 완료 | 완료 | 완료 | 83 |
+
+둘째 행에서 83을 커밋하고 프로세스가 종료되면 다음 소비자는 미완료인 80을 지나칠 수 있다. 반대로 80을 유지한 채 재시작하면 81과 82도 다시 읽을 수 있다. 이때 이미 반영한 두 행은 처리 이력으로
+구별한다. 파티션 안에 순차 의존성이 있다면 오프셋 관리만으로는 부족하다. 실행 자체도 순서대로 진행하거나 같은 업무 키의 작업을 직렬화한다.
+
+실제로는 오프셋이 연속되지 않을 수 있다. 표의 숫자를 단순히 처리 건수로 계산하지 말고 반환받은 레코드와 파티션별 다음 위치를 사용한다. 재할당 이후에는 이전 워커의 늦은 DB 쓰기도 중복 검사 대상이다.
+
+![오프셋 81, 82를 먼저 처리해도 80이 미완료이면 커밋할 위치는 80이다. 세 건 모두 완료한 뒤 83을 커밋한다.](image/39_partition_progress.png)
+
+>
+**근거** [Kafka 4.2 · 소비 위치와 그룹](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.2 · 소비자 설정](https://kafka.apache.org/42/configuration/consumer-configs/)
+
+## 4. 프로듀서 재시도와 소비자 재실행
+
+멱등 프로듀서는 설정 조건을 만족하면 전송 재시도로 같은 배치가 로그에 중복 기록되는 문제를 다룬다. 아웃박스 릴레이가 다시 시작해 E1을 새 전송으로 요청한 경우에는 서로 다른 두 오프셋에 같은 이벤트가 나타날 수
+있다.
+
+Kafka 트랜잭션으로 출력 레코드와 소비 오프셋을 함께 커밋하는 구성도 가능하다. 이때 중단된 트랜잭션의 출력을 읽지 않으려는 후속 소비자는 `read_committed`를 사용한다. 우리 예제에서 재고는 별도
+MySQL DB에 있다. 재고 커밋 직후 종료됐을 때 다시 실행되는 단위를 [41편](41_재고%20서비스의%20주문%20이벤트%20처리.md)의 DB 트랜잭션으로 좁히는 이유다.
+
+>
+**근거** [Kafka 4.2 · 전달 보장](https://kafka.apache.org/42/design/design/) · [Kafka 4.2 · 프로듀서 멱등성](https://kafka.apache.org/42/configuration/producer-configs/)

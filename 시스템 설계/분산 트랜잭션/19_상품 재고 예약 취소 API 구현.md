@@ -1,12 +1,26 @@
 # 상품 재고 예약 취소 API 구현
 
-Cancel은 TRIED의 재고를 복원하고, Try 기록이 없는 경우에는 아직 확보하지 않은 재고를 건드리지 않으면서 취소 기록을
-남긴다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+O17의 포인트가 부족해 주문이 취소됐다. 재고 Try가 성공했는지, 도중에 지연됐는지 조정자는 아직 모른다. 재고 서비스에 전달할 Cancel은 두 경우 모두 같은 키와 상품, 수량을 갖는다. 하지만 첫 경우에는
+수량을 한 개 돌려줘야 하고 두 번째 경우에는 하나도 늘리면 안 된다.
 
-## 1. 빈 취소와 정상 취소를 한 키로 직렬화한다
+## 1. 분기가 없을 때도 취소 사실을 남긴다
 
-아래 프로시저는 `product_stock`과 `product_branch` 테이블로 구성한 상품 예약 스키마를 사용한다. Cancel이 먼저 도착하면 CANCELED를 만들고, 같은 키로 다른 상품·수량을 요청하면
-충돌로 처리한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+Try가 아직 도착하지 않은 상황을 빈 취소라고 부른다. 취소 요청을 무시하면 나중에 도착한 Try가 예약을 만들 수 있다. 반대로 항상 요청 수량을 돌려주면 예약한 적 없는 한 개가 재고에 더해진다. 이 예에서는
+분기가 없을 때 `CANCELED`만 저장해 두 문제를 함께 피한다.
+
+| 두 요청이 처리된 순서    | 첫 처리 직후 가용 / 예약 | 두 번째 처리 직후 | 최종 분기 |
+|--------------------------|-------------------------:|------------------:|-----------|
+| Try 후 Cancel            |                    4 / 1 |             5 / 0 | CANCELED  |
+| Cancel 후 Try            |                    5 / 0 |             5 / 0 | CANCELED  |
+| 빈 Cancel 후 중복 Cancel |                    5 / 0 |             5 / 0 | CANCELED  |
+
+각 행은 재고 5개에서 따로 시작한다. 둘이 동시에 도착할 때도 첫 트랜잭션이 커밋하거나 롤백한 뒤 다른 요청이 같은 분기의 상태를 다시 판단해야 한다.
+
+> **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
+
+## 2. 취소 표시와 수량 반환을 한 번에 처리한다
+
+MySQL 8.4의 16편 상품 테이블을 재사용한다. 새 실습 DB에서는 아래 준비 단계를 먼저 실행한다. 호출 시 외부 트랜잭션은 열지 않는다.
 
 <details markdown="1">
 <summary>빈 실습 스키마에서 상품 재고와 예약 테이블 만들기</summary>
@@ -81,7 +95,42 @@ END//
 DELIMITER ;
 ```
 
-취소 기록은 적어도 늦은 호출과 재시도가 도착할 수 있는 기간 동안 보존한다. 확정 뒤 환원이 필요하다면 이 Cancel과 별도의 업무 반환 계약으로
-처리한다. [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+기존 분기를 발견했을 때 바로 `CANCELED`로 덮어쓰면 직전 상태가 예약인지 확정인지 판별할 수 없다. 중복 키 경로에서는 원래 상태를 보존한다. 잠근 행의 상품·수량을 비교한 다음 `TRIED`일 때만 수량을
+움직인다. `REJECTED`는 이미 예약이 거절됐으므로 상태만 바꾼다. `CONFIRMED`는 충돌로 남긴다.
 
-> **공식 문서** [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [AWS · Making Retries Safe with Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · Compensating Transaction](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+>
+**근거** [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html)
+
+## 3. 취소 직후 응답이 사라진 상황을 재현한다
+
+새 스키마에서 16편의 `product_try`와 위 `product_cancel`을 함께 설치한다. 아래 호출은 O17에는 빈 취소, O18에는 실제 자원 반환을 수행한다.
+
+```sql
+INSERT INTO product_stock VALUES (7, 5, 0);
+CALL product_cancel('O17:stock', 7, 1);
+CALL product_try('O17:stock', 7, 1);
+SELECT available, reserved FROM product_stock WHERE product_id = 7;
+
+CALL product_try('O18:stock', 7, 2);
+CALL product_cancel('O18:stock', 7, 2);
+CALL product_cancel('O18:stock', 7, 2);
+SELECT available, reserved FROM product_stock WHERE product_id = 7;
+SELECT branch_id, phase FROM product_branch ORDER BY branch_id;
+```
+
+O17의 늦은 Try는 `CANCELED`를 반환하고 첫 조회는 5 / 0이다. O18의 예약으로 3 / 2가 된 뒤 첫 취소가 5 / 0을 복원한다. 첫 취소 응답을 잃어 다시 보낸 두 번째 취소 뒤에도 5 /
+0이다. 마지막 조회에서 두 분기 모두 `CANCELED`여야 한다.
+
+>
+**근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
+
+## 4. 오래된 취소 표시를 언제 지울 수 있을까?
+
+예를 들어 온라인 호출은 30초 동안만 재시도하지만 장애 큐에 있던 요청을 운영자가 다음 날 다시 보낼 수 있다고 하자. 취소 기록을 한 시간 뒤에 지우면 다음 날의 지연 Try는 이 시스템에서 새 예약처럼 보인다.
+키를 보존할 기간은 자동 재시도뿐 아니라 수동 재전송, 오래된 큐 복구 경로까지 포함해 결정한다.
+
+재전송 가능 기한을 제한할 수 없다면 만료 시간만 믿고 취소 흔적을 버리지 않는다. 늦은 요청을 거절할 수 있는 별도 주문 이력이나 장기 보관한 분기 키를 확인하게 한다. 보관 정책을 바꿀 때는 가장 오래된 재전송
+경로에서 취소된 키를 다시 보내 재고가 그대로인지 시험한다.
+
+>
+**근거** [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)

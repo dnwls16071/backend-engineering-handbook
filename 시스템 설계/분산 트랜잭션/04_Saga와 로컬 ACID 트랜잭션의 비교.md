@@ -1,19 +1,59 @@
 # Saga와 로컬 ACID 트랜잭션의 비교
 
-비교 단위는 로컬 DB 트랜잭션과 여러 서비스에 걸친 Saga 전체다. Saga의 각 단계에는 로컬 ACID 트랜잭션을 사용할 수
-있다. [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
+같은 주문을 한 DB에서 처리하는 경우와 세 서비스에 나눠 처리하는 경우를 비교해 보자. 상품 S7이 한 개 남았고 O17을 접수한 고객의 잔액은 600점이다. 이 상품을 사려면 1,000점이 필요하다. 두 설계
+모두 결국 O17을 거절하고 재고 한 개를 남길 수 있지만, 그 사이 다른 고객이 마지막 한 개를 살 수 있는지는 달라진다.
 
-## 1. 업무 전체와 한 DB에서의 보장을 비교한다
+## 1. 포인트 부족이 드러나는 순간
 
-| 속성   | 로컬 DB 범위                                   | Saga 업무 범위                                               | 근거                                                                                                                                                                                                                    |
-|--------|------------------------------------------------|--------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 원자성 | 한 트랜잭션의 로컬 변경을 커밋하거나 롤백한다. | 나뉜 단계의 커밋을 완료하거나 이미 완료한 변경을 보상한다.   | [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)                                 |
-| 일관성 | 해당 DB와 업무 코드가 걸어 둔 제약을 검사한다. | 서비스 간 제약은 예약·전이·대사로 관리한다.                  | [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/)                                               |
-| 격리성 | DB의 격리 수준과 읽기 방식에 따른다.           | 중간 결과를 다른 요청이 관찰할 수 있어 업무 격리가 필요하다. | [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)                                 |
-| 지속성 | 커밋한 변경은 DB의 지속성 보장에 따른다.       | 단계 결과와 재개에 필요한 진행 기록을 내구성 있게 저장한다.  | [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Gray·Lamport · Consensus on Transaction Commit](https://arxiv.org/pdf/cs/0408036) |
+### 한 DB에서 주문과 두 차감을 묶은 경우
 
-## 2. 사용자가 보는 결과를 명시한다
+이 예제는 재고를 조건부로 한 개 줄이고 포인트를 검사한다. 같은 트랜잭션에서 잔액 부족을 확인한 애플리케이션은 트랜잭션 전체를 롤백한다. 이때 주문 생성과 재고 감소가 함께 취소된다. 거절 이력을 보존해야 한다면
+롤백으로 사라질 기록을 어디에 별도로 남길지도 결정해야 한다.
 
-주문 요청을 접수한 응답과 주문 자체가 확정된 응답을 구분한다. 진행 중과 보상 중 상태를 제공하고, 서비스 간 불변식은 중간 상태와 완료 상태를 별도로 검증한다.
+다른 주문 O18이 동시에 재고를 요청하면 같은 상품 갱신을 기다릴 수 있다. 여기서는 미커밋 변경을 읽지 않고 동일 행의 갱신이 직렬화되는 조건을 가정한다. O17이 롤백한 후 O18이 재고 조건을 다시 확인하면
+한 개가 남아 있다. 실제 대기, 충돌, 재시도 방식은 선택한 격리 수준과 쓰기 방식에 따라 달라진다.
 
-> **공식 문서** [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Apache Seata 2.4 · TCC Mode](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)
+### 서비스마다 로컬 트랜잭션이 끝나는 경우
+
+재고 서비스가 O17의 차감을 커밋한 시점에 가용 재고는 0개다. 포인트 서비스의 판단을 기다리는 중에 O18이 재고를 요청하면 품절로 거절될 수 있다. 나중에 O17의 포인트 부족을 확인하고 한 개를 복원해도
+O18에 보낸 거절 응답까지 사라지지는 않는다.
+
+따라서 ‘마지막 재고가 다른 주문 때문에 잠시 보이지 않아도 되는가’는 고객 정책에 속한다. 품절 알림을 원하는 고객에게 다시 알려 줄 수는 있지만, 거절된 O18을 동의 없이 확정하는 것은 별개의 문제다.
+
+>
+**근거** [Microsoft · ACID와 서비스 경계](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+
+## 2. ACID 각 속성의 적용 범위
+
+Saga를 구성하는 각 서비스도 로컬 ACID 트랜잭션을 사용할 수 있다. 여기서 비교할 대상은 한 서비스가 소유한 변경과 서비스들을 거쳐 완성되는 주문 전체다.
+
+| 속성   | 한 DB의 트랜잭션                                         | O17의 Saga                                                                              |
+|--------|----------------------------------------------------------|-----------------------------------------------------------------------------------------|
+| 원자성 | 묶인 변경은 함께 반영되거나 함께 취소된다.               | 재고 차감과 복원은 각각 커밋된다. 두 이력이 모두 남을 수 있다.                          |
+| 일관성 | DB 제약과 업무 코드가 수량 음수 금지 등의 규칙을 지킨다. | 재고 서비스가 수량을 지키고 주문 서비스는 필요한 차감이 확인된 주문만 확정한다.         |
+| 격리성 | 다른 트랜잭션과의 상호작용은 격리 수준에 따른다.         | 단계 간의 커밋 결과가 O18에 보인다. 진행 중인 주문의 변경 허용 범위를 따로 정한다.      |
+| 지속성 | 커밋된 변경은 DB의 복구 대상이다.                        | 각 DB가 살아나도 다음에 할 일을 잃으면 주문이 멈춘다. 실행 단계와 명령 기록도 저장한다. |
+
+### 중간 상태와 완료 상태에 다른 조건을 건다
+
+`PENDING`일 때 재고 차감 한 건과 포인트 차감 0건은 허용한다. 같은 조합으로 `CONFIRMED`가 됐다면 주문 확정 조건을 위반했다. `COMPENSATING`에서는 차감과 복원의 건수가 일시적으로 다를
+수 있지만 `CANCELED`에서 원래 차감이 남아 있다면 이에 대응하는 복원도 있어야 한다.
+
+이 조건을 검사할 때는 전체 재고가 원래 값으로 돌아왔는지보다 O17의 차감량과 복원량을 비교한다. 복원 직후 O18이 구매에 성공하면 전체 재고는 다시 0개다.
+
+>
+**근거** [Microsoft · ACID와 서비스 경계](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+
+## 3. 장애를 넣어 보면 무엇을 더 저장해야 하는가
+
+재고 갱신 직후 프로세스를 종료하고 실행을 복구하는 시험을 설계한다. 로컬 방식에서는 트랜잭션을 커밋하기 전과 커밋한 뒤 응답하기 전을 구분한다. 커밋 후 응답만 유실된 경우에는 요청자가 결과를 모르므로 접수 키로
+기존 주문을 확인한다. 한 DB를 쓴다고 통신 실패까지 사라지지는 않는다.
+
+Saga에서는 재고 커밋 뒤 주문 서비스에 성공을 알리기 전에 멈춘다. 주문 서비스는 저장한 재고 작업 키로 결과를 복구하고 포인트 단계로 진행한다. 거절 뒤 복원이 지연되면 주문 조회에는 보상 중임을 표시한다.
+재고 복원 기록을 확인한 뒤에야 취소를 알린다.
+
+한 DB에서 짧게 끝낼 수 있는 작업을 여러 커밋으로 나누면 O18에 노출되는 중간 상태, 결과 확인, 보상, 대사까지 설계할 일이 늘어난다. 서비스의 데이터 소유권을 분리해서 얻는 이점이 그 비용을 감당할 만한지
+먼저 따져야 한다.
+
+>
+**근거** [Microsoft · Saga 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)

@@ -1,15 +1,57 @@
 # Saga 코레오그래피의 장단점
 
-코레오그래피에서 각 참가자는 필요한 이벤트에 독립적으로 반응한다. 전체 흐름이 여러 구독과 이벤트 계약에 분산되므로 운영 시각에서 경로를 복원할 수 있어야 한다.
+‘구매 확정 내역을 고객 앱에 보여 달라’는 요청과 ‘사기 심사를 통과한 주문만 확정해 달라’는 요청이 들어왔다. 두 기능 모두 주문 이벤트를 구독할 수 있다. 기존 주문 처리 규칙을 그대로 유지할 수 있는 쪽은
+어느 쪽일까?
 
-## 1. 단순한 이벤트 관계에서 얻는 이점
+## 1. 독립적인 구독자를 추가하기 쉬운 이유
 
-기존 이벤트에 독립 조회 모델이나 알림 소비자를 추가하는 경우, 발행 서비스에 새 호출 순서를 넣을 필요가 줄어든다. 같은 이벤트가 예약과 같은 필수 단계를 시작하는지, 알림 같은 부수 효과만 만드는지는 계약에서
-구별한다.
+주문 O17은 재고 한 개와 1,000점 사용을 확인한 뒤 `CONFIRMED`가 된다. 주문 서비스가 확정 사실을 이미 발행하고 있고 이벤트에 조회 화면에 필요한 주문 번호, 확정 시각, 구매 금액이 들어 있다고
+가정한다.
 
-## 2. 흐름 추적이 어려워지는 지점을 찾는다
+앱의 구매 내역 서비스는 이 사실을 구독해 고객별 조회 데이터를 만들 수 있다. 주문 서비스가 새 서비스의 주소를 알아내 호출 순서에 넣을 필요가 없다. 조회 서비스가 잠시 중단됐다면 고객에게 보이는 내역이 늦어져도
+원본 주문의 확정은 유지한다. 재개한 소비자가 밀린 이벤트를 따라잡을 수 있도록 이벤트가 보존되어 있어야 한다.
 
-이벤트 그래프에 순환이나 여러 종료 분기가 생기면 서비스별 조각만으로 전체 진행 상태를 복원하기 어렵다. 이벤트 버전, 소유자, 기간별 미완료 Saga 수, 보상 진행 상황을 기록한다. 조정이 필요한 분기가 많다면
-명시적 조정 모델을 비교한다.
+### 신규 구독자는 과거 주문을 어디서 얻을까
 
-> **공식 문서** [AWS · Saga Choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · Saga Orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+오늘부터 이벤트를 구독했는데 사용자가 지난달 주문까지 보고 싶어 한다고 하자. 지난달 이벤트가 남아 있지 않다면 신규 구독만으로는 화면을 채울 수 없다. 이 예제에서는 기존 주문을 따로 읽어 초기 데이터를 만들고,
+그동안 들어온 변경도 이어서 적용한다. 초기 적재가 새 상태를 덮지 않도록 주문별 버전을 비교한다.
+
+예를 들어 취소를 반영한 버전 8이 조회 서비스에 먼저 도착했다. 조금 뒤 초기 적재 작업이 복사한 버전 7의 확정 기록이 도착하더라도 그대로 덮어쓰지 않는다. 이 방법은 버전별로 필요한 **전체 조회 상태**를
+받는 예다. 증감량만 받는다면 중간에 빠진 변경까지 복원해야 한다.
+
+>
+**근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 서비스 간 격리와 동시 변경](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
+
+## 2. 필수 심사가 추가되면 의존관계가 달라진다
+
+새 심사 서비스도 주문 확정 이벤트를 받아 처리하도록 만들면 주문 확정 뒤에야 심사 거절을 알게 된다. 배송 서비스까지 같은 이벤트를 구독한다면 거절 전에 상품이 출고될 수 있다. 업무 요구는 확정 전에 거절할 수
+있어야 한다는 것이다.
+
+| 변경안                    | 확정 전에 기다리는 사실              | 얻는 점                           | 새로 처리할 실패                                    |
+|---------------------------|--------------------------------------|-----------------------------------|-----------------------------------------------------|
+| 심사 후 재고 차감         | 심사 통과 후 재고·포인트 성공        | 거절된 주문은 재고를 쓰지 않는다. | 심사를 기다리는 사이 품절될 수 있다.                |
+| 재고 차감 뒤 심사         | 재고 성공 후 심사 통과, 포인트 성공  | 심사 중 한 개를 확보한다.         | 심사 거절 시 복원이 필요하다.                       |
+| 심사와 재고를 동시에 시작 | 두 결과를 모두 확인한 뒤 포인트 성공 | 두 작업을 겹쳐 실행할 수 있다.    | 한쪽이 먼저 거절되고 다른 쪽이 늦게 성공할 수 있다. |
+
+병렬 방식에서 심사 거절만 보고 O17을 취소 완료로 닫았는데 나중에 재고가 5개에서 4개로 줄었다면 누가 그 한 개를 돌려줄까? 거절 이후에도 진행 중인 차감을 추적하고 성공이 확인되면 복원하는 주체가 필요하다.
+여러 결과를 종합해야 하는 단계가 늘어날수록 이 판단을 한곳에 모으는 방안도 비교한다.
+
+>
+**근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+
+## 3. 서비스가 각각 정상이어도 흐름이 멈출 수 있다
+
+심사 팀은 재고를 확보한 주문만 심사하려고 `StockDeducted`를 기다린다. 재고 팀은 불필요한 차감을 줄이려고 `ReviewPassed`를 기다린다. 두 팀이 각자 합리적인 변경을 배포했지만 이제 주문 접수
+뒤 첫 사건을 만드는 서비스가 없다. 소비자 오류가 없고 대기열이 비어 있어도 O17은 `PENDING`에 머문다.
+
+1. 주문 접수 이후 가장 오래 멈춘 주문을 찾아 마지막으로 발행된 사건과 각 구독자의 시작 조건을 적는다.
+2. 어느 쪽도 시작할 수 없다면 승인된 업무 순서를 다시 정한다. 예를 들어 심사가 주문 접수를 직접 구독하고 재고가 심사 통과를 기다리도록 바꾼다.
+3. 중단 기간에 들어온 주문 가운데 아직 심사 기록이 없는 건을 골라 원래 요청 키로 재개한다. 이미 심사 중인 건과 완료된 건을 구별한다.
+
+### 변경 전후를 한 주문으로 검증한다
+
+독립 구독자를 중지한 테스트에서는 주문이 확정되고 조회 내역만 늦어져야 한다. 필수 심사 서비스를 중지한 테스트에서는 심사 결과 없이 확정되는 주문이 없어야 한다. 같은 이벤트 기반 설계에서도 어느 지연을 허용할지는
+구독자의 업무 책임에 달려 있다.
+
+>
+**근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
