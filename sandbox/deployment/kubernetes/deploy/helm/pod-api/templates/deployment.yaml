@@ -1,6 +1,3 @@
-{ { - if not (has .Values.slot (list "blue" "green")) } }
-  { { - fail "slot must be blue or green" } }
-  { { - end } }
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -20,7 +17,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: api
-          image: "{{ required "image.repository is required" .Values.image.repository }}@{{ required "image.digest is required" .Values.image.digest }}"
+          image: '{{ required "image.repository is required" .Values.image.repository }}@{{ required "image.digest is required" .Values.image.digest }}'
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
