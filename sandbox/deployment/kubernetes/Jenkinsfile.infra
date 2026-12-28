@@ -1,0 +1,180 @@
+// main 폴링은 이 Job만 담당한다. 같은 커밋에 인프라와 앱이 섞이면 승인까지 앱도 보류한다.
+def classify(String paths) {
+    def files = paths.readLines()
+    if (files.any { it.startsWith('.terraform-config/bootstrap-module/') || it.startsWith('.jenkins/') }) {
+        return 'BOOTSTRAP'
+    }
+    if (files.any { it.startsWith('.terraform-config/kubernetes-module/') ||
+                    it in ['Jenkinsfile.infra', '.aws/kube_config/bootstrap.yaml'] }) {
+        return 'PLAN'
+    }
+    if (files.any { it.startsWith('src/') || it.startsWith('deploy/') || it.startsWith('gradle/') ||
+                    it in ['Dockerfile', '.dockerignore', 'Jenkinsfile', 'gradlew', 'gradle.properties',
+                           'build.gradle.kts', 'settings.gradle.kts'] }) {
+        return 'DEPLOY'
+    }
+    return 'SKIP'
+}
+
+def changeInfrastructure(String action) {
+    sh '''#!/bin/bash
+        set -euo pipefail
+        umask 077
+        account=$(aws sts get-caller-identity --query Account --output text)
+        test "$ECR_REPOSITORY" = "$account.dkr.ecr.$AWS_REGION.amazonaws.com/$EKS_CLUSTER"
+        aws s3 cp "s3://$TF_STATE_BUCKET/dev/infra.tfvars.json" inputs.tfvars.json --only-show-errors
+        jq -e --arg account "$account" '.personal_account_id == $account' inputs.tfvars.json >/dev/null
+        echo "allowed_account_ids = [\\"$account\\"]" > dev.tfbackend
+        terraform init -input=false -lockfile=readonly -backend-config="bucket=$TF_STATE_BUCKET" -backend-config=dev.tfbackend
+        terraform validate
+        args=()
+        if [[ "$ACTION" == DESTROY ]]; then args+=(-destroy); fi
+        terraform plan -input=false -lock-timeout=2m -var-file=inputs.tfvars.json -out=dev.tfplan "${args[@]}"
+        if [[ "$ACTION" == APPLY ]]; then
+            terraform show -json dev.tfplan | jq -e 'all(.resource_changes[]?; .change.actions | index("delete") == null)' >/dev/null ||
+                { echo "APPLY cannot delete or replace resources"; exit 1; }
+        fi
+    '''
+    if (action == 'PLAN') {
+        return
+    }
+    timeout(time: 15, unit: 'MINUTES') {
+        input message: "personal / ap-northeast-2 / kubernetes-lab · ${action} · ${env.GIT_COMMIT} " +
+            (action == 'DESTROY' ? 'EKS, 실습 데이터와 ECR 이미지 전체를 삭제합니다.' : '저장된 계획을 적용하고 앱을 배포합니다.'),
+            ok: action, submitter: 'admin'
+    }
+    sh 'aws s3 rm "s3://$TF_STATE_BUCKET/dev/ready" --only-show-errors'
+    if (action == 'DESTROY') {
+        // CSI가 살아 있을 때 실습 PVC와 실제 EBS 볼륨의 삭제를 먼저 확인한다.
+        sh '''#!/bin/bash
+            set -euo pipefail
+            deletes_cluster=$(terraform show -json dev.tfplan | jq 'any(.resource_changes[]?; .address == "aws_eks_cluster.lab" and (.change.actions | index("delete")))')
+            [[ "$deletes_cluster" == true ]] || exit 0
+            aws eks update-kubeconfig --name "$EKS_CLUSTER" --alias "$EKS_CLUSTER" --kubeconfig "$KUBECONFIG" >/dev/null
+            pv=$(kubectl -n boot-lab get pvc kubernetes-lab-data --ignore-not-found -o jsonpath='{.spec.volumeName}')
+            if [[ -n "$pv" ]]; then
+                volume=$(kubectl get pv "$pv" -o jsonpath='{.spec.csi.volumeHandle}')
+                [[ "$volume" == vol-* ]]
+            fi
+            kubectl delete namespace boot-lab boot-delivery boot-helm --ignore-not-found --timeout=5m
+            if [[ -n "$pv" ]]; then
+                remaining=$(kubectl get pv "$pv" --ignore-not-found -o name)
+                if [[ -n "$remaining" ]]; then
+                    kubectl wait --for=delete "pv/$pv" --timeout=5m
+                fi
+                aws ec2 wait volume-deleted --volume-ids "$volume"
+            fi
+            # 중단된 삭제를 재시도할 때 PVC가 없어도 남은 PV를 놓치지 않는다.
+            kubectl get pv -o json | jq -e '.items | length == 0' >/dev/null ||
+                { echo "Check remaining persistent volumes before destroying EKS"; exit 1; }
+        '''
+    }
+    sh 'terraform apply -input=false -lock-timeout=2m dev.tfplan'
+    if (action == 'APPLY') {
+        sh '''#!/bin/bash
+            set -euo pipefail
+            aws eks wait cluster-active --name "$EKS_CLUSTER"
+            aws eks update-kubeconfig --name "$EKS_CLUSTER" --alias "$EKS_CLUSTER" --kubeconfig "$KUBECONFIG" >/dev/null
+            kubectl wait --for=condition=Ready nodes --all --timeout=5m
+            kubectl apply -f ../../.aws/kube_config/bootstrap.yaml
+            kubectl -n kube-system rollout status deployment/ebs-csi-controller --timeout=5m
+            kubectl -n kube-system rollout status deployment/metrics-server --timeout=5m
+            printf '%s' "$INFRA_REV" | aws s3 cp - "s3://$TF_STATE_BUCKET/dev/ready" --only-show-errors
+        '''
+    }
+}
+
+pipeline {
+    agent { label 'infra' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 100, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '15'))
+    }
+    triggers { pollSCM('H/5 * * * *') }
+    parameters {
+        choice(name: 'ACTION', choices: ['PLAN', 'APPLY', 'DESTROY'], description: '기본은 계획 조회. 변경과 삭제는 직접 실행 후 승인합니다.')
+        choice(name: 'DEPLOY_TOOL', choices: ['KUSTOMIZE', 'HELM'], description: 'APPLY 성공 후 배포할 도구')
+    }
+    environment {
+        PROJECT = 'sandbox/deployment/kubernetes'
+        TF_IN_AUTOMATION = '1'
+    }
+    stages {
+        stage('Identify infrastructure') {
+            steps {
+                script {
+                    env.INFRA_REV = sh(returnStdout: true, script: '''#!/bin/bash
+                        set -euo pipefail
+                        cd "$PROJECT"
+                        git ls-tree HEAD .terraform-config/bootstrap-module .jenkins .terraform-config/kubernetes-module .aws/kube_config/bootstrap.yaml Jenkinsfile.infra | git hash-object --stdin
+                    ''').trim()
+                }
+            }
+        }
+        stage('Detect changes') {
+            when { triggeredBy 'SCMTrigger' }
+            steps {
+                script {
+                    env.ROUTE = env.GIT_PREVIOUS_COMMIT ? classify(sh(returnStdout: true, script: '''
+                        git diff --no-renames --name-only --relative="$PROJECT/" "$GIT_PREVIOUS_COMMIT" "$GIT_COMMIT" -- "$PROJECT/"
+                    ''')) : 'PLAN'
+                    echo "SCM → ${env.ROUTE}"
+                    if (env.ROUTE == 'BOOTSTRAP') {
+                        echo 'personal로 bootstrap-module 변경을 검토하고 반영한 뒤 APPLY를 실행하세요.'
+                    }
+                }
+            }
+        }
+        stage('Manual request') {
+            when { triggeredBy 'UserIdCause' }
+            steps {
+                script {
+                    if (!env.ROUTE) {
+                        env.ROUTE = params.ACTION ?: 'PLAN'
+                    }
+                }
+            }
+        }
+        stage('Terraform & cluster bootstrap') {
+            when { expression { env.ROUTE in ['PLAN', 'APPLY', 'DESTROY'] } }
+            steps {
+                dir("${env.PROJECT}/.terraform-config/kubernetes-module") {
+                    script {
+                        env.KUBECONFIG = "${pwd(tmp: true)}/kubeconfig"
+                        lock(resource: 'kubernetes-lab-dev') {
+                            try {
+                                withEnv(["ACTION=${env.ROUTE}"]) {
+                                    changeInfrastructure(env.ROUTE)
+                                }
+                            } finally {
+                                sh 'rm -f dev.tfbackend inputs.tfvars.json dev.tfplan "$KUBECONFIG"'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        stage('Deploy application') {
+            when { expression { env.ROUTE in ['DEPLOY', 'APPLY'] } }
+            steps {
+                script {
+                    def ready = sh(returnStdout: true, script: '''
+                        aws s3 cp "s3://$TF_STATE_BUCKET/dev/ready" - --only-show-errors || {
+                            echo 'dev/ready 확인 실패. APPLY 성공 여부와 S3 읽기 권한을 확인하세요.' >&2
+                            exit 1
+                        }
+                    ''').trim()
+                    if (ready != env.INFRA_REV) {
+                        error('현재 인프라 구성이 적용되지 않았습니다. APPLY 후 배포하세요.')
+                    }
+                    build job: 'kubernetes-deploy', wait: true, propagate: true, parameters: [
+                        string(name: 'EXPECTED_COMMIT', value: env.GIT_COMMIT),
+                        string(name: 'DEPLOY_TOOL', value: params.DEPLOY_TOOL ?: 'KUSTOMIZE'),
+                        booleanParam(name: 'TEST_ROLLBACK', value: false)
+                    ]
+                }
+            }
+        }
+    }
+}

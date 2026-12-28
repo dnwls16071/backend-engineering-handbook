@@ -1,6 +1,6 @@
 variable "personal_account_id" {
   type        = string
-  description = "Verified personal AWS account ID. Set only in the ignored terraform.tfvars."
+  description = "Personal account ID from the bootstrap S3 inputs."
   sensitive   = true
   validation {
     condition     = can(regex("^[0-9]{12}$", var.personal_account_id))
@@ -16,3 +16,11 @@ variable "operator_cidr" {
     error_message = "Only a single IPv4 /32 is permitted."
   }
 }
+
+variable "operator_arn" { type = string }
+variable "subnet_ids" { type = map(string) }
+variable "api_sg" { type = string }
+variable "deploy_role" { type = string }
+variable "cluster_role" { type = string }
+variable "node_role" { type = string }
+variable "ebs_role" { type = string }

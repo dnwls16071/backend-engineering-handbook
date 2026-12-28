@@ -1,19 +1,24 @@
 # AWS 실습 환경 · dev
 
-[Terraform](../.terraform-config/kubernetes-module)으로 서울 리전에 전용 VPC, EKS 1.36, ARM64 워커와 Jenkins용 EC2 각 1대(각각
-`t4g.large`), ECR을 만든다.
-두 인스턴스는 퍼블릭 서브넷에서 외부 패키지와 이미지에 접근한다. Jenkins는 인바운드 규칙
-없이 [SSM](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html)
-으로 관리한다.
-[EKS API](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)는 VPC 내부에서 프라이빗 엔드포인트를 사용하고 외부 접근은 운영자
-IPv4 한 개로 제한한다.
+서울 리전에서 두 Terraform 모듈의 수명을 분리한다. 같은 VPC에서 Jenkins
+에이전트는 [EKS 프라이빗 API](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html)를 사용하고 외부 kubectl은 운영자 IPv4
+한 개만 허용한다.
+
+| 실행 주체                                                                     | 관리 대상                                                  | 상태 보관                                                                                                             |
+|-------------------------------------------------------------------------------|------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| 로컬 `personal` · [bootstrap-module](../.terraform-config/bootstrap-module)   | VPC, 서브넷 2개, IAM, S3, Jenkins 컨트롤러 및 에이전트 2대 | 로컬 `terraform.tfstate`. 암호화 백업 필수                                                                            |
+| Jenkins `infra` · [kubernetes-module](../.terraform-config/kubernetes-module) | EKS 1.36, ARM64 워커 1대, 애드온, 접근 권한, ECR           | [S3 상태와 잠금](https://developer.hashicorp.com/terraform/language/backend/s3) · `dev/kubernetes.tfstate`, `.tflock` |
+| Jenkins `deploy` · [Jenkinsfile](../Jenkinsfile)                              | 앱 이미지, Deployment, Service                             | ECR 다이제스트와 EKS의 활성 슬롯                                                                                      |
 
 ## 1. 개인 계정 확인
 
-`sandbox/deployment/kubernetes`에서 AWS CLI v2, Session Manager 플러그인, Terraform 1.6 이상 2
+`sandbox/deployment/kubernetes`에서 AWS CLI v2, Session Manager 플러그인, Terraform 1.10 이상 2
 미만, [kubectl](https://docs.aws.amazon.com/eks/latest/userguide/install-kubectl.html) 1.36, OpenSSL을 준비한다.
-`.terraform-config/kubernetes-module/terraform.tfvars`에 별도로 확인한 개인 계정 번호와 현재 공인 IP를 입력한다.
-변수, [상태와 계획 파일](https://developer.hashicorp.com/terraform/language/state/sensitive-data), kubeconfig는 Git에서 제외한다.
+기존 단일 모듈을 사용했다면 **이전 로컬 상태의 관리 리소스가 0개일 때만** 새로 시작한다. 남아 있다면 기존 코드와 상태를 백업하고 먼저 이전 환경을 정리하거나 상태를 이관한다.
+
+`.terraform-config/bootstrap-module/terraform.tfvars`에 별도로 확인한 개인 계정 번호와 현재 공인 IP를
+입력한다. [상태와 계획 파일](https://developer.hashicorp.com/terraform/language/state/sensitive-data), 변수, kubeconfig는 Git에 올리지
+않는다.
 
 ```hcl
 personal_account_id = "<개인 계정 12자리>"
@@ -22,7 +27,7 @@ operator_cidr       = "<공인 IPv4>/32"
 
 새 Bash에서 시작한다. 이후 명령은 같은 세션에서
 실행한다. [호출 계정](https://docs.aws.amazon.com/cli/latest/reference/sts/get-caller-identity.html)
-과 [Terraform 허용 계정](../.terraform-config/kubernetes-module/main.tf)이 일치해야 한다.
+과 [Terraform 허용 계정](../.terraform-config/bootstrap-module/main.tf)이 일치해야 한다.
 
 ```bash
 bash --noprofile --norc
@@ -33,42 +38,45 @@ set -euo pipefail
 umask 077
 unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_WEB_IDENTITY_TOKEN_FILE AWS_ROLE_ARN AWS_ENDPOINT_URL
 export AWS_PROFILE=personal AWS_DEFAULT_PROFILE=personal AWS_REGION=ap-northeast-2 AWS_PAGER=""
-tf=.terraform-config/kubernetes-module
+tf=.terraform-config/bootstrap-module
 lab=kubernetes-lab
 ctx=personal-kubernetes-lab
 expected=$(awk -F'"' '/^personal_account_id[[:space:]]*=/ {print $2}' "$tf/terraform.tfvars")
 account=$(aws --profile personal sts get-caller-identity --query Account --output text)
 [[ "$expected" =~ ^[0-9]{12}$ && "$account" == "$expected" ]] || exit 1
 mkdir -p .aws/.local
+export PATH="$PWD/.aws/.local/bin:$HOME/.local/bin:$PATH"
 export KUBECONFIG="$PWD/.aws/.local/kubeconfig"
 ```
 
-## 2. 인프라와 접근 권한
+## 2. 최초 구축과 변경
+
+`personal`의 IAM 사용자를 EKS 운영자로 등록한다. [계정 제한](../.terraform-config/bootstrap-module/main.tf)과 `/32`를 확인하고 실행한다. 공인 IP가 바뀌면
+여기서 다시 적용한 뒤 Jenkins에서 `APPLY`를 실행한다.
 
 ```bash
-terraform -chdir="$tf" init
+terraform -chdir="$tf" init -lockfile=readonly
 terraform -chdir="$tf" validate
 terraform -chdir="$tf" plan -out=dev.tfplan
 ```
 
-**비용 발생 구간** — 계획과 교체 대상을 확인하고 생성할 때만 적용한다. Jenkins의 홈 볼륨이 EC2 루트 디스크에 있어
-AMI나 [초기화 코드](../.terraform-config/kubernetes-module/bootstrap.tftpl) 변경으로 인스턴스를 교체하면 설정과 이력이 사라진다.
+**비용 발생 시작** — 추가·교체 대상을 검토하고 실행한다. 컨트롤러와 infra는 각 `t4g.medium`, deploy는 `t4g.large`다. 세 인스턴스는 퍼블릭 서브넷에서 외부 패키지에 접근한다.
+컨트롤러의 8080은 에이전트 보안 그룹에만 열고
+운영자는 [SSM 터널](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html)
+을 쓴다.
+AMI나 [초기화 코드](../.terraform-config/bootstrap-module/controller.tftpl) 변경으로 컨트롤러를 교체하면 루트 디스크의 Jenkins 설정과 이력이 사라지므로 먼저
+백업한다.
 
 ```bash
 terraform -chdir="$tf" apply dev.tfplan
-aws --profile personal eks update-kubeconfig --name "$lab" --alias "$ctx" --kubeconfig "$KUBECONFIG"
-kubectl --context "$ctx" get nodes
-kubectl --context "$ctx" apply -f .aws/kube_config/bootstrap.yaml
-kubectl --context "$ctx" -n kube-system get pods
 ```
 
-- [EKS Access Entry](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html)
-  가 [EC2 역할](../.terraform-config/kubernetes-module/main.tf)을 `kubernetes-lab:delivery` 그룹에
-  연결한다. [RoleBinding](kube_config/bootstrap.yaml)은 `boot-helm`과 `boot-delivery`에만 적용한다. Secret 접근은 Helm 네임스페이스에만 허용한다.
-- [애드온](../.terraform-config/kubernetes-module/main.tf)
-  으로 [Metrics Server](https://docs.aws.amazon.com/eks/latest/userguide/metrics-server.html)
-  와 [EBS CSI 드라이버](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html)를 설치한다. CSI
-  컨트롤러에는 [Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/add-ons-iam.html)로 권한을 부여한다.
+[EC2 역할](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html)
+별로 [권한](../.terraform-config/bootstrap-module/iam.tf)을 분리한다. 로컬 AWS 키를 Jenkins에 복사하지
+않는다. [EKS 추가 보안 그룹](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html)은 에이전트에서 API로 향하는 TCP 443을
+허용한다.
+S3에 `dev/infra.tfvars.json`과 [에이전트 등록 키](../.terraform-config/bootstrap-module/agent.tftpl)를 별도 경로로 저장한다. 등록 키는 컨트롤러만 쓰고
+각 에이전트가 자기 키만 읽는다. 버킷과 Jenkins 로그는 관리자만 열람한다.
 
 ## 3. Jenkins 접속과 첫 빌드
 
@@ -83,19 +91,35 @@ EC2 세션에서 초기화를 확인한다. 최초 비밀번호는 설치 화면
 
 ```bash
 sudo cloud-init status --wait
-sudo systemctl status jenkins-agent --no-pager
+sudo docker ps --filter name=jenkins
 sudo docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 exit
 ```
 
-다른 터미널에서 프로젝트 루트 기준으로 터널을 연다. `http://127.0.0.1:18082`로 접속해 관리자를 만들고 [Job 등록과 첫 빌드](../docs/07-jenkins-blue-green.md)를
+같은 셸에서 터널을 연다. 이후 셸 명령은 터널을 종료하거나 다른 터미널에서 1절을 다시 실행한 뒤 진행한다. `http://127.0.0.1:18082`로 접속해 관리자를
+만들고 [Job 등록과 첫 빌드](../docs/07-jenkins-blue-green.md)를
 마친다. 터널을 종료해도 EC2의 Jenkins는 계속 실행된다.
 
 ```bash
-instance=$(terraform -chdir=.terraform-config/kubernetes-module output -raw jenkins_instance_id)
+instance=$(terraform -chdir=.terraform-config/bootstrap-module output -raw jenkins_instance_id)
 aws --profile personal --region ap-northeast-2 ssm start-session --target "$instance" \
   --document-name AWS-StartPortForwardingSession \
   --parameters '{"portNumber":["8080"],"localPortNumber":["18082"]}'
+```
+
+[두 Job](../docs/07-jenkins-blue-green.md)을 등록하고 `kubernetes-infra`에서 `PLAN` → `APPLY` 승인 → `kubernetes-deploy` 성공을 확인한다.
+`infra`는 [EKS 접근 항목](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html)
+과 [네임스페이스·RBAC·StorageClass](kube_config/bootstrap.yaml)를 준비한다.
+`deploy` 역할의 `kubernetes-lab:delivery` 그룹은 `boot-helm`과 `boot-delivery`에서만 배포한다. Secret 권한은 Helm 이력용 `boot-helm`에만 부여한다.
+워커는 `t4g.large` 1대이며 [Metrics Server](https://docs.aws.amazon.com/eks/latest/userguide/metrics-server.html)
+와 [Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/add-ons-iam.html)를
+사용하는 [EBS CSI](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html)가 설치된다.
+
+```bash
+aws --profile personal eks update-kubeconfig --name "$lab" --alias "$ctx" --kubeconfig "$KUBECONFIG"
+kubectl --context "$ctx" get nodes
+kubectl --context "$ctx" -n kube-system get pods
+kubectl --context "$ctx" get svc -A --field-selector metadata.name=pod-api
 ```
 
 ## 4. 실습용 앱 배포
@@ -154,40 +178,22 @@ kubectl --context "$ctx" -n boot-lab get pods,pvc,hpa
 
 ## 6. 실습 종료
 
-Jenkins Job을 비활성화하고 진행 중인 빌드를 종료한다. **아래 작업으로 앱 데이터, Jenkins 설정과 이미지가 삭제된다.** 1절에서 계정을 다시 확인하고 이 실습 소유의 리소스만 정리한다.
+1. **실습 환경 삭제** — 보관할 데이터를 백업한다. `kubernetes-infra`에서 `DESTROY`로 직접 실행해 계획을 확인하고 승인한다. 세 실습 네임스페이스, PVC와 연결된 EBS, EKS와
+   전용 ECR의 **모든 이미지**를 삭제한다. 실패하면 남은 PV와 EBS부터 확인한다. Jenkins와 VPC는 남으며 EC2 3대, 디스크, 공인 IPv4, S3 비용이 계속 발생한다.
+2. **전체 종료** — Job을 비활성화하고 실행 중인 빌드가 없는지 확인한다. 1절 셸에서 아래 명령으로 Jenkins가 관리하는 상태가 비었는지 확인한다. EKS, ECR과 실습 EBS가 실제로 삭제됐는지도
+   서울 리전 콘솔에서 대조한다.
 
 ```bash
-kubectl --context "$ctx" -n boot-lab get pvc --ignore-not-found
-kubectl --context "$ctx" get pv
-aws --profile personal ecr list-images --repository-name "$lab"
-```
-
-대상을 확인하고 네임스페이스를 삭제한다. [Delete 정책](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#delete)에 따라 PV와 실제
-EBS가 사라진 뒤에만 CSI 드라이버를 철거한다.
-
-```bash
-pv=$(kubectl --context "$ctx" -n boot-lab get pvc "$lab-data" --ignore-not-found -o jsonpath='{.spec.volumeName}')
-kubectl --context "$ctx" delete -f .aws/kube_config/bootstrap.yaml --ignore-not-found
-if [[ -n "$pv" ]]; then
-  kubectl --context "$ctx" wait --for=delete "pv/$pv" --timeout=5m
-fi
-kubectl --context "$ctx" get pv
-```
-
-ECR은 `force_delete=false`다. 보관할 이미지가 없을 때만 아래 명령으로 이 저장소의 다이제스트를 삭제한다.
-
-```bash
-aws --profile personal ecr list-images --repository-name "$lab" \
-  --query 'imageIds[].imageDigest' --output text | tr '\t' '\n' | sort -u |
-while read -r digest; do
-  [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || continue
-  aws --profile personal ecr batch-delete-image --repository-name "$lab" --image-ids imageDigest="$digest"
-done
-aws --profile personal ecr list-images --repository-name "$lab"
+bucket=$(terraform -chdir="$tf" output -raw state_bucket)
+aws --profile personal s3 cp "s3://$bucket/dev/kubernetes.tfstate" - |
+  jq -e '[.resources[] | select(.mode == "managed") | .instances[]] | length == 0'
 terraform -chdir="$tf" plan -destroy -out=destroy.tfplan
 ```
 
-삭제 계획을 확인하고 실행한다. 이후 EKS, EC2 두 대, EBS, ECR과 VPC가 정리됐는지 확인한다.
+상태 확인에 실패하면 중단한다. 최초 구축만 하고 EKS를 만든 적이 없다면 상태 파일이 없을 수 있다.
+삭제 계획을 검토하고 Jenkins 백업을 마친 뒤 [전용 버킷 비우기](https://docs.aws.amazon.com/AmazonS3/latest/userguide/empty-bucket.html)로 모든
+버전과 삭제 마커를 제거한다.
+`force_destroy=false`이므로 비어 있지 않으면 버킷은 삭제되지 않는다. **로컬 상태는 삭제가 끝날 때까지 보관한다.**
 
 ```bash
 terraform -chdir="$tf" apply destroy.tfplan

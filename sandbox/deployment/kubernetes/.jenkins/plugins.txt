@@ -1,3 +1,5 @@
 workflow-aggregator:608.v67378e9d3db_1
 pipeline-model-definition:2.2296.vdf475b_647b_d8
 git:5.11.1
+pipeline-build-step:609.v509153b_3e9ed
+lockable-resources:1648.v4da_f59b_9b_996

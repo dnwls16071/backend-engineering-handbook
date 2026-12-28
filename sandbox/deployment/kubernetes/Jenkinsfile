@@ -38,14 +38,15 @@ def route(String from, String to) {
 }
 
 pipeline {
-    agent { label 'aws' }
+    agent { label 'deploy' }
     options {
         disableConcurrentBuilds()
+        lock(resource: 'kubernetes-lab-dev')
         timeout(time: 20, unit: 'MINUTES')
         buildDiscarder(logRotator(numToKeepStr: '15'))
     }
-    triggers { pollSCM('H/5 * * * *') }
     parameters {
+        string(name: 'EXPECTED_COMMIT', defaultValue: '', description: '상위 Job이 확인한 main 커밋. 직접 실행할 때는 비워 둡니다.')
         choice(name: 'DEPLOY_TOOL', choices: ['KUSTOMIZE', 'HELM'],
             description: '배포 도구를 하나 선택합니다. 자동 빌드의 기본값은 KUSTOMIZE입니다.')
         booleanParam(name: 'TEST_ROLLBACK', defaultValue: false,
@@ -58,6 +59,9 @@ pipeline {
         stage('Select target') {
             steps {
                 script {
+                    if (params.EXPECTED_COMMIT && params.EXPECTED_COMMIT != env.GIT_COMMIT) {
+                        error('대기 중 main이 변경되었습니다. 최신 커밋으로 다시 실행하세요.')
+                    }
                     env.TOOL = params.DEPLOY_TOOL ?: 'KUSTOMIZE'
                     if (env.TOOL == 'HELM') {
                         env.TARGET_NS = 'boot-helm'

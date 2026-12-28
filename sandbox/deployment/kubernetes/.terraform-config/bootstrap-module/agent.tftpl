@@ -1,35 +1,36 @@
 #!/bin/bash
 set -euo pipefail
-dnf install -y docker git java-25-amazon-corretto-devel jq tar gzip
-aws --version
-systemctl enable --now docker amazon-ssm-agent
-useradd --system --user-group --create-home --home-dir /var/lib/jenkins-agent --groups docker jenkins-agent
+dnf install -y git java-25-amazon-corretto-devel jq tar gzip unzip
+useradd --system --user-group --create-home --home-dir /var/lib/jenkins-agent jenkins-agent
 install -d -m 755 /opt/jenkins
 cd /opt/jenkins
 
 # ARM64 단일 플랫폼. 도구 버전을 바꿀 때 체크섬도 같이 변경한다.
 curl -fsSL --retry 4 https://dl.k8s.io/release/v1.36.8/bin/linux/arm64/kubectl -o kubectl
 echo '3ad73beb978d0457a1f5368c79dd8bbc0b2205bce24ed74c7a14c305bb7b7beb  kubectl' | sha256sum -c -
+install -m 755 kubectl /usr/local/bin/
+%{ if label == "infra" ~}
+curl -fsSL --retry 4 https://releases.hashicorp.com/terraform/1.16.5/terraform_1.16.5_linux_arm64.zip -o terraform.zip
+echo '61a50b00485ee4810cf20581ef080fc54d34d666e175c58d9a10501c65c1ccde  terraform.zip' | sha256sum -c -
+unzip terraform.zip terraform
+install -m 755 terraform /usr/local/bin/
+%{ else ~}
+dnf install -y docker
+systemctl enable --now docker
+usermod -aG docker jenkins-agent
 curl -fsSL --retry 4 https://get.helm.sh/helm-v3.21.1-linux-arm64.tar.gz -o helm.tar.gz
 echo '9b3deeecb56c4795aa806858fa4d6388c049e3edfcd771723bd12c1cbef66893  helm.tar.gz' | sha256sum -c -
 tar -xzf helm.tar.gz linux-arm64/helm
-install -m 755 kubectl linux-arm64/helm /usr/local/bin/
+install -m 755 linux-arm64/helm /usr/local/bin/
+%{ endif ~}
 
-echo '${dockerfile}' | base64 -d > Dockerfile
-echo '${plugins}' | base64 -d > plugins.txt
-echo '${agent}' | base64 -d > agent.groovy
-docker build -t kubernetes-lab-jenkins .
-docker run -d --name jenkins --restart unless-stopped \
-  -p 127.0.0.1:8080:8080 -v jenkins_home:/var/jenkins_home kubernetes-lab-jenkins
-
-# 에이전트는 호스트에서 인스턴스 역할을 사용한다. 컨트롤러에 Docker 소켓을 전달하지 않는다.
 umask 077
-for attempt in $(seq 1 120); do
-  if docker cp jenkins:/var/jenkins_home/secrets/aws-agent ./agent-secret 2>/dev/null &&
-     test -s agent-secret && curl -fsS http://127.0.0.1:8080/jnlpJars/agent.jar -o agent.jar; then
+for attempt in $(seq 1 180); do
+  if aws s3 cp "s3://${bucket}/agents/${controller_id}/${label}" agent-secret --only-show-errors 2>/dev/null &&
+     test -s agent-secret && curl -fsS "http://${controller}:8080/jnlpJars/agent.jar" -o agent.jar; then
     break
   fi
-  sleep 3
+  sleep 5
 done
 test -s agent-secret && test -s agent.jar || exit 1
 install -m 600 -o jenkins-agent agent-secret /var/lib/jenkins-agent/secret
@@ -40,7 +41,7 @@ java_home=$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")
 cat > /etc/systemd/system/jenkins-agent.service <<UNIT
 [Unit]
 Description=Kubernetes lab Jenkins agent
-After=docker.service network-online.target
+After=network-online.target
 Wants=network-online.target
 
 [Service]
@@ -48,11 +49,12 @@ User=jenkins-agent
 WorkingDirectory=/var/lib/jenkins-agent
 Environment=AWS_REGION=${region}
 Environment=AWS_DEFAULT_REGION=${region}
+Environment=TF_STATE_BUCKET=${bucket}
 Environment=EKS_CLUSTER=${cluster}
 Environment=ECR_REPOSITORY=${repository}
 Environment=JAVA_HOME=$java_home
 Environment=PATH=$java_home/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=$java_home/bin/java -jar /opt/jenkins/agent.jar -url http://127.0.0.1:8080/ -name aws -secret @/var/lib/jenkins-agent/secret -webSocket -workDir /var/lib/jenkins-agent
+ExecStart=$java_home/bin/java -jar /opt/jenkins/agent.jar -url http://${controller}:8080/ -name ${label} -secret @/var/lib/jenkins-agent/secret -webSocket -workDir /var/lib/jenkins-agent
 Restart=always
 RestartSec=10
 

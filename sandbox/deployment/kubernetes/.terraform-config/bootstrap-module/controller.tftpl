@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+dnf install -y docker
+systemctl enable --now docker amazon-ssm-agent
+install -d -m 700 /opt/jenkins
+cd /opt/jenkins
+echo '${dockerfile}' | base64 -d > Dockerfile
+echo '${plugins}' | base64 -d > plugins.txt
+echo '${agent}' | base64 -d > agent.groovy
+docker build -t kubernetes-lab-jenkins .
+docker run -d --name jenkins --restart unless-stopped \
+  -p 8080:8080 -v jenkins_home:/var/jenkins_home kubernetes-lab-jenkins
+
+umask 077
+token=$(curl -fsS -X PUT -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' http://169.254.169.254/latest/api/token)
+id=$(curl -fsS -H "X-aws-ec2-metadata-token: $token" http://169.254.169.254/latest/meta-data/instance-id)
+for label in infra deploy; do
+  for attempt in $(seq 1 180); do
+    if docker cp "jenkins:/var/jenkins_home/secrets/$label-agent" ./agent-secret 2>/dev/null && test -s agent-secret; then
+      break
+    fi
+    sleep 5
+  done
+  test -s agent-secret
+  aws s3 cp agent-secret "s3://${bucket}/agents/$id/$label" --sse AES256 --only-show-errors
+  rm -f agent-secret
+done

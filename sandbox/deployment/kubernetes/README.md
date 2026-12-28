@@ -1,11 +1,30 @@
 # Kubernetes · Amazon EKS
 
-서울 리전의 전용 VPC에서 EC2의 Jenkins가 Spring Boot 앱을 빌드하고 ECR에 올린다. Jenkins에서 `DEPLOY_TOOL`로 Helm 또는 Kustomize를 선택한다. 한 빌드는 선택한
-네임스페이스의 대기 슬롯에만 배포하고, 검증 후 Service 대상을 전환한다.
+개인 AWS 계정의 서울 리전에서 Jenkins가 인프라 변경과 Spring Boot 배포를 관리한다. **최초 한 번** 로컬 `personal` 프로필로 Jenkins 실행 환경을 만든다. 이후 Git 변경
+감지, Terraform 계획과 승인, 앱 배포는 Jenkins에서 진행한다.
 
-**시작
-순서** — [AWS 구성과 정리](.aws/README.md) → [Jenkins 첫 빌드](docs/07-jenkins-blue-green.md) → [실습용 앱 배포](.aws/README.md#4-실습용-앱-배포) → [HTTP 요청](http/pod.http).
-Terraform 적용부터 삭제까지 EKS, EC2, EBS, 공인 IPv4 등 비용이 발생한다.
+![최초 구축, Jenkins의 변경 감지와 승인, EKS Blue/Green 전환 및 복구](images/07-jenkins-blue-green.png)
+
+## 실행 순서
+
+1. [AWS 구성 1~3절](.aws/README.md)에서 [bootstrap-module](.terraform-config/bootstrap-module)을 적용하고 SSM으로 Jenkins에 접속한다.
+2. [Jenkins Job 2개](docs/07-jenkins-blue-green.md)를 등록한다. `kubernetes-infra`에서 먼저 `PLAN`으로 확인한 뒤 `APPLY`를 실행하고 새 계획을
+   승인한다.
+3. [인프라 Job](Jenkinsfile.infra)이 EKS·ECR과 클러스터 권한을 준비하고 [배포 Job](Jenkinsfile)을 호출한다. 최초 슬롯은 `blue`
+   다. [HTTP 요청](http/pod.http)으로 확인한다.
+4. [리소스 실습](.aws/README.md#4-실습용-앱-배포)이 필요할 때만 `boot-lab`에 같은 이미지를 적용한다.
+5. 종료할 때 [두 단계로 정리](.aws/README.md#6-실습-종료)한다. **Jenkins의 `DESTROY` 후에도 EC2 3대와 관련 비용이 남는다.**
+
+## main에 푸시하면
+
+| 변경 범위                                                                                      | [Jenkins 폴링](https://www.jenkins.io/doc/book/pipeline/syntax/#triggers) 후 동작 |
+|------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| `.jenkins/`, `.terraform-config/bootstrap-module/`                                             | 로컬에서 검토·적용할 변경으로 표시                                                |
+| `.terraform-config/kubernetes-module/`, `Jenkinsfile.infra`, `.aws/kube_config/bootstrap.yaml` | `PLAN`만 실행. 앱 변경이 함께 있어도 승인된 `APPLY`까지 보류                      |
+| `src/`, Gradle 빌드 파일, `Dockerfile`, `.dockerignore`, `deploy/`, `Jenkinsfile`              | 적용된 인프라와 일치하면 Kustomize로 자동 배포                                    |
+| 문서·이미지, 다른 프로젝트, `boot-lab` 전용 base·overlay                                       | 자동 배포 생략                                                                    |
+
+여러 범위가 함께 바뀌면 위에서부터 먼저 일치하는 규칙을 적용한다. 수동 실행과 자동 실행의 차이는 [파이프라인 실습](docs/07-jenkins-blue-green.md)에서 확인한다.
 
 | 네임스페이스    | 담당                                                                                     | 확인할 결과                                            |
 |-----------------|------------------------------------------------------------------------------------------|--------------------------------------------------------|
