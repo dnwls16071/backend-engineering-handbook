@@ -117,6 +117,7 @@ fun main() {
 
 여러 곳에서 같은 계층의 설정을 반복하고, 각 단계에서 허용할 기능이 구분될 때 DSL의 블록 구조가 도움이 된다. 설정이 몇 개의 입력값으로 끝난다면 이름 있는 인자를 받는 함수로도 호출 의도를 드러낼 수 있다.
 
+> [!NOTE]
 > **공식 문서** [Kotlin · 연산자 오버로딩](https://kotlinlang.org/docs/operator-overloading.html) · [Kotlin · 타입 안전한 빌더와
 >
 > `@DslMarker`](https://kotlinlang.org/docs/type-safe-builders.html) · [Kotlin · 타입 안전한 빌더](https://kotlinlang.org/docs/type-safe-builders.html) · [Kotlin · require](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/require.html) · [Gradle · Kotlin DSL](https://docs.gradle.org/current/userguide/kotlin_dsl.html) · [Ktor · Routing](https://ktor.io/docs/server-routing.html) · [Kotlin · 타입 안전한 HTML 빌더](https://kotlinlang.org/docs/type-safe-builders.html)

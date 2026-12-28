@@ -26,6 +26,7 @@
 
 ![실패한 변경을 좁히는 업그레이드 순서. 아래는 검증 계획이다. 실습 테스트는 마지막 조합의 버전과 동작을 확인한다. 각 단계에서 같은 환산 테스트를 반복한다. 버전을 고정한 단언은 해당 단계의 목표값에 맞춘다.](image/24_upgrade_axes.png)
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · 실행 환경](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/overview.adoc) · [JDK 21 · javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [Maven Compiler Plugin · release](https://maven.apache.org/plugins/maven-compiler-plugin/examples/set-compiler-release.html)
 
@@ -91,6 +92,7 @@ class Chapter24Test {
 이 버전 검사는 실습 환경을 재현하는 용도다. 여러 JDK나 Spring 패치 버전을 지원하는 프로젝트라면 테스트가 목표로 삼는 버전을 실행 조합마다 따로 전달한다. `spring-core` 한 모듈의 값은
 `spring-web`이나 `spring-jdbc` 버전까지 증명하지 않으므로 빌드가 실제로 선택한 의존성도 함께 보관한다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · AnnotationConfigApplicationContext](https://docs.spring.io/spring-framework/docs/6.2.19/javadoc-api/org/springframework/context/annotation/AnnotationConfigApplicationContext.html) · [Spring 6.2.19 · SpringVersion](https://docs.spring.io/spring-framework/docs/6.2.19/javadoc-api/org/springframework/core/SpringVersion.html) · [Java 21 · Runtime.Version](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Runtime.Version.html) · [JUnit 5.12.2 · 단언](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions)
 
@@ -110,5 +112,6 @@ Spring 5에서 6으로 넘어오는 프로젝트에서는 Jakarta EE 패키지 �
 배포 전에는 동일 산출물로 서버의 실제 실행 버전과 시작 로그를 확인한다. 직접 생성과 빈 조립이 모두 성공해도 이 예제는 웹 서버나 DB를 열지 않았다. 마지막으로 검증한 조합을 남겨 둬야 새 버전에서만 실패한
 요청을 재현하고 이전 버전으로 되돌린 뒤 같은 검사를 다시 수행할 수 있다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · 실행 환경](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/overview.adoc) · [JDK 21 · javac](https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html) · [Java 21 · DataSource](https://docs.oracle.com/en/java/javase/21/docs/api/java.sql/javax/sql/DataSource.html)

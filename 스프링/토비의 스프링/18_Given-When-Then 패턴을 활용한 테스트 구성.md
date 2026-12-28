@@ -40,6 +40,7 @@ class Chapter18Test {
 17편에서 원화 금액만 반환하던 예를 확장해 이 장에서는 적용한 환율도 견적에 담는다. 0 이하의 달러 금액은 환율을 조회하기 전에 거절한다고 정한다. 이 두 가지 업무 조건을 먼저 명시해야 어떤 동작을 한 번
 수행할지 정할 수 있다.
 
+> [!NOTE]
 >
 **근거** [Martin Fowler · Given When Then](https://martinfowler.com/bliki/GivenWhenThen.html) · [Java 21 · BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)
 
@@ -84,6 +85,7 @@ class Chapter18Test {
 
 ![하나의 견적에 대한 두 가지 검증. Given에서 2달러와 환율 1,300원을 준비하고 When에서 견적을 한 번만 만든다. Then의 두 검사는 같은 Quote를 읽는다. 검증하는 도중 새 견적을 만들지 않는다.](image/18_one_quote.png)
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 단언](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions) · [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html) · [Martin Fowler · Given When Then](https://martinfowler.com/bliki/GivenWhenThen.html)
 
@@ -98,5 +100,6 @@ class Chapter18Test {
 금액과 환율처럼 한 결과를 함께 설명하는 값은 같은 테스트에 둔다. 반대로 조회 실패 후 다시 시도하는 시나리오는 앞선 실패가 다음 호출에 어떤 영향을 주는지 보여줘야 하므로 별도 사례가 낫다. 주석을 지워도 준비한
 조건, 일어난 사건, 남은 결과를 설명할 수 있는지 확인하면 불필요하게 긴 공통 준비 코드를 찾기 쉽다.
 
+> [!NOTE]
 >
 **근거** [Martin Fowler · Given When Then](https://martinfowler.com/bliki/GivenWhenThen.html) · [Martin Fowler · 테스트 대역](https://martinfowler.com/articles/mocksArentStubs.html)

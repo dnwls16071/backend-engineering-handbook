@@ -87,4 +87,5 @@ public class JdbcCatalogSearch {
 
 ![SimpleJdbcInsert가 생성 키 열을 지정한 상품 등록을 실행하고 executeAndReturnKey로 번호를 돌려주는 흐름](image/07_jdbc_generated_key_return.png)
 
+> [!NOTE]
 > **공식 문서** [Spring Framework 6.2 · JDBC Core](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring Framework 6.2 · NamedParameterJdbcTemplate](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/core.html) · [Spring Framework 6.2 · SimpleJdbcInsert와 키 반환](https://docs.spring.io/spring-framework/reference/6.2/data-access/jdbc/simple.html)

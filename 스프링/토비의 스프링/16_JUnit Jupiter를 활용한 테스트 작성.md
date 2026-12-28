@@ -37,6 +37,7 @@ class Chapter16Test {
 또 다른 문제는 실행 경로다. 위의 `oldCheck`를 호출하는 코드가 없고 테스트 애너테이션도 없다. 클래스 이름이 `Test`로 끝난다고 모든 메서드를 테스트로 실행하지는 않는다. 이 실습에서는 JUnit
 Jupiter 엔진이 `@Test` 메서드를 실행하도록 하고, 실행 보고서에서 실제 검사 수를 확인한다.
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 테스트 작성](https://docs.junit.org/5.12.2/user-guide/#writing-tests) · [Java 21 · 정수 나눗셈](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.2) · [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html)
 
@@ -70,6 +71,7 @@ Jupiter 엔진이 `@Test` 메서드를 실행하도록 하고, 실행 보고서�
 
 ![0으로 나눴는데 예외가 발생하지 않는다면. divide가 잘못 수정되어 숫자를 돌려주는 상황을 가정한다. 정상 구현은 ArithmeticException을 던지므로 assertThrows가 통과한다.](image/16_exception_assertion.png)
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 단언](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions) · [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html) · [Java 21 · 정수 나눗셈](https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.17.2)
 
@@ -87,5 +89,6 @@ Jupiter 엔진이 `@Test` 메서드를 실행하도록 하고, 실행 보고서�
 입력만 다른 정상 사례가 계속 늘어나면 `@ParameterizedTest`와 입력 공급자로 기대값 표를 옮길 수 있다. 예외 경로는 실패가 의미하는 바가 다르므로 여기서는 별도 테스트 이름을 유지한다. 정상 두
 건과 거절 한 건의 실행 기록을 확인한 뒤 `oldCheck`는 제거해도 된다.
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 테스트 인스턴스](https://docs.junit.org/5.12.2/user-guide/#writing-tests-test-instance-lifecycle) · [JUnit 5.12.2 · 테스트 작성](https://docs.junit.org/5.12.2/user-guide/#writing-tests) · [JUnit 5.12.2 · 매개변수화 테스트](https://docs.junit.org/5.12.2/user-guide/#writing-tests-parameterized-tests)

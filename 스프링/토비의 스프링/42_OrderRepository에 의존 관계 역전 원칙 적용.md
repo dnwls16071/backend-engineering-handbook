@@ -7,6 +7,7 @@
 
 저장소를 단순한 `save` 메서드로 감싸면 갱신한 행 수가 0인 경우를 놓치기 쉽다. 변경 전에는 서비스가 버전을 확인하지 않고 마지막 입력으로 값을 덮어쓴다. 이 문제는 메모리 구현에서도 재현할 수 있다.
 
+> [!IMPORTANT]
 > **실습** [공통 Maven 설정](01_객체와%20의존%20관계의%20이해.md#5-47편의-예제를-같은-프로젝트에서-실행한다)을 사용한다. 이 편의 Java 블록을 `Chapter42Test.java` 한
 > 파일에 순서대로 넣고 [JUnit 테스트](https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html)를 실행한다.
 
@@ -34,6 +35,7 @@ class Chapter42Test {
 새 계약은 조회가 없으면 빈 값을, 요청 시점의 버전으로 금액을 바꾸지 못하면 `false`를 반환한다. 삭제된 주문과 버전 충돌을 한 결과로 묶은 이유는 이 화면에서 두 경우 모두 다시 읽어야 하기 때문이다.
 저장소 장애까지 거절로 변환하지는 않는다.
 
+> [!NOTE]
 >
 **근거** [Martin Fowler · Repository](https://martinfowler.com/eaaCatalog/repository.html) · [Alistair Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/)
 
@@ -78,6 +80,7 @@ class Chapter42Test {
 JDBC 구현의 핵심은 이전 버전 검사와 값 변경을 한 UPDATE에 넣는 것이다. 직전에 SELECT로 비교하고 나중에 주문 번호만으로 UPDATE하면 그 두 문장 사이에 다른 요청이 들어올 수 있다. `id`의
 기본 키가 최대 한 행을 보장하고, 갱신에 성공하면 금액이 같더라도 버전이 올라간다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · Using JdbcTemplate](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/jdbc/core.adoc) · [Spring 6.2.19 · Constructor-based Dependency Injection](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/beans/dependencies/factory-collaborators.adoc) · [Martin Fowler · Repository](https://martinfowler.com/eaaCatalog/repository.html)
 
@@ -112,5 +115,6 @@ JDBC 구현의 핵심은 이전 버전 검사와 값 변경을 한 UPDATE에 넣
 이 테스트는 같은 버전을 읽은 두 요청의 **저장 순서**를 고정한다. 두 번째 요청이 실패했다는 것과 첫 번째 금액이 보존됐다는 것을 함께 확인한다. 메모리 구현은 한 주문만 가진 단일 스레드 대역이다. 실제 동시
 트랜잭션의 대기나 격리 수준에 따른 예외는 대상 DB와 별도 연결로 검증해야 한다.
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · Assertions](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions) · [Spring 6.2.19 · EmbeddedDatabaseBuilder](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-jdbc/src/main/java/org/springframework/jdbc/datasource/embedded/EmbeddedDatabaseBuilder.java) · [Spring 6.2.19 · Using JdbcTemplate](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/jdbc/core.adoc)

@@ -39,6 +39,7 @@ class Chapter32Test {
 두 메서드에는 `fetch.apply(url)` 한 줄만 겹친다. 이 정도의 중복만으로 객체를 늘릴 필요는 적다. 여기서는 다음 요구가 추가됐다고 하자. 두 경로 모두 응답이 없는 경우 변환을 시작하지 않고 같은
 오류를 남겨야 한다. 중복된 한 줄을 지나고 나서 검사해야 하므로 실행과 추출 사이를 누가 관리할지가 중요해진다.
 
+> [!NOTE]
 >
 **근거** [Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html) · [Java 21 · Function](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Function.html)
 
@@ -64,6 +65,7 @@ class Chapter32Test {
 `T`는 호출별로 결정된다. 환율 계산은 `BigDecimal`을, 점검 도구는 `String`을 받는다. 본문 세 글자를 읽는 규칙은 점검 도구에만 있으므로 두 글자짜리 잘못된 본문을 처리하는 책임도 해당 추출기에
 남는다. 템플릿이 모든 응답 구조를 미리 알아야 한다면 이 경계를 다시 검토한다.
 
+> [!NOTE]
 >
 **근거** [Java 21 · Function](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Function.html) · [Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html)
 
@@ -118,5 +120,6 @@ class Chapter32Test {
 정상 호출에서는 `fetch → parse`가 한 번씩 남는다. 본문이 비면 추출기가 실행되지 않고, 실행자가 실패한 경우에는 원래 예외가 그대로 전달된다. 호출 횟수를 함께 검사하면 템플릿에서 모르고 실행을 두 번
 해도 알아낼 수 있다. 실패한 변환을 다시 시도하려고 전체 `execute`를 반복하면 원격 요청까지 반복된다는 점도 이 순서에서 드러난다.
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/user-guide/) · [Java 21 · Function](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Function.html)

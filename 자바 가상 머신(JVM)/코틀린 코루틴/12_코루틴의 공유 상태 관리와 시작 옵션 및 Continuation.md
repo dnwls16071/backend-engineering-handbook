@@ -228,6 +228,7 @@ fun main() {
 그림의
 근거 · [Kotlin 공유 상태와 동시성](https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html) · [Kotlin suspendCoroutine](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/suspend-coroutine.html) · [Kotlin Unconfined](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/-dispatchers/-unconfined.html)
 
+> [!NOTE]
 > **공식 문서** [Kotlin · 공유 가변 상태와 동시성](https://kotlinlang.org/docs/shared-mutable-state-and-concurrency.html) · [kotlinx.coroutines ·
 >
 > `Mutex`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.sync/-mutex/) · [kotlinx.coroutines ·

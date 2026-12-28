@@ -39,6 +39,7 @@ class Chapter30Test {
 `FixedProvider`를 실시간용과 정산용으로 하나씩 만들어도 된다. 용도가 호출자마다 고정되어 있다면 이 구성이 잘못된 선택을 줄인다. 반면 비교 보고서 하나를 만드는 동안 같은 계산을 여러 실행자에 적용해야
 한다면 호출별 선택을 메서드의 인자로 드러내는 편이 이해하기 쉽다.
 
+> [!NOTE]
 >
 **근거** [Fowler · 의존성 주입](https://martinfowler.com/articles/injection.html) · [Spring 6.2 · 생성자 주입](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/beans/dependencies/factory-collaborators.adoc)
 
@@ -75,6 +76,7 @@ class Chapter30Test {
 실시간 요청이 실패했을 때 보관 응답을 자동으로 대신 사용하면 성공 횟수는 늘 수 있다. 하지만 견적의 기준 시각이 바뀐다. 여기에 그런 정책을 넣으려면 어느 시각까지의 응답을 허용하는지, 화면에서 출처를
 표시할지부터 결정해야 한다. 실습은 대체 없이 실패를 전달한다.
 
+> [!NOTE]
 >
 **근거** [Java 21 · 함수형 인터페이스](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/FunctionalInterface.html) · [Fowler · 의존성 주입](https://martinfowler.com/articles/injection.html)
 
@@ -108,5 +110,6 @@ class Chapter30Test {
 
 ![하나의 RateLookup에 전달한 세 번의 콜백. 화살표는 시간 순서다. execute를 부를 때마다 그 호출에 쓸 실행자를 넘긴다. 세 번째 결과가 1,280원이면 앞선 호출의 선택이 남아 있는지 살펴본다.](image/30_per_call.png)
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/user-guide/) · [Java 21 · Throwable](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Throwable.html)

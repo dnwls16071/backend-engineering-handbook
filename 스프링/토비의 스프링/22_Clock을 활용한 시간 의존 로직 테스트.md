@@ -42,6 +42,7 @@ class Chapter22Test {
 운영 경로에서는 `Clock.systemUTC()`를 전달할 수 있고, 테스트는 `Clock.fixed`를 사용해 발급과 확인을 서로 다른 순간에 수행한다. 이미 생성한 견적의 만료 시각을 검사할 때마다 30분씩
 다시 계산하지 않는 것이 핵심이다.
 
+> [!NOTE]
 >
 **근거** [Java 21 · Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html) · [Java 21 · Instant](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Instant.html)
 
@@ -90,6 +91,7 @@ class Chapter22Test {
 
 ![만료 1나노초 전에는 유효하다. 만료 시각과 같아지는 순간부터 expired가 참이다.](image/22_expiry.png)
 
+> [!NOTE]
 >
 **근거** [Java 21 · Instant](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Instant.html) · [Java 21 · Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html) · [JUnit 5.12.2 · 단언](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions)
 
@@ -101,5 +103,6 @@ class Chapter22Test {
 나노초 차이를 쓴 이유는 비교의 경계를 분명히 드러내기 위해서다. 저장소를 거쳐 다시 읽은 만료 시각이 같은 정밀도를 유지한다는 뜻은 아니다. 저장 과정에서 시각이 달라질 여지가 있다면 실제로 기록한 값을 재조회한
 뒤 그 경계에서도 승인과 거절을 구분하는지 별도로 확인한다.
 
+> [!NOTE]
 >
 **근거** [Java 21 · Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html) · [Java 21 · Instant](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Instant.html)

@@ -8,6 +8,7 @@
 주문과 이력을 같은 DB에 저장하고 두 행을 한 단위로 다룬다고 가정한다. `ReceiptFailure`는 `Exception`을 직접 상속한 체크 예외다. 첫 INSERT 뒤 실패하는 경우를 재현하기 위해 예외를
 던질 지점을 `write`에 고정한다. 외부 결제나 메일 발송 같은 작업은 이 실험에 포함하지 않는다.
 
+> [!IMPORTANT]
 > **실습** [공통 Maven 설정](01_객체와%20의존%20관계의%20이해.md#5-47편의-예제를-같은-프로젝트에서-실행한다)을 사용한다. 이 편의 Java 블록을 `Chapter47Test.java` 한
 > 파일에 순서대로 넣고 [JUnit 테스트](https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html)를 실행한다.
 
@@ -46,6 +47,7 @@ class Chapter47Test {
 전역 규칙을 바꾸지 않은 Spring 6.2의 기본 설정은 `RuntimeException`과 `Error`를 롤백 대상으로 취급한다. 이 예제의 `ReceiptFailure`는 기본 롤백 대상에서 빠진다. 다른
 실패나 롤백 표시가 없다면 프록시는 커밋하고 원래 예외를 호출자에게 전달한다. 예외 타입만 검사하면 주문이 저장됐는지 알 수 없다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · Rolling Back a Declarative Transaction](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/transaction/declarative/rolling-back.adoc) · [Spring 6.2.19 · Using @Transactional](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/transaction/declarative/annotations.adoc) · [Spring 6.2.19 · Using JdbcTemplate](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/jdbc/core.adoc)
 
@@ -89,6 +91,7 @@ class Chapter47Test {
 실행 순서는 프록시 진입, 트랜잭션 시작, 대상 호출, 정상 반환 또는 예외에 따른 종료 처리, 호출자 복귀 순이다. 이 순서는 바깥 트랜잭션이 없는 이번 설정을 전제로 한다. 이미 열린 트랜잭션에
 `REQUIRED`로 참여하면 물리적인 커밋은 바깥 경계까지 미뤄진다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · Using @Transactional](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/transaction/declarative/annotations.adoc) · [Spring 6.2.19 · Rolling Back a Declarative Transaction](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/transaction/declarative/rolling-back.adoc) · [Spring 6.2.19 · Using DataSourceUtils](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/jdbc/connections.adoc) · [Spring 6.2.19 · Understanding PROPAGATION_REQUIRED](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/transaction/declarative/tx-propagation.adoc) · [Spring 6.2.19 · Understanding AOP Proxies](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/aop/proxying.adoc)
 
@@ -136,5 +139,6 @@ Spring 6.2부터는 `@EnableTransactionManagement(rollbackOn = RollbackOn.ALL_EX
 
 ![주문 저장 후 프록시가 트랜잭션을 끝내는 경로. 바깥 트랜잭션과 전역 롤백 설정이 없는 경우다. 그림의 두 실패 경로는 ReceiptFailure를 던진다. 같은 예외를 받아도 데이터는 달라진다. 호출이 끝난 뒤 두 테이블의 행 수를 각각 검사한다.](image/47_rollback_rules.png)
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · Rolling Back a Declarative Transaction](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/transaction/declarative/rolling-back.adoc) · [Spring 6.2.19 · Using @Transactional](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/data-access/transaction/declarative/annotations.adoc) · [Spring 6.2.19 · Test-managed Transactions](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/testing/testcontext-framework/tx.adoc) · [JUnit 5.12.2 · Assertions](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions)

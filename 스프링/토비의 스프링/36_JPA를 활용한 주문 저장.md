@@ -18,6 +18,7 @@
 | `managed = merge(order)` | 2,600원, 분리됨         | 2,600원        |
 | `order.amount = 2800`    | 2,800원                 | 2,600원 유지   |
 
+> [!NOTE]
 >
 **근거** [Jakarta Persistence 3.1 · 엔티티 생명주기](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html)
 
@@ -26,6 +27,7 @@
 Java 21, Jakarta Persistence 3.1, Hibernate ORM 6.6과 H2를 사용한다. 첫 메서드는 분리된 인스턴스를 계속 사용하고, 두 번째 메서드는 관리 객체를 수정한다. 실습용 팩토리는
 테스트마다 이름이 다른 메모리 DB에 테이블을 만든다.
 
+> [!IMPORTANT]
 > **실습** [공통 Maven 설정](01_객체와%20의존%20관계의%20이해.md#5-47편의-예제를-같은-프로젝트에서-실행한다)을 사용한다. 이 편의 Java 블록을 `Chapter36Test.java` 한
 > 파일에 순서대로 넣고 [JUnit 테스트](https://maven.apache.org/surefire/maven-surefire-plugin/examples/junit-platform.html)를 실행한다.
 
@@ -73,6 +75,7 @@ class Chapter36Test {
 
 ![merge 이후 어느 객체에 2,800원을 기록했는가. 먼저 O17을 2,600원으로 저장하고 첫 영속성 컨텍스트를 닫는다. 검증은 두 번째 트랜잭션을 커밋한 다음 새 영속성 컨텍스트에서 주문을 다시 읽어 수행한다.](image/36_merge_identity.png)
 
+> [!NOTE]
 >
 **근거** [Jakarta Persistence 3.1 · 엔티티 생명주기](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html) · [Hibernate ORM 6.6 · Configuration](https://docs.hibernate.org/orm/6.6/javadocs/org/hibernate/cfg/Configuration.html) · [H2 · 메모리 DB](https://h2database.com/html/features.html)
 
@@ -122,5 +125,6 @@ class Chapter36Test {
 `flush`는 영속성 컨텍스트의 변경을 DB와 동기화한다. 제공자는 조건에 따라 그 전에도 SQL을 보낼 수 있다. 따라서 SQL 로그에서 INSERT를 봤다는 사실과 다른 요청이 읽을 수 있도록 커밋됐다는 사실은
 따로 확인한다. 첫 테스트에서 `order.amount`만 검사했다면 오히려 변경 전 코드가 성공한 것처럼 보였을 것이다.
 
+> [!NOTE]
 >
 **근거** [Jakarta Persistence 3.1 · 엔티티 생명주기](https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html) · [Spring 6.2.19 · Test-managed Transactions](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/testing/testcontext-framework/tx.adoc) · [JUnit 5.12.2 · Assertions](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions)

@@ -47,6 +47,7 @@ class Chapter29Test {
     }
 ```
 
+> [!NOTE]
 >
 **근거** [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture) · [Spring 6.2 · RestClient](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/integration/rest-clients.adoc)
 
@@ -81,6 +82,7 @@ class Chapter29Test {
 본문을 문자열로 제한하면 제공자가 문자 데이터만 주는 동안에는 편리하다. 그러나 상태 304의 응답 헤더로 캐시를 갱신해야 한다면 문자열 하나로 그 정보를 전달할 수 없다. 이때는 상태와 필요한 헤더가 있는 별도
 응답 객체를 쓰거나 캐시 처리를 실행자 안에 맡기는 등 계약을 다시 선택한다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2 · 생성자 주입](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/core/beans/dependencies/factory-collaborators.adoc) · [Spring 6.2 · RestClient](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/integration/rest-clients.adoc) · [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture)
 
@@ -134,5 +136,6 @@ class Chapter29Test {
 
 ![실행자 경계 양쪽에서 확인할 동작. WebApiExRateProvider는 선택한 ApiExecutor에 URI를 넘긴다. 대역으로는 파싱 규칙을 확인한다. HTTP 상태와 예외 변환은 실제 실행자에 모의 응답을 보내 확인한다.](image/29_executor_contract.png)
 
+> [!NOTE]
 >
 **근거** [Spring 6.2 · MockRestServiceServer](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-test/src/main/java/org/springframework/test/web/client/MockRestServiceServer.java) · [Spring 6.2 · MockRestServiceServer](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/testing/spring-mvc-test-client.adoc) · [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/user-guide/) · [Spring 6.2 · RestClient](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/integration/rest-clients.adoc)

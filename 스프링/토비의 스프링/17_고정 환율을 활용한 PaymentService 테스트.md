@@ -38,6 +38,7 @@ class Chapter17Test {
 변경 후에는 생성자가 `ExRateProvider`를 받는다. 기존 환율표를 유지할 때는 `new RateTable()::read`를 연결한다. 1,400원으로 바꿔 보려면 테스트가 해당 값을 반환하는 함수를
 넣는다. `prepare`의 호출자는 두 경우 모두 달러 금액만 전달한다. 제공자의 선택 시점은 객체 조립으로, 실제 조회 시점은 결제 준비 호출로 떨어져 있다.
 
+> [!NOTE]
 >
 **근거** [Martin Fowler · 생성자 주입](https://martinfowler.com/articles/injection.html) · [Martin Fowler · 테스트 대역](https://martinfowler.com/articles/mocksArentStubs.html) · [Java 21 · BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)
 
@@ -86,6 +87,7 @@ class Chapter17Test {
 마지막 테스트는 조회 예외를 그대로 전달하기로 한 예시 계약이다. 예외를 잡아 0원을 반환하면 환율 조회 장애가 정상 금액으로 보인다. 호출자에게 별도 결제 예외를 약속한다면 그 타입과 원인을 단언하도록 바꾼다. 이
 코드는 계산값만 반환하므로 저장이나 외부 발행 여부까지 증명하지는 않는다.
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 단언](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions) · [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/api/org.junit.jupiter.api/org/junit/jupiter/api/Assertions.html) · [Martin Fowler · 테스트 대역](https://martinfowler.com/articles/mocksArentStubs.html)
 
@@ -105,5 +107,6 @@ class Chapter17Test {
 
 ![어떤 값까지 같아야 하는가. 계산 결과 2600.00을 정수 표기의 기대값 2600과 비교한다. 표시 자릿수까지 요구한다면 기대값을 2600.00으로 써서 equals로 검사한다.](image/17_decimal_scale.png)
 
+> [!NOTE]
 >
 **근거** [Java 21 · BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) · [JUnit 5.12.2 · 단언](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions) · [Martin Fowler · 테스트 대역](https://martinfowler.com/articles/mocksArentStubs.html)

@@ -62,6 +62,7 @@ class Chapter26Test {
 	}
 ```
 
+> [!NOTE]
 >
 **근거** [Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html) · [Spring 6.2 · MockRestServiceServer](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/testing/spring-mvc-test-client.adoc) · [Spring 6.2 · RestClient](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/integration/rest-clients.adoc)
 
@@ -92,6 +93,7 @@ class Chapter26Test {
 여기서는 기존 `RestClientException` 전체를 감싸는 정책을 유지했다. 이 타입에는 상태 오류 외의 실패도 포함될 수 있으므로 `RateUnavailable`이라는 이름만으로 재시도 여부를 정하지
 않는다. 오류를 더 세분화하는 작업은 기존 계약을 고정한 뒤 별도로 한다.
 
+> [!NOTE]
 >
 **근거** [Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html) · [Java 21 · BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)
 
@@ -144,5 +146,6 @@ void statusWinsOverPlausibleBody() {
 
 ![요청 실패와 응답 해석 실패의 구분. 같은 URI에 대한 모의 응답에서 상태, 통화쌍, 숫자를 각각 바꾼다. 200 응답에 USD와 KRW의 환율 1300이 오면 세 검사를 통과하고 숫자 1300을 반환한다.](image/26_fetch_parse.png)
 
+> [!NOTE]
 >
 **근거** [Spring 6.2 · MockRestServiceServer](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-test/src/main/java/org/springframework/test/web/client/MockRestServiceServer.java) · [Spring 6.2 · MockRestServiceServer](https://github.com/spring-projects/spring-framework/blob/v6.2.19/framework-docs/modules/ROOT/pages/testing/spring-mvc-test-client.adoc) · [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/user-guide/)

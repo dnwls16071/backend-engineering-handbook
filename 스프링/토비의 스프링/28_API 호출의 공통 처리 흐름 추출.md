@@ -47,6 +47,7 @@ class Chapter28Test {
     }
 ```
 
+> [!NOTE]
 >
 **근거** [Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html) · [Cockburn · Ports and Adapters](https://alistair.cockburn.us/hexagonal-architecture)
 
@@ -76,6 +77,7 @@ class Chapter28Test {
 
 ![공통 실행 순서에서 본문 검사의 위치. 공급자별 주소와 추출기가 달라도 빈 본문 정책은 execute에 모인다. 접두사 검사에 도달하기 전에 비어 있는 응답을 가려낸다.](image/28_shared_validation.png)
 
+> [!NOTE]
 >
 **근거** [Java 21 · Function](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Function.html) · [Fowler · Extract Function](https://refactoring.com/catalog/extractFunction.html)
 
@@ -117,5 +119,6 @@ HTTP 오류를 던지면 본문 자체가 없다. 세 상황을 모두 ‘환율
 이 구조의 한계는 오류 해석이 서로 달라질 때 보인다. A에서 빈 본문이 데이터 오류이고 B에서는 휴장일을 뜻한다면, 공통 검사에서 예외를 던지는 순간 B의 의미를 잃는다. 그때는 본문 검사를 각 추출기로 옮기거나
 휴장일을 표현할 반환 계약부터 정해야 한다.
 
+> [!NOTE]
 >
 **근거** [JUnit 5.12.2 · 예외 검증](https://docs.junit.org/5.12.2/user-guide/) · [Robert C. Martin · Open–Closed Principle](https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html)

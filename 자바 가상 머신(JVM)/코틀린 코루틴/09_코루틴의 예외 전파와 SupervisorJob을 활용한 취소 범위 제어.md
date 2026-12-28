@@ -165,6 +165,7 @@ fun main() = runBlocking {
 }
 ```
 
+> [!NOTE]
 > **공식 문서** [Kotlin · 코루틴 예외 전파](https://kotlinlang.org/docs/exception-handling.html) · [kotlinx.coroutines ·
 >
 > `coroutineScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html) · [kotlinx.coroutines ·

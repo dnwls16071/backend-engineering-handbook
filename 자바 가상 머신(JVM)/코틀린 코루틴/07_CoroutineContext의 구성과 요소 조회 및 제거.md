@@ -107,6 +107,7 @@ fun main() = runBlocking(CoroutineName("request")) {
 그림의
 근거 · [Kotlin CoroutineContext.plus](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/plus.html) · [Kotlin CoroutineContext.minusKey](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/minus-key.html) · [Kotlin 1.10.2 Job](https://github.com/Kotlin/kotlinx.coroutines/blob/1.10.2/kotlinx-coroutines-core/common/src/Job.kt)
 
+> [!NOTE]
 > **공식 문서** [Kotlin · `CoroutineContext`와
 >
 > `Element`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.coroutines/-coroutine-context/) · [Kotlin · 컨텍스트와 디스패처](https://kotlinlang.org/docs/coroutine-context-and-dispatchers.html) · [kotlinx.coroutines ·

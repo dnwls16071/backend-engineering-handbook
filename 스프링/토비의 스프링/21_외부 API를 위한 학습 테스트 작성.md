@@ -45,6 +45,7 @@ class Chapter21Test {
 같은 빌더에 모의 서버를 연결한 다음 그 빌더에서 클라이언트를 만든다. 요청이 나가면 먼저 HTTP 메서드와 완성된 주소를 검사하고, 일치할 때 준비한 응답을 반환한다. `server.verify()`는 약속한
 요청이 실제로 수행됐는지 확인한다. 매 테스트마다 새 빌더와 기대 요청 목록을 사용한다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · MockRestServiceServer](https://docs.spring.io/spring-framework/docs/6.2.19/javadoc-api/org/springframework/test/web/client/MockRestServiceServer.html) · [Spring 6.2.19 · MockRestResponseCreators](https://docs.spring.io/spring-framework/docs/6.2.19/javadoc-api/org/springframework/test/web/client/response/MockRestResponseCreators.html) · [JUnit 5.12.2 · 테스트 작성](https://docs.junit.org/5.12.2/user-guide/#writing-tests)
 
@@ -76,6 +77,7 @@ class Chapter21Test {
 `retrieve()`로 얻은 응답 명세에서 `body(String.class)`를 호출해야 본문을 읽는 경로까지 실행된다. 예제는 성공 응답이 비어 있지 않은 십진수 문자열이라고 가정한다. 404일 때는 기본 상태
 처리기가 예외를 던져 문자열을 숫자로 바꾸는 줄에 도달하지 않는다. 오류 응답도 본문 문자열로 받는다고 예상해 숫자 변환 오류만 잡으면 이 경로를 놓친다.
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · RestClient.ResponseSpec](https://docs.spring.io/spring-framework/docs/6.2.19/javadoc-api/org/springframework/web/client/RestClient.ResponseSpec.html) · [Spring 6.2.19 · 기본 오류 처리](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-web/src/main/java/org/springframework/web/client/StatusHandler.java) · [JUnit 5.12.2 · 단언](https://docs.junit.org/5.12.2/user-guide/#writing-tests-assertions)
 
@@ -128,5 +130,6 @@ class Chapter21Test {
 
 ![모의 응답이 호출자에게 도달하는 경로. GET 요청은 같고 응답 상태만 다르다. 이 예제에서 공급자는 404를 미지원 통화로 정의했다. 404의 의미는 공급자와의 계약에 따른다. 503까지 미지원 통화로 바꾸면 원인을 구분할 수 없다.](image/21_status_handlers.png)
 
+> [!NOTE]
 >
 **근거** [Spring 6.2.19 · RestClient.ResponseSpec](https://docs.spring.io/spring-framework/docs/6.2.19/javadoc-api/org/springframework/web/client/RestClient.ResponseSpec.html) · [Spring 6.2.19 · 기본 오류 처리](https://github.com/spring-projects/spring-framework/blob/v6.2.19/spring-web/src/main/java/org/springframework/web/client/StatusHandler.java) · [Spring 6.2.19 · MockRestServiceServer](https://docs.spring.io/spring-framework/docs/6.2.19/javadoc-api/org/springframework/test/web/client/MockRestServiceServer.html)

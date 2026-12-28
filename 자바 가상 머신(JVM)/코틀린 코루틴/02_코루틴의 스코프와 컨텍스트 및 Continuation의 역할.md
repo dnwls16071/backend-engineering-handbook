@@ -188,6 +188,7 @@ fun main() = runBlocking {
 }
 ```
 
+> [!NOTE]
 > **공식 문서** [kotlinx.coroutines ·
 >
 > `coroutineScope`](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines/coroutine-scope.html) · [kotlinx.coroutines ·
