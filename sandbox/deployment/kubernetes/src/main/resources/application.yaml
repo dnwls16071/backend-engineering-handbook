@@ -1,3 +1,10 @@
 spring:
   application:
     name: kubernetes
+
+management:
+  endpoint:
+    health:
+      probes:
+        # Actuator가 검사 경로를 열고, kubelet은 kubernetes-lab.yaml의 Deployment에 설정한 주기와 실패 기준을 따른다.
+        enabled: true

@@ -1,0 +1,32 @@
+# 프로젝트 루트에서 대상 환경의 명령만 실행하고 요청을 마치면 Ctrl+C로 종료한다.
+# local · Docker Desktop
+# kubectl --context docker-desktop -n boot-lab port-forward svc/kubernetes-lab 18080:80
+@local = http://127.0.0.1:18080
+
+# dev · Amazon EKS
+# AWS_PROFILE=personal .aws/.local/bin/kubectl --kubeconfig .aws/.local/kubeconfig --context personal-kubernetes-lab -n boot-lab port-forward svc/kubernetes-lab 18081:80
+@dev = http://127.0.0.1:18081
+
+### [local] Pod 정보 조회
+GET {{local}}/pod
+Accept: application/json
+
+### [local] Liveness
+GET {{local}}/actuator/health/liveness
+Accept: application/json
+
+### [local] Readiness
+GET {{local}}/actuator/health/readiness
+Accept: application/json
+
+### [dev] Pod 정보 조회
+GET {{dev}}/pod
+Accept: application/json
+
+### [dev] Liveness
+GET {{dev}}/actuator/health/liveness
+Accept: application/json
+
+### [dev] Readiness
+GET {{dev}}/actuator/health/readiness
+Accept: application/json
