@@ -36,6 +36,7 @@ API 게이트웨이는 외부 요청의 인증과 경로 선택, 사용량 제�
 시험에서는 먼저 연결 하나로 부하를 만든 뒤 전체 요청률을 유지한 채 연결 수만 늘린다. 서버별 활성 연결 수, 초당 시작한 RPC 수, 실행 중인 스트림 수를 함께 기록한다. 새 연결을 만들었을 때만 편중이
 풀린다면 호출마다 대상을 선택하는 경로가 어디까지 적용됐는지 살펴본다.
 
+> [!NOTE]
 > **공식 문서** [Microsoft · API Gateway](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway) · [gRPC · 부하 분산](https://grpc.io/blog/grpc-load-balancing/) · [RFC 9113 · HTTP/2 스트림](https://www.rfc-editor.org/rfc/rfc9113.html) · [gRPC · 서비스와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/)
 
 ## 2. 고정 구간과 이동 구간, 토큰 버킷의 차이
@@ -67,8 +68,9 @@ API 게이트웨이는 외부 요청의 인증과 경로 선택, 사용량 제�
 
 동시 실행 한도가 4건이면 처음 네 건이 끝나기 전 다섯 번째 요청이 도착한다. 분당 허용량은 남아 있지만 실행 자리는 없다. 시험에서는 실행 중인 건수와 대기 시간, 요청률 초과로 거절한 횟수를 각각 기록한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [RFC 6585 · 요청 한도 초과](https://www.rfc-editor.org/rfc/rfc6585.html) · [Google SRE · 지연과 처리량](https://sre.google/sre-book/monitoring-distributed-systems/)
+문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [RFC 6585 · 요청 한도 초과](https://www.rfc-editor.org/rfc/rfc6585.html) · [Google SRE · 지연과 처리량](https://sre.google/sre-book/monitoring-distributed-systems/)
 
 ## 3. Redis Lua로 여러 서버의 사용량을 함께 제한한다
 
@@ -118,8 +120,9 @@ PTTL quota:gift:101
 키가 존재하는데 `PTTL`이 −1이면 만료가 빠진 상태다. 이미 값이 60이면 이 스크립트는 증가시키기 전에 거절하므로 다음 구간에도 계속 막힐 수 있다. 실습용 카운터를 초기화할 때도 만료를 함께 설정하는
 이유다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [Redis · INCR](https://redis.io/docs/latest/commands/incr/) · [Redis · 스크립트 실행](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · PTTL](https://redis.io/docs/latest/commands/pttl/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · GET](https://redis.io/docs/latest/commands/get/)
+문서** [Redis · 처리율 제한 방식](https://redis.io/docs/latest/develop/use-cases/rate-limiter/) · [Redis · INCR](https://redis.io/docs/latest/commands/incr/) · [Redis · 스크립트 실행](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · PTTL](https://redis.io/docs/latest/commands/pttl/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · GET](https://redis.io/docs/latest/commands/get/)
 
 ## 4. 결제 재시도와 멱등성 키
 
@@ -165,8 +168,9 @@ DB에서 주문을 한 건만 만들어도 결제사에 서로 다른 승인 요
 
 두 번째 구매까지 막지 않으려면 수신자·상품·수량의 조합만 중복 키로 쓰지 않는다. 주문 의도마다 발급한 키를 앱의 발신 기록에 보관하고 재시작 뒤에도 같은 주문에 재사용한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · 멱등성 있는 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · 멱등성 있는 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 5. 동시에 도착한 같은 요청의 처리권을 결정한다
 
@@ -221,8 +225,9 @@ WHERE order_id = 'order-41'
 
 처리 기록을 커밋한 직후와 결제사 승인 직후에 서버를 각각 종료해 본다. 둘 다 내부에는 `PROCESSING`만 남을 수 있다. 복구 작업은 외부 거래 식별자로 먼저 상태를 확인하고 승인된 건은 결과만 복원한다. 승인 여부가 불명확하면 기한이 지났다는 이유로 새 키를 발급하지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html)
+문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Stripe · 멱등성 키](https://docs.stripe.com/api/idempotent_requests) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html)
 
 ## 6. 마지막 재고 한 개를 지키는 동시성 제어
 
@@ -295,5 +300,6 @@ WHERE i.product_id = c.product_id
 예약 직후의 값이 `(0, 8)`이면 첫 취소는 `(1, 9)`를 반환한다. 두 번째 취소에서는 예약 상태가 이미 `CANCELLED`이므로 재고도 버전도 바뀌지 않는다. 다음 구매자는 최신 버전 9로 새 예약을
 시도해야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Redis · 분산 잠금](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) · [PostgreSQL 18 · 데이터 변경 CTE](https://www.postgresql.org/docs/18/queries-with.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html)
+문서** [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html) · [Redis · 분산 잠금](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) · [PostgreSQL 18 · 데이터 변경 CTE](https://www.postgresql.org/docs/18/queries-with.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html)

@@ -39,8 +39,9 @@ E2의 재고 차감 번호를 담는다. 무엇이 복원을 촉발했는지와 
 다른 방법은 이벤트에는 주문 번호만 넣고 포인트 서비스가 주문 서비스에서 조건을 조회하는 것이다. 전송할 정보는 적지만 주문 서비스가 응답하지 않으면 소비가 멈춘다. 주문 내용이 수정될 수 있다면 현재 값을 읽어도
 되는지, 접수 버전을 지정해 읽어야 하는지도 정해야 한다. 이 판단 없이 `orderId`만 합의하면 같은 이벤트를 나중에 재처리했을 때 다른 금액이 차감될 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html)
+문서** [Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html)
 
 ## 2. Kafka의 순서와 서비스의 멱등 처리
 
@@ -89,8 +90,9 @@ Kafka의 트랜잭션은 Kafka 안의 레코드와 오프셋을 함께 갱신할
 이 예제처럼 한 파티션에서 순서대로 처리하면 판단이 쉽다. 병렬로 처리한다면 파티션별로 미완료 레코드를 추적하고 그 앞까지만 소비 위치를 전진시킨다. 같은 주문의 상태 전이가 순서에 의존한다면 별도로 같은 주문을
 순차 처리하거나 선행 상태를 검사해야 한다. 커밋 위치를 안전하게 관리해도 이미 역순으로 적용한 업무 결과까지 되돌려 주지는 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 순서와 오프셋](https://kafka.apache.org/43/design/design/) · [Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [Kafka 순서와 오프셋](https://kafka.apache.org/43/design/design/) · [Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 3. 테스트와 운영에서 확인할 흐름
 
@@ -107,5 +109,6 @@ Kafka의 트랜잭션은 Kafka 안의 레코드와 오프셋을 함께 갱신할
 예를 들어 재고 DB에 E5가 있고 주문은 계속 보상 중이라고 하자. 이 상황에서 E4를 무작정 다시 보내면 이미 끝난 재고 복원을 다시 요청할 뿐이다. E5가 발행 대기 중이면 발행 작업을 복구하고, 이미
 발행됐다면 주문 소비자의 처리 이력을 본다. 원인에 맞는 위치에서 재개하려면 각 서비스가 주문 번호, 입력 이벤트 ID, 출력 이벤트 ID를 함께 남겨야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Kafka 순서와 오프셋](https://kafka.apache.org/43/design/design/)
+문서** [Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Kafka 순서와 오프셋](https://kafka.apache.org/43/design/design/)

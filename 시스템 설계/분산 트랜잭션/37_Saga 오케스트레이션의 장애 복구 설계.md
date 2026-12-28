@@ -20,8 +20,9 @@ O17의 재고 한 개를 차감한 사실이 확인되면 조정자는 진행표
 가운데 두 행은 조정자의 기록만으로 구분되지 않는다. 발송 시각을 따로 기록해도 네트워크 요청과 그 기록을 하나의 로컬 커밋으로 묶을 수 없다. 포인트 참가자가 같은 키와 입력에 이미 반영한 결과를 반환해야 두
 경우를 같은 복구 절차로 다룰 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+문서** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
 
 ## 2. 워커 두 명이 버전 7을 읽었다면
 
@@ -44,16 +45,18 @@ WHERE order_id = 'O17' AND version = 7
 버전 조건은 복원 명령을 한 번만 만들도록 돕는다. 그 명령을 여러 번 전송했을 때 재고가 두 번 늘어나는 문제는 참가자가 막는다. 임대 중인 작업자만 쓰기를 허용하는 별도 정책이 있다면 임대 소유권과 세대까지
 검사해야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+문서** [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
 
 ### 임대 만료를 직접 재현한다
 
 실습 워커 A가 포인트 응답을 받은 뒤 갱신 직전에 대기하도록 한다. 임대 만료 시각을 지나 B가 같은 단계에 진입하면 B부터 커밋하고 A를 깨운다. 갱신 행 수가 B는 1, A는 0이어야 한다. 다음에는 B가 복원
 명령 삽입 직전에 롤백하도록 바꾼다. 이때 A가 보는 업무 버전은 7이고, 이 예의 버전 조건만 사용했다면 A가 전이를 완료한다. 어느 순서든 최종 확인 대상은 버전 8의 진행표와 복원 명령 한 건이다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 3. 장기 미결 주문을 증거별로 처리한다
 
@@ -73,5 +76,6 @@ WHERE order_id = 'O17' AND version = 7
 수동 복구에서도 담당자와 판단 근거, 적용 전 버전, 재사용한 작업 키를 기록한다. 복원 완료를 반영한 뒤 이전 워커의 응답을 다시 전달해 `CANCELED`가 유지되는지 확인한다. 미결 목록에서 사라진 것과 별개로
 실제 차감과 복원이 각각 한 건인지 대조해야 복구가 끝난다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)

@@ -21,6 +21,7 @@ Saga는 긴 업무를 여러 로컬 트랜잭션으로 나눈다. 각 단계가 
 재고 서비스가 재고를 줄일 때 포인트 서비스의 잔액까지 바꿀 권한은 없다. 주문 서비스는 포인트까지 차감된 순간에도 아직 성공을 모를 수 있다. 그래서 이 예제에서는 접수 시 주문 번호를 먼저 주고, **확정된
 주문만 배송 대상**으로 삼는다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · Saga의 구성](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [García-Molina·Salem · Sagas](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
 
@@ -43,6 +44,7 @@ O17의 원래 차감 한 건을 복원하도록 요청한다. 복원을 확인�
 
 ![재고 차감 후 포인트 사용이 성공하면 주문을 확정한다. 잔액 부족이 확인되면 보상 중으로 바뀌고 재고를 복원한 뒤 취소된다.](image/01_saga_order_states.png)
 
+> [!NOTE]
 >
 **근거** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -56,6 +58,7 @@ O17의 원래 차감 한 건을 복원하도록 요청한다. 복원을 확인�
 
 이제 재시작을 한 번 더 반복한다. 재고는 4개로 유지되고 포인트 원장에는 O17 차감이 한 건만 있어야 한다. 실패를 시험할 때는 주문 상태와 함께 참가자별 기록도 확인해야 중복 차감을 발견할 수 있다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
@@ -67,6 +70,7 @@ O17의 원래 차감 한 건을 복원하도록 요청한다. 복원을 확인�
 이와 별도로 다음 행동을 결정할 주체를 고른다. 재고 차감 사실을 듣고 포인트 서비스가 스스로 움직이면 코레오그래피다. 주문 조정자가 재고 성공을 확인하고 포인트 차감을 지시하면 오케스트레이션이다. 두 방식의 차이는
 포인트 거절 뒤 **누가 재고 복원이 필요하다고 판단하는지**에서 잘 드러난다.
 
+> [!NOTE]
 >
 **근거** [AWS · 2단계 커밋과 Saga](https://aws.amazon.com/blogs/compute/building-a-serverless-distributed-application-using-a-saga-orchestration-pattern/) · [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
 

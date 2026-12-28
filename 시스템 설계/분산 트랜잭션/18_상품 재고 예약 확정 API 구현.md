@@ -37,6 +37,7 @@ CREATE TABLE product_branch (
 다른 주문이 남은 가용 재고를 모두 가져간 경우에도 O17이 예약한 수량은 유지된다. 반대로 가용 재고가 100개여도 O17의 분기가 없으면 확정할 근거가 없다. `reserved >= 1`만 검사하면 O18이 잡아
 둔 예약을 소비할 수 있다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
 
@@ -93,6 +94,7 @@ DELIMITER ;
 상품과 수량을 먼저 비교하므로 이미 확정된 키로 다른 수량을 청구해도 기존 성공으로 응답하지 않는다. 분기가 `TRIED`인데 해당 상품 행이 없거나 예약 총량이 부족하다면 갱신 건수가 0이다. 이 경우 프로시저는
 분기를 확정하지 않고 롤백한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)
 
@@ -115,6 +117,7 @@ SELECT branch_id, phase FROM product_branch ORDER BY branch_id;
 두 응답은 모두 `CONFIRMED`다. 첫 호출로 예약 수량이 3에서 2로 바뀌고 두 번째 호출은 2를 유지한다. 가용량은 처음부터 끝까지 2다. O18은 계속 `TRIED`여야 한다. O17만 존재하는
 테스트에서는 중복 차감이 단순히 잔량 부족으로 막힐 수도 있다. 다른 주문의 예약을 남겨 두면 **중복 호출이 남의 예약을 침범하는지**까지 검증할 수 있다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
@@ -123,4 +126,5 @@ SELECT branch_id, phase FROM product_branch ORDER BY branch_id;
 재고의 분기와 카운터가 맞지 않아 오류가 났다면 같은 명령을 계속 보내기 전에 분기별 예약 합계를 대조한다. 조정자는 `COMMIT_DECIDED`를 보존한다. 포인트가 이미 확정됐을 가능성이 있기 때문이다. 원래
 예약 기록을 근거로 불일치를 해소한 뒤 같은 분기의 Confirm을 재개한다. 확정된 거래를 되돌려야 하는 새 업무 요청은 별도 반품 절차로 추적한다.
 
+> [!NOTE]
 > **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)

@@ -14,6 +14,7 @@
 반면 주문이 접수된 시각과 잔액 차감이 확인된 시각이 다른 것은 허용할 수 있다. 주문 서비스는 확인 전까지 상품을 내주지 않는다. 이때 주문과 포인트 사이에 필요한 것은 진행 상태와 복구 규칙이다. 두 변경이 이미
 한 DB와 한 업무 경계에 있다면 짧은 로컬 트랜잭션으로 함께 처리하는 방법도 검토한다.
 
+> [!NOTE]
 > **근거** [Microsoft · ACID와 서비스 경계](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
 
 ## 2. 상품마다 실패 비용이 다른 이유
@@ -36,6 +37,7 @@
 전자책의 포인트 차감까지 성공했는데 권한 부여 응답만 끊겼다면 바로 포인트를 돌려줄 수 없다. 먼저 주문 번호로 열람 권한 생성 여부를 확인한다. 권한 부여가 일시적으로 지연된 경우에는 같은 작업으로 다시 시도한다.
 권한 제공이 영구적으로 불가능하다면 서비스 약관에 맞춘 환불 또는 별도 해결 절차가 필요하다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Microsoft · 피벗과 재시도](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -50,5 +52,6 @@
 운영 화면에는 보상 대기 건수, 가장 오래된 건의 나이, 상품별 미복원 수량을 함께 둔다. 자동 재시도가 끝난 한 건을 골라 **누가 어떤 거래를 확인하고 어떤 키로 다시 처리할 수 있는지** 설명해 본다. 담당자가
 현재 재고 숫자만 보고 수동으로 더해야 한다면 복구에 필요한 거래 기록부터 보완한다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Saga 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)

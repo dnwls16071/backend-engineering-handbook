@@ -28,8 +28,9 @@
 CQRS는 명령과 조회가 사용하는 모델을 분리한다. 두 모델을 같은 DB에 둘 수도 있다. 이벤트 소싱은 **어느 기록으로 상태를 복원할 것인가**를 정한다. O17의 원본은 현재 상태 테이블에 두고 변경 이벤트로
 목록만 갱신하는 설계라면 CQRS를 사용하면서 이벤트 소싱은 적용하지 않을 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microservices.io · API Composition](https://microservices.io/patterns/data/api-composition.html) · [Fowler · CQRS](https://martinfowler.com/bliki/CQRS.html) · [Fowler · Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) · [Microsoft · CQRS 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+문서** [Microservices.io · API Composition](https://microservices.io/patterns/data/api-composition.html) · [Fowler · CQRS](https://martinfowler.com/bliki/CQRS.html) · [Fowler · Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) · [Microsoft · CQRS 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
 
 ## 2. 주문 조회 투영 예
 
@@ -82,5 +83,6 @@ CQRS는 명령과 조회가 사용하는 모델을 분리한다. 두 모델을 �
 이벤트 소싱에서는 주문별 사건 기록 자체가 원본이다. 현재 버전이 2일 때 취소와 발송이 모두 버전 2를 전제로 기록을 추가한다면 먼저 성공한 쪽만 버전 3이 되게 한다. 다른 요청은 최신 상태로 규칙을 다시
 검사한다. 스냅샷을 쓸 때는 저장한 버전 다음부터 재생하며, 재생 중에 과거 결제나 안내 문자를 다시 요청하지 않게 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microservices.io · CQRS](https://microservices.io/patterns/data/cqrs.html) · [Microsoft · 이벤트 소싱과 재생](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) · [Microsoft · CQRS 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)
+문서** [Microservices.io · CQRS](https://microservices.io/patterns/data/cqrs.html) · [Microsoft · 이벤트 소싱과 재생](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) · [Microsoft · CQRS 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)

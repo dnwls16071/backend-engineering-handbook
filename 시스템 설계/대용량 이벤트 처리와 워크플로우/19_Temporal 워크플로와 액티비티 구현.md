@@ -94,8 +94,9 @@ Activity 안에서는 INSERT와 SELECT가 각각 다른 역할을 맡는다. 첫
 `recordProcessed`의 JDBC 호출이 예외로 끝나면 한 번의 실행에 최대 10초, 대기와 재시도 전체에 최대 2분, 최초 시도를 포함해 최대 4회라는 제한이 적용된다. 호출 시간 제한이 지나도 이미
 커밋된 DB 변경은 남을 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal Java · Workflow Basics](https://docs.temporal.io/develop/java/workflows/basics) · [Temporal Java · Activity Basics](https://docs.temporal.io/develop/java/activities/basics) · [Temporal Java · Activity Timeouts](https://docs.temporal.io/develop/java/activities/timeouts) · [Temporal · Retry Policies](https://docs.temporal.io/encyclopedia/retry-policies) · [MySQL 8.4 · InnoDB 트랜잭션과 자동 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [MySQL 8.4 · 중복 키 처리](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
+문서** [Temporal Java · Workflow Basics](https://docs.temporal.io/develop/java/workflows/basics) · [Temporal Java · Activity Basics](https://docs.temporal.io/develop/java/activities/basics) · [Temporal Java · Activity Timeouts](https://docs.temporal.io/develop/java/activities/timeouts) · [Temporal · Retry Policies](https://docs.temporal.io/encyclopedia/retry-policies) · [MySQL 8.4 · InnoDB 트랜잭션과 자동 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [MySQL 8.4 · 중복 키 처리](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
 
 ## 2. 재실행은 업무 키로 방어한다
 
@@ -125,8 +126,9 @@ Worker가 각각 재고를 차감한 뒤 처리 키를 쓰면 한쪽이 중복 �
 실습에서는 INSERT 한 번이 업무 효과의 전부다. 재고를 차감하는 예제로 확장한다면 최초 처리 키를 획득한 경우에만 재고를 차감하고 두 변경을 같은 트랜잭션에 넣어야 한다. 위의 중복 키 처리 뒤에 무조건 재고
 차감 SQL을 붙이면 재시도마다 재고가 줄어든다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Temporal · Activities](https://docs.temporal.io/activities) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [MySQL 8.4 · InnoDB의 문장별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
+문서** [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Temporal · Activities](https://docs.temporal.io/activities) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [MySQL 8.4 · InnoDB의 문장별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
 
 ## 3. 두 세션에서 같은 사건을 기록해 본다
 
@@ -173,5 +175,6 @@ WHERE event_id = 'c895b567-390b-47bd-9ac0-cde78bf31c17';
 이 실험은 기본 키가 지키는 범위를 확인하기 위해 SQL을 직접 실행한다. Kafka에 메시지를 재발행하는 22번 실험에서는 이미 존재하는 Workflow ID가 먼저 중복 실행을 막을 수 있어 두 SQL이 경쟁하는
 상황까지 도달하지 않을 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 중복 기본 키와 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 8.4 · 중복 처리의 영향 행 수](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · 트랜잭션 종료](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)
+문서** [MySQL 8.4 · 중복 기본 키와 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 8.4 · 중복 처리의 영향 행 수](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · 트랜잭션 종료](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)

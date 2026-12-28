@@ -21,6 +21,7 @@ O17의 재고와 포인트가 모두 예약됐다. 예약 담당 워커는 주�
 이 단계명은 주문 서비스의 예시 계약이다. 확정 결정을 저장한 뒤 참가자 한쪽이 거절하면 취소로 되돌아가는 경로는 없다. 이미 다른 참가자가 확정을 수행했을 수 있기 때문이다. 일시 오류는 같은 결정으로 재시도하고,
 상충하는 결과는 별도 조사 대상으로 둔다.
 
+> [!NOTE]
 > **근거** [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/)
 
 ## 2. 한 번의 조건부 갱신으로 결정을 고정한다
@@ -56,6 +57,7 @@ SELECT * FROM tcc_progress WHERE order_id = 17;
 영향 행이 0이면 작업자가 읽은 정보가 더 이상 유효하지 않을 수 있다. 같은 업데이트를 무조건 반복하거나 자신이 의도했던 명령을 전송하지 않는다. 행을 다시 읽고 이미 결정된 경로를 따른다. DB 커밋 응답이
 유실된 경우에도 저장된 결정을 읽기 전에는 외부 명령을 보내지 않는다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · Locks Set by Different SQL Statements in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
@@ -72,5 +74,6 @@ O17에 확정 결정을 기록한 직후 프로세스가 종료됐다. 네트워
 워커 둘이 같은 버전을 읽고 이미 외부로 요청을 보낸 경우 주문 행의 버전 검사만으로 전송을 취소할 수 없다. 참가자도 같은 분기 키의 중복을 처리해야 한다. 반대로 참가자의 멱등 처리만 믿으면 두 워커가 서로
 반대되는 명령을 보낼 수 있다. 두 방어책은 서로 다른 실패를 다룬다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

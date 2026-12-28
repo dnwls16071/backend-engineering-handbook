@@ -29,8 +29,9 @@ PUBLISH chat:messages '{"roomId":42,"seq":9}'
 Redis Pub/Sub은 구독이 끊긴 동안의 발행을 보관했다가 다시 보내지 않는다. 이를 최대 한 번 전달(at-most-once)이라고 한다. `PUBLISH`가 2를 반환해도 준호의 두 기기가 메시지를
 표시했다는 뜻은 아니다. B가 10번을 놓쳤다면 PostgreSQL에서 9번 이후를 조회한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Data Redis 3.5 · Pub/Sub Messaging](https://docs.spring.io/spring-data/redis/reference/3.5/redis/pubsub.html) · [Redis · Delivery semantics](https://redis.io/docs/latest/develop/pubsub/#delivery-semantics) · [Redis · PUBSUB NUMSUB](https://redis.io/docs/latest/commands/pubsub-numsub/) · [Redis · PUBLISH](https://redis.io/docs/latest/commands/publish/)
+문서** [Spring Data Redis 3.5 · Pub/Sub Messaging](https://docs.spring.io/spring-data/redis/reference/3.5/redis/pubsub.html) · [Redis · Delivery semantics](https://redis.io/docs/latest/develop/pubsub/#delivery-semantics) · [Redis · PUBSUB NUMSUB](https://redis.io/docs/latest/commands/pubsub-numsub/) · [Redis · PUBLISH](https://redis.io/docs/latest/commands/publish/)
 
 ## 2. WebSocket 세션의 수명은 각 서버 연결과 맞춘다
 
@@ -50,8 +51,9 @@ Redis Pub/Sub은 구독이 끊긴 동안의 발행을 보관했다가 다시 보
 예를 들어 버퍼 상한이 64 KiB이고 전송을 기다리는 메시지의 페이로드가 각각 2 KiB라면 32개로 상한에 닿는다. 이후에도 전송이 막히면 설정한 버퍼·송신 시간 한도와 초과 정책을 적용한다. 연결을 종료하는
 정책을 쓴다면 느린 기기만 재접속시켜 이력을 복구하고 다른 기기의 전달이 계속되는지 검사한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Framework · ConcurrentWebSocketSessionDecorator](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/handler/ConcurrentWebSocketSessionDecorator.html) · [Spring Framework 6.2 · WebSocketSession](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/WebSocketSession.html) · [Spring Framework · WebSocket API](https://docs.spring.io/spring-framework/reference/web/websocket/server.html)
+문서** [Spring Framework · ConcurrentWebSocketSessionDecorator](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/handler/ConcurrentWebSocketSessionDecorator.html) · [Spring Framework 6.2 · WebSocketSession](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/WebSocketSession.html) · [Spring Framework · WebSocket API](https://docs.spring.io/spring-framework/reference/web/websocket/server.html)
 
 ## 3. 사용자 프로필 캐시와 권한 조회를 구분한다
 
@@ -68,5 +70,6 @@ Redis Pub/Sub은 구독이 끊긴 동안의 발행을 보관했다가 다시 보
 Spring Cache의 기본 `SimpleCacheErrorHandler`는 캐시 오류를 다시 던진다. 위 표의 장애 시 동작을 구현하려면 공개 프로필 캐시의 읽기 실패를 캐시 미스로 처리하고, DB 조회 뒤
 캐시를 다시 쓰는 작업까지 실패했을 때도 조회 결과를 반환하도록 별도 예외 처리가 필요하다. DB 자체의 조회 실패나 권한 검증 실패까지 무시하지 않도록 범위를 구분한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Data Redis 3.5 · Redis Cache](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Spring Framework 6.2 · CacheErrorHandler](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/cache/interceptor/CacheErrorHandler.html) · [Spring Framework 6.2 · SimpleCacheErrorHandler](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/cache/interceptor/SimpleCacheErrorHandler.html) · [Redis · TTL](https://redis.io/docs/latest/commands/ttl/)
+문서** [Spring Data Redis 3.5 · Redis Cache](https://docs.spring.io/spring-data/redis/reference/3.5/redis/redis-cache.html) · [Spring Framework 6.2 · CacheErrorHandler](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/cache/interceptor/CacheErrorHandler.html) · [Spring Framework 6.2 · SimpleCacheErrorHandler](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/cache/interceptor/SimpleCacheErrorHandler.html) · [Redis · TTL](https://redis.io/docs/latest/commands/ttl/)

@@ -61,8 +61,9 @@ Cloudflare를 쓴다면 응답의 `CF-Cache-Status`와 `Age`를 원본 접근 �
 
 상위 캐시의 사본을 받아 온 경우 `Age`에는 상위 캐시에서 보낸 시간도 반영될 수 있다. `Age` 하나로 현재 엣지에 파일이 들어온 시점이나 원본 요청 횟수를 역산할 수 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 4786 · 애니캐스트](https://www.rfc-editor.org/rfc/rfc4786.html#section-3) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/) · [web.dev · TTFB](https://web.dev/articles/ttfb) · [Cloudflare · 캐시 응답 상태](https://developers.cloudflare.com/cache/concepts/cache-responses/) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html)
+문서** [RFC 4786 · 애니캐스트](https://www.rfc-editor.org/rfc/rfc4786.html#section-3) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/) · [web.dev · TTFB](https://web.dev/articles/ttfb) · [Cloudflare · 캐시 응답 상태](https://developers.cloudflare.com/cache/concepts/cache-responses/) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html)
 
 ## 2. Pull CDN과 Push CDN의 배포 방식
 
@@ -115,8 +116,9 @@ Netflix Open Connect는 지역별 수요를 예측해 사용량이 적은 시간
 공개 직후 원본에 요청이 몰릴 때는 동시 요청 병합이 작동하는 범위도 확인한다. Cloudflare는 같은 데이터센터에서 같은 자산을 동시에 요청할 때 원본 조회를 병합한다. 여러 지역에서 동시에 들어온 요청이 전
 세계에서 한 건으로 합쳐진다고 가정하면 원본 용량을 과소평가하게 된다.
 
+> [!NOTE]
 > **공식
-> 문서** [KeyCDN · Pull과 Push](https://www.keycdn.com/support/how-does-a-cdn-work) · [Netflix · Open Connect](https://openconnect.netflix.com/Open-Connect-Overview.pdf) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/) · [Cloudflare · 동시 요청 병합](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html)
+문서** [KeyCDN · Pull과 Push](https://www.keycdn.com/support/how-does-a-cdn-work) · [Netflix · Open Connect](https://openconnect.netflix.com/Open-Connect-Overview.pdf) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/) · [Cloudflare · 동시 요청 병합](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html)
 
 ## 3. 동적 콘텐츠의 캐싱과 원본 요청 가속
 
@@ -199,8 +201,9 @@ If-None-Match: "spring-kr-krw-v7"
 검증할 때는 같은 거점에서 쿠폰이 있는 계정과 없는 계정으로 번갈아 요청한다. 순서를 바꿔도 각 계정의 견적이 맞는지 확인한다. 공개 가격은 통화를 바꿔 다른 키가 선택되는지 확인하고, 개인 견적은 캐시 적중 여부와
 원본 요청 기록을 함께 살핀다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html) · [RFC 9110 · 조건부 요청](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) · [Cloudflare · 캐시 키](https://developers.cloudflare.com/cache/how-to/cache-keys/) · [Cloudflare · 원본 연결 재사용](https://developers.cloudflare.com/fundamentals/reference/connection-limits/) · [Cloudflare · Argo Smart Routing](https://developers.cloudflare.com/argo-smart-routing/) · [Cloudflare · 캐시 응답 상태](https://developers.cloudflare.com/cache/concepts/cache-responses/)
+문서** [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html) · [RFC 9110 · 조건부 요청](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2) · [Cloudflare · 캐시 키](https://developers.cloudflare.com/cache/how-to/cache-keys/) · [Cloudflare · 원본 연결 재사용](https://developers.cloudflare.com/fundamentals/reference/connection-limits/) · [Cloudflare · Argo Smart Routing](https://developers.cloudflare.com/argo-smart-routing/) · [Cloudflare · 캐시 응답 상태](https://developers.cloudflare.com/cache/concepts/cache-responses/)
 
 ## 4. 적응형 비트레이트 스트리밍과 CDN
 
@@ -304,5 +307,6 @@ end.ts
 브라우저에서는 `video.buffered`가 여러 시간 범위를 반환할 수 있다. 현재 재생 시각이 10초이고 버퍼에 8~14초와 20~25초가 들어 있다면 바로 이어서 볼 수 있는 분량은 4초다. 마지막 구간의
 끝인 25초에서 현재 시각을 빼면 중간에 비어 있는 구간까지 재생할 수 있는 것으로 잘못 계산한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Apple · HTTP Live Streaming](https://developer.apple.com/streaming/) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [DASH-IF · ABR 알고리즘](https://dashif.org/dash.js/pages/usage/abr/settings.html) · [MDN · 재생 버퍼 범위](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/buffered) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html) · [Cloudflare · 캐시 키](https://developers.cloudflare.com/cache/how-to/cache-keys/) · [web.dev · TTFB](https://web.dev/articles/ttfb) · [Cloudflare · 캐시 응답 상태](https://developers.cloudflare.com/cache/concepts/cache-responses/)
+문서** [Apple · HTTP Live Streaming](https://developer.apple.com/streaming/) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [DASH-IF · ABR 알고리즘](https://dashif.org/dash.js/pages/usage/abr/settings.html) · [MDN · 재생 버퍼 범위](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/buffered) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html) · [Cloudflare · 캐시 키](https://developers.cloudflare.com/cache/how-to/cache-keys/) · [web.dev · TTFB](https://web.dev/articles/ttfb) · [Cloudflare · 캐시 응답 상태](https://developers.cloudflare.com/cache/concepts/cache-responses/)

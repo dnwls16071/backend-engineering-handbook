@@ -21,8 +21,9 @@ Saga는 각 서비스가 자기 데이터베이스에서 커밋한 거래를 이
 표는 다른 주문이 없는 정상 경로다. 재고와 포인트를 병렬로 차감하면 호출 대기는 짧아질 수 있지만, 재고가 없는 주문에서도 포인트가 먼저 빠질 수 있다. 이 예에서는 품절 상품에 대한 포인트 반환을 줄이기 위해
 재고부터 확인한다. 대신 포인트 응답을 기다리는 동안 판매 가능한 수량이 줄어든다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Saga의 순방향 복구와 보상](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
+문서** [AWS · Saga의 순방향 복구와 보상](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html)
 
 ## 2. 어느 시점에 방향을 바꿀 수 있는가
 
@@ -40,8 +41,9 @@ Saga는 각 서비스가 자기 데이터베이스에서 커밋한 거래를 이
 
 ![재고 거절은 바로 취소하고 포인트 거절은 재고만 복원한다. 최종 주문 생성이 거절되면 포인트를 반환한 뒤 재고를 복원한다.](image/27_compensation_scope.png)
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga의 순방향 복구와 보상](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
+문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · Saga의 순방향 복구와 보상](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
 
 ## 3. 거절과 응답 유실을 구분하는 연습
 
@@ -55,5 +57,6 @@ Saga는 각 서비스가 자기 데이터베이스에서 커밋한 거래를 이
 주문 생성 성공까지 확인했다면 이 Saga는 종료된다. 고객이 다음 날 주문을 취소하는 경우에는 출고 여부를 확인하는 별도 절차가 필요하다. 이미 떠난 상품은 재고 숫자를 한 개 올리는 것만으로 창고에 돌아오지
 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

@@ -22,8 +22,9 @@ CREATE TABLE stock_restore (
 원본 키와 복원 키를 각각 제한한 이유가 다르다. 실수로 `O17:restore-2`를 만들어도 같은 원본을 두 번 복원할 수 없고, `O17:restore`를 다른 주문 복원에 돌려쓰는 것도 허용하지 않는다. 키
 충돌은 반드시 두 키의 쌍을 대조해 해석한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
+문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
 ## 2. 처음 온 요청과 재전송의 실행 경로
 
@@ -55,8 +56,9 @@ COMMIT;
 위 코드는 최초 성공 분기다. 각 문장 직후 변경 행 수가 1인지 검사하고, 오류나 행 수 불일치가 있으면 남은 문장을 실행하지 않고 롤백한다. 특히 복원 이력 삽입이 중복 키 오류로 끝났는데 재고 증가를 계속하면
 한 건의 이력으로 여러 번 증가할 수 있다. InnoDB에서 일반 중복 키 오류는 해당 문장만 롤백할 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
+문서** [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
 
 ## 3. 보상 응답을 잃었을 때
 
@@ -72,5 +74,6 @@ COMMIT;
 원본을 전혀 찾지 못하면 자동 복원을 중단한다. 이 흐름에서는 차감을 확인한 뒤에만 복원 명령을 만들므로 원본 누락은 키 오류나 보존 기간 문제를 의심할 신호다. 차감보다 취소가 먼저 올 수 있는 다른 계약이라면
 같은 작업 키에 취소를 먼저 기록하고 후발 차감을 차단하는 규칙까지 필요하다. 단순히 빈 조회를 취소 완료로 취급하면 지연 도착한 차감이 그대로 남을 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

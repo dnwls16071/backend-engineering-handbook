@@ -29,8 +29,9 @@
 실습에서는 아웃박스의 `aggregateid`에 주문 번호를 넣고 이 값을 Kafka 키로 쓴다. 동일한 키 직렬화와 파티션 선택 방식이 유지된다고 가정한다. 키의 해시를 파티션 수로 나눈 나머지를 쓰는 경우 파티션
 수를 3개에서 6개로 바꾸면 같은 키의 새 기록이 다른 파티션에 갈 수 있다. 기존 기록은 자동으로 옮겨지지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Kafka 4.3 · 파티션 확장](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+문서** [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Kafka 4.3 · 파티션 확장](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
 
 ## 2. 내구성과 보존의 경계를 확인한다
 
@@ -69,5 +70,6 @@ ISR 조건을 충족한다고 가정한다.
 표의 마지막 행에서 그룹 커밋 값 40을 찾을 수 없을 때 `auto.offset.reset=earliest`는 현재 남은 가장 이른 위치인 50에서 읽도록 한다. 사라진 구간의 업무가 이미 반영됐는지는 아웃박스와
 처리 결과를 대조해야 한다. 오프셋을 재설정했다는 사실만으로 누락된 주문이 복구되지는 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+문서** [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

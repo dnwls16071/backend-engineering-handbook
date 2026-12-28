@@ -26,8 +26,9 @@ VM의 메모리 한도, 컨테이너별 제약과 실제 사용량을 함께 봐
 2. `docker stats --no-stream`으로 컨테이너별 CPU, 메모리 사용량과 한도를 같은 시점에 기록한다. 한 번의 측정으로 짧은 피크를 놓칠 수 있으므로 부하가 걸릴 때도 반복한다.
 3. 세 컨테이너를 함께 실행할 때만 지연이 늘어나는지 비교한다. 호스트에서 직접 구동한 Spring Boot 프로세스는 이 컨테이너 통계에 포함되지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker · 컨테이너와 VM](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker Desktop · 리소스 설정](https://docs.docker.com/desktop/settings-and-maintenance/settings/) · [Docker · 컨테이너 자원 측정](https://docs.docker.com/reference/cli/docker/container/stats/) · [Docker · 리소스 제약](https://docs.docker.com/engine/containers/resource_constraints/)
+문서** [Docker · 컨테이너와 VM](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/) · [Docker Desktop · 리소스 설정](https://docs.docker.com/desktop/settings-and-maintenance/settings/) · [Docker · 컨테이너 자원 측정](https://docs.docker.com/reference/cli/docker/container/stats/) · [Docker · 리소스 제약](https://docs.docker.com/engine/containers/resource_constraints/)
 
 ## 2. 경량 이미지를 선택하는 목적을 정한다
 
@@ -50,5 +51,6 @@ VM의 메모리 한도, 컨테이너별 제약과 실제 사용량을 함께 봐
 
 `docker image inspect`로 이미지의 운영체제와 아키텍처를 확인한 뒤 같은 입력으로 앱을 시작해 본다. 비교 기준은 이미지 크기, 시작 성공 여부, 실행 중 자원 사용량 세 가지로 나누어 기록한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker · 다단계 빌드](https://docs.docker.com/build/building/multi-stage/) · [Docker · 이미지 빌드 지침](https://docs.docker.com/build/building/best-practices/) · [Docker · 이미지 정보](https://docs.docker.com/reference/cli/docker/image/inspect/) · [Docker · 이미지 레이어](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/) · [Docker · 볼륨 수명](https://docs.docker.com/engine/storage/volumes/)
+문서** [Docker · 다단계 빌드](https://docs.docker.com/build/building/multi-stage/) · [Docker · 이미지 빌드 지침](https://docs.docker.com/build/building/best-practices/) · [Docker · 이미지 정보](https://docs.docker.com/reference/cli/docker/image/inspect/) · [Docker · 이미지 레이어](https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/) · [Docker · 볼륨 수명](https://docs.docker.com/engine/storage/volumes/)

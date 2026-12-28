@@ -39,8 +39,9 @@ SELECT @@GLOBAL.log_bin AS logging_enabled,
 `orders`의 `status`만 바꾼다고 하자. `FULL`이면 변경 전후에 ID와 상태를 함께 읽을 수 있다. 삽입에는 이전 행이 없고 삭제에는 이후 행이 없다. 이 경우 한쪽 값이 비어 있는 것은 로그 설정이
 잘못된 결과가 아니다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 바이너리 로그 옵션](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [MySQL 8.4 · 복제 서버 ID](https://dev.mysql.com/doc/refman/8.4/en/replication-options.html) · [MySQL 8.4 · 복제 형식](https://dev.mysql.com/doc/refman/8.4/en/replication-formats.html)
+문서** [MySQL 8.4 · 바이너리 로그 옵션](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [MySQL 8.4 · 복제 서버 ID](https://dev.mysql.com/doc/refman/8.4/en/replication-options.html) · [MySQL 8.4 · 복제 형식](https://dev.mysql.com/doc/refman/8.4/en/replication-formats.html)
 
 ## 2. 소스 지연과 로그 보존을 함께 운영한다
 
@@ -78,5 +79,6 @@ SHOW BINARY LOG STATUS;
 장애 발견까지 2시간, 수리 3시간, 재개 후 밀린 구간을 읽는 데 5시간이 걸린다면 보수적으로 10시간을 확보하고 여유를 둔다. `retention_seconds`와 실제 가장 오래된 파일을 함께 확인한다. 자동
 만료 설정 외에 수동 정리와 디스크 용량도 보존 가능 범위에 영향을 준다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · SHOW BINARY LOGS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-logs.html) · [MySQL 8.4 · SHOW BINARY LOG STATUS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-log-status.html) · [MySQL 8.4 · 바이너리 로그 옵션](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [MySQL 8.4 · 로그 위치](https://dev.mysql.com/doc/refman/8.4/en/mysqlbinlog.html)
+문서** [MySQL 8.4 · SHOW BINARY LOGS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-logs.html) · [MySQL 8.4 · SHOW BINARY LOG STATUS](https://dev.mysql.com/doc/refman/8.4/en/show-binary-log-status.html) · [MySQL 8.4 · 바이너리 로그 옵션](https://dev.mysql.com/doc/refman/8.4/en/replication-options-binary-log.html) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [MySQL 8.4 · 로그 위치](https://dev.mysql.com/doc/refman/8.4/en/mysqlbinlog.html)

@@ -33,6 +33,7 @@
 이때 저장 위치를 구분한다. 페이지의 경계는 클라이언트가 다음 요청에 담고, 사용자가 실제로 읽었다고 보고한 위치는 서버가 사용자와 방별로 저장한다. 과거 대화를 찾아 위로 스크롤했다고 해서 읽음 위치가 과거로
 돌아가면 안 된다.
 
+> [!NOTE]
 > **공식 문서** [Fielding · REST 제약 조건](https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html)
 
 ## 2. API 버전과 페이지 경계, 오류 응답
@@ -82,6 +83,7 @@
 
 커서에 담긴 방 번호로 인증을 대신하지 않는다. 서버 B가 커서 자체를 정상 해석했더라도 조회 시점에 사용자의 접근 권한을 다시 확인한다.
 
+> [!NOTE]
 > **공식 문서** [Google · API 호환성](https://google.aip.dev/180) · [Google · 페이지네이션](https://google.aip.dev/158) · [RFC 9457 · 오류 응답](https://www.rfc-editor.org/rfc/rfc9457.html) · [RFC 9110 · HTTP 의미론](https://www.rfc-editor.org/rfc/rfc9110.html)
 
 ## 3. B+Tree 인덱스와 커서 페이지네이션
@@ -143,8 +145,9 @@ ORDER BY seq DESC LIMIT 30;
 60만 행 실습에서 `seq = 100000`을 삭제하면 두 쿼리 모두 99,999에서 시작한다. 삭제한 행이 OFFSET으로 건너뛴 50만 건 다음에 있었기 때문이다. 반대로 최신 행인 600,000을 삭제하면
 OFFSET 쿼리의 첫 행만 99,999로 이동한다. 커서가 가리키는 값 100,001은 남아 있으므로 커서 방식에서는 여전히 100,000이 첫 행이다. 두 경우는 각각 초기 데이터에서 독립적으로 비교한다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · InnoDB 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [PostgreSQL 18 · LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html) · [PostgreSQL 18 · 인덱스 정렬](https://www.postgresql.org/docs/18/indexes-ordering.html) · [PostgreSQL 18 · 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 18 · generate_series](https://www.postgresql.org/docs/18/functions-srf.html) · [PostgreSQL 18 · ANALYZE](https://www.postgresql.org/docs/18/sql-analyze.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · DELETE](https://www.postgresql.org/docs/18/sql-delete.html)
+문서** [MySQL 8.4 · InnoDB 인덱스](https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html) · [PostgreSQL 18 · LIMIT과 OFFSET](https://www.postgresql.org/docs/18/queries-limit.html) · [PostgreSQL 18 · 인덱스 정렬](https://www.postgresql.org/docs/18/indexes-ordering.html) · [PostgreSQL 18 · 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [PostgreSQL 18 · generate_series](https://www.postgresql.org/docs/18/functions-srf.html) · [PostgreSQL 18 · ANALYZE](https://www.postgresql.org/docs/18/sql-analyze.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · DELETE](https://www.postgresql.org/docs/18/sql-delete.html)
 
 ## 4. GraphQL 스키마와 리졸버의 실행 경로
 
@@ -215,6 +218,7 @@ query Conversation {
 이때 화면은 본문을 유지하고 작성자 영역만 임시 표시로 대체할 수 있다. 반면 방 접근 권한 검사에서 실패하면 본문을 내려보내지 않는다. 두 시험에서 `data.message.text`가 존재하는지 직접 검사하면 두
 오류를 같은 화면으로 처리하는 실수를 찾을 수 있다.
 
+> [!NOTE]
 > **공식 문서** [GraphQL · 스키마와 타입](https://graphql.org/learn/schema/) · [GraphQL · 실행 과정](https://graphql.org/learn/execution/) · [GraphQL · 응답과 오류](https://graphql.org/learn/response/)
 
 ## 5. GraphQL의 N+1 문제와 요청 단위 캐싱
@@ -249,6 +253,7 @@ DataLoader를 사용하면 같은 실행 구간에 모인 키를 일괄 조회 �
 두 번째 시험에서는 민지를 볼 수 있는 사용자와 차단된 사용자가 같은 글을 차례로 조회한다. 첫 요청에 사용한 권한별 프로필 객체가 두 번째 요청의 결과에 남지 않아야 한다. 두 요청이 같은 프로세스에서 처리되도록
 해야 요청 범위를 벗어난 캐시 재사용을 발견하기 쉽다.
 
+> [!NOTE]
 > **공식 문서** [GraphQL · DataLoader](https://github.com/graphql/dataloader) · [GraphQL · 캐싱](https://graphql.org/learn/caching/) · [GraphQL · 실행 과정](https://graphql.org/learn/execution/) · [RFC 9111 · HTTP 캐싱](https://www.rfc-editor.org/rfc/rfc9111.html)
 
 ## 6. 내부 서비스 호출과 Protocol Buffers
@@ -295,6 +300,7 @@ printf 'last_seq: 150\n' | protoc --encode=Position delivery.proto | od -An -tx1
 두 번째 실험에서는 `Position`에 위 선택 필드를 추가한다. `last_seq: 150`만 보내면 기존과 같은 `08 96 01`이고, `read_seq: 0`도 명시하면 끝에 `10 00`이 붙는다. 새
 앱이 이전 서버의 응답에서 읽음 필드를 찾지 못했을 때 기기에 저장한 읽음 위치를 0으로 초기화하지 않는지 확인한다.
 
+> [!NOTE]
 > **공식 문서** [gRPC · 서비스와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/) · [Protobuf · 이진 인코딩](https://protobuf.dev/programming-guides/encoding/) · [Protobuf · proto3 호환성](https://protobuf.dev/programming-guides/proto3/)
 
 ## 7. HTTP/2 스트리밍과 연결 복구
@@ -334,4 +340,5 @@ HTTP/2는 연결 하나에 여러 스트림을 실을 수 있다. 양방향 gRPC
 
 마지막 경우를 재현하려면 재접속 직후 시작한 이력 조회를 잠시 지연시키고 새 실시간 스트림에서 82를 먼저 보낸다. 같은 스트림 내부의 메시지 순서가 보장돼도 두 경로의 도착 순서는 달라질 수 있다.
 
+> [!NOTE]
 > **공식 문서** [gRPC · 서비스와 호출 유형](https://grpc.io/docs/what-is-grpc/core-concepts/) · [RFC 9113 · HTTP/2 스트림](https://www.rfc-editor.org/rfc/rfc9113.html) · [gRPC · 흐름 제어](https://grpc.io/docs/guides/flow-control/)

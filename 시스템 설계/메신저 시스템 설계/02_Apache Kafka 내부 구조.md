@@ -41,8 +41,9 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 
 두 오프셋의 차이로 빠진 대화 수를 계산할 수 없다. 82의 반영을 확인하고 83을 이어 처리한 뒤 기존 경로를 닫는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 파티션과 그룹 운영](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Debezium · Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
+문서** [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 파티션과 그룹 운영](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Debezium · Outbox Event Router](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html)
 
 ## 2. 프로듀서 배치와 복제, 이벤트 재처리
 
@@ -83,8 +84,9 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 
 애플리케이션 재발행까지 확인하려면 Kafka 오프셋과 업무 이벤트 ID를 모두 기록한다. 오프셋이 다르다는 사실만으로 서로 다른 대화라고 판단할 수 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 3. 로그 세그먼트와 페이지 캐시, 제로 카피
 
@@ -114,6 +116,7 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 이 계산은 압축 후 로그에 쓰인 바이트를 기준으로 하며 세그먼트 교체와 삭제 검사 주기에 따른 오차가 있다. 일주일 전부터 검색 색인을 복구하려면 시간 설정과 함께 가장 빠르게 늘어나는 파티션의 실제 시작 오프셋을
 확인한다.
 
+> [!NOTE]
 > **공식 문서** [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 모니터링](https://kafka.apache.org/43/operations/monitoring/)
 
 ## 4. 컨슈머 그룹과 커밋 오프셋
@@ -154,6 +157,7 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 10:00:03 직후에 워커를 종료하고 같은 그룹으로 다시 시작하면 102부터 읽는다. 103과 104의 발송이 이미 끝났다면 재처리할 때 해당 두 건의 발송 기록을 찾아야 한다. 재시작 위치를 정확히 정해도 외부
 발송 중복은 별도로 막아야 한다.
 
+> [!NOTE]
 > **공식 문서** [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.3 · 컨슈머 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/)
 
 ## 5. 리밸런싱과 컨슈머 지연의 진단
@@ -192,4 +196,5 @@ Kafka가 메시지를 어느 로그에 저장하고 각 서비스가 어디부�
 예를 들어 7번만 초당 700건을 받고 담당 컨슈머가 초당 600건을 처리한다면 다른 파티션의 유휴 컨슈머를 늘려도 7번의 적체는 계속 증가한다. 방 순서가 필요한 단계와 서로 독립적인 검색·알림 작업을 나눠 어느
 단계에서 병렬성을 늘릴지 결정한다.
 
+> [!NOTE]
 > **공식 문서** [Kafka 4.3 · KafkaConsumer](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.3 · 컨슈머 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 파티션과 그룹 운영](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Kafka 4.3 · 모니터링](https://kafka.apache.org/43/operations/monitoring/) · [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/)

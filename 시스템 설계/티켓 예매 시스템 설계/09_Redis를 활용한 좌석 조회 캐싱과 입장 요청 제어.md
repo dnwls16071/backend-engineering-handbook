@@ -35,8 +35,9 @@ E1의 좌석 48개를 표시하려고 300명이 동시에 배치도를 연다. �
 
 반대로 배치도의 48석이 모두 `HELD`라도 만료 후 좌석이 다시 열릴 수 있다. 애플리케이션의 로컬 캐시에서 매진으로 조기 차단하려면 재판매가 없고 원본에서 판매 종료까지 확인된 행사여야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Cloudflare · Request Collapsing](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#request-collapsing) · [RFC 5861 · Stale-While-Revalidate](https://www.rfc-editor.org/rfc/rfc5861.html#section-3) · [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/)
+문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Cloudflare · Request Collapsing](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/#request-collapsing) · [RFC 5861 · Stale-While-Revalidate](https://www.rfc-editor.org/rfc/rfc5861.html#section-3) · [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/)
 
 ## 2. 입장 허용량은 짧은 원자 연산으로 갱신한다
 
@@ -57,8 +58,9 @@ return 1
 
 이 스크립트는 입장 여부만 결정한다. 요청 키 재사용과 좌석 소유권은 별도로 확인한다. 대기실에서는 입장권 발급량과 실제 좌석 요청량을 별도 예산으로 관리해 같은 카운터에서 두 번 빼지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · Scripting with Lua](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · DECR](https://redis.io/docs/latest/commands/decr/) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html)
+문서** [Redis · Scripting with Lua](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · DECR](https://redis.io/docs/latest/commands/decr/) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html)
 
 ## 3. 캐시 만료와 제한 저장소 장애를 따로 시험한다
 
@@ -72,5 +74,6 @@ return 1
 예를 들어 원본 조회 허용 슬롯이 4개이고 먼저 들어간 4건이 끝나기 전까지 추가 대기를 허용하지 않는다면, 서로 합칠 수 없는 조회 10건 중 6건을 DB 진입 전에 거절한다. 이 시험과 같은 키를 합치는 시험은
 요청 구성이 다르다. Redis가 중단되면 새 입장은 `503`으로 막되 이미 접수한 결제의 확정과 환불은 DB 기록으로 계속 처리한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [Redis · Scripting with Lua](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/)
+문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [Redis · Scripting with Lua](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Google SRE · Handling Overload](https://sre.google/sre-book/handling-overload/)

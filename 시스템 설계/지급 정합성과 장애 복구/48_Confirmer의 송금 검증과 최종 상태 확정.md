@@ -11,8 +11,9 @@
 확인 작업이 시작할 때 `a-1`의 버전과 기대값 `(31337, H1, T, A, B, 12345678)`을 읽는다. RPC에서는 영수증, 같은 높이의 정규 블록, 최종화 높이를 읽는다. 영수증만 사라진 경우와
 100번의 정규 해시가 실제로 바뀐 경우를 구분한다. 전자는 추가 대조가 필요하고 후자는 기존 포함을 무효화할 근거다.
 
+> [!NOTE]
 > **공식
-> 문서** [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber) · [Ethereum RPC 트랜잭션 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionbyhash) · [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events)
+문서** [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber) · [Ethereum RPC 트랜잭션 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionbyhash) · [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events)
 
 ## 2. 최종 상태와 이력을 함께 커밋한다
 
@@ -31,8 +32,9 @@ COMMIT
 두 갱신 중 하나라도 기대한 한 행을 변경하지 못하면 트랜잭션 전체를 롤백하고 최신 기록을 읽는다. E2 삽입이 실패해도 시도만 `FINALIZED`로 남기지 않는다. 네트워크 조회는 이 트랜잭션에 진입하기 전에
 끝낸다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 잠금](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS)
+문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 잠금](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS)
 
 ## 3. 반복 관측과 느린 응답을 테스트한다
 
@@ -47,5 +49,6 @@ Confirmer 두 개에 같은 해시를 넘겨도 조건부 갱신을 통과한 �
 | 완료 이력 삽입 후 E2 삽입 실패           | 시도·요청·이력 모두 이전 상태, 재확인 가능 |
 | 커밋 직후 종료하고 같은 관측을 다시 읽음 | 완료 이력과 이벤트 증가분 모두 0           |
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 18 UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html)
+문서** [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [PostgreSQL 18 UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html)

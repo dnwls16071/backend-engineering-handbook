@@ -23,6 +23,7 @@ J3를 삭제하면 J4가 왜 필요했는지 설명할 수 없다. 원전표 ID,
 
 부분 취소에는 정정 요청마다 고유한 ID를 부여한다. 같은 요청의 재전송을 막고, 서로 다른 부분 취소의 합도 원금 이내로 제한해야 한다. 두 작업이 동시에 남은 취소 가능액을 읽을 수 있으므로 원거래별 한도를 같은 트랜잭션에서 차감한다.
 
+> [!NOTE]
 > **공식 문서** [Microsoft · 이벤트 소싱](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) · [TigerBeetle · 정정 거래](https://docs.tigerbeetle.com/coding/recipes/correcting-transfers/)
 
 ## 2. 차변과 대변으로 읽는 지갑 거래
@@ -44,6 +45,7 @@ J3를 삭제하면 J4가 왜 필요했는지 설명할 수 없다. 원전표 ID,
 
 충전과 정상 구매만 반영하면 자산 100,000원은 고객 예수금 95,500원과 가맹점 미지급금 4,500원의 합과 같다. 지급 전 구매를 전액 취소할 때는 구매 전표의 차변과 대변을 바꿔 새 전표를 쓴다.
 
+> [!NOTE]
 > **공식 문서** [TigerBeetle · 복식부기](https://docs.tigerbeetle.com/coding/financial-accounting/) · [TigerBeetle · 정정 거래](https://docs.tigerbeetle.com/coding/recipes/correcting-transfers/)
 
 ## 3. CQRS Lite와 잔액 재생
@@ -64,6 +66,7 @@ J3를 삭제하면 J4가 왜 필요했는지 설명할 수 없다. 원전표 ID,
 
 전체 재구축 시에는 별도 테이블에 동일한 기준 시점까지 재생한다. 기존 결과와 계좌별 잔액 및 순번을 비교하고 이후 변경분까지 따라잡은 다음 읽기 경로를 바꾼다.
 
+> [!NOTE]
 > **공식 문서** [Microsoft · CQRS](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs) · [Microsoft · 이벤트 소싱](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) · [PostgreSQL 18 · 시퀀스](https://www.postgresql.org/docs/18/functions-sequence.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html)
 
 ## 4. 첫 충전의 상대 계정과 합계 검증
@@ -88,6 +91,7 @@ HAVING sum(CASE side WHEN 'D' THEN amount ELSE -amount END) <> 0;
 
 일반적인 행 단위 `CHECK`는 다른 분개까지 더해 검사할 수 없다. 직접 쓰기 권한을 제한하고 전표 기록 절차 안에서 균형을 검사한 뒤에만 확정한다. 사후 검산에서 차이가 발견되면 해당 묶음의 지급을 보류한다.
 
+> [!NOTE]
 > **공식 문서** [TigerBeetle · 복식부기](https://docs.tigerbeetle.com/coding/financial-accounting/) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · 정확한 수치 연산](https://www.postgresql.org/docs/18/datatype-numeric.html)
 
 ## 5. 원장 기록의 다섯 단계와 저장소 선택
@@ -112,4 +116,5 @@ HAVING sum(CASE side WHEN 'D' THEN amount ELSE -amount END) <> 0;
 
 부하 시험에는 모든 계좌에 균등하게 들어오는 거래와 한 가맹점에 집중되는 거래를 각각 넣는다. 처리량과 지연 외에 중복 요청 후 전표 수, 장애 복구 뒤의 차변·대변 차이, 잔액 재구축에 걸리는 시간도 측정한다.
 
+> [!NOTE]
 > **공식 문서** [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [TigerBeetle · 금액 예약과 확정](https://docs.tigerbeetle.com/coding/two-phase-transfers/) · [TigerBeetle · 복식부기](https://docs.tigerbeetle.com/coding/financial-accounting/)

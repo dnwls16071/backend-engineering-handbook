@@ -17,8 +17,9 @@ Idempotency-Key: K1
 {"chainId":31337,"asset":"T","recipient":"B","amount":"12345678"}
 ```
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9110 POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) · [RFC 9110 GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.1) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20)
+문서** [RFC 9110 POST](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.3) · [RFC 9110 GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.1) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20)
 
 ## 2. 202에 접수된 요청 ID와 조회 경로를 담는다
 
@@ -38,8 +39,9 @@ Content-Type: application/json
 응답을 받은 가맹점은 지급 번호와 조회 경로를 보관한다. 2초 뒤 같은 주소에서 `{"payout_id":"po_123","status":"PROCESSING"}`을 읽었다면 처리 중이라고 표시한다. 조회 HTTP
 상태가 `200`이어도 지급까지 끝난 것은 아니다. 화면에 ‘지급 완료’를 표시하는 조건은 본문의 `COMPLETED`다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [Microsoft 비동기 요청-응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [Microsoft 비동기 요청-응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 3. 응답을 받지 못한 고객의 다음 행동을 정한다
 
@@ -52,5 +54,6 @@ StablePay에서 충돌로 처리한다.
 | K1, 금액만 `12345679`로 변경  | `409`를 반환하고 원래 금액을 유지한다.                   |
 | 기존 조회 주소를 세 번 호출   | 세 번 모두 같은 지급을 읽는다. 새 실행 시도는 0건이다.   |
 
+> [!NOTE]
 > **공식
-> 문서** [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110의 멱등 메서드](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict)
+문서** [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110의 멱등 메서드](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict)

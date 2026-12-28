@@ -83,8 +83,9 @@ services:
 호스트의 19092 포트를 바꾸면 포트 매핑의 호스트 쪽 번호와 `EXTERNAL`에 광고하는 주소, 앱의 `KAFKA_BOOTSTRAP`을 맞춘다. 최초 접속만 성공하고 메타데이터에 담긴 주소로 재접속하지 못하면
 토픽을 읽을 수 없다. `depends_on`은 두 서비스가 지정된 상태 검사를 통과할 때까지 Connect 시작을 늦춘다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/) · [Apache Kafka · Single-Broker Docker Compose](https://github.com/apache/kafka/blob/4.3.2/docker/examples/docker-compose-files/single-node/plaintext/docker-compose.yml) · [Kafka 4.3 · listeners와 advertised.listeners](https://kafka.apache.org/43/configuration/broker-configs/)
+문서** [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/) · [Apache Kafka · Single-Broker Docker Compose](https://github.com/apache/kafka/blob/4.3.2/docker/examples/docker-compose-files/single-node/plaintext/docker-compose.yml) · [Kafka 4.3 · listeners와 advertised.listeners](https://kafka.apache.org/43/configuration/broker-configs/)
 
 ## 2. 주문, 아웃박스, 처리 결과 스키마를 만든다
 
@@ -141,8 +142,9 @@ docker compose up -d --wait
 docker compose exec -T mysql-source sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" workflow_lab -e "SHOW TABLES"'
 ```
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Official Image · MySQL](https://hub.docker.com/_/mysql) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [MySQL 8.4 · InnoDB 트랜잭션과 자동 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)
+문서** [Docker Official Image · MySQL](https://hub.docker.com/_/mysql) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [MySQL 8.4 · InnoDB 트랜잭션과 자동 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html)
 
 ## 3. 커넥터를 등록하고 변환된 토픽의 계약을 확인한다
 
@@ -226,5 +228,6 @@ docker compose logs --tail=200 connect-cdc | grep -E 'Snapshot completed|Connect
 
 빈 DB에서 최초로 실행한 경우 스냅샷이 완료되고 바이너리 로그에 연결되면 22번의 주문을 넣는다. 저장된 오프셋으로 재시작한 경우에는 초기 스냅샷을 다시 수행할 필요가 없어 같은 로그가 나타나지 않을 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/)
+문서** [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Apache Kafka 4.3 · Connect User Guide](https://kafka.apache.org/43/kafka-connect/user-guide/)

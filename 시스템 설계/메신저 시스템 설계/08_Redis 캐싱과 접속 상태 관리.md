@@ -43,8 +43,9 @@ return 1
 현재 값이 7이라면 후보 버전 8, 7, 8을 순서대로 보냈을 때 반환값은 1, 0, 0이다. 최종 값은 8이고 기존 만료 기한은 유지된다. 포인터가 축출됐다면 −1을 반환한다. 호출자는 과거 이벤트의 버전으로
 포인터를 만들지 않고 원본에서 현재 버전을 다시 확인한다. 포인터가 가리키는 실제 값이 사라진 경우도 캐시 미스로 처리한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [RFC 9111 · HTTP 캐시](https://www.rfc-editor.org/rfc/rfc9111.html) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · GET](https://redis.io/docs/latest/commands/get/)
+문서** [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [RFC 9111 · HTTP 캐시](https://www.rfc-editor.org/rfc/rfc9111.html) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · GET](https://redis.io/docs/latest/commands/get/)
 
 ## 2. 메모리 축출과 캐시 스탬피드, 핫 키
 
@@ -79,6 +80,7 @@ TTL은 값의 유효 기간을 정한다. 메모리 한도에 도달하면 Redis
 이 구간에서는 유효 기간이 끝난 키보다 메모리 압박으로 밀려난 키가 훨씬 많다. 같은 인스턴스에 다른 기능의 키도 있다면 축출 1만 건을 전부 프로필로 단정할 수 없다. 프로필 경로의 캐시 미스와 원본 조회가 함께
 늘었는지, 노드 하나에 특정 키 요청이 집중됐는지 추가로 확인한다.
 
+> [!NOTE]
 > **공식 문서** [Redis · 메모리 축출 정책](https://redis.io/docs/latest/develop/reference/eviction/) · [Redis · INFO](https://redis.io/docs/latest/commands/info/) · [Redis · 동시 캐시 미스](https://redis.io/blog/how-to-tame-the-thundering-herd-problem/) · [Go · singleflight](https://pkg.go.dev/golang.org/x/sync/singleflight) · [Redis · 핫 키](https://redis.io/tutorials/redis-anti-patterns-every-developer-should-avoid/)
 
 ## 3. 동시 연결 300만 개의 하트비트와 유효 기간
@@ -123,8 +125,9 @@ TTL conn:mina:phone-b
 첫 갱신은 1을 반환하고 바로 조회한 TTL은 약 90초다. 종료 후 늦게 실행된 `EXPIRE`는 0, 마지막 `TTL`은 키가 없다는 뜻인 −2다. 이때 오래된 연결을 새로 등록하지 않는다. 재접속한 기기는
 별도의 `phone-c` 키를 사용하므로 예전 신호가 새 기한을 바꾸지도 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · 파이프라이닝](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis · 만료 알림](https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · TTL](https://redis.io/docs/latest/commands/ttl/) · [Redis · DEL](https://redis.io/docs/latest/commands/del/)
+문서** [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · 파이프라이닝](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis · 만료 알림](https://redis.io/docs/latest/develop/pubsub/keyspace-notifications/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · TTL](https://redis.io/docs/latest/commands/ttl/) · [Redis · DEL](https://redis.io/docs/latest/commands/del/)
 
 ## 4. 여러 기기의 접속 상태와 사용자별 집계
 
@@ -168,8 +171,9 @@ ZCOUNT presence:friends:mina (180 +inf
 두 번의 조회 결과는 각각 0과 1이다. 정리 전에 늦은 신호가 들어오면 `XX`만으로는 만료된 멤버를 구분할 수 없다. 이 설계에서 만료 뒤에는 새 접속만 허용하므로 실제 갱신 경로에서는 현재 시각까지의 만료
 정리와 `XX GT` 갱신을 같은 Lua 실행으로 묶는다. 여러 서버가 계산한 기한을 비교할 때는 공통 시간 기준도 필요하다.
 
+> [!NOTE]
 > **공식
-> 문서** [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Redis · ZADD](https://redis.io/docs/latest/commands/zadd/) · [Redis · ZREM](https://redis.io/docs/latest/commands/zrem/) · [Redis · ZCOUNT](https://redis.io/docs/latest/commands/zcount/) · [Redis · 점수 경계](https://redis.io/docs/latest/commands/zrangebyscore/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Matrix · 사용자 접속 상태](https://spec.matrix.org/latest/client-server-api/#presence) · [Redis · ZREMRANGEBYSCORE](https://redis.io/docs/latest/commands/zremrangebyscore/)
+문서** [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Redis · ZADD](https://redis.io/docs/latest/commands/zadd/) · [Redis · ZREM](https://redis.io/docs/latest/commands/zrem/) · [Redis · ZCOUNT](https://redis.io/docs/latest/commands/zcount/) · [Redis · 점수 경계](https://redis.io/docs/latest/commands/zrangebyscore/) · [Redis · 스크립트 원자성](https://redis.io/docs/latest/develop/programmability/eval-intro/) · [Matrix · 사용자 접속 상태](https://spec.matrix.org/latest/client-server-api/#presence) · [Redis · ZREMRANGEBYSCORE](https://redis.io/docs/latest/commands/zremrangebyscore/)
 
 ## 5. 새해 자정에 보낸 메시지 한 통의 처리 과정
 
@@ -209,5 +213,6 @@ ZCOUNT presence:friends:mina (180 +inf
 
 마지막으로 수신 앱을 종료했다가 다시 열어 82번이 한 건만 보이는지 확인한다. 발신 앱의 전송 완료, 수신 앱의 저장 완료, 사용자의 읽음 보고는 각각 별도의 시각으로 남긴다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Socket.IO · 전달 보장](https://socket.io/docs/v4/delivery-guarantees/) · [Redis · Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Google SRE · 과부하와 연쇄 장애](https://sre.google/sre-book/addressing-cascading-failures/) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [XMPP · 수신 확인](https://xmpp.org/extensions/xep-0184.html) · [XMPP · 표시 위치](https://xmpp.org/extensions/xep-0333.html)
+문서** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Socket.IO · 전달 보장](https://socket.io/docs/v4/delivery-guarantees/) · [Redis · Pub/Sub](https://redis.io/docs/latest/develop/pubsub/) · [Firebase · 접속 상태](https://firebase.google.com/docs/database/web/offline-capabilities) · [Google SRE · 과부하와 연쇄 장애](https://sre.google/sre-book/addressing-cascading-failures/) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [XMPP · 수신 확인](https://xmpp.org/extensions/xep-0184.html) · [XMPP · 표시 위치](https://xmpp.org/extensions/xep-0333.html)

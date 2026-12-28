@@ -28,6 +28,7 @@ CREATE TABLE point_branch (
 ) ENGINE=InnoDB;
 ```
 
+> [!NOTE]
 >
 **근거** [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
 
@@ -90,6 +91,7 @@ DELIMITER ;
 이 실습에서 계정 없음과 가용액 부족은 모두 `REJECTED`다. 계정 개설 지연을 재시도 대상으로 분류하는 제품이라면 이 둘을 구분하는 결과 코드가 필요하다. DB 오류가 난 실행은 오류 처리기가 롤백하므로
 정상적인 거절 상태를 저장한 실행과 구별할 수 있다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)
 
@@ -114,5 +116,6 @@ O17 요청의 응답만 유실된 상황에서 조정자가 새 키로 1,000점�
 
 조정자가 중단을 결정하면 응답을 받지 못한 분기에도 같은 키로 Cancel을 보낸다. 예약이 실제로 처리됐다면 보류를 풀고, 아직 처리되지 않았다면 22편의 취소 표시가 늦게 도착할 Try를 막는다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

@@ -20,8 +20,9 @@ CDN은 요청의 서명과 유효 시간을 확인한 뒤 캐시를 사용하거
 썸네일과 원본은 `/701/v1/thumb.webp`와 `/701/v1/original.jpg`처럼 구별한다. 썸네일만 허용한 요청에 원본까지 읽을 수 있는 경로 범위를 부여하지 않는다. 같은 썸네일을 여러 사용자가
 읽을 때도 각 요청의 서명 검사는 유지한다.
 
+> [!NOTE]
 > **공식
-> 문서** [OWASP 인가 기준](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [CloudFront 비공개 콘텐츠](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html) · [CloudFront 서명 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) · [CloudFront URL·쿠키 선택](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html) · [CloudFront 캐시 키](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
+문서** [OWASP 인가 기준](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [CloudFront 비공개 콘텐츠](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html) · [CloudFront 서명 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) · [CloudFront URL·쿠키 선택](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-choosing-signed-urls-cookies.html) · [CloudFront 캐시 키](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html)
 
 ## 2. 원본 접근과 권한 철회가 만나는 경계를 정한다
 
@@ -41,8 +42,9 @@ OAC를 적용할 수 없다. 로컬 RustFS를 쓰는 실습은 원본 비공개 
 이 예시의 남은 접근 가능 시간은 언팔로우 시점부터 약 45초다. CloudFront는 요청 시 유효 시간을 확인하므로 만료 전에 시작한 전송은 그 뒤에도 계속될 수 있다. 이미 단말에 저장된 파일도 링크 만료로
 회수되지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [CloudFront S3 원본 접근 제어](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [CloudFront 서명 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) · [CloudFront 캐시 무효화](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html) · [RustFS · S3 Compatibility](https://docs.rustfs.com/en/reference/s3-compatibility)
+문서** [CloudFront S3 원본 접근 제어](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [CloudFront 서명 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) · [CloudFront 캐시 무효화](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html) · [RustFS · S3 Compatibility](https://docs.rustfs.com/en/reference/s3-compatibility)
 
 ## 3. 캐시 적중 상태에서도 접근 제어를 검증한다
 
@@ -52,5 +54,6 @@ OAC를 적용할 수 없다. 로컬 RustFS를 쓰는 실습은 원본 비공개 
 캐시를 먼저 채운 뒤 같은 객체에 대해 유효한 서명, 서명 누락, 만료된 서명을 차례로 시험한다. 첫 요청만 성공해야 한다. 원본 검사에서는 브라우저가 공개 S3 URL만으로 파일을 받지 못하는지도 확인한다.
 마지막으로 캐시 무효화 뒤 유효한 기존 링크를 다시 요청해 본다. 원본이 남아 있고 서명도 유효하다면 캐시 미스 후 파일을 다시 가져올 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [CloudFront 비공개 콘텐츠](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html) · [CloudFront 서명 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) · [CloudFront S3 원본 접근 제어](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [CloudFront 캐시 무효화](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html)
+문서** [CloudFront 비공개 콘텐츠](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-overview.html) · [CloudFront 서명 URL](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html) · [CloudFront S3 원본 접근 제어](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html) · [CloudFront 캐시 무효화](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html)

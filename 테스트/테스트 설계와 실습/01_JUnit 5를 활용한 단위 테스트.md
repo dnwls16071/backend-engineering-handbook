@@ -95,5 +95,6 @@ class UnitCancellationPolicyTest {
 | 사례 세분화 | 대표 입력, 경계값, 계약에 있는 예외가 드러나는가?  |
 | 의존 제어   | 실행 시각과 외부 상태를 입력처럼 준비할 수 있는가? |
 
+> [!NOTE]
 > **공식
-> 문서** [JUnit 5의 테스트 메서드](https://docs.junit.org/5.13.4/user-guide/#writing-tests-classes-and-methods) · [JUnit 5의 단언](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions) · [Java 17의 Clock](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)
+문서** [JUnit 5의 테스트 메서드](https://docs.junit.org/5.13.4/user-guide/#writing-tests-classes-and-methods) · [JUnit 5의 단언](https://docs.junit.org/5.13.4/user-guide/#writing-tests-assertions) · [Java 17의 Clock](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Clock.html)

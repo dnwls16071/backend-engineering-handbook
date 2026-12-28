@@ -43,6 +43,7 @@ Offset:0  O17  E1,O17,S7,1,M9,1000
 한 번 발행한 기록을 같은 그룹에서 두 번 읽었다. 자동 커밋을 껐고 수동 커밋도 하지 않아 두 번째 실행에도 저장한 시작 위치가 없다. `--from-beginning`은 이 조건에서 처음부터 읽도록 한다. 이미
 커밋된 그룹 위치를 강제로 되감는 실험과는 구별한다. 실습이 끝나면 같은 셸에서 `docker stop "$K"`로 이 브로커만 종료한다.
 
+> [!NOTE]
 >
 **근거** [Kafka 4.3 · 콘솔 실습](https://kafka.apache.org/43/getting-started/quickstart/) · [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Docker · 컨테이너 실행](https://docs.docker.com/reference/cli/docker/container/run/)
 
@@ -68,6 +69,7 @@ MySQL 8.4.10에서 확인한 결과는 `4 / 1 / 1 / 1`이다. 두 호출 모두 
 이번에는 새 ID E1B로 같은 주문을 보낸다. 전체 입력 이력은 두 건이 되지만 차감과 발행 결과는 각각 한 건이어야 한다. 같은 E1에 수량만 2로 바꾼 호출은 충돌로 거절돼야 한다. 이 변형을 함께 시험하면
 단순히 모든 중복을 무시하는 구현도 구별할 수 있다.
 
+> [!NOTE]
 >
 **근거** [AWS · 재시도와 멱등 키](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
 
@@ -84,6 +86,7 @@ MySQL 8.4.10에서 확인한 결과는 `4 / 1 / 1 / 1`이다. 두 호출 모두 
 같은 방식으로 릴레이의 전송 확인 직후, 발행 표시 직전에 중단하면 이번에는 같은 ID가 서로 다른 오프셋에 나타날 수 있다. 첫 실험은 하나의 로그 레코드를 다시 읽고, 둘째는 발행을 다시 시도한다. 두 실험을
 분리해야 중복이 생긴 위치를 좁힐 수 있다.
 
+> [!NOTE]
 >
 **근거** [Kafka 4.2 · 전달 보장](https://kafka.apache.org/42/design/design/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Kafka 4.2 · 소비 위치와 그룹](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
 
@@ -105,5 +108,6 @@ MySQL 8.4.10에서 확인한 결과는 `4 / 1 / 1 / 1`이다. 두 호출 모두 
 시험에서는 예를 들어 30초 안에 200ms 간격으로 상태를 조회하되, 기한을 넘기면 마지막 주문 버전, 원본 작업 ID, 발행 표시, 파티션과 그룹 위치를 함께 출력한다. 이 시간은 실습의 실패 판정 기준이다.
 기한 초과가 주문 취소를 유발해서는 안 된다. 늦은 이벤트를 주입했다면 해당 이벤트의 처리까지 확인한 뒤 최종 상태를 다시 검사한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [Kafka 4.2 · 전달 보장](https://kafka.apache.org/42/design/design/)

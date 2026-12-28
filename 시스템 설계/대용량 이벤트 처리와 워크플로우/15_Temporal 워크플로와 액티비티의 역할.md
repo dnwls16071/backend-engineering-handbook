@@ -42,8 +42,9 @@ Workflow가 DB에서 현재 주문 상태를 직접 읽어 분기한다고 가�
 같은 이유로 배포 시 코드 변경도 주의해야 한다. 과거에는 결과 기록이 첫 번째 명령이었는데 새 코드에서는 그 앞에 승인 대기 타이머를 넣었다고 하자. 실행 중이던 주문의 이력에는 Activity 예약이 남아 있는데
 새 코드는 타이머를 요청한다. 과거 명령을 재현할 수 없으므로 재생 중 불일치가 생길 수 있다. 새 주문으로 테스트하는 것만으로는 이 문제를 찾기 어렵다. 변경 전 시작했던 주문의 이력으로도 재생을 확인해야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal · Workflows](https://docs.temporal.io/workflows) · [Temporal Java · Workflow Basics](https://docs.temporal.io/develop/java/workflows/basics) · [Temporal Java · Activity Basics](https://docs.temporal.io/develop/java/activities/basics) · [Temporal · 실행 이력과 재생](https://docs.temporal.io/workflow-execution) · [Temporal · 결정론과 코드 변경](https://docs.temporal.io/workflow-definition)
+문서** [Temporal · Workflows](https://docs.temporal.io/workflows) · [Temporal Java · Workflow Basics](https://docs.temporal.io/develop/java/workflows/basics) · [Temporal Java · Activity Basics](https://docs.temporal.io/develop/java/activities/basics) · [Temporal · 실행 이력과 재생](https://docs.temporal.io/workflow-execution) · [Temporal · 결정론과 코드 변경](https://docs.temporal.io/workflow-definition)
 
 ## 2. Activity 시도와 전체 시간 예산을 정한다
 
@@ -68,5 +69,6 @@ Worker가 사라져도 오래 기다린다. 실행 시간 분포를 본 뒤 한 
 긴 파일을 나누어 처리한다면 마지막으로 저장을 마친 조각 번호를 Heartbeat에 담고 재시도 때 이어갈 수 있다. 저장 직후 Heartbeat가 전달되지 않으면 같은 조각을 다시 읽을 수 있으므로 조각 번호와
 파일 ID로 중복 쓰기도 검사한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal Java · Activity Timeouts](https://docs.temporal.io/develop/java/activities/timeouts) · [Temporal · Retry Policies](https://docs.temporal.io/encyclopedia/retry-policies) · [Temporal · Activities](https://docs.temporal.io/activities) · [Temporal · Activity 실패 감지](https://docs.temporal.io/encyclopedia/detecting-activity-failures)
+문서** [Temporal Java · Activity Timeouts](https://docs.temporal.io/develop/java/activities/timeouts) · [Temporal · Retry Policies](https://docs.temporal.io/encyclopedia/retry-policies) · [Temporal · Activities](https://docs.temporal.io/activities) · [Temporal · Activity 실패 감지](https://docs.temporal.io/encyclopedia/detecting-activity-failures)

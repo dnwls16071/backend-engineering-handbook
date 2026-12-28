@@ -19,6 +19,7 @@
 같은 코드 상태와 요청으로 적용 전후를 비교한다. 보호 대상 파일의 diff, 테스트 실행 로그, 작업 중단 이유를 남긴다. 화면을 바꿨다면 같은 사용자 행동을 브라우저에서 재현하고 전후 결과를 확인한다. 규칙이
 빠졌거나 정상 작업이 막혔다면 지침이나 훅을 고치고 같은 사례로 다시 점검한다.
 
+> [!NOTE]
 > **공식 문서** [OpenAI 하네스 엔지니어링 사례](https://openai.com/index/harness-engineering/) · [Codex의
 > `AGENTS.md` 가이드](https://learn.chatgpt.com/docs/agent-configuration/agents-md) · [Codex의
 >

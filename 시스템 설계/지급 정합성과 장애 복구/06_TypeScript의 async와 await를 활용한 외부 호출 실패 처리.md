@@ -10,8 +10,9 @@
 `fetch`로 응답 헤더까지 받았더라도 본문을 읽는 도중 연결이 닫힐 수 있다. 예를 들어 서버가 `200`과 JSON의 앞부분만 보냈다면 첫 번째 `await`는 성공하고 두 번째
 `await response.json()`에서 예외가 발생한다. 오류 기록에는 호출한 메서드, 응답 상태와 요청 ID를 남기고 서명된 전송 본문은 제외한다.
 
+> [!NOTE]
 > **공식
-> 문서** [ECMAScript Await](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#await) · [Fetch 표준](https://fetch.spec.whatwg.org/#fetch-method) · [TypeScript catch 타입](https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html)
+문서** [ECMAScript Await](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#await) · [Fetch 표준](https://fetch.spec.whatwg.org/#fetch-method) · [TypeScript catch 타입](https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html)
 
 ## 2. 전송 결과와 RPC 결과를 따로 읽는다
 
@@ -50,8 +51,9 @@ async function receiveRpc(url: URL, init: RequestInit) {
 | `{"jsonrpc":"2.0","id":17,"error":{"code":-32602,"message":"Invalid params"}}` | 인자를 확인해야 한다. 같은 잘못된 호출을 반복하지 않는다. |
 | `{"jsonrpc":"2.0","id":18,"result":null}`                                      | 요청 ID가 다르다. 17번 관측으로 저장하지 않는다.          |
 
+> [!NOTE]
 > **공식
-> 문서** [Fetch 표준](https://fetch.spec.whatwg.org/#fetch-method) · [JSON-RPC 2.0](https://www.jsonrpc.org/specification#response_object) · [TypeScript catch 타입](https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html)
+문서** [Fetch 표준](https://fetch.spec.whatwg.org/#fetch-method) · [JSON-RPC 2.0](https://www.jsonrpc.org/specification#response_object) · [TypeScript catch 타입](https://www.typescriptlang.org/tsconfig/useUnknownInCatchVariables.html)
 
 ## 3. 예외 처리와 업무 상태 전이를 연결한다
 
@@ -61,5 +63,6 @@ async function receiveRpc(url: URL, init: RequestInit) {
 모의 응답에서 연결 종료는 `transport_error`, HTTP 500은 `http_error`, 손상된 JSON은 `unreadable_body`가 된다. 유효한 RPC 오류는 `rpc_body`로 들어간다.
 특히 영수증 조회 실패와 송금 제출 실패를 같은 오류 코드로 덮어쓰지 않는다. 이미 포함된 거래의 정기 조회가 실패했다면 기존 블록 정보를 보존하고 관측 실패 시각만 추가한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [AWS 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [JSON-RPC 2.0](https://www.jsonrpc.org/specification#response_object)
+문서** [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [AWS 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [JSON-RPC 2.0](https://www.jsonrpc.org/specification#response_object)

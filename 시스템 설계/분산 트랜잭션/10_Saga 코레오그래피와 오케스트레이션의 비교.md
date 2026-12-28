@@ -21,6 +21,7 @@
 이때 명령을 메시지로 전달해도 다음 단계를 선택하는 주체는 주문 조정자다. 비동기로 통신한다는 단서만으로 두 방식을 구별하기 어렵다. 실제로 설계를 검토할 때는 거절에 대응하는 분기 조건이 어느 서비스에 들어 있는지
 찾는다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -37,6 +38,7 @@
 
 두 경우 모두 현재 수량은 조사할 이유를 알려 주는 신호다. 다른 주문이 섞이면 재고가 4개여도 O17은 이미 복원됐을 수 있다. 운영자가 복원을 재개할 때는 원본 차감에 연결된 거래 이력부터 확인한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -55,5 +57,6 @@
 기존 코레오그래피를 전환하는 동안 재고 서비스가 거절 이벤트와 조정자의 복원 명령을 모두 받는 상황을 시험한다. 처리 경로별로 키를 따로 만들면 한 개를 두 번 돌려줄 수 있다. 주문마다 어떤 경로가 보상을 결정할지
 고정하고, 참가자도 원본 차감 한 건에 대한 복원이 이미 있는지 확인한다. 전환 전에 접수한 주문과 전환 후 접수한 주문을 각각 실패시켜 두 경로를 검증한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

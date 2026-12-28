@@ -20,6 +20,7 @@ S7 한 개를 주문하면서 계정 M9의 포인트 1,000점을 쓴다. 주문 
 | `PointsRejected` | 주문과 재고가 각각 소비 | 주문은 보상 중임을 표시하고, 재고는 원래 차감을 복원해 `StockRestored`를 남긴다. |
 | `StockRestored`  | 주문                    | 복원 근거를 확인한 뒤 취소 완료를 기록한다.                                      |
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
@@ -38,6 +39,7 @@ S7 한 개를 주문하면서 계정 M9의 포인트 1,000점을 쓴다. 주문 
 마이크로서비스 아키텍처 25편의 비교 사례에서는 주문 서비스가 보상 시작 이벤트를 한 번 더 발행한다. 그 설계는 보상을 시작하기 전에 주문 상태를 먼저 남길 수 있다. 이 장에서는 거절 자체가 복원의 충분한
 근거라는 업무 조건을 택했다. 관리자의 취소 승인처럼 별도 판단이 필요하다면 두 설계를 섞지 말고 **누구의 승인이 있어야 복원할 수 있는지**부터 바꿔야 한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -52,6 +54,7 @@ S7 한 개를 주문하면서 계정 M9의 포인트 1,000점을 쓴다. 주문 
 주문을 수정할 수 있는 서비스라면 O17만으로 이전 시도와 새 시도를 구별할 수 없다. 새 시도 번호를 발급하고 이전 시도의 보상 완료 여부를 보존해야 한다. 같은 시도에 대한 늦은 이벤트로 새 주문을 닫는 일을
 막기 위해서다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · 재시도와 멱등 키](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -66,5 +69,6 @@ S7은 4개인데 M9에 사용 기록이 없다고 하자. 이 사실만으로 �
 
 조사 종료 기준은 대기열이 비는 시각이 아니다. 이 거절 사례에서는 O17이 취소되고 S7은 5개, M9는 600점이며 원본 차감에 연결된 복원이 정확히 한 건이어야 한다.
 
+> [!NOTE]
 >
 **근거** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

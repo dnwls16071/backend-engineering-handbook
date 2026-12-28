@@ -37,8 +37,9 @@ INSERT INTO point_account VALUES ('M9', 3000);
 잔액 부족으로 1,000점을 쓰지 못했다면 `point_op`에는 거절 한 건, `point_entry`에는 0건이 남는다. 거절을 보존하지 않으면 나중에 고객이 충전한 뒤 지연된 같은 요청이 차감에 성공할 수
 있다. 그때는 조정자가 이미 재고를 복원했을 수도 있다. 반대로 거절을 실제 차감 원장에 넣으면 원장 합계가 잔액과 맞지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
+문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html)
 
 ## 2. 잔액 차감과 원장 추가를 한 번에 처리한다
 
@@ -73,8 +74,9 @@ COMMIT;
 이 블록은 SQL 실행 오류가 없는 경로다. 차감과 원장 추가 건수가 같고 작업 결과 갱신은 한 건이어야 한다. 각 문장 직후 확인해 조건이 맞지 않으면 커밋 전에 전체를 롤백한다. 성공 응답은 커밋이 확인된 뒤
 내보낸다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 키 중복 시 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 8.4 · 변경 행 수](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
+문서** [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 키 중복 시 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 8.4 · 변경 행 수](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
 ## 3. 같은 타임아웃이 서로 다른 기록을 남긴다
 
@@ -90,5 +92,6 @@ InnoDB에서 교착 상태는 트랜잭션 전체를 롤백하지만 기본 설�
 첫 행은 `SET @debited` 다음에 `ROLLBACK`을 실행하고 나머지 문장을 건너뛰어 재현한다. 두 번째는 끝까지 커밋한 뒤 호출자가 응답을 받지 못했다고 가정한다. 마지막은 새 스키마에서 초기값만 바꾼
 독립 실행이다. 각 경우에 같은 키로 조회한 차감 원장 수와 계정 잔액을 함께 검사한다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

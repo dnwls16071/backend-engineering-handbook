@@ -16,6 +16,7 @@
 
 ![가용 수량 1인 상품에 분기 A와 B가 동시에 1개씩 예약을 시도한다. MySQL에서 상품 행의 가용량 조건을 갱신과 함께 검사한다. 먼저 반영된 분기만 TRIED가 되며 나머지는 REJECTED가 된다. 최종 카운터는 가용 0과 예약 1이다.](image/17_tcc_last_unit_contention.png)
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · Locks Set by Different SQL Statements in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
 
@@ -58,6 +59,7 @@ SELECT branch_id, phase FROM product_branch ORDER BY branch_id;
 가용 0개와 예약 1개, O17은 `TRIED`이고 O18은 `REJECTED`여야 한다. 12편의 수량 대조도 통과해야 한다. 새로운 빈 환경에서 A의 마지막 문장만 `ROLLBACK`으로 바꾸면 B가
 `TRIED`를 받는다. 최종 수량은 똑같지만 이번에는 O17 분기 자체가 없고 O18이 유일한 예약자다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · Locks Set by Different SQL Statements in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
 
@@ -72,5 +74,6 @@ B가 오래 기다리다 잠금 대기 시간 초과를 받으면 B는 아직 �
 여러 상품으로 확장할 때는 잠금을 잡는 순서도 재검토한다. O17은 상품 7 다음에 8을, O18은 8 다음에 7을 잠그면 상대방이 잡은 행을 기다리는 순환이 생길 수 있다. 한 로컬 트랜잭션에서 여러 상품을
 다룬다면 양쪽 모두 상품 ID 순으로 접근하도록 맞추고, 충돌 시 전체 작업을 다시 시작할 수 있도록 요청 키를 유지한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · InnoDB Error Handling](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)

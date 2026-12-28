@@ -20,6 +20,7 @@
 포인트 서비스는 누구의 포인트를 얼마나 쓸지도 알아야 한다. 이 예제에서는 주문 시 고정한 고객 식별자와 사용량을 재고 성공 이벤트에도 전달한다. 포인트 서비스가 나중에 다시 가격을 계산하면 그 사이에 바뀐 가격으로
 결제할 수 있다. 실제 잔액과 중복 사용 여부는 포인트 서비스가 판단한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · Saga의 구성](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
 
@@ -43,6 +44,7 @@
 
 ![포인트 거절을 주문과 재고가 각각 받는다. 주문은 보상 중으로 바뀌고 재고는 한 개를 복원한다. 복원 완료를 주문에 반영하면 취소가 끝난다.](image/06_independent_rejection_handlers.png)
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
@@ -62,5 +64,6 @@
 거절 이벤트를 두 번 전달하고 복원 직후 재고 서비스를 다시 시작해 보자. 원래 차감 한 건에 연결된 복원은 한 건이어야 한다. 주문이 끝내 취소되지 않으면 발행 기록부터 확인하고, 재고가 6개가 됐다면 복원 중복
 처리부터 점검한다.
 
+> [!NOTE]
 >
 **근거** [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

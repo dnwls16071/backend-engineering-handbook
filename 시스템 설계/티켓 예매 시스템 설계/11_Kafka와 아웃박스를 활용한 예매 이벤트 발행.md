@@ -24,8 +24,9 @@
 릴레이는 미발행 M17을 읽어 Kafka로 보낸다. 브로커가 저장한 직후 릴레이가 종료되면 DB에는 여전히 미발행 상태로 남는다. 재시작한 릴레이는 **같은 M17**을 다시 보낸다. 한 주문에서 여러 종류의 사건이
 발생한다면 같은 주문을 같은 파티션으로 보내고 릴레이에서도 앞선 사건을 먼저 발행한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 · Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
+문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 · Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
 
 ## 2. 소비자는 재전달과 외부 전송 결과를 관리한다
 
@@ -45,8 +46,9 @@ RETURNING event_id;
 전송 워커가 알림 제공자로부터 응답을 받기 전에 연결이 끊겼다. DB의 작업은 한 건이지만 제공자는 이미 알림을 보냈을 수 있다. 제공자가 멱등 키를 지원하면 M17을 유지하고, 조회가 가능하면 발송 내역부터
 확인한다. 둘 다 지원하지 않으면 결과 미확인으로 표시해 중복 발송 가능성을 검토한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 3. 브로커가 멈춰도 예매 상태를 확인한다
 
@@ -60,8 +62,9 @@ RETURNING event_id;
 멈춘 30초 동안 초당 80건이 확정되면 미발행 이벤트는 2,400건 늘어난다. 복구 뒤 릴레이가 초당 200건을 보내고 신규 확정이 초당 80건이라면 초당 120건씩 줄어든다. 이론상 20초가 지나야 적체가
 사라진다. 알림 소비 속도가 더 느리면 발행 적체가 사라진 뒤에도 알림은 계속 늦을 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
+문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
 
 ## 4. 소비 실패를 DLT에 격리하고 필요한 건만 재처리한다
 
@@ -84,8 +87,9 @@ Spring Kafka 3.3의 비트랜잭션 레코드 리스너에서는 `DefaultErrorHa
 트랜잭션 리스너라면 롤백 뒤 `DefaultAfterRollbackProcessor`를 새 트랜잭션에서 실행하고 `commitRecovered`와 `kafkaTemplate`을 설정해 DLT 발행과 복구할 원본
 오프셋을 묶을 수 있다. 실제 외부 알림 발송은 이 Kafka 트랜잭션에 포함되지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Kafka 3.3 · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/3.3/kafka/annotation-error-handling.html) · [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
+문서** [Spring Kafka 3.3 · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/3.3/kafka/annotation-error-handling.html) · [Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/)
 
 ## 5. 확정 주문과 알림 작업을 정기 대사한다
 
@@ -110,5 +114,6 @@ WHERE e.event_id IS NULL OR e.published_at IS NULL
 
 마지막으로 대사 작업과 DLT 재처리를 동시에 시작한다. 두 작업이 모두 M17을 집어도 알림 작업은 한 건만 남아야 한다. 전송이 성공했는지는 별도로 알림 작업의 상태와 제공자 기록을 비교한다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 · Table Expressions](https://www.postgresql.org/docs/18/queries-table-expressions.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html)
+문서** [PostgreSQL 18 · Table Expressions](https://www.postgresql.org/docs/18/queries-table-expressions.html) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html)

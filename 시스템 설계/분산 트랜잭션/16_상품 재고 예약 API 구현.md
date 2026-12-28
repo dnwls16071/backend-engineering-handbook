@@ -29,6 +29,7 @@ CREATE TABLE product_branch (
 `CHECK`는 음수 재고나 0개짜리 예약 같은 행 단위 오류를 막는다. 한 상품의 예약 합계가 분기별 예약 수량의 합과 일치하는지는 이 조건만으로 판별할 수 없다. 갱신 경로를 한곳으로 제한하고 12편의 대조
 쿼리로 두 기록을 함께 확인한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · CHECK Constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
@@ -96,6 +97,7 @@ DELIMITER ;
 여기서 `ROW_COUNT()`를 읽는 시점이 중요하다. 상품을 갱신한 직후에 읽어야 한다. 수량은 양수이므로 한 행이 바뀌었다면 그만큼 예약됐다. 0건이면 상품이 없거나 가용량이 부족하다. 두 사유를 고객에게
 구별해서 보여줘야 한다면 별도 사유를 분기에 저장하는 계약이 필요하다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)
 
@@ -122,6 +124,7 @@ SELECT branch_id, quantity, phase FROM product_branch ORDER BY branch_id;
 이어서 O17의 수량만 2로 바꾸면 `branch payload mismatch`가 발생해야 한다. 실패 뒤 다시 조회하면 O17의 수량은 1이다. 반대로 O18이 거절된 뒤 재고가 늘어도 같은 분기를 다시 보내면
 원래의 거절 결과를 돌려준다. 고객이 새로 구매를 시도한 경우에만 별도의 주문과 분기를 만든다.
 
+> [!NOTE]
 >
 **근거** [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
@@ -130,5 +133,6 @@ SELECT branch_id, quantity, phase FROM product_branch ORDER BY branch_id;
 재고를 갱신한 직후 분기 상태 저장에 실패하면 오류 처리기가 로컬 트랜잭션을 롤백한다. 재고와 분기 기록 모두 남지 않으므로 재요청이 최초 실행을 맡는다. 커밋 후 응답만 유실된 경우에는 앞서 만든 분기가 남아 있어
 재요청이 기존 결과를 읽는다. 두 경우 모두 호출자의 행동은 같다. 원래 키와 본문을 보존한 채 다시 호출한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)

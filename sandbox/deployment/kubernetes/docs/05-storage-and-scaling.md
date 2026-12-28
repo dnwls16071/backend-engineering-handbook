@@ -74,6 +74,6 @@ kubectl --context=personal-kubernetes-lab -n boot-lab get endpointslices \
   디스크가 필요해지면 [StatefulSet의
   `volumeClaimTemplates`](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)를 검토한다.
 
-> Context7 · Kubernetes 공식
->
-> 문서 · [PV 접근 모드](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [HPA 계산과 안정화](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)
+> [!NOTE]
+> **Context7 · Kubernetes 공식
+문서** · [PV 접근 모드](https://kubernetes.io/docs/concepts/storage/persistent-volumes/) · [HPA 계산과 안정화](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/)

@@ -53,6 +53,7 @@ LIMIT 1 OFFSET 1;
 정렬 표현식을 새로 계산하려면 집합 연산을 파생 테이블로
 감싼다.
 
+> [!NOTE]
 > **공식 문서** [PostgreSQL
 >
 > `SELECT`](https://www.postgresql.org/docs/18/sql-select.html) · [PostgreSQL 테이블 표현식](https://www.postgresql.org/docs/18/queries-table-expressions.html) · [PostgreSQL

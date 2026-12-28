@@ -60,6 +60,6 @@ kubectl --context=personal-kubernetes-lab -n boot-lab rollout status deployment/
   실패한다면 [앱 포트에 검사 경로](https://docs.spring.io/spring-boot/4.2/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes)
   를 추가한다.
 
-> Context7 · Kubernetes 공식
->
-> 문서 · [검사 순서와 실패 처리](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [느린 기동 보호](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
+> [!NOTE]
+> **Context7 · Kubernetes 공식
+문서** · [검사 순서와 실패 처리](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [느린 기동 보호](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)

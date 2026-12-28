@@ -48,6 +48,7 @@ ORDER BY m.region, u.sale_month;
 SQL Server 2022의 `UNPIVOT` 연산자는 입력의 `NULL` 값에 해당하는 행을 결과에서 제거한다. 이 동작과 같은 결과가 필요하면 PostgreSQL 예제에
 `WHERE u.amount IS NOT NULL`을 추가한다. 피벗이 여러 거래를 하나의 합계로 합쳤다면 언피벗으로 기존 거래 단위를 복원할 수 없다.
 
+> [!NOTE]
 > **공식 문서** [PostgreSQL 집계식과
 >
 > `FILTER`](https://www.postgresql.org/docs/18/sql-expressions.html#SYNTAX-AGGREGATES) · [PostgreSQL 집계 함수의 NULL 처리](https://www.postgresql.org/docs/18/functions-aggregate.html) · [PostgreSQL

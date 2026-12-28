@@ -69,4 +69,5 @@ UUIDv7을 선택하면 앞 48비트에 밀리초 단위 시각을 넣는 128비�
 게시판의 글이 끼어드는 문제나 페이지를 넘길 때 동점인 글이 빠지는 문제를 드러낼 수
 있다. [MySQL 8.4 · LIMIT과 정렬](https://dev.mysql.com/doc/refman/8.4/en/limit-optimization.html)
 
+> [!NOTE]
 > **공식 문서** [RFC 9110 · Idempotent Methods](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [Twitter · Snowflake Archive](https://github.com/twitter-archive/snowflake) · [ECMAScript · Number.MAX_SAFE_INTEGER](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-number.max_safe_integer) · [MySQL 8.4 · AUTO_INCREMENT Handling in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-auto-increment-handling.html) · [RFC 9562 · UUID Version 7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7)

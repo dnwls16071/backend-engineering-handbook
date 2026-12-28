@@ -20,6 +20,7 @@ TCC에서 Try가 수행해야 할 핵심 작업은 **다음 단계에서 사용�
 Confirm은 Try에서 이미 뺀 가용량을 다시 차감하지 않는다. O17의 Try 이후 다른 주문이 가용 포인트 2,000점을 전부 사용했어도 O17의 보류 1,000점은 남아 있다. 확정 시점에 가용 잔액을 다시
 검사해 거절하면 이미 재고를 확정한 주문을 끝낼 수 없다.
 
+> [!NOTE]
 > **근거** [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/)
 
 ## 2. 호출 이름만으로는 상태 전이가 정해지지 않는다
@@ -41,6 +42,7 @@ Confirm은 Try에서 이미 뺀 가용량을 다시 차감하지 않는다. O17�
 
 ![예약은 확정 또는 취소로 끝난다. Try보다 먼저 온 Cancel은 수량을 바꾸지 않고 취소를 기록한다. 같은 확정이나 지연된 Try로 다시 차감하지 않는다.](image/15_reservation_state_machine.png)
 
+> [!NOTE]
 > **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 3. 복구 중에 예약을 유지하는 비용
@@ -51,5 +53,6 @@ Confirm은 Try에서 이미 뺀 가용량을 다시 차감하지 않는다. O17�
 이 비용은 예약 기간에 비례해 커진다. 동시에 100건이 각 1,000점씩 보류됐다면 고객이 다른 주문에 쓸 수 없는 금액은 합계 10만 점이다. 운영자는 미결 주문 수와 함께 묶인 금액, 가장 오래된 보류 시간도
 살핀다. 반면 단순 만료로 보류분을 풀면 뒤늦게 도착한 유효한 Confirm을 처리할 수 없다. 26편에서는 만료 시각을 결정 조회의 시작점으로 쓰는 복구 절차를 다룬다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)

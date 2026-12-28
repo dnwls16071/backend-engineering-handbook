@@ -4,7 +4,9 @@
 
 **30–60초 답변**
 
-> JVM의 장점은 같은 `.class` 파일을 호환되는 JVM이 있는 여러 운영체제와 CPU에서 실행할 수 있다는 점입니다. 가비지 컬렉션(GC)이 사용하지 않는 객체의 메모리를 회수하고, HotSpot은 실행
+> [!NOTE]
+> **JVM의 장점은 같은 `.class` 파일을 호환되는 JVM이 있는 여러 운영체제와 CPU에서 실행할 수 있다는 점입니다.** 가비지 컬렉션(GC)이 사용하지 않는 객체의 메모리를 회수하고, HotSpot은
+실행
 > 중에 수집한 정보를 바탕으로 자주 쓰는 코드를 최적화합니다. 그만큼 JVM 기동과 클래스 로딩, JIT 컴파일에 시간과 자원이 듭니다. 실행 중에는 GC의 CPU 사용량과 일시 정지, 클래스 메타데이터나 코드
 > 캐시
 > 같은 런타임 메모리도 고려해야 합니다. 짧게 실행되는 프로그램이면 시작 지연이, 장시간 실행되는 서버면 처리량과 응답 지연이 더 중요할 수
@@ -19,7 +21,9 @@
 
 **30–60초 답변**
 
-> C나 C++을 미리 기계어로 컴파일해 배포했다면 실행 시 이미 생성된 기계어를 사용할 수 있습니다. 일반적인 HotSpot 실행에서는 JVM 초기화와 클래스 로딩이 필요하고, 자주 쓰는 경로가 최적화되기 전에는
+> [!NOTE]
+> **C나 C++을 미리 기계어로 컴파일해 배포했다면 실행 시 이미 생성된 기계어를 사용할 수 있습니다.** 일반적인 HotSpot 실행에서는 JVM 초기화와 클래스 로딩이 필요하고, 자주 쓰는 경로가 최적화되기
+전에는
 > 인터프리터나 낮은 단계의 컴파일 코드로 실행됩니다. 그래서 짧게 끝나는 작업은 이 초기 비용의 영향을 크게 받습니다. 충분히 실행한 뒤에는 HotSpot이 실제 호출 패턴을 활용해 인라이닝 등을 적용할 수 있고,
 > 객체 할당과 GC 비용은 워크로드에 따라 달라집니다. 어느 쪽이 빠른지는 같은 작업을 수행하는 두 구현의 시작 시간과 워밍업 이후 처리량·지연 시간을 각각 측정해서
 > 판단합니다.
@@ -34,7 +38,8 @@
 
 **30–60초 답변**
 
-> 일반적인 빌드에서는 `javac`가 `.java` 소스를 바이트코드가 들어 있는 `.class` 파일로 컴파일합니다. `java`로 실행하면 JVM이 시작 클래스를 로딩하고 링크한 뒤 초기화해 `main`
+> [!NOTE]
+> **일반적인 빌드에서는 `javac`가 `.java` 소스를 바이트코드가 들어 있는 `.class` 파일로 컴파일합니다.** `java`로 실행하면 JVM이 시작 클래스를 로딩하고 링크한 뒤 초기화해 `main`
 > 메서드를 호출합니다. 링크에는 클래스 파일의 검증, 정적 필드에 기본값을 준비하는 작업, 심볼릭 참조의 해석이 포함됩니다. 참조 해석은 실제로 필요해질 때까지 늦출 수 있습니다. 클래스 초기화에서는 명시적인 정적
 > 필드 초기화식과 `static` 블록을 실행합니다. 이후 필요한 클래스도 동적으로 로드되고, 일반적인 HotSpot에서는 인터프리터와 JIT로 생성한 기계어가 함께 사용됩니다.
 
@@ -48,7 +53,8 @@
 
 **30–60초 답변**
 
-> 인터프리터는 바이트코드 명령을 실행할 때마다 해석하므로 해당 메서드의 기계어가 준비되기 전에도 실행을 시작할 수 있습니다. JIT 컴파일러는 실행 중에 메서드를 기계어로 변환하고, JVM은 생성된 코드를
+> [!NOTE]
+> 인터프리터는 바이트코드 명령을 실행할 때마다 해석하므로 **해당 메서드의 기계어가 준비되기 전에도 실행을 시작할 수 있습니다.** JIT 컴파일러는 실행 중에 메서드를 기계어로 변환하고, JVM은 생성된 코드를
 > 재사용합니다. 컴파일에는 CPU와 코드 캐시가 필요하지만, 자주 실행되는 메서드는 해석 비용을 줄이고 인라이닝 같은 최적화의 효과를 반복해서 얻습니다. HotSpot의 계층형 컴파일에서는 C1이 빠르게 기계어를
 > 생성하면서 프로파일을 수집할 수 있고, C2는 수집된 정보를 바탕으로 더 적극적으로 최적화할 수
 > 있습니다.
@@ -62,7 +68,9 @@
 
 **30–60초 답변**
 
-> HotSpot은 메서드 진입 횟수를 세는 호출 카운터와 루프에서 앞선 바이트코드 위치로 되돌아가는 분기 횟수를 세는 백에지 카운터를 사용합니다. 계층형 컴파일 정책은 이 카운터가 각 단계의 조건을 만족할 때
+> [!NOTE]
+> **HotSpot은 메서드 진입 횟수를 세는 호출 카운터와 루프에서 앞선 바이트코드 위치로 되돌아가는 분기 횟수를 세는 백에지 카운터를 사용합니다.** 계층형 컴파일 정책은 이 카운터가 각 단계의 조건을 만족할
+때
 > 컴파일을 요청할 수 있습니다. 백에지가 반복되는 긴 루프라면 메서드가 실행 중인 상태에서 해당 지점에 맞게 컴파일된 코드로 이어갈 수 있는데, 이를 OSR(On-Stack Replacement)이라고 합니다.
 > 실제
 > 임계값은 컴파일 단계와 JVM 설정에 따라 달라지고, HotSpot은 컴파일 큐 부하에 맞춰 임계값을 조정할 수도
@@ -78,7 +86,9 @@
 
 **30–60초 답변**
 
-> HotSpot의 코드 캐시는 JIT가 생성한 기계어와 JVM 내부 실행 코드를 저장하는 영역입니다. 새 코드를 할당할 공간을 확보하지 못하면 HotSpot은 새 JIT 컴파일을 중단할 수 있습니다. 유효한 기존
+> [!NOTE]
+> **HotSpot의 코드 캐시는 JIT가 생성한 기계어와 JVM 내부 실행 코드를 저장하는 영역입니다.** 새 코드를 할당할 공간을 확보하지 못하면 HotSpot은 새 JIT 컴파일을 중단할 수 있습니다. 유효한
+기존
 > 컴파일 코드는 계속 사용할 수 있고, 아직 컴파일되지 않은 경로는 인터프리터로 실행돼 처리량이나 응답 지연에 영향을 줄 수 있습니다. 예를 들어 HotSpot JDK 25에서는 코드 캐시 플러싱이 켜져 있으면
 > 공간을
 > 회수한 뒤 새 컴파일을 재개할 수 있습니다. 운영 중에는 경고가 발생한 시각과 `jcmd <PID> Compiler.codecache`의 사용량·컴파일 상태를
@@ -95,7 +105,9 @@ HotSpot은 JDK 9부터 분할 코드 캐시를 지원합니다. 분할이 활성
 
 **30–60초 답변**
 
-> 새 인스턴스의 첫 요청에서 해당 경로의 클래스를 처음 로딩하고 초기화할 수 있습니다. 자주 쓰는 경로도 아직 충분히 프로파일링되거나 JIT로 최적화되지 않았을 수 있습니다. 같은 요청에서 DB 풀의 첫 연결이나
+> [!NOTE]
+> **새 인스턴스의 첫 요청에서 해당 경로의 클래스를 처음 로딩하고 초기화할 수 있습니다.** 자주 쓰는 경로도 아직 충분히 프로파일링되거나 JIT로 최적화되지 않았을 수 있습니다. 같은 요청에서 DB 풀의 첫
+연결이나
 > 캐시 채우기 같은 애플리케이션 초기화 비용도 발생할 수 있습니다. 원인을 확인하려면 새 인스턴스의 엔드포인트별 지연이 언제 안정되는지 보고, 같은 구간의 JFR 클래스 로딩·컴파일·GC 기록과 요청 추적의 외부
 > 호출
 > 시간을 대조합니다. 대표 경로를 미리 실행해 필요한 준비를 마친 뒤 새 인스턴스로 보내는 트래픽을 점진적으로 늘릴 수
@@ -107,6 +119,7 @@ HotSpot은 JDK 9부터 분할 코드 캐시를 지원합니다. 분할이 활성
 시작 시점부터 수집해 지연 구간에서 클래스 로딩과 컴파일이 얼마나 발생하는지 확인합니다. 예를 들어 첫 요청에서 DB 연결 시간이 대부분이라면 연결 풀 준비를 조정한 뒤 같은 부하에서 초기 p95/p99가 개선됐는지
 비교합니다.
 
+> [!NOTE]
 > **공식 문서** [JVMS §2.5.3, §2.13](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html) · [HotSpot 성능 최적화](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [HotSpot GC 튜닝 가이드](https://docs.oracle.com/en/java/javase/25/gctuning/index.html) · [Oracle
 > `javac`의
 >
@@ -118,14 +131,17 @@ HotSpot은 JDK 9부터 분할 코드 캐시를 지원합니다. 분할이 활성
 >
 `ClassLoader.loadClass`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ClassLoader.html#loadClass(java.lang.String)) · [Java SE
 >
-`Class.forName`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html#forName(java.lang.String,boolean,java.lang.ClassLoader)) · [HotSpot 계층형 컴파일](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [Oracle HotSpot C1과 C2](https://docs.oracle.com/en/java/javase/11/jrockit-hotspot/compilation-optimization.html) · [Oracle
+`Class.forName`]
+(https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html#forName(java.lang.String,boolean,java.lang.ClassLoader)) · [HotSpot 계층형 컴파일](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [Oracle HotSpot C1과 C2](https://docs.oracle.com/en/java/javase/11/jrockit-hotspot/compilation-optimization.html) · [
+Oracle
 > `java`의 `-Xint`,
 >
 > `-Xmixed`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html) · [OpenJDK JDK 25 JFR 이벤트 정의](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/jfr/metadata/metadata.xml) · [OpenJDK JDK 25 HotSpot 컴파일 정책](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/compiler/compilationPolicy.hpp) · [OpenJDK JDK 25 HotSpot 인터프리터의 OSR 진입 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/interpreter/interpreterRuntime.cpp) · [OpenJDK JDK 25 JFR의
 >
 > `Compilation` 이벤트](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/jfr/metadata/metadata.xml) · [HotSpot 코드 캐시 구조](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html) · [OpenJDK JDK 25 컴파일 중단 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/compiler/compileBroker.cpp) · [OpenJDK JDK 25 컴파일 재개 처리](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/hotspot/share/code/codeCache.cpp) · [Oracle >
 >
-`jcmd`](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html) · [Oracle JDK 9 변경 사항](https://docs.oracle.com/javase/9/whatsnew/) · [Oracle
+> `jcmd`]
+> (https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html) · [Oracle JDK 9 변경 사항](https://docs.oracle.com/javase/9/whatsnew/) · [Oracle
 > `jcmd` 진단 명령](https://docs.oracle.com/en/java/javase/25/docs/specs/man/jcmd.html) · [Oracle
 >
 > `java` 코드 캐시 옵션](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html) · [Oracle JFR 진단 도구](https://docs.oracle.com/en/java/javase/25/troubleshoot/diagnostic-tools.html) · [Kubernetes의 readiness probe](https://kubernetes.io/docs/concepts/workloads/pods/probes/#readiness-probe) · [Oracle

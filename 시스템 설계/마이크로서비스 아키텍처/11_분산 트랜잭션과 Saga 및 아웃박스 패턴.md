@@ -50,8 +50,9 @@ Saga는 긴 업무를 여러 개의 짧은 로컬 트랜잭션으로 나눈다. 
 조정자가 다음 요청을 정하면 오케스트레이션이다. 코레오그래피에서는 결제 서비스가 재고 예약 이벤트를 구독하고 재고 서비스가 결제 거절 이벤트를 받아 해제할 수 있다. 두 방식 모두 어느 주문이 어느 단계에 멈췄는지
 찾아낼 식별자와 기한이 필요하다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microservices.io · Saga](https://microservices.io/patterns/data/saga.html) · [gRPC · Deadlines](https://grpc.io/docs/guides/deadlines/) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+문서** [Microservices.io · Saga](https://microservices.io/patterns/data/saga.html) · [gRPC · Deadlines](https://grpc.io/docs/guides/deadlines/) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
 ## 2. Dual Write, Outbox, CDC
 
@@ -91,5 +92,6 @@ Saga는 긴 업무를 여러 개의 짧은 로컬 트랜잭션으로 나눈다. 
 Spanner처럼 여러 데이터 항목의 변경을 한 트랜잭션으로 처리하는 저장소를 사용하더라도 어떤 쓰기가 그 트랜잭션에 참여하는지 확인해야 한다. 외부 결제사의 승인 요청과 독립된 서비스 DB 쓰기가 자동으로 한 번에
 커밋되지는 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microservices.io · Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Microservices.io · Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html) · [Spanner · 트랜잭션 범위](https://cloud.google.com/spanner/docs/transactions) · [Microservices.io · Polling Publisher](https://microservices.io/patterns/data/polling-publisher.html) · [Microservices.io · Transaction Log Tailing](https://microservices.io/patterns/data/transaction-log-tailing.html)
+문서** [Microservices.io · Transactional Outbox](https://microservices.io/patterns/data/transactional-outbox.html) · [Microservices.io · Idempotent Consumer](https://microservices.io/patterns/communication-style/idempotent-consumer.html) · [Spanner · 트랜잭션 범위](https://cloud.google.com/spanner/docs/transactions) · [Microservices.io · Polling Publisher](https://microservices.io/patterns/data/polling-publisher.html) · [Microservices.io · Transaction Log Tailing](https://microservices.io/patterns/data/transaction-log-tailing.html)

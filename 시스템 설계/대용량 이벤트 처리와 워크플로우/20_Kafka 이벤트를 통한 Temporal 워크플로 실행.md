@@ -97,8 +97,9 @@ ID가 그대로인지 본다. Workflow ID만 같아도 실행이 새로 만들�
 이 코드는 기존 실행의 본문과 새 본문을 비교하지 않는다. 같은 ID에 주문만 바뀐 메시지를 보내면 충돌을 재전달로 오인할 수 있다. 발행자가 ID와 본문을 불변으로 유지할 수 없는 환경에서는 기존 입력을 대조하고
 불일치한 메시지를 격리하는 단계가 필요하다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Kafka 3.3 · KafkaListener](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html) · [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Temporal SDK 1.31.0 · WorkflowOptions](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowOptions.java) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Kafka 3.9 · 소비 위치와 커밋 위치](https://kafka.apache.org/39/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+문서** [Spring Kafka 3.3 · KafkaListener](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html) · [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Temporal SDK 1.31.0 · WorkflowOptions](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowOptions.java) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Kafka 3.9 · 소비 위치와 커밋 위치](https://kafka.apache.org/39/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
 
 ## 2. 재전달과 실패를 복구할 수 있게 둔다
 
@@ -121,5 +122,6 @@ ID가 그대로인지 본다. Workflow ID만 같아도 실행이 새로 만들�
 **이미 시작한 실행이 있다는 응답은 업무 성공을 뜻하지 않는다.** 실패로 닫힌 실행도 재사용 제한의 영향을 받는다. 반대로 이력 보존 기간이 지나 기존 실행을 찾을 수 없으면 같은 ID로 새 실행이 만들어질 수
 있다. 장기 재처리 때에도 처리 테이블의 이벤트 키가 필요하다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Kafka 3.3 · Listener Containers](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Spring Kafka 3.3 · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/3.3/kafka/annotation-error-handling.html) · [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activities](https://docs.temporal.io/activities)
+문서** [Spring Kafka 3.3 · Listener Containers](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Spring Kafka 3.3 · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/3.3/kafka/annotation-error-handling.html) · [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activities](https://docs.temporal.io/activities)

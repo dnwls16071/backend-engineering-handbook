@@ -43,8 +43,9 @@ Kafka Connect가 변환한 주문 한 건은 프로듀서에 전달된다. Java 
 
 실습 환경은 복제 계수가 1이다. 여기서 정상 쓰기를 확인해도 세 브로커 중 한 대를 잃은 상황까지 검증한 것은 아니다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 프로듀서 전송](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
+문서** [Kafka 4.3 · 프로듀서 설정](https://kafka.apache.org/43/configuration/producer-configs/) · [Kafka 4.3 · 토픽 설정](https://kafka.apache.org/43/configuration/topic-configs/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 프로듀서 전송](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
 
 ## 2. 컨슈머 그룹에서 느린 처리를 격리한다
 
@@ -75,5 +76,6 @@ Kafka Connect가 변환한 주문 한 건은 프로듀서에 전달된다. Java 
 실습의 리스너는 실행 수락을 확인한 뒤 반환한다. 후속 처리가 오래 걸려도 그 시간 전체를 기다리지 않는다. 그래도 시작 요청이 반복해서 지연된다면 한 번에 가져오는 건수와 요청별 대기 시간을 함께 줄여 다음
 `poll()`까지의 시간을 다시 측정한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Temporal · 작업 큐](https://docs.temporal.io/task-queue) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+문서** [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 토픽과 파티션](https://kafka.apache.org/43/getting-started/introduction/) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Temporal · 작업 큐](https://docs.temporal.io/task-queue) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

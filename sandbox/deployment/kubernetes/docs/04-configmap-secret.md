@@ -56,6 +56,6 @@ kubectl --context=personal-kubernetes-lab get --raw "$svc"  # 새 Pod, Updated
   때 [볼륨 마운트](https://kubernetes.io/docs/concepts/configuration/configmap/)와 앱의 파일 재로딩을 함께 도입한다. `subPath` 마운트에는 갱신이 전파되지
   않는다.
 
-> Context7 · Kubernetes 공식
->
-> 문서 · [ConfigMap 갱신](https://kubernetes.io/docs/tutorials/configuration/updating-configuration-via-a-configmap/) · [Secret 주입 조건](https://kubernetes.io/docs/concepts/configuration/secret/)
+> [!NOTE]
+> **Context7 · Kubernetes 공식
+문서** · [ConfigMap 갱신](https://kubernetes.io/docs/tutorials/configuration/updating-configuration-via-a-configmap/) · [Secret 주입 조건](https://kubernetes.io/docs/concepts/configuration/secret/)

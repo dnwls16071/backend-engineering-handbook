@@ -21,8 +21,9 @@ Content-Type: application/json
 최초 응답에서 `Location: /payouts/po_123`을 기록한다. 아직 해시가 없다면 해당 주소로 상태를 읽고 DB에서 `po_123`의 시도가 생성되기를 기다린다. 폴링 중에는 새 POST를 만들지
 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [Microsoft 비동기 요청-응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+문서** [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [Microsoft 비동기 요청-응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
 
 ## 2. 체인 데이터로 전송을 검증한다
 
@@ -38,8 +39,9 @@ Content-Type: application/json
 
 같은 블록에서 B가 다른 입금도 받으면 잔액 차이가 더 커질 수 있다. 이때는 H1의 영수증에 들어 있는 T의 전송 로그로 개별 지급을 대조한다.
 
+> [!NOTE]
 > **공식
-> 문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events) · [Ethereum · eth_call](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-call) · [Ethereum · eth_getBalance](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-getbalance)
+문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events) · [Ethereum · eth_call](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-call) · [Ethereum · eth_getBalance](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-getbalance)
 
 ## 3. 같은 요청을 다시 보낸다
 
@@ -50,5 +52,6 @@ Content-Type: application/json
 재호출 직전 블록 번호와 현재 시도 수를 기록한다. 같은 키로 다시 보낸 뒤 워커가 실행될 기회를 주고 새 블록까지 생성한다. 최초 지급 번호가 유지되고 추가 시도 0건, 해당 지급의 추가 전송 0건, B의 잔액
 13345678을 기대한다. 최초 응답이 같다는 검사만으로는 비동기 중복을 놓칠 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Ethereum JSON-RPC · 로그 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getlogs) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+문서** [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Ethereum JSON-RPC · 로그 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getlogs) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)

@@ -19,8 +19,9 @@ return request.original_accept_response
 M1과 K1의 첫 호출에서 `created = true`가 되고 요청 `po_123`이 커밋된다. 곧바로 `after_db_commit`에서 중단한다. 재접수에서는 `created = false`가 되므로 시도
 생성과 제출을 모두 건너뛴다. 접수 응답을 다시 돌려주는 동작이 성공해도 중단된 작업이 복구되지는 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)
+문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110의 202](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)
 
 ## 2. 커밋과 Worker 호출 사이에서 실패시킨다
 
@@ -33,8 +34,9 @@ DB 트랜잭션 안에서 실패를 주입하면 생성 행이 롤백된다. 커
 장애를 주입한 직후 `payout_id`로 시도 테이블을 읽는다. 첫 실험처럼 0행일 때는 작업을 시작할 근거를 찾는다. 두 번째처럼 H1을 가진 행이 있으면 기존 거래를 확인한다. 두 경우를 단순히
 `ACCEPTED` 요청 전체에 대한 일괄 전송으로 처리하면 두 번째 지급이 중복될 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+문서** [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
 
 ## 3. 행 수와 외부 지급을 함께 검증한다
 
@@ -52,5 +54,6 @@ DB 트랜잭션 안에서 실패를 주입하면 생성 행이 롤백된다. 커
 | 커밋 직후              | 1    | 0    | 0          | 기존 응답, 작업은 여전히 누락 |
 | 노드 수락 후 응답 유실 | 1    | 1    | 12345678   | 기존 응답, H1 대조 필요       |
 
+> [!NOTE]
 > **공식
-> 문서** [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20)
+문서** [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20)

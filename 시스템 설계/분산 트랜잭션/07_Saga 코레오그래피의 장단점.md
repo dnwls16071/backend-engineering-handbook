@@ -19,6 +19,7 @@
 예를 들어 취소를 반영한 버전 8이 조회 서비스에 먼저 도착했다. 조금 뒤 초기 적재 작업이 복사한 버전 7의 확정 기록이 도착하더라도 그대로 덮어쓰지 않는다. 이 방법은 버전별로 필요한 **전체 조회 상태**를
 받는 예다. 증감량만 받는다면 중간에 빠진 변경까지 복원해야 한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 서비스 간 격리와 동시 변경](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
 
@@ -36,6 +37,7 @@
 병렬 방식에서 심사 거절만 보고 O17을 취소 완료로 닫았는데 나중에 재고가 5개에서 4개로 줄었다면 누가 그 한 개를 돌려줄까? 거절 이후에도 진행 중인 차감을 추적하고 성공이 확인되면 복원하는 주체가 필요하다.
 여러 결과를 종합해야 하는 단계가 늘어날수록 이 판단을 한곳에 모으는 방안도 비교한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -53,5 +55,6 @@
 독립 구독자를 중지한 테스트에서는 주문이 확정되고 조회 내역만 늦어져야 한다. 필수 심사 서비스를 중지한 테스트에서는 심사 결과 없이 확정되는 주문이 없어야 한다. 같은 이벤트 기반 설계에서도 어느 지연을 허용할지는
 구독자의 업무 책임에 달려 있다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

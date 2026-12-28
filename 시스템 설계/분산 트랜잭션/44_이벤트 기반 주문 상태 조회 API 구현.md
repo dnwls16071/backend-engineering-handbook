@@ -20,6 +20,7 @@ Location: /orders/O17
 
 계정과 주문 번호의 연결은 서버가 확인한다. 클라이언트가 전송한 계정 번호만으로 조회 대상을 선택하지 않는다. 이 실습의 조회 본문에는 고객에게 필요한 상태와 시각만 포함하고 내부 이벤트 본문은 운영 조사에 남긴다.
 
+> [!NOTE]
 >
 **근거** [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [AWS · 재시도와 멱등 키](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -51,6 +52,7 @@ Cache-Control: no-store
 응답의 `version`은 주문 서비스가 상태를 바꿀 때 올리는 주문별 번호다. Kafka 오프셋이나 참가자의 테이블 버전과 비교하지 않는다. 주문 번호가 같을 때 버전 3 응답 뒤에 도착한 버전 2는 화면에
 적용하지 않는다. E4가 먼저 도착해 바로 취소됐다면 버전 2가 종착 상태일 수도 있다. 버전 숫자만으로 단계 이름을 계산하지 않는 이유다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -76,6 +78,7 @@ Cache-Control: no-store
 중복이 올 때마다 `updatedAt`을 갱신하면 몇 시간째 멈춘 주문도 방금 진행된 것처럼 보인다. 마지막 수신 시각과 마지막 상태 변경 시각은 따로 기록한다. 복제본에서 조회한다면 접수 직후 행이 보이지 않는
 경우도 고려한다. 이 예제에서는 접수 직후 조회는 쓰기를 반영한 원본으로 보낸다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [AWS · 재시도와 멱등 키](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -87,5 +90,6 @@ Cache-Control: no-store
 운영 검증에서는 E3 처리 직후 주문의 복원 이벤트 소비만 멈춘다. 재고가 이미 5개여도 조회는 `COMPENSATING`을 유지해야 한다. 소비를 재개한 뒤 `CANCELED`로 바뀌고, 같은 E4를 다시 보내도
 버전과 갱신 시각이 유지되는지 확인한다. 기한을 넘긴 주문은 마지막 이벤트와 미처리 기록을 조사한다. 조회 코드에서 임의로 취소하면 이후에 도착한 성공 결과와 충돌할 수 있다.
 
+> [!NOTE]
 >
 **근거** [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

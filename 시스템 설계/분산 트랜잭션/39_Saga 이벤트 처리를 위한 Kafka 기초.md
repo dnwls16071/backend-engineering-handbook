@@ -19,6 +19,7 @@ Apache Kafka 4.2에서 일반적인 소비자 그룹 구독을 가정한다. 한
 그룹을 분리한 뒤에는 각자 관심 없는 이벤트도 만난다. 예를 들어 `stock-restore`는 포인트 **성공**을 정상적으로 건너뛸 수 있다. 반면 처음 보는 스키마를 포인트 성공으로 간주하고 넘기면 복원 요청을
 잃을 수 있다. 지원하지 않는 스키마는 원본 위치를 기록해 격리하고, 정상적으로 건너뛴 건과 별도로 집계한다.
 
+> [!NOTE]
 >
 **근거** [Kafka 4.2 · 소비 위치와 그룹](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.2 · 키와 파티션](https://kafka.apache.org/42/getting-started/introduction/)
 
@@ -33,6 +34,7 @@ E3은 `point-results`에, 뒤따르는 복원 E4는 `stock-results`에 쓴다. �
 파티션 수를 늘리는 작업도 같은 관점에서 본다. 새 레코드가 다른 파티션에 배정될 수 있다면 남아 있는 이전 파티션의 처리와 겹친다. 같은 주문에 허용되는 전이를 검사하고, 순번 공백이 생기면 누락된 이벤트를 조사할
 방법을 준비한다.
 
+> [!NOTE]
 >
 **근거** [Kafka 4.2 · 키와 파티션](https://kafka.apache.org/42/getting-started/introduction/) · [AWS · Saga 코레오그래피](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html)
 
@@ -54,6 +56,7 @@ E3은 `point-results`에, 뒤따르는 복원 E4는 `stock-results`에 쓴다. �
 
 ![오프셋 81, 82를 먼저 처리해도 80이 미완료이면 커밋할 위치는 80이다. 세 건 모두 완료한 뒤 83을 커밋한다.](image/39_partition_progress.png)
 
+> [!NOTE]
 >
 **근거** [Kafka 4.2 · 소비 위치와 그룹](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.2 · 소비자 설정](https://kafka.apache.org/42/configuration/consumer-configs/)
 
@@ -65,5 +68,6 @@ E3은 `point-results`에, 뒤따르는 복원 E4는 `stock-results`에 쓴다. �
 Kafka 트랜잭션으로 출력 레코드와 소비 오프셋을 함께 커밋하는 구성도 가능하다. 이때 중단된 트랜잭션의 출력을 읽지 않으려는 후속 소비자는 `read_committed`를 사용한다. 우리 예제에서 재고는 별도
 MySQL DB에 있다. 재고 커밋 직후 종료됐을 때 다시 실행되는 단위를 [41편](41_재고%20서비스의%20주문%20이벤트%20처리.md)의 DB 트랜잭션으로 좁히는 이유다.
 
+> [!NOTE]
 >
 **근거** [Kafka 4.2 · 전달 보장](https://kafka.apache.org/42/design/design/) · [Kafka 4.2 · 프로듀서 멱등성](https://kafka.apache.org/42/configuration/producer-configs/)

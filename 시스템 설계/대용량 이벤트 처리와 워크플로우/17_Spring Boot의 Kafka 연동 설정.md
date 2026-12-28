@@ -49,8 +49,9 @@ Kafka 레코드의 키와 값은 바이트로 전달된다. 이 예제에서는 
 | 키·값 역직렬화      | 키 `lab-order-01`과 JSON 본문을 각각 문자열로 읽는다.                      | 본문이 이중 인코딩되면 문자열은 읽어도 객체 변환에서 실패할 수 있다.            |
 | `datasource`        | 처리 테이블에 쓰고 조회할 `workflow_app` 계정으로 연결한다.                | Kafka 소비가 끝나도 JDBC 권한이 없으면 Activity가 실패할 수 있다.               |
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Boot 3.5 · Application Properties](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html) · [Kafka 3.9 · Consumer Configs](https://kafka.apache.org/39/configuration/consumer-configs/) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Spring Boot 3.5 · Kafka 구성과 리스너](https://docs.spring.io/spring-boot/3.5/reference/messaging/kafka.html)
+문서** [Spring Boot 3.5 · Application Properties](https://docs.spring.io/spring-boot/3.5/appendix/application-properties/index.html) · [Kafka 3.9 · Consumer Configs](https://kafka.apache.org/39/configuration/consumer-configs/) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Docker Compose · Networking](https://docs.docker.com/compose/how-tos/networking/) · [Spring Boot 3.5 · Kafka 구성과 리스너](https://docs.spring.io/spring-boot/3.5/reference/messaging/kafka.html)
 
 ## 2. 정상 반환과 실패를 오프셋 정책에 연결한다
 
@@ -84,5 +85,6 @@ Temporal에 넘겼다고 판단한 뒤 해당 위치를 진행하도록 다음 �
 
 커밋 위치와 토픽 끝 위치가 같다는 사실은 리스너가 따라잡았다는 뜻이다. 주문 후속 처리까지 끝났는지는 Temporal 실행 상태와 처리 테이블에서 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Kafka 3.3 · Listener Containers](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Spring Kafka 3.3 · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/3.3/kafka/annotation-error-handling.html) · [Kafka 3.9 · Consumer Configs](https://kafka.apache.org/39/configuration/consumer-configs/) · [Kafka 3.9 · 소비 위치와 커밋 위치](https://kafka.apache.org/39/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Temporal · 실행 이력과 재생](https://docs.temporal.io/workflow-execution)
+문서** [Spring Kafka 3.3 · Listener Containers](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Spring Kafka 3.3 · Handling Exceptions](https://docs.spring.io/spring-kafka/reference/3.3/kafka/annotation-error-handling.html) · [Kafka 3.9 · Consumer Configs](https://kafka.apache.org/39/configuration/consumer-configs/) · [Kafka 3.9 · 소비 위치와 커밋 위치](https://kafka.apache.org/39/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Temporal · 실행 이력과 재생](https://docs.temporal.io/workflow-execution)

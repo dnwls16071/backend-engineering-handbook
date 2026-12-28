@@ -29,8 +29,9 @@
 실습에서는 `workflow_lab.order_outbox`만 캡처한다. 주문과 아웃박스를 함께 저장한 뒤 주문 행만 수정해도 `workflow.orders`에 두 번째 접수 이벤트가 생기지 않는 이유다. 주문
 취소와 주소 변경은 구분을 위한 예시이며 실습 스키마에 별도 주소 필드는 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 2. 게시와 소비의 복구 경계를 정한다
 
@@ -56,5 +57,6 @@ Kafka Connect가 레코드를 발행한 직후에 중단됐다고 가정하자. 
 검색 색인은 주문 ID로 같은 문서를 찾아 수정한다. 변경이 역순으로 적용될 수 있는 구조라면 원본의 버전도 확인해야 한다. 반면 실습의 주문 리스너는 `eventId`를 기준으로 이미 시작한 실행인지 판별한다.
 같은 주문에서 나중에 일어난 취소는 접수와 별개의 ID를 가져야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

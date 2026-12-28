@@ -20,8 +20,9 @@
 
 ![시간 초과 후 결과 미상을 유지하며 같은 작업 키로 조회한다. 성공과 업무 거절이 확인되면 각각 확정과 보상으로 진행한다.](image/34_unknown_result.png)
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 
 ## 2. 한 번의 워커 실행에 쓸 시간을 계산한다
 
@@ -54,8 +55,9 @@ return defer(originalCommand, UNKNOWN)
 첫 요청에서 타임아웃이 나면 두 번째는 조회다. 조회에서 결과가 아직 보이지 않을 때만 이 예의 세 번째 시도가 재전송이 될 수 있다. 이때도 재전송이 안전한 근거는 참가자의 작업 키 처리 계약이다. 빈 조회 직후
 원래 요청이 완료될 수 있으므로 빈 응답을 미차감의 증거로 쓰지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 3. 재시도를 끝낸 다음 주문은 어디에 남는가
 
@@ -68,5 +70,6 @@ return defer(originalCommand, UNKNOWN)
 검증할 때는 테스트 참가자가 첫 호출을 커밋하고 응답만 버리게 한다. 다음 조회가 성공하면 전송 1회, 조회 1회, 원장 차감 1건이 기대값이다. 반대로 세 번 모두 결과를 모르면 포인트 단계의 `UNKNOWN`만
 기록되고 재고 복원 호출과 주문 생성 호출은 모두 0회여야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

@@ -47,8 +47,9 @@ YouTube와 같은 동영상 서비스를 설계하는 예시다. 처리량, 서�
 제작자가 공개를 선택했고 기본 화질의 모든 구간이 준비됐다면 그 화질부터 제공한다. 4K 변환에 실패해도 이미 볼 수 있는 영상은 유지한다. 반대로 변환이 모두 끝나도 제작자가 비공개로 바꾼 영상을 자동으로
 공개해서는 안 된다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [Google · 추천 시스템의 단계](https://developers.google.com/machine-learning/recommendation/overview/types)
+문서** [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [Google · 추천 시스템의 단계](https://developers.google.com/machine-learning/recommendation/overview/types)
 
 ## 2. 사전 서명 URL을 이용한 대용량 파일 업로드
 
@@ -85,8 +86,9 @@ Amazon S3에 2,000 MB를 20 MB씩 100개로 나누어 전송한다고 하자. S3
 
 서버가 파일을 직접 받지 않아도 저장 공간에 대한 책임은 남는다. 결합하거나 중단하지 않은 멀티파트 업로드에는 저장된 파트의 비용이 계속 발생한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Amazon S3 · 사전 서명 URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [Amazon S3 · 파트 크기 제한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html) · [Amazon S3 · UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html) · [Amazon S3 · CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
+문서** [Amazon S3 · 사전 서명 URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) · [Amazon S3 · 파트 크기 제한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html) · [Amazon S3 · UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html) · [Amazon S3 · CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html)
 
 ## 3. 중단된 업로드의 재개와 라이브 송출
 
@@ -151,8 +153,9 @@ YouTube Live의 RTMPS 송출은 저지연 방송에 사용할 수 있다. HLS로
 예를 들어 6초 분량이 밀렸는데 복구된 회선의 전송률이 새 영상의 생성률과 같다면 대기량은 줄지 않는다. 로컬 녹화본을 보존한 채 실시간 송출은 새 구간에서 재개하는 방안을 고려한다. 출력 HLS에서 시간축이 바뀌면
 `EXT-X-DISCONTINUITY`로 불연속 경계를 표시한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Amazon S3 · ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html) · [Amazon S3 · UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html) · [Amazon S3 · CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html) · [YouTube Data API · 전송 재개](https://developers.google.com/youtube/data/guides/using_resumable_upload_protocol) · [YouTube Live · 송출 프로토콜](https://developers.google.com/youtube/data/live/guides/ingestion-protocol-comparison) · [YouTube Live · HLS 입력 규격](https://developers.google.com/youtube/data/live/guides/hls-ingestion) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html)
+문서** [Amazon S3 · ListParts](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html) · [Amazon S3 · UploadPart](https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html) · [Amazon S3 · CompleteMultipartUpload](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html) · [YouTube Data API · 전송 재개](https://developers.google.com/youtube/data/guides/using_resumable_upload_protocol) · [YouTube Live · 송출 프로토콜](https://developers.google.com/youtube/data/live/guides/ingestion-protocol-comparison) · [YouTube Live · HLS 입력 규격](https://developers.google.com/youtube/data/live/guides/hls-ingestion) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html)
 
 ## 4. 코덱과 GOP를 고려한 병렬 인코딩
 
@@ -197,8 +200,9 @@ GOP(Group of Pictures)는 프레임 간 참조 관계를 고려해 묶은 영상
 
 예를 들어 4K의 8~9분 구간에만 오류가 있다면 해당 작업을 다시 실행한다. 이 구간이 빠진 4K 목록을 먼저 공개하면 처음 8분 동안 정상적으로 보이던 영상이 특정 시점에서만 멈출 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Netflix · 병렬 인코딩과 검증](https://netflixtechblog.com/high-quality-video-encoding-at-scale-d159db052746) · [Google Cloud · 인코딩 설정](https://docs.cloud.google.com/transcoder/docs/reference/rest/v1/JobConfig) · [YouTube Live · 송출 프로토콜](https://developers.google.com/youtube/data/live/guides/ingestion-protocol-comparison) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html)
+문서** [Netflix · 병렬 인코딩과 검증](https://netflixtechblog.com/high-quality-video-encoding-at-scale-d159db052746) · [Google Cloud · 인코딩 설정](https://docs.cloud.google.com/transcoder/docs/reference/rest/v1/JobConfig) · [YouTube Live · 송출 프로토콜](https://developers.google.com/youtube/data/live/guides/ingestion-protocol-comparison) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html)
 
 ## 5. 병렬 처리량과 스팟 인스턴스의 장애 격리
 
@@ -258,8 +262,9 @@ WHERE task_id = :task_id
 기본 화질과 고화질의 대기열을 분리하고 기본 화질에는 안정적으로 사용할 처리 용량을 확보한다. 동일한 입력 오류가 반복되는 작업은 별도 큐로 옮겨 원인을 확인한다. 손상된 영상 하나가 새 영상의 기본 화질 변환까지
 지연시키는 일을 줄일 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Netflix · 병렬 인코딩과 검증](https://netflixtechblog.com/high-quality-video-encoding-at-scale-d159db052746) · [Amazon EC2 · 스팟 중단 알림](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html) · [Amazon SQS · 메시지 중복 전달](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html) · [Amazon SQS · 실패 메시지 격리](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+문서** [Netflix · 병렬 인코딩과 검증](https://netflixtechblog.com/high-quality-video-encoding-at-scale-d159db052746) · [Amazon EC2 · 스팟 중단 알림](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-instance-termination-notices.html) · [Amazon SQS · 메시지 중복 전달](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html) · [Amazon SQS · 실패 메시지 격리](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
 ## 6. 계층형 저장소와 멀티 CDN의 비용
 
@@ -314,8 +319,9 @@ HLS Content Steering을 지원하는 플레이어에는 여러 전송 경로를 
 
 주요 지역에서 일부 요청부터 전환한다. 재생 오류율, 첫 바이트 도착 시간, 원본 요청 수가 안정되면 비중을 높인다. 공통 원본까지 중단한 상황은 CDN 한 곳만 중단한 상황과 별도로 시험한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html) · [Google Cloud · 인코딩 설정](https://docs.cloud.google.com/transcoder/docs/reference/rest/v1/JobConfig) · [Amazon S3 · 보관 객체 복원](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html) · [Amazon S3 · 최소 보관 기간](https://aws.amazon.com/s3/faqs/) · [Apple · HLS Content Steering](https://developer.apple.com/streaming/HLSContentSteeringSpecification.pdf) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
+문서** [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html) · [Google Cloud · 인코딩 설정](https://docs.cloud.google.com/transcoder/docs/reference/rest/v1/JobConfig) · [Amazon S3 · 보관 객체 복원](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html) · [Amazon S3 · 최소 보관 기간](https://aws.amazon.com/s3/faqs/) · [Apple · HLS Content Steering](https://developer.apple.com/streaming/HLSContentSteeringSpecification.pdf) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
 
 ## 7. 예측 버퍼링과 라이브 재생 지연 제어
 
@@ -366,8 +372,9 @@ HLS Content Steering을 지원하는 플레이어에는 여러 전송 경로를 
 
 오류를 재현할 때는 원본에서 새 조각이 준비된 시각, 엣지에서 처음 조회에 성공한 시각, 플레이어가 해당 조각을 받은 시각을 비교한다. 새 재생 목록이 늦게 갱신되는 문제와 영상 전송이 느린 문제를 구분할 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [DASH-IF · 버퍼 관리](https://dashif.org/dash.js/pages/usage/buffer-management.html) · [DASH-IF · ABR 알고리즘](https://dashif.org/dash.js/pages/usage/abr/settings.html) · [DASH-IF · 라이브 지연 제어](https://dashif.org/dash.js/pages/usage/low-latency.html) · [MDN · 재생 버퍼 범위](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/buffered) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [Cloudflare · 동시 요청 병합](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
+문서** [DASH-IF · 버퍼 관리](https://dashif.org/dash.js/pages/usage/buffer-management.html) · [DASH-IF · ABR 알고리즘](https://dashif.org/dash.js/pages/usage/abr/settings.html) · [DASH-IF · 라이브 지연 제어](https://dashif.org/dash.js/pages/usage/low-latency.html) · [MDN · 재생 버퍼 범위](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/buffered) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html) · [Cloudflare · 동시 요청 병합](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) · [Cloudflare · 계층형 캐시](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
 
 ## 8. 투 타워 모델과 근사 최근접 이웃 검색을 이용한 추천
 
@@ -429,8 +436,9 @@ Recall@100 = 두 검색의 상위 100개에 공통으로 포함된 영상 수 ÷
 
 추천 결과에 새 영상이 없다면 색인에 등록됐는지, 후보 500개 안에 들었는지, 필터가 제외했는지, 최종 순위에서 밀렸는지 차례로 확인한다. 후보 생성 단계에서 빠진 영상은 순위 모델을 바꿔도 나타나지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Google Cloud · 투 타워와 ANN](https://docs.cloud.google.com/architecture/implement-two-tower-retrieval-large-scale-candidate-generation) · [Google · 추천 시스템의 단계](https://developers.google.com/machine-learning/recommendation/overview/types) · [Google · 후보 점수 계산](https://developers.google.com/machine-learning/recommendation/dnn/scoring) · [Google · 재정렬과 다양성](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking)
+문서** [Google Cloud · 투 타워와 ANN](https://docs.cloud.google.com/architecture/implement-two-tower-retrieval-large-scale-candidate-generation) · [Google · 추천 시스템의 단계](https://developers.google.com/machine-learning/recommendation/overview/types) · [Google · 후보 점수 계산](https://developers.google.com/machine-learning/recommendation/dnn/scoring) · [Google · 재정렬과 다양성](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking)
 
 ## 9. 콜드 스타트와 추천 다양성, A/B 테스트
 
@@ -498,5 +506,6 @@ Recall@100 = 두 검색의 상위 100개에 공통으로 포함된 영상 수 ÷
 제작자에게는 원본 저장 여부와 화질별 준비 상태를 보여 준다. 시청자에게는 현재 접근할 수 있고 검증을 마친 화질만 제공한다. 추천 갱신이 지연돼도 이미 공개한 영상은 직접 재생할 수 있게 하고, 공개를 취소하면
 추천 색인이 갱신되기 전에도 접근 제한을 적용한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Google Cloud · 투 타워와 ANN](https://docs.cloud.google.com/architecture/implement-two-tower-retrieval-large-scale-candidate-generation) · [Google · 재정렬과 다양성](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking) · [Google · 후보 점수 계산](https://developers.google.com/machine-learning/recommendation/dnn/scoring) · [Firebase · A/B 테스트](https://firebase.google.com/docs/ab-testing/ab-concepts) · [Microsoft Research · 실험 데이터 품질](https://www.microsoft.com/en-us/research/articles/data-quality-fundamental-building-blocks-for-trustworthy-a-b-testing-analysis/) · [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html) · [Amazon SQS · 메시지 중복 전달](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html)
+문서** [Google Cloud · 투 타워와 ANN](https://docs.cloud.google.com/architecture/implement-two-tower-retrieval-large-scale-candidate-generation) · [Google · 재정렬과 다양성](https://developers.google.com/machine-learning/recommendation/dnn/re-ranking) · [Google · 후보 점수 계산](https://developers.google.com/machine-learning/recommendation/dnn/scoring) · [Firebase · A/B 테스트](https://firebase.google.com/docs/ab-testing/ab-concepts) · [Microsoft Research · 실험 데이터 품질](https://www.microsoft.com/en-us/research/articles/data-quality-fundamental-building-blocks-for-trustworthy-a-b-testing-analysis/) · [AWS · 주문형 동영상 처리](https://docs.aws.amazon.com/solutions/latest/video-on-demand-on-aws/solution-overview.html) · [Amazon SQS · 메시지 중복 전달](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html) · [RFC 8216 · HLS](https://www.rfc-editor.org/rfc/rfc8216.html)

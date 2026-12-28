@@ -43,8 +43,9 @@ Debezium 3.6의 MySQL 커넥터가 전역 읽기 잠금을 사용할 수 있고,
 예를 들어 `orders`의 상태가 `ACCEPTED`에서 `CANCELLED`로 바뀌면 일반 CDC 소비자는 두 상태를 비교해 취소 전이를 판별할 수 있다. `source`에서는 어느 테이블의 어느 바이너리 로그
 위치에서 온 변경인지 확인한다. 스냅샷으로 이미 취소된 주문을 처음 읽었다면 취소 시점의 변경을 관찰한 것은 아니다.
 
+> [!NOTE]
 > **공식
-> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [MySQL 8.4 · 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html)
+문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [MySQL 8.4 · 일관된 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html)
 
 ## 2. 업무 리스너의 입력 계약을 결정한다
 
@@ -78,5 +79,6 @@ Debezium 3.6의 MySQL 커넥터가 전역 읽기 잠금을 사용할 수 있고,
 **헤더에 있는 ID가 본문에도 필요하다.** 이 리스너는 값만 문자열로 받기 때문에 접수 트랜잭션에서 `id`와 같은 UUID를 `payload.eventId`에도 넣는다. `type`도 본문에 명시한다. 소비한
 값의 최상위에 `before`와 `after`가 보이면 변환 대상과 토픽을 확인한다. JSON 객체가 따옴표로 감싼 문자열로 들어오면 JSON 확장 옵션과 값 변환기 설정을 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Spring Kafka 3.3 · 리스너](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)
+문서** [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Spring Kafka 3.3 · 리스너](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)

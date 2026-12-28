@@ -106,5 +106,6 @@ record DocumentationOrderResponse(long id, String status) {}
 `include::{snippets}/orders/get/response-fields.adoc[]`로 응답 필드 표를 포함할 수 있다. 중요한 성공과 오류 응답은 각각 테스트로
 실행한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Java 17 LocalDate.plusMonths](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html#plusMonths(long)) · [Spring REST Docs의 요청·응답 필드 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/request-response-payloads.html) · [Spring Boot의 웹 계층 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring REST Docs의 경로 변수 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/path-parameters.html) · [생성한 스니펫 사용하기](https://docs.spring.io/spring-restdocs/tutorial/getting-started/index.html)
+문서** [Java 17 LocalDate.plusMonths](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html#plusMonths(long)) · [Spring REST Docs의 요청·응답 필드 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/request-response-payloads.html) · [Spring Boot의 웹 계층 테스트](https://docs.spring.io/spring-boot/3.5/reference/testing/spring-boot-applications.html) · [Spring REST Docs의 경로 변수 문서화](https://docs.spring.io/spring-restdocs/reference/documenting-your-api/path-parameters.html) · [생성한 스니펫 사용하기](https://docs.spring.io/spring-restdocs/tutorial/getting-started/index.html)

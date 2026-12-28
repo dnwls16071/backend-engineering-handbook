@@ -47,6 +47,7 @@ LIMIT 21;
   수를 위한 정확한 전체 집계도 별도 비용이므로 다음 페이지 여부만 필요한 API는 한 건을 더 읽는 방식으로
   충분하다.
 
+> [!NOTE]
 > **공식 문서** [PostgreSQL `LIMIT`과 `OFFSET`](https://www.postgresql.org/docs/18/queries-limit.html) · [PostgreSQL `LIMIT`과
 > `OFFSET`의 처리 비용](https://www.postgresql.org/docs/18/queries-limit.html) · [PostgreSQL
 >

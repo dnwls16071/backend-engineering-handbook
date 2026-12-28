@@ -23,8 +23,9 @@ PostgreSQL의 기본 `READ COMMITTED`에서 일반 조회는 문장 시작 시�
 
 3단계의 기대값은 PostgreSQL 기본 설정에서 4, InnoDB 기본 설정에서 3이다. 4단계에서는 양쪽 모두 4다. 격리 수준을 애플리케이션에서 변경했거나 잠금 읽기를 사용하면 비교 조건이 달라진다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 · 격리 수준](https://www.postgresql.org/docs/18/transaction-iso.html) · [MySQL 8.4 · InnoDB 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [MySQL 8.4 · SQL별 InnoDB 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
+문서** [PostgreSQL 18 · 격리 수준](https://www.postgresql.org/docs/18/transaction-iso.html) · [MySQL 8.4 · InnoDB 격리 수준](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html) · [MySQL 8.4 · SQL별 InnoDB 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
 
 ## 2. 팔로우 변경 성공을 엔진별로 검증한다
 
@@ -52,8 +53,9 @@ ON DUPLICATE KEY UPDATE created_at = created_at;
 MySQL 예제는 같은 복합 기본 키와 기본 생성 시각을 둔 테이블을 가정한다. 값이 그대로인 중복 요청을 커넥터가 1로 보고하면 `affectedRows == 1` 분기에서 카운터를 잘못 올린다. 대안으로 신규
 관계는 일반 INSERT 성공 경로에서만 집계하고, 중복 키 오류가 해당 관계의 중복인지 확인한 뒤 기존 상태를 반환하는 구현을 시험한다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [MySQL 8.4 · 중복 키 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html)
+문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [MySQL 8.4 · 중복 키 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · 행 잠금](https://www.postgresql.org/docs/18/explicit-locking.html)
 
 ## 3. 같은 팔로우 부하에서 계획과 정합성을 비교한다
 
@@ -68,5 +70,6 @@ MySQL 예제는 같은 복합 기본 키와 기본 생성 시각을 둔 테이�
 첫 회차에는 쓰기 대상을 여러 계정으로 나눈다. 두 번째는 같은 초기 데이터에서 새 관계를 한 인기 계정에 집중시킨다. 목록 조회의 실제 스캔 행 수, 갱신 지연의 p95, 잠금 대기와 카운터 불일치 수를 나란히
 기록한다. 두 엔진 모두 특정 카운터 행에서 대기가 늘어난다면 그 행을 동기로 갱신해야 하는지부터 검토한다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 · 복합 인덱스](https://www.postgresql.org/docs/18/indexes-multicolumn.html) · [PostgreSQL 18 · 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [MySQL 8.4 · EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL 8.4 · 잠금 대기](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-lock-waits-table.html) · [PostgreSQL 18 · 활동 통계](https://www.postgresql.org/docs/18/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW) · [Spring Boot 3.5 · Testcontainers](https://docs.spring.io/spring-boot/3.5/reference/testing/testcontainers.html)
+문서** [PostgreSQL 18 · 복합 인덱스](https://www.postgresql.org/docs/18/indexes-multicolumn.html) · [PostgreSQL 18 · 실행 계획](https://www.postgresql.org/docs/18/using-explain.html) · [MySQL 8.4 · EXPLAIN](https://dev.mysql.com/doc/refman/8.4/en/explain.html) · [MySQL 8.4 · 잠금 대기](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-lock-waits-table.html) · [PostgreSQL 18 · 활동 통계](https://www.postgresql.org/docs/18/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW) · [Spring Boot 3.5 · Testcontainers](https://docs.spring.io/spring-boot/3.5/reference/testing/testcontainers.html)

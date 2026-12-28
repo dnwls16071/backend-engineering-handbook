@@ -118,5 +118,6 @@ Classicist 스타일은 제어하기 쉬운 실제 협력 객체와 함께 실�
 외부 발송처럼 호출 자체가 계약이면 호출을 확인하고, 주문 합계처럼 결과 값으로 충분한 규칙은 공개 결과를 단언한다. 호출 순서나 내부 헬퍼 사용을 고정하기 전에 그 순서나 협력이 업무에서 요구되는지
 확인한다. [Martin Fowler의 Classical and Mockist Testing](https://martinfowler.com/articles/mocksArentStubs.html#ClassicalAndMockistTesting)
 
+> [!NOTE]
 > **공식
-> 문서** [Mockito의 BDDMockito API](https://github.com/mockito/mockito/blob/v5.20.0/mockito-core/src/main/java/org/mockito/BDDMockito.java) · [MockitoExtension](https://github.com/mockito/mockito/blob/v5.20.0/mockito-extensions/mockito-junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java) · [Mockito InjectMocks](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/InjectMocks.java) · [Mockito Spy](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/Spy.java)
+문서** [Mockito의 BDDMockito API](https://github.com/mockito/mockito/blob/v5.20.0/mockito-core/src/main/java/org/mockito/BDDMockito.java) · [MockitoExtension](https://github.com/mockito/mockito/blob/v5.20.0/mockito-extensions/mockito-junit-jupiter/src/main/java/org/mockito/junit/jupiter/MockitoExtension.java) · [Mockito InjectMocks](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/InjectMocks.java) · [Mockito Spy](https://raw.githubusercontent.com/mockito/mockito/v5.20.0/mockito-core/src/main/java/org/mockito/Spy.java)

@@ -40,8 +40,9 @@ Content-Type: application/json
 {"orderId":"O17","status":"PENDING","statusUrl":"/orders/O17"}
 ```
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 2. 한 주문 번호로 서로 다른 진행 경로를 읽는다
 
@@ -62,8 +63,9 @@ Content-Type: application/json
 이 응답은 취소를 위해 남은 작업이 있다는 뜻이다. 재고 서비스가 이미 복원했어도 조정자가 확인하기 전까지는 보상 중으로 보인다. 고객 화면에서는 ‘재고 복원 중’으로 안내하고 새 주문을 자동 발행하지 않는다. 복원
 완료를 알리는 더 높은 버전의 응답을 본 화면은 늦게 도착한 버전 8로 돌아가지 않도록 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+문서** [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
 ## 3. 요청 순서를 뒤집어 접수 계약을 검증한다
 
@@ -74,4 +76,5 @@ Content-Type: application/json
 
 접수 키를 조기에 지우면 오래된 고객 요청을 새 주문으로 해석할 수 있다. 예상 재전송 기간과 장기 미결 주문을 고려해 보존 기간을 정하고, 보존을 끝낸 키를 다시 받았을 때의 처리 범위를 고객과 합의한다.
 
+> [!NOTE]
 > **공식 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

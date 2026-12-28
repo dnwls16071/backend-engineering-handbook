@@ -36,8 +36,9 @@ Saga에서 중간 결과가 다른 거래에 보인다는 뜻이다.
 이런 영향을 줄이려면 진행 중인 주문에서 허용할 동작을 명시한다. 예를 들어 포인트 확인 중에는 배송을 시작하지 않고, 고객이 취소를 요청하면 같은 주문의 진행 기록에 취소 의사를 남긴다. 조정자가 뒤늦게 포인트
 성공을 확인하면 배송 대신 환급을 선택할 수 있다. 이미 택배사에 넘긴 물건은 재고 숫자만 늘려서는 돌려받을 수 없으므로 출고 시점을 정하는 일도 보상 설계의 일부다.
 
+> [!NOTE]
 > **공식
-> 문서** [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
+문서** [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
 
 ## 2. API 클라이언트와 복구 가능한 조정자
 
@@ -75,8 +76,9 @@ Saga에서 중간 결과가 다른 거래에 보인다는 뜻이다.
 이 조건은 조정자 내부에서 같은 결정을 두 번 저장하는 일을 막는다. A가 이미 보낸 명령의 응답을 받지 못해 같은 명령을 다시 보내는 일까지 막지는 못한다. 그래서 재고 서비스에서도 원래 차감과 복원 ID를 함께
 확인한다. 조정자의 진행 기록과 참가자의 처리 기록은 서로 다른 장애를 다룬다.
 
+> [!NOTE]
 > **공식
-> 문서** [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [업무 상태와 후속 명령 기록](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [업무 상태와 후속 명령 기록](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 3. 실패 시 기대 상태
 
@@ -91,5 +93,6 @@ Saga에서 중간 결과가 다른 거래에 보인다는 뜻이다.
 복구를 자동화할 때는 원격 호출 실패를 한 종류로 세지 않는다. 잘못된 상품 번호는 같은 내용을 다시 보내도 바뀌지 않는다. 연결 실패는 같은 단계 ID로 다시 시도할 이유가 있다. 요청을 받았지만 결과만 보이지
 않는다면 원격 원장 확인이 먼저다. 특히 복원 대상인 원래 차감을 찾지 못했을 때는 임의로 한 개를 더하지 않는다. 원래 차감의 식별자, 복원 시도 기록, 현재 주문 단계를 함께 보존하고 조사한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)
+문서** [Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Saga의 순방향·보상 복구](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-patterns.html)

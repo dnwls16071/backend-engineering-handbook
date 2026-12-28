@@ -17,8 +17,9 @@ PostgreSQL 18에서는 같은 트랜잭션 블록의 변경이 함께 커밋되�
 
 Relay를 멈춘 상태에서 Outbox 삽입만 실패시켜 본다. 전체 트랜잭션을 롤백했다면 다른 세션에서 세 테이블 모두 해당 지급의 행이 0건이다. 이때는 접수 번호를 성공 응답으로 보내지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 2. 호출자 범위의 키와 요청 내용을 함께 검사한다
 
@@ -40,8 +41,9 @@ ALTER TABLE payout_request
 예를 들어 두 세션이 각각 `po_123`과 `po_124`를 후보 번호로 준비한다. `po_123`을 먼저 삽입한 세션이 커밋하면 나머지 쪽의 `RETURNING` 결과는 비어 있다. 이때 후보 번호
 `po_124`를 응답하면 고객은 존재하지 않는 지급을 조회하게 된다. 반드시 M1과 K1으로 저장된 번호를 다시 읽는다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 유일성 제약](https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS) · [PostgreSQL 18 INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict)
+문서** [PostgreSQL 18 유일성 제약](https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS) · [PostgreSQL 18 INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict)
 
 ## 3. 두 접수를 동시에 보내 제약을 확인한다
 
@@ -50,5 +52,6 @@ ALTER TABLE payout_request
 두 번째 요청의 금액을 12345679로 바꾸면 응답은 `409`이고 DB에는 12345678이 남아야 한다. 이어서 다른 가맹점 M2가 K1을 보내면 별도 지급을 접수한다. M1과 M2를 구분하는 값은 인증된
 호출자 정보에서 얻는다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 유일성 검사](https://www.postgresql.org/docs/18/index-unique-checks.html) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [PostgreSQL 18 유일성 검사](https://www.postgresql.org/docs/18/index-unique-checks.html) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

@@ -24,8 +24,9 @@ OpenAPI 3.1.1에 선점, 결제 접수, 결과 조회의 응답을 각각 정의
 발급 시각이 20:00:00이고 만료 시각이 20:05:00일 때 20:04:50에 새로 고침했다면 남은 시간은 약 10초다. 화면을 다시 열었다고 5분을 새로 시작하지 않는다. 기기 시각이 틀릴 수 있으므로 남은
 시간은 안내용으로 쓰고 기한 도달 시 서버 결과를 다시 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [OpenAPI Generator · TypeScript Fetch](https://openapi-generator.tech/docs/generators/typescript-fetch/) · [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)
+문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [OpenAPI Generator · TypeScript Fetch](https://openapi-generator.tech/docs/generators/typescript-fetch/) · [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3)
 
 ## 2. 재시도와 에러를 상태별로 처리한다
 
@@ -41,8 +42,9 @@ OpenAPI 3.1.1에 선점, 결제 접수, 결과 조회의 응답을 각각 정의
 결제 접수 후 화면의 선점 타이머가 0이 되더라도 P1의 승인 여부는 아직 알 수 없다. P1 조회를 계속하고 장시간 응답이 없으면 ‘결제 내역에서 다시 확인’ 경로를 제공한다. 새 결제 키를 발급해 자동으로 다시
 결제하지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [RFC 6585 · 429](https://www.rfc-editor.org/rfc/rfc6585.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
+문서** [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [RFC 6585 · 429](https://www.rfc-editor.org/rfc/rfc6585.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)
 
 ## 3. 화면에서도 경합을 재현한다
 
@@ -60,8 +62,9 @@ OpenAPI 3.1.1에 선점, 결제 접수, 결과 조회의 응답을 각각 정의
 계약 변경 후에는 생성 코드를 다시 만들고 실제 응답 예시로 화면 테스트를 실행한다. 예를 들어 `CONFIRMED`에서 `orderId`가 누락된 응답을 주입했을 때 빈 영수증을 만들지 않고 결과 재확인으로
 연결되는지 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [OpenAPI Generator · TypeScript Fetch](https://openapi-generator.tech/docs/generators/typescript-fetch/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [OpenAPI Generator · TypeScript Fetch](https://openapi-generator.tech/docs/generators/typescript-fetch/) · [PostgreSQL 18 · Row-Level Locks](https://www.postgresql.org/docs/18/explicit-locking.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 4. 로컬 실습 결과
 
@@ -142,5 +145,6 @@ Nginx reduced-limit test: POST [403, 403, 429], GET 200
 Redis offline: seats=48, hold HTTP 503, DB reads=4, rejected before DB=6
 ```
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Desktop 리소스](https://docs.docker.com/desktop/settings-and-maintenance/settings/#vm-resources) · [Grafana k6 하드웨어 고려 사항](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/#hardware-considerations) · [Grafana k6 · HTTP Metrics](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/#http-specific-built-in-metrics) · [Grafana k6 · Dropped Iterations](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [Docker Desktop 리소스](https://docs.docker.com/desktop/settings-and-maintenance/settings/#vm-resources) · [Grafana k6 하드웨어 고려 사항](https://grafana.com/docs/k6/latest/testing-guides/running-large-tests/#hardware-considerations) · [Grafana k6 · HTTP Metrics](https://grafana.com/docs/k6/latest/using-k6/metrics/reference/#http-specific-built-in-metrics) · [Grafana k6 · Dropped Iterations](https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/) · [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)

@@ -42,8 +42,9 @@ Cloud LoadBalancer가 필요하다. 예제의 외부 주소 `/mobile/orders/**`�
 인스턴스 B1을 내리고 B3을 올리는 동안에는 등록 목록과 실제 요청 대상이 잠시 다를 수 있다. 요청 ID로 게이트웨이가 고른 라우트, 대상 인스턴스와 그 인스턴스의 수신 로그를 대조한다. 모바일 BFF에 요청이
 오지도 않았다면 결제 DB부터 조사할 이유가 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microservices.io · API Gateway](https://microservices.io/patterns/apigateway.html) · [Sam Newman · Backends for Frontends](https://samnewman.io/patterns/architectural/bff/) · [Spring Cloud Gateway · DiscoveryClient 라우트](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway · LoadBalancer 필터](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Microsoft · Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation)
+문서** [Microservices.io · API Gateway](https://microservices.io/patterns/apigateway.html) · [Sam Newman · Backends for Frontends](https://samnewman.io/patterns/architectural/bff/) · [Spring Cloud Gateway · DiscoveryClient 라우트](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/the-discoveryclient-route-definition-locator.html) · [Spring Cloud Gateway · LoadBalancer 필터](https://docs.spring.io/spring-cloud-gateway/reference/spring-cloud-gateway-server-webflux/global-filters.html) · [Microsoft · Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation)
 
 ## 2. 주문 상세에서 실패를 다루는 방식
 
@@ -78,5 +79,6 @@ Cloud LoadBalancer가 필요하다. 예제의 외부 주소 `/mobile/orders/**`�
 
 결제 금액이 필수인 영수증 발급 화면은 같은 방식으로 일부 결과만 내보낼 수 없다. 화면마다 필수 필드와 누락 가능한 필드, 권한 거절과 일시 오류의 표현을 계약에 명시한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Sam Newman · Backends for Frontends](https://samnewman.io/patterns/architectural/bff/) · [gRPC · Deadlines](https://grpc.io/docs/guides/deadlines/) · [Microsoft · Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation)
+문서** [Sam Newman · Backends for Frontends](https://samnewman.io/patterns/architectural/bff/) · [gRPC · Deadlines](https://grpc.io/docs/guides/deadlines/) · [Microsoft · Gateway Aggregation](https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation)

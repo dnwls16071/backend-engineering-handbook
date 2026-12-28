@@ -13,8 +13,9 @@
 예를 들어 K1으로 최초 응답 `{"payout_id":"po_123","status":"ACCEPTED"}`를 저장했다. 하루 뒤 지급이 완료된 상태에서 같은 본문을 재전송해도 이 API는 보관 중인 최초 응답을
 돌려준다. 최신 상태는 `GET /payouts/po_123`으로 읽는다. 키가 만료된 뒤에도 재전송할 가능성이 있으면 가맹점 원장에 저장한 지급 번호로 먼저 조회한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Stripe 멱등 요청](https://docs.stripe.com/api/idempotent_requests) · [HTTP 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict)
+문서** [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Stripe 멱등 요청](https://docs.stripe.com/api/idempotent_requests) · [HTTP 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict)
 
 ## 2. 동시 요청의 승자는 고유 제약으로 정한다
 
@@ -32,8 +33,9 @@ PostgreSQL의 `READ COMMITTED`에서는 다른 세션의 충돌 행이 INSERT �
 
 반대로 A가 롤백하면 B가 삽입에 성공할 수 있다. 실제 삽입 결과로 생성 분기를 결정한다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 유일성 제약](https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS) · [PostgreSQL 18 INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)
+문서** [PostgreSQL 18 유일성 제약](https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS) · [PostgreSQL 18 INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)
 
 ## 3. 응답 유실과 서로 다른 요청의 경합을 재현한다
 
@@ -45,5 +47,6 @@ PostgreSQL의 `READ COMMITTED`에서는 다른 세션의 충돌 행이 INSERT �
 두 요청이 **서로 다른 금액으로 동시에 처음 도착**하는 경우에는 특정 클라이언트를 승자로 가정하지 않는다. 202를 받은 입력의 금액만 DB에 남고 다른 요청은 409를 받는지 검사한다. 키가 가리키는 기존 행을
 읽지 못했다면 임의로 새 키를 만들어 송금하지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)
+문서** [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [PostgreSQL 18 READ COMMITTED](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED)

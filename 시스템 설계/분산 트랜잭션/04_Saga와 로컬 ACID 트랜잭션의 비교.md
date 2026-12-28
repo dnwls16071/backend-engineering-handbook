@@ -20,6 +20,7 @@ O18에 보낸 거절 응답까지 사라지지는 않는다.
 
 따라서 ‘마지막 재고가 다른 주문 때문에 잠시 보이지 않아도 되는가’는 고객 정책에 속한다. 품절 알림을 원하는 고객에게 다시 알려 줄 수는 있지만, 거절된 O18을 동의 없이 확정하는 것은 별개의 문제다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · ACID와 서비스 경계](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -41,6 +42,7 @@ Saga를 구성하는 각 서비스도 로컬 ACID 트랜잭션을 사용할 수 
 
 이 조건을 검사할 때는 전체 재고가 원래 값으로 돌아왔는지보다 O17의 차감량과 복원량을 비교한다. 복원 직후 O18이 구매에 성공하면 전체 재고는 다시 0개다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · ACID와 서비스 경계](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -55,5 +57,6 @@ Saga에서는 재고 커밋 뒤 주문 서비스에 성공을 알리기 전에 �
 한 DB에서 짧게 끝낼 수 있는 작업을 여러 커밋으로 나누면 O18에 노출되는 중간 상태, 결과 확인, 보상, 대사까지 설계할 일이 늘어난다. 서비스의 데이터 소유권을 분리해서 얻는 이점이 그 비용을 감당할 만한지
 먼저 따져야 한다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · Saga 적용 조건](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)

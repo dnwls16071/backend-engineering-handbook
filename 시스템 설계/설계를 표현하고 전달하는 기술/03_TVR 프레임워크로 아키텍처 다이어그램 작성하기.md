@@ -20,6 +20,7 @@ TVR은 Target, Visualize, Review의 세 단계로 다이어그램을 작성하�
 
 검토 중 “문자 발송 전인데 확정일 수 있나요?”라는 질문이 나오면 어느 단계로 돌아가야 할까? 독자가 예매의 성공 조건을 알아야 한다는 데 모두 동의하면 표현을 고친다. 반면 한 사람은 장애 대응 절차를, 다른 사람은 문자 수신 동의 정책을 원한다면 먼저 독자와 목적을 나눈다.
 
+> [!NOTE]
 > **공식 문서** [TVR 프레임워크 · 작성 단계](https://www.inflearn.com/course/how-i-draw-architect?cid=345960) · [C4 Model · 시스템 컨텍스트 다이어그램](https://c4model.com/diagrams/system-context)
 
 ## 2. Target에서 목적과 독자, 범위를 정한다
@@ -46,6 +47,7 @@ TVR은 Target, Visualize, Review의 세 단계로 다이어그램을 작성하�
 
 그림을 넘겨줄 때는 이 내용을 한 문장으로 줄일 수 있다. “이 그림은 당직 개발자가 A12 예매의 문자 미수신 문의를 받았을 때 예매 확정 여부와 문자 발송 상태를 구분하는 데 쓴다.”
 
+> [!NOTE]
 > **공식 문서** [arc42 · 이해관계자와 기대 사항](https://docs.arc42.org/section-1/) · [arc42 · 시스템 범위와 외부 인터페이스](https://docs.arc42.org/section-3/)
 
 ## 3. Visualize의 첫 단계에서 그릴 정보를 식별한다
@@ -74,6 +76,7 @@ TVR은 Target, Visualize, Review의 세 단계로 다이어그램을 작성하�
 
 여기서 “DB가 워커에 메시지를 보낸다”는 문장을 추가하면 설계가 달라진다. 이 예시에서 일을 찾는 주체는 워커다. 화살표가 **호출을 시작하는 쪽**을 나타낸다면 워커에서 DB로 향한다. 반환되는 작업 데이터의 이동을 보여 주려면 반대 방향의 선에 ‘대기 작업 반환’이라고 따로 적는다.
 
+> [!NOTE]
 > **공식 문서** [C4 Model · 요소와 관계 표기](https://c4model.com/diagrams/notation) · [Microservices.io · 트랜잭셔널 아웃박스](https://microservices.io/patterns/data/transactional-outbox.html)
 
 ## 4. Visualize의 다음 단계에서 구조와 실행 순서를 그린다
@@ -97,6 +100,7 @@ TVR은 Target, Visualize, Review의 세 단계로 다이어그램을 작성하�
 
 두 경로에 일련번호를 연속으로 붙이면 구현에서 보장하지 않는 선후 관계까지 생긴다. 순서를 반드시 지켜야 하는 사건만 연결하고, 두 경로의 공통 선행 조건은 같은 기준선으로 표시한다.
 
+> [!NOTE]
 > **공식 문서** [C4 Model · 동적 다이어그램](https://c4model.com/diagrams/dynamic) · [arc42 · 런타임 시나리오](https://docs.arc42.org/section-6/)
 
 ## 5. Review에서 독자의 판단으로 그림을 검증한다
@@ -135,6 +139,7 @@ TVR은 Target, Visualize, Review의 세 단계로 다이어그램을 작성하�
 
 결과물에서 ‘API가 문자 업체를 호출한다’거나 ‘업체 접수 완료 후 예매 확정’이라는 선이 생기면 입력과 대조해 삭제한다. 반대로 ‘업체 요청이 중복되면 어떻게 처리하는가?’라는 질문은 검토 목록에 남긴다.
 
+> [!NOTE]
 > **공식 문서** [C4 Model · 다이어그램 검토 목록](https://c4model.com/diagrams/checklist) · [arc42 · 예외 시나리오](https://docs.arc42.org/section-6/) · [Microservices.io · 중복 발행 가능성](https://microservices.io/patterns/data/transactional-outbox.html)
 
 ## 6. TVR Quick과 Full을 상황에 맞게 적용한다
@@ -158,4 +163,5 @@ Full로 남길 때는 검토 결과를 결정 기록으로 연결한다. 운영 
 | 검증할 증거 | R17의 확정 기록, N17의 처리 이력, 업체 요청 식별자와 접수 번호를 대조한다. |
 | 다시 검토할 조건 | 발송 업체 변경, 자동 재발송 도입, API 응답 조건 변경 시 관련 경로와 검토 사례를 다시 확인한다. |
 
+> [!NOTE]
 > **공식 문서** [TVR · Quick과 Full](https://www.inflearn.com/course/how-i-draw-architect?cid=345960) · [arc42 · 아키텍처 결정 기록](https://docs.arc42.org/section-9/) · [arc42 · 런타임 시나리오 선정](https://docs.arc42.org/section-6/)

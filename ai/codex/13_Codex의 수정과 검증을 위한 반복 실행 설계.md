@@ -34,6 +34,7 @@
 응답 유실을 재현할 때는 승인 직후 연결이 끊긴 경우와 호출 전에 실패한 경우를 분리하고, 재시도 뒤 승인 건수와 내부 상태 반영 횟수를
 확인한다.
 
+> [!NOTE]
 > **공식 문서** [OpenAI의 Codex 반복 수정 예제](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [OpenAI 하네스 사례](https://openai.com/index/harness-engineering/) · [Codex 장기 작업과
 >
 > `/goal`](https://learn.chatgpt.com/docs/long-running-work) · [Codex 비대화형 실행](https://learn.chatgpt.com/docs/non-interactive-mode) · [OpenAI의 반복 검증 예제](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex) · [OpenAI의 화면 검증 사례](https://openai.com/index/harness-engineering/) · [OpenAI의 종료 조건과 실행 기록](https://developers.openai.com/cookbook/examples/codex/build_iterative_repair_loops_with_codex#generalize-to-a-continuous-loop) · [AWS 멱등 재시도 설계](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

@@ -42,8 +42,9 @@ S7 다섯 개 중 O17이 한 개, O18이 두 개를 예약했다면 가용은 2�
 이 설계에서는 Confirm이 다시 가용 수량을 검사하지 않는다. 다른 주문이 남은 세 개를 모두 가져가 지금 가용 수량이 0이어도 O18은 이미 두 개를 확보했다. 확정에 필요한 조건을 Try에서 확보하지 못한다면
 일부 참가자가 확정한 뒤 뒤늦게 다른 참가자가 재고 부족을 응답할 수 있다. 이 경우에는 TCC만으로 모든 참가자의 확정을 보장하기 어렵다.
 
+> [!NOTE]
 > **공식
-> 문서** [Try·Confirm·Cancel 단계](https://seata.apache.org/docs/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+문서** [Try·Confirm·Cancel 단계](https://seata.apache.org/docs/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 2. 요청 순서 뒤바뀜과 중복 처리
 
@@ -76,6 +77,7 @@ Confirm을 처리한 참가자가 응답 전에 멈추면 조정자는 같은 Co
 구현할 때는 예약과 취소 표시에 같은 유일 키를 사용한다. 둘 다 기록이 없다고 읽었더라도 한쪽만 먼저 행을 만들 수 있다. Try가 먼저 커밋했다면 Cancel은 예약 행을 읽고 실제 수량을 되돌린다.
 Cancel이 먼저 커밋했다면 Try는 차감하지 않는다. 서로 다른 테이블에 검사 결과만 따로 저장하면 두 판단이 동시에 성공할 수 있다.
 
+> [!NOTE]
 > **공식 문서** [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 3. 주문 API, Retry와 Pending 해소
@@ -99,5 +101,6 @@ Confirm을 실행할 방법이 없다. 포인트 쪽은 이미 확정했을 수 
 이 예제에서는 3시를 복구 작업이 결정을 확인할 시각으로 사용한다. 확정이면 Confirm을 재개하고 취소면 해제한다. 조정자 기록을 읽을 수 없으면 예약을 유지하고 운영자에게 알린다. 이 선택은 결정을 어기지 않는
 대신 장애 중 가용 재고가 줄어드는 비용을 낳는다. 오래된 예약 건수와 그 예약이 묶은 수량을 함께 살펴야 하는 이유다.
 
+> [!NOTE]
 > **공식
-> 문서** [Try·Confirm·Cancel 단계](https://seata.apache.org/docs/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)
+문서** [Try·Confirm·Cancel 단계](https://seata.apache.org/docs/user/mode/tcc/) · [Apache Seata · TCC Fence](https://seata.apache.org/blog/seata-tcc-fence/)

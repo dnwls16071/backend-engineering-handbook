@@ -17,8 +17,9 @@ Compose v2 기본 네트워크에서는 같은 프로젝트의 컨테이너가 �
 
 워커 안에서 `127.0.0.1:8545`를 지정하면 워커 자신을 찾는다. 별도 터미널에서 노드를 직접 띄우는 실습과 컨테이너끼리 통신하는 실습의 주소를 구분한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Docker 포트 공개](https://docs.docker.com/engine/network/port-publishing/#publishing-ports) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/)
+문서** [Docker Compose 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Docker 포트 공개](https://docs.docker.com/engine/network/port-publishing/#publishing-ports) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/)
 
 ## 2. 준비 상태와 실습 데이터를 관리한다
 
@@ -31,8 +32,9 @@ PostgreSQL 데이터를 이름 있는 실습 볼륨에 두면 컨테이너를 �
 `eth_chainId`가 `0x7a69`이면 십진수 31337이다. 로컬 체인을 다시 만들면 같은 ID를 사용할 수 있다. 따라서 이전 회차의 테스트 토큰 주소, 알려진 블록 해시와 실습 데이터 식별자도 대조한다.
 예상 체인과 다르면 워커가 지급을 꺼내기 전에 멈추고 설정을 수정한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Compose 시작 순서](https://docs.docker.com/compose/how-tos/startup-order/) · [Ethereum eth_chainId](https://ethereum.org/developers/docs/apis/json-rpc/#eth-chainid) · [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber)
+문서** [Docker Compose 시작 순서](https://docs.docker.com/compose/how-tos/startup-order/) · [Ethereum eth_chainId](https://ethereum.org/developers/docs/apis/json-rpc/#eth-chainid) · [Docker Compose down](https://docs.docker.com/reference/cli/docker/compose/down/) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber)
 
 ## 3. 구성 파일을 준비한 뒤 Worker 장애를 재현한다
 
@@ -49,5 +51,6 @@ docker compose -p stablepay-lab start worker
 위 명령의 `stop worker`와 `start worker` 사이에서 K1으로 한 번 접수한다. 이때 요청은 한 건, 실행 시도는 0건이어야 한다. Relay가 살아 있다면 아웃박스가 이미 발행 완료일 수도
 있다. 워커를 다시 켠 뒤 E1에 연결된 시도가 한 건 생기는지 확인한다. 아웃박스를 미발행 상태로 남기는 시험은 Relay를 따로 멈춰야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Compose · stop](https://docs.docker.com/reference/cli/docker/compose/stop/) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html)
+문서** [Docker Compose · stop](https://docs.docker.com/reference/cli/docker/compose/stop/) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html)

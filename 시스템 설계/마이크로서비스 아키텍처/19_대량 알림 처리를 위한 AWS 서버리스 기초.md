@@ -31,8 +31,9 @@ Spring에서 서비스·저장소를 나누던 판단을 서버리스에서도 �
 예를 들어 캠페인 C9가 대상 42에게 이메일을 한 번 보내는 작업의 `deliveryId`를 `C9:42:email:1`로 정한다. 메시지를 다시 발행해 SQS 메시지 ID가 바뀌어도 이 번호는 유지한다. 고객이
 추가 발송을 요청해 운영자가 승인했다면 `C9:42:email:2`로 새 작업을 만들고 원래 작업 번호를 연결한다. 재시도 횟수와 고객이 요청한 발송 횟수는 따로 센다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Cloud Function의 Lambda 핸들러](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
+문서** [Spring Cloud Function의 Lambda 핸들러](https://docs.spring.io/spring-cloud-function/reference/adapters/aws-intro.html) · [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [Cockburn · Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
 
 ## 2. Lambda, SQS, DLQ, S3, DynamoDB의 역할
 
@@ -64,8 +65,9 @@ A가 작업을 맡았다는 뜻이다. 접수 번호를 기록하기 전에 A가
 지원하면 해당 번호부터 찾는다. 같은 키의 재요청을 중복 처리하지 않는 계약이 있다면 그 유효 기간도 확인한다. 둘 다 지원하지 않으면 자동 재발송은 중복 위험을, 중단은 누락 위험을 갖는다. 이 불확실한 건을 따로
 세는 이유다.
 
+> [!NOTE]
 > **공식
-> 문서** [DynamoDB 조건부 쓰기](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 객체 버전](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
+문서** [DynamoDB 조건부 쓰기](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [S3 객체 버전](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html)
 
 ## 3. 발행에서 실패와 정리까지
 
@@ -102,8 +104,9 @@ SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda�
 
 여기에는 SQS의 `messageId`가 들어간다. 함수 전체가 예외로 종료되면 항목별 성공을 보고하지 못하므로 이미 접수한 m1도 다시 올 수 있다. DLQ에서 되돌릴 때도 현재 발송 상태를 먼저 읽는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [AWS · 발행 대기 기록과 중복 처리](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [Lambda의 SQS 배치](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html) · [SQS DLQ 정책](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html) · [AWS · 발행 대기 기록과 중복 처리](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 4. AWS 계정 없이 검증하고 클라우드로 옮기기
 
@@ -137,5 +140,6 @@ SQS 메시지는 처리 중 가시성 제한 시간 동안 숨겨진다. Lambda�
 10만 건 중 제공자 접수가 99,000건, 영구 거절이 800건, 결과 확인 대기가 150건, 재시도 대기가 50건이라고 하자. 접수율은 99%이고, 영구 거절도 처리가 끝난 건으로 세면 종결률은 99.8%다.
 조사할 150건과 다시 처리할 50건을 구분하면 원본 큐가 비어도 200건의 일이 남아 있음을 알 수 있다. 이 수치만으로 실제 수신자 도착률을 구할 수는 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)
+문서** [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [부분 실패 응답](https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-errorhandling.html)

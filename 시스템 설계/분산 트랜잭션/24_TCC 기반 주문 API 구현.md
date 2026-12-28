@@ -20,6 +20,7 @@ Content-Type: application/json
 이 예에서 상품, 수량, 사용할 포인트가 구매 의도를 구성한다. 본문의 공백이나 JSON 필드 순서가 달라져도 같은 값으로 해석한다. 배송지와 통화가 구매 결과를 바꾸는 서비스라면 그 필드도 비교 대상에 넣는다.
 다른 사람의 키를 알더라도 주문을 읽거나 변경할 수 없도록 상태 조회에도 소유자 확인을 적용한다.
 
+> [!NOTE]
 > **근거** [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 2. 접수 기록과 첫 작업을 원자적으로 남긴다
@@ -79,6 +80,7 @@ DELIMITER ;
 진행 행에는 최초 상태와 함께 두 분기가 아직 확인되지 않았다는 사실을 기록한다. 주문 번호와 역할로 `O17:stock`, `O17:points`를 항상 똑같이 만들 수 있게 했다. 이 예에서는 접수 행과 진행
 행을 함께 보존하며, 재접수 시 기존 진행 상태를 초기화하지 않는다. 보존 기간을 분리한다면 이미 종료한 주문에 진행 행을 새로 생성하지 않도록 완료 이력을 먼저 확인해야 한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
@@ -99,6 +101,7 @@ WHERE r.caller_id = 42 AND r.request_key = 'purchase-17';
 저장된 수량과 달라 `order payload mismatch`로 실패한다. 서비스는 기존 주문을 바꾸지 않고 이 업무 오류에 대해서는 `409 Conflict`와 충돌한 필드 이름을 반환한다. 클라이언트는 이름만
 다른 새 키로 자동 재주문하지 않고 고객이 의도한 수량을 확인한다.
 
+> [!NOTE]
 >
 **근거** [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [RFC 9110 · 409](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict)
 
@@ -117,4 +120,5 @@ Content-Type: application/json
 접수 응답을 잃은 고객은 같은 키로 POST를 다시 보낸다. 이미 O17을 받았다면 `GET /orders/O17`으로 진행 상황을 확인한다. 이 예에서는 결정까지만 저장된 주문도 `PENDING`으로 보여 주고,
 참가자 처리가 모두 끝난 뒤 `COMPLETED` 또는 `CANCELED`를 반환한다. 응답 대기 시간이 끝났다는 이유로 구매 실패 화면을 먼저 보여주면 고객이 새 구매를 시도할 수 있다.
 
+> [!NOTE]
 > **근거** [RFC 9110 · 202](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)

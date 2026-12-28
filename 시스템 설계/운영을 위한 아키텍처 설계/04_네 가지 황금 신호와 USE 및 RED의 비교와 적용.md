@@ -197,6 +197,7 @@ histogram_quantile(
 - 같은 장애의 중복 알림은 묶고, 짧은 변동에는 지속 시간이나 여러 관측 구간을 활용한다. 감지 지연이 커져 필요한 대응을 늦추지 않는지도 확인한다.
 - 불필요한 호출이 반복되면 중요한 알림까지 무시하는 Alert Fatigue가 생긴다. 발생 빈도와 실제 조치 결과를 검토해 조건을 고치거나 제거한다.
 
+> [!NOTE]
 > **공식 문서** [Prometheus의
 >
 > `rate()` 정의](https://prometheus.io/docs/prometheus/latest/querying/functions/#rate) · [Classic Histogram 집계](https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) · [Linux I/O 통계의 가중 시간](https://docs.kernel.org/admin-guide/iostats.html) · [Google SRE Book의 모니터링 원칙](https://sre.google/sre-book/monitoring-distributed-systems/) · [Prometheus의 알림 원칙](https://prometheus.io/docs/practices/alerting/)

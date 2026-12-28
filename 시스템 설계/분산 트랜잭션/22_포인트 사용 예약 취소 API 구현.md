@@ -16,6 +16,7 @@
 보류 해제는 가용액과 보류액의 합을 보존한다. 반품에 따른 반환은 사용한 금액을 다시 적립하므로 그 합이 증가한다. 이 예에서는 반환 ID와 원본 사용 분기 ID를 연결한 별도 거래로 기록한다. 부분 반환이
 가능하다면 같은 반환의 재전송 여부와 누적 반환액이 원래 사용액을 넘지 않는지도 따로 판단해야 한다.
 
+> [!NOTE]
 > **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 2. 예약을 받지 못했어도 취소된 키를 기록한다
@@ -76,6 +77,7 @@ DELIMITER ;
 보류액이 원래 분기의 금액보다 작으면 다른 주문을 포함한 전체 보류 내역을 대조해야 한다. 예를 들어 O17에서 1,000점을 잡았는데 계정 전체 보류가 600점이라면 600점만 돌려주고 성공으로 응답할 근거도,
 부족한 400점을 새로 만들어 낼 근거도 없다. 프로시저는 변경을 롤백하고 확인이 필요한 오류를 반환한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html)
 
@@ -100,6 +102,7 @@ SELECT COUNT(*) AS entries FROM point_usage WHERE account_id = 43;
 O19의 보류 1,000점은 첫 Cancel에서만 반환된다. O20의 늦은 Try도 `CANCELED`를 돌려준다. 계정 43에서 가용 3,000점, 보류 0점, 취소 상태 두 건, 사용 원장 0건이 보여야 한다.
 잔액만 검사하면 늦은 요청을 차단할 취소 표시가 빠져 있어도 발견하지 못한다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -111,4 +114,5 @@ O19의 보류 1,000점은 첫 Cancel에서만 반환된다. O20의 늦은 Try도
 운영자는 해당 Cancel을 보낸 주체와 주문 결정을 먼저 살핀다. 조정자에게 확정 결정이 남아 있으면 잘못 보낸 취소 명령의 출처를 조사한다. 실제 주문 기록이 취소 결정인데 참가자는 확정이라면 두 결정이 갈라진
 이유를 먼저 대조한다. 이 예제에서 어느 경우도 금액을 자동으로 덧셈하는 근거가 되지 않는다.
 
+> [!NOTE]
 > **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)

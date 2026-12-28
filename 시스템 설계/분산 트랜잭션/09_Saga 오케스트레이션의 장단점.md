@@ -19,6 +19,7 @@
 정책 변경도 이 기록을 기준으로 검토한다. 예컨대 5분이 지난 포인트 요청은 자동 차감 재시도 대신 결과 조회로 전환한다는 규칙을 한곳에 둘 수 있다. 이 5분은 예시 운영 기준이다. 그 시각에 참가자의 차감이
 자동으로 취소되는 것은 아니다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
 
@@ -33,6 +34,7 @@
 조정자가 멈추면 참가자 서버가 모두 정상이어도 새 명령이 나가지 않는다. 여러 워커를 두면 한 프로세스의 종료에 대응할 수 있지만 모든 워커가 같은 저장소에서 상태를 읽지 못하는 장애는 남는다. 이 예제는 조정
 기록을 읽을 수 없는 동안 새 결정을 내리지 않고 이미 전송된 명령의 결과를 참가자가 보관하도록 한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -50,6 +52,7 @@
 이 예제에서 A는 갱신이 실패하면 최신 상태를 읽고 이미 생성된 명령을 확인한다. 복원 명령을 하나 더 만들지 않는다. 다만 이 버전 검사는 주문 DB의 변경만 제한한다. 두 워커가 이미 포인트 서비스에 보낸 요청은
 사라지지 않으므로 참가자 쪽에서도 같은 업무 키를 판별한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · 서비스 간 격리와 동시 변경](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga)
 
@@ -60,5 +63,6 @@
 대기가 풀렸다는 증거로 진행 건수만 보면 모든 주문을 취소한 실수도 정상으로 보일 수 있다. 예시의 최초 100건을 따로 추적해 확정·취소·미해결의 합이 100건인지 확인한 뒤, 각 주문의 종료 사유와 참가자 거래도
 맞춘다. 새로운 주문이 동시에 들어오는 환경에서는 전체 큐 길이와 이 100건의 복구율을 구분한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

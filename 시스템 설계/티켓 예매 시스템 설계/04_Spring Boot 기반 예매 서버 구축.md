@@ -36,8 +36,9 @@ var seat = jdbcClient.sql("""
 기본 프록시 방식에서는 같은 객체 안에서 `this.hold()`를 호출하면 해당 메서드의 트랜잭션 프록시를 거치지 않는다. 트랜잭션 없이 잠금 조회만 먼저 끝내면 다음 갱신까지 잠금이 이어지지 않는다. 컨트롤러에서
 서비스 빈을 통해 호출하는 흐름으로 통합 테스트를 실행한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Boot 3.5 · SQL Databases](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html) · [Spring Framework 6.2 · JdbcClient](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/simple/JdbcClient.html) · [Spring Framework 6.2 · StatementSpec](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/simple/JdbcClient.StatementSpec.html) · [Spring Framework 6.2 · MappedQuerySpec](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/simple/JdbcClient.MappedQuerySpec.html) · [Spring Framework · 트랜잭션 프록시](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [Spring Framework 6.2 · Transactional](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/transaction/annotation/Transactional.html) · [Spring Boot 3.5 · Starters](https://docs.spring.io/spring-boot/3.5/reference/using/build-systems.html)
+문서** [Spring Boot 3.5 · SQL Databases](https://docs.spring.io/spring-boot/3.5/reference/data/sql.html) · [Spring Framework 6.2 · JdbcClient](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/simple/JdbcClient.html) · [Spring Framework 6.2 · StatementSpec](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/simple/JdbcClient.StatementSpec.html) · [Spring Framework 6.2 · MappedQuerySpec](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/jdbc/core/simple/JdbcClient.MappedQuerySpec.html) · [Spring Framework · 트랜잭션 프록시](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html) · [Spring Framework 6.2 · Transactional](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/transaction/annotation/Transactional.html) · [Spring Boot 3.5 · Starters](https://docs.spring.io/spring-boot/3.5/reference/using/build-systems.html)
 
 ## 2. Compose 준비 확인과 스키마 변경을 관리한다
 
@@ -61,8 +62,9 @@ services:
 DB가 연결을 받기 시작해도 좌석 테이블과 공연 데이터가 아직 없을 수 있다. 예를 들어 Flyway의 `V1__create_booking.sql`에서 테이블과 제약을 만들고, 로컬 전용 데이터로 E1의
 A01·A02를 넣는다. 마이그레이션 실패와 테스트 데이터 누락을 구분하기 위해 빈 볼륨에서 한 번, 기존 볼륨을 유지한 재기동에서 한 번 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/) · [Spring Boot 3.5 · DB 초기화](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html) · [PostgreSQL 18 · pg_isready](https://www.postgresql.org/docs/18/app-pg-isready.html) · [PostgreSQL 18 · Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)
+문서** [Docker Compose · Startup Order](https://docs.docker.com/compose/how-tos/startup-order/) · [Spring Boot 3.5 · DB 초기화](https://docs.spring.io/spring-boot/3.5/how-to/data-initialization.html) · [PostgreSQL 18 · pg_isready](https://www.postgresql.org/docs/18/app-pg-isready.html) · [PostgreSQL 18 · Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html)
 
 ## 3. 기능을 붙이는 순서를 작게 유지한다
 
@@ -73,5 +75,6 @@ A01·A02를 넣는다. 마이그레이션 실패와 테스트 데이터 누락�
 
 이 네 단계를 통과한 뒤에 결제 워커를 연결한다. 처음부터 외부 호출까지 넣으면 좌석 저장 실패와 결제 응답 지연을 구별하기 어렵다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Boot 3.5 · Testcontainers](https://docs.spring.io/spring-boot/3.5/reference/testing/testcontainers.html) · [PostgreSQL 18 · Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Spring Framework 6.2 · Transactional](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/transaction/annotation/Transactional.html)
+문서** [Spring Boot 3.5 · Testcontainers](https://docs.spring.io/spring-boot/3.5/reference/testing/testcontainers.html) · [PostgreSQL 18 · Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Spring Framework 6.2 · Transactional](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/transaction/annotation/Transactional.html)

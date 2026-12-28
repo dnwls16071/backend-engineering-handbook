@@ -62,6 +62,6 @@ kubectl --context=personal-kubernetes-lab get --raw "$svc"  # 반영 후 같은 
 - 내부 호출에는 ClusterIP로 충분하다. 외부 도메인과 경로별 분기가
   필요해지면 [Gateway API](https://kubernetes.io/docs/concepts/services-networking/gateway/)를 검토한다.
 
-> Context7 · Kubernetes 공식
->
-> 문서 · [셀렉터의 AND 조건](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [이름 있는 포트](https://kubernetes.io/docs/concepts/services-networking/service/)
+> [!NOTE]
+> **Context7 · Kubernetes 공식
+문서** · [셀렉터의 AND 조건](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/) · [이름 있는 포트](https://kubernetes.io/docs/concepts/services-networking/service/)

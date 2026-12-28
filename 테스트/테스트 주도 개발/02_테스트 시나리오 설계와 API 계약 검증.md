@@ -47,5 +47,6 @@
 금액은 숫자 값만 중요한지, 소수 자릿수까지 계약인지 구분한다. `BigDecimal`의 `compareTo`는 `2.0`과 `2.00`을 숫자 값으로 같게 본다. `equals`는 스케일도 비교한다. 시간은 가능한
 경우 고정된 시각을 준비하고, 실제 시각을 써야 하는 테스트에서는 요청 전후에 관측한 시각과 API가 보장하는 정밀도를 기준으로 범위를 검증한다.
 
+> [!NOTE]
 > **공식
-> 문서** [JUnit 매개변수화 테스트](https://docs.junit.org/5.14.4/writing-tests/parameterized-classes-and-tests.html) · [AssertJ 사용 가이드](https://assertj.github.io/doc/) · [HTTP 응답 의미와 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html) · [Spring Security OAuth 2.0 테스트](https://docs.spring.io/spring-security/reference/servlet/test/mockmvc/oauth2.html) · [JDK BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) · [JDK Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html)
+문서** [JUnit 매개변수화 테스트](https://docs.junit.org/5.14.4/writing-tests/parameterized-classes-and-tests.html) · [AssertJ 사용 가이드](https://assertj.github.io/doc/) · [HTTP 응답 의미와 상태 코드](https://www.rfc-editor.org/rfc/rfc9110.html) · [Spring Security OAuth 2.0 테스트](https://docs.spring.io/spring-security/reference/servlet/test/mockmvc/oauth2.html) · [JDK BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) · [JDK Clock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html)

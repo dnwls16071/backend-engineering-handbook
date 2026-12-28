@@ -54,4 +54,5 @@ Cache-Control: no-store
 센 클릭은 단축 주소로 들어온 요청이다. 방문자가 행사 페이지를 끝까지 열었는지는 행사 사이트의 기록과 대조해야
 한다. [Microsoft · 큐로 처리 속도 분리](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling)
 
+> [!NOTE]
 > **공식 문서** [RFC 9110 HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [RFC 9111 HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111.html) · [Microsoft Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [PostgreSQL 18 Constraints](https://www.postgresql.org/docs/18/ddl-constraints.html) · [AWS Idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft Queue-Based Load Leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)

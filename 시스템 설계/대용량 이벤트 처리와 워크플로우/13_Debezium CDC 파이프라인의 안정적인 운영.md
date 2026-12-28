@@ -30,8 +30,9 @@
 캡처 대상을 제한하는 설정과 DB 권한은 따로 본다. `table.include.list`는 커넥터가 읽어 이벤트로 만들 테이블을 고른다. DB 계정에 부여한 권한을 회수하지는 않는다. 전용 계정에 스냅샷과 로그
 수집에 필요한 권한이 있는지 확인하고, 다른 용도의 테이블을 추가하면 아웃박스 변환이 그 레코드에도 적용되지 않도록 별도 커넥터나 조건식을 사용한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Spring Kafka 3.3 · 리스너](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)
+문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://debezium.io/documentation/reference/3.6/transformations/outbox-event-router.html) · [Spring Kafka 3.3 · 리스너](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/listener-annotation.html)
 
 ## 2. 지연·오류·재해 복구를 구별한다
 
@@ -72,5 +73,6 @@ DB로 좁히면 실제로 막힌 Kafka 쓰기를 놓칠 수 있다.
 저장한 소스 위치가 이미 삭제된 파일을 가리키면 재시작만으로 복구할 수 없다. 먼저 오프셋과 스키마 이력을 보존하고, 원본 아웃박스의 이벤트 ID 집합과 처리 테이블의 ID 집합을 대조한다. 결과가 없는 ID도
 워크플로가 진행 중일 수 있으므로 실행 이력까지 확인한 뒤 재처리 대상을 정한다. 원본 아웃박스에서도 사라진 사건은 현재 테이블의 스냅샷만으로 복원할 수 없으므로 별도 백업이나 발행 이력이 필요하다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 소비 그룹 상태 조회](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Temporal · Workflow ID와 Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid)
+문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 소비 그룹 상태 조회](https://kafka.apache.org/43/operations/basic-kafka-operations/) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Temporal · Workflow ID와 Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid)

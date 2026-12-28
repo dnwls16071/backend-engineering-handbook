@@ -22,6 +22,7 @@ AI가 만든 승인 핸들러가 주문을 조회하고 결제대행사(PG)를 �
 
 이 예제의 `COMPLETED`는 승인 결과와 원장 반영이 모두 저장됐다는 뜻이다. 카드 승인은 확인했지만 원장 반영이 남았다면 `PROCESSING`으로 표시하고 같은 충전 ID로 상태를 조회하게 한다. 한도 초과처럼 최종 거절이 확인되면 그때 실패를 표시한다.
 
+> [!NOTE]
 > **공식 문서** [토스페이먼츠 · 결제 흐름](https://docs.tosspayments.com/guides/v2/get-started/payment-flow) · [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [OWASP · 거래 승인](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html)
 
 ## 2. 호출 경계에서 장애를 추적하는 방법
@@ -43,6 +44,7 @@ AI가 만든 승인 핸들러가 주문을 조회하고 결제대행사(PG)를 �
 
 장애 훈련에서는 PG의 테스트 대역이 성공을 저장한 뒤 연결을 닫게 한다. 복구 작업이 원거래를 조회하고 누락된 전표만 추가하는지 확인한다.
 
+> [!NOTE]
 > **공식 문서** [W3C · 분산 추적](https://www.w3.org/TR/trace-context/) · [토스페이먼츠 · 타임아웃](https://docs.tosspayments.com/resources/glossary/timeout) · [토스페이먼츠 · 결제와 정산 API](https://docs.tosspayments.com/reference)
 
 ## 3. 중복 요청과 별개의 결제를 구별하는 키
@@ -64,6 +66,7 @@ AI가 만든 승인 핸들러가 주문을 조회하고 결제대행사(PG)를 �
 
 같은 키인지 검사하기 전에 요청자의 접근 권한을 확인한다. 요청 비교에는 정규화한 주문 ID, 금액, 통화, 수단 식별자를 쓴다. 전송 시각처럼 재시도 때 달라지는 값은 빼고, 키의 보관 기간이 지나도 이미 처리한 주문은 업무 기록으로 찾는다.
 
+> [!NOTE]
 > **공식 문서** [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Stripe · 멱등 요청](https://docs.stripe.com/api/idempotent_requests) · [IETF · HTTP 멱등성](https://www.rfc-editor.org/rfc/rfc9110.txt)
 
 ## 4. 여러 파드가 동시에 실행하는 Check-Then-Act
@@ -89,6 +92,7 @@ PostgreSQL 18의 Read Committed에서 다른 트랜잭션이 같은 키를 먼�
 
 반환 행이 없으면 다음 문장에서 두 키에 대응하는 행을 조회한다. 두 키가 서로 다른 주문을 가리키면 충돌로 거부한다. 삽입에 성공한 쪽도 커밋이 확인되기 전에는 외부 호출을 시작하지 않는다.
 
+> [!NOTE]
 > **공식 문서** [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [PostgreSQL 18 · 제약 조건](https://www.postgresql.org/docs/18/ddl-constraints.html) · [PostgreSQL 18 · 트랜잭션 격리](https://www.postgresql.org/docs/18/transaction-iso.html)
 
 ## 5. Redis SET NX EX로 중복 요청 줄이기
@@ -109,6 +113,7 @@ SET charge:M-1:C-71 owner-a NX EX 10
 
 일찍 해제하려면 획득할 때마다 새로 만든 소유자 값과 현재 값이 같은 경우에만 삭제한다. 비교와 삭제는 원자적으로 실행한다. A가 복귀해 무조건 `DEL`을 실행하면 B가 새로 얻은 키까지 지울 수 있다.
 
+> [!NOTE]
 > **공식 문서** [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · 분산 잠금](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) · [토스페이먼츠 · 멱등성](https://docs.tosspayments.com/blog/what-is-idempotency)
 
 ## 6. Redis 장애에 대비한 세 단계 처리
@@ -129,6 +134,7 @@ Redis에 연결할 수 없을 때도 고유 제약과 처리 상태가 DB에 남
 
 세 단계 사이에는 처리 중인 행이 남을 수 있다. 오래된 행을 다시 찾을 수 있도록 상태와 다음 확인 시각에 인덱스를 두고, 해당 건수와 가장 오래 기다린 시간을 함께 관측한다.
 
+> [!NOTE]
 > **공식 문서** [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [토스페이먼츠 · 결제와 정산 API](https://docs.tosspayments.com/reference) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 7. STARTED 고착과 펜싱 토큰
@@ -162,6 +168,7 @@ RETURNING charge_id;
 
 PG는 우리 DB의 세대를 모른다. 늦은 외부 호출까지 막으려면 해당 API가 보장하는 멱등 키와 원거래 조회를 함께 써야 한다. 조회 결과를 확정할 수 없으면 확인 대기 상태를 유지한다.
 
+> [!NOTE]
 > **공식 문서** [Redis · 분산 잠금](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html) · [토스페이먼츠 · 결제와 정산 API](https://docs.tosspayments.com/reference)
 
 ## 8. Full Jitter와 재시도 예산
@@ -182,4 +189,5 @@ Full Jitter는 재시도 번호 `n`을 0부터 세고 `0 ~ min(상한, 기본 �
 
 잔여 시간으로 대기와 다음 호출을 마칠 수 없으면 동기 처리를 끝낸다. 명확한 거절은 그대로 반환하고 승인 여부가 불명확한 거래는 조회 대기열로 옮긴다. 복구 조회도 별도 처리량 한도를 둬야 장애 중 쌓인 작업이 정상 트래픽을 밀어내지 않는다.
 
+> [!NOTE]
 > **공식 문서** [AWS · 지수 백오프와 지터](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) · [Google SRE · 연쇄 장애 대응](https://sre.google/sre-book/addressing-cascading-failures/) · [IETF · HTTP 멱등성](https://www.rfc-editor.org/rfc/rfc9110.txt)

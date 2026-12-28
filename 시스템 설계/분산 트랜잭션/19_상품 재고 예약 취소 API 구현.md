@@ -16,6 +16,7 @@ Try가 아직 도착하지 않은 상황을 빈 취소라고 부른다. 취소 �
 
 각 행은 재고 5개에서 따로 시작한다. 둘이 동시에 도착할 때도 첫 트랜잭션이 커밋하거나 롤백한 뒤 다른 요청이 같은 분기의 상태를 다시 판단해야 한다.
 
+> [!NOTE]
 > **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 2. 취소 표시와 수량 반환을 한 번에 처리한다
@@ -98,6 +99,7 @@ DELIMITER ;
 기존 분기를 발견했을 때 바로 `CANCELED`로 덮어쓰면 직전 상태가 예약인지 확정인지 판별할 수 없다. 중복 키 경로에서는 원래 상태를 보존한다. 잠근 행의 상품·수량을 비교한 다음 `TRIED`일 때만 수량을
 움직인다. `REJECTED`는 이미 예약이 거절됐으므로 상태만 바꾼다. `CONFIRMED`는 충돌로 남긴다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html)
 
@@ -121,6 +123,7 @@ SELECT branch_id, phase FROM product_branch ORDER BY branch_id;
 O17의 늦은 Try는 `CANCELED`를 반환하고 첫 조회는 5 / 0이다. O18의 예약으로 3 / 2가 된 뒤 첫 취소가 5 / 0을 복원한다. 첫 취소 응답을 잃어 다시 보낸 두 번째 취소 뒤에도 5 /
 0이다. 마지막 조회에서 두 분기 모두 `CANCELED`여야 한다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
@@ -132,5 +135,6 @@ O17의 늦은 Try는 `CANCELED`를 반환하고 첫 조회는 5 / 0이다. O18�
 재전송 가능 기한을 제한할 수 없다면 만료 시간만 믿고 취소 흔적을 버리지 않는다. 늦은 요청을 거절할 수 있는 별도 주문 이력이나 장기 보관한 분기 키를 확인하게 한다. 보관 정책을 바꿀 때는 가장 오래된 재전송
 경로에서 취소된 키를 다시 보내 재고가 그대로인지 시험한다.
 
+> [!NOTE]
 >
 **근거** [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)

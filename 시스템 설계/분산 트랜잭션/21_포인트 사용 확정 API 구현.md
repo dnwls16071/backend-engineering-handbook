@@ -19,6 +19,7 @@ CREATE TABLE point_usage (
 ) ENGINE=InnoDB;
 ```
 
+> [!NOTE]
 >
 **근거** [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
@@ -76,6 +77,7 @@ DELIMITER ;
 잔액을 줄인 다음 원장 삽입이 실패하면 분기도 확정되지 않아야 한다. 예외 처리기가 전체 트랜잭션을 롤백한다. 이 경로에서는 원장의 중복 키 오류를 무조건 성공으로 바꾸지 않는다. `TRIED`인데 이미 사용 기록이
 있다는 관측 자체가, 여기서 정의한 한 번의 커밋으로는 생길 수 없는 상태이기 때문이다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
@@ -100,6 +102,7 @@ FROM point_usage WHERE branch_id = 'O17:points';
 
 마지막 조회는 한 건, 합계 1,000점이다. 첫 번째와 두 번째 호출 모두 `CONFIRMED`를 반환한다. 가용액이 1,000점으로 줄었다면 Try에서 이미 제외한 금액을 Confirm에서 다시 제외한 셈이다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -112,5 +115,6 @@ FROM point_usage WHERE branch_id = 'O17:points';
 실제 복구에서는 오류 원인을 해소한 뒤 같은 키의 Confirm을 재개한다. 원장의 계정이나 금액이 분기와 다르면 재시도를 멈추고 두 기록을 대조한다. 이미 확정 결정을 저장했으므로 일시 장애를 이유로 주문을
 취소하거나 반대 방향으로 잔액을 움직이지 않는다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · DECLARE ... HANDLER](https://dev.mysql.com/doc/refman/8.4/en/declare-handler.html) · [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html)

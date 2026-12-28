@@ -44,8 +44,9 @@ T가 커밋되면 두 업무 레코드를 80, 81 순서로 읽을 수 있다. T�
 
 `read_committed` 소비자도 트랜잭션 밖에서 쓴 레코드는 읽는다. 이 설정만 켜서 프로듀서가 따로 발행한 두 건을 한 건으로 합칠 수는 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.3 · 프로듀서 전송](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
+문서** [Kafka 4.3 · 설계와 전달 보장](https://kafka.apache.org/43/design/design/) · [Kafka 4.3 · 소비자 설정](https://kafka.apache.org/43/configuration/consumer-configs/) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) · [Kafka 4.3 · 프로듀서 전송](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html)
 
 ## 2. Temporal 및 외부 DB의 업무 효과를 구분한다
 
@@ -69,5 +70,6 @@ T가 커밋되면 두 업무 레코드를 80, 81 순서로 읽을 수 있다. T�
 
 이 방식으로 확인한 범위는 처리 행 한 건이다. 여기에 문자 발송이 더해진다면 처리 행이 하나여도 문자를 두 번 보낼 수 있다. 문자 업체에 이미 전달한 요청을 같은 키로 구별할 수 있는지 별도로 확인해야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal · 실행 ID 재사용 정책](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activity 실행](https://docs.temporal.io/activities) · [MySQL 8.4 · 중복 키 처리](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [MySQL 8.4 · SQL 오류와 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
+문서** [Temporal · 실행 ID 재사용 정책](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activity 실행](https://docs.temporal.io/activities) · [MySQL 8.4 · 중복 키 처리](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [MySQL 8.4 · SQL 오류와 롤백](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)

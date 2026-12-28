@@ -55,6 +55,6 @@ kubectl --context=personal-kubernetes-lab get --raw \
 - 단순 식별에는 별도 API 클라이언트와 서비스 계정 권한이 필요 없다. 이름이 재사용돼 장애 이력이 섞일 때 [
   `metadata.uid`](https://kubernetes.io/docs/concepts/workloads/pods/downward-api/)도 로그에 남긴다.
 
-> Context7 · Kubernetes 공식
->
-> 문서 · [Pod 필드 주입](https://kubernetes.io/docs/tasks/inject-data-application/environment-variable-expose-pod-information/) · [Pod 수명과 교체](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
+> [!NOTE]
+> **Context7 · Kubernetes 공식
+문서** · [Pod 필드 주입](https://kubernetes.io/docs/tasks/inject-data-application/environment-variable-expose-pod-information/) · [Pod 수명과 교체](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)

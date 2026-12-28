@@ -41,8 +41,9 @@ ENTRYPOINT ["java", "-jar", "/app/app.jar"]
 이 예제에서는 `COPY . .` 직후에 빌드 명령을 실행한다. 소스에 영향을 주지 않는 로컬 파일이 바뀌어도 복사 범위 안에 있으면 Docker는 해당 단계의 캐시를 다시 쓸 수 없고 뒤따르는 빌드 명령도 다시
 실행한다. 복사 대상에서 로컬 파일을 제외하면 불필요한 재빌드도 줄어든다. 운영용으로 이미지를 다시 만들 때는 검증한 베이스 이미지의 다이제스트도 기록해 둔다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker · 다단계 빌드](https://docs.docker.com/build/building/multi-stage/) · [Docker · 이미지 빌드 지침](https://docs.docker.com/build/building/best-practices/) · [Docker · 빌드 컨텍스트](https://docs.docker.com/build/concepts/context/) · [Spring Boot 3.5 · 실행 환경](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Docker · 빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/)
+문서** [Docker · 다단계 빌드](https://docs.docker.com/build/building/multi-stage/) · [Docker · 이미지 빌드 지침](https://docs.docker.com/build/building/best-practices/) · [Docker · 빌드 컨텍스트](https://docs.docker.com/build/concepts/context/) · [Spring Boot 3.5 · 실행 환경](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Docker · 빌드 캐시 무효화](https://docs.docker.com/build/cache/invalidation/)
 
 ## 2. 이름·포트와 준비 상태를 확인한다
 
@@ -70,5 +71,6 @@ Kafka에는 내부·외부 리스너를 따로 설정한다. 호스트에서 최
 `docker compose port mysql-source 3306`으로 확인할 값은 `127.0.0.1:13306`이다. 포트가 맞으면 DB와 브로커가 각각 상태 검사를 통과했는지 확인한다. 실습에서
 `service_healthy`는 두 서비스의 검사를 통과한 뒤 Connect를 시작하도록 한다. 이어서 커넥터가 등록됐는지, 초기 스냅샷이 끝났는지는 별도로 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Docker Compose · 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Docker Compose · 게시 포트 확인](https://docs.docker.com/reference/cli/docker/compose/port/) · [Kafka 4.3 · advertised.listeners](https://kafka.apache.org/43/configuration/broker-configs/) · [Docker Compose · 시작 순서](https://docs.docker.com/compose/how-tos/startup-order/) · [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+문서** [Docker Compose · 네트워크](https://docs.docker.com/compose/how-tos/networking/) · [Docker Compose · 게시 포트 확인](https://docs.docker.com/reference/cli/docker/compose/port/) · [Kafka 4.3 · advertised.listeners](https://kafka.apache.org/43/configuration/broker-configs/) · [Docker Compose · 시작 순서](https://docs.docker.com/compose/how-tos/startup-order/) · [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · 소비 위치와 커밋](https://kafka.apache.org/43/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

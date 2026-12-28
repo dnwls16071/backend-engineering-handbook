@@ -22,8 +22,9 @@ Spring Boot 3.5의 서블릿 애플리케이션에 Spring Security 6.5의 폼 �
 이 설계에서는 사용자 번호를 담은 커스텀 principal을 사용한다. 기본 사용자 이름을 숫자로 해석하면 `min_ji`를 101과 연결할 수 없다. 인증에 실패한 경우에는 성공 처리와 세션 저장 경로로 들어가지
 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Security 6.5 · Form Login](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/form.html) · [Spring Security 6.5 · DaoAuthenticationProvider](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/dao-authentication-provider.html) · [Spring Security 6.5 · Password Storage](https://docs.spring.io/spring-security/reference/6.5/features/authentication/password-storage.html) · [Spring Security 6.5 · CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [Spring Boot 3.5 · Managed Dependencies](https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html)
+문서** [Spring Security 6.5 · Form Login](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/form.html) · [Spring Security 6.5 · DaoAuthenticationProvider](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/passwords/dao-authentication-provider.html) · [Spring Security 6.5 · Password Storage](https://docs.spring.io/spring-security/reference/6.5/features/authentication/password-storage.html) · [Spring Security 6.5 · CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [Spring Boot 3.5 · Managed Dependencies](https://docs.spring.io/spring-boot/3.5/appendix/dependency-versions/coordinates.html)
 
 ## 2. 세션에서 복원한 사용자로 요청을 검사한다
 
@@ -46,8 +47,9 @@ RETURNING post_id;
 08번의 예시 데이터에서는 결과가 0행이다. 이 결과만으로 글이 없었는지, 삭제됐는지, 다른 작성자인지 구별할 수 없다. 서비스는 조회 권한이 있는 이용자의 수정 거절과 존재를 공개할 수 없는 글의 응답 정책을
 구분한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Security 6.5 · Persisting Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/persistence.html) · [Spring Security 6.5 · Session Management](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/session-management.html) · [Spring Security 6.5 · Authorize HTTP Requests](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/authorize-http-requests.html) · [OWASP · 권한 검증](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html)
+문서** [Spring Security 6.5 · Persisting Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/persistence.html) · [Spring Security 6.5 · Session Management](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/session-management.html) · [Spring Security 6.5 · Authorize HTTP Requests](https://docs.spring.io/spring-security/reference/6.5/servlet/authorization/authorize-http-requests.html) · [OWASP · 권한 검증](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request) · [PostgreSQL 18 · UPDATE](https://www.postgresql.org/docs/18/sql-update.html)
 
 ## 3. 로그인·권한·CSRF 경계의 실패를 확인한다
 
@@ -68,5 +70,6 @@ RETURNING post_id;
 MockMvc의 `formLogin()`은 유효한 CSRF 토큰을 포함한다. 누락 사례는 변경 요청에 토큰을 넣지 않고 잘못된 값은 `csrf().useInvalidToken()`으로 검사한다. 다른 사람의 글을
 수정하는 시험에서 토큰까지 빼면 소유자 검사를 지워도 시험이 통과할 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Security 6.5 · CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [Spring Security 6.5 · Testing CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/test/mockmvc/csrf.html) · [Spring Security 6.5 · MockMvc 로그인](https://docs.spring.io/spring-security/reference/6.5/servlet/test/mockmvc/form-login.html) · [Spring Security 6.5 · Session Management](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/session-management.html) · [Spring Security 6.5 · Handling Logouts](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/logout.html)
+문서** [Spring Security 6.5 · CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/exploits/csrf.html) · [Spring Security 6.5 · Testing CSRF](https://docs.spring.io/spring-security/reference/6.5/servlet/test/mockmvc/csrf.html) · [Spring Security 6.5 · MockMvc 로그인](https://docs.spring.io/spring-security/reference/6.5/servlet/test/mockmvc/form-login.html) · [Spring Security 6.5 · Session Management](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/session-management.html) · [Spring Security 6.5 · Handling Logouts](https://docs.spring.io/spring-security/reference/6.5/servlet/authentication/logout.html)

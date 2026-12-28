@@ -21,6 +21,7 @@
 
 ![O17은 확정 결정 뒤 포인트 Confirm을 재개하고, O18은 취소 결정에 따라 예약을 해제하고 포인트 분기를 닫는다.](image/26_recover_decided_order.png)
 
+> [!NOTE]
 > **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
 ## 2. O17에서 실제로 달라질 값만 추적한다
@@ -41,6 +42,7 @@
 O18은 별개의 취소 사례다. 재고 두 개를 예약한 뒤 포인트가 거절됐다면 재고 서비스는 O18이 예약한 두 개만 돌려준다. 포인트에는 실질적으로 반환할 금액이 없다. 취소 응답을 잃더라도 같은 키로 다시 확인한 뒤
 두 분기가 모두 닫혔을 때만 주문을 `CANCELED`로 바꾼다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
@@ -63,6 +65,7 @@ SELECT order_id, stage, revision FROM tcc_progress WHERE order_id = 17;
 예상 결과는 `17, COMPLETED, 11`이다. 같은 블록을 다시 실행해도 버전 11을 유지한다. 버전 8을 읽은 다른 워커가 뒤늦게 결과를 기록하면 갱신 건수가 0이다. 이때 현재 주문을 다시 읽고 이미
 완료했다면 결과 저장만 종료한다. 버전 검사는 이미 전송한 외부 요청의 중복 효과까지 막지 않으므로 참가자의 분기 키도 유지한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · Locks Set by Different SQL Statements in InnoDB](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 8.4 · ROW_COUNT()](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/)
 
@@ -74,5 +77,6 @@ SELECT order_id, stage, revision FROM tcc_progress WHERE order_id = 17;
 자동 복구가 멈춘 건에는 주문 ID, 분기 키, 원본 수량과 금액, 결정과 버전, 참가자의 최종 상태, 마지막 명령과 시각을 남긴다. 담당자는 결정 기록이 없어진 것인지 조회 경로만 실패한 것인지 구분하고, 이미
 반영된 사용 원장과 재고 분기를 대조한다. 복구가 끝나면 미결 목록에서 빠졌는지뿐 아니라 같은 작업을 다시 조회해도 수량과 사용 건수가 바뀌지 않는지 확인한다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [AWS · 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

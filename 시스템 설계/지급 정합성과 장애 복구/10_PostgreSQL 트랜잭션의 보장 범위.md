@@ -17,8 +17,9 @@ C1  BEGIN → 요청 저장 → 첫 이력 저장 → E1 저장 → COMMIT → �
 C2  커밋 전 조회 0건                         커밋 후 조회 1건
 ```
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
 ## 2. 외부 호출의 결과는 별도 경계에 둔다
 
@@ -28,8 +29,9 @@ C2  커밋 전 조회 0건                         커밋 후 조회 1건
 워커 A가 10:00:00에 요청 행을 잠그고 RPC 응답을 5초 기다린다고 하자. 10:00:01에 같은 행을 갱신하려는 워커 B는 A가 10:00:05에 커밋할 때까지 약 4초를 기다릴 수 있다. 시도와 제출
 예정 정보를 먼저 커밋하고 연결을 반환하면 네트워크 지연 동안 이 잠금을 잡아 둘 필요가 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 잠금](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction)
+문서** [PostgreSQL 18 잠금](https://www.postgresql.org/docs/18/explicit-locking.html#LOCKING-ROWS) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction)
 
 ## 3. 같은 ROLLBACK에서 결과가 다르게 남는지 본다
 
@@ -39,5 +41,6 @@ C2  커밋 전 조회 0건                         커밋 후 조회 1건
 두 실험 모두 롤백 후 새 연결에서 요청 건수를 센다. 두 번째 실험에 한해 테스트 도구가 보관한 H1으로 영수증과 전송 로그도 읽는다. DB가 0건이고 전송 로그가 1건이면 실험이 의도한 불일치가 드러난다.
 실험마다 체인과 DB를 같은 초기 상태로 돌려 앞선 거래가 섞이지 않게 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/)
+문서** [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/)

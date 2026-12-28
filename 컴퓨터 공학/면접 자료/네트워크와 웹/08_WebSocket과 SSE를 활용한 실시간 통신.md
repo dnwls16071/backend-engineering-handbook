@@ -4,7 +4,9 @@
 
 **30–60초 답변**
 
-> HTTP에서는 클라이언트의 요청에 서버가 응답하고, 연결을 여러 요청에 재사용할 수 있습니다. WebSocket은 연결을 맺은 뒤 양쪽이 필요할 때 텍스트나 바이너리 메시지를 독립적으로 보낼 수 있어 채팅이나
+> [!NOTE]
+> **HTTP에서는 클라이언트의 요청에 서버가 응답하고, 연결을 여러 요청에 재사용할 수 있습니다.** WebSocket은 연결을 맺은 뒤 양쪽이 필요할 때 텍스트나 바이너리 메시지를 독립적으로 보낼 수 있어
+채팅이나
 > 공동 편집에 적합합니다. HTTP/1.1에서는 클라이언트가 `GET` 요청에 `Upgrade: websocket`, `Connection: Upgrade`, `Sec-WebSocket-Key`,
 > `Sec-WebSocket-Version: 13`을 넣습니다. 서버가 수락하면 키로 계산한 `Sec-WebSocket-Accept`와 함께 `101 Switching Protocols`로 응답합니다. 클라이언트가
 > 응답을 검증하면 같은 연결에서 WebSocket 프레임을 주고받습니다. `wss://`에서는 TLS 위에서 이 통신을
@@ -20,7 +22,9 @@ HTTP/2에서는 상대가 `SETTINGS_ENABLE_CONNECT_PROTOCOL=1`로 지원을 알�
 
 **30–60초 답변**
 
-> Ping과 Pong은 WebSocket 프로토콜의 제어 프레임입니다. 이미 Close 프레임을 받은 경우를 제외하고, Ping을 받은 쪽은 같은 페이로드를 담은 Pong으로 응답합니다. 서버는 이를 연결 상태
+> [!NOTE]
+> **Ping과 Pong은 WebSocket 프로토콜의 제어 프레임입니다.** 이미 Close 프레임을 받은 경우를 제외하고, Ping을 받은 쪽은 같은 페이로드를 담은 Pong으로 응답합니다. 서버는 이를 연결
+상태
 > 확인에 쓸 수 있지만, 브라우저의 `WebSocket` API는 자바스크립트에 제어 프레임을 노출하지 않습니다. STOMP는 WebSocket 위에서 사용할 수 있는 메시징 서브프로토콜로 `SEND`,
 > `SUBSCRIBE`, `ACK` 같은 명령의 의미를 정의합니다. STOMP 하트비트는 `CONNECT`와 `CONNECTED`의 `heart-beat` 헤더로 방향별 주기를 협상하고, 보낼 STOMP 데이터가
 > 없을
@@ -38,7 +42,9 @@ Pong으로는 WebSocket 상대가 제어 프레임에 응답하는지 확인할 
 
 **30–60초 답변**
 
-> SSE는 서버가 하나의 HTTP 응답을 열어 두고 `text/event-stream` 형식의 UTF-8 이벤트를 브라우저에 보내는 방식입니다. 서버에서 브라우저로 흐르므로 주문 상태 변경이나 알림처럼 화면에
+> [!TIP]
+> **SSE는 서버가 하나의 HTTP 응답을 열어 두고 `text/event-stream` 형식의 UTF-8 이벤트를 브라우저에 보내는 방식입니다.** 서버에서 브라우저로 흐르므로 주문 상태 변경이나 알림처럼
+화면에
 > 갱신을 전달하는 기능에 적합합니다. 브라우저는 `EventSource`로 이벤트를 받고, 사용자의 주문 취소 같은 동작은 별도의 HTTP 요청으로 보낼 수 있습니다. WebSocket에서는 같은 연결을 통해
 > 양쪽이
 > 독립적으로 메시지를 보내며 텍스트와 바이너리를 지원합니다. 사용자 입력과 서버 갱신이 양방향으로 자주 오가는 공동 편집이라면 WebSocket을, 상태나 로그를 주로 보여 주고 사용자 명령이 드물다면 SSE를
@@ -55,7 +61,9 @@ Pong으로는 WebSocket 상대가 제어 프레임에 응답하는지 확인할 
 
 **30–60초 답변**
 
-> 폴링은 클라이언트가 일정 주기마다 조회하므로 구현이 단순하지만, 변화가 없어도 요청하고 갱신 지연이 조회 주기에 따라 달라집니다. 롱 폴링은 서버가 변화나 대기 기한까지 요청을 열어 두고 응답하면 클라이언트가
+> [!TIP]
+> 폴링은 클라이언트가 일정 주기마다 조회하므로 구현이 단순하지만, **변화가 없어도 요청하고 갱신 지연이 조회 주기에 따라 달라집니다.** 롱 폴링은 서버가 변화나 대기 기한까지 요청을 열어 두고 응답하면
+클라이언트가
 > 다음 요청을 보냅니다. SSE는 하나의 열린 응답에서 여러 이벤트를 연속해서 받습니다. 브라우저의 `EventSource`는 복구 가능한 연결 종료 시 재연결하고, 마지막 이벤트 ID가 있으면
 > `Last-Event-ID`를 보냅니다. 누락분을 복구하려면 서버가 이벤트를 보관하고 이 ID 뒤에 발생한 이벤트를 재전송해야
 > 합니다.
@@ -74,4 +82,5 @@ Pong으로는 WebSocket 상대가 제어 프레임에 응답하는지 확인할 
 `proxy_buffering off`를 적용할 수 있습니다. 유휴 타임아웃으로 스트림이 끊기는 경우에는 타임아웃보다 짧은 주기로 SSE 주석을 보내고 각 구간에서 수신 시각을
 확인합니다.
 
+> [!NOTE]
 > **공식 문서** [RFC 6455, 연결 수립](https://www.rfc-editor.org/rfc/rfc6455.html#section-4) · [RFC 6455, 프레임](https://www.rfc-editor.org/rfc/rfc6455.html#section-5) · [RFC 8441, HTTP/2 확장 CONNECT와 WebSocket](https://www.rfc-editor.org/rfc/rfc8441.html#section-5) · [RFC 6455, Ping과 Pong](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5.2) · [WHATWG WebSockets, Ping과 Pong](https://websockets.spec.whatwg.org/#ping-and-pong-frames) · [STOMP 1.2, 하트비트](https://stomp.github.io/stomp-specification-1.2.html#Heart-beating) · [STOMP 1.2, 하트비트 협상과 수신](https://stomp.github.io/stomp-specification-1.2.html#Heart-beating) · [WHATWG HTML, 서버 전송 이벤트](https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events) · [RFC 6455, WebSocket 메시지 전송](https://www.rfc-editor.org/rfc/rfc6455.html#section-6.1) · [WHATWG HTML, EventSource 인터페이스](https://html.spec.whatwg.org/multipage/server-sent-events.html#the-eventsource-interface) · [WHATWG Fetch, CORS와 자격 증명](https://fetch.spec.whatwg.org/#cors-protocol-and-credentials) · [RFC 6202, HTTP 롱 폴링과 스트리밍](https://www.rfc-editor.org/rfc/rfc6202.html#section-2) · [WHATWG HTML, EventSource 재연결과 Last-Event-ID](https://html.spec.whatwg.org/multipage/server-sent-events.html#last-event-id) · [WHATWG HTML, EventSource 처리 모델](https://html.spec.whatwg.org/multipage/server-sent-events.html#processing-model) · [WHATWG HTML, 이벤트 스트림 해석](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation) · [WHATWG HTML, SSE 작성 시 고려 사항](https://html.spec.whatwg.org/multipage/server-sent-events.html#authoring-notes) · [NGINX, proxy_buffering](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering)

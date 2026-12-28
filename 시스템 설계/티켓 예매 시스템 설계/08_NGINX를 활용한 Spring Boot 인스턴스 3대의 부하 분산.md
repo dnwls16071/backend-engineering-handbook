@@ -19,8 +19,9 @@ NGINX의 기본 라운드 로빈으로 요청을 분산한다. 아래는 요청�
 세 인스턴스가 동일한 인증 정보를 같은 구매자로 해석해야 한다. API 1의 메모리에만 사용자 세션이나 K1 처리 결과를 보관하면 API 2에서 재전송을 식별할 수 없다. 원래 요청이 커밋되기 전이라면 요청 키의
 고유 제약으로 결과를 조정하고 독립 선점을 만들지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [PostgreSQL 18 · Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html)
+문서** [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [PostgreSQL 18 · Transactions](https://www.postgresql.org/docs/18/tutorial-transactions.html)
 
 ## 2. 엣지 제한과 업무별 재시도를 정한다
 
@@ -62,8 +63,9 @@ server {
 통과한 두 건도 입장권이 없으면 애플리케이션에서 `403`을 받을 수 있다. 이 경우 선점 응답이 `403, 403, 429`이고 조회는 `200`인 이유가 설명된다. `429`는 요청 속도, `403`은 입장
 자격, `409`는 좌석이나 요청 키의 충돌을 조사한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Nginx · limit_req](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html) · [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [NGINX · 프록시 재시도](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) · [RFC 6585 · 429](https://www.rfc-editor.org/rfc/rfc6585.html)
+문서** [Nginx · limit_req](https://nginx.org/en/docs/http/ngx_http_limit_req_module.html) · [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [NGINX · 프록시 재시도](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) · [RFC 6585 · 429](https://www.rfc-editor.org/rfc/rfc6585.html)
 
 ## 3. 두 대가 남은 상태에서도 측정한다
 
@@ -72,5 +74,6 @@ server {
 3. 선점 커밋 직후 응답이 끊기도록 재현한다. 클라이언트가 같은 K1로 재전송했을 때 H1과 원래 기한을 받는지 확인한다. 프록시에서 모든 쓰기를 무조건 재전송하는 방식은 피한다.
 4. 앱의 CPU는 여유가 있지만 A01의 잠금 대기가 늘어난다면 서버를 복원해도 한 좌석의 쓰기는 계속 순서대로 처리된다. 서로 다른 좌석으로 시험을 반복해 병목을 분리한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [NGINX · 프록시 재시도](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [Nginx · Load Balancing](https://nginx.org/en/docs/http/load_balancing.html) · [NGINX · 프록시 재시도](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) · [Google SRE · Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

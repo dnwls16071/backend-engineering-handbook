@@ -17,8 +17,9 @@ Queue로 보낸다. 송금 Worker가 `payout_attempt`를 준비해 Ethereum RPC�
 | Worker    | `po_123` → 시도 `a-1`과 거래 H1        | `a-1`, 체인 ID와 H1       |
 | Confirmer | H1의 영수증 → 최종 업무 상태           | `po_123`과 상태 변경 이력 |
 
+> [!NOTE]
 > **공식
-> 문서** [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction)
+문서** [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction)
 
 ## 2. nonce, 해시, 영수증을 읽는다
 
@@ -28,8 +29,9 @@ Ethereum의 nonce는 발신 계정별로 증가하는 거래 번호다. 서명�
 처음 등장하는 H1, B100 같은 이름은 긴 해시를 줄인 표기다. 예를 들어 로컬 체인 31337에서 송신 계정 A의 논스가 17이라면 `(31337, A, 17)`로 배정 기록을 찾는다. 해당 시도의 H1으로
 영수증을 읽고 영수증의 블록 번호 100과 블록 해시 B100을 기록한다. 번호가 같아도 체인이 바뀌면 블록 해시는 달라질 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Ethereum 트랜잭션](https://ethereum.org/developers/docs/transactions/) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+문서** [Ethereum 트랜잭션](https://ethereum.org/developers/docs/transactions/) · [Ethereum eth_sendRawTransaction](https://ethereum.org/developers/docs/apis/json-rpc/#eth-sendrawtransaction) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
 
 ## 3. 포함과 확정을 따로 기록한다
 
@@ -41,5 +43,6 @@ StablePay 실습에서 제출 결과를 확인한 시도는 `PENDING`, 성공 �
 이후 로컬 예시에서는 포함 블록을 첫 번째로 세고, 정규 체인에서 세 블록을 확인하면 실습상 확정한다고 가정한다. 100번에 포함된 뒤 최신 블록이 101이면 두 블록, 102이면 세 블록이다. 102에 도달해도
 100번 블록의 해시가 B100과 달라졌다면 기존 영수증으로 완료하지 않는다. 이 숫자는 로컬 훈련용이며 실제 지분증명 네트워크의 최종성 기준과 구별한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [Ethereum PoS 확정성](https://ethereum.org/developers/docs/consensus-mechanisms/pos/#finality) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+문서** [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [Ethereum PoS 확정성](https://ethereum.org/developers/docs/consensus-mechanisms/pos/#finality) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)

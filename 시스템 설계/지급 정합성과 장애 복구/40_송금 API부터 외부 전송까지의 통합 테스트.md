@@ -17,8 +17,9 @@
 | 같은 POST      | 동일 입력                 | 202, 같은 위치와 최초 응답       |
 | 금액 변경 POST | K1, 31337, T, B, 12345679 | 409, 기존 요청 유지              |
 
+> [!NOTE]
 > **공식
-> 문서** [HTTP 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [Microsoft 비동기 요청-응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [HTTP 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted) · [Microsoft 비동기 요청-응답](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply) · [HTTP 409 Conflict](https://www.rfc-editor.org/rfc/rfc9110.html#name-409-conflict) · [AWS 멱등 재시도](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 2. 비동기 실행의 관측 지점을 잡는다
 
@@ -30,8 +31,9 @@ API에서 응답을 받은 직후 DB에 요청과 발행 의도가 함께 존재
 3. 워커를 켜고 `a-1`이 저장한 H1으로 영수증을 읽는다. 최종 처리 전까지 Confirmer를 멈춰 두면 외부 성공과 내부 처리 중 상태를 동시에 관찰할 수 있다.
 4. 확정 조건을 충족한 뒤 Confirmer를 실행하고 최초 조회 주소에서 완료를 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events)
+문서** [AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [PostgreSQL 18 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events)
 
 ## 3. 통합 테스트의 종료 기준을 둔다
 
@@ -48,5 +50,6 @@ chain=31337 hash=H1 receipt_block=100 canonical_hash=B100
 head=101 confirmations=2 required=3 matching_transfers=1
 ```
 
+> [!NOTE]
 > **공식
-> 문서** [Foundry Anvil 명령](https://www.getfoundry.sh/reference/anvil/anvil) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber) · [Ethereum · eth_blockNumber](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-blocknumber) · [Ethereum PoS 확정성](https://ethereum.org/developers/docs/consensus-mechanisms/pos/#finality)
+문서** [Foundry Anvil 명령](https://www.getfoundry.sh/reference/anvil/anvil) · [Ethereum RPC 블록 조회](https://ethereum.org/developers/docs/apis/json-rpc/#eth-getblockbynumber) · [Ethereum · eth_blockNumber](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-blocknumber) · [Ethereum PoS 확정성](https://ethereum.org/developers/docs/consensus-mechanisms/pos/#finality)

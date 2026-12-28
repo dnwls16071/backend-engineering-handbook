@@ -16,8 +16,9 @@ anvil --host 127.0.0.1 --port 8545 --chain-id 31337
 실습 전용 노드에서만 진행한다. 테스트 개인키를 소스, 셸 기록이나 저장소에 남기지 않는다. 실행 전 `eth_chainId`가 `0x7a69`인지 확인하고 수신 계정의 `eth_getBalance` 값을 wei
 단위로 기록한다. 송신자와 수신자를 다른 계정으로 선택해야 수신액과 송신자가 부담한 가스 비용을 분리하기 쉽다.
 
+> [!NOTE]
 > **공식
-> 문서** [Foundry Anvil 명령](https://www.getfoundry.sh/reference/anvil/anvil) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [viem 로컬 테스트 계정](https://viem.sh/docs/accounts/local/privateKeyToAccount)
+문서** [Foundry Anvil 명령](https://www.getfoundry.sh/reference/anvil/anvil) · [Ethereum 개발 네트워크](https://ethereum.org/developers/docs/development-networks/) · [viem 로컬 테스트 계정](https://viem.sh/docs/accounts/local/privateKeyToAccount)
 
 ## 2. 준비, 서명, 전송을 분리해서 실행한다
 
@@ -64,8 +65,9 @@ if (!process.argv.includes('--sign-only')) {
 첫 번째 출력의 `expectedHash`와 `nonce`는 서명이 끝난 시점에 이미 정해진다. 두 번째 출력의 `hash`는 제출 응답으로 확인한 값이다. 두 값이 같아도 위 스크립트로 받은 첫 성공 영수증만으로
 서비스의 최종화 절차까지 끝난 것은 아니다. 스크립트를 다시 실행하면 다음 논스로 새 거래가 준비될 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [viem prepareTransactionRequest](https://viem.sh/docs/actions/wallet/prepareTransactionRequest) · [viem signTransaction](https://viem.sh/docs/actions/wallet/signTransaction) · [viem keccak256](https://viem.sh/docs/utilities/keccak256) · [viem sendRawTransaction](https://viem.sh/docs/actions/wallet/sendRawTransaction) · [viem waitForTransactionReceipt](https://viem.sh/docs/actions/public/waitForTransactionReceipt)
+문서** [viem prepareTransactionRequest](https://viem.sh/docs/actions/wallet/prepareTransactionRequest) · [viem signTransaction](https://viem.sh/docs/actions/wallet/signTransaction) · [viem keccak256](https://viem.sh/docs/utilities/keccak256) · [viem sendRawTransaction](https://viem.sh/docs/actions/wallet/sendRawTransaction) · [viem waitForTransactionReceipt](https://viem.sh/docs/actions/public/waitForTransactionReceipt)
 
 ## 3. 전송 응답을 잃어도 해시로 조회한다
 
@@ -83,5 +85,6 @@ if (!process.argv.includes('--sign-only')) {
 
 다른 거래가 없는 환경에서 시작 잔액을 뺀 값으로 비교한다. 두 번째 해시에 영수증이 없는 이유는 이 실행에서 제출 분기를 건너뛰었다는 사실로 확인할 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum · eth_getBalance](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-getbalance) · [viem waitForTransactionReceipt](https://viem.sh/docs/actions/public/waitForTransactionReceipt)
+문서** [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt) · [Ethereum · eth_getBalance](https://ethereum.org/en/developers/docs/apis/json-rpc/#eth-getbalance) · [viem waitForTransactionReceipt](https://viem.sh/docs/actions/public/waitForTransactionReceipt)

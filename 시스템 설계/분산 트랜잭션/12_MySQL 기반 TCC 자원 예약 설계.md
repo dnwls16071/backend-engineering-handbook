@@ -22,6 +22,7 @@ Try가 자원을 검사하고 예약하면 Confirm과 Cancel은 이미 확보한
 O17 취소 시 상품 행의 예약 3개를 전부 풀면 O18이 확보한 두 개까지 다시 팔게 된다. 분기 행을 잠가 `TRIED`인지 확인하고, 그 행에 기록된 한 개만 되돌린다. 잠금을 잡은 채로 외부 서비스에 취소
 가능 여부를 묻지 않도록 조정자가 먼저 결정을 저장한다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata 2.4 · TCC](https://seata.apache.org/docs/v2.4/user/mode/tcc/) · [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)
 
@@ -35,6 +36,7 @@ O17 취소 시 상품 행의 예약 3개를 전부 풀면 O18이 확보한 두 �
 이 설계에서는 취소 시에도 상품과 수량을 보내고, 해당 분기가 없으면 `CANCELED`를 기록한다. 재고에는 손대지 않는다. Try와 Cancel이 동시에 도착해도 두 경로가 같은 분기 기본 키에 행을 만들도록
 한다. 먼저 커밋한 쪽이 Try면 Cancel은 실제 예약량을 반환한다. 먼저 커밋한 쪽이 Cancel이면 Try는 새 예약을 만들 수 없다. 동일 키로 수량이 달라진 요청은 어느 순서에서도 충돌로 분류한다.
 
+> [!NOTE]
 >
 **근거** [Apache Seata · 재시도와 빈 취소](https://seata.apache.org/blog/seata-tcc-fence/) · [MySQL 8.4 · INSERT ... ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html)
 
@@ -58,5 +60,6 @@ HAVING s.reserved <> COALESCE(SUM(b.quantity), 0);
 합계가 맞아도 O17의 예약이 누락되고 같은 수량을 O19에 잘못 붙였을 수 있다. 불일치가 발견되면 합계만 보고 수량을 덮어쓰지 않는다. 분기 키별 원래 요청과 주문 결정을 대조하고, 양쪽 기록이 일치한 뒤에만
 누락된 명령을 재개한다.
 
+> [!NOTE]
 >
 **근거** [MySQL 8.4 · START TRANSACTION, COMMIT, and ROLLBACK](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · Locking Reads](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html)

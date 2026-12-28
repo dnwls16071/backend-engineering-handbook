@@ -30,8 +30,9 @@ INSERT INTO stock VALUES ('S7', 5);
 다음은 고객이 주문 화면에서 수량을 바꾸는 경우다. `O17:stock`으로 한 개를 이미 차감한 뒤 같은 키로 두 개를 요청하면 단순 중복이 아니다. 이전 성공을 그대로 반환하면 고객은 두 개를 확보했다고
 오해하고, 다시 두 개를 빼면 세 개가 사라진다. 변경 주문은 기존 주문의 상태를 확인하고 별도의 업무 규칙에 따라 접수한다. 키를 유지한 채 입력만 바꾼 요청에는 충돌을 반환한다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
+문서** [MySQL 8.4 · CHECK 제약](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
 
 ## 2. 두 세션에서 같은 요청을 실행한다
 
@@ -72,8 +73,9 @@ COMMIT;
 `ROW_COUNT()`는 직전 차감문 다음에 바로 읽는다. 상품 키는 유일하고 요청량은 양수라 성공 시 정확히 한 행이 바뀐다. 0행이면 상품 없음과 수량 부족을 이 예에서는 모두 거절로 처리한다. 작업 결과를
 쓰는 두 번째 갱신도 한 행인지 확인하고, 예상과 다르거나 SQL 오류가 발생하면 커밋하지 않고 전체를 롤백한다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 키 중복 시 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 명령별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 8.4 · 변경 행 수](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
+문서** [MySQL 8.4 · 키 중복 시 갱신](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 명령별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html) · [MySQL 8.4 · 변경 행 수](https://dev.mysql.com/doc/refman/8.4/en/information-functions.html) · [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html)
 
 ## 3. 중단 지점과 경쟁 대상을 바꿔 본다
 
@@ -84,5 +86,6 @@ COMMIT;
 
 나중에 재입고해도 같은 키의 거절을 성공으로 바꾸지 않는다. 조정자가 이미 거절을 근거로 주문을 취소했을 수 있기 때문이다. 재입고 뒤 다시 구매하려는 의사는 새 주문으로 접수한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · 명령별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)
+문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [MySQL 8.4 · 명령별 잠금](https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html)

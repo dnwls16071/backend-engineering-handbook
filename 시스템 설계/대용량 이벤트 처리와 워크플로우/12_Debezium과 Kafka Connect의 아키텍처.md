@@ -35,8 +35,9 @@ Kafka Connect는 원본 시스템에서 데이터를 가져오거나 다른 시�
 스키마 변경의 전체 순서가 필요하므로 `workflow-schema-history`는 파티션 하나로 만든다. 실습에서는 시간과 크기에 의한 보존 제한도 해제한다. 병렬 처리를 위해 세 파티션으로 만든 업무 토픽
 `workflow.orders`와 설정을 분리하는 이유다.
 
+> [!NOTE]
 > **공식
-> 문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html)
+문서** [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html)
 
 ## 2. 재시작 순서와 병목을 확인한다
 
@@ -63,5 +64,6 @@ Kafka Connect는 원본 시스템에서 데이터를 가져오거나 다른 시�
 Debezium 3.6의 MySQL 커넥터는 한 태스크로 변경 스트림을 읽는다. `tasks.max`를 1에서 4로 바꿔도 한 MySQL 로그를 네 태스크가 나눠 읽지 않는다. 워커를 추가하면 기존 워커에 장애가
 났을 때 태스크가 옮겨 갈 자리는 생긴다. 소스 읽기 자체가 느리다면 DB 부하나 커넥터의 처리 속도부터 측정한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Kafka 4.3 · 모니터링](https://kafka.apache.org/43/operations/monitoring/) · [Kafka Connect 4.3 · 워커 설정](https://kafka.apache.org/43/configuration/kafka-connect-configs/)
+문서** [Debezium 3.6 · MySQL 커넥터](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Kafka 4.3 · Connect 운영](https://kafka.apache.org/43/kafka-connect/user-guide/) · [Kafka 4.3 · 모니터링](https://kafka.apache.org/43/operations/monitoring/) · [Kafka Connect 4.3 · 워커 설정](https://kafka.apache.org/43/configuration/kafka-connect-configs/)

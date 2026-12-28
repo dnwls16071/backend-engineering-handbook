@@ -85,6 +85,7 @@ Java에서 초기값이 `0`인 일반 공유 카운터에 스레드 A와 B가 �
 락을 기다리는 스레드의 순서와 준비 상태의 스레드에 CPU를 배정하는 정책은 각각 공정성에 영향을
 준다.
 
+> [!NOTE]
 > **공식 문서** [OSTEP §7 CPU 스케줄링](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) · [Linux
 >
 > `shm_overview(7)`](https://man7.org/linux/man-pages/man7/shm_overview.7.html) · [OSTEP §26 동시성](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) · [OSTEP §4.4 프로세스 상태](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) · [OSTEP §6 실행 제어와 문맥 전환](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) · [POSIX

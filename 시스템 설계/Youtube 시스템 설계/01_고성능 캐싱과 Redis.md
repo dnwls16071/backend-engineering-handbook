@@ -47,8 +47,9 @@ RAM과 SSD의 개별 접근 시간을 그대로 API 지연으로 환산할 수 �
 같은 요청 순서와 동시성으로 원본 직접 조회, 빈 캐시, 충분히 채운 캐시를 비교한다. 각 경우에 전체 p50·p99, 원본 조회 횟수, 캐시 오류율을 남긴다. 빈 캐시에서만 지연이 급증한다면 인기 키가 동시에
 만료됐을 때도 같은 경로를 조사한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Redis · 지연 원인](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/) · [MySQL 8.4 · 버퍼 풀](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html) · [Google SRE · 서비스 수준 목표](https://sre.google/sre-book/service-level-objectives/)
+문서** [Redis · Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Redis · 지연 원인](https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/) · [MySQL 8.4 · 버퍼 풀](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html) · [Google SRE · 서비스 수준 목표](https://sre.google/sre-book/service-level-objectives/)
 
 ## 2. 캐시를 적용할 지점과 성능 검증
 
@@ -85,8 +86,9 @@ Vodafone은 랜딩 페이지를 두 버전으로 나눠 실험했다. 현장 LCP
 실험군과 대조군의 인기 영상 비율과 접속 환경을 맞춘다. 재생 시작 p95, 재생 전 이탈률, 초당 원본 쿼리 수, 오래된 제목 노출률을 함께 비교한다. 적중률이 올라도 비공개 전환 후 예전 응답이 노출되면 해당
 경로의 공유 캐시 적용을 중단한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Google SRE · 서비스 수준 목표](https://sre.google/sre-book/service-level-objectives/) · [web.dev · YouTube 시청 페이지](https://web.dev/case-studies/better-youtube-web-part1) · [web.dev · Vodafone 실험](https://web.dev/case-studies/vodafone)
+문서** [Google SRE · 서비스 수준 목표](https://sre.google/sre-book/service-level-objectives/) · [web.dev · YouTube 시청 페이지](https://web.dev/case-studies/better-youtube-web-part1) · [web.dev · Vodafone 실험](https://web.dev/case-studies/vodafone)
 
 ## 3. 브라우저부터 DB 버퍼 풀까지의 네 계층
 
@@ -128,8 +130,9 @@ CDN이 다른 브라우저에 `Age: 45`인 응답을 보냈다면 그 브라우�
 `private`은 공유 캐시의 저장을 막고, `no-store`는 응답을 저장하지 않도록 지시한다. `no-cache`는 재사용 전에 검증하도록 요구한다. 이 지시어들은 애플리케이션이 직접 만드는 Redis 키를
 관리하지 않는다. 공개 범위가 바뀌면 CDN과 Redis 각각에서 이전 값이 얼마나 남는지 검증한다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9111 · HTTP 캐시](https://www.rfc-editor.org/rfc/rfc9111.html) · [Redis · Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [MySQL 8.4 · 버퍼 풀](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)
+문서** [RFC 9111 · HTTP 캐시](https://www.rfc-editor.org/rfc/rfc9111.html) · [Redis · Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [MySQL 8.4 · 버퍼 풀](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)
 
 ## 4. 다계층 적중률과 DB 부하 계산
 
@@ -173,8 +176,9 @@ MySQL 8.4에서 같은 관측 구간의 `Innodb_buffer_pool_read_requests` 증�
 미스보다 SQL이 적다면 동시 요청이 합쳐졌는지, 많다면 한 로더가 여러 테이블을 조회하거나 재시도했는지 확인한다. 배포 직후에는 정상 상태의 평균과 섞지 말고 캐시가 채워지는 동안의 초당 최고 부하를 따로
 기록한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Google SRE · 연쇄 장애](https://sre.google/sre-book/addressing-cascading-failures/) · [MySQL 8.4 · 상태 변수](https://dev.mysql.com/doc/refman/8.4/en/server-status-variables.html) · [Redis · INFO](https://redis.io/docs/latest/commands/info/)
+문서** [Google SRE · 연쇄 장애](https://sre.google/sre-book/addressing-cascading-failures/) · [MySQL 8.4 · 상태 변수](https://dev.mysql.com/doc/refman/8.4/en/server-status-variables.html) · [Redis · INFO](https://redis.io/docs/latest/commands/info/)
 
 ## 5. Cache-Aside와 동시 요청 병합
 
@@ -229,8 +233,9 @@ load(key):
 
 대표 요청이 실패하면 대기자 모두가 재시도하지 않도록 총 재시도 횟수와 동시 원본 조회 수를 제한한다. 캐시 전체 장애는 서로 다른 키가 한꺼번에 미스가 되는 상황이다. 같은 키만 병합해서는 원본을 보호하기 어렵다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Redis · 동시 미스 대응](https://redis.io/blog/how-to-tame-the-thundering-herd-problem/) · [Go · singleflight](https://pkg.go.dev/golang.org/x/sync/singleflight) · [Cloudflare · 요청 병합](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) · [Redis · 잠금 수명과 해제](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)
+문서** [Redis · Cache-Aside](https://redis.io/docs/latest/develop/use-cases/cache-aside/) · [Redis · 동시 미스 대응](https://redis.io/blog/how-to-tame-the-thundering-herd-problem/) · [Go · singleflight](https://pkg.go.dev/golang.org/x/sync/singleflight) · [Cloudflare · 요청 병합](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/) · [Redis · 잠금 수명과 해제](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/)
 
 ## 6. Write-Through와 Write-Behind의 선택 기준
 
@@ -270,8 +275,9 @@ load(key):
 배치 주기가 10초여도 장애로 처리량이 유입량보다 낮아지면 대기는 10초를 넘는다. 대기 건수, 가장 오래된 미반영 건의 나이, 재처리 건수와 원본 대비 집계 차이를 추적한다. 큐가 가득 찼을 때 입력을 제한할지
 원본으로 직접 쓸지도 정한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · 캐싱 전략](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) · [Redis · 캐시 일관성](https://redis.io/blog/cache-consistency-strategies/) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [Ehcache 3.11 · 비동기 쓰기](https://www.ehcache.org/documentation/3.11/writers.html)
+문서** [Microsoft · 캐싱 전략](https://learn.microsoft.com/en-us/azure/architecture/best-practices/caching) · [Redis · 캐시 일관성](https://redis.io/blog/cache-consistency-strategies/) · [PostgreSQL 18 · 트랜잭션](https://www.postgresql.org/docs/18/tutorial-transactions.html) · [PostgreSQL 18 · INSERT](https://www.postgresql.org/docs/18/sql-insert.html) · [Ehcache 3.11 · 비동기 쓰기](https://www.ehcache.org/documentation/3.11/writers.html)
 
 ## 7. TTL과 만료 시간 분산, CDC 무효화
 
@@ -325,8 +331,9 @@ CDC 소비자를 멈추고 제목을 수정한다. 원본 커밋 시각, 소비�
 원본을 읽던 느린 요청이 삭제 뒤 v7을 다시 채우면 TTL도 그때부터 새로 시작된다. 따라서 TTL만으로 변경 이후의 최대 노출 시간을 단정하면 안 된다. 이 경합을 막으려면 요청이 언제 시작됐고 어떤 버전의
 데이터를 읽었는지 구분해야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · TTL](https://redis.io/docs/latest/commands/ttl/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · 메모리 퇴거](https://redis.io/docs/latest/develop/reference/eviction/) · [Redis · INFO](https://redis.io/docs/latest/commands/info/) · [Redis · DEL](https://redis.io/docs/latest/commands/del/) · [Debezium · PostgreSQL CDC](https://debezium.io/documentation/reference/stable/connectors/postgresql.html) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/)
+문서** [Redis · EXPIRE](https://redis.io/docs/latest/commands/expire/) · [Redis · TTL](https://redis.io/docs/latest/commands/ttl/) · [Redis · SET](https://redis.io/docs/latest/commands/set/) · [Redis · 메모리 퇴거](https://redis.io/docs/latest/develop/reference/eviction/) · [Redis · INFO](https://redis.io/docs/latest/commands/info/) · [Redis · DEL](https://redis.io/docs/latest/commands/del/) · [Debezium · PostgreSQL CDC](https://debezium.io/documentation/reference/stable/connectors/postgresql.html) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/)
 
 ## 8. 태그와 지연 삭제, 버전 키를 활용한 일관성 관리
 
@@ -373,8 +380,9 @@ Redis의 `WATCH`를 사용하면 읽은 뒤 값이 바뀐 경우 `EXEC`이 중�
 검증용 요청에서 원본과 응답 버전을 표본 비교한다. 변경 후 1초·10초·60초 시점마다 `구버전 응답 수 / 비교 가능한 응답 수`를 구하고, 그 사이 더 최신 변경이 생긴 표본은 별도로 분류한다. 적중률이 높아도
 구버전 비율이 줄지 않으면 이벤트 지연, 태그 누락, 포인터 역행을 순서대로 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Cloudflare · 태그별 제거](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/) · [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) · [Redis · 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/) · [RFC 5861 · 지연 재검증](https://www.rfc-editor.org/rfc/rfc5861.html)
+문서** [Cloudflare · 태그별 제거](https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/) · [Microsoft · Cache-Aside](https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside) · [Meta · 캐시 일관성](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) · [Redis · 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/) · [RFC 5861 · 지연 재검증](https://www.rfc-editor.org/rfc/rfc5861.html)
 
 ## 9. 원격 Redis의 왕복 비용과 String, List
 
@@ -424,8 +432,9 @@ LRANGE lab:recent:17 0 2
 첫 번째 응답에서 키를 얻어야 두 번째 명령을 만들 수 있다면 같은 방식으로 묶을 수 없다. 파이프라이닝 자체에는 명령 사이의 격리 보장도 없다. 배치 크기를 늘려 가며 처리량, 첫 응답 지연, 응답 버퍼 메모리를
 같이 측정한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · String](https://redis.io/docs/latest/develop/data-types/strings/) · [Redis · Hash](https://redis.io/docs/latest/develop/data-types/hashes/) · [Redis · List](https://redis.io/docs/latest/develop/data-types/lists/) · [Redis · LTRIM](https://redis.io/docs/latest/commands/ltrim/) · [Redis · LRANGE](https://redis.io/docs/latest/commands/lrange/) · [Redis · Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [Redis · 파이프라이닝](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis · 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/)
+문서** [Redis · String](https://redis.io/docs/latest/develop/data-types/strings/) · [Redis · Hash](https://redis.io/docs/latest/develop/data-types/hashes/) · [Redis · List](https://redis.io/docs/latest/develop/data-types/lists/) · [Redis · LTRIM](https://redis.io/docs/latest/commands/ltrim/) · [Redis · LRANGE](https://redis.io/docs/latest/commands/lrange/) · [Redis · Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [Redis · 파이프라이닝](https://redis.io/docs/latest/develop/using-commands/pipelining/) · [Redis · 트랜잭션](https://redis.io/docs/latest/develop/using-commands/transactions/)
 
 ## 10. Set, Sorted Set, Hash와 단일 스레드의 처리 비용
 
@@ -485,8 +494,9 @@ Redis의 일반적인 데이터 명령은 한 인스턴스의 주 실행 흐름�
 클라이언트 p99가 길어질 때 `SLOWLOG GET`의 명령 실행 시간과 비교한다. 느린 로그는 클라이언트와의 통신 시간을 포함하지 않는다. 로그에 긴 명령이 없더라도 연결 풀 대기와 네트워크, 앞선 명령의
 대기열은 확인해야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · Set](https://redis.io/docs/latest/develop/data-types/sets/) · [Redis · SADD](https://redis.io/docs/latest/commands/sadd/) · [Redis · Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [Redis · ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [Redis · ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [Redis · Hash](https://redis.io/docs/latest/develop/data-types/hashes/) · [Redis · HSET](https://redis.io/docs/latest/commands/hset/) · [Redis · SLOWLOG GET](https://redis.io/docs/latest/commands/slowlog-get/)
+문서** [Redis · Set](https://redis.io/docs/latest/develop/data-types/sets/) · [Redis · SADD](https://redis.io/docs/latest/commands/sadd/) · [Redis · Sorted Set](https://redis.io/docs/latest/develop/data-types/sorted-sets/) · [Redis · ZINCRBY](https://redis.io/docs/latest/commands/zincrby/) · [Redis · ZRANGE](https://redis.io/docs/latest/commands/zrange/) · [Redis · Hash](https://redis.io/docs/latest/develop/data-types/hashes/) · [Redis · HSET](https://redis.io/docs/latest/commands/hset/) · [Redis · SLOWLOG GET](https://redis.io/docs/latest/commands/slowlog-get/)
 
 ## 11. RDB와 AOF의 복구 범위 및 fork 비용
 
@@ -536,8 +546,9 @@ AOF는 데이터 변경 명령을 기록하고 시작할 때 재생한다. 파�
 
 복원한 데이터가 완전하더라도 빈 캐시에 요청을 한꺼번에 보내면 원본 부하가 급증할 수 있다. 인기 영상부터 채울지, 원본 동시 조회 수를 제한한 채 트래픽을 단계적으로 복원할지도 시험한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Google Cloud · 복구 목표](https://docs.cloud.google.com/architecture/dr-scenarios-planning-guide) · [Redis · 영속성](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [Redis · 운영 지침](https://redis.io/docs/latest/operate/oss_and_stack/management/admin/)
+문서** [Google Cloud · 복구 목표](https://docs.cloud.google.com/architecture/dr-scenarios-planning-guide) · [Redis · 영속성](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/) · [Redis · 운영 지침](https://redis.io/docs/latest/operate/oss_and_stack/management/admin/)
 
 ## 12. Redis Cluster의 슬롯과 핫 키, Pub/Sub
 
@@ -599,5 +610,6 @@ Redis 7부터 Sharded Pub/Sub은 채널을 슬롯에 배정해 관련 샤드 안
 | 인기 키 만료 직후 요청 집중 | 진행 중인 로더 수, 원본 SQL 수, p99         | 같은 키를 기다리는 요청이 늘어도 DB 조회는 병합 범위 안에서만 늘어나야 한다.  |
 | 한 서버의 알림 구독 중단    | 다른 서버와의 버전 차이, 첫 정상 응답 시각  | 재연결만으로 놓친 이벤트가 온다고 가정하지 않고 재조회로 복구되는지 확인한다. |
 
+> [!NOTE]
 > **공식
-> 문서** [Redis · Cluster 명세](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [Redis · CLUSTER KEYSLOT](https://redis.io/docs/latest/commands/cluster-keyslot/) · [Redis · 핫 키](https://redis.io/tutorials/redis-anti-patterns-every-developer-should-avoid/) · [Redis · Pub/Sub](https://redis.io/docs/latest/develop/pubsub/)
+문서** [Redis · Cluster 명세](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/) · [Redis · CLUSTER KEYSLOT](https://redis.io/docs/latest/commands/cluster-keyslot/) · [Redis · 핫 키](https://redis.io/tutorials/redis-anti-patterns-every-developer-should-avoid/) · [Redis · Pub/Sub](https://redis.io/docs/latest/develop/pubsub/)

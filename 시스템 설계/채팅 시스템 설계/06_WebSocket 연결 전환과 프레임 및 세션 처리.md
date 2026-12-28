@@ -42,8 +42,9 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
 클라이언트가 서버로 보내는 프레임에는 마스킹이 적용된다. 각 프레임의 길이는 해당 조각의 페이로드 길이다. 예를 들어 JSON 한 건이 두 조각으로 나뉘었다면 첫 조각만 파싱해 잘못된 JSON이라고 처리해서는 안
 된다. 여기서는 프레임 처리를 WebSocket 구현에 맡기고 애플리케이션 핸들러는 완성된 텍스트 메시지를 해석한다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 6455 · Opening Handshake and Data Framing](https://www.rfc-editor.org/rfc/rfc6455.html#section-4) · [RFC 6455 · Data Framing](https://www.rfc-editor.org/rfc/rfc6455.html#section-5) · [RFC 6455 · Ping과 Pong](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5.2)
+문서** [RFC 6455 · Opening Handshake and Data Framing](https://www.rfc-editor.org/rfc/rfc6455.html#section-4) · [RFC 6455 · Data Framing](https://www.rfc-editor.org/rfc/rfc6455.html#section-5) · [RFC 6455 · Ping과 Pong](https://www.rfc-editor.org/rfc/rfc6455.html#section-5.5.2)
 
 ## 2. 핸드셰이크와 연결 핸들러의 책임을 나눈다
 
@@ -60,8 +61,9 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
 쿼리의 `userId`와 HTTP의 `X-Chat-User`는 루프백 실습에서 사용자를 바꿔 가며 시험하기 위한 값이다. 운영 서비스에서는 인증된 HTTP 요청의 `Principal`에서 사용자 ID를 얻고 방
 멤버십을 검사한다. 발신자 ID를 JSON에 추가한다고 다른 사람의 계정으로 보낼 수 있어서는 안 된다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Framework 6.2 · HandshakeInterceptor](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/server/HandshakeInterceptor.html) · [Spring Framework 6.2 · TextWebSocketHandler](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/handler/TextWebSocketHandler.html) · [Spring Security · WebSocket Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/websocket.html) · [Spring Framework 6.2 · WebSocketSession](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/WebSocketSession.html)
+문서** [Spring Framework 6.2 · HandshakeInterceptor](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/server/HandshakeInterceptor.html) · [Spring Framework 6.2 · TextWebSocketHandler](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/handler/TextWebSocketHandler.html) · [Spring Security · WebSocket Authentication](https://docs.spring.io/spring-security/reference/6.5/servlet/integrations/websocket.html) · [Spring Framework 6.2 · WebSocketSession](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/web/socket/WebSocketSession.html)
 
 ## 3. Raw WebSocket과 STOMP의 추상화 수준을 비교한다
 
@@ -74,5 +76,6 @@ Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
 STOMP에서 수신자가 보내는 ACK와 이 서비스의 저장 ACK는 서로 다른 사건이다. 외부 브로커 릴레이를 쓰더라도 보낸 메시지가 DB에 커밋됐는지, 끊긴 구간을 어느 순번부터 읽을지는 저장과 재접속 계약에 남겨
 둔다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Framework · STOMP Overview](https://docs.spring.io/spring-framework/reference/web/websocket/stomp/overview.html) · [Spring Framework · External Broker](https://docs.spring.io/spring-framework/reference/web/websocket/stomp/handle-broker-relay.html) · [RFC 6455 · Data Framing](https://www.rfc-editor.org/rfc/rfc6455.html#section-5)
+문서** [Spring Framework · STOMP Overview](https://docs.spring.io/spring-framework/reference/web/websocket/stomp/overview.html) · [Spring Framework · External Broker](https://docs.spring.io/spring-framework/reference/web/websocket/stomp/handle-broker-relay.html) · [RFC 6455 · Data Framing](https://www.rfc-editor.org/rfc/rfc6455.html#section-5)

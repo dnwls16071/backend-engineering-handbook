@@ -18,8 +18,9 @@
 작업 자체가 보이지 않는 경우에는 지연된 차감 가능성이 있다. 이 설계는 차감을 확인하기 전에는 반환을 지시하지 않는다. 확인되지 않은 주문을 즉시 취소해야 하는 시스템은 참가자도 취소 사실을 보존해 늦게 도착한
 차감을 막을 수 있어야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
 ## 2. 반환 이력을 먼저 확인하는 트랜잭션
 
@@ -50,8 +51,9 @@ COMMIT;
 두 변경은 각각 한 행이어야 한다. 애플리케이션은 각 문장 직후 결과를 확인하고 오류나 0행 갱신이면 남은 처리를 중단해 전체를 롤백한다. 예를 들어 계정이 폐쇄돼 잔액 갱신이 0행이면 반환 원장만 남겨서는 안
 된다. 계정 처리 방침을 확인할 때까지 주문은 `COMPENSATING`으로 남긴다.
 
+> [!NOTE]
 > **공식
-> 문서** [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html)
+문서** [MySQL 8.4 · 잠금 읽기](https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html) · [MySQL 8.4 · 로컬 커밋과 롤백](https://dev.mysql.com/doc/refman/8.4/en/commit.html) · [MySQL 8.4 · 오류별 롤백 범위](https://dev.mysql.com/doc/refman/8.4/en/innodb-error-handling.html) · [MySQL 8.4 · 조건부 갱신](https://dev.mysql.com/doc/refman/8.4/en/update.html)
 
 ## 3. 다른 거래가 끼어든 상태에서 검산한다
 
@@ -75,5 +77,6 @@ GROUP BY debit_id;
 반환 커밋 직후 응답을 유실시키고 조정자를 재시작한다. `O17:refund`를 다시 보내도 원장 행 수와 잔액은 그대로여야 한다. 반환 확인을 저장하고 `O17:restore`를 준비한 뒤 재고 복원까지 확인해야
 취소가 끝난다. 재고 서비스가 멈춘 동안 이미 돌려준 포인트를 다시 차감하지 않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

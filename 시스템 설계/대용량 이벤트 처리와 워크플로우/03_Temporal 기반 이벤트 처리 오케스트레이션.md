@@ -26,8 +26,9 @@ Boot 프로세스 안에 있어도 종료 조건이 다르다.
 그림은 가능한 실행 순서 중 하나다. 워커가 일을 시작하기 전에 Kafka의 커밋이 끝나야 한다는 제약은 없다. **워커가 기다리는 것은 Temporal의 작업이고 리스너가 기다리는 것은 시작 요청에 대한
 응답이다.** 작업을 가져갈 워커가 없어도 시작 이력만 먼저 남을 수 있다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Temporal · 작업 큐](https://docs.temporal.io/task-queue) · [Temporal · 이벤트 이력](https://docs.temporal.io/encyclopedia/event-history) · [Temporal · 워크플로 결정성](https://docs.temporal.io/workflow-definition)
+문서** [Temporal SDK 1.31.0 · WorkflowClient](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/client/WorkflowClient.java) · [Spring Kafka 3.3 · 오프셋 커밋](https://docs.spring.io/spring-kafka/reference/3.3/kafka/receiving-messages/message-listener-container.html) · [Temporal · 작업 큐](https://docs.temporal.io/task-queue) · [Temporal · 이벤트 이력](https://docs.temporal.io/encyclopedia/event-history) · [Temporal · 워크플로 결정성](https://docs.temporal.io/workflow-definition)
 
 ## 2. 장애 경계마다 멱등 키를 사용한다
 
@@ -51,5 +52,6 @@ Activity 본문이 다시 실행될 수 있다. 이때 DB에 남은 이벤트 ID
 실습에서는 실행 중인 ID의 충돌과 이력이 보존된 종료 실행의 ID 재사용을 모두 거절한다. 이미 시작됐다는 사실만으로 성공을 판정할 수는 없다. 기존 실행이 실패로 끝났다면 재전달만 기다려도 새 실행이 만들어지지
 않으므로 실패 이력과 처리 행을 함께 확인해야 한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal · Workflow ID와 Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · 이벤트 이력](https://docs.temporal.io/encyclopedia/event-history) · [Temporal · Activity 실행](https://docs.temporal.io/activities) · [MySQL 8.4 · 중복 키 처리](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Temporal · 워크플로 결정성](https://docs.temporal.io/workflow-definition)
+문서** [Temporal · Workflow ID와 Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · 이벤트 이력](https://docs.temporal.io/encyclopedia/event-history) · [Temporal · Activity 실행](https://docs.temporal.io/activities) · [MySQL 8.4 · 중복 키 처리](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Temporal · 워크플로 결정성](https://docs.temporal.io/workflow-definition)

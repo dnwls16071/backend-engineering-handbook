@@ -4,7 +4,8 @@
 
 **30–60초 답변**
 
-> REST는 분산 하이퍼미디어 시스템을 위한 아키텍처 스타일입니다. 균일 인터페이스에서는 URI로 리소스를 식별하고, JSON 같은 표현으로 리소스를 조회하거나 변경합니다. HTTP 메서드·상태 코드·미디어
+> [!NOTE]
+> **REST는 분산 하이퍼미디어 시스템을 위한 아키텍처 스타일입니다.** 균일 인터페이스에서는 URI로 리소스를 식별하고, JSON 같은 표현으로 리소스를 조회하거나 변경합니다. HTTP 메서드·상태 코드·미디어
 > 타입으로 메시지의 의미를 전달하고, 응답의 링크나 폼으로 클라이언트가 다음에 할 수 있는 동작을 발견하게 합니다. 예를 들어 `GET /orders/42`의 응답에 결제 링크가 있으면 클라이언트는 그 링크를
 > 따라갈
 > 수 있습니다. 또 클라이언트와 서버의 책임을 분리하고, 각 요청에 처리에 필요한 맥락을 담고, 응답의 캐시 가능 여부를 명시합니다. 클라이언트와 서버 사이에 프록시나 캐시를 둘 수 있는 계층 구조도 제약에
@@ -23,7 +24,8 @@
 
 **30–60초 답변**
 
-> HTTP로 구현한 REST API는 리소스와 표현을 중심으로 설계하고 표준 HTTP 메서드·상태 코드·캐시를 활용합니다. gRPC는 서비스와 원격 메서드를 중심으로 설계합니다. 기본적으로 `.proto`에
+> [!TIP]
+> **HTTP로 구현한 REST API는 리소스와 표현을 중심으로 설계하고 표준 HTTP 메서드·상태 코드·캐시를 활용합니다.** gRPC는 서비스와 원격 메서드를 중심으로 설계합니다. 기본적으로 `.proto`에
 > 서비스와 메시지 형식을 정의하고 클라이언트 스텁과 서버 코드를 생성하며, 네이티브 gRPC는 일반적으로 HTTP/2로 Protobuf 메시지를 전송합니다. 호출은 단일 요청·응답, 서버 스트리밍, 클라이언트
 > 스트리밍, 양방향 스트리밍을 지원합니다. 브라우저나 외부 고객이 폭넓게 호출하고 HTTP 캐시를 활용하는 공개 조회 API라면 REST를 쓰겠습니다. 팀이 양쪽 클라이언트와 서버를 관리하고 강한 타입 계약이나
 > 스트리밍이 필요한 서비스 간 호출이라면 gRPC를
@@ -45,7 +47,8 @@
 
 **30–60초 답변**
 
-> 동일 출처 정책은 브라우저가 한 출처의 스크립트에서 다른 출처의 데이터에 접근하는 범위를 제한하는 정책입니다. HTTP URL의 동일 출처는 스킴, 호스트, 포트가 모두 같을 때 성립합니다. 예를 들어
+> [!NOTE]
+> **동일 출처 정책은 브라우저가 한 출처의 스크립트에서 다른 출처의 데이터에 접근하는 범위를 제한하는 정책입니다.** HTTP URL의 동일 출처는 스킴, 호스트, 포트가 모두 같을 때 성립합니다. 예를 들어
 > `https://app.example.com`과 `https://api.example.com`은 호스트가 달라 교차 출처입니다. CORS는 API가 `Access-Control-Allow-Origin` 같은 응답
 > 헤더로 어느 출처의 스크립트에 응답을 공유할지 선언하는 방식입니다. 브라우저가 그 규칙을 적용하며, API는 실제 요청에서 사용자 인증과 리소스 접근 권한을 따로 검사합니다. 브라우저에서 교차 출처 요청을 전송할
 > 수
@@ -62,7 +65,9 @@
 
 **30–60초 답변**
 
-> 일반적인 교차 출처 `fetch`에서 `GET`, `HEAD`, `POST` 중 하나를 쓰고 코드가 추가하는 헤더의 이름과 값이 CORS 안전 목록 조건을 충족하면 브라우저는 실제 요청을 바로 보낼 수 있습니다.
+> [!NOTE]
+> 일반적인 교차 출처 `fetch`에서 `GET`, `HEAD`, `POST` 중 하나를 쓰고 코드가 추가하는 헤더의 이름과 값이 **CORS 안전 목록 조건을 충족하면 브라우저는 실제 요청을 바로 보낼 수
+있습니다.**
 > `Content-Type`의 허용 미디어 타입은 `application/x-www-form-urlencoded`, `multipart/form-data`, `text/plain`입니다.
 > `application/json`을 보내거나 코드에서 `Authorization` 헤더를 붙이면 프리플라이트 대상입니다. 브라우저는 캐시된 허가가 없을 때 먼저 `OPTIONS`로 예정된 메서드와 비안전 헤더
 > 이름을
@@ -83,4 +88,5 @@
 Fetch가 프리플라이트를 요구합니다. `Access-Control-Max-Age`는 성공한 프리플라이트 허가를 얼마나 캐시할지 지정하므로, 개발자 도구에서 `OPTIONS`가 매번 보이는지는 캐시 상태에도
 좌우됩니다.
 
+> [!NOTE]
 > **공식 문서** [RFC 9111, HTTP 캐시 지시어](https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.2) · [gRPC 핵심 개념](https://grpc.io/docs/what-is-grpc/core-concepts/) · [gRPC over HTTP/2](https://grpc.github.io/grpc/core/md_doc__p_r_o_t_o_c_o_l-_h_t_t_p2.html) · [gRPC-Web 동작 및 스트리밍 지원](https://github.com/grpc/grpc-web#streaming-support) · [Protocol Buffers, proto3 기본값](https://protobuf.dev/programming-guides/proto3/#default) · [Protocol Buffers, 필드 존재 여부](https://protobuf.dev/programming-guides/field_presence/) · [WHATWG HTML, 출처](https://html.spec.whatwg.org/multipage/browsers.html#origins) · [WHATWG Fetch, CORS 프로토콜](https://fetch.spec.whatwg.org/#http-cors-protocol) · [OWASP, CSRF 방어](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) · [WHATWG Fetch, CORS 응답 헤더와 HTTP 캐시](https://fetch.spec.whatwg.org/#cors-protocol-and-http-caches) · [WHATWG Fetch, CORS 응답 헤더](https://fetch.spec.whatwg.org/#http-responses) · [WHATWG Fetch, 안전 목록 헤더](https://fetch.spec.whatwg.org/#cors-safelisted-request-header) · [WHATWG Fetch, 프리플라이트 처리](https://fetch.spec.whatwg.org/#cors-preflight-fetch) · [WHATWG Fetch, CORS 요청의 자격 증명](https://fetch.spec.whatwg.org/#cors-protocol-and-credentials) · [WHATWG Fetch, Request 생성과 프리플라이트](https://fetch.spec.whatwg.org/#dom-request) · [WHATWG Fetch, 프리플라이트 캐시](https://fetch.spec.whatwg.org/#cors-preflight-cache)

@@ -32,8 +32,9 @@ Kafka를 거치지 않고 서버에 직접 시작을 요청한다. 두 실험의
 재현에 사용한 조합은 JDK 21, Gradle 8.13, Spring Boot 3.5.8, Temporal Java SDK 1.31.0, Temporal CLI 1.11.0, MySQL 8.4, Kafka 브로커
 4.3.2, Debezium Connect 3.6이다. 로컬 개발 서버와 단일 브로커를 사용하므로 서버 장애 시의 데이터 내구성은 이 실습으로 검증할 수 없다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal CLI · Server](https://docs.temporal.io/cli/command-reference/server) · [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Temporal CLI · Task Queue](https://docs.temporal.io/cli/command-reference/task-queue)
+문서** [Temporal CLI · Server](https://docs.temporal.io/cli/command-reference/server) · [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Temporal CLI · Task Queue](https://docs.temporal.io/cli/command-reference/task-queue)
 
 ## 2. 하나의 로컬 트랜잭션으로 주문을 발행한다
 
@@ -124,8 +125,9 @@ SQL
 실행이 아직 보이지 않거나 `Pending Activities`가 있으면 잠시 뒤 **조회만** 반복한다. 정상 완료 시 `Status`는 `COMPLETED`이고 처리 행의 `order_id`는
 `lab-order-01`이다. `orders.status`는 `ACCEPTED`로 남는다. 이 실습의 Activity는 처리 테이블만 변경한다. Run ID와 `processed_at`을 적어 둔다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Temporal CLI · Workflow](https://docs.temporal.io/cli/command-reference/workflow) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · InnoDB 트랜잭션과 자동 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [MySQL 8.4 · 기본 키 위반 시 문장 롤백](https://dev.mysql.com/doc/refman/8.4/en/constraint-primary-key.html) · [MySQL 8.4 · 조인과 외부 조인](https://dev.mysql.com/doc/refman/8.4/en/join.html)
+문서** [AWS · Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html) · [Debezium 3.6 · MySQL Connector](https://debezium.io/documentation/reference/3.6/connectors/mysql.html) · [Debezium 3.6 · Outbox Event Router](https://raw.githubusercontent.com/debezium/debezium/v3.6.0.Final/documentation/modules/ROOT/pages/transformations/outbox-event-router.adoc) · [Temporal CLI · Workflow](https://docs.temporal.io/cli/command-reference/workflow) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [MySQL 8.4 · InnoDB 트랜잭션과 자동 커밋](https://dev.mysql.com/doc/refman/8.4/en/innodb-autocommit-commit-rollback.html) · [MySQL 8.4 · 기본 키 위반 시 문장 롤백](https://dev.mysql.com/doc/refman/8.4/en/constraint-primary-key.html) · [MySQL 8.4 · 조인과 외부 조인](https://dev.mysql.com/doc/refman/8.4/en/join.html)
 
 ## 3. 재전달과 대기 상태에서 결과를 검증한다
 
@@ -188,5 +190,6 @@ Worker가 없는 동안 이력은 `WorkflowExecutionStarted`와 `WorkflowTaskSch
 첫 Workflow Task에서 이미 실행을 끝낼 수 없는 이유는 당시에는 Activity의 결과가 없었기 때문이다. 마지막 세 개의 Workflow Task 관련 사건은 결과를 반영하기 위한 새 작업이다. 같은
 주문을 두 번 DB에 기록했다는 뜻으로 읽으면 안 된다.
 
+> [!NOTE]
 > **공식
-> 문서** [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activities](https://docs.temporal.io/activities) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Temporal · Task Queues](https://docs.temporal.io/task-queue) · [Temporal CLI · Workflow](https://docs.temporal.io/cli/command-reference/workflow) · [Kafka 4.3 · 소비 그룹 조회](https://kafka.apache.org/43/operations/basic-kafka-operations/)
+문서** [Temporal · Workflow ID and Run ID](https://docs.temporal.io/workflow-execution/workflowid-runid) · [Temporal · Activities](https://docs.temporal.io/activities) · [MySQL 8.4 · INSERT ON DUPLICATE KEY UPDATE](https://dev.mysql.com/doc/refman/8.4/en/insert-on-duplicate.html) · [Apache Kafka 4.3 · Design](https://kafka.apache.org/43/design/design/) · [Temporal · Task Queues](https://docs.temporal.io/task-queue) · [Temporal CLI · Workflow](https://docs.temporal.io/cli/command-reference/workflow) · [Kafka 4.3 · 소비 그룹 조회](https://kafka.apache.org/43/operations/basic-kafka-operations/)

@@ -62,8 +62,9 @@ tasks.bootJar { archiveFileName.set("workflow-app.jar") }
 브로커 이미지 태그와 애플리케이션에 포함된 Kafka 클라이언트 버전은 별도로 확인한다. 위 조합을 빌드하면 Spring Kafka 3.3.11과 Kafka 클라이언트 3.9.1이 선택된다. 21번 실습에서 실행하는
 브로커 이미지는 4.3.2다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Boot 3.5 · Kotlin Support](https://docs.spring.io/spring-boot/3.5/reference/features/kotlin.html) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Kotlin · Configure a Gradle Project](https://kotlinlang.org/docs/gradle-configure-project.html) · [Gradle 8.13 · 의존성 확인](https://docs.gradle.org/8.13/userguide/viewing_debugging_dependencies.html) · [Spring Boot 3.5 · 의존성 버전 관리](https://docs.spring.io/spring-boot/3.5/gradle-plugin/managing-dependencies.html) · [Kotlin · Spring 컴파일러 플러그인](https://kotlinlang.org/docs/all-open-plugin.html)
+문서** [Spring Boot 3.5 · Kotlin Support](https://docs.spring.io/spring-boot/3.5/reference/features/kotlin.html) · [Spring Boot 3.5 · System Requirements](https://docs.spring.io/spring-boot/3.5/system-requirements.html) · [Kotlin · Configure a Gradle Project](https://kotlinlang.org/docs/gradle-configure-project.html) · [Gradle 8.13 · 의존성 확인](https://docs.gradle.org/8.13/userguide/viewing_debugging_dependencies.html) · [Spring Boot 3.5 · 의존성 버전 관리](https://docs.spring.io/spring-boot/3.5/gradle-plugin/managing-dependencies.html) · [Kotlin · Spring 컴파일러 플러그인](https://kotlinlang.org/docs/all-open-plugin.html)
 
 ## 2. Spring Boot 진입점을 추가한다
 
@@ -105,5 +106,6 @@ jar tf build/libs/workflow-app.jar | grep -E 'WorkflowAppKt|OrderEventListener|O
 `BOOT-INF/classes/workflowlab/`에 구현 클래스가, `BOOT-INF/classes/application.yml`에 설정이, `BOOT-INF/lib/`에 SDK와 클라이언트가 있어야 한다.
 클래스가 빠졌다면 소스 경로와 패키지를 확인한다. 실행 JAR을 만들 때는 브로커나 DB가 없어도 된다. 앱을 실행할 때 필요한 주소와 비밀번호는 17번과 18번에서 지정한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Spring Boot 3.5 · 실행 JAR 구성](https://docs.spring.io/spring-boot/3.5/gradle-plugin/packaging.html) · [Gradle 8.13 · 의존성 확인](https://docs.gradle.org/8.13/userguide/viewing_debugging_dependencies.html) · [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java) · [Spring Boot 3.5 · 기본 패키지와 컴포넌트 탐색](https://docs.spring.io/spring-boot/3.5/reference/using/structuring-your-code.html)
+문서** [Spring Boot 3.5 · 실행 JAR 구성](https://docs.spring.io/spring-boot/3.5/gradle-plugin/packaging.html) · [Gradle 8.13 · 의존성 확인](https://docs.gradle.org/8.13/userguide/viewing_debugging_dependencies.html) · [Temporal SDK 1.31.0 · WorkerFactory](https://github.com/temporalio/sdk-java/blob/v1.31.0/temporal-sdk/src/main/java/io/temporal/worker/WorkerFactory.java) · [Spring Boot 3.5 · 기본 패키지와 컴포넌트 탐색](https://docs.spring.io/spring-boot/3.5/reference/using/structuring-your-code.html)

@@ -18,8 +18,9 @@
 주문 상태만 확인하면 재고 복원을 두 번 해서 수량이 6개가 된 경우를 놓친다. 잔액만 확인하면 원장에서 차감과 반환을 두 번씩 실행한 문제를 놓친다. 참가자별 원본 키로 이력 수와 금액을 확인하고, 종료된 주문에
 실행할 명령이 남아 있지 않은지도 검사한다.
 
+> [!NOTE]
 > **공식
-> 문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 2. 포인트 커밋 직전과 직후를 재현한다
 
@@ -70,6 +71,7 @@ for cut in ("before", "after"):
 각 실행에서 호출 수는 3, 차감 건수는 1이다. 두 번째 호출의 키만 `O17:points:retry`로 바꿔 보면 커밋 뒤 응답 유실 경로에서 차감이 두 건으로 늘어난다. 테스트가 잘못된 구현을 잡는지도 확인할
 수 있다. 이 예제는 중복 판정을 독립적으로 시험하며 DB의 동시성이나 실제 프로세스 재시작까지 재현하지는 않는다.
 
+> [!NOTE]
 > **공식 문서** [AWS · 요청 키와 멱등성](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 3. 실제 서비스 경계에서 복구를 시험한다
@@ -85,5 +87,6 @@ for cut in ("before", "after"):
 같은 실험을 포인트 반환 직후로 옮긴다. 반환에 성공한 뒤 재고 복원 앞에서 워커가 중단됐다면 새 워커는 기존 반환 결과를 확인하고 남은 복원으로 진행해야 한다. 복원이 끝난 뒤 예전 포인트 성공 응답을 다시
 전달해도 종료한 주문이 확정으로 바뀌지 않는지 확인한다.
 
+> [!NOTE]
 > **공식
-> 문서** [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
+문서** [AWS · Saga 조정자의 책임](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

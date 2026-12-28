@@ -19,6 +19,7 @@
 사례에서 포인트 성공 뒤 주문 확정은 일시 장애만 발생할 수 있는 단계로 한정했다. 추가 심사에서 영구 거절될 수 있다면 표에 포인트 반환 단계도 필요하다. `CANCELED`를 기록하기 전에 복원할 항목이 모두
 처리됐는지 확인한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · Saga의 구성](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -38,6 +39,7 @@
 재고 서비스가 같은 E2를 두 번 발행하면 소비자는 처리 이력으로 중복을 확인한다. 서로 다른 이벤트 ID가 같은 차감을 가리킬 수도 있으므로 포인트 서비스는 주문별 차감 키도 확인한다. 이 예제는 한 주문에 포인트
 사용이 한 건뿐이다. 분할 결제를 지원하면 결제 회차를 구별하는 식별자가 필요하다.
 
+> [!NOTE]
 >
 **근거** [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
@@ -56,6 +58,7 @@
 
 앞의 표에서 주문 확정은 해당 Saga의 끝이다. 배송까지 다루는 예에서는 별도 배송 흐름에 인계 피벗을 둔다. 서로 다른 업무의 종료 상태를 한 필드에 섞지 않는다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · 피벗과 재시도](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)
 
@@ -69,5 +72,6 @@
 
 복원 완료 뒤 같은 거절을 다시 전달해 보자. 주문이 `CANCELED`를 유지하고 복원 내역도 한 건이어야 한다. 상태만 그대로이고 재고가 한 번 더 늘었다면 참가자의 중복 처리 검사가 빠진 것이다.
 
+> [!NOTE]
 >
 **근거** [Microsoft · 서비스 간 격리와 동시 변경](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)

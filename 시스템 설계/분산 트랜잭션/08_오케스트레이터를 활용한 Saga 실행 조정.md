@@ -20,6 +20,7 @@
 ‘포인트 결과 대기’에는 명령이 아직 발송되지 않은 경우도 포함한다. 재고 성공과 다음 명령을 같은 트랜잭션으로 저장하면 전송 직전에 종료되어도 무엇을 보낼지 남는다. 별도 워커가 커밋된 명령을 읽어 포인트 서비스에
 전달한다.
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [AWS · 트랜잭셔널 아웃박스](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
 
@@ -50,6 +51,7 @@
 
 ![같은 버전 7을 읽어도 먼저 갱신한 워커만 보상 중 상태와 복원 명령을 저장한다. 다른 워커는 변경 행이 없으면 최신 상태를 다시 읽는다.](image/08_concurrent_decision.png)
 
+> [!NOTE]
 >
 **근거** [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction) · [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
@@ -72,5 +74,6 @@
 세 경우 모두 새 프로세스는 **마지막에 저장한 명령의 결과**부터 확인한다. 참가자가 작업 키를 보관하는 기간보다 복구가 늦어졌다면 단순 재호출에 의존할 수 없다. 주문 번호와 원본 거래 이력을 대조할 수 있는
 절차가 필요하다.
 
+> [!NOTE]
 >
 **근거** [AWS · 멱등 키와 처리 결과](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [AWS · 타임아웃과 재시도](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/) · [AWS · Saga 오케스트레이션](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html) · [Microsoft · 보상 트랜잭션](https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction)

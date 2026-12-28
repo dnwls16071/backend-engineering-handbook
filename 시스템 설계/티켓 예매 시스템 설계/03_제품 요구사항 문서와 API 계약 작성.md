@@ -39,8 +39,9 @@ Content-Type: application/json
 
 기존 응답을 다시 얻어도 그 시점까지 선점이 유효하다는 보장은 없다. 반환된 만료 시각이 이미 지났다면 새 좌석 상태를 조회하고, 새 선점 의도에는 새 키를 사용한다.
 
+> [!NOTE]
 > **공식
-> 문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [RFC 9110 · HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 2. 결제는 별도 상태로 조회한다
 
@@ -58,8 +59,9 @@ Content-Type: application/json
 `CONFIRMED`와 `REFUND_PENDING`은 서로 다른 결말이다. 조회 자체가 성공했다는 `200`만으로 예매 성공을 표시할 수 없다. 본인의 결제만 조회할 수 있게 하고, OpenAPI 3.1.1에는
 확정 응답에서만 `orderId`가 필수인 조건을 기록한다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
+문서** [RFC 9110 · 202 Accepted](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3) · [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [AWS · Making Retries Safe](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)
 
 ## 3. 오류 응답과 인수 조건을 명시한다
 
@@ -85,5 +87,6 @@ Spring MVC의 `ProblemDetail`에 `code`를 추가하면 같은 `409`에서도 �
 - 예시 성능 목표를 ‘접수 p95 200 ms 이하’로 정했다면 성공한 `202`의 지연과 전체 요청 중 접수 비율을 함께 기록한다. 100건 중 99건을 거절하고 한 건만 빠르게 접수한 결과를 정상으로 판정하지
   않는다.
 
+> [!NOTE]
 > **공식
-> 문서** [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · ProblemDetail](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/http/ProblemDetail.html) · [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [Google SRE · Implementing SLOs](https://sre.google/workbook/implementing-slos/)
+문서** [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html) · [Spring Framework 6.2 · ProblemDetail](https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/http/ProblemDetail.html) · [OpenAPI 3.1.1](https://spec.openapis.org/oas/v3.1.1.html) · [Google SRE · Implementing SLOs](https://sre.google/workbook/implementing-slos/)

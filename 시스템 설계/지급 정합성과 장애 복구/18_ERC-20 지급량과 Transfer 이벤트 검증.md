@@ -13,8 +13,9 @@ StablePay는 체인 ID와 컨트랙트 주소로 지원 자산을 식별하고 �
 화면 입력이 `"12.3"`이라면 소수부 오른쪽을 0으로 채워 `"300000"`으로 만든다. 정수부 `12 × 1000000`과 합치면 `12300000`이다. 이미 최소 단위로 받은 API 필드
 `amount = "12300000"`에는 이 변환을 반복하지 않는다. 이 예제는 양수만 지급하므로 0, 음수, 지수 표기와 범위를 초과한 값도 접수 전에 거절한다.
 
+> [!NOTE]
 > **공식
-> 문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [PostgreSQL 18 · 숫자 형식](https://www.postgresql.org/docs/18/datatype-numeric.html)
+문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [PostgreSQL 18 · 숫자 형식](https://www.postgresql.org/docs/18/datatype-numeric.html)
 
 ## 2. 영수증에서 요청과 일치하는 이동을 검증한다
 
@@ -27,8 +28,9 @@ ERC-20 표준은 `transfer`가 `false`를 반환할 수 있다고 명시한다. 
 먼저 영수증이 기대하는 H1의 것인지 확인하고 실행 상태를 읽는다. 성공했다면 로그마다 발행 주소가 T인지 검사하고 `Transfer`를 해석한다. 송신자 A, 수신자 B, 값 12345678이 모두 맞는 로그가
 3번 하나라면 `(31337, B100, H1, 3)`을 지급 증거 후보로 저장한다. 여기서 3은 영수증 배열의 세 번째 원소라는 뜻이 아니라 RPC가 반환한 `logIndex`다.
 
+> [!NOTE]
 > **공식
-> 문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [EIP-658](https://eips.ethereum.org/EIPS/eip-658) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+문서** [ERC-20 표준](https://eips.ethereum.org/EIPS/eip-20) · [EIP-658](https://eips.ethereum.org/EIPS/eip-658) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
 
 ## 3. 같은 이벤트 이름을 가진 다른 토큰을 섞어 본다
 
@@ -44,5 +46,6 @@ ERC-20 표준은 `transfer`가 `false`를 반환할 수 있다고 명시한다. 
 | T에서 B에게 12345677, 수수료 주소에 1   | 0         | 수신액이 1 부족해 검토          |
 | T에서 A가 B에게 같은 금액을 두 번 전송  | 2         | 중복 효과 가능성을 조사         |
 
+> [!NOTE]
 > **공식
-> 문서** [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
+문서** [ERC-20 Transfer](https://eips.ethereum.org/EIPS/eip-20#events) · [Ethereum eth_getTransactionReceipt](https://ethereum.org/developers/docs/apis/json-rpc/#eth-gettransactionreceipt)
