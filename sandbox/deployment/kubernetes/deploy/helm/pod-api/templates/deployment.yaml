@@ -1,23 +1,27 @@
+{ { - if not (has .Values.slot (list "blue" "green")) } }
+  { { - fail "slot must be blue or green" } }
+  { { - end } }
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: { { .Release.Name } }
+  name: "{{ .Release.Name }}"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: { { .Release.Name } }
+      app: pod-api
+      slot: "{{ .Values.slot }}"
   template:
     metadata:
       labels:
-        app: { { .Release.Name } }
-        slot: helm
+        app: pod-api
+        slot: "{{ .Values.slot }}"
     spec:
       automountServiceAccountToken: false
       containers:
         - name: api
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
-          imagePullPolicy: Never
+          image: "{{ required "image.repository is required" .Values.image.repository }}@{{ required "image.digest is required" .Values.image.digest }}"
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 8080

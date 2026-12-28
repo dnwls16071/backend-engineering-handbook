@@ -4,7 +4,7 @@
 
 - **판단 기준** — 지금 요청을 받아도 되는지와 컨테이너를 재시작해야 하는지를 분리한다.
 - **검사 순서** —
-  kubelet은 [startup 성공 후](https://github.com/kubernetes/website/blob/snapshot-final-v1.32/content/en/docs/concepts/workloads/pods/pod-lifecycle.md)
+  kubelet은 [startup 성공 후](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
   readiness와 liveness를 각각 실행한다. 이
   앱은 [Actuator](https://docs.spring.io/spring-boot/4.2/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes)
   를 앱과 같은 `http` 포트에 노출한다.
@@ -23,18 +23,18 @@
 | liveness  | `/liveness`                  | 10초 × 3         | 같은 Pod에서 컨테이너 재시작 |
 
 **② 준비 검사만
-실패시키기** — [Pod 템플릿 변경](https://github.com/kubernetes/website/blob/snapshot-final-v1.32/content/en/docs/concepts/workloads/controllers/deployment.md)
+실패시키기** — [Pod 템플릿 변경](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 으로 새 Pod가 생긴다. 새 Pod가 기동한 뒤 아래 조회 두 개를 반복한다.
 
 ```sh
-kubectl --context=docker-desktop -n boot-lab apply -k .aws/kube_config/overlays/local
-kubectl --context=docker-desktop -n boot-lab rollout status deployment/kubernetes-lab
-kubectl --context=docker-desktop -n boot-lab patch deployment kubernetes-lab \
+kubectl --context=personal-kubernetes-lab -n boot-lab apply -k .aws/.local/release
+kubectl --context=personal-kubernetes-lab -n boot-lab rollout status deployment/kubernetes-lab
+kubectl --context=personal-kubernetes-lab -n boot-lab patch deployment kubernetes-lab \
   --type=json -p='[{"op":"replace",
   "path":"/spec/template/spec/containers/0/readinessProbe/httpGet/path",
   "value":"/missing"}]'
-kubectl --context=docker-desktop -n boot-lab get pods -l app.kubernetes.io/name=kubernetes-lab
-kubectl --context=docker-desktop -n boot-lab get endpointslices \
+kubectl --context=personal-kubernetes-lab -n boot-lab get pods -l app.kubernetes.io/name=kubernetes-lab
+kubectl --context=personal-kubernetes-lab -n boot-lab get endpointslices \
   -l kubernetes.io/service-name=kubernetes-lab \
   -o jsonpath='{range .items[*].endpoints[*]}{.targetRef.name}{" "}{.conditions.ready}{"\n"}{end}'
 ```
@@ -42,8 +42,8 @@ kubectl --context=docker-desktop -n boot-lab get endpointslices \
 기존 Pod는 `true`로 요청을 받는다. 새 Pod는 `false`, `READY 0/1`, `RESTARTS 0`이다. **복구 후** 롤아웃 완료를 기다린다.
 
 ```sh
-kubectl --context=docker-desktop -n boot-lab apply -k .aws/kube_config/overlays/local
-kubectl --context=docker-desktop -n boot-lab rollout status deployment/kubernetes-lab
+kubectl --context=personal-kubernetes-lab -n boot-lab apply -k .aws/.local/release
+kubectl --context=personal-kubernetes-lab -n boot-lab rollout status deployment/kubernetes-lab
 ```
 
 ## 3. 장애의 80%를 유발하는 함정과 트러블슈팅 (Critical 20% Pitfalls)
@@ -60,5 +60,6 @@ kubectl --context=docker-desktop -n boot-lab rollout status deployment/kubernete
   실패한다면 [앱 포트에 검사 경로](https://docs.spring.io/spring-boot/4.2/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes)
   를 추가한다.
 
-> Context7 · Kubernetes
-> 1.32 [검사 순서와 실패 처리](https://github.com/kubernetes/website/blob/snapshot-final-v1.32/content/en/docs/concepts/workloads/pods/pod-lifecycle.md) · [느린 기동 보호](https://github.com/kubernetes/website/blob/snapshot-final-v1.32/content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md)
+> Context7 · Kubernetes 공식
+>
+> 문서 · [검사 순서와 실패 처리](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/) · [느린 기동 보호](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)

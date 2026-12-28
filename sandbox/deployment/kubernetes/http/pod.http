@@ -1,32 +1,29 @@
-# 프로젝트 루트에서 대상 환경의 명령만 실행하고 요청을 마치면 Ctrl+C로 종료한다.
-# local · Docker Desktop
-# kubectl --context docker-desktop -n boot-lab port-forward svc/kubernetes-lab 18080:80
-@local = http://127.0.0.1:18080
+# dev · Amazon EKS. 프로젝트 루트에서 해당 포트 포워딩을 실행하고 요청 후 Ctrl+C로 종료한다.
+# AWS_PROFILE=personal kubectl --kubeconfig .aws/.local/kubeconfig --context personal-kubernetes-lab -n boot-delivery port-forward svc/pod-api 18083:80
+@kustomize = http://127.0.0.1:18083
 
-# dev · Amazon EKS
-# AWS_PROFILE=personal .aws/.local/bin/kubectl --kubeconfig .aws/.local/kubeconfig --context personal-kubernetes-lab -n boot-lab port-forward svc/kubernetes-lab 18081:80
+# AWS_PROFILE=personal kubectl --kubeconfig .aws/.local/kubeconfig --context personal-kubernetes-lab -n boot-helm port-forward svc/pod-api 18084:80
+@helm = http://127.0.0.1:18084
+
+# AWS_PROFILE=personal kubectl --kubeconfig .aws/.local/kubeconfig --context personal-kubernetes-lab -n boot-lab port-forward svc/kubernetes-lab 18081:80
 @dev = http://127.0.0.1:18081
 
-### [local] Pod 정보 조회
-GET {{local}}/pod
+### Helm 활성 슬롯 확인. 전환 후에는 포트 포워딩을 다시 연결한다.
+GET {{helm}}/pod
 Accept: application/json
 
-### [local] Liveness
-GET {{local}}/actuator/health/liveness
+### Kustomize 활성 슬롯 확인. 전환 후에는 포트 포워딩을 다시 연결한다.
+GET {{kustomize}}/pod
 Accept: application/json
 
-### [local] Readiness
-GET {{local}}/actuator/health/readiness
-Accept: application/json
-
-### [dev] Pod 정보 조회
+### EKS 실습 Pod 정보
 GET {{dev}}/pod
 Accept: application/json
 
-### [dev] Liveness
+### Liveness
 GET {{dev}}/actuator/health/liveness
 Accept: application/json
 
-### [dev] Readiness
+### Readiness
 GET {{dev}}/actuator/health/readiness
 Accept: application/json

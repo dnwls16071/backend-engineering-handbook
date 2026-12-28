@@ -1,3 +1,4 @@
+slot: ""
 image:
-  repository: kubernetes-lab
-  tag: local
+  repository: ""
+  digest: ""

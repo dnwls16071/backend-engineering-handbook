@@ -15,8 +15,8 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: api
-          image: kubernetes-lab:local
-          imagePullPolicy: Never
+          image: kubernetes-lab
+          imagePullPolicy: IfNotPresent
           ports:
             - name: http
               containerPort: 8080

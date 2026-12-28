@@ -2,77 +2,60 @@
 
 ## 1. 본질과 핵심 메커니즘 (Core 20%)
 
-같은 Spring Boot 이미지를 두 번 배포한다. **Helm으로 먼저 실행 가능성을 확인하고, Kustomize로 트래픽을 받을 Pod를 준비한다.** 두 도구가 같은 리소스를 덮어쓰지 않도록 네임스페이스를
-분리했다.
+[Jenkinsfile](../Jenkinsfile)은 빌드마다 한 도구만 사용한다. 두 방식 모두 `pod-api-blue`와 `pod-api-green` 중 대기 슬롯을 갱신한다. 활성 슬롯은 각
+네임스페이스의 [공용 Service](../deploy/active.yaml)에서 `spec.selector.slot`으로 확인한다.
 
-| 선택 기준   | [Helm 3](https://helm.sh/docs/v3/topics/charts/)                      | [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) |
-|-------------|-----------------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| 변경 단위   | Chart 템플릿에 values를 넣어 릴리스 생성                              | 일반 YAML에 이름·레이블·이미지 등 차이만 합성                                          |
-| 장점        | 팀에 배포할 패키지와 설정 인터페이스를 버전으로 관리                  | 기본 YAML과 환경별 변경을 코드 리뷰에서 비교하기 쉬움                                  |
-| 비용        | 템플릿 분기가 많아지면 렌더링 결과까지 확인해야 함                    | 패치가 많아지면 적용 순서와 대상 추적이 어려움                                         |
-| 복구        | [릴리스 리비전으로 복귀](https://helm.sh/docs/v3/helm/helm_rollback/) | 이전 선언을 재적용하거나 이번 실습처럼 Service 선택자를 복구                           |
-| 이 프로젝트 | `boot-helm`에서 릴리스 하나 검증                                      | `boot-delivery`에서 Blue와 Green을 독립적으로 관리                                     |
+| 구분      | [Helm 3](https://helm.sh/docs/v3/helm/helm_upgrade/) | [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) |
+|-----------|------------------------------------------------------|----------------------------------------------------------------------------------------|
+| 선택      | `HELM` → `boot-helm`                                 | `KUSTOMIZE` → `boot-delivery` (기본값)                                                 |
+| 입력      | Chart와 이미지·슬롯 값                               | 공통 YAML과 슬롯별 overlay                                                             |
+| 관리 단위 | 슬롯별 독립 릴리스와 이력                            | 슬롯별 Deployment와 Service                                                            |
+| 장단점    | 패키지 재사용에 유리하나 템플릿 렌더링 필요          | YAML 차이가 명확하나 배포 이력을 따로 관리                                             |
 
 ## 2. 실무·구현의 80%를 차지하는 핵심 패턴 (Essential Patterns)
 
-프로젝트 루트에서 실행한다. Docker Desktop, JDK 25, kubectl, Helm 3이 필요하다. 검증 환경은 Helm 3.18.6, kubectl 1.33.3, Kubernetes 1.32.2다. 이
-Mac에서는 `ci/jenkins/bin`에 Helm을 두었다. 다른 환경에서는 [Helm 설치 안내](https://helm.sh/docs/v3/intro/install/)를 따른다.
-
-**① Helm으로 검증용 릴리스 배포**
+**① Helm부터 실습** — [Job 설정](07-jenkins-blue-green.md)에서 `DEPLOY_TOOL=HELM`을 선택한다. 첫 성공은 blue, 두 번째 성공은
+green이다. [Chart](../deploy/helm/pod-api)는 릴리스 이름으로 리소스를 구분하고 `slot`으로 대상 Pod를 선택한다.
 
 ```sh
-export PATH="$PWD/ci/jenkins/bin:$PATH"
-export JAVA_HOME=$(/usr/libexec/java_home -v 25)
-./gradlew clean test bootJar
-docker --context desktop-linux build -t kubernetes-lab:local .
-helm lint deploy/helm/pod-api
-helm upgrade --install pod-api deploy/helm/pod-api \
-  --kube-context docker-desktop -n boot-helm --create-namespace --atomic --wait --timeout 3m
-kubectl --context docker-desktop get --raw /api/v1/namespaces/boot-helm/services/http:pod-api:http/proxy/pod
+# EC2 에이전트에서 실행하는 핵심 명령. 변수는 Jenkins가 공급한다.
+helm upgrade --install "pod-api-$NEXT_SLOT" deploy/helm/pod-api \
+  --kube-context "$EKS_CLUSTER" -n boot-helm --set-string slot="$NEXT_SLOT" \
+  --set-string image.repository="$ECR_REPOSITORY" --set-string image.digest="$IMAGE_DIGEST" \
+  --atomic --wait --timeout 3m --history-max 5
 ```
 
-[values.yaml](../deploy/helm/pod-api/values.yaml)의 태그는 `local`
-이다. [템플릿](../deploy/helm/pod-api/templates/deployment.yaml)은 Pod 레이블을 `APP_MESSAGE`로 전달한다. 응답에서 `message`가 `helm`인지
-확인한다. [`--atomic`](https://helm.sh/docs/v3/helm/helm_upgrade/)은 업그레이드 자체가 실패했을 때 적용된다. 이후 별도로 호출한 HTTP 검사까지 되돌려 주지는 않는다.
-
-**② Kustomize로 최초 Blue 배포**
-
-아래는 빈 실습 환경에서만 실행한다. Jenkins가 이미 배포한 환경에서는 ③의 조회만 수행한다.
+**② Kustomize 비교** — 다음 빌드에서 `DEPLOY_TOOL=KUSTOMIZE`를 선택한다. `boot-delivery`에서 처음 실행하면 Helm의 현재 슬롯과 관계없이 blue로
+시작한다. [blue](../deploy/kustomize/blue/kustomization.yaml)와 [green](../deploy/kustomize/green/kustomization.yaml)은
+`nameSuffix`와 `slot`을 분리한다.
 
 ```sh
-kubectl --context docker-desktop create namespace boot-delivery
-kubectl --context docker-desktop -n boot-delivery apply -k deploy/kustomize/blue
-kubectl --context docker-desktop -n boot-delivery rollout status deployment/pod-api-blue --timeout=180s
-kubectl --context docker-desktop get --raw /api/v1/namespaces/boot-delivery/services/http:pod-api-blue:http/proxy/pod
+# 프로젝트 루트에서 이름과 selector 확인
+kubectl kustomize deploy/kustomize/blue
+kubectl kustomize deploy/kustomize/green
 ```
 
-`message`가 `blue`일 때만 [고정 Service](../deploy/kustomize/active.yaml)를 한 번 생성한다. 이후 [Jenkins](07-jenkins-blue-green.md)가
-대기 색상을 배포한다.
+배포할 때는 Jenkins가 선택한 overlay에 ECR 주소와 다이제스트를 주입해 임시 디렉터리에서 `kubectl apply -k`를 실행한다.
+
+**③ 비교** — 두 방식 모두 한 번 이상 성공한 뒤 [운영자 셸](../.aws/README.md)에서 실행한다. 선택한 네임스페이스의 슬롯만 바뀌는지 확인한다.
 
 ```sh
-kubectl --context docker-desktop -n boot-delivery create -f deploy/kustomize/active.yaml
+for ns in boot-helm boot-delivery; do
+  echo "$ns"
+  kubectl --context personal-kubernetes-lab -n "$ns" get svc pod-api -o jsonpath='{.spec.selector.slot}{"\n"}'
+  kubectl --context personal-kubernetes-lab -n "$ns" get deploy \
+    -o custom-columns='NAME:.metadata.name,IMAGE:.spec.template.spec.containers[0].image'
+done
 ```
-
-**③ 실제 대상 확인**
-
-```sh
-helm history pod-api --kube-context docker-desktop -n boot-helm
-kubectl --context docker-desktop -n boot-delivery get pods -L slot
-kubectl --context docker-desktop -n boot-delivery get svc pod-api -o jsonpath='{.spec.selector.slot}{"\n"}'
-kubectl --context docker-desktop get --raw /api/v1/namespaces/boot-delivery/services/http:pod-api:http/proxy/pod
-```
-
-고정 Service의 `slot`, 응답의 `message`, 응답한 Pod의 레이블이 일치해야 한다. 이 실습에는 Secret을 주입하지 않아 `secretConfigured: false`가 정상이다.
 
 ## 3. 장애의 80%를 유발하는 함정과 트러블슈팅 (Critical 20% Pitfalls)
 
-- **`ErrImageNeverPull`** — Docker Desktop에서 해당 태그가 보이는지 확인한다. Jenkins는 같은 태그로 덮어쓰지 않고 빌드마다 새 태그를 할당한다.
-- **두 색상에 동시에 요청 전달** — [Blue](../deploy/kustomize/blue/kustomization.yaml)
-  와 [Green](../deploy/kustomize/green/kustomization.yaml)의 `includeSelectors`와 `slot`을 비교한다.
-  `kubectl kustomize deploy/kustomize/green`으로 실제 선택자를 확인한다.
-- **재배포 직후 Blue로 되돌아감** — 고정 Service를 매 빌드마다 `apply`하면 초기값이 다시 적용된다. 색상별 Service와 배포 전환용 Service를 분리한다.
+- **릴리스 충돌** — 두 슬롯에 같은 Helm 릴리스 이름을 쓰면 활성 리소스가 변경될 수 있다. 릴리스 이름과 `slot`을 일치시킨다.
+- **복구 범위** — Helm 3의 `--atomic`은 후보 설치·업그레이드 실패를 처리한다. 두 도구 모두 전환 후 검사 실패 시 [Jenkins](07-jenkins-blue-green.md)가
+  Service를 기존 슬롯으로 복구한다. 후보 이미지와 릴리스 이력은 남는다.
+- **잘못된 전환** — `deploy/active.yaml`은 최초에만 생성한다. 매번 적용하면 green이 활성일 때 blue로 돌아갈 수 있다.
 
 ## 4. 의도적으로 배제한 80%와 확장 포인트 (Out of Scope & Next)
 
-여러 팀이 동일한 패키지를 설치하고 업그레이드해야 하면 Helm을, 팀이 소유한 YAML에서 환경별 차이가 작으면 Kustomize를 우선 검토한다. 이 실습은 비교를 위해 두 단계를 연결했다. 기존
-`boot-lab`의 PVC·HPA와 AWS 리소스는 사용하지 않는다.
+공통 패키지를 여러 팀에 공급할 때는 Chart 버전 관리를, 환경별 라벨과 설정 차이를 검토할 때는 overlay를 우선 고려한다. 이 실습은 도구별로 리소스가 남으므로 두 방식 모두 실행하면 두 네임스페이스의
+Pod가 함께 자원을 사용한다.

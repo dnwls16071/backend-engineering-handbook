@@ -1,12 +1,17 @@
 // Pipeline from SCM · Script Path: sandbox/deployment/kubernetes/Jenkinsfile
-def smoke(String namespace, String service, String expected) {
-    withEnv(["CHECK_NS=${namespace}", "CHECK_SERVICE=${service}", "EXPECTED=${expected}"]) {
+def smoke(String service, String expected) {
+    withEnv(["CHECK_SERVICE=${service}", "EXPECTED=${expected}"]) {
         sh(label: "Smoke: ${service} → ${expected}", script: '''
             set -eu
-            url="/api/v1/namespaces/$CHECK_NS/services/http:$CHECK_SERVICE:http/proxy"
+            if [ "$CHECK_SERVICE" != pod-api ]; then
+                image=$(kubectl --context "$EKS_CLUSTER" -n "$TARGET_NS" get deployment "$CHECK_SERVICE" \\
+                    -o jsonpath='{.spec.template.spec.containers[0].image}')
+                test "$image" = "$ECR_REPOSITORY@$IMAGE_DIGEST"
+            fi
+            url="/api/v1/namespaces/$TARGET_NS/services/http:$CHECK_SERVICE:http/proxy"
             for attempt in $(seq 1 15); do
-                if body=$(kubectl --context docker-desktop --request-timeout=5s get --raw "$url/pod") &&
-                   echo "$body" | jq -e --arg slot "$EXPECTED" '.message == $slot and (.name | startswith("pod-api-"))' >/dev/null; then
+                if body=$(kubectl --context "$EKS_CLUSTER" --request-timeout=5s get --raw "$url/pod") &&
+                   echo "$body" | jq -e --arg slot "$EXPECTED" '.message == $slot and (.name | startswith("pod-api-" + $slot + "-"))' >/dev/null; then
                     echo "$body" | jq '{name,message}'
                     exit 0
                 fi
@@ -27,13 +32,13 @@ def route(String from, String to) {
                 {op:"test", path:"/spec/selector/slot", value:$old},
                 {op:"replace", path:"/spec/selector/slot", value:$new}
             ]')
-            kubectl --context docker-desktop -n boot-delivery patch service pod-api --type=json -p "$patch"
+            kubectl --context "$EKS_CLUSTER" -n "$TARGET_NS" patch service pod-api --type=json -p "$patch"
         ''')
     }
 }
 
 pipeline {
-    agent { label 'desktop' }
+    agent { label 'aws' }
     options {
         disableConcurrentBuilds()
         timeout(time: 20, unit: 'MINUTES')
@@ -41,6 +46,8 @@ pipeline {
     }
     triggers { pollSCM('H/5 * * * *') }
     parameters {
+        choice(name: 'DEPLOY_TOOL', choices: ['KUSTOMIZE', 'HELM'],
+            description: '배포 도구를 하나 선택합니다. 자동 빌드의 기본값은 KUSTOMIZE입니다.')
         booleanParam(name: 'TEST_ROLLBACK', defaultValue: false,
             description: '기존 배포가 있을 때 전환 직후 실패를 주입해 자동 복구를 확인합니다.')
     }
@@ -48,6 +55,53 @@ pipeline {
         PROJECT = 'sandbox/deployment/kubernetes'
     }
     stages {
+        stage('Select target') {
+            steps {
+                script {
+                    env.TOOL = params.DEPLOY_TOOL ?: 'KUSTOMIZE'
+                    if (env.TOOL == 'HELM') {
+                        env.TARGET_NS = 'boot-helm'
+                    } else if (env.TOOL == 'KUSTOMIZE') {
+                        env.TARGET_NS = 'boot-delivery'
+                    } else {
+                        error('지원하지 않는 배포 도구입니다.')
+                    }
+                    env.KUBECONFIG = "${pwd(tmp: true)}/kubeconfig"
+                }
+                sh '''
+                    set +x
+                    set -eu
+                    account=$(aws sts get-caller-identity --query Account --output text)
+                    test "$ECR_REPOSITORY" = "$account.dkr.ecr.$AWS_REGION.amazonaws.com/$EKS_CLUSTER"
+                    aws eks update-kubeconfig --name "$EKS_CLUSTER" --alias "$EKS_CLUSTER" \\
+                        --kubeconfig "$KUBECONFIG" >/dev/null
+                '''
+                script {
+                    env.ACTIVE = sh(returnStdout: true, script: '''
+                        set -eu
+                        service=$(kubectl --context "$EKS_CLUSTER" -n "$TARGET_NS" get service pod-api \\
+                            --ignore-not-found -o json)
+                        if [ -z "$service" ]; then
+                            echo none
+                        else
+                            printf '%s' "$service" | jq -er '.spec.selector | select(.app == "pod-api") |
+                                .slot | select(. == "blue" or . == "green")' || {
+                                echo "Invalid pod-api selector in $TARGET_NS. Check for a legacy release." >&2
+                                exit 1
+                            }
+                        fi
+                    ''').trim()
+                    if (env.ACTIVE != 'none') {
+                        smoke('pod-api', env.ACTIVE)
+                    }
+                    if (env.ACTIVE == 'none' && params.TEST_ROLLBACK) {
+                        error("${env.TARGET_NS} 최초 배포에는 복구할 이전 버전이 없습니다.")
+                    }
+                    env.NEXT_SLOT = env.ACTIVE == 'blue' ? 'green' : 'blue'
+                    echo "${env.TOOL} · ${env.TARGET_NS} · ${env.ACTIVE} → ${env.NEXT_SLOT}"
+                }
+            }
+        }
         stage('Test & package') {
             steps {
                 dir(env.PROJECT) {
@@ -55,53 +109,55 @@ pipeline {
                 }
             }
         }
-        stage('Build image') {
+        stage('Publish to ECR') {
             steps {
                 dir(env.PROJECT) {
                     script {
                         env.IMAGE_TAG = sh(returnStdout: true, script: 'echo ci-$BUILD_NUMBER-$(date +%s)').trim()
                     }
-                    sh 'docker --context desktop-linux build -t "kubernetes-lab:$IMAGE_TAG" .'
+                    sh '''
+                        set +x
+                        set -eu
+                        registry=${ECR_REPOSITORY%%/*}
+                        DOCKER_CONFIG=$(mktemp -d)
+                        export DOCKER_CONFIG
+                        trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+                        aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
+                        docker build --platform linux/arm64 -t "$ECR_REPOSITORY:$IMAGE_TAG" .
+                        docker push "$ECR_REPOSITORY:$IMAGE_TAG"
+                    '''
+                    script {
+                        env.IMAGE_DIGEST = sh(returnStdout: true, script: '''
+                            aws ecr describe-images --repository-name "$EKS_CLUSTER" \\
+                                --image-ids imageTag="$IMAGE_TAG" --query 'imageDetails[0].imageDigest' --output text
+                        ''').trim()
+                        if (!(env.IMAGE_DIGEST ==~ /sha256:[0-9a-f]{64}/)) {
+                            error('ECR 이미지 다이제스트를 확인할 수 없습니다.')
+                        }
+                    }
                 }
             }
         }
-        stage('Helm · verify') {
+        stage('Helm · preview') {
+            when { expression { env.TOOL == 'HELM' } }
             steps {
                 dir(env.PROJECT) {
                     sh '''
                         set -eu
-                        helm lint deploy/helm/pod-api
-                        helm upgrade --install pod-api deploy/helm/pod-api \\
-                            --kube-context docker-desktop -n boot-helm --set-string image.tag="$IMAGE_TAG" \\
+                        set -- --set-string slot="$NEXT_SLOT" --set-string image.repository="$ECR_REPOSITORY" \\
+                            --set-string image.digest="$IMAGE_DIGEST"
+                        helm lint deploy/helm/pod-api "$@"
+                        helm upgrade --install "pod-api-$NEXT_SLOT" deploy/helm/pod-api \\
+                            --kube-context "$EKS_CLUSTER" -n "$TARGET_NS" "$@" \\
                             --atomic --wait --timeout 3m --history-max 5
                     '''
-                    script { smoke('boot-helm', 'pod-api', 'helm') }
                 }
             }
         }
         stage('Kustomize · preview') {
+            when { expression { env.TOOL == 'KUSTOMIZE' } }
             steps {
                 dir("${env.PROJECT}/deploy/kustomize") {
-                    script {
-                        env.ACTIVE = sh(returnStdout: true, script: '''
-                            set -eu
-                            service=$(kubectl --context docker-desktop -n boot-delivery get service pod-api \\
-                                --ignore-not-found -o json)
-                            if [ -z "$service" ]; then
-                                echo none
-                            else
-                                printf '%s' "$service" | jq -er '.spec.selector | select(.app == "pod-api") |
-                                    .slot | select(. == "blue" or . == "green")'
-                            fi
-                        ''').trim()
-                        if (env.ACTIVE != 'none') {
-                            smoke('boot-delivery', 'pod-api', env.ACTIVE)
-                        }
-                        if (env.ACTIVE == 'none' && params.TEST_ROLLBACK) {
-                            error('최초 배포에는 복구할 이전 버전이 없습니다.')
-                        }
-                        env.NEXT_SLOT = env.ACTIVE == 'blue' ? 'green' : 'blue'
-                    }
                     sh '''
                         set -eu
                         # 빌드마다 별도 overlay를 만들어 Git의 원본 YAML을 유지한다.
@@ -113,32 +169,40 @@ kind: Kustomization
 resources: [../$NEXT_SLOT]
 images:
   - name: kubernetes-lab
-    newTag: "$IMAGE_TAG"
+    newName: "$ECR_REPOSITORY"
+    digest: "$IMAGE_DIGEST"
 EOF
-                        kubectl --context docker-desktop -n boot-delivery apply -k "$overlay"
-                        kubectl --context docker-desktop -n boot-delivery rollout status \\
-                            deployment/pod-api-"$NEXT_SLOT" --timeout=180s
+                        kubectl --context "$EKS_CLUSTER" -n "$TARGET_NS" apply -k "$overlay"
                     '''
-                    script { smoke('boot-delivery', "pod-api-${env.NEXT_SLOT}", env.NEXT_SLOT) }
                 }
+            }
+        }
+        stage('Verify candidate') {
+            steps {
+                sh '''
+                    set -eu
+                    kubectl --context "$EKS_CLUSTER" -n "$TARGET_NS" rollout status \\
+                        deployment/pod-api-"$NEXT_SLOT" --timeout=180s
+                '''
+                script { smoke("pod-api-${env.NEXT_SLOT}", env.NEXT_SLOT) }
             }
         }
         stage('Switch & verify') {
             steps {
                 script {
                     if (env.ACTIVE == 'none') {
-                        sh 'kubectl --context docker-desktop -n boot-delivery create -f "$PROJECT/deploy/kustomize/active.yaml"'
-                        smoke('boot-delivery', 'pod-api', 'blue')
+                        sh 'kubectl --context "$EKS_CLUSTER" -n "$TARGET_NS" create -f "$PROJECT/deploy/active.yaml"'
+                        smoke('pod-api', 'blue')
                     } else {
                         route(env.ACTIVE, env.NEXT_SLOT)
                         try {
-                            smoke('boot-delivery', 'pod-api', env.NEXT_SLOT)
+                            smoke('pod-api', env.NEXT_SLOT)
                             if (params.TEST_ROLLBACK) {
                                 error('Rollback drill')
                             }
                         } catch (failure) {
                             route(env.NEXT_SLOT, env.ACTIVE)
-                            smoke('boot-delivery', 'pod-api', env.ACTIVE)
+                            smoke('pod-api', env.ACTIVE)
                             throw failure
                         }
                     }
