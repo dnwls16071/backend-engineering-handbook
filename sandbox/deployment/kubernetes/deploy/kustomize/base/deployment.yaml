@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pod-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pod-api
+  template:
+    metadata:
+      labels:
+        app: pod-api
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: kubernetes-lab:local
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: APP_MESSAGE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['slot']
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 2
+            failureThreshold: 45
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi

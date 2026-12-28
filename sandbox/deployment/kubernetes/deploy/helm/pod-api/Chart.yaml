@@ -1,0 +1,5 @@
+apiVersion: v2
+name: pod-api
+description: Spring Boot release verification on Docker Desktop
+type: application
+version: 0.1.0

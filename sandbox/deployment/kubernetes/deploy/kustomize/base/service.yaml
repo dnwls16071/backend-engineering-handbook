@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pod-api
+spec:
+  selector:
+    app: pod-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

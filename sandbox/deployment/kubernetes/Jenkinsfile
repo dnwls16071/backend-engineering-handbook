@@ -1,0 +1,149 @@
+// Pipeline from SCM · Script Path: sandbox/deployment/kubernetes/Jenkinsfile
+def smoke(String namespace, String service, String expected) {
+    withEnv(["CHECK_NS=${namespace}", "CHECK_SERVICE=${service}", "EXPECTED=${expected}"]) {
+        sh(label: "Smoke: ${service} → ${expected}", script: '''
+            set -eu
+            url="/api/v1/namespaces/$CHECK_NS/services/http:$CHECK_SERVICE:http/proxy"
+            for attempt in $(seq 1 15); do
+                if body=$(kubectl --context docker-desktop --request-timeout=5s get --raw "$url/pod") &&
+                   echo "$body" | jq -e --arg slot "$EXPECTED" '.message == $slot and (.name | startswith("pod-api-"))' >/dev/null; then
+                    echo "$body" | jq '{name,message}'
+                    exit 0
+                fi
+                sleep 2
+            done
+            echo "No response from $EXPECTED via $CHECK_SERVICE" >&2
+            exit 1
+        ''')
+    }
+}
+
+// 다른 작업이 selector를 바꿨다면 덮어쓰지 않고 중단한다.
+def route(String from, String to) {
+    withEnv(["FROM_SLOT=${from}", "TO_SLOT=${to}"]) {
+        sh(label: "Route: ${from} → ${to}", script: '''
+            set -eu
+            patch=$(jq -nc --arg old "$FROM_SLOT" --arg new "$TO_SLOT" '[
+                {op:"test", path:"/spec/selector/slot", value:$old},
+                {op:"replace", path:"/spec/selector/slot", value:$new}
+            ]')
+            kubectl --context docker-desktop -n boot-delivery patch service pod-api --type=json -p "$patch"
+        ''')
+    }
+}
+
+pipeline {
+    agent { label 'desktop' }
+    options {
+        disableConcurrentBuilds()
+        timeout(time: 20, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '15'))
+    }
+    triggers { pollSCM('H/5 * * * *') }
+    parameters {
+        booleanParam(name: 'TEST_ROLLBACK', defaultValue: false,
+            description: '기존 배포가 있을 때 전환 직후 실패를 주입해 자동 복구를 확인합니다.')
+    }
+    environment {
+        PROJECT = 'sandbox/deployment/kubernetes'
+    }
+    stages {
+        stage('Test & package') {
+            steps {
+                dir(env.PROJECT) {
+                    sh './gradlew clean test bootJar'
+                }
+            }
+        }
+        stage('Build image') {
+            steps {
+                dir(env.PROJECT) {
+                    script {
+                        env.IMAGE_TAG = sh(returnStdout: true, script: 'echo ci-$BUILD_NUMBER-$(date +%s)').trim()
+                    }
+                    sh 'docker --context desktop-linux build -t "kubernetes-lab:$IMAGE_TAG" .'
+                }
+            }
+        }
+        stage('Helm · verify') {
+            steps {
+                dir(env.PROJECT) {
+                    sh '''
+                        set -eu
+                        helm lint deploy/helm/pod-api
+                        helm upgrade --install pod-api deploy/helm/pod-api \\
+                            --kube-context docker-desktop -n boot-helm --set-string image.tag="$IMAGE_TAG" \\
+                            --atomic --wait --timeout 3m --history-max 5
+                    '''
+                    script { smoke('boot-helm', 'pod-api', 'helm') }
+                }
+            }
+        }
+        stage('Kustomize · preview') {
+            steps {
+                dir("${env.PROJECT}/deploy/kustomize") {
+                    script {
+                        env.ACTIVE = sh(returnStdout: true, script: '''
+                            set -eu
+                            service=$(kubectl --context docker-desktop -n boot-delivery get service pod-api \\
+                                --ignore-not-found -o json)
+                            if [ -z "$service" ]; then
+                                echo none
+                            else
+                                printf '%s' "$service" | jq -er '.spec.selector | select(.app == "pod-api") |
+                                    .slot | select(. == "blue" or . == "green")'
+                            fi
+                        ''').trim()
+                        if (env.ACTIVE != 'none') {
+                            smoke('boot-delivery', 'pod-api', env.ACTIVE)
+                        }
+                        if (env.ACTIVE == 'none' && params.TEST_ROLLBACK) {
+                            error('최초 배포에는 복구할 이전 버전이 없습니다.')
+                        }
+                        env.NEXT_SLOT = env.ACTIVE == 'blue' ? 'green' : 'blue'
+                    }
+                    sh '''
+                        set -eu
+                        # 빌드마다 별도 overlay를 만들어 Git의 원본 YAML을 유지한다.
+                        overlay=$(mktemp -d ./release.XXXXXX)
+                        trap 'rm -f "$overlay/kustomization.yaml"; rmdir "$overlay"' EXIT
+                        cat > "$overlay/kustomization.yaml" <<EOF
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../$NEXT_SLOT]
+images:
+  - name: kubernetes-lab
+    newTag: "$IMAGE_TAG"
+EOF
+                        kubectl --context docker-desktop -n boot-delivery apply -k "$overlay"
+                        kubectl --context docker-desktop -n boot-delivery rollout status \\
+                            deployment/pod-api-"$NEXT_SLOT" --timeout=180s
+                    '''
+                    script { smoke('boot-delivery', "pod-api-${env.NEXT_SLOT}", env.NEXT_SLOT) }
+                }
+            }
+        }
+        stage('Switch & verify') {
+            steps {
+                script {
+                    if (env.ACTIVE == 'none') {
+                        sh 'kubectl --context docker-desktop -n boot-delivery create -f "$PROJECT/deploy/kustomize/active.yaml"'
+                        smoke('boot-delivery', 'pod-api', 'blue')
+                    } else {
+                        route(env.ACTIVE, env.NEXT_SLOT)
+                        try {
+                            smoke('boot-delivery', 'pod-api', env.NEXT_SLOT)
+                            if (params.TEST_ROLLBACK) {
+                                error('Rollback drill')
+                            }
+                        } catch (failure) {
+                            route(env.NEXT_SLOT, env.ACTIVE)
+                            smoke('boot-delivery', 'pod-api', env.ACTIVE)
+                            throw failure
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

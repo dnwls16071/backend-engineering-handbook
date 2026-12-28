@@ -1,12 +1,14 @@
 # Spring Boot로 실습하는 Kubernetes
 
-| 순서 | 실습                                                                    | 확인할 결과                                                           |
-|------|-------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| 1    | [Pod와 Deployment](docs/01-pod.md)                                      | `GET /pod`의 이름과 실제 요청을 받은 Pod 이름이 같다.                 |
-| 2    | [Naming, Labels, Selector와 Service](docs/02-naming-labels-selector.md) | `track`만 바꾸면 Pod는 살아 있고 Service 대상에서 빠진다.             |
-| 3    | [Probe](docs/03-probe.md)                                               | readiness 실패 시 새 Pod의 `READY`는 `0/1`, `RESTARTS`는 0이다.       |
-| 4    | [ConfigMap과 Secret](docs/04-configmap-secret.md)                       | 설정 변경 전후에 어느 Pod부터 새 값을 읽는지 확인한다.                |
-| 5    | [PV/PVC, Deployment, Service와 HPA](docs/05-storage-and-scaling.md)     | Pod가 교체돼도 파일이 남고 부하에 따라 요청을 받을 Pod 수가 달라진다. |
+| 순서 | 실습                                                                    | 확인할 결과                                                                      |
+|------|-------------------------------------------------------------------------|----------------------------------------------------------------------------------|
+| 1    | [Pod와 Deployment](docs/01-pod.md)                                      | `GET /pod`의 이름과 실제 요청을 받은 Pod 이름이 같다.                            |
+| 2    | [Naming, Labels, Selector와 Service](docs/02-naming-labels-selector.md) | `track`만 바꾸면 Pod는 살아 있고 Service 대상에서 빠진다.                        |
+| 3    | [Probe](docs/03-probe.md)                                               | readiness 실패 시 새 Pod의 `READY`는 `0/1`, `RESTARTS`는 0이다.                  |
+| 4    | [ConfigMap과 Secret](docs/04-configmap-secret.md)                       | 설정 변경 전후에 어느 Pod부터 새 값을 읽는지 확인한다.                           |
+| 5    | [PV/PVC, Deployment, Service와 HPA](docs/05-storage-and-scaling.md)     | Pod가 교체돼도 파일이 남고 부하에 따라 요청을 받을 Pod 수가 달라진다.            |
+| 6    | [Helm과 Kustomize](docs/06-helm-kustomize.md)                           | 같은 이미지를 Helm으로 검증한 뒤 Kustomize로 Blue에 배포한다.                    |
+| 7    | [Jenkins Blue/Green 자동 배포](docs/07-jenkins-blue-green.md)           | 대기 색상을 검증하고 Service를 전환한다. 실패를 주입하면 직전 색상으로 복구된다. |
 
 ![실선은 Job에서 Service를 거쳐 Pod로 가는 요청, 점선은 복제 수 조절과 환경 변수 주입, 볼륨 연결](images/resource-flow.png)
 
@@ -15,8 +17,8 @@
 
 ## 환경별 배포
 
-공통 YAML에 앱과 실습 리소스를 함께 정의하고 [Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)로 환경별
-차이만 적용한다. 위 다섯 실습은 Docker Desktop 기준이다.
+1~5단계는 Docker Desktop의 `boot-lab`에서 진행한다. 공통 YAML에 앱과 실습 리소스를 함께 정의하고
+[Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/)로 환경별 차이만 적용한다.
 
 | 환경                                                                         | 설정                                  | 적용 범위                                                             |
 |------------------------------------------------------------------------------|---------------------------------------|-----------------------------------------------------------------------|
@@ -24,6 +26,10 @@
 | [dev · Amazon EKS](.aws/kube_config/overlays/dev/kustomization.yaml)         | ECR 이미지 다이제스트, `IfNotPresent` | 앱, ConfigMap, Secret 참조, Probe, Service                            |
 
 `dev`는 AWS CLI의 `personal` 프로필로만 배포한다. [Terraform 구성](.aws/eks_config/dev/main.tf)과 [배포·검증·정리 방법](.aws/README.md)을 참고한다.
+
+6~7단계는 Docker Desktop에서 독립적으로 진행한다. [Helm Chart](deploy/helm/pod-api)는 `boot-helm`,
+[Blue/Green 설정](deploy/kustomize)은 `boot-delivery`에 배포한다. [Jenkins 실행 환경](ci/jenkins/compose.yaml)과
+[Jenkinsfile](Jenkinsfile)은 이 프로젝트에 있다. EKS를 생성할 필요가 없다.
 
 ## 공통 준비
 
