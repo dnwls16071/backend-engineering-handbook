@@ -1,0 +1,252 @@
+---
+---
+
+@charset "utf-8";
+
+$global-font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+$header-font-family: $global-font-family;
+
+@import "minimal-mistakes/skins/default";
+@import "minimal-mistakes";
+
+html {
+  font-size: 16px;
+}
+
+.page__content, .archive {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.page__content img {
+  display: block;
+  margin: 1.5em auto;
+}
+
+.page__content pre {
+  overflow-wrap: normal;
+}
+
+.author__urls .profile-icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+  background: center / contain no-repeat;
+
+  // Original favicon from https://acmicpc.net/favicon-32x32.png
+  &--boj {
+    background-image: url("../boj.png");
+  }
+
+  &--handbook {
+    background-image: url("../avatar.svg");
+  }
+}
+
+.handbook-nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  min-height: 2rem;
+  color: $masthead-link-color;
+
+  a, button {
+    color: inherit;
+  }
+
+  a:hover, button:hover {
+    color: $link-color;
+  }
+
+  .site-title {
+    margin-inline-end: auto;
+  }
+
+  .search__toggle {
+    margin: 0;
+    padding: 0 0.5rem;
+    font-size: 1rem;
+  }
+
+  .category-menu {
+    position: relative;
+  }
+
+  .category-menu button:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .category-menu button {
+    display: block;
+    font: inherit;
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  #category-options {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    right: 0;
+    width: 25rem;
+    max-height: min(70vh, 100dvh - 8rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.35rem;
+    background: #fff;
+    border: 1px solid #e1e5e7;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(30, 49, 58, 0.12);
+
+    button {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      color: $text-color;
+      text-align: start;
+      font-size: 0.9rem;
+      word-break: keep-all;
+      border-radius: 4px;
+
+      &:hover, &:focus-visible, &[aria-current] {
+        background: #eef5f7;
+        color: $link-color;
+      }
+    }
+  }
+
+  @media (max-width: 560px) {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    .site-title {
+      flex-basis: 100%;
+    }
+    .category-menu {
+      position: static;
+    }
+    .search__toggle {
+      margin-inline-start: auto;
+    }
+    #category-options {
+      left: 0;
+      width: 100%;
+    }
+  }
+}
+
+.search-content {
+  .search-content__inner-wrap {
+    max-width: 960px;
+  }
+
+  .search-content__form {
+    padding: 1.25rem 0 0;
+  }
+
+  .search-input {
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid #dce2e4;
+    font-size: clamp(1.2rem, 4vw, 2rem);
+
+    &:focus {
+      border-color: #31788b;
+    }
+  }
+
+  .search-tools, #search-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  .search-tools {
+    margin: 1rem 0 1.5rem;
+  }
+
+  .search-tools[hidden] {
+    display: none;
+  }
+
+  #selected-category {
+    font-size: 0.95rem;
+    color: $link-color;
+  }
+
+  #search-filters {
+    flex: 1;
+    min-width: 0;
+  }
+
+  select, .search-reset {
+    font-size: 0.9rem;
+    height: 2.5rem;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  select {
+    max-width: min(100%, 18rem);
+    padding: 0 0.65rem;
+    border: 1px solid #ccd5d9;
+    text-overflow: ellipsis;
+
+    &:focus-visible {
+      outline: 2px solid #31788b;
+    }
+  }
+
+  .search-reset {
+    border: none;
+    background: transparent;
+    color: #276c80;
+  }
+
+  .search-reset:hover {
+    text-decoration: underline;
+  }
+
+  #search-status, .result-path {
+    color: #59666e;
+    font-size: 0.875rem;
+  }
+
+  .archive__item {
+    width: 100%;
+    margin: 0;
+    padding: 1.25rem 0;
+    border-top: 1px solid #e6e9ed;
+    overflow-wrap: anywhere;
+  }
+
+  .archive__item-title {
+    margin: 0.25rem 0;
+    font-size: 1.15rem;
+  }
+
+  .archive__item-excerpt {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 600px) {
+    #search-filters {
+      flex-basis: 100%;
+      order: 1;
+    }
+    #selected-category {
+      flex: 1;
+    }
+    select {
+      width: 100%;
+      max-width: 100%;
+      font-size: 1rem;
+    }
+  }
+}

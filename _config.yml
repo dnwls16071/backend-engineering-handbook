@@ -1,0 +1,74 @@
+source: blog
+destination: _site
+theme: minimal-mistakes-jekyll
+minimal_mistakes_skin: default
+locale: ko-KR
+timezone: Asia/Seoul
+title: 백엔드 엔지니어링 핸드북
+description: 백엔드 개발과 운영에 관한 기술 노트
+url: https://dnwls16071.github.io
+baseurl: /backend-engineering-handbook
+repository: dnwls16071/backend-engineering-handbook
+author:
+  name: dnwls16071
+  avatar: "https://github.com/dnwls16071.png?size=240"
+  links:
+    - label: GitHub
+      icon: fab fa-fw fa-github
+      url: https://github.com/dnwls16071
+    - label: LinkedIn
+      icon: fab fa-fw fa-linkedin
+      url: "https://www.linkedin.com/in/%EC%9A%B0%EC%A7%84-%EC%9E%A5-93b94032b/"
+    - label: baekjoon
+      icon: profile-icon profile-icon--boj
+      url: https://solved.ac/u/dnwls16071
+    - label: Handbook
+      icon: profile-icon profile-icon--handbook
+      url: https://github.com/dnwls16071/backend-engineering-handbook
+search: true
+enable_copy_code_button: true
+words_per_minute: 200
+date_format: "%Y.%m.%d"
+paginate: 10
+paginate_path: /page:num/
+tag_archive:
+  type: liquid
+  path: /tags/
+plugins:
+  - jekyll-include-cache
+  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-sitemap
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      toc: true
+      toc_sticky: true
+      share: true
+      render_with_liquid: false
+sass:
+  style: compressed
+  quiet_deps: true
+  silence_deprecations: [ import, global-builtin, color-functions, slash-div, if-function ]
+
+# Only publish Markdown from these folders, including their subfolders.
+handbook_folders:
+  - 시스템 설계
+  - 스프링
+  - 데이터 저장소
+  - 인프라
+  - 컴퓨터 공학
+  - 자바 가상 머신(JVM)
+  - ai
+  - 소프트웨어 설계
+  - 데이터 접근
+  - 운영
+  - api
+  - 테스트
+  - 주니어 백엔드 개발자가 반드시 알아야 할 실무 지식
+  - 카프카 핵심 가이드 - 대규모 실시간 데이터와 스트림 처리

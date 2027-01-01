@@ -1,0 +1,25 @@
+<header class="masthead">
+    <div class="masthead__inner-wrap">
+        <nav aria-label="주 메뉴" class="handbook-nav" id="site-nav">
+            <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+            {% for link in site.data.navigation.main %}
+            <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
+            {% endfor %}
+            {% if site.search %}
+            <div class="category-menu">
+                <button aria-controls="category-options" aria-expanded="false" id="category-search" type="button">
+                    Categories
+                </button>
+                <div hidden id="category-options">
+                    {% for folder in site.handbook_folders %}
+                    <button type="button" value="{{ folder | escape }}">{{ folder | escape }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+            <button aria-label="문서 검색" class="search__toggle" type="button">
+                <i aria-hidden="true" class="fas fa-search"></i>
+            </button>
+            {% endif %}
+        </nav>
+    </div>
+</header>

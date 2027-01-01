@@ -1,0 +1,11 @@
+source "https://rubygems.org"
+
+gem "jekyll", "~> 4.4"
+gem "minimal-mistakes-jekyll", "4.28.1"
+gem "webrick"
+gem "bigdecimal"
+gem "csv"
+gem "base64"
+gem "logger"
+gem "ostruct"
+gem "nokogiri"
