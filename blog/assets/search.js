@@ -1,11 +1,7 @@
 // Reuse the theme's search panel. Fetch the index only on the first search.
 const searchURL = new URL('search.json', document.currentScript.src)
 const input = document.querySelector('#search')
-const category = document.querySelector('#category-search')
-const options = document.querySelector('#category-options')
-const toggle = document.querySelector('.search__toggle')
 const panel = document.querySelector('.search-content')
-const filters = document.querySelector('#search-filters')
 const summary = document.querySelector('#search-status')
 const results = document.querySelector('#results')
 const hint = summary.textContent
@@ -13,6 +9,14 @@ let index, timer
 let revision = 0
 
 const normalize = text => text.normalize('NFC').toLowerCase()
+
+function getNotes() {
+    index ??= loadIndex().catch(error => {
+        index = undefined
+        throw error
+    })
+    return index
+}
 
 async function loadIndex() {
     const response = await fetch(searchURL)
@@ -24,30 +28,6 @@ async function loadIndex() {
         path: normalize(note.folders.join(' ')),
         body: normalize(note.text)
     }))
-}
-
-// Offer the next level from the entire selected branch, even for zero matches.
-function filterByFolder(notes) {
-    if (!category.value) return notes
-    notes = notes.filter(note => note.folders[0] === category.value)
-    let depth = 1
-    for (const select of filters.children) {
-        if (!select.value) return notes
-        notes = notes.filter(note => note.folders[depth] === select.value)
-        depth++
-    }
-    const names = [...new Set(notes.map(note => note.folders[depth]).filter(Boolean))]
-    if (names.length) {
-        const select = document.createElement('select')
-        const label = depth === 1 ? '하위 주제' : '세부 주제'
-        select.setAttribute('aria-label', label)
-        select.add(new Option('전체 ' + label, ''))
-        for (const name of names.sort((a, b) => a.localeCompare(b, 'ko', {numeric: true}))) {
-            select.add(new Option(name, name))
-        }
-        filters.append(select)
-    }
-    return notes
 }
 
 function showMatches(notes, terms) {
@@ -108,18 +88,16 @@ function search(delay = 0) {
     clearTimeout(timer)
     results.replaceChildren()
     const terms = normalize(input.value).split(/[\s/›]+/).filter(Boolean)
-    if (!terms.length && !category.value) {
+    if (!terms.length) {
         summary.textContent = hint
         return
     }
     summary.textContent = '검색 중…'
     timer = setTimeout(async () => {
         try {
-            index ??= loadIndex()
-            const notes = await index
-            if (current === revision) showMatches(filterByFolder(notes), terms)
+            const notes = await getNotes()
+            if (current === revision) showMatches(notes, terms)
         } catch {
-            index = undefined
             if (current === revision) summary.textContent = '문서를 불러오지 못했습니다. 다시 시도해 주세요.'
         }
     }, delay)
@@ -130,58 +108,90 @@ input.form.addEventListener('submit', event => {
     event.preventDefault()
     search()
 })
-filters.addEventListener('change', ({target}) => {
-    while (target.nextElementSibling) target.nextElementSibling.remove()
-    search()
-})
 
-function updateCategory(option) {
-    options.querySelector('[aria-current]')?.removeAttribute('aria-current')
-    option?.setAttribute('aria-current', 'true')
-    category.value = option?.value ?? ''
-    filters.replaceChildren()
-    document.querySelector('.search-tools').hidden = !category.value
-    document.querySelector('#selected-category').textContent = category.value
-    input.placeholder = category.value ? '선택한 카테고리에서 검색' : '문서 검색'
-    search()
-}
-
-function setMenuOpen(open) {
-    options.hidden = !open
-    category.setAttribute('aria-expanded', String(open))
-}
-
-category.addEventListener('click', () => setMenuOpen(options.hidden))
-options.addEventListener('click', event => {
-    const option = event.target.closest('button')
-    if (!option) return
-    setMenuOpen(false)
-    if (!panel.classList.contains('is--visible')) toggle.click()
-    updateCategory(option)
-    input.focus()
-})
-
-function dismissMenu(event) {
-    if (!options.hidden && !category.parentElement.contains(event.target)) setMenuOpen(false)
-}
-
-document.addEventListener('click', dismissMenu)
-document.addEventListener('focusin', dismissMenu)
-// Handle Escape before the theme's keyup handler closes the search panel.
-document.addEventListener('keyup', event => {
-    if (event.key !== 'Escape' || options.hidden) return
-    event.stopPropagation()
-    setMenuOpen(false)
-    category.focus()
-}, true)
-input.form.addEventListener('reset', event => {
-    event.preventDefault()
-    input.value = ''
-    updateCategory()
-    if (panel.classList.contains('is--visible')) input.focus()
-})
-
-// The theme closes the search panel on either the magnifier or Escape.
+// Closing the global search returns to the current category without changing its filters.
 new MutationObserver(() => {
-    if (!panel.classList.contains('is--visible')) input.form.reset()
+    if (!panel.classList.contains('is--visible')) {
+        input.value = ''
+        search()
+    }
 }).observe(panel, {attributes: true, attributeFilter: ['class']})
+
+function setupCategory(form) {
+    const query = form.querySelector('input')
+    const filters = form.querySelector('#search-filters')
+    const status = document.querySelector('#category-status')
+    const rows = [...document.querySelectorAll('.category-documents li')].map(element => ({
+        element,
+        folders: JSON.parse(element.dataset.folders),
+        url: element.querySelector('a').getAttribute('href')
+    }))
+    let branch = rows
+    let request = 0
+    let debounce
+
+    // The list and its folder hierarchy are static. Only a text search needs the full index.
+    function selectBranch() {
+        branch = rows
+        let depth = 0
+        for (const select of filters.children) {
+            if (!select.value) return
+            branch = branch.filter(row => row.folders[depth] === select.value)
+            depth++
+        }
+        const names = [...new Set(branch.map(row => row.folders[depth]).filter(Boolean))]
+        if (!names.length) return
+        const select = document.createElement('select')
+        const label = depth === 0 ? '하위 주제' : '세부 주제'
+        select.setAttribute('aria-label', label)
+        select.add(new Option('전체 ' + label, ''))
+        for (const name of names) select.add(new Option(name, name))
+        filters.append(select)
+    }
+
+    function render(visible) {
+        for (const row of rows) row.element.hidden = !visible.has(row)
+        status.textContent = visible.size ? '' : '일치하는 문서가 없습니다.'
+    }
+
+    function filter() {
+        const current = ++request
+        clearTimeout(debounce)
+        const terms = normalize(query.value).split(/[\s/›]+/).filter(Boolean)
+        if (!terms.length) return render(new Set(branch))
+        status.textContent = '검색 중…'
+        debounce = setTimeout(async () => {
+            try {
+                const notes = await getNotes()
+                if (current !== request) return
+                const matches = new Set(notes.filter(note => terms.every(term =>
+                    note.heading.includes(term) || note.path.includes(term) || note.body.includes(term)
+                )).map(note => note.url))
+                render(new Set(branch.filter(row => matches.has(row.url))))
+            } catch {
+                if (current === request) status.textContent = '검색 문서를 불러오지 못했습니다. 다시 시도해 주세요.'
+            }
+        }, 160)
+    }
+
+    query.addEventListener('input', filter)
+    form.addEventListener('submit', event => event.preventDefault())
+    filters.addEventListener('change', ({target}) => {
+        while (target.nextElementSibling) target.nextElementSibling.remove()
+        selectBranch()
+        filter()
+    })
+    form.addEventListener('reset', event => {
+        event.preventDefault()
+        query.value = ''
+        filters.replaceChildren()
+        selectBranch()
+        filter()
+        query.focus()
+    })
+    selectBranch()
+    form.hidden = false
+}
+
+const categoryForm = document.querySelector('#category-filter')
+if (categoryForm) setupCategory(categoryForm)

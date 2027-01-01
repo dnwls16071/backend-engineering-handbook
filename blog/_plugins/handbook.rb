@@ -27,17 +27,33 @@ module Handbook
     dates
   end
 
+  # Read the image next to its note, but publish it at its original URL.
+  class Image < Jekyll::StaticFile
+    attr_reader :path
+
+    def initialize(site, path, published_path)
+      super(site, ROOT, File.dirname(published_path), File.basename(published_path))
+      @path = path
+    end
+  end
+
   class Notes
     def initialize(site)
       @site = site
       @routes = {}
       @images = {}
-      @folders = site.config.fetch("handbook_folders")
+      @folders = site.config.fetch("handbook_folders").to_h { |name, old| [name, old || name] }
+      @post_prefixes = site.config.fetch("handbook_post_prefixes", {})
     end
 
     def load
       dates = Handbook.commit_dates
-      @folders.each do |folder|
+      categories = []
+      archives = Hash.new { |h, k| h[k] = [] }
+      @folders.each do |folder, original|
+        entries = []
+        group, *topics = original.split("/")
+        prefix = @post_prefixes.fetch(group, group)
         Dir.glob("#{folder}/**/*.md", base: ROOT).sort.each do |file|
           next if File.basename(file) == "AGENTS.md"
 
@@ -49,10 +65,14 @@ module Handbook
 
           title = body[/\A# +(.+)$/, 1] || File.basename(file, ".md")
           body = body.sub(/\A# +.+$/, "").strip
+          relative = file.delete_prefix(folder + "/")
+          published = File.join(prefix, *topics, relative)
           # A note saved during the build must not be skipped as a future post.
-          date = dates.fetch(file) { [File.mtime(path), @site.time].min }
-          parts = file.delete_suffix(".md").split("/")
-          slug = parts.map { |part| Jekyll::Utils.slugify(part) }.join("/")
+          date = dates[file] || dates[File.join(original, relative)] || dates[published] ||
+                 [File.mtime(path), @site.time].min
+          folders = relative.split("/")[0...-1]
+          tags = topics + folders
+          slug = published.delete_suffix(".md").split("/").map { |part| Jekyll::Utils.slugify(part) }.join("/")
           post = Jekyll::Document.new(path, site: @site, collection: @site.posts)
           post.content = body
           post.data.merge!(@site.frontmatter_defaults.all("", :posts))
@@ -60,15 +80,37 @@ module Handbook
             "draft" => false,
             "title" => title, "date" => date, "last_modified_at" => date,
             # Suppress the categories Jekyll infers from the source path.
-            "categories" => [], "tags" => parts[1...-1],
+            "categories" => [], "tags" => tags,
             "permalink" => "/#{slug}/", "handbook_source" => file
           )
           @site.posts.docs << post
           @routes[file] = post.url
+          entry = { "title" => title, "url" => post.url, "folders" => folders }
+          entries << entry
+          archives[group] << entry.merge("folders" => tags) if group != folder
         end
+        next if entries.empty?
+
+        page = category_page(folder, entries)
+        categories << { "name" => folder, "url" => page.url, "group" => group }
       end
+      # Old category bookmarks still list the same documents, outside the flat grid.
+      archives.each do |group, entries|
+        category_page(group, entries)
+        category_page(@post_prefixes[group], entries) if @post_prefixes.key?(group)
+      end
+      @site.data["handbook_categories"] = categories
       @site.posts.docs.sort!
       Jekyll.logger.info "Handbook:", "#{@routes.size} posts"
+    end
+
+    def category_page(name, entries)
+      directory = "categories/#{Jekyll::Utils.slugify(name)}"
+      page = Jekyll::PageWithoutAFile.new(@site, @site.source, directory, "index.html")
+      page.data.merge!("title" => name, "layout" => "category-list",
+                       "author_profile" => true, "documents" => entries)
+      @site.pages << page
+      page
     end
 
     # Only referenced images inside the published folders enter the build.
@@ -79,8 +121,15 @@ module Handbook
              File.file?(path) && File.realpath(path).unicode_normalize == path
         raise "Missing or invalid image: #{file}"
       end
-      asset = Jekyll::StaticFile.new(@site, ROOT, File.dirname(file), File.basename(file))
+      folder, rest = file.split("/", 2)
+      original = File.join(@folders.fetch(folder), rest)
+      asset = Image.new(@site, path, original)
       @site.static_files << asset
+      # Some images were shared before the ai/ and api/ directories were renamed.
+      group, tail = original.split("/", 2)
+      if (prefix = @post_prefixes[group])
+        @site.static_files << Image.new(@site, path, File.join(prefix, tail))
+      end
       @images[file] = "/" + asset.url
     end
 

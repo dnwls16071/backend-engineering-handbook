@@ -1,0 +1,46 @@
+# Each linked logo opens the official project site. Categories without a
+# single project keep their topic icon and link only to the document list.
+AWS 서비스 가이드: &aws { name: AWS, logo: stacks/aws.svg, shape: wide, url: "https://aws.amazon.com/" }
+Amazon EKS: *aws
+Aurora MySQL: *aws
+Aurora PostgreSQL: *aws
+
+codex: { name: Codex, logo: stacks/codex.svg, url: "https://openai.com/codex/" }
+docker: { name: Docker, logo: stacks/docker.svg, url: "https://www.docker.com/" }
+elasticsearch: { name: Elasticsearch, logo: stacks/elastic.svg, url: "https://www.elastic.co/elasticsearch" }
+Gradle 빌드: { name: Gradle, logo: stacks/gradle.svg, url: "https://gradle.org/" }
+graphql: { name: GraphQL, logo: stacks/graphql.svg, url: "https://graphql.org/" }
+grpc: { name: gRPC, logo: stacks/grpc.svg, shape: wide, url: "https://grpc.io/" }
+HTTP: { name: HTTP Working Group, logo: stacks/http.svg, shape: wide, url: "https://httpwg.org/" }
+jenkins: { name: Jenkins, logo: stacks/jenkins.svg, url: "https://www.jenkins.io/" }
+jpa: { name: Jakarta Persistence, logo: stacks/jakarta.svg, shape: mark, url: "https://jakarta.ee/specifications/persistence/" }
+kafka: { name: Apache Kafka, logo: stacks/kafka.svg, url: "https://kafka.apache.org/" }
+kubernetes: { name: Kubernetes, logo: stacks/kubernetes.svg, url: "https://kubernetes.io/" }
+mysql: { name: MySQL, logo: stacks/mysql.svg, url: "https://www.mysql.com/" }
+nginx: { name: NGINX, logo: stacks/nginx.svg, url: "https://nginx.org/" }
+postgresql: { name: PostgreSQL, logo: stacks/postgresql.svg, url: "https://www.postgresql.org/" }
+querydsl: { name: Querydsl, logo: stacks/querydsl.svg, url: "https://github.com/querydsl/querydsl" }
+redis: { name: Redis, logo: stacks/redis.svg, url: "https://redis.io/" }
+terraform: { name: Terraform, logo: stacks/terraform.svg, url: "https://developer.hashicorp.com/terraform" }
+valkey: { name: Valkey, logo: stacks/valkey.svg, url: "https://valkey.io/" }
+
+자바 내부 동작: &java { name: Java, logo: stacks/java.svg, url: "https://dev.java/" }
+자바 성능 튜닝과 장애 진단: *java
+자바 면접 자료: *java
+자바 테스트: *java
+high-performance-java-persistence: *java
+코틀린 기초: { name: Kotlin, logo: stacks/kotlin.svg, url: "https://kotlinlang.org/" }
+코틀린 코루틴: { name: Kotlin Coroutines, logo: stacks/kotlin.svg, url: "https://kotlinlang.org/docs/coroutines-overview.html" }
+
+spring-core: &spring { name: Spring Framework, logo: stacks/spring-framework.svg, url: "https://spring.io/projects/spring-framework/" }
+spring-advanced: *spring
+spring-ai: { name: Spring AI, logo: stacks/spring-ai.svg, url: "https://spring.io/projects/spring-ai/" }
+spring-batch: { name: Spring Batch, logo: stacks/spring-batch.svg, url: "https://spring.io/projects/spring-batch/" }
+spring-cloud: { name: Spring Cloud, logo: stacks/spring-cloud.svg, url: "https://spring.io/projects/spring-cloud/" }
+spring-data-jpa: &spring_jpa { name: Spring Data JPA, logo: stacks/spring-data.svg, url: "https://spring.io/projects/spring-data-jpa/" }
+high-performance-spring-persistence: *spring_jpa
+spring-data-r2dbc: { name: Spring Data R2DBC, logo: stacks/spring-data.svg, url: "https://docs.spring.io/spring-data/relational/reference/r2dbc.html" }
+spring-db: { name: Spring Data Access, logo: stacks/spring-data.svg, url: "https://docs.spring.io/spring-framework/reference/data-access.html" }
+spring-mvc: { name: Spring MVC, logo: stacks/spring-framework.svg, url: "https://docs.spring.io/spring-framework/reference/web/webmvc.html" }
+spring-security: { name: Spring Security, logo: stacks/spring-security.svg, url: "https://spring.io/projects/spring-security/" }
+spring-webflux: { name: Spring WebFlux, logo: stacks/spring-framework.svg, url: "https://docs.spring.io/spring-framework/reference/web/webflux.html" }

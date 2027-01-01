@@ -1,0 +1,78 @@
+Category logo sources
+All marks identify their respective projects and remain the property of their owners.
+
+aws.svg           https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg
+codex.svg         https://raw.githubusercontent.com/lobehub/lobe-icons/master/packages/static-svg/icons/codex-color.svg
+docker.svg        https://www.docker.com/app/uploads/2026/05/docker-mark-deep-blue.svg
+elastic.svg       https://www.elastic.co/favicon.svg
+gradle.svg        https://raw.githubusercontent.com/devicons/devicon/master/icons/gradle/gradle-original.svg
+graphql.svg       https://graphql.org/icon.svg
+grpc.svg          https://raw.githubusercontent.com/cncf/artwork/main/projects/grpc/horizontal/color/grpc-horizontal-color.svg
+http.svg          https://httpwg.org/assets/http.svg
+jakarta.svg       https://jakarta.ee/images/jakarta/jakarta-ee-logo-color.svg
+java.svg          https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg
+jenkins.svg       https://www.jenkins.io/images/logos/jenkins/jenkins.svg
+kafka.svg         https://raw.githubusercontent.com/devicons/devicon/master/icons/apachekafka/apachekafka-original.svg
+kotlin.svg        https://kotlinlang.org/images/favicon/favicon.svg
+kubernetes.svg    https://raw.githubusercontent.com/cncf/artwork/main/projects/kubernetes/icon/color/kubernetes-icon-color.svg
+mysql.svg         https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg
+nginx.svg         https://raw.githubusercontent.com/gilbarbara/logos/main/logos/nginx.svg
+postgresql.svg    https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg
+querydsl.svg      Local SVG recreation of the project mark at https://github.com/querydsl
+redis.svg         https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg
+spring-ai.svg        https://spring.io/img/projects/spring-ai.svg
+spring-batch.svg     https://spring.io/img/projects/spring-batch.svg
+spring-cloud.svg     https://spring.io/img/projects/spring-cloud.svg
+spring-data.svg      https://spring.io/img/projects/spring-data.svg
+spring-framework.svg https://spring.io/img/projects/spring-framework.svg?v=2
+spring-security.svg  https://spring.io/img/projects/spring-security.svg
+terraform.svg     https://raw.githubusercontent.com/hashicorp/design-system/main/packages/flight-icons/svg/terraform-color-24.svg
+valkey.svg        https://raw.githubusercontent.com/gilbarbara/logos/main/logos/valkey-icon.svg
+
+Jenkins project, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+Kubernetes and gRPC logos from the Cloud Native Computing Foundation.
+
+Devicon
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Lobe Icons
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

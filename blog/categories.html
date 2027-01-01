@@ -1,0 +1,37 @@
+---
+title: Categories
+layout: archive
+classes: category-index
+permalink: /categories/
+author_profile: true
+---
+<nav aria-label="카테고리" class="category-grid">
+    {% for item in site.data.handbook_categories %}
+    {% assign stack = site.data.stack_links[item.name] %}
+    <div class="category-card">
+        {% if stack %}
+        {% capture label %}{{ stack.name | escape }} 공식 사이트 (새 탭){% endcapture %}
+        <a aria-label="{{ label }}" class="category-icon stack-link" href="{{ stack.url | escape }}"
+           rel="noopener noreferrer" target="_blank" title="{{ label }}">
+            <img alt=""
+                 class="stack-logo{% if stack.shape %} stack-logo--{{ stack.shape }}{% endif %}" src="{{ '/assets/' | append: stack.logo | relative_url }}">
+            <i aria-hidden="true" class="fas fa-arrow-up stack-arrow"></i>
+        </a>
+        {% else %}
+        {% assign icon = site.data.category_icons[item.name] | default: site.data.category_icons[item.group] | default:
+        'folder' %}
+        <span aria-hidden="true" class="category-icon">
+          {% if icon == 'book' %}
+            <i class="fas fa-book-open"></i>
+          {% else %}
+            <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                 viewBox="0 0 24 24">
+              <use href="{{ '/assets/category-icons.svg' | relative_url }}#{{ icon }}"></use>
+            </svg>
+          {% endif %}
+        </span>
+        {% endif %}
+        <a class="category-title" href="{{ item.url | relative_url }}">{{ item.name | escape }}</a>
+    </div>
+    {% endfor %}
+</nav>

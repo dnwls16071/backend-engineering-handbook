@@ -1,0 +1,20 @@
+---
+layout: archive
+---
+<a class="category-back" href="{{ '/categories/' | relative_url }}">← Categories</a>
+<form aria-label="카테고리 내 검색" hidden id="category-filter" role="search">
+    <input aria-label="이 카테고리에서 검색" autocomplete="off" placeholder="이 카테고리에서 검색" type="search">
+    <div id="search-filters"></div>
+    <button type="reset">초기화</button>
+</form>
+<p id="category-status" role="status"></p>
+<ul class="category-documents">
+    {% for doc in page.documents %}
+    <li data-folders="{{ doc.folders | jsonify | escape }}">
+        <a href="{{ doc.url | relative_url }}">
+            {% if doc.folders.size > 0 %}<small>{{ doc.folders | join: ' › ' | escape }}</small>{% endif %}
+            {{ doc.title | escape }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
