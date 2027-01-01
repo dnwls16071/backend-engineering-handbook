@@ -6,11 +6,41 @@
 $global-font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 $header-font-family: $global-font-family;
 
-@import "minimal-mistakes/skins/default";
+$background-color: #0d1117;
+$surface-color: #151b23;
+$text-color: #f0f6fc;
+$muted-text-color: #9198a1;
+$border-color: #3d444d;
+$primary-color: #1f6feb;
+$active-color: #1f3655;
+$link-color: #4493f8;
+$link-color-visited: $link-color;
+$link-color-hover: #79c0ff;
+$focus-color: $link-color;
+$code-background-color: $surface-color;
+$form-background-color: $surface-color;
+$footer-background-color: $background-color;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin }}";
 @import "minimal-mistakes";
 
 html {
+  color-scheme: dark;
   font-size: 16px;
+}
+
+.toc .nav__title {
+  background: $surface-color;
+  color: $text-color;
+}
+
+.search-input, #category-filter input, #category-filter select {
+  color: $text-color;
+
+  &::placeholder {
+    color: $muted-text-color;
+    opacity: 1;
+  }
 }
 
 .archive {
@@ -25,9 +55,9 @@ html {
   vertical-align: -0.25em;
   background: center / contain no-repeat;
 
-  // Mask and brand color from https://www.acmicpc.net/safari-pinned-tab.svg
+  // Mask from https://www.acmicpc.net/safari-pinned-tab.svg
   &--boj {
-    background: #0076c0;
+    background: $link-color;
     -webkit-mask: url("../boj.svg") center / contain no-repeat;
     mask: url("../boj.svg") center / contain no-repeat;
   }
@@ -87,16 +117,16 @@ html {
 
   .search-input {
     padding-bottom: 0.6rem;
-    border-bottom: 2px solid #dce2e4;
+    border-bottom: 2px solid $border-color;
     font-size: clamp(1.2rem, 4vw, 2rem);
 
     &:focus {
-      border-color: #31788b;
+      border-color: $link-color;
     }
   }
 
   #search-status, .result-path {
-    color: #59666e;
+    color: $muted-text-color;
     font-size: 0.875rem;
   }
 
@@ -104,7 +134,7 @@ html {
     width: 100%;
     margin: 0;
     padding: 1.25rem 0;
-    border-top: 1px solid #e6e9ed;
+    border-top: 1px solid $border-color;
     overflow-wrap: anywhere;
   }
 
@@ -136,7 +166,7 @@ html {
 }
 
 .category-card {
-  --accent: #347589;
+  --accent: #56d4dd;
   position: relative;
   container-type: inline-size;
   scroll-snap-align: start;
@@ -149,7 +179,8 @@ html {
   justify-content: center;
   gap: clamp(.5rem, 7%, 1rem);
   padding: 8%;
-  border: 1px solid #dce3e6;
+  background: $surface-color;
+  border: 1px solid $border-color;
   border-radius: 12px;
   color: $text-color;
   font-weight: 600;
@@ -158,26 +189,26 @@ html {
   transition: border-color .15s, box-shadow .15s;
 
   &:nth-child(4n+2) {
-    --accent: #397c5e;
+    --accent: #56d364;
   }
 
   &:nth-child(4n+3) {
-    --accent: #695a9d;
+    --accent: #bc8cff;
   }
 
   &:nth-child(4n+4) {
-    --accent: #406da8;
+    --accent: #79c0ff;
   }
 
   &:has(.fa-book-open, use[href$="#neural-network"]) {
-    --accent: #347589;
+    --accent: #56d4dd;
   }
 
   &:hover, &:focus-within {
     color: var(--accent);
     text-decoration: none;
     border-color: var(--accent);
-    box-shadow: 0 4px 12px rgba(35, 66, 78, .08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .3);
   }
 
   .category-title {
@@ -204,7 +235,7 @@ html {
     border-radius: 10px;
     font-size: clamp(.95rem, 13cqi, 1.3rem);
     color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, white);
+    background: color-mix(in srgb, var(--accent) 13%, $surface-color);
 
     svg {
       width: 60%;
@@ -221,7 +252,13 @@ html {
     position: relative;
     z-index: 1;
     text-decoration: none;
-    background: #f6f8fa;
+    background: #212830;
+
+    // Keep dark brand marks legible without recoloring the official SVGs.
+    &:has(img:is([src$="/aws.svg"], [src$="/docker.svg"], [src$="/gradle.svg"],
+                 [src$="/kafka.svg"], [src$="/mysql.svg"], [src$="/grpc.svg"])) {
+      background: #b1bac4;
+    }
 
     .stack-logo {
       width: 75%;
@@ -245,8 +282,8 @@ html {
       top: -4px;
       padding: 3px;
       border-radius: 50%;
-      background: white;
-      color: #65747b;
+      background: $surface-color;
+      color: $muted-text-color;
       font-size: .55rem;
       transform: rotate(45deg);
     }
@@ -283,8 +320,8 @@ html {
     margin: 0;
     border-radius: 6px;
     padding: 0 .75rem;
-    border: 1px solid #d6dfe3;
-    background: white;
+    border: 1px solid $border-color;
+    background: $surface-color;
   }
 
   input {
@@ -317,7 +354,7 @@ html {
   li {
     padding: 0;
     margin: 0;
-    border-top: 1px solid #e3e8eb;
+    border-top: 1px solid $border-color;
   }
 
   a {
@@ -333,7 +370,7 @@ html {
 
   small {
     display: block;
-    color: #69747a;
+    color: $muted-text-color;
     font-size: .83rem;
     font-weight: 400;
     margin-bottom: .15rem;

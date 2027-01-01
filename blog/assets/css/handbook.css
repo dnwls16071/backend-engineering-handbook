@@ -127,7 +127,7 @@
 }
 
 .markdown-body .markdown-alert a {
-    color: #0969da;
+    color: #4493f8;
 }
 
 .markdown-body .markdown-alert-title svg {
@@ -138,7 +138,7 @@
 .page__content .markdown-body :not(pre) > code {
     padding: .2em .4em;
     font-size: 85%;
-    background-color: #818b981f;
+    background-color: #656c7633;
     border-radius: 6px;
 }
 
@@ -153,7 +153,7 @@
     top: 0;
     font-size: 14px;
     line-height: inherit;
-    color: #59636e;
+    color: #9198a1;
 }
 
 .page__content .markdown-body .header-link:focus-visible {
@@ -189,10 +189,10 @@
     right: 6px;
     width: 30px;
     height: 30px;
-    color: #59636e;
-    border: 1px solid #d1d9e0;
+    color: #9198a1;
+    border: 1px solid #3d444d;
     border-radius: 6px;
-    background-color: #f6f8fa;
+    background-color: #212830;
     cursor: pointer;
     opacity: 1;
 }
@@ -203,10 +203,10 @@
 }
 
 .markdown-body pre.highlight .clipboard-copy-button:focus-visible {
-    outline: 2px solid #0969da;
+    outline: 2px solid #4493f8;
 }
 
-/* GitHub light palette for the token classes produced by Rouge. */
+/* GitHub dark palette for the token classes produced by Rouge. */
 .markdown-body .highlight code span {
     color: inherit;
     font-weight: inherit;
@@ -214,35 +214,35 @@
 }
 
 .markdown-body .highlight :is(.c,.c1,.cm,.cp,.cs,.ch,.cd) {
-    color: #59636e;
+    color: #9198a1;
 }
 
 .markdown-body .highlight :is(.k,.kd,.kn,.kp,.kr,.kt,.o,.ow,.nt) {
-    color: #cf222e;
+    color: #ff7b72;
 }
 
 .markdown-body .highlight :is(.s,.s1,.s2,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx,.dl) {
-    color: #0a3069;
+    color: #a5d6ff;
 }
 
 .markdown-body .highlight :is(.m,.mi,.mf,.mh,.mo,.il,.kc,.nb,.no,.na,.bp) {
-    color: #0550ae;
+    color: #79c0ff;
 }
 
 .markdown-body .highlight :is(.nf,.fm,.nd,.nl) {
-    color: #6639ba;
+    color: #d2a8ff;
 }
 
 .markdown-body .highlight :is(.nc,.ne,.nv,.vi,.vg,.vc) {
-    color: #953800;
+    color: #ffa657;
 }
 
 .markdown-body .highlight .gi {
-    color: #116329;
-    background: #dafbe1;
+    color: #aff5b4;
+    background: #033a16;
 }
 
 .markdown-body .highlight .gd {
-    color: #82071e;
-    background: #ffebe9;
+    color: #ffdcd7;
+    background: #67060c;
 }

@@ -1,4 +1,4 @@
-github-markdown-light.css
+github-markdown-dark.css
   github-markdown-css 5.9.0 (MIT, see LICENSE)
   https://github.com/sindresorhus/github-markdown-css
 MonaSansVF.woff2
