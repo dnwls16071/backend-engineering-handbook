@@ -38,6 +38,14 @@ module Handbook
   end
 
   class Notes
+    # GitHub's 16px Octicons, inlined so the icon inherits the title color.
+    ALERT_ICONS = {
+      "NOTE" => "info", "TIP" => "light-bulb", "IMPORTANT" => "report",
+      "WARNING" => "alert", "CAUTION" => "stop"
+    }.transform_values do |name|
+      File.read(File.join(__dir__, "../assets/octicons", "#{name}.svg")).strip
+    end.freeze
+
     def initialize(site)
       @site = site
       @routes = {}
@@ -133,9 +141,42 @@ module Handbook
       @images[file] = "/" + asset.url
     end
 
+    # Only a marker on its own first line turns a top-level quote into an alert.
+    def convert_alerts(html)
+      html.element_children.each do |quote|
+        next unless quote.name == "blockquote"
+
+        paragraph = quote.element_children.first
+        next unless paragraph&.name == "p"
+
+        marker = paragraph.children.first
+        next unless marker&.text?
+
+        line, newline, body = marker.text.partition("\n")
+        type = line.rstrip[/\A\[!([A-Z]+)\]\z/, 1]
+        next unless ALERT_ICONS.key?(type)
+
+        # Kramdown may end the marker line with a hard break instead of a newline.
+        if newline.empty? && (sibling = marker.next_sibling)
+          next unless sibling.name == "br"
+          sibling.remove
+        end
+        marker.content = body
+        paragraph.remove if paragraph.text.strip.empty? && paragraph.element_children.empty?
+
+        quote.name = "div"
+        id = "alert-#{type.downcase}"
+        quote["id"] ||= id unless html.at_css("##{id}")
+        quote.add_class("markdown-alert")
+        quote.add_class("markdown-#{id}")
+        quote.prepend_child(%(<p class="markdown-alert-title">#{ALERT_ICONS[type]}#{type.capitalize}</p>))
+      end
+    end
+
     def convert(post)
       file = post.data.fetch("handbook_source")
       html = Nokogiri::HTML5.fragment(post.content)
+      convert_alerts(html)
       html.css("a[href], img[src]").each do |node|
         attr = node.name == "img" ? "src" : "href"
         url = node[attr]
@@ -150,7 +191,7 @@ module Handbook
       end
       summary = html.element_children.select { |node| node.name == "p" }
                     .map { |node| node.text.strip }.find { |text| !text.empty? }
-      summary ||= html.at_css("li, p, h2")&.text
+      summary ||= html.at_css("li, p:not(.markdown-alert-title), h2")&.text
       text = summary.to_s.gsub(/\s+/, " ").strip
       if text.length > 100
         sentence = text[0, 100][/\A.*[.!?](?=\s)/]
