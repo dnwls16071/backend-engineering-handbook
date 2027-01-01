@@ -1,6 +1,7 @@
 source: blog
 destination: _site
 theme: minimal-mistakes-jekyll
+markdown: HandbookGFM
 minimal_mistakes_skin: default
 locale: ko-KR
 timezone: Asia/Seoul
@@ -44,7 +45,7 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
+      layout: handbook
       author_profile: true
       read_time: true
       toc: true

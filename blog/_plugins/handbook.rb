@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 require "cgi"
+require "json"
 require "nokogiri"
 require "open3"
+require "rouge"
 
 # Treat the existing notes as posts in memory. No front matter or _posts copies.
 module Handbook
@@ -72,7 +74,7 @@ module Handbook
           next if body.empty?
 
           title = body[/\A# +(.+)$/, 1] || File.basename(file, ".md")
-          body = body.sub(/\A# +.+$/, "").strip
+          body = "# #{title}\n\n#{body}" unless body.start_with?("# ")
           relative = file.delete_prefix(folder + "/")
           published = File.join(prefix, *topics, relative)
           # A note saved during the build must not be skipped as a future post.
@@ -141,42 +143,34 @@ module Handbook
       @images[file] = "/" + asset.url
     end
 
-    # Only a marker on its own first line turns a top-level quote into an alert.
-    def convert_alerts(html)
-      html.element_children.each do |quote|
-        next unless quote.name == "blockquote"
-
-        paragraph = quote.element_children.first
-        next unless paragraph&.name == "p"
-
-        marker = paragraph.children.first
-        next unless marker&.text?
-
-        line, newline, body = marker.text.partition("\n")
-        type = line.rstrip[/\A\[!([A-Z]+)\]\z/, 1]
+    def format_markdown(html)
+      # The theme adds its own permalink to each heading with an ID.
+      html.css("a.anchor[data-heading-content]").remove
+      html.css(".markdown-alert-title").each do |title|
+        type = title.text.strip.upcase
         next unless ALERT_ICONS.key?(type)
 
-        # Kramdown may end the marker line with a hard break instead of a newline.
-        if newline.empty? && (sibling = marker.next_sibling)
-          next unless sibling.name == "br"
-          sibling.remove
-        end
-        marker.content = body
-        paragraph.remove if paragraph.text.strip.empty? && paragraph.element_children.empty?
-
-        quote.name = "div"
         id = "alert-#{type.downcase}"
-        quote["id"] ||= id unless html.at_css("##{id}")
-        quote.add_class("markdown-alert")
-        quote.add_class("markdown-#{id}")
-        quote.prepend_child(%(<p class="markdown-alert-title">#{ALERT_ICONS[type]}#{type.capitalize}</p>))
+        title.parent["id"] ||= id unless html.at_css("##{id}")
+        title.prepend_child(ALERT_ICONS.fetch(type))
+      end
+
+      html.css("pre > code").each do |code|
+        pre = code.parent
+        pre.add_class("highlight")
+        pre.wrap("<div class=\"highlight\"></div>")
+        language = code["class"].to_s[/\blanguage-(\S+)/, 1]
+        lexer = Rouge::Lexer.find(language) if language
+        next unless lexer
+
+        code.inner_html = Rouge::Formatters::HTML.new.format(lexer.lex(code.text))
       end
     end
 
     def convert(post)
       file = post.data.fetch("handbook_source")
       html = Nokogiri::HTML5.fragment(post.content)
-      convert_alerts(html)
+      format_markdown(html)
       html.css("a[href], img[src]").each do |node|
         attr = node.name == "img" ? "src" : "href"
         url = node[attr]
@@ -189,6 +183,14 @@ module Handbook
         node[attr] = @site.baseurl.to_s + link + suffix.to_s
         node["loading"] = "lazy" if node.name == "img"
       end
+      html.css("img[src]").each do |image|
+        next if image.ancestors("a").any? || !image["src"].start_with?("/")
+
+        image.wrap("<a></a>")
+        image.parent["href"] = image["src"]
+      end
+      post.data["has_mermaid"] = !!html.at_css("code.language-mermaid")
+      post.data["search_text"] = html.text.gsub(/\s+/, " ").strip
       summary = html.element_children.select { |node| node.name == "p" }
                     .map { |node| node.text.strip }.find { |text| !text.empty? }
       summary ||= html.at_css("li, p:not(.markdown-alert-title), h2")&.text
@@ -211,4 +213,22 @@ end
 
 Jekyll::Hooks.register :posts, :post_convert do |post|
   post.site.config.fetch("handbook_notes").convert(post) if post.data["handbook_source"]
+end
+
+# A malformed Liquid template can build successfully but break both searches.
+Jekyll::Hooks.register :site, :post_render do |site|
+  index = site.pages.find { |page| page.url == "/assets/search.json" }
+  raise "Missing search index" unless index
+
+  notes = JSON.parse(index.output)
+  urls = site.posts.docs.map { |post| CGI.unescapeURIComponent(site.baseurl.to_s + post.url) }
+  indexed = notes.map { |note| CGI.unescapeURIComponent(note.fetch("url")) }
+  unless indexed.sort == urls.sort && indexed.uniq.size == notes.size
+    raise "Search URL mismatch: #{(urls - indexed).first.inspect} / #{(indexed - urls).first.inspect}"
+  end
+  notes.each do |note|
+    next if note["folders"].is_a?(Array) && %w[title text].all? { |key| note[key].is_a?(String) }
+
+    raise "Invalid search fields for #{note['url']}"
+  end
 end

@@ -1,0 +1,248 @@
+/* Loaded only for Markdown documents, after GitHub Markdown CSS. */
+@font-face {
+    font-family: "Mona Sans VF";
+    src: url("../github/MonaSansVF.woff2") format("woff2");
+    font-weight: 200 900;
+    font-display: swap;
+}
+
+.layout--handbook #main {
+    max-width: 1440px;
+    padding: 24px 16px;
+}
+
+.handbook-article {
+    min-width: 0;
+    max-width: 1012px;
+    margin: auto;
+}
+
+.handbook-toc {
+    margin-bottom: 24px;
+}
+
+.handbook-toc .toc__menu {
+    max-height: min(50vh, 22rem);
+    overflow: auto;
+}
+
+.handbook-article > .page__meta {
+    margin-top: 32px;
+}
+
+@media (min-width: 1024px) {
+    .layout--handbook #main {
+        display: grid;
+        grid-template-columns: 174px minmax(0, 1fr) 174px;
+        gap: 24px;
+        align-items: start;
+    }
+
+    /* The theme's clearfix otherwise occupies a grid cell. */
+    .layout--handbook #main::before,
+    .layout--handbook #main::after {
+        display: none;
+    }
+
+    .layout--handbook #main > .sidebar {
+        width: auto;
+    }
+
+    .handbook-article {
+        grid-area: 1 / 2;
+        width: 100%;
+        margin: 0;
+    }
+
+    .handbook-toc {
+        grid-area: 1 / 3;
+        position: sticky;
+        top: 2rem;
+    }
+
+    .handbook-toc .toc__menu {
+        max-height: calc(100vh - 7rem);
+    }
+}
+
+/* Neutralize styles inherited from Minimal Mistakes within the article only. */
+.page__content .markdown-body {
+    font-family: "Mona Sans VF", -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6, table, dt, dd) {
+    font-family: inherit;
+}
+
+.markdown-body :is(h1, h2, h3, h4, h5, h6) {
+    position: relative;
+    scroll-margin-top: 1rem;
+}
+
+.markdown-body li {
+    margin-bottom: 0;
+}
+
+.markdown-body blockquote {
+    font-style: normal;
+}
+
+.markdown-body table {
+    font-size: inherit;
+    width: max-content;
+}
+
+.markdown-body thead {
+    background: transparent;
+    border-bottom: 0;
+}
+
+.markdown-body th:not([align]) {
+    text-align: center;
+}
+
+.markdown-body img {
+    height: auto;
+    vertical-align: baseline;
+}
+
+.page__content .markdown-body a[href]:not(.header-link) {
+    text-decoration: underline;
+}
+
+.page__content .markdown-body a:hover img {
+    box-shadow: none;
+}
+
+.markdown-body .markdown-alert {
+    scroll-margin-top: 1rem;
+    font-family: inherit;
+    font-size: inherit !important;
+    margin: 0 0 16px !important;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.markdown-body .markdown-alert a {
+    color: #0969da;
+}
+
+.markdown-body .markdown-alert-title svg {
+    flex: none;
+    margin-right: 8px;
+}
+
+.page__content .markdown-body :not(pre) > code {
+    padding: .2em .4em;
+    font-size: 85%;
+    background-color: #818b981f;
+    border-radius: 6px;
+}
+
+.page__content .markdown-body :not(pre) > code::before,
+.page__content .markdown-body :not(pre) > code::after {
+    content: none;
+}
+
+.page__content .markdown-body .header-link {
+    position: absolute;
+    inset-inline-start: -20px;
+    top: 0;
+    font-size: 14px;
+    line-height: inherit;
+    color: #59636e;
+}
+
+.page__content .markdown-body .header-link:focus-visible {
+    opacity: 1;
+}
+
+@media (max-width: 1023px) {
+    .page__content .markdown-body .header-link {
+        inset-inline-start: -15px;
+        font-size: 12px;
+    }
+}
+
+.markdown-body pre.highlight {
+    position: relative;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+
+.markdown-body .mermaid-diagram {
+    margin: 0 0 16px;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.markdown-body .mermaid-diagram svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.markdown-body pre.highlight .clipboard-copy-button {
+    top: 6px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+    color: #59636e;
+    border: 1px solid #d1d9e0;
+    border-radius: 6px;
+    background-color: #f6f8fa;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.markdown-body pre.highlight .clipboard-copy-button i {
+    inset: 0;
+    line-height: 28px;
+}
+
+.markdown-body pre.highlight .clipboard-copy-button:focus-visible {
+    outline: 2px solid #0969da;
+}
+
+/* GitHub light palette for the token classes produced by Rouge. */
+.markdown-body .highlight code span {
+    color: inherit;
+    font-weight: inherit;
+    font-style: normal;
+}
+
+.markdown-body .highlight :is(.c,.c1,.cm,.cp,.cs,.ch,.cd) {
+    color: #59636e;
+}
+
+.markdown-body .highlight :is(.k,.kd,.kn,.kp,.kr,.kt,.o,.ow,.nt) {
+    color: #cf222e;
+}
+
+.markdown-body .highlight :is(.s,.s1,.s2,.sb,.sc,.sd,.se,.sh,.si,.sr,.ss,.sx,.dl) {
+    color: #0a3069;
+}
+
+.markdown-body .highlight :is(.m,.mi,.mf,.mh,.mo,.il,.kc,.nb,.no,.na,.bp) {
+    color: #0550ae;
+}
+
+.markdown-body .highlight :is(.nf,.fm,.nd,.nl) {
+    color: #6639ba;
+}
+
+.markdown-body .highlight :is(.nc,.ne,.nv,.vi,.vg,.vc) {
+    color: #953800;
+}
+
+.markdown-body .highlight .gi {
+    color: #116329;
+    background: #dafbe1;
+}
+
+.markdown-body .highlight .gd {
+    color: #82071e;
+    background: #ffebe9;
+}

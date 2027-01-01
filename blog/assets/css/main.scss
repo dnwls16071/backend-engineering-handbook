@@ -13,73 +13,9 @@ html {
   font-size: 16px;
 }
 
-.page__content, .archive {
+.archive {
   word-break: keep-all;
   overflow-wrap: anywhere;
-}
-
-.page__content img {
-  display: block;
-  margin: 1.5em auto;
-}
-
-.page__content pre {
-  overflow-wrap: normal;
-}
-
-// Override Minimal Mistakes' notice boxes for GitHub Markdown alerts.
-.page__content .markdown-alert {
-  scroll-margin-top: 6rem;
-  margin: 0 0 16px !important;
-  padding: 8px 16px;
-  border-inline-start: 4px solid var(--alert-color);
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  font-size: 1rem !important;
-  line-height: 1.5;
-
-  &-note {
-    --alert-color: #0969da;
-  }
-
-  &-tip {
-    --alert-color: #1a7f37;
-  }
-
-  &-important {
-    --alert-color: #8250df;
-  }
-
-  &-warning {
-    --alert-color: #9a6700;
-  }
-
-  &-caution {
-    --alert-color: #cf222e;
-  }
-
-  > .markdown-alert-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0 0 16px;
-    color: var(--alert-color);
-    font-weight: 600;
-  }
-
-  > :last-child {
-    margin-bottom: 0;
-  }
-
-  > p, > ul, > ol {
-    font-size: inherit;
-  }
-
-  a {
-    color: #0969da;
-  }
 }
 
 .author__urls .profile-icon {

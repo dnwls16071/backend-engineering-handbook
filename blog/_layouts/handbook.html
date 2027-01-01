@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{% assign locale = page.locale | default: site.locale %}
+<main id="main">
+    {% include sidebar.html locale=locale %}
+    {% if page.toc %}
+    <aside class="handbook-toc">
+        <nav aria-label="목차" class="toc">
+            <header><h4 class="nav__title"><i aria-hidden="true" class="fas fa-file-alt"></i> {{
+                site.data.ui-text[locale].toc_label | default: "목차" }}</h4></header>
+            {% include toc.html sanitize=true html=content h_min=2 h_max=6 class="toc__menu" skip_no_ids=true %}
+        </nav>
+    </aside>
+    {% endif %}
+    <article class="handbook-article h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+        <meta content="{{ page.title | escape }}" itemprop="headline">
+        <meta content="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+        <meta content="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">
+        <section class="page__content e-content" id="page-title" itemprop="text">
+            <div class="markdown-body">{{ content }}</div>
+        </section>
+        <footer class="page__meta">
+            {% include page__meta.html locale=locale %}
+            {% include page__taxonomy.html locale=locale %}
+            {% include page__date.html locale=locale %}
+        </footer>
+        {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
+        {% include post_pagination.html locale=locale %}
+    </article>
+</main>
+{% if page.has_mermaid %}
+<script crossorigin="anonymous" defer
+        integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F"
+        src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"></script>
+<script defer src="{{ '/assets/diagrams.js' | relative_url }}"></script>
+{% endif %}

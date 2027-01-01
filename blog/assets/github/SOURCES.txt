@@ -1,0 +1,6 @@
+github-markdown-light.css
+  github-markdown-css 5.9.0 (MIT, see LICENSE)
+  https://github.com/sindresorhus/github-markdown-css
+MonaSansVF.woff2
+  Mona Sans variable webfont (SIL Open Font License, see OFL.txt)
+  https://github.com/github/mona-sans/blob/main/fonts/webfonts/variable/MonaSansVF%5Bopsz%2Cwght%5D.woff2
